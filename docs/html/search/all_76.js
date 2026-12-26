@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['持续时间_0',['持续时间',['../group___duration.html',1,'']]]
+  ['当前一致性状态_0',['当前一致性状态',['../group___h_t_t_p.html#http_conformance',1,'']]]
 ];

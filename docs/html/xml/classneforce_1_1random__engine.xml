@@ -1,0 +1,553 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1random__engine" kind="class" language="C++" prot="public">
+    <compoundname>neforce::random_engine</compoundname>
+    <includes refid="engine_8hpp" local="no">engine.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Derived</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1random__engine_1a28c4bc0b0ec552afc64f9bb9757bec13" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::random_engine&lt; Derived &gt;::buffer_</definition>
+        <argsstring></argsstring>
+        <name>buffer_</name>
+        <qualifiedname>neforce::random_engine::buffer_</qualifiedname>
+        <briefdescription>
+<para>位缓冲区，低位为尚未使用的随机位 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="295" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="295" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1random__engine_1aeb1ba10c64c55de82e20ab6b6bd2e409" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::random_engine&lt; Derived &gt;::available_</definition>
+        <argsstring></argsstring>
+        <name>available_</name>
+        <qualifiedname>neforce::random_engine::available_</qualifiedname>
+        <briefdescription>
+<para>位缓冲区中可用的随机位数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="296" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="296" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1random__engine_1ad0970a0490a33eb958e5169476a19a32" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) neforce::random_engine&lt; Derived &gt;::operator()</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>operator()</name>
+        <qualifiedname>neforce::random_engine::operator()</qualifiedname>
+        <briefdescription>
+<para>产生一个引擎字 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>[<ref refid="classneforce_1_1random__engine_1aa56b5be446f85ddc5767168d6d2e7e7a" kindref="member">min()</ref>, <ref refid="classneforce_1_1random__engine_1a9f466a830a07fdcef93da8a795a765fa" kindref="member">max()</ref>] 上均匀分布的随机数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="165" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="165" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__engine_1acda16235d5e0feb9be9d092329cc9dcc" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::random_engine&lt; Derived &gt;::discard</definition>
+        <argsstring>(const uint64_t count) noexcept</argsstring>
+        <name>discard</name>
+        <qualifiedname>neforce::random_engine::discard</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>丢弃指定数量的引擎字 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>需要丢弃的引擎字数量 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="189" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="189" bodyend="193"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__engine_1ac579c504b1e609d3533bc955b1f85d9f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::random_engine&lt; Derived &gt;::next_int</definition>
+        <argsstring>(T max) noexcept</argsstring>
+        <name>next_int</name>
+        <qualifiedname>neforce::random_engine::next_int</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+<para>生成 [0, max) 范围内的随机整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>整形类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>max</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上限（不包含） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>[0, max) 范围内的随机整数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="202" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="202" bodyend="210"/>
+        <references refid="group___base_type_properties_1gae89b1cceebf060e6fc2c22b76bc69869" compoundref="type__traits_8hpp" startline="889">neforce::is_integral_v</references>
+        <references refid="group___random_generators_1ga1e5233a05d7780be1a4831bbaa5bab45" compoundref="engine_8hpp" startline="31" endline="44">neforce::lemire_bounded</references>
+        <references refid="classneforce_1_1random__engine_1a9f466a830a07fdcef93da8a795a765fa" compoundref="engine_8hpp" startline="179" endline="183">neforce::random_engine&lt; Derived &gt;::max</references>
+        <referencedby refid="classneforce_1_1random__engine_1a2c7f899c4eaa5b64a4e6f52e6b1d8586" compoundref="engine_8hpp" startline="220" endline="225">neforce::random_engine&lt; Derived &gt;::next_int</referencedby>
+        <referencedby refid="group___shuffle_algorithms_1ga1923fb855d707c657d666fc6ea2c1228" compoundref="shuffle_8hpp" startline="41" endline="53">neforce::shuffle</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__engine_1a2c7f899c4eaa5b64a4e6f52e6b1d8586" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::random_engine&lt; Derived &gt;::next_int</definition>
+        <argsstring>(T min, T max) noexcept</argsstring>
+        <name>next_int</name>
+        <qualifiedname>neforce::random_engine::next_int</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>min</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+<para>生成 [min, max) 范围内的随机整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>整形类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>min</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>下限（包含） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上限（不包含） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>[min, max) 范围内的随机整数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="220" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="220" bodyend="225"/>
+        <references refid="classneforce_1_1random__engine_1a9f466a830a07fdcef93da8a795a765fa" compoundref="engine_8hpp" startline="179" endline="183">neforce::random_engine&lt; Derived &gt;::max</references>
+        <references refid="classneforce_1_1random__engine_1aa56b5be446f85ddc5767168d6d2e7e7a" compoundref="engine_8hpp" startline="171" endline="173">neforce::random_engine&lt; Derived &gt;::min</references>
+        <references refid="classneforce_1_1random__engine_1ac579c504b1e609d3533bc955b1f85d9f" compoundref="engine_8hpp" startline="202" endline="210">neforce::random_engine&lt; Derived &gt;::next_int</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__engine_1a86153bbd920601ab8ed5d48452a5b2b1" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::random_engine&lt; Derived &gt;::next_int</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>next_int</name>
+        <qualifiedname>neforce::random_engine::next_int</qualifiedname>
+        <briefdescription>
+<para>生成完整范围的随机整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>整形类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>完整范围的随机整数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="233" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="233" bodyend="236"/>
+        <references refid="group___base_type_properties_1gae89b1cceebf060e6fc2c22b76bc69869" compoundref="type__traits_8hpp" startline="889">neforce::is_integral_v</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__engine_1afae9bd4c55f0bd0eadb358c740216d49" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::random_engine&lt; Derived &gt;::next_uint64</definition>
+        <argsstring>(uint64_t max) noexcept</argsstring>
+        <name>next_uint64</name>
+        <qualifiedname>neforce::random_engine::next_uint64</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+<para>生成 [0, max) 范围内的随机 64 位整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>max</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上限（不包含） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>[0, max) 范围内的随机 64 位整数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="243" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="243" bodyend="248"/>
+        <references refid="group___random_generators_1ga1e5233a05d7780be1a4831bbaa5bab45" compoundref="engine_8hpp" startline="31" endline="44">neforce::lemire_bounded</references>
+        <references refid="classneforce_1_1random__engine_1a9f466a830a07fdcef93da8a795a765fa" compoundref="engine_8hpp" startline="179" endline="183">neforce::random_engine&lt; Derived &gt;::max</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__engine_1a5f87718ae5ae5f1c46838d2439d5f05c" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::random_engine&lt; Derived &gt;::next_uint64</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>next_uint64</name>
+        <qualifiedname>neforce::random_engine::next_uint64</qualifiedname>
+        <briefdescription>
+<para>生成完整范围的随机 64 位整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>完整范围的随机 64 位整数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="254" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="254" bodyend="254"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__engine_1a4862ef33e2e41fa6953b97bd487b9377" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::random_engine&lt; Derived &gt;::next_float</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>next_float</name>
+        <qualifiedname>neforce::random_engine::next_float</qualifiedname>
+        <briefdescription>
+<para>生成 [0, 1) 范围内的随机浮点数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>浮点类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>[0, 1) 范围内的随机浮点数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="262" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="262" bodyend="266"/>
+        <references refid="group___base_type_properties_1ga8b5cedfb6bc5a8e7a388a8cbdab82573" compoundref="type__traits_8hpp" startline="907">neforce::is_floating_point_v</references>
+        <references refid="classneforce_1_1numeric__traits_1a3a4cc2bdbf7e98a487d29367781db135" compoundref="numeric__traits_8hpp" startline="155" endline="155">neforce::numeric_traits&lt; T, Dummy &gt;::max</references>
+        <referencedby refid="classneforce_1_1random__engine_1afd5c9ecf486e1c704437c348ef4b5a2d" compoundref="engine_8hpp" startline="290" endline="292">neforce::random_engine&lt; Derived &gt;::next_float</referencedby>
+        <referencedby refid="classneforce_1_1random__engine_1a93aeb4a818ac228006cd2f68222edc7d" compoundref="engine_8hpp" startline="276" endline="281">neforce::random_engine&lt; Derived &gt;::next_float</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__engine_1a93aeb4a818ac228006cd2f68222edc7d" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::random_engine&lt; Derived &gt;::next_float</definition>
+        <argsstring>(T min, T max) noexcept</argsstring>
+        <name>next_float</name>
+        <qualifiedname>neforce::random_engine::next_float</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>min</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+<para>生成 [min, max) 范围内的随机浮点数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>浮点类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>min</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>下限（包含） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上限（不包含） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>[min, max) 范围内的随机浮点数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="276" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="276" bodyend="281"/>
+        <references refid="classneforce_1_1random__engine_1a9f466a830a07fdcef93da8a795a765fa" compoundref="engine_8hpp" startline="179" endline="183">neforce::random_engine&lt; Derived &gt;::max</references>
+        <references refid="classneforce_1_1random__engine_1aa56b5be446f85ddc5767168d6d2e7e7a" compoundref="engine_8hpp" startline="171" endline="173">neforce::random_engine&lt; Derived &gt;::min</references>
+        <references refid="classneforce_1_1random__engine_1a4862ef33e2e41fa6953b97bd487b9377" compoundref="engine_8hpp" startline="262" endline="266">neforce::random_engine&lt; Derived &gt;::next_float</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__engine_1afd5c9ecf486e1c704437c348ef4b5a2d" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::random_engine&lt; Derived &gt;::next_float</definition>
+        <argsstring>(T max) noexcept</argsstring>
+        <name>next_float</name>
+        <qualifiedname>neforce::random_engine::next_float</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+<para>生成 [0, max) 范围内的随机浮点数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>浮点类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>max</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上限（不包含） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>[0, max) 范围内的随机浮点数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="290" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="290" bodyend="292"/>
+        <references refid="classneforce_1_1random__engine_1a9f466a830a07fdcef93da8a795a765fa" compoundref="engine_8hpp" startline="179" endline="183">neforce::random_engine&lt; Derived &gt;::max</references>
+        <references refid="classneforce_1_1random__engine_1a4862ef33e2e41fa6953b97bd487b9377" compoundref="engine_8hpp" startline="262" endline="266">neforce::random_engine&lt; Derived &gt;::next_float</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1random__engine_1aa56b5be446f85ddc5767168d6d2e7e7a" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>decltype(auto)</type>
+        <definition>static constexpr decltype(auto) neforce::random_engine&lt; Derived &gt;::min</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>min</name>
+        <qualifiedname>neforce::random_engine::min</qualifiedname>
+        <briefdescription>
+<para>获取引擎字的最小值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>引擎字下界，恒为 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="171" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="171" bodyend="173"/>
+        <referencedby refid="classneforce_1_1random__engine_1a93aeb4a818ac228006cd2f68222edc7d" compoundref="engine_8hpp" startline="276" endline="281">neforce::random_engine&lt; Derived &gt;::next_float</referencedby>
+        <referencedby refid="classneforce_1_1random__engine_1a2c7f899c4eaa5b64a4e6f52e6b1d8586" compoundref="engine_8hpp" startline="220" endline="225">neforce::random_engine&lt; Derived &gt;::next_int</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__engine_1a9f466a830a07fdcef93da8a795a765fa" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>decltype(auto)</type>
+        <definition>static constexpr decltype(auto) neforce::random_engine&lt; Derived &gt;::max</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>max</name>
+        <qualifiedname>neforce::random_engine::max</qualifiedname>
+        <briefdescription>
+<para>获取引擎字的最大值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>引擎字上界 2^word_bits() - 1 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="179" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="179" bodyend="183"/>
+        <referencedby refid="classneforce_1_1random__engine_1afd5c9ecf486e1c704437c348ef4b5a2d" compoundref="engine_8hpp" startline="290" endline="292">neforce::random_engine&lt; Derived &gt;::next_float</referencedby>
+        <referencedby refid="classneforce_1_1random__engine_1a93aeb4a818ac228006cd2f68222edc7d" compoundref="engine_8hpp" startline="276" endline="281">neforce::random_engine&lt; Derived &gt;::next_float</referencedby>
+        <referencedby refid="classneforce_1_1random__engine_1ac579c504b1e609d3533bc955b1f85d9f" compoundref="engine_8hpp" startline="202" endline="210">neforce::random_engine&lt; Derived &gt;::next_int</referencedby>
+        <referencedby refid="classneforce_1_1random__engine_1a2c7f899c4eaa5b64a4e6f52e6b1d8586" compoundref="engine_8hpp" startline="220" endline="225">neforce::random_engine&lt; Derived &gt;::next_int</referencedby>
+        <referencedby refid="classneforce_1_1random__engine_1afae9bd4c55f0bd0eadb358c740216d49" compoundref="engine_8hpp" startline="243" endline="248">neforce::random_engine&lt; Derived &gt;::next_uint64</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1random__engine_1ae951df7a8dac8c8d3d4f05fb393969ea" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>Derived *</type>
+        <definition>Derived * neforce::random_engine&lt; Derived &gt;::derive</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>derive</name>
+        <qualifiedname>neforce::random_engine::derive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="298" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="298" bodyend="298"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__engine_1ab3fbc83de77b6ef02235fa469efac17a" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::random_engine&lt; Derived &gt;::next_raw</definition>
+        <argsstring>(const size_t count) noexcept</argsstring>
+        <name>next_raw</name>
+        <qualifiedname>neforce::random_engine::next_raw</qualifiedname>
+        <param>
+          <type>const size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="300" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="300" bodyend="304"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>随机数引擎公共基类 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>为随机数引擎提供符合 UniformRandomBitGenerator 的基础接口以及本库统一的取值接口， 派生引擎可以直接配合分布函数使用。</para>
+<para>派生类只需实现原始随机数产生与字宽描述：<itemizedlist>
+<listitem><para>result_type：引擎字类型，必须为无符号整型；</para>
+</listitem><listitem><para>static constexpr size_t word_bits() noexcept：单次输出的均匀随机位数；</para>
+</listitem><listitem><para>result_type generate_word() noexcept：产生 [0, 2^word_bits) 上均匀分布的字。</para>
+</listitem></itemizedlist>
+</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Derived</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>派生引擎类型</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>派生类需声明 template &lt;typename&gt; friend class <ref refid="classneforce_1_1random__engine" kindref="compound">random_engine</ref> 授予本基类访问权限。 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="159" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="159" bodyend="305"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1random__engine_1aeb1ba10c64c55de82e20ab6b6bd2e409" prot="private" virt="non-virtual"><scope>neforce::random_engine</scope><name>available_</name></member>
+      <member refid="classneforce_1_1random__engine_1a28c4bc0b0ec552afc64f9bb9757bec13" prot="private" virt="non-virtual"><scope>neforce::random_engine</scope><name>buffer_</name></member>
+      <member refid="classneforce_1_1random__engine_1ae951df7a8dac8c8d3d4f05fb393969ea" prot="private" virt="non-virtual"><scope>neforce::random_engine</scope><name>derive</name></member>
+      <member refid="classneforce_1_1random__engine_1acda16235d5e0feb9be9d092329cc9dcc" prot="public" virt="non-virtual"><scope>neforce::random_engine</scope><name>discard</name></member>
+      <member refid="classneforce_1_1random__engine_1a9f466a830a07fdcef93da8a795a765fa" prot="public" virt="non-virtual"><scope>neforce::random_engine</scope><name>max</name></member>
+      <member refid="classneforce_1_1random__engine_1aa56b5be446f85ddc5767168d6d2e7e7a" prot="public" virt="non-virtual"><scope>neforce::random_engine</scope><name>min</name></member>
+      <member refid="classneforce_1_1random__engine_1a4862ef33e2e41fa6953b97bd487b9377" prot="public" virt="non-virtual"><scope>neforce::random_engine</scope><name>next_float</name></member>
+      <member refid="classneforce_1_1random__engine_1a93aeb4a818ac228006cd2f68222edc7d" prot="public" virt="non-virtual"><scope>neforce::random_engine</scope><name>next_float</name></member>
+      <member refid="classneforce_1_1random__engine_1afd5c9ecf486e1c704437c348ef4b5a2d" prot="public" virt="non-virtual"><scope>neforce::random_engine</scope><name>next_float</name></member>
+      <member refid="classneforce_1_1random__engine_1ac579c504b1e609d3533bc955b1f85d9f" prot="public" virt="non-virtual"><scope>neforce::random_engine</scope><name>next_int</name></member>
+      <member refid="classneforce_1_1random__engine_1a2c7f899c4eaa5b64a4e6f52e6b1d8586" prot="public" virt="non-virtual"><scope>neforce::random_engine</scope><name>next_int</name></member>
+      <member refid="classneforce_1_1random__engine_1a86153bbd920601ab8ed5d48452a5b2b1" prot="public" virt="non-virtual"><scope>neforce::random_engine</scope><name>next_int</name></member>
+      <member refid="classneforce_1_1random__engine_1ab3fbc83de77b6ef02235fa469efac17a" prot="private" virt="non-virtual"><scope>neforce::random_engine</scope><name>next_raw</name></member>
+      <member refid="classneforce_1_1random__engine_1afae9bd4c55f0bd0eadb358c740216d49" prot="public" virt="non-virtual"><scope>neforce::random_engine</scope><name>next_uint64</name></member>
+      <member refid="classneforce_1_1random__engine_1a5f87718ae5ae5f1c46838d2439d5f05c" prot="public" virt="non-virtual"><scope>neforce::random_engine</scope><name>next_uint64</name></member>
+      <member refid="classneforce_1_1random__engine_1ad0970a0490a33eb958e5169476a19a32" prot="public" virt="non-virtual"><scope>neforce::random_engine</scope><name>operator()</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

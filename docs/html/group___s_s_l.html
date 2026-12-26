@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: SSL/TLS</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___s_s_l.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___s_s_l.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,7 +114,7 @@ $(function(){initNavTree('group___s_s_l.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>SSL/TLS相关组件  
+<p>SSL/TLS 相关组件  
 <a href="#details">更多...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
@@ -101,29 +122,132 @@ $(function(){initNavTree('group___s_s_l.html','',''); });
 <tr class="memitem:neforce_3A_3Asni_5Fmanager" id="r_neforce_3A_3Asni_5Fmanager"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1sni__manager.html">neforce::sni_manager</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SNI (Server Name Indication) 证书管理器  <a href="classneforce_1_1sni__manager.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Assl_5Facceptor" id="r_neforce_3A_3Assl_5Facceptor"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ssl__acceptor.html">neforce::ssl_acceptor</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS服务器Acceptor类  <a href="classneforce_1_1ssl__acceptor.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS 服务器 Acceptor  <a href="classneforce_1_1ssl__acceptor.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Assl_5Fcontext" id="r_neforce_3A_3Assl_5Fcontext"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ssl__context.html">neforce::ssl_context</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS上下文管理类  <a href="classneforce_1_1ssl__context.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS 上下文管理类  <a href="classneforce_1_1ssl__context.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Assl_5Fsocket" id="r_neforce_3A_3Assl_5Fsocket"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ssl__socket.html">neforce::ssl_socket</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS安全Socket类  <a href="classneforce_1_1ssl__socket.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS 安全 Socket 类  <a href="classneforce_1_1ssl__socket.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Assl_5Fstream" id="r_neforce_3A_3Assl_5Fstream"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ssl__stream.html">neforce::ssl_stream</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS流封装类  <a href="classneforce_1_1ssl__stream.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS 流封装类  <a href="classneforce_1_1ssl__stream.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atls_5Fsession" id="r_neforce_3A_3Atls_5Fsession"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tls__session.html">neforce::tls_session</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">不可变 TLS 会话  <a href="classneforce_1_1tls__session.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atls_5Fcipher_5Ftraits" id="r_neforce_3A_3Atls_5Fcipher_5Ftraits"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1tls__cipher__traits.html">neforce::tls_cipher_traits</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">密码套件参数  <a href="structneforce_1_1tls__cipher__traits.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Assl_5Fclient" id="r_neforce_3A_3Assl_5Fclient"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ssl__client.html">neforce::ssl_client</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS客户端类  <a href="classneforce_1_1ssl__client.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS 客户端类  <a href="classneforce_1_1ssl__client.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Assl_5Fserver" id="r_neforce_3A_3Assl_5Fserver"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ssl__server.html">neforce::ssl_server</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS服务器类  <a href="classneforce_1_1ssl__server.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS 服务器类  <a href="classneforce_1_1ssl__server.html#details">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
-<tr class="memitem:ga8cd1056eb4f34705dee4f99bbaf1374a" id="r_ga8cd1056eb4f34705dee4f99bbaf1374a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga8cd1056eb4f34705dee4f99bbaf1374a">neforce::ssl_method</a> { <a class="el" href="#gga8cd1056eb4f34705dee4f99bbaf1374aa14d312999c21d820b35f5990c4304387">ssl_method::TLS_SERVER</a>
-, <a class="el" href="#gga8cd1056eb4f34705dee4f99bbaf1374aae30c722b632bcb61025edd98637bb510">ssl_method::TLS_CLIENT</a>
-, <a class="el" href="#gga8cd1056eb4f34705dee4f99bbaf1374aae63bbbfff9c05482d04d15b9734b6426">ssl_method::TLS_SERVER_DTLS</a>
-, <a class="el" href="#gga8cd1056eb4f34705dee4f99bbaf1374aa20661d21cf4a40f3d04fac7ca9b4ca3b">ssl_method::TLS_CLIENT_DTLS</a>
+<tr class="memitem:ga56b911252c88bddc985b9f41d3e78c52" id="r_ga56b911252c88bddc985b9f41d3e78c52"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga56b911252c88bddc985b9f41d3e78c52">neforce::ssl_verify</a> : byte_t { <br />
+&#160;&#160;<a class="el" href="#gga56b911252c88bddc985b9f41d3e78c52a334c4a4c42fdb79d7ebc3e73b517e6f8">ssl_verify::none</a>
+, <a class="el" href="#gga56b911252c88bddc985b9f41d3e78c52af8fe68b4c4cba197efa9c8bbd45f144e">ssl_verify::peer</a>
+, <a class="el" href="#gga56b911252c88bddc985b9f41d3e78c52a8ca53f9e68a523250269bce6770d09e4">ssl_verify::fail_if_no_peer_cert</a>
+, <a class="el" href="#gga56b911252c88bddc985b9f41d3e78c52a4db21c84ad90c8ddf052f587c47a5fe7">ssl_verify::client_once</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga56b911252c88bddc985b9f41d3e78c52ad4a4d2a22ea7c5e81d7772f3f44700e0">ssl_verify::post_handshake</a>
+<br />
  }</td></tr>
-<tr class="memdesc:ga8cd1056eb4f34705dee4f99bbaf1374a"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS方法类型  <a href="#ga8cd1056eb4f34705dee4f99bbaf1374a">更多...</a><br /></td></tr>
+<tr class="memdesc:ga56b911252c88bddc985b9f41d3e78c52"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS 对等方证书验证标志  <a href="#ga56b911252c88bddc985b9f41d3e78c52">更多...</a><br /></td></tr>
+<tr class="memitem:ga09f8842df04b46fe26e269daaecd8878" id="r_ga09f8842df04b46fe26e269daaecd8878"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga09f8842df04b46fe26e269daaecd8878">neforce::ssl_option</a> : uint64_t { <br />
+ }</td></tr>
+<tr class="memdesc:ga09f8842df04b46fe26e269daaecd8878"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS 选项  <a href="#ga09f8842df04b46fe26e269daaecd8878">更多...</a><br /></td></tr>
+<tr class="memitem:ga8cd1056eb4f34705dee4f99bbaf1374a" id="r_ga8cd1056eb4f34705dee4f99bbaf1374a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga8cd1056eb4f34705dee4f99bbaf1374a">neforce::ssl_method</a> { <a class="el" href="#gga8cd1056eb4f34705dee4f99bbaf1374aa47327ed7f3a4f5ec15592630195f9493">ssl_method::tls_server</a>
+, <a class="el" href="#gga8cd1056eb4f34705dee4f99bbaf1374aa745d7d2908cf1250df44ff3c641fba41">ssl_method::tls_client</a>
+, <a class="el" href="#gga8cd1056eb4f34705dee4f99bbaf1374aa4ae7de752974fe06743860ebee9330cb">ssl_method::dtls_server</a>
+, <a class="el" href="#gga8cd1056eb4f34705dee4f99bbaf1374aae2b6ac79db386b989cf998ec02bda9f0">ssl_method::dtls_client</a>
+ }</td></tr>
+<tr class="memdesc:ga8cd1056eb4f34705dee4f99bbaf1374a"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS 方法类型  <a href="#ga8cd1056eb4f34705dee4f99bbaf1374a">更多...</a><br /></td></tr>
+<tr class="memitem:ga18504448b938337cdb1caf83650bca2c" id="r_ga18504448b938337cdb1caf83650bca2c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga18504448b938337cdb1caf83650bca2c">neforce::tls_version</a> : uint16_t { <a class="el" href="#gga18504448b938337cdb1caf83650bca2ca19640bc085d73d380771b141df331ae6">tls_version::tls_1_2</a>
+, <a class="el" href="#gga18504448b938337cdb1caf83650bca2ca87cd21d060bf206574ffc329085fa024">tls_version::tls_1_3</a>
+ }</td></tr>
+<tr class="memdesc:ga18504448b938337cdb1caf83650bca2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">TLS 协议版本  <a href="#ga18504448b938337cdb1caf83650bca2c">更多...</a><br /></td></tr>
+<tr class="memitem:ga61e011777865e30a680328d3e967905f" id="r_ga61e011777865e30a680328d3e967905f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga61e011777865e30a680328d3e967905f">neforce::tls_content_type</a> : uint8_t { <a class="el" href="#gga61e011777865e30a680328d3e967905fa812f1c86e37703e27ffb71caf6e6b70a">tls_content_type::change_cipher_spec</a>
+, <a class="el" href="#gga61e011777865e30a680328d3e967905fa7ed21143076d0cca420653d4345baa2f">tls_content_type::alert</a>
+, <a class="el" href="#gga61e011777865e30a680328d3e967905fab62ddf5022a23734d4927324ba8eb3b8">tls_content_type::handshake</a>
+, <a class="el" href="#gga61e011777865e30a680328d3e967905facd1b523034d55d13f9cfa616413be65d">tls_content_type::application_data</a>
+ }</td></tr>
+<tr class="memdesc:ga61e011777865e30a680328d3e967905f"><td class="mdescLeft">&#160;</td><td class="mdescRight">TLS 记录内容类型  <a href="#ga61e011777865e30a680328d3e967905f">更多...</a><br /></td></tr>
+<tr class="memitem:ga4b0a0da484b9bb1a9dd81fe0b0e9e73e" id="r_ga4b0a0da484b9bb1a9dd81fe0b0e9e73e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga4b0a0da484b9bb1a9dd81fe0b0e9e73e">neforce::tls_alert</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73eabb45c1d67899800b7fe8bf6015af0dd6">tls_alert::close_notify</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea597cfdb46675641f694b1f918760d432">tls_alert::unexpected_message</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea8fd1a30f4f67f92962d89771ec9d47af">tls_alert::bad_record_mac</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea2695b59c259f00730dc5b5d42ac2139c">tls_alert::record_overflow</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea79db796776246d2c3aaca8b375e662c4">tls_alert::handshake_failure</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73eaa122ea521767a141ab57b4d536bd096b">tls_alert::bad_certificate</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea084c8817a9b9ab2352e586500d1f7245">tls_alert::unsupported_certificate</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea44c5173a1906b8b485789734bc90c1e6">tls_alert::certificate_revoked</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea8d63d2bcd5d2d335aafbac7d5d6853f2">tls_alert::certificate_expired</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea437e54abaf7dea032cb794297b54961d">tls_alert::certificate_unknown</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea0bb2e3cfaec11b1cd502d30d896c8b99">tls_alert::illegal_parameter</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73eadb7f455b40363afef20f7b4e52287086">tls_alert::unknown_ca</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73eab24a6ab23d67f96f6a159138102dbe62">tls_alert::access_denied</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea3cb045915778215e2fced65afb8434d7">tls_alert::decode_error</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73eae75cba472a2ac192de9a705aee85463e">tls_alert::decrypt_error</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73eaccc66c059398cf101d1811b511ebd46c">tls_alert::protocol_version</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73eaff61b23d42af3189c7e5770f6e9b865b">tls_alert::insufficient_security</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea3d9fd48f8a61d2ef1bcabffb3e2c2336">tls_alert::internal_error</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea354f8d71b075ed31531d544110ae3b1d">tls_alert::inappropriate_fallback</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73eab6897813c1365e38dca9a3a5bbac1074">tls_alert::user_canceled</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea5f24f36e3913a28db2f29d2a9dee4675">tls_alert::no_renegotiation</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73eac3adda9630b39fc3300eb2f1aa7209ed">tls_alert::missing_extension</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea415fd1cf3c6858f0f7e2bd8094e49047">tls_alert::unsupported_extension</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea62ee004ea07c4aca3dcce1b9f39a4ffc">tls_alert::unrecognized_name</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea49ac4ad6fa990e227f3d976b342b59b7">tls_alert::bad_certificate_status_response</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ead6c461e1ddf2a3c7f91f13ea7d37d9f0">tls_alert::unknown_psk_identity</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea61b36abfb2334b2d9435043a7dd32d79">tls_alert::certificate_required</a>
+, <a class="el" href="#gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea65444c751cbdb326fe7719d61e9ebcf6">tls_alert::no_application_protocol</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga4b0a0da484b9bb1a9dd81fe0b0e9e73e"><td class="mdescLeft">&#160;</td><td class="mdescRight">TLS 告警描述  <a href="#ga4b0a0da484b9bb1a9dd81fe0b0e9e73e">更多...</a><br /></td></tr>
+<tr class="memitem:ga12743234be1d144b0dc6f43589830546" id="r_ga12743234be1d144b0dc6f43589830546"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga12743234be1d144b0dc6f43589830546">neforce::tls_cipher_suite</a> : uint16_t { <br />
+&#160;&#160;<a class="el" href="#gga12743234be1d144b0dc6f43589830546a03df94bc6c8697224278c25ed4edda0d">tls_cipher_suite::tls_aes_128_gcm_sha256</a>
+, <a class="el" href="#gga12743234be1d144b0dc6f43589830546ade19f8aa821af4e86e5d55f9088b914a">tls_cipher_suite::tls_aes_256_gcm_sha384</a>
+, <a class="el" href="#gga12743234be1d144b0dc6f43589830546afbb5362561e92288f591b252191a3a8b">tls_cipher_suite::tls_chacha20_poly1305_sha256</a>
+, <a class="el" href="#gga12743234be1d144b0dc6f43589830546a11e119a390c60781e34a8d7498338218">tls_cipher_suite::tls_ecdhe_ecdsa_aes_128_gcm_sha256</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga12743234be1d144b0dc6f43589830546a3a83757152298e086b0f3ba9d5d071c1">tls_cipher_suite::tls_ecdhe_ecdsa_aes_256_gcm_sha384</a>
+, <a class="el" href="#gga12743234be1d144b0dc6f43589830546a3b64d56b9b1769dbed479580a4b87b44">tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256</a>
+, <a class="el" href="#gga12743234be1d144b0dc6f43589830546ac739696896f8ada4372128c882a8ec11">tls_cipher_suite::tls_ecdhe_rsa_aes_256_gcm_sha384</a>
+, <a class="el" href="#gga12743234be1d144b0dc6f43589830546a95db6d332d1a39f73bd180d912b69bc6">tls_cipher_suite::tls_ecdhe_rsa_chacha20_poly1305_sha256</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga12743234be1d144b0dc6f43589830546aff3d3ec1d24b0aebecaf0572f97a90fc">tls_cipher_suite::tls_ecdhe_ecdsa_chacha20_poly1305_sha256</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga12743234be1d144b0dc6f43589830546"><td class="mdescLeft">&#160;</td><td class="mdescRight">原生后端支持的密码套件  <a href="#ga12743234be1d144b0dc6f43589830546">更多...</a><br /></td></tr>
+<tr class="memitem:ga7c7167e2da176bb282837a6a14117b3c" id="r_ga7c7167e2da176bb282837a6a14117b3c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga7c7167e2da176bb282837a6a14117b3c">neforce::tls_key_exchange</a> : uint8_t { <a class="el" href="#gga7c7167e2da176bb282837a6a14117b3ca0bcfe6fbcc01cf948e7c3ca15ee2bbfb">tls_key_exchange::x25519</a>
+, <a class="el" href="#gga7c7167e2da176bb282837a6a14117b3caaff29b18b8d18cfa0f042dd70acc687a">tls_key_exchange::secp256r1</a>
+, <a class="el" href="#gga7c7167e2da176bb282837a6a14117b3ca4290385227e25096f17c82873966b2c4">tls_key_exchange::secp384r1</a>
+, <a class="el" href="#gga7c7167e2da176bb282837a6a14117b3cabb0cf2627e91b7a27c914a30e5964fa0">tls_key_exchange::secp521r1</a>
+ }</td></tr>
+<tr class="memdesc:ga7c7167e2da176bb282837a6a14117b3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">密钥交换组  <a href="#ga7c7167e2da176bb282837a6a14117b3c">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:gaebf04f5a759892f2c1c390aaba4d5202" id="r_gaebf04f5a759892f2c1c390aaba4d5202"><td class="memItemLeft"><a class="el" href="structneforce_1_1tls__cipher__traits.html">tls_cipher_traits</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaebf04f5a759892f2c1c390aaba4d5202">neforce::cipher_traits</a> (<a class="el" href="#ga12743234be1d144b0dc6f43589830546">tls_cipher_suite</a> suite) noexcept</td></tr>
+<tr class="memdesc:gaebf04f5a759892f2c1c390aaba4d5202"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取密码套件参数  <br /></td></tr>
+<tr class="memitem:gaa2c83c4f201b7e86ca067b59330c1018" id="r_gaa2c83c4f201b7e86ca067b59330c1018"><td class="memItemLeft"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaa2c83c4f201b7e86ca067b59330c1018">neforce::cipher_suite_name</a> (<a class="el" href="#ga12743234be1d144b0dc6f43589830546">tls_cipher_suite</a> suite) noexcept</td></tr>
+<tr class="memdesc:gaa2c83c4f201b7e86ca067b59330c1018"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取密码套件的 IANA 名称  <br /></td></tr>
+<tr class="memitem:ga2303c33031c42f5f8c4aacc6ad222e61" id="r_ga2303c33031c42f5f8c4aacc6ad222e61"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="#ga12743234be1d144b0dc6f43589830546">tls_cipher_suite</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga2303c33031c42f5f8c4aacc6ad222e61">neforce::cipher_suite_from_name</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> name)</td></tr>
+<tr class="memdesc:ga2303c33031c42f5f8c4aacc6ad222e61"><td class="mdescLeft">&#160;</td><td class="mdescRight">从名称解析密码套件  <br /></td></tr>
+<tr class="memitem:ga37289807eeb41fad7acac8796caf6458" id="r_ga37289807eeb41fad7acac8796caf6458"><td class="memItemLeft"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga37289807eeb41fad7acac8796caf6458">neforce::tls_version_name</a> (<a class="el" href="#ga18504448b938337cdb1caf83650bca2c">tls_version</a> version) noexcept</td></tr>
+<tr class="memdesc:ga37289807eeb41fad7acac8796caf6458"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取协议版本名称  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:ga059d198a7f0881a858d333a01f614832" id="r_ga059d198a7f0881a858d333a01f614832"><td class="memItemLeft"><a id="ga059d198a7f0881a858d333a01f614832" name="ga059d198a7f0881a858d333a01f614832"></a>
+constexpr <a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>&#160;</td><td class="memItemRight"><b>neforce::tls12_short_connection_session_lifetime_cap</b></td></tr>
+<tr class="memdesc:ga059d198a7f0881a858d333a01f614832"><td class="mdescLeft">&#160;</td><td class="mdescRight">TLS 1.2 短连接加速的会话寿命上限 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>SSL/TLS相关组件 </p>
+<div class="textblock"><p>SSL/TLS 相关组件 </p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">枚举类型说明</h2>
 <a id="ga8cd1056eb4f34705dee4f99bbaf1374a" name="ga8cd1056eb4f34705dee4f99bbaf1374a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga8cd1056eb4f34705dee4f99bbaf1374a">&#9670;&#160;</a></span>ssl_method</h2>
@@ -145,20 +269,485 @@ $(function(){initNavTree('group___s_s_l.html','',''); });
 </table>
 </div><div class="memdoc">
 
-<p>SSL/TLS方法类型 </p>
-<p>定义SSL上下文的角色和协议类型。 </p>
+<p>SSL/TLS 方法类型 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga8cd1056eb4f34705dee4f99bbaf1374aa14d312999c21d820b35f5990c4304387" name="gga8cd1056eb4f34705dee4f99bbaf1374aa14d312999c21d820b35f5990c4304387"></a>TLS_SERVER&#160;</td><td class="fielddoc"><p>TLS服务器端 </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga8cd1056eb4f34705dee4f99bbaf1374aa47327ed7f3a4f5ec15592630195f9493" name="gga8cd1056eb4f34705dee4f99bbaf1374aa47327ed7f3a4f5ec15592630195f9493"></a>tls_server&#160;</td><td class="fielddoc"><p>TLS 服务器端 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga8cd1056eb4f34705dee4f99bbaf1374aae30c722b632bcb61025edd98637bb510" name="gga8cd1056eb4f34705dee4f99bbaf1374aae30c722b632bcb61025edd98637bb510"></a>TLS_CLIENT&#160;</td><td class="fielddoc"><p>TLS客户端端 </p>
+<tr><td class="fieldname"><a id="gga8cd1056eb4f34705dee4f99bbaf1374aa745d7d2908cf1250df44ff3c641fba41" name="gga8cd1056eb4f34705dee4f99bbaf1374aa745d7d2908cf1250df44ff3c641fba41"></a>tls_client&#160;</td><td class="fielddoc"><p>TLS 客户端端 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga8cd1056eb4f34705dee4f99bbaf1374aae63bbbfff9c05482d04d15b9734b6426" name="gga8cd1056eb4f34705dee4f99bbaf1374aae63bbbfff9c05482d04d15b9734b6426"></a>TLS_SERVER_DTLS&#160;</td><td class="fielddoc"><p>DTLS服务器端（数据报TLS） </p>
+<tr><td class="fieldname"><a id="gga8cd1056eb4f34705dee4f99bbaf1374aa4ae7de752974fe06743860ebee9330cb" name="gga8cd1056eb4f34705dee4f99bbaf1374aa4ae7de752974fe06743860ebee9330cb"></a>dtls_server&#160;</td><td class="fielddoc"><p>DTLS 服务器端 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga8cd1056eb4f34705dee4f99bbaf1374aa20661d21cf4a40f3d04fac7ca9b4ca3b" name="gga8cd1056eb4f34705dee4f99bbaf1374aa20661d21cf4a40f3d04fac7ca9b4ca3b"></a>TLS_CLIENT_DTLS&#160;</td><td class="fielddoc"><p>DTLS客户端端（数据报TLS） </p>
+<tr><td class="fieldname"><a id="gga8cd1056eb4f34705dee4f99bbaf1374aae2b6ac79db386b989cf998ec02bda9f0" name="gga8cd1056eb4f34705dee4f99bbaf1374aae2b6ac79db386b989cf998ec02bda9f0"></a>dtls_client&#160;</td><td class="fielddoc"><p>DTLS 客户端端 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="ssl__context_8hpp_source.html">ssl_context.hpp</a> 第 <a class="el" href="ssl__context_8hpp_source.html#l00079">79</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga09f8842df04b46fe26e269daaecd8878" name="ga09f8842df04b46fe26e269daaecd8878"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga09f8842df04b46fe26e269daaecd8878">&#9670;&#160;</a></span>ssl_option</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga09f8842df04b46fe26e269daaecd8878">neforce::ssl_option</a> : <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>SSL/TLS 选项 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga09f8842df04b46fe26e269daaecd8878a2c7d1992c1b1fe093b0b263b408e90fb" name="gga09f8842df04b46fe26e269daaecd8878a2c7d1992c1b1fe093b0b263b408e90fb"></a>NO_SSLv2&#160;</td><td class="fielddoc"><p>禁用 SSLv2 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga09f8842df04b46fe26e269daaecd8878aa82422b876e38676e41f8ece6264485d" name="gga09f8842df04b46fe26e269daaecd8878aa82422b876e38676e41f8ece6264485d"></a>NO_SSLv3&#160;</td><td class="fielddoc"><p>禁用 SSLv3 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga09f8842df04b46fe26e269daaecd8878a58dd9b6c14a51b12b4bb112d492a763f" name="gga09f8842df04b46fe26e269daaecd8878a58dd9b6c14a51b12b4bb112d492a763f"></a>NO_TLSv1&#160;</td><td class="fielddoc"><p>禁用 TLSv1.0 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga09f8842df04b46fe26e269daaecd8878a3803e38f7e40972ca11e5c2a85e44f6f" name="gga09f8842df04b46fe26e269daaecd8878a3803e38f7e40972ca11e5c2a85e44f6f"></a>NO_TLSv1_1&#160;</td><td class="fielddoc"><p>禁用 TLSv1.1 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga09f8842df04b46fe26e269daaecd8878ab2e9ef9f897f365586a91566ba2e7fa8" name="gga09f8842df04b46fe26e269daaecd8878ab2e9ef9f897f365586a91566ba2e7fa8"></a>NO_TLSv1_2&#160;</td><td class="fielddoc"><p>禁用 TLSv1.2 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga09f8842df04b46fe26e269daaecd8878aa0b8b67400e385ed93247f0b42085cdb" name="gga09f8842df04b46fe26e269daaecd8878aa0b8b67400e385ed93247f0b42085cdb"></a>NO_TLSv1_3&#160;</td><td class="fielddoc"><p>禁用 TLSv1.3 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="ssl__context_8hpp_source.html">ssl_context.hpp</a> 第 <a class="el" href="ssl__context_8hpp_source.html#l00053">53</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga56b911252c88bddc985b9f41d3e78c52" name="ga56b911252c88bddc985b9f41d3e78c52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga56b911252c88bddc985b9f41d3e78c52">&#9670;&#160;</a></span>ssl_verify</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga56b911252c88bddc985b9f41d3e78c52">neforce::ssl_verify</a> : <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>SSL/TLS 对等方证书验证标志 </p>
+<dl class="section note"><dt>注解</dt><dd>post_handshake 未实现 </dd></dl>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga56b911252c88bddc985b9f41d3e78c52a334c4a4c42fdb79d7ebc3e73b517e6f8" name="gga56b911252c88bddc985b9f41d3e78c52a334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>不验证对等方证书 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga56b911252c88bddc985b9f41d3e78c52af8fe68b4c4cba197efa9c8bbd45f144e" name="gga56b911252c88bddc985b9f41d3e78c52af8fe68b4c4cba197efa9c8bbd45f144e"></a>peer&#160;</td><td class="fielddoc"><p>验证对等方证书 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga56b911252c88bddc985b9f41d3e78c52a8ca53f9e68a523250269bce6770d09e4" name="gga56b911252c88bddc985b9f41d3e78c52a8ca53f9e68a523250269bce6770d09e4"></a>fail_if_no_peer_cert&#160;</td><td class="fielddoc"><p>对等方无证书时失败 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga56b911252c88bddc985b9f41d3e78c52a4db21c84ad90c8ddf052f587c47a5fe7" name="gga56b911252c88bddc985b9f41d3e78c52a4db21c84ad90c8ddf052f587c47a5fe7"></a>client_once&#160;</td><td class="fielddoc"><p>客户端证书仅请求一次 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga56b911252c88bddc985b9f41d3e78c52ad4a4d2a22ea7c5e81d7772f3f44700e0" name="gga56b911252c88bddc985b9f41d3e78c52ad4a4d2a22ea7c5e81d7772f3f44700e0"></a>post_handshake&#160;</td><td class="fielddoc"><p>握手后验证 </p>
 </td></tr>
 </table>
 
 <p class="definition">在文件 <a class="el" href="ssl__context_8hpp_source.html">ssl_context.hpp</a> 第 <a class="el" href="ssl__context_8hpp_source.html#l00030">30</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga4b0a0da484b9bb1a9dd81fe0b0e9e73e" name="ga4b0a0da484b9bb1a9dd81fe0b0e9e73e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4b0a0da484b9bb1a9dd81fe0b0e9e73e">&#9670;&#160;</a></span>tls_alert</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga4b0a0da484b9bb1a9dd81fe0b0e9e73e">neforce::tls_alert</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>TLS 告警描述 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eabb45c1d67899800b7fe8bf6015af0dd6" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eabb45c1d67899800b7fe8bf6015af0dd6"></a>close_notify&#160;</td><td class="fielddoc"><p>正常关闭 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea597cfdb46675641f694b1f918760d432" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea597cfdb46675641f694b1f918760d432"></a>unexpected_message&#160;</td><td class="fielddoc"><p>意外的消息 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea8fd1a30f4f67f92962d89771ec9d47af" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea8fd1a30f4f67f92962d89771ec9d47af"></a>bad_record_mac&#160;</td><td class="fielddoc"><p>记录认证失败 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea2695b59c259f00730dc5b5d42ac2139c" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea2695b59c259f00730dc5b5d42ac2139c"></a>record_overflow&#160;</td><td class="fielddoc"><p>记录超长 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea79db796776246d2c3aaca8b375e662c4" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea79db796776246d2c3aaca8b375e662c4"></a>handshake_failure&#160;</td><td class="fielddoc"><p>握手失败 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eaa122ea521767a141ab57b4d536bd096b" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eaa122ea521767a141ab57b4d536bd096b"></a>bad_certificate&#160;</td><td class="fielddoc"><p>证书非法 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea084c8817a9b9ab2352e586500d1f7245" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea084c8817a9b9ab2352e586500d1f7245"></a>unsupported_certificate&#160;</td><td class="fielddoc"><p>不支持的证书 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea44c5173a1906b8b485789734bc90c1e6" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea44c5173a1906b8b485789734bc90c1e6"></a>certificate_revoked&#160;</td><td class="fielddoc"><p>证书已吊销 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea8d63d2bcd5d2d335aafbac7d5d6853f2" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea8d63d2bcd5d2d335aafbac7d5d6853f2"></a>certificate_expired&#160;</td><td class="fielddoc"><p>证书已过期 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea437e54abaf7dea032cb794297b54961d" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea437e54abaf7dea032cb794297b54961d"></a>certificate_unknown&#160;</td><td class="fielddoc"><p>未知证书错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea0bb2e3cfaec11b1cd502d30d896c8b99" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea0bb2e3cfaec11b1cd502d30d896c8b99"></a>illegal_parameter&#160;</td><td class="fielddoc"><p>非法参数 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eadb7f455b40363afef20f7b4e52287086" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eadb7f455b40363afef20f7b4e52287086"></a>unknown_ca&#160;</td><td class="fielddoc"><p>未知 CA </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eab24a6ab23d67f96f6a159138102dbe62" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eab24a6ab23d67f96f6a159138102dbe62"></a>access_denied&#160;</td><td class="fielddoc"><p>访问被拒绝 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea3cb045915778215e2fced65afb8434d7" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea3cb045915778215e2fced65afb8434d7"></a>decode_error&#160;</td><td class="fielddoc"><p>解码错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eae75cba472a2ac192de9a705aee85463e" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eae75cba472a2ac192de9a705aee85463e"></a>decrypt_error&#160;</td><td class="fielddoc"><p>解密错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eaccc66c059398cf101d1811b511ebd46c" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eaccc66c059398cf101d1811b511ebd46c"></a>protocol_version&#160;</td><td class="fielddoc"><p>协议版本不支持 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eaff61b23d42af3189c7e5770f6e9b865b" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eaff61b23d42af3189c7e5770f6e9b865b"></a>insufficient_security&#160;</td><td class="fielddoc"><p>安全性不足 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea3d9fd48f8a61d2ef1bcabffb3e2c2336" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea3d9fd48f8a61d2ef1bcabffb3e2c2336"></a>internal_error&#160;</td><td class="fielddoc"><p>内部错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea354f8d71b075ed31531d544110ae3b1d" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea354f8d71b075ed31531d544110ae3b1d"></a>inappropriate_fallback&#160;</td><td class="fielddoc"><p>不适当的降级 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eab6897813c1365e38dca9a3a5bbac1074" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eab6897813c1365e38dca9a3a5bbac1074"></a>user_canceled&#160;</td><td class="fielddoc"><p>用户取消 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea5f24f36e3913a28db2f29d2a9dee4675" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea5f24f36e3913a28db2f29d2a9dee4675"></a>no_renegotiation&#160;</td><td class="fielddoc"><p>不允许重协商 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eac3adda9630b39fc3300eb2f1aa7209ed" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73eac3adda9630b39fc3300eb2f1aa7209ed"></a>missing_extension&#160;</td><td class="fielddoc"><p>缺少扩展 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea415fd1cf3c6858f0f7e2bd8094e49047" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea415fd1cf3c6858f0f7e2bd8094e49047"></a>unsupported_extension&#160;</td><td class="fielddoc"><p>不支持的扩展 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea62ee004ea07c4aca3dcce1b9f39a4ffc" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea62ee004ea07c4aca3dcce1b9f39a4ffc"></a>unrecognized_name&#160;</td><td class="fielddoc"><p>无法识别的名称 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea49ac4ad6fa990e227f3d976b342b59b7" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea49ac4ad6fa990e227f3d976b342b59b7"></a>bad_certificate_status_response&#160;</td><td class="fielddoc"><p>证书状态响应非法 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ead6c461e1ddf2a3c7f91f13ea7d37d9f0" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ead6c461e1ddf2a3c7f91f13ea7d37d9f0"></a>unknown_psk_identity&#160;</td><td class="fielddoc"><p>未知 PSK 身份 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea61b36abfb2334b2d9435043a7dd32d79" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea61b36abfb2334b2d9435043a7dd32d79"></a>certificate_required&#160;</td><td class="fielddoc"><p>需要客户端证书 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea65444c751cbdb326fe7719d61e9ebcf6" name="gga4b0a0da484b9bb1a9dd81fe0b0e9e73ea65444c751cbdb326fe7719d61e9ebcf6"></a>no_application_protocol&#160;</td><td class="fielddoc"><p>无匹配的 ALPN 协议 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="tls__types_8hpp_source.html">tls_types.hpp</a> 第 <a class="el" href="tls__types_8hpp_source.html#l00042">42</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga12743234be1d144b0dc6f43589830546" name="ga12743234be1d144b0dc6f43589830546"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga12743234be1d144b0dc6f43589830546">&#9670;&#160;</a></span>tls_cipher_suite</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga12743234be1d144b0dc6f43589830546">neforce::tls_cipher_suite</a> : <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>原生后端支持的密码套件 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga12743234be1d144b0dc6f43589830546a03df94bc6c8697224278c25ed4edda0d" name="gga12743234be1d144b0dc6f43589830546a03df94bc6c8697224278c25ed4edda0d"></a>tls_aes_128_gcm_sha256&#160;</td><td class="fielddoc"><p>TLS 1.3 AES-128-GCM-SHA256 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga12743234be1d144b0dc6f43589830546ade19f8aa821af4e86e5d55f9088b914a" name="gga12743234be1d144b0dc6f43589830546ade19f8aa821af4e86e5d55f9088b914a"></a>tls_aes_256_gcm_sha384&#160;</td><td class="fielddoc"><p>TLS 1.3 AES-256-GCM-SHA384 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga12743234be1d144b0dc6f43589830546afbb5362561e92288f591b252191a3a8b" name="gga12743234be1d144b0dc6f43589830546afbb5362561e92288f591b252191a3a8b"></a>tls_chacha20_poly1305_sha256&#160;</td><td class="fielddoc"><p>TLS 1.3 ChaCha20-Poly1305-SHA256 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga12743234be1d144b0dc6f43589830546a11e119a390c60781e34a8d7498338218" name="gga12743234be1d144b0dc6f43589830546a11e119a390c60781e34a8d7498338218"></a>tls_ecdhe_ecdsa_aes_128_gcm_sha256&#160;</td><td class="fielddoc"><p>TLS 1.2 ECDHE-ECDSA-AES128-GCM-SHA256 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga12743234be1d144b0dc6f43589830546a3a83757152298e086b0f3ba9d5d071c1" name="gga12743234be1d144b0dc6f43589830546a3a83757152298e086b0f3ba9d5d071c1"></a>tls_ecdhe_ecdsa_aes_256_gcm_sha384&#160;</td><td class="fielddoc"><p>TLS 1.2 ECDHE-ECDSA-AES256-GCM-SHA384 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga12743234be1d144b0dc6f43589830546a3b64d56b9b1769dbed479580a4b87b44" name="gga12743234be1d144b0dc6f43589830546a3b64d56b9b1769dbed479580a4b87b44"></a>tls_ecdhe_rsa_aes_128_gcm_sha256&#160;</td><td class="fielddoc"><p>TLS 1.2 ECDHE-RSA-AES128-GCM-SHA256 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga12743234be1d144b0dc6f43589830546ac739696896f8ada4372128c882a8ec11" name="gga12743234be1d144b0dc6f43589830546ac739696896f8ada4372128c882a8ec11"></a>tls_ecdhe_rsa_aes_256_gcm_sha384&#160;</td><td class="fielddoc"><p>TLS 1.2 ECDHE-RSA-AES256-GCM-SHA384 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga12743234be1d144b0dc6f43589830546a95db6d332d1a39f73bd180d912b69bc6" name="gga12743234be1d144b0dc6f43589830546a95db6d332d1a39f73bd180d912b69bc6"></a>tls_ecdhe_rsa_chacha20_poly1305_sha256&#160;</td><td class="fielddoc"><p>TLS 1.2 ECDHE-RSA-CHACHA20-POLY1305 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga12743234be1d144b0dc6f43589830546aff3d3ec1d24b0aebecaf0572f97a90fc" name="gga12743234be1d144b0dc6f43589830546aff3d3ec1d24b0aebecaf0572f97a90fc"></a>tls_ecdhe_ecdsa_chacha20_poly1305_sha256&#160;</td><td class="fielddoc"><p>TLS 1.2 ECDHE-ECDSA-CHACHA20-POLY1305 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="tls__types_8hpp_source.html">tls_types.hpp</a> 第 <a class="el" href="tls__types_8hpp_source.html#l00077">77</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga61e011777865e30a680328d3e967905f" name="ga61e011777865e30a680328d3e967905f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga61e011777865e30a680328d3e967905f">&#9670;&#160;</a></span>tls_content_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga61e011777865e30a680328d3e967905f">neforce::tls_content_type</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>TLS 记录内容类型 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga61e011777865e30a680328d3e967905fa812f1c86e37703e27ffb71caf6e6b70a" name="gga61e011777865e30a680328d3e967905fa812f1c86e37703e27ffb71caf6e6b70a"></a>change_cipher_spec&#160;</td><td class="fielddoc"><p>变更密码规格 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga61e011777865e30a680328d3e967905fa7ed21143076d0cca420653d4345baa2f" name="gga61e011777865e30a680328d3e967905fa7ed21143076d0cca420653d4345baa2f"></a>alert&#160;</td><td class="fielddoc"><p>告警 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga61e011777865e30a680328d3e967905fab62ddf5022a23734d4927324ba8eb3b8" name="gga61e011777865e30a680328d3e967905fab62ddf5022a23734d4927324ba8eb3b8"></a>handshake&#160;</td><td class="fielddoc"><p>握手 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga61e011777865e30a680328d3e967905facd1b523034d55d13f9cfa616413be65d" name="gga61e011777865e30a680328d3e967905facd1b523034d55d13f9cfa616413be65d"></a>application_data&#160;</td><td class="fielddoc"><p>应用数据 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="tls__types_8hpp_source.html">tls_types.hpp</a> 第 <a class="el" href="tls__types_8hpp_source.html#l00031">31</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga7c7167e2da176bb282837a6a14117b3c" name="ga7c7167e2da176bb282837a6a14117b3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7c7167e2da176bb282837a6a14117b3c">&#9670;&#160;</a></span>tls_key_exchange</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga7c7167e2da176bb282837a6a14117b3c">neforce::tls_key_exchange</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>密钥交换组 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga7c7167e2da176bb282837a6a14117b3ca0bcfe6fbcc01cf948e7c3ca15ee2bbfb" name="gga7c7167e2da176bb282837a6a14117b3ca0bcfe6fbcc01cf948e7c3ca15ee2bbfb"></a>x25519&#160;</td><td class="fielddoc"><p>X25519 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7c7167e2da176bb282837a6a14117b3caaff29b18b8d18cfa0f042dd70acc687a" name="gga7c7167e2da176bb282837a6a14117b3caaff29b18b8d18cfa0f042dd70acc687a"></a>secp256r1&#160;</td><td class="fielddoc"><p>P-256 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7c7167e2da176bb282837a6a14117b3ca4290385227e25096f17c82873966b2c4" name="gga7c7167e2da176bb282837a6a14117b3ca4290385227e25096f17c82873966b2c4"></a>secp384r1&#160;</td><td class="fielddoc"><p>P-384 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7c7167e2da176bb282837a6a14117b3cabb0cf2627e91b7a27c914a30e5964fa0" name="gga7c7167e2da176bb282837a6a14117b3cabb0cf2627e91b7a27c914a30e5964fa0"></a>secp521r1&#160;</td><td class="fielddoc"><p>P-521 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="tls__types_8hpp_source.html">tls_types.hpp</a> 第 <a class="el" href="tls__types_8hpp_source.html#l00093">93</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga18504448b938337cdb1caf83650bca2c" name="ga18504448b938337cdb1caf83650bca2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga18504448b938337cdb1caf83650bca2c">&#9670;&#160;</a></span>tls_version</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga18504448b938337cdb1caf83650bca2c">neforce::tls_version</a> : <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>TLS 协议版本 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga18504448b938337cdb1caf83650bca2ca19640bc085d73d380771b141df331ae6" name="gga18504448b938337cdb1caf83650bca2ca19640bc085d73d380771b141df331ae6"></a>tls_1_2&#160;</td><td class="fielddoc"><p>TLS 1.2 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga18504448b938337cdb1caf83650bca2ca87cd21d060bf206574ffc329085fa024" name="gga18504448b938337cdb1caf83650bca2ca87cd21d060bf206574ffc329085fa024"></a>tls_1_3&#160;</td><td class="fielddoc"><p>TLS 1.3 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="tls__types_8hpp_source.html">tls_types.hpp</a> 第 <a class="el" href="tls__types_8hpp_source.html#l00022">22</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="ga2303c33031c42f5f8c4aacc6ad222e61" name="ga2303c33031c42f5f8c4aacc6ad222e61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2303c33031c42f5f8c4aacc6ad222e61">&#9670;&#160;</a></span>cipher_suite_from_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="#ga12743234be1d144b0dc6f43589830546">tls_cipher_suite</a> &gt; neforce::cipher_suite_from_name </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从名称解析密码套件 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>套件名称 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>解析成功返回套件，未知返回空 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga2303c33031c42f5f8c4aacc6ad222e61">cipher_suite_from_name()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga2303c33031c42f5f8c4aacc6ad222e61">cipher_suite_from_name()</a>.</p>
+
+</div>
+</div>
+<a id="gaa2c83c4f201b7e86ca067b59330c1018" name="gaa2c83c4f201b7e86ca067b59330c1018"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa2c83c4f201b7e86ca067b59330c1018">&#9670;&#160;</a></span>cipher_suite_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> neforce::cipher_suite_name </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ga12743234be1d144b0dc6f43589830546">tls_cipher_suite</a></td>          <td class="paramname"><span class="paramname"><em>suite</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取密码套件的 IANA 名称 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">suite</td><td>密码套件 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>套件名称，未知套件返回 "UNKNOWN" </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#gaa2c83c4f201b7e86ca067b59330c1018">cipher_suite_name()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#gaa2c83c4f201b7e86ca067b59330c1018">cipher_suite_name()</a>.</p>
+
+</div>
+</div>
+<a id="gaebf04f5a759892f2c1c390aaba4d5202" name="gaebf04f5a759892f2c1c390aaba4d5202"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaebf04f5a759892f2c1c390aaba4d5202">&#9670;&#160;</a></span>cipher_traits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1tls__cipher__traits.html">tls_cipher_traits</a> neforce::cipher_traits </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ga12743234be1d144b0dc6f43589830546">tls_cipher_suite</a></td>          <td class="paramname"><span class="paramname"><em>suite</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取密码套件参数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">suite</td><td>密码套件 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>套件参数，未知套件返回零长度参数 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#gaebf04f5a759892f2c1c390aaba4d5202">cipher_traits()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#gaebf04f5a759892f2c1c390aaba4d5202">cipher_traits()</a>.</p>
+
+</div>
+</div>
+<a id="ga37289807eeb41fad7acac8796caf6458" name="ga37289807eeb41fad7acac8796caf6458"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga37289807eeb41fad7acac8796caf6458">&#9670;&#160;</a></span>tls_version_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> neforce::tls_version_name </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ga18504448b938337cdb1caf83650bca2c">tls_version</a></td>          <td class="paramname"><span class="paramname"><em>version</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取协议版本名称 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">version</td><td>协议版本 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>形如 "TLSv1.3" 的名称，未知版本返回 "UNKNOWN" </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga37289807eeb41fad7acac8796caf6458">tls_version_name()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga37289807eeb41fad7acac8796caf6458">tls_version_name()</a>.</p>
 
 </div>
 </div>
@@ -175,7 +764,7 @@ $(function(){initNavTree('group___s_s_l.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

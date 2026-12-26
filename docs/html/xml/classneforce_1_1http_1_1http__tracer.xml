@@ -1,0 +1,241 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http__tracer" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::http_tracer</compoundname>
+    <includes refid="http__metrics_8hpp" local="no">http_metrics.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__tracer_1a145d854976d9a69b5e673218519f8442" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::http::http_tracer::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>neforce::http::http_tracer::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="261" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" bodystart="261" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__tracer_1a8bdd9299795ac156774dc61ed50b4c5c" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1http__span__exporter" kindref="compound">http_span_exporter</ref> &gt;</type>
+        <definition>shared_ptr&lt;http_span_exporter&gt; neforce::http::http_tracer::exporter_</definition>
+        <argsstring></argsstring>
+        <name>exporter_</name>
+        <qualifiedname>neforce::http::http_tracer::exporter_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="262" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" bodystart="262" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__tracer_1a05b6ad1edd47d3cda6d42b17c5e7f3df" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double neforce::http::http_tracer::sampling_ratio_</definition>
+        <argsstring></argsstring>
+        <name>sampling_ratio_</name>
+        <qualifiedname>neforce::http::http_tracer::sampling_ratio_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="263" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" bodystart="263" bodyend="263"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__tracer_1a3b83c234888c36b8b675594ac9a80970" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>http_tracer &amp;</type>
+        <definition>static http_tracer &amp; neforce::http::http_tracer::instance</definition>
+        <argsstring>()</argsstring>
+        <name>instance</name>
+        <qualifiedname>neforce::http::http_tracer::instance</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="224" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__tracer_1a1f993d0bebd02d85ffae187ac67f2782" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::http::http_tracer::make_trace_id</definition>
+        <argsstring>()</argsstring>
+        <name>make_trace_id</name>
+        <qualifiedname>neforce::http::http_tracer::make_trace_id</qualifiedname>
+        <briefdescription>
+<para>生成新的 trace id </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>32 位小写十六进制 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="250" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__tracer_1a8adcd85e536a07b87f5dcc6faf8a3405" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::http::http_tracer::make_span_id</definition>
+        <argsstring>()</argsstring>
+        <name>make_span_id</name>
+        <qualifiedname>neforce::http::http_tracer::make_span_id</qualifiedname>
+        <briefdescription>
+<para>生成新的 span id </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>16 位小写十六进制 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="256" column="20"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__tracer_1af1ac00015091fe671e214df1fc1ca116" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_tracer::set_exporter</definition>
+        <argsstring>(shared_ptr&lt; http_span_exporter &gt; exporter)</argsstring>
+        <name>set_exporter</name>
+        <qualifiedname>neforce::http::http_tracer::set_exporter</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1http__span__exporter" kindref="compound">http_span_exporter</ref> &gt;</type>
+          <declname>exporter</declname>
+        </param>
+        <briefdescription>
+<para>设置导出器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>exporter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>导出器，空指针表示停止导出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="230" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__tracer_1a11f4d8c038f2c261ce6b481f0a3a4208" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_tracer::set_sampling_ratio</definition>
+        <argsstring>(double ratio) noexcept</argsstring>
+        <name>set_sampling_ratio</name>
+        <qualifiedname>neforce::http::http_tracer::set_sampling_ratio</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>ratio</declname>
+        </param>
+        <briefdescription>
+<para>设置采样率 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ratio</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>采样率，取值 [0, 1] </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="236" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__tracer_1a1a52fdb7c39c300ad54e5e775e7ea4b3" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>http_span</type>
+        <definition>http_span neforce::http::http_tracer::start_span</definition>
+        <argsstring>(string name, const http_trace_context *parent=nullptr)</argsstring>
+        <name>start_span</name>
+        <qualifiedname>neforce::http::http_tracer::start_span</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http__trace__context" kindref="compound">http_trace_context</ref> *</type>
+          <declname>parent</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>开始一个 span </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>span 名称 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>parent</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>父上下文，空表示新建 trace </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>span 对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="244" column="16"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__tracer_1a199ec2b406243de27c21b2de6050c084" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_tracer::http_tracer</definition>
+        <argsstring>()=default</argsstring>
+        <name>http_tracer</name>
+        <qualifiedname>neforce::http::http_tracer::http_tracer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="259" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>进程内 tracer </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="222" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" bodystart="222" bodyend="264"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http__tracer_1a8bdd9299795ac156774dc61ed50b4c5c" prot="private" virt="non-virtual"><scope>neforce::http::http_tracer</scope><name>exporter_</name></member>
+      <member refid="classneforce_1_1http_1_1http__tracer_1a199ec2b406243de27c21b2de6050c084" prot="private" virt="non-virtual"><scope>neforce::http::http_tracer</scope><name>http_tracer</name></member>
+      <member refid="classneforce_1_1http_1_1http__tracer_1a3b83c234888c36b8b675594ac9a80970" prot="public" virt="non-virtual"><scope>neforce::http::http_tracer</scope><name>instance</name></member>
+      <member refid="classneforce_1_1http_1_1http__tracer_1a8adcd85e536a07b87f5dcc6faf8a3405" prot="public" virt="non-virtual"><scope>neforce::http::http_tracer</scope><name>make_span_id</name></member>
+      <member refid="classneforce_1_1http_1_1http__tracer_1a1f993d0bebd02d85ffae187ac67f2782" prot="public" virt="non-virtual"><scope>neforce::http::http_tracer</scope><name>make_trace_id</name></member>
+      <member refid="classneforce_1_1http_1_1http__tracer_1a145d854976d9a69b5e673218519f8442" prot="private" virt="non-virtual"><scope>neforce::http::http_tracer</scope><name>mutex_</name></member>
+      <member refid="classneforce_1_1http_1_1http__tracer_1a05b6ad1edd47d3cda6d42b17c5e7f3df" prot="private" virt="non-virtual"><scope>neforce::http::http_tracer</scope><name>sampling_ratio_</name></member>
+      <member refid="classneforce_1_1http_1_1http__tracer_1af1ac00015091fe671e214df1fc1ca116" prot="public" virt="non-virtual"><scope>neforce::http::http_tracer</scope><name>set_exporter</name></member>
+      <member refid="classneforce_1_1http_1_1http__tracer_1a11f4d8c038f2c261ce6b481f0a3a4208" prot="public" virt="non-virtual"><scope>neforce::http::http_tracer</scope><name>set_sampling_ratio</name></member>
+      <member refid="classneforce_1_1http_1_1http__tracer_1a1a52fdb7c39c300ad54e5e775e7ea4b3" prot="public" virt="non-virtual"><scope>neforce::http::http_tracer</scope><name>start_span</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

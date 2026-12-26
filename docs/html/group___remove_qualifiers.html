@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 类型修饰移除</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___remove_qualifiers.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___remove_qualifiers.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -126,51 +147,51 @@ $(function(){initNavTree('group___remove_qualifiers.html','',''); });
 类型定义</h2></td></tr>
 <tr class="memitem:gadd1089c72d20cd28c493bf637f0bfc68" id="r_gadd1089c72d20cd28c493bf637f0bfc68"><td class="memTemplParams" colspan="2"><a id="gadd1089c72d20cd28c493bf637f0bfc68" name="gadd1089c72d20cd28c493bf637f0bfc68"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gadd1089c72d20cd28c493bf637f0bfc68 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_const_t</b> = typename <a class="el" href="structneforce_1_1remove__const.html">remove_const</a>&lt;T&gt;::type</td></tr>
+<tr class="memitem:gadd1089c72d20cd28c493bf637f0bfc68 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_const_t</b></td></tr>
 <tr class="memdesc:gadd1089c72d20cd28c493bf637f0bfc68"><td class="mdescLeft">&#160;</td><td class="mdescRight">remove_const的便捷别名 <br /></td></tr>
 <tr class="memitem:ga96e09ef56664e8a317f6f1bef5f555c2" id="r_ga96e09ef56664e8a317f6f1bef5f555c2"><td class="memTemplParams" colspan="2"><a id="ga96e09ef56664e8a317f6f1bef5f555c2" name="ga96e09ef56664e8a317f6f1bef5f555c2"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga96e09ef56664e8a317f6f1bef5f555c2 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_volatile_t</b> = typename <a class="el" href="structneforce_1_1remove__volatile.html">remove_volatile</a>&lt;T&gt;::type</td></tr>
+<tr class="memitem:ga96e09ef56664e8a317f6f1bef5f555c2 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_volatile_t</b></td></tr>
 <tr class="memdesc:ga96e09ef56664e8a317f6f1bef5f555c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">remove_volatile的便捷别名 <br /></td></tr>
 <tr class="memitem:gae1cc8683a631b48e3c17e0740c4463b1" id="r_gae1cc8683a631b48e3c17e0740c4463b1"><td class="memTemplParams" colspan="2"><a id="gae1cc8683a631b48e3c17e0740c4463b1" name="gae1cc8683a631b48e3c17e0740c4463b1"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gae1cc8683a631b48e3c17e0740c4463b1 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_cv_t</b> = typename <a class="el" href="structneforce_1_1remove__cv.html">remove_cv</a>&lt;T&gt;::type</td></tr>
+<tr class="memitem:gae1cc8683a631b48e3c17e0740c4463b1 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_cv_t</b></td></tr>
 <tr class="memdesc:gae1cc8683a631b48e3c17e0740c4463b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">remove_cv的便捷别名 <br /></td></tr>
 <tr class="memitem:ga62584d804c1434c396d0b2af4fbbde5b" id="r_ga62584d804c1434c396d0b2af4fbbde5b"><td class="memTemplParams" colspan="2">template&lt;typename From, typename To&gt; </td></tr>
-<tr class="memitem:ga62584d804c1434c396d0b2af4fbbde5b template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga62584d804c1434c396d0b2af4fbbde5b">neforce::copy_cv_t</a> = typename <a class="el" href="structneforce_1_1remove__cv.html">remove_cv</a>&lt;From&gt;::template bind_cv_t&lt;To&gt;</td></tr>
+<tr class="memitem:ga62584d804c1434c396d0b2af4fbbde5b template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga62584d804c1434c396d0b2af4fbbde5b">neforce::copy_cv_t</a></td></tr>
 <tr class="memdesc:ga62584d804c1434c396d0b2af4fbbde5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制cv限定符  <br /></td></tr>
 <tr class="memitem:gaf9f0052267f49df8928e207158f4c75c" id="r_gaf9f0052267f49df8928e207158f4c75c"><td class="memTemplParams" colspan="2"><a id="gaf9f0052267f49df8928e207158f4c75c" name="gaf9f0052267f49df8928e207158f4c75c"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gaf9f0052267f49df8928e207158f4c75c template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_reference_t</b> = typename <a class="el" href="structneforce_1_1remove__reference.html">remove_reference</a>&lt;T&gt;::type</td></tr>
+<tr class="memitem:gaf9f0052267f49df8928e207158f4c75c template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_reference_t</b></td></tr>
 <tr class="memdesc:gaf9f0052267f49df8928e207158f4c75c"><td class="mdescLeft">&#160;</td><td class="mdescRight">remove_reference的便捷别名 <br /></td></tr>
 <tr class="memitem:ga7471b7eaf00cc8a034b92126e32f8cb0" id="r_ga7471b7eaf00cc8a034b92126e32f8cb0"><td class="memTemplParams" colspan="2">template&lt;typename From, typename To&gt; </td></tr>
-<tr class="memitem:ga7471b7eaf00cc8a034b92126e32f8cb0 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga7471b7eaf00cc8a034b92126e32f8cb0">neforce::copy_ref_t</a> = typename <a class="el" href="structneforce_1_1remove__reference.html">remove_reference</a>&lt;From&gt;::template bind_ref_t&lt;To&gt;</td></tr>
+<tr class="memitem:ga7471b7eaf00cc8a034b92126e32f8cb0 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga7471b7eaf00cc8a034b92126e32f8cb0">neforce::copy_ref_t</a></td></tr>
 <tr class="memdesc:ga7471b7eaf00cc8a034b92126e32f8cb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制引用限定符  <br /></td></tr>
 <tr class="memitem:ga646d6a05734e20fe7cb8c8cefcc60b5e" id="r_ga646d6a05734e20fe7cb8c8cefcc60b5e"><td class="memTemplParams" colspan="2">template&lt;typename From, typename To&gt; </td></tr>
-<tr class="memitem:ga646d6a05734e20fe7cb8c8cefcc60b5e template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga646d6a05734e20fe7cb8c8cefcc60b5e">neforce::copy_cvref_t</a> = <a class="el" href="#ga7471b7eaf00cc8a034b92126e32f8cb0">copy_ref_t</a>&lt;From, <a class="el" href="#ga62584d804c1434c396d0b2af4fbbde5b">copy_cv_t</a>&lt;From, To&gt;&gt;</td></tr>
+<tr class="memitem:ga646d6a05734e20fe7cb8c8cefcc60b5e template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga646d6a05734e20fe7cb8c8cefcc60b5e">neforce::copy_cvref_t</a></td></tr>
 <tr class="memdesc:ga646d6a05734e20fe7cb8c8cefcc60b5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">同时复制cv和引用限定符  <br /></td></tr>
 <tr class="memitem:ga878454a8799ed6276098016ab4bd5975" id="r_ga878454a8799ed6276098016ab4bd5975"><td class="memTemplParams" colspan="2"><a id="ga878454a8799ed6276098016ab4bd5975" name="ga878454a8799ed6276098016ab4bd5975"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga878454a8799ed6276098016ab4bd5975 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_cvref_t</b> = typename <a class="el" href="structneforce_1_1remove__cvref.html">remove_cvref</a>&lt;T&gt;::type</td></tr>
+<tr class="memitem:ga878454a8799ed6276098016ab4bd5975 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_cvref_t</b></td></tr>
 <tr class="memdesc:ga878454a8799ed6276098016ab4bd5975"><td class="mdescLeft">&#160;</td><td class="mdescRight">remove_cvref的便捷别名 <br /></td></tr>
 <tr class="memitem:ga39df486abebb7c09a253eb540d03f436" id="r_ga39df486abebb7c09a253eb540d03f436"><td class="memTemplParams" colspan="2"><a id="ga39df486abebb7c09a253eb540d03f436" name="ga39df486abebb7c09a253eb540d03f436"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga39df486abebb7c09a253eb540d03f436 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_extent_t</b> = typename <a class="el" href="structneforce_1_1remove__extent.html">remove_extent</a>&lt;T&gt;::type</td></tr>
+<tr class="memitem:ga39df486abebb7c09a253eb540d03f436 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_extent_t</b></td></tr>
 <tr class="memdesc:ga39df486abebb7c09a253eb540d03f436"><td class="mdescLeft">&#160;</td><td class="mdescRight">remove_extent的便捷别名 <br /></td></tr>
 <tr class="memitem:ga9d7c7645dd6636ccaadc98f6f0bf7640" id="r_ga9d7c7645dd6636ccaadc98f6f0bf7640"><td class="memTemplParams" colspan="2"><a id="ga9d7c7645dd6636ccaadc98f6f0bf7640" name="ga9d7c7645dd6636ccaadc98f6f0bf7640"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga9d7c7645dd6636ccaadc98f6f0bf7640 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_all_extents_t</b> = typename <a class="el" href="structneforce_1_1remove__all__extents.html">remove_all_extents</a>&lt;T&gt;::type</td></tr>
+<tr class="memitem:ga9d7c7645dd6636ccaadc98f6f0bf7640 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_all_extents_t</b></td></tr>
 <tr class="memdesc:ga9d7c7645dd6636ccaadc98f6f0bf7640"><td class="mdescLeft">&#160;</td><td class="mdescRight">remove_all_extents的便捷别名 <br /></td></tr>
 <tr class="memitem:ga6e51818d0daad3df5883f3719e42e7cb" id="r_ga6e51818d0daad3df5883f3719e42e7cb"><td class="memTemplParams" colspan="2"><a id="ga6e51818d0daad3df5883f3719e42e7cb" name="ga6e51818d0daad3df5883f3719e42e7cb"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga6e51818d0daad3df5883f3719e42e7cb template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_pointer_t</b> = typename <a class="el" href="structneforce_1_1remove__pointer.html">remove_pointer</a>&lt;T&gt;::type</td></tr>
+<tr class="memitem:ga6e51818d0daad3df5883f3719e42e7cb template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_pointer_t</b></td></tr>
 <tr class="memdesc:ga6e51818d0daad3df5883f3719e42e7cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">remove_pointer的便捷别名 <br /></td></tr>
 <tr class="memitem:ga906744f40c50e4537d04ce52a53cdd0e" id="r_ga906744f40c50e4537d04ce52a53cdd0e"><td class="memTemplParams" colspan="2">template&lt;typename From, typename To&gt; </td></tr>
-<tr class="memitem:ga906744f40c50e4537d04ce52a53cdd0e template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga906744f40c50e4537d04ce52a53cdd0e">neforce::copy_pointer_t</a> = typename <a class="el" href="structneforce_1_1remove__pointer.html">remove_pointer</a>&lt;From&gt;::template bind_pointer_t&lt;To&gt;</td></tr>
+<tr class="memitem:ga906744f40c50e4537d04ce52a53cdd0e template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga906744f40c50e4537d04ce52a53cdd0e">neforce::copy_pointer_t</a></td></tr>
 <tr class="memdesc:ga906744f40c50e4537d04ce52a53cdd0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制指针限定符  <br /></td></tr>
 <tr class="memitem:gae993aa70ae1c646857a5eca53c289858" id="r_gae993aa70ae1c646857a5eca53c289858"><td class="memTemplParams" colspan="2"><a id="gae993aa70ae1c646857a5eca53c289858" name="gae993aa70ae1c646857a5eca53c289858"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gae993aa70ae1c646857a5eca53c289858 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_function_qualifiers_t</b> = typename <a class="el" href="structneforce_1_1remove__function__qualifiers.html">remove_function_qualifiers</a>&lt;T&gt;::type</td></tr>
+<tr class="memitem:gae993aa70ae1c646857a5eca53c289858 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::remove_function_qualifiers_t</b></td></tr>
 <tr class="memdesc:gae993aa70ae1c646857a5eca53c289858"><td class="mdescLeft">&#160;</td><td class="mdescRight">remove_function_qualifiers的便捷别名 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -185,7 +206,7 @@ template&lt;typename T&gt; </td></tr>
 template&lt;typename From, typename To&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#ga62584d804c1434c396d0b2af4fbbde5b">neforce::copy_cv_t</a> = typename <a class="el" href="structneforce_1_1remove__cv.html">remove_cv</a>&lt;From&gt;::template bind_cv_t&lt;To&gt;</td>
+          <td class="memname">using <a class="el" href="#ga62584d804c1434c396d0b2af4fbbde5b">neforce::copy_cv_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -212,7 +233,7 @@ template&lt;typename From, typename To&gt; </div>
 template&lt;typename From, typename To&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#ga646d6a05734e20fe7cb8c8cefcc60b5e">neforce::copy_cvref_t</a> = <a class="el" href="#ga7471b7eaf00cc8a034b92126e32f8cb0">copy_ref_t</a>&lt;From, <a class="el" href="#ga62584d804c1434c396d0b2af4fbbde5b">copy_cv_t</a>&lt;From, To&gt;&gt;</td>
+          <td class="memname">using <a class="el" href="#ga646d6a05734e20fe7cb8c8cefcc60b5e">neforce::copy_cvref_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -239,7 +260,7 @@ template&lt;typename From, typename To&gt; </div>
 template&lt;typename From, typename To&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#ga906744f40c50e4537d04ce52a53cdd0e">neforce::copy_pointer_t</a> = typename <a class="el" href="structneforce_1_1remove__pointer.html">remove_pointer</a>&lt;From&gt;::template bind_pointer_t&lt;To&gt;</td>
+          <td class="memname">using <a class="el" href="#ga906744f40c50e4537d04ce52a53cdd0e">neforce::copy_pointer_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -266,7 +287,7 @@ template&lt;typename From, typename To&gt; </div>
 template&lt;typename From, typename To&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#ga7471b7eaf00cc8a034b92126e32f8cb0">neforce::copy_ref_t</a> = typename <a class="el" href="structneforce_1_1remove__reference.html">remove_reference</a>&lt;From&gt;::template bind_ref_t&lt;To&gt;</td>
+          <td class="memname">using <a class="el" href="#ga7471b7eaf00cc8a034b92126e32f8cb0">neforce::copy_ref_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -297,7 +318,7 @@ template&lt;typename From, typename To&gt; </div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

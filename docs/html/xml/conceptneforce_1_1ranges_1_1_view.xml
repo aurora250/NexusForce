@@ -1,25 +1,37 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="conceptneforce_1_1ranges_1_1_view" kind="concept">
     <compoundname>neforce::ranges::View</compoundname>
+    <includes refid="core_8hpp" local="no">core.hpp</includes>
     <templateparamlist>
       <param>
         <type>typename V</type>
       </param>
     </templateparamlist>
     <initializer>template&lt;typename V&gt;
-concept neforce::ranges::View =  Range&lt;V&gt; &amp;&amp; move_constructible&lt;V&gt;</initializer>
+concept <ref refid="conceptneforce_1_1ranges_1_1_view" kindref="compound">neforce::ranges::View</ref> =  Range&lt;V&gt; &amp;&amp; move_constructible&lt;V&gt; &amp;&amp; <ref refid="group___view_1ga001b900b4637fad4ed023f0700b56646" kindref="member">is_view_v</ref>&lt;<ref refid="group___remove_qualifiers_1ga878454a8799ed6276098016ab4bd5975" kindref="member">remove_cvref_t</ref>&lt;V&gt;&gt;</initializer>
     <conceptparts>
-      <codepart line="21">    <programlisting>
+      <codepart line="46">    <programlisting>
 <codeline><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>V&gt;</highlight></codeline>
-<codeline><highlight class="normal"></highlight><highlight class="keyword">concept<sp/></highlight><highlight class="normal">View<sp/>=<sp/>Range&lt;V&gt;<sp/>&amp;&amp;<sp/>move_constructible&lt;V&gt;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">concept<sp/></highlight><highlight class="normal">View<sp/>=<sp/>Range&lt;V&gt;<sp/>&amp;&amp;<sp/>move_constructible&lt;V&gt;<sp/>&amp;&amp;<sp/>is_view_v&lt;remove_cvref_t&lt;V&gt;&gt;</highlight></codeline>
     </programlisting>
 </codepart>
     </conceptparts>
     <briefdescription>
+<para>视图概念 </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>V</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待检查的类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="21" column="1"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/core.hpp" line="46" column="1"/>
   </compounddef>
 </doxygen>

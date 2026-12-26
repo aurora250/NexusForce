@@ -1,0 +1,200 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: notification.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('notification_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">notification.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="notification_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_SYNC_NOTIFICATION_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_SYNC_NOTIFICATION_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="atomic_8hpp.html">NeForce/core/atomic/atomic.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="condition__variable_8hpp.html">NeForce/core/sync/condition_variable.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="};">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classneforce_1_1notification.html">   33</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1notification.html#a189aa4dc503d8680da0f7a6aa12293ad">notification</a> {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">mutable</span> <a class="code hl_class" href="classneforce_1_1mutex.html">mutex</a> mutex_;              </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keyword">mutable</span> <a class="code hl_class" href="classneforce_1_1condition__variable.html">condition_variable</a> cv_;    </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;bool&gt;</a> notified_yet_{<span class="keyword">false</span>}; </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classneforce_1_1notification.html#a189aa4dc503d8680da0f7a6aa12293ad">   43</a></span>    <a class="code hl_function" href="classneforce_1_1notification.html#a189aa4dc503d8680da0f7a6aa12293ad">notification</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="foldopen" id="foldopen00049" data-start="{" data-end="}">
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classneforce_1_1notification.html#a1c0fc4e47bd3a565d37a96602cf34c58">   49</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1notification.html#a1c0fc4e47bd3a565d37a96602cf34c58">notification</a>(<span class="keywordtype">bool</span> prenotify) :</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    notified_yet_(prenotify) {}</div>
+</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_class" href="classneforce_1_1notification.html">notification</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1notification.html">notification</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <a class="code hl_class" href="classneforce_1_1notification.html">notification</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1notification.html">notification</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <a class="code hl_class" href="classneforce_1_1notification.html">~notification</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classneforce_1_1notification.html#a848a3799e1e3e2eea5abc26b92f47745">   61</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1notification.html#a848a3799e1e3e2eea5abc26b92f47745">notified</a>() const noexcept { <span class="keywordflow">return</span> notified_yet_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>); }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classneforce_1_1notification.html#afc323f0db8147c4b1aa27c6916076632">   69</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1notification.html#afc323f0db8147c4b1aa27c6916076632">wait</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classneforce_1_1notification.html#ab707e3155cf6627809391763bd639ec7">   76</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1notification.html#ab707e3155cf6627809391763bd639ec7">wait_for</a>(<a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> rest) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classneforce_1_1notification.html#a0a60416fa7274bbb00dcc3953a20ca8a">   83</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1notification.html#a0a60416fa7274bbb00dcc3953a20ca8a">wait_until</a>(<a class="code hl_typedef" href="structneforce_1_1system__clock.html#aedace2ff398931d352203dda880cf57d">system_clock::time_point</a> util) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classneforce_1_1notification.html#a9723509d988201d760f4ff7a521cb442">   91</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1notification.html#a9723509d988201d760f4ff7a521cb442">notify</a>();</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Rep, <span class="keyword">typename</span> Period&gt;</div>
+<div class="foldopen" id="foldopen00101" data-start="{" data-end="}">
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classneforce_1_1notification.html#a5e3b768ab88d94013dad5d3d43f73ae9">  101</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1notification.html#a5e3b768ab88d94013dad5d3d43f73ae9">wait</a>(<span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1duration.html">duration&lt;Rep, Period&gt;</a>&amp; <a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a>)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classneforce_1_1notification.html#ab707e3155cf6627809391763bd639ec7">notification::wait_for</a>(_NEFORCE <a class="code hl_function" href="group___duration.html#ga89d9c0e7540c0ac580481c7de279ad3b">time_cast&lt;milliseconds&gt;</a>(<a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a>));</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    }</div>
+</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>};</div>
+</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> <span class="comment">// Notification</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> <span class="comment">// AsyncComponents</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_SYNC_NOTIFICATION_HPP__</span></div>
+<div class="ttc" id="aatomic_8hpp_html"><div class="ttname"><a href="atomic_8hpp.html">atomic.hpp</a></div><div class="ttdoc">原子类型完整实现</div></div>
+<div class="ttc" id="aclassneforce_1_1condition__variable_html"><div class="ttname"><a href="classneforce_1_1condition__variable.html">neforce::condition_variable</a></div><div class="ttdoc">条件变量类</div><div class="ttdef"><b>定义</b> <a href="condition__variable_8hpp_source.html#l00129">condition_variable.hpp:129</a></div></div>
+<div class="ttc" id="aclassneforce_1_1mutex_html"><div class="ttname"><a href="classneforce_1_1mutex.html">neforce::mutex</a></div><div class="ttdoc">非递归互斥锁</div><div class="ttdef"><b>定义</b> <a href="mutex_8hpp_source.html#l00045">mutex.hpp:45</a></div></div>
+<div class="ttc" id="aclassneforce_1_1notification_html"><div class="ttname"><a href="classneforce_1_1notification.html">neforce::notification</a></div><div class="ttdoc">一次性通知类</div><div class="ttdef"><b>定义</b> <a href="#l00033">notification.hpp:33</a></div></div>
+<div class="ttc" id="aclassneforce_1_1notification_html_a0a60416fa7274bbb00dcc3953a20ca8a"><div class="ttname"><a href="classneforce_1_1notification.html#a0a60416fa7274bbb00dcc3953a20ca8a">neforce::notification::wait_until</a></div><div class="ttdeci">bool wait_until(system_clock::time_point util) const</div><div class="ttdoc">等待直到指定时间点</div></div>
+<div class="ttc" id="aclassneforce_1_1notification_html_a189aa4dc503d8680da0f7a6aa12293ad"><div class="ttname"><a href="classneforce_1_1notification.html#a189aa4dc503d8680da0f7a6aa12293ad">neforce::notification::notification</a></div><div class="ttdeci">notification()=default</div><div class="ttdoc">默认构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1notification_html_a1c0fc4e47bd3a565d37a96602cf34c58"><div class="ttname"><a href="classneforce_1_1notification.html#a1c0fc4e47bd3a565d37a96602cf34c58">neforce::notification::notification</a></div><div class="ttdeci">notification(bool prenotify)</div><div class="ttdoc">带初始通知状态的构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00049">notification.hpp:49</a></div></div>
+<div class="ttc" id="aclassneforce_1_1notification_html_a5e3b768ab88d94013dad5d3d43f73ae9"><div class="ttname"><a href="classneforce_1_1notification.html#a5e3b768ab88d94013dad5d3d43f73ae9">neforce::notification::wait</a></div><div class="ttdeci">bool wait(const duration&lt; Rep, Period &gt; &amp;timeout) const</div><div class="ttdoc">模板化的限时等待</div><div class="ttdef"><b>定义</b> <a href="#l00101">notification.hpp:101</a></div></div>
+<div class="ttc" id="aclassneforce_1_1notification_html_a848a3799e1e3e2eea5abc26b92f47745"><div class="ttname"><a href="classneforce_1_1notification.html#a848a3799e1e3e2eea5abc26b92f47745">neforce::notification::notified</a></div><div class="ttdeci">bool notified() const noexcept</div><div class="ttdoc">查询是否已通知</div><div class="ttdef"><b>定义</b> <a href="#l00061">notification.hpp:61</a></div></div>
+<div class="ttc" id="aclassneforce_1_1notification_html_a9723509d988201d760f4ff7a521cb442"><div class="ttname"><a href="classneforce_1_1notification.html#a9723509d988201d760f4ff7a521cb442">neforce::notification::notify</a></div><div class="ttdeci">void notify()</div><div class="ttdoc">发出通知</div></div>
+<div class="ttc" id="aclassneforce_1_1notification_html_ab707e3155cf6627809391763bd639ec7"><div class="ttname"><a href="classneforce_1_1notification.html#ab707e3155cf6627809391763bd639ec7">neforce::notification::wait_for</a></div><div class="ttdeci">bool wait_for(milliseconds rest) const</div><div class="ttdoc">限时等待通知</div></div>
+<div class="ttc" id="aclassneforce_1_1notification_html_afc323f0db8147c4b1aa27c6916076632"><div class="ttname"><a href="classneforce_1_1notification.html#afc323f0db8147c4b1aa27c6916076632">neforce::notification::wait</a></div><div class="ttdeci">void wait() const</div><div class="ttdoc">阻塞等待通知</div></div>
+<div class="ttc" id="acondition__variable_8hpp_html"><div class="ttname"><a href="condition__variable_8hpp.html">condition_variable.hpp</a></div><div class="ttdoc">条件变量行为</div></div>
+<div class="ttc" id="agroup___coroutine_html_ga47e7537834b2416e95fd9d3777c30022"><div class="ttname"><a href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">neforce::timeout</a></div><div class="ttdeci">task&lt; result&lt; T &gt; &gt; timeout(task&lt; T &gt; t, const milliseconds duration)</div><div class="ttdoc">给任务加超时</div><div class="ttdef"><b>定义</b> <a href="compose_8hpp_source.html#l00355">compose.hpp:355</a></div></div>
+<div class="ttc" id="agroup___duration_html_ga89d9c0e7540c0ac580481c7de279ad3b"><div class="ttname"><a href="group___duration.html#ga89d9c0e7540c0ac580481c7de279ad3b">neforce::time_cast</a></div><div class="ttdeci">constexpr ToDur time_cast(const duration&lt; Rep, Period &gt; &amp;value)</div><div class="ttdoc">持续时间类型转换</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00144">duration.hpp:144</a></div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="agroup___memory_order_html_ga6367df7d3e137e9b30e17740435d1816"><div class="ttname"><a href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">neforce::memory_order_acquire</a></div><div class="ttdeci">constexpr auto memory_order_acquire</div><div class="ttdoc">获取内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00176">memory_order.hpp:176</a></div></div>
+<div class="ttc" id="astructneforce_1_1atomic_html"><div class="ttname"><a href="structneforce_1_1atomic.html">neforce::atomic</a></div><div class="ttdoc">通用原子类型模板</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00034">atomic.hpp:34</a></div></div>
+<div class="ttc" id="astructneforce_1_1duration_html"><div class="ttname"><a href="structneforce_1_1duration.html">neforce::duration</a></div><div class="ttdoc">持续时间类模板</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00176">duration.hpp:176</a></div></div>
+<div class="ttc" id="astructneforce_1_1system__clock_html_aedace2ff398931d352203dda880cf57d"><div class="ttname"><a href="structneforce_1_1system__clock.html#aedace2ff398931d352203dda880cf57d">neforce::system_clock::time_point</a></div><div class="ttdeci">_NEFORCE time_point&lt; system_clock &gt; time_point</div><div class="ttdoc">时间点类型</div><div class="ttdef"><b>定义</b> <a href="clocks_8hpp_source.html#l00033">clocks.hpp:33</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>sync</b></li><li class="navelem"><a href="notification_8hpp.html">notification.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

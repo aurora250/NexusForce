@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http__span__exporter" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>neforce::http::http_span_exporter</compoundname>
+    <includes refid="http__metrics_8hpp" local="no">http_metrics.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__span__exporter_1a6f3cdd283826a531012facd1c4b6ba0f" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual neforce::http::http_span_exporter::~http_span_exporter</definition>
+        <argsstring>()=default</argsstring>
+        <name>~http_span_exporter</name>
+        <qualifiedname>neforce::http::http_span_exporter::~http_span_exporter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="155" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__span__exporter_1aac2d46ab18c0dfe87ff1f9cb8a3d87ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void neforce::http::http_span_exporter::export_span</definition>
+        <argsstring>(const http_span_data &amp;span)=0</argsstring>
+        <name>export_span</name>
+        <qualifiedname>neforce::http::http_span_exporter::export_span</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http__span__data" kindref="compound">http_span_data</ref> &amp;</type>
+          <declname>span</declname>
+        </param>
+        <briefdescription>
+<para>导出一个已结束的 span </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>span</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>span 数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="161" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>span 导出接口 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>接入 OpenTelemetry 时实现该接口并在后端完成 batch/export。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="153" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" bodystart="153" bodyend="162"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http__span__exporter_1aac2d46ab18c0dfe87ff1f9cb8a3d87ef" prot="public" virt="pure-virtual"><scope>neforce::http::http_span_exporter</scope><name>export_span</name></member>
+      <member refid="classneforce_1_1http_1_1http__span__exporter_1a6f3cdd283826a531012facd1c4b6ba0f" prot="public" virt="virtual"><scope>neforce::http::http_span_exporter</scope><name>~http_span_exporter</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

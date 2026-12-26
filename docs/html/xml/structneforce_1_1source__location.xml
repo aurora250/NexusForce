@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1source__location" kind="struct" language="C++" prot="public">
     <compoundname>neforce::source_location</compoundname>
     <includes refid="source__location_8hpp" local="no">source_location.hpp</includes>
@@ -10,7 +10,6 @@
         <argsstring></argsstring>
         <name>file_</name>
         <qualifiedname>neforce::source_location::file_</qualifiedname>
-        <initializer>{nullptr}</initializer>
         <briefdescription>
 <para>文件名 </para>
         </briefdescription>
@@ -26,7 +25,6 @@
         <argsstring></argsstring>
         <name>func_</name>
         <qualifiedname>neforce::source_location::func_</qualifiedname>
-        <initializer>{nullptr}</initializer>
         <briefdescription>
 <para>函数名 </para>
         </briefdescription>
@@ -42,7 +40,6 @@
         <argsstring></argsstring>
         <name>line_</name>
         <qualifiedname>neforce::source_location::line_</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>行号 </para>
         </briefdescription>
@@ -58,7 +55,6 @@
         <argsstring></argsstring>
         <name>column_</name>
         <qualifiedname>neforce::source_location::column_</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>列号 </para>
         </briefdescription>
@@ -160,6 +156,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/source_location.hpp" line="53" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/source_location.hpp" bodystart="53" bodyend="53"/>
+        <referencedby refid="structneforce_1_1source__location_1a3992b678997f494feb2f24eeaed0fed3" compoundref="source__location_8hpp" startline="70" endline="75">current</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1source__location_1a57bf2b06aef072292c61c1ae250f225d" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -175,23 +172,85 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/source_location.hpp" line="58" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/source_location.hpp" bodystart="58" bodyend="58"/>
+        <referencedby refid="structneforce_1_1source__location_1a3992b678997f494feb2f24eeaed0fed3" compoundref="source__location_8hpp" startline="70" endline="75">current</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="structneforce_1_1source__location_1a174f80effa9d4d11e599fcd4ba286c27" prot="public" static="yes" nodiscard="yes" consteval="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1source__location_1a3992b678997f494feb2f24eeaed0fed3" prot="public" static="yes" nodiscard="yes" consteval="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>source_location</type>
         <definition>static consteval source_location neforce::source_location::current</definition>
-        <argsstring>() noexcept</argsstring>
+        <argsstring>(const char *file=__builtin_FILE(), const char *func=__builtin_FUNCTION(), const uint32_t line=__builtin_LINE(), const uint32_t column=0) noexcept</argsstring>
         <name>current</name>
         <qualifiedname>neforce::source_location::current</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>file</declname>
+          <defval>__builtin_FILE()</defval>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>func</declname>
+          <defval>__builtin_FUNCTION()</defval>
+        </param>
+        <param>
+          <type>const <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>line</declname>
+          <defval>__builtin_LINE()</defval>
+        </param>
+        <param>
+          <type>const <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>column</declname>
+          <defval>0</defval>
+        </param>
         <briefdescription>
 <para>当前源码位置 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>file</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>函数名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>line</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>行号 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>column</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>列号 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>调用点的源码位置 </para>
+</simplesect>
+<simplesect kind="note"><para>GCC 不支持获取列号 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/source_location.hpp" line="63" column="39" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/source_location.hpp" bodystart="63" bodyend="71"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/source_location.hpp" line="70" column="39" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/source_location.hpp" bodystart="70" bodyend="75"/>
+        <references refid="structneforce_1_1source__location_1a57bf2b06aef072292c61c1ae250f225d" compoundref="source__location_8hpp" startline="58" endline="58">column</references>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
+        <references refid="structneforce_1_1source__location_1af084a7f954024a9ef6386f150fede196" compoundref="source__location_8hpp" startline="53" endline="53">line</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -199,11 +258,11 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/source_location.hpp" line="23" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/source_location.hpp" bodystart="23" bodyend="72"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/source_location.hpp" line="23" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/source_location.hpp" bodystart="23" bodyend="91"/>
     <listofallmembers>
       <member refid="structneforce_1_1source__location_1a57bf2b06aef072292c61c1ae250f225d" prot="public" virt="non-virtual"><scope>neforce::source_location</scope><name>column</name></member>
       <member refid="structneforce_1_1source__location_1aca9d77c93cd2bdc5e88ea15dee43d4db" prot="private" virt="non-virtual"><scope>neforce::source_location</scope><name>column_</name></member>
-      <member refid="structneforce_1_1source__location_1a174f80effa9d4d11e599fcd4ba286c27" prot="public" virt="non-virtual"><scope>neforce::source_location</scope><name>current</name></member>
+      <member refid="structneforce_1_1source__location_1a3992b678997f494feb2f24eeaed0fed3" prot="public" virt="non-virtual"><scope>neforce::source_location</scope><name>current</name></member>
       <member refid="structneforce_1_1source__location_1a643439b973c8616f4c27502281516a2f" prot="private" virt="non-virtual"><scope>neforce::source_location</scope><name>file_</name></member>
       <member refid="structneforce_1_1source__location_1abd50a6c5792d5183472ac84a0395d1e5" prot="public" virt="non-virtual"><scope>neforce::source_location</scope><name>file_name</name></member>
       <member refid="structneforce_1_1source__location_1a6e4b14c6b05599a4379ed49377f38f99" prot="private" virt="non-virtual"><scope>neforce::source_location</scope><name>func_</name></member>

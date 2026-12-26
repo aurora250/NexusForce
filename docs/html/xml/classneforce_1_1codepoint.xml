@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1codepoint" kind="class" language="C++" prot="public">
     <compoundname>neforce::codepoint</compoundname>
     <includes refid="codepoint_8hpp" local="no">codepoint.hpp</includes>
@@ -10,7 +10,6 @@
         <argsstring></argsstring>
         <name>REPLACEMENT_VALUE</name>
         <qualifiedname>neforce::codepoint::REPLACEMENT_VALUE</qualifiedname>
-        <initializer>= 0xFFFD</initializer>
         <briefdescription>
 <para>Unicode 替换符 U+FFFD </para>
         </briefdescription>
@@ -19,9 +18,10 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="129" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="129" bodyend="-1"/>
-        <referencedby refid="classneforce_1_1codepoint_1a4f3c08c18ba6af14298f1e8284193b9a" compoundref="codepoint_8hpp" startline="299" endline="300">codepoint</referencedby>
-        <referencedby refid="classneforce_1_1codepoint_1a6dfd0f58f741d86fae438da5c9245eed" compoundref="codepoint_8hpp" startline="346" endline="346">is_replacement</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1a4f3c08c18ba6af14298f1e8284193b9a" compoundref="codepoint_8hpp" startline="507" endline="508">codepoint</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1a6dfd0f58f741d86fae438da5c9245eed" compoundref="codepoint_8hpp" startline="586" endline="586">is_replacement</referencedby>
         <referencedby refid="classneforce_1_1codepoint_1a03414bce8883208cf6d902021ac47053" compoundref="codepoint_8hpp" startline="189" endline="189">replacement</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1a6ef8de2a8aea2d2735875683a98db8df" compoundref="codepoint_8hpp" startline="552" endline="574">write_utf8</referencedby>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1codepoint_1a1ba4538428b5afa62b409d63c5808d91" prot="public" static="yes" constexpr="yes" mutable="no">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -29,7 +29,6 @@
         <argsstring></argsstring>
         <name>MAX_VALUE</name>
         <qualifiedname>neforce::codepoint::MAX_VALUE</qualifiedname>
-        <initializer>= 0x10FFFF</initializer>
         <briefdescription>
 <para>Unicode 最大合法码点 </para>
         </briefdescription>
@@ -38,7 +37,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="131" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="131" bodyend="-1"/>
-        <referencedby refid="classneforce_1_1codepoint_1a82aa69e643a3880180bcb9b9b77c1591" compoundref="codepoint_8hpp" startline="364" endline="366">is_supplementary</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1a82aa69e643a3880180bcb9b9b77c1591" compoundref="codepoint_8hpp" startline="604" endline="606">is_supplementary</referencedby>
         <referencedby refid="classneforce_1_1codepoint_1ab0f16f2a298048e06a19617e45e9571f" compoundref="codepoint_8hpp" startline="179" endline="181">is_valid_codepoint</referencedby>
       </memberdef>
     </sectiondef>
@@ -49,7 +48,6 @@
         <argsstring></argsstring>
         <name>value_</name>
         <qualifiedname>neforce::codepoint::value_</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>存储的码点值 </para>
         </briefdescription>
@@ -57,7 +55,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="245" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="245" bodyend="245"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="423" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="423" bodyend="423"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -91,6 +89,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="140" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="140" bodyend="142"/>
+        <references refid="group___performance_hints_1gaf5b311b7bc679b66403be1fd559da1bf" compoundref="c_09_09config_8hpp" startline="865">NEFORCE_CONST_FUNCTION</references>
         <referencedby refid="classneforce_1_1codepoint_1ab0f16f2a298048e06a19617e45e9571f" compoundref="codepoint_8hpp" startline="179" endline="181">is_valid_codepoint</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a3078160590f63ac66e521df18933a0ca" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
@@ -123,6 +122,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="151" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="151" bodyend="153"/>
+        <references refid="group___performance_hints_1gaf5b311b7bc679b66403be1fd559da1bf" compoundref="c_09_09config_8hpp" startline="865">NEFORCE_CONST_FUNCTION</references>
         <referencedby refid="classneforce_1_1codepoint_1ab0f16f2a298048e06a19617e45e9571f" compoundref="codepoint_8hpp" startline="179" endline="181">is_valid_codepoint</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1aebf25c00a363b9d3fb954382929e0ac0" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
@@ -168,6 +168,7 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="163" column="33" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="163" bodyend="167"/>
         <references refid="classneforce_1_1codepoint_1aacbcf965d7d41d282d0e1df75a35de58">codepoint</references>
+        <references refid="group___performance_hints_1gaf5b311b7bc679b66403be1fd559da1bf" compoundref="c_09_09config_8hpp" startline="865">NEFORCE_CONST_FUNCTION</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1ab0f16f2a298048e06a19617e45e9571f" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -207,7 +208,8 @@
         <references refid="classneforce_1_1codepoint_1a81ae140604de5c9fac59654bbf3d0e39" compoundref="codepoint_8hpp" startline="140" endline="142">is_high_surrogate</references>
         <references refid="classneforce_1_1codepoint_1a3078160590f63ac66e521df18933a0ca" compoundref="codepoint_8hpp" startline="151" endline="153">is_low_surrogate</references>
         <references refid="classneforce_1_1codepoint_1a1ba4538428b5afa62b409d63c5808d91" compoundref="codepoint_8hpp" startline="131">MAX_VALUE</references>
-        <referencedby refid="classneforce_1_1codepoint_1a4f3c08c18ba6af14298f1e8284193b9a" compoundref="codepoint_8hpp" startline="299" endline="300">codepoint</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1a4f3c08c18ba6af14298f1e8284193b9a" compoundref="codepoint_8hpp" startline="507" endline="508">codepoint</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1a6ef8de2a8aea2d2735875683a98db8df" compoundref="codepoint_8hpp" startline="552" endline="574">write_utf8</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a03414bce8883208cf6d902021ac47053" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1codepoint_1aacbcf965d7d41d282d0e1df75a35de58" kindref="member">codepoint</ref></type>
@@ -260,11 +262,11 @@
           <declname>data</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &amp;</type>
+          <type>size_t &amp;</type>
           <declname>i</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>len</declname>
         </param>
         <briefdescription>
@@ -305,14 +307,14 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="207" column="22"/>
         <references refid="classneforce_1_1codepoint_1aacbcf965d7d41d282d0e1df75a35de58">codepoint</references>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
-        <referencedby refid="structneforce_1_1u8character_1a468e50e120349c88884394ddc778fdfa" compoundref="utf_8hpp" startline="445" endline="460">neforce::u8character::to_string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a08b94eae764411769c85a456b5d26fb1" compoundref="utf_8hpp" startline="213" endline="228">neforce::character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1abfbb4f31a8830c3c99956daa5c517e89" compoundref="utf_8hpp" startline="496" endline="511">neforce::u8character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a1b1449929b4adb16b9f1b5faed7411db" compoundref="utf_8hpp" startline="235" endline="250">neforce::character::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1a6c3213ad541f269afe2426b7de64852f" compoundref="utf_8hpp" startline="518" endline="533">neforce::u8character::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a0503d5de1f6e44444fe0b076c5bef051" compoundref="utf_8hpp" startline="190" endline="205">neforce::character::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a14375bf154efd2312e61d40afc0ad6fb" compoundref="utf_8hpp" startline="167" endline="182">neforce::character::to_wstring</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1a608c85f465801593be370b0e087ca8f0" compoundref="utf_8hpp" startline="467" endline="482">neforce::u8character::to_wstring</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1a8065a3f8ae396551e9647740c9720afb" compoundref="utf_8hpp" startline="384" endline="392">neforce::u8character::to_string</referencedby>
+        <referencedby refid="structneforce_1_1character_1af49197fe62d8b77418387508039fbb2f" compoundref="utf_8hpp" startline="199" endline="207">neforce::character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1a59ed2857c0ff101dde70925a2339eb87" compoundref="utf_8hpp" startline="421" endline="429">neforce::u8character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1character_1a91226b889c40e5cf6aea4274ae1df6e2" compoundref="utf_8hpp" startline="214" endline="222">neforce::character::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1aee4e589038a1aaab110450102b7b8c69" compoundref="utf_8hpp" startline="436" endline="444">neforce::u8character::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1character_1a41daa1a179276aa95c960aacb85f0add" compoundref="utf_8hpp" startline="183" endline="191">neforce::character::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1character_1aa1634d56e139bb21af747e317e375e32" compoundref="utf_8hpp" startline="167" endline="175">neforce::character::to_wstring</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1abbfcb91cb958d87a7be319a3cfb9d387" compoundref="utf_8hpp" startline="399" endline="407">neforce::u8character::to_wstring</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a2cd38f62e74b7d8c162d8d64a8ce3003" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -330,11 +332,11 @@
           <declname>data</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &amp;</type>
+          <type>size_t &amp;</type>
           <declname>index</declname>
         </param>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>len</declname>
         </param>
         <param>
@@ -396,15 +398,13 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="222" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="222" bodyend="231"/>
         <references refid="classneforce_1_1codepoint_1aacbcf965d7d41d282d0e1df75a35de58">codepoint</references>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___crypto_1ggae5520291aee653959611f50addcc1fc0a444bcb3a3fcf8389296c49467f27e1d6" compoundref="ocsp_8hpp" startline="71">ok</references>
         <references refid="classneforce_1_1codepoint_1a03414bce8883208cf6d902021ac47053" compoundref="codepoint_8hpp" startline="189" endline="189">replacement</references>
-        <referencedby refid="structneforce_1_1u16character_1a2eb1c9329f7907c7fd7c06c38fea6320" compoundref="utf_8hpp" startline="602" endline="617">neforce::u16character::to_string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1ad8e379eb24bd58f68007ba9e7d00104e" compoundref="utf_8hpp" startline="296" endline="313">neforce::wcharacter::to_string</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a75de3df1dd2223334c96265d929d2bd0" compoundref="utf_8hpp" startline="672" endline="693">neforce::u16character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a827ffb924e495164718ee8d8cc59126a" compoundref="utf_8hpp" startline="700" endline="716">neforce::u16character::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1a5f14c1bbbc450900c02aa49f87c4ae88" compoundref="utf_8hpp" startline="378" endline="396">neforce::wcharacter::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a3688f972420ecd262b5ec75102e06178" compoundref="utf_8hpp" startline="648" endline="664">neforce::u16character::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1abb2cde0f5663a79a451579a252ad0ee0" compoundref="utf_8hpp" startline="328" endline="345">neforce::wcharacter::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a80c59bbd58becfa56ba33d6d3f438db3" compoundref="utf_8hpp" startline="624" endline="640">neforce::u16character::to_wstring</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1a8ec92ea03eb72c395f25dc73416f6be0" compoundref="utf_8hpp" startline="513" endline="525">neforce::u16character::to_string</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1accd5aedbaea23b4fb9551d2133eaeb81" compoundref="utf_8hpp" startline="574" endline="591">neforce::u16character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1aecf49429c63087153d87c5ba1bccd4a7" compoundref="utf_8hpp" startline="598" endline="611">neforce::u16character::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1a5cfc06ebc8fdd8c5b8b56aed8cb5e8ff" compoundref="utf_8hpp" startline="553" endline="566">neforce::u16character::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1a313744e8c8b11decd6dacd6eb9ab33a2" compoundref="utf_8hpp" startline="532" endline="545">neforce::u16character::to_wstring</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a88095ae5e00702430a1933a8bd214203" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1codepoint_1aacbcf965d7d41d282d0e1df75a35de58" kindref="member">codepoint</ref></type>
@@ -437,15 +437,1235 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="240" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="240" bodyend="242"/>
         <references refid="classneforce_1_1codepoint_1aacbcf965d7d41d282d0e1df75a35de58">codepoint</references>
-        <references refid="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" compoundref="codepoint_8hpp" startline="327" endline="327">value</references>
-        <referencedby refid="structneforce_1_1u32character_1af02e6147c6a0ef7b51d88418b8da4e66" compoundref="utf_8hpp" startline="762" endline="771">neforce::u32character::to_string</referencedby>
-        <referencedby refid="structneforce_1_1u32character_1a0c8a6dd53dc3d26ba21c53f0477d00f1" compoundref="utf_8hpp" startline="814" endline="824">neforce::u32character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1u32character_1a1ec5f2ff4f49cfd09b17c137324e7dd8" compoundref="utf_8hpp" startline="796" endline="806">neforce::u32character::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1u32character_1a831527bfb2ad7f7e8bee56a90981aace" compoundref="utf_8hpp" startline="778" endline="788">neforce::u32character::to_wstring</referencedby>
+        <references refid="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" compoundref="codepoint_8hpp" startline="533" endline="533">value</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1aa1e8de39787f9d0c77b690390fe151ce" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_utf8</definition>
+        <argsstring>(const byte_t *data, size_t len, string &amp;result)</argsstring>
+        <name>decode_utf8</name>
+        <qualifiedname>neforce::codepoint::decode_utf8</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-8字节流解码并追加到string </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-8字节数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="250" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1ae366c46d292ee86c1f0287c81b20da27" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_utf8</definition>
+        <argsstring>(const byte_t *data, size_t len, wstring &amp;result)</argsstring>
+        <name>decode_utf8</name>
+        <qualifiedname>neforce::codepoint::decode_utf8</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga3cf5f76be1fe4fd90bb9b377174fe0d9" kindref="member">wstring</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-8字节流解码并追加到wstring </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-8字节数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="258" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a631f2b1f7ac4d1505d4d508b5c0cf454" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_utf8</definition>
+        <argsstring>(const byte_t *data, size_t len, u16string &amp;result)</argsstring>
+        <name>decode_utf8</name>
+        <qualifiedname>neforce::codepoint::decode_utf8</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga5859974899737f9d2932d76802c0e79f" kindref="member">u16string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-8字节流解码并追加到u16string </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-8字节数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="266" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1ac740985d94b2f555e2fa44c15bd30be4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_utf8</definition>
+        <argsstring>(const byte_t *data, size_t len, u32string &amp;result)</argsstring>
+        <name>decode_utf8</name>
+        <qualifiedname>neforce::codepoint::decode_utf8</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1gaa69aa9a57364f666ddc310b92bc8a21d" kindref="member">u32string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-8字节流解码并追加到u32string </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-8字节数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="274" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a574ae08d22672cd006a68d0b75cc8181" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_utf8</definition>
+        <argsstring>(const byte_t *data, size_t len, u8string &amp;result)</argsstring>
+        <name>decode_utf8</name>
+        <qualifiedname>neforce::codepoint::decode_utf8</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1gafeca4c352f5d14f1774d673ac16e3813" kindref="member">u8string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-8字节流解码并追加到char8_t字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-8字节数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="283" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1ad8d083bd644d9c9e30cae0e7c015a682" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_utf16</definition>
+        <argsstring>(const char16_t *data, size_t len, bool need_swap, string &amp;result)</argsstring>
+        <name>decode_utf16</name>
+        <qualifiedname>neforce::codepoint::decode_utf16</qualifiedname>
+        <param>
+          <type>const char16_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>need_swap</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-16码元流解码并追加到string </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-16码元数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>码元个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>need_swap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否需要字节序反转 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="293" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a29c9996fce5f72d2f6a61248175e2f45" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_utf16</definition>
+        <argsstring>(const char16_t *data, size_t len, bool need_swap, wstring &amp;result)</argsstring>
+        <name>decode_utf16</name>
+        <qualifiedname>neforce::codepoint::decode_utf16</qualifiedname>
+        <param>
+          <type>const char16_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>need_swap</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga3cf5f76be1fe4fd90bb9b377174fe0d9" kindref="member">wstring</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-16码元流解码并追加到wstring </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-16码元数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>码元个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>need_swap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否需要字节序反转 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="302" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a47f2b04f64992c3d2fc585405b1ff07d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_utf16</definition>
+        <argsstring>(const char16_t *data, size_t len, bool need_swap, u16string &amp;result)</argsstring>
+        <name>decode_utf16</name>
+        <qualifiedname>neforce::codepoint::decode_utf16</qualifiedname>
+        <param>
+          <type>const char16_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>need_swap</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga5859974899737f9d2932d76802c0e79f" kindref="member">u16string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-16码元流解码并追加到u16string </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-16码元数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>码元个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>need_swap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否需要字节序反转 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="311" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1aea9bfa0a175219879aa150ee29af1204" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_utf16</definition>
+        <argsstring>(const char16_t *data, size_t len, bool need_swap, u32string &amp;result)</argsstring>
+        <name>decode_utf16</name>
+        <qualifiedname>neforce::codepoint::decode_utf16</qualifiedname>
+        <param>
+          <type>const char16_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>need_swap</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1gaa69aa9a57364f666ddc310b92bc8a21d" kindref="member">u32string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-16码元流解码并追加到u32string </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-16码元数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>码元个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>need_swap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否需要字节序反转 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="320" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a09fd3fd46ab6898f6db04f67011d24b3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_utf16</definition>
+        <argsstring>(const char16_t *data, size_t len, bool need_swap, u8string &amp;result)</argsstring>
+        <name>decode_utf16</name>
+        <qualifiedname>neforce::codepoint::decode_utf16</qualifiedname>
+        <param>
+          <type>const char16_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>need_swap</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1gafeca4c352f5d14f1774d673ac16e3813" kindref="member">u8string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-16码元流解码并追加到char8_t字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-16码元数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>码元个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>need_swap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否需要字节序反转 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="330" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1aaeea080b49c8efd9f6f57038474e1cd6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_wchar</definition>
+        <argsstring>(const wchar_t *data, size_t len, bool need_swap, string &amp;result)</argsstring>
+        <name>decode_wchar</name>
+        <qualifiedname>neforce::codepoint::decode_wchar</qualifiedname>
+        <param>
+          <type>const wchar_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>need_swap</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将宽字符流解码并追加到string </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>宽字符数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>宽字符个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>need_swap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否需要字节序反转 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="340" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="structneforce_1_1wcharacter_1a2a9fe378223a17c65c154911bf661a5d" compoundref="utf_8hpp" startline="268" endline="275">neforce::wcharacter::to_string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1a1dc3ce8e4cebbf6f0d11f01fa9ac12ce" compoundref="utf_8hpp" startline="305" endline="320">neforce::wcharacter::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1abe59ce03f6cd36a46b2536a7dba32161" compoundref="utf_8hpp" startline="327" endline="335">neforce::wcharacter::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1a77945e6142c675ebfb8c9697cdffd802" compoundref="utf_8hpp" startline="290" endline="297">neforce::wcharacter::to_u8string</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1ad50ab705d0def461000ab9cc61a1eac1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_wchar</definition>
+        <argsstring>(const wchar_t *data, size_t len, bool need_swap, wstring &amp;result)</argsstring>
+        <name>decode_wchar</name>
+        <qualifiedname>neforce::codepoint::decode_wchar</qualifiedname>
+        <param>
+          <type>const wchar_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>need_swap</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga3cf5f76be1fe4fd90bb9b377174fe0d9" kindref="member">wstring</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将宽字符流解码并追加到wstring </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>宽字符数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>宽字符个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>need_swap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否需要字节序反转 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="349" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1ad29bca2fce41c6b20b3c1dc74cf91a5a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_wchar</definition>
+        <argsstring>(const wchar_t *data, size_t len, bool need_swap, u16string &amp;result)</argsstring>
+        <name>decode_wchar</name>
+        <qualifiedname>neforce::codepoint::decode_wchar</qualifiedname>
+        <param>
+          <type>const wchar_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>need_swap</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga5859974899737f9d2932d76802c0e79f" kindref="member">u16string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将宽字符流解码并追加到u16string </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>宽字符数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>宽字符个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>need_swap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否需要字节序反转 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="358" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a06e108fc3e4c18a10e87abc4eef952a1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_wchar</definition>
+        <argsstring>(const wchar_t *data, size_t len, bool need_swap, u32string &amp;result)</argsstring>
+        <name>decode_wchar</name>
+        <qualifiedname>neforce::codepoint::decode_wchar</qualifiedname>
+        <param>
+          <type>const wchar_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>need_swap</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1gaa69aa9a57364f666ddc310b92bc8a21d" kindref="member">u32string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将宽字符流解码并追加到u32string </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>宽字符数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>宽字符个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>need_swap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否需要字节序反转 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="367" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a3174a58802f5a13c4d0cbd775461c735" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::decode_wchar</definition>
+        <argsstring>(const wchar_t *data, size_t len, bool need_swap, u8string &amp;result)</argsstring>
+        <name>decode_wchar</name>
+        <qualifiedname>neforce::codepoint::decode_wchar</qualifiedname>
+        <param>
+          <type>const wchar_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>need_swap</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1gafeca4c352f5d14f1774d673ac16e3813" kindref="member">u8string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将宽字符流解码并追加到char8_t字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>宽字符数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>宽字符个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>need_swap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否需要字节序反转 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="377" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1ae127c4136e6cea82ca2e9065d9047ec0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::encode_utf32</definition>
+        <argsstring>(const char32_t *data, size_t len, string &amp;result)</argsstring>
+        <name>encode_utf32</name>
+        <qualifiedname>neforce::codepoint::encode_utf32</qualifiedname>
+        <param>
+          <type>const char32_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-32码点流编码并追加到string </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-32码点数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>码点个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="386" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="structneforce_1_1u32character_1a55b62d15369dd3ffc0a2f6a422bdb958" compoundref="utf_8hpp" startline="657" endline="664">neforce::u32character::to_string</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1ad26509077ba5aeb794e7e7eb9e45e310" compoundref="utf_8hpp" startline="703" endline="711">neforce::u32character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1a5cc9b660963a60121b24b890c06f2a77" compoundref="utf_8hpp" startline="687" endline="695">neforce::u32character::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1aa55851dbbdebee29aa1e2fcd370beccf" compoundref="utf_8hpp" startline="671" endline="679">neforce::u32character::to_wstring</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1aad19bd0cec2b640a68fb2d44d1a8997f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::encode_utf32</definition>
+        <argsstring>(const char32_t *data, size_t len, wstring &amp;result)</argsstring>
+        <name>encode_utf32</name>
+        <qualifiedname>neforce::codepoint::encode_utf32</qualifiedname>
+        <param>
+          <type>const char32_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga3cf5f76be1fe4fd90bb9b377174fe0d9" kindref="member">wstring</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-32码点流编码并追加到wstring </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-32码点数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>码点个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="394" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1aa694d1d1f2903f310b304868c8f6e12c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::encode_utf32</definition>
+        <argsstring>(const char32_t *data, size_t len, u16string &amp;result)</argsstring>
+        <name>encode_utf32</name>
+        <qualifiedname>neforce::codepoint::encode_utf32</qualifiedname>
+        <param>
+          <type>const char32_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga5859974899737f9d2932d76802c0e79f" kindref="member">u16string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-32码点流编码并追加到u16string </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-32码点数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>码点个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="402" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1aaf2516de215a14c0106903f0e161aa63" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::encode_utf32</definition>
+        <argsstring>(const char32_t *data, size_t len, u32string &amp;result)</argsstring>
+        <name>encode_utf32</name>
+        <qualifiedname>neforce::codepoint::encode_utf32</qualifiedname>
+        <param>
+          <type>const char32_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1gaa69aa9a57364f666ddc310b92bc8a21d" kindref="member">u32string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-32码点流编码并追加到u32string </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-32码点数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>码点个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="410" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1af22285437b2ceadfdd47293beb81a154" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::encode_utf32</definition>
+        <argsstring>(const char32_t *data, size_t len, u8string &amp;result)</argsstring>
+        <name>encode_utf32</name>
+        <qualifiedname>neforce::codepoint::encode_utf32</qualifiedname>
+        <param>
+          <type>const char32_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1gafeca4c352f5d14f1774d673ac16e3813" kindref="member">u8string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>批量将UTF-32码点流编码并追加到char8_t字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-32码点数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>码点个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字符串（追加语义） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="419" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a456203374eb5ba4705f8ad96832a1264" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int neforce::codepoint::display_width_wide</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>display_width_wide</name>
+        <qualifiedname>neforce::codepoint::display_width_wide</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="425" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="classneforce_1_1codepoint_1adee4b3a3e7cfc3af33fd10ad4fe6c543" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1codepoint_1ad3d25880f861f2f69a4e6aaffc70ab18" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename T</type>
@@ -453,7 +1673,7 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </templateparamlist>
         <type>bool</type>
         <definition>static bool neforce::codepoint::utf16_codepoint</definition>
-        <argsstring>(const T *data, size_t index, const size_t len, uint32_t &amp;cp, size_t &amp;consumed, const bool need_swap)</argsstring>
+        <argsstring>(const T *data, size_t index, size_t len, uint32_t &amp;cp, size_t &amp;consumed, bool need_swap)</argsstring>
         <name>utf16_codepoint</name>
         <qualifiedname>neforce::codepoint::utf16_codepoint</qualifiedname>
         <param>
@@ -461,11 +1681,11 @@ UTF-32编码直接对应Unicode码点值。 </para>
           <declname>data</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>index</declname>
         </param>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>len</declname>
         </param>
         <param>
@@ -473,11 +1693,11 @@ UTF-32编码直接对应Unicode码点值。 </para>
           <declname>cp</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &amp;</type>
+          <type>size_t &amp;</type>
           <declname>consumed</declname>
         </param>
         <param>
-          <type>const bool</type>
+          <type>bool</type>
           <declname>need_swap</declname>
         </param>
         <briefdescription>
@@ -486,7 +1706,356 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="249" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="249" bodyend="284"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="429" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="429" bodyend="464"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a369b3467c573cbdefd54ad2ddcc41ee5" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Target</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>static void neforce::codepoint::transcode_utf8</definition>
+        <argsstring>(const byte_t *data, size_t len, basic_string&lt; Target &gt; &amp;result)</argsstring>
+        <name>transcode_utf8</name>
+        <qualifiedname>neforce::codepoint::transcode_utf8</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1basic__string" kindref="compound">basic_string</ref>&lt; Target &gt; &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="467" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a9ce38a3b74dd7330ef150adf0e8bf610" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Unit</type>
+          </param>
+          <param>
+            <type>typename Target</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>static void neforce::codepoint::transcode_utf16</definition>
+        <argsstring>(const Unit *data, size_t len, bool need_swap, basic_string&lt; Target &gt; &amp;result)</argsstring>
+        <name>transcode_utf16</name>
+        <qualifiedname>neforce::codepoint::transcode_utf16</qualifiedname>
+        <param>
+          <type>const Unit *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>need_swap</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1basic__string" kindref="compound">basic_string</ref>&lt; Target &gt; &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="470" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1ad0b8c38658fc91a66a42af46ddd0e773" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Unit</type>
+          </param>
+          <param>
+            <type>typename Target</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>static void neforce::codepoint::transcode_utf32</definition>
+        <argsstring>(const Unit *data, size_t len, basic_string&lt; Target &gt; &amp;result)</argsstring>
+        <name>transcode_utf32</name>
+        <qualifiedname>neforce::codepoint::transcode_utf32</qualifiedname>
+        <param>
+          <type>const Unit *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1basic__string" kindref="compound">basic_string</ref>&lt; Target &gt; &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="473" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a9f6315b547edd5bded8ec38cad15ce96" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>static size_t neforce::codepoint::decode_utf8_chunk</definition>
+        <argsstring>(const byte_t *data, size_t len, char32_t *out, size_t capacity, size_t &amp;consumed) noexcept</argsstring>
+        <name>decode_utf8_chunk</name>
+        <qualifiedname>neforce::codepoint::decode_utf8_chunk</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>char32_t *</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>capacity</declname>
+        </param>
+        <param>
+          <type>size_t &amp;</type>
+          <declname>consumed</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="475" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a576d83006d99e7f2bd8d624b972a14d8" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Unit</type>
+          </param>
+        </templateparamlist>
+        <type>size_t</type>
+        <definition>static size_t neforce::codepoint::decode_utf16_chunk</definition>
+        <argsstring>(const Unit *data, size_t len, bool need_swap, char32_t *out, size_t capacity, size_t &amp;consumed) noexcept</argsstring>
+        <name>decode_utf16_chunk</name>
+        <qualifiedname>neforce::codepoint::decode_utf16_chunk</qualifiedname>
+        <param>
+          <type>const Unit *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>need_swap</declname>
+        </param>
+        <param>
+          <type>char32_t *</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>capacity</declname>
+        </param>
+        <param>
+          <type>size_t &amp;</type>
+          <declname>consumed</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="479" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a92c9d67964fd41630b364b0272c10674" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Unit</type>
+          </param>
+        </templateparamlist>
+        <type>size_t</type>
+        <definition>static size_t neforce::codepoint::decode_utf32_chunk</definition>
+        <argsstring>(const Unit *data, size_t len, char32_t *out, size_t capacity, size_t &amp;consumed) noexcept</argsstring>
+        <name>decode_utf32_chunk</name>
+        <qualifiedname>neforce::codepoint::decode_utf32_chunk</qualifiedname>
+        <param>
+          <type>const Unit *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>char32_t *</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>capacity</declname>
+        </param>
+        <param>
+          <type>size_t &amp;</type>
+          <declname>consumed</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="483" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a93a4f51963ab140c3d7766cd8f60bfa8" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::append_chunk</definition>
+        <argsstring>(string &amp;result, const char32_t *codepoints, size_t count)</argsstring>
+        <name>append_chunk</name>
+        <qualifiedname>neforce::codepoint::append_chunk</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const char32_t *</type>
+          <declname>codepoints</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="486" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a71a196908ee6a1feae3d2fd965272d1f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::append_chunk</definition>
+        <argsstring>(u8string &amp;result, const char32_t *codepoints, size_t count)</argsstring>
+        <name>append_chunk</name>
+        <qualifiedname>neforce::codepoint::append_chunk</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1gafeca4c352f5d14f1774d673ac16e3813" kindref="member">u8string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const char32_t *</type>
+          <declname>codepoints</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="489" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1aeda2850d74ee18663136e77af909627c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::append_chunk</definition>
+        <argsstring>(u16string &amp;result, const char32_t *codepoints, size_t count)</argsstring>
+        <name>append_chunk</name>
+        <qualifiedname>neforce::codepoint::append_chunk</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1ga5859974899737f9d2932d76802c0e79f" kindref="member">u16string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const char32_t *</type>
+          <declname>codepoints</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="492" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a10baa0dac315112bd05f4d5b371e92d2" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::append_chunk</definition>
+        <argsstring>(u32string &amp;result, const char32_t *codepoints, size_t count)</argsstring>
+        <name>append_chunk</name>
+        <qualifiedname>neforce::codepoint::append_chunk</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1gaa69aa9a57364f666ddc310b92bc8a21d" kindref="member">u32string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const char32_t *</type>
+          <declname>codepoints</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="493" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a1d9806efe58adbb7e3366e8e2abb3653" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::codepoint::append_chunk</definition>
+        <argsstring>(wstring &amp;result, const char32_t *codepoints, size_t count)</argsstring>
+        <name>append_chunk</name>
+        <qualifiedname>neforce::codepoint::append_chunk</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1ga3cf5f76be1fe4fd90bb9b377174fe0d9" kindref="member">wstring</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const char32_t *</type>
+          <declname>codepoints</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="494" column="17"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -504,11 +2073,11 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="291" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="501" column="15"/>
         <referencedby refid="classneforce_1_1codepoint_1a8be07304bc03ce847b1ebef24db266d2">append_to</referencedby>
-        <referencedby refid="classneforce_1_1codepoint_1ac026d45430ee11ca733909a2464333a6" compoundref="codepoint_8hpp" startline="315" endline="316">codepoint</referencedby>
-        <referencedby refid="classneforce_1_1codepoint_1a93d30d23160b1f7f0b113291cf174079" compoundref="codepoint_8hpp" startline="308" endline="309">codepoint</referencedby>
-        <referencedby refid="classneforce_1_1codepoint_1a4f3c08c18ba6af14298f1e8284193b9a" compoundref="codepoint_8hpp" startline="299" endline="300">codepoint</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1ac026d45430ee11ca733909a2464333a6" compoundref="codepoint_8hpp" startline="521" endline="522">codepoint</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1a93d30d23160b1f7f0b113291cf174079" compoundref="codepoint_8hpp" startline="514" endline="515">codepoint</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1a4f3c08c18ba6af14298f1e8284193b9a" compoundref="codepoint_8hpp" startline="507" endline="508">codepoint</referencedby>
         <referencedby refid="classneforce_1_1codepoint_1aebf25c00a363b9d3fb954382929e0ac0" compoundref="codepoint_8hpp" startline="163" endline="167">combine_surrogates</referencedby>
         <referencedby refid="classneforce_1_1codepoint_1a2cd38f62e74b7d8c162d8d64a8ce3003" compoundref="codepoint_8hpp" startline="222" endline="231">decode_utf16</referencedby>
         <referencedby refid="classneforce_1_1codepoint_1ab43cd2fd4c85db812bcb15fda1ead72d">decode_utf8</referencedby>
@@ -535,19 +2104,19 @@ UTF-32编码直接对应Unicode码点值。 </para>
 <parametername>value</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>原始码点值</para>
+<para>原始码点值 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-如果值非法，自动替换为U+FFFD。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="299" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="299" bodyend="300"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="507" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="507" bodyend="508"/>
         <references refid="classneforce_1_1codepoint_1aacbcf965d7d41d282d0e1df75a35de58">codepoint</references>
         <references refid="classneforce_1_1codepoint_1ab0f16f2a298048e06a19617e45e9571f" compoundref="codepoint_8hpp" startline="179" endline="181">is_valid_codepoint</references>
         <references refid="classneforce_1_1codepoint_1abcd63fd3b8f08f7b485d13ce29b96740" compoundref="codepoint_8hpp" startline="129">REPLACEMENT_VALUE</references>
-        <references refid="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" compoundref="codepoint_8hpp" startline="327" endline="327">value</references>
+        <references refid="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" compoundref="codepoint_8hpp" startline="533" endline="533">value</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a93d30d23160b1f7f0b113291cf174079" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -568,17 +2137,17 @@ UTF-32编码直接对应Unicode码点值。 </para>
 <parametername>value</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>原始码点值</para>
+<para>原始码点值 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-如果值非法，自动替换为U+FFFD。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="308" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="308" bodyend="309"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="514" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="514" bodyend="515"/>
         <references refid="classneforce_1_1codepoint_1aacbcf965d7d41d282d0e1df75a35de58">codepoint</references>
-        <references refid="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" compoundref="codepoint_8hpp" startline="327" endline="327">value</references>
+        <references refid="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" compoundref="codepoint_8hpp" startline="533" endline="533">value</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1ac026d45430ee11ca733909a2464333a6" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -607,9 +2176,9 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="315" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="315" bodyend="316"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="521" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="521" bodyend="522"/>
         <references refid="classneforce_1_1codepoint_1aacbcf965d7d41d282d0e1df75a35de58">codepoint</references>
-        <references refid="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" compoundref="codepoint_8hpp" startline="327" endline="327">value</references>
+        <references refid="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" compoundref="codepoint_8hpp" startline="533" endline="533">value</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a89191815416e3a685c52c90ca0379479" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -626,7 +2195,7 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="318" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="524" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a7a6d74957a9001cd28274bf9b483d3a1" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1codepoint_1aacbcf965d7d41d282d0e1df75a35de58" kindref="member">codepoint</ref> &amp;</type>
@@ -643,7 +2212,7 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="319" column="25"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="525" column="25"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a0f49532f20dd0408a9c7e1ba2512fe36" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -660,7 +2229,7 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="320" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="526" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1afd6db6f58219fe6a410bc2f4cfe43ed6" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1codepoint_1aacbcf965d7d41d282d0e1df75a35de58" kindref="member">codepoint</ref> &amp;</type>
@@ -677,7 +2246,7 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="321" column="25"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="527" column="25"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -695,15 +2264,15 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="327" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="327" bodyend="327"/>
-        <references refid="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" compoundref="codepoint_8hpp" startline="327" endline="327">value</references>
-        <referencedby refid="classneforce_1_1codepoint_1ac026d45430ee11ca733909a2464333a6" compoundref="codepoint_8hpp" startline="315" endline="316">codepoint</referencedby>
-        <referencedby refid="classneforce_1_1codepoint_1a93d30d23160b1f7f0b113291cf174079" compoundref="codepoint_8hpp" startline="308" endline="309">codepoint</referencedby>
-        <referencedby refid="classneforce_1_1codepoint_1a4f3c08c18ba6af14298f1e8284193b9a" compoundref="codepoint_8hpp" startline="299" endline="300">codepoint</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="533" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="533" bodyend="533"/>
+        <references refid="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" compoundref="codepoint_8hpp" startline="533" endline="533">value</references>
+        <referencedby refid="classneforce_1_1codepoint_1ac026d45430ee11ca733909a2464333a6" compoundref="codepoint_8hpp" startline="521" endline="522">codepoint</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1a93d30d23160b1f7f0b113291cf174079" compoundref="codepoint_8hpp" startline="514" endline="515">codepoint</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1a4f3c08c18ba6af14298f1e8284193b9a" compoundref="codepoint_8hpp" startline="507" endline="508">codepoint</referencedby>
         <referencedby refid="classneforce_1_1codepoint_1a88095ae5e00702430a1933a8bd214203" compoundref="codepoint_8hpp" startline="240" endline="242">from_utf32</referencedby>
-        <referencedby refid="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" compoundref="codepoint_8hpp" startline="327" endline="327">value</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" compoundref="codepoint_8hpp" startline="533" endline="533">value</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1codepoint_1a8dafa73182b19d1ff87edc262a5fafb7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a8dafa73182b19d1ff87edc262a5fafb7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>int</type>
         <definition>int neforce::codepoint::display_width</definition>
         <argsstring>() const noexcept</argsstring>
@@ -715,13 +2284,46 @@ UTF-32编码直接对应Unicode码点值。 </para>
         <detaileddescription>
 <para><simplesect kind="return"><para>宽度值：0（不可见/零宽）、1（半角）、2（全角） </para>
 </simplesect>
-<simplesect kind="note"><para>参照 East Asian Width 标准及常见零宽字符规则。 </para>
+<simplesect kind="note"><para>参照 East Asian Width 标准及常见零宽字符规则 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="334" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="540" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="540" bodyend="545"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1codepoint_1a6ef8de2a8aea2d2735875683a98db8df" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::codepoint::write_utf8</definition>
+        <argsstring>(char *buffer) const noexcept</argsstring>
+        <name>write_utf8</name>
+        <qualifiedname>neforce::codepoint::write_utf8</qualifiedname>
+        <param>
+          <type>char *</type>
+          <declname>buffer</declname>
+        </param>
+        <briefdescription>
+<para>把码点编码为 UTF-8 写入缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>至少 4 字节的缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>写入的字节数（1 ~ 4） </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="552" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="552" bodyend="574"/>
+        <references refid="classneforce_1_1codepoint_1ab0f16f2a298048e06a19617e45e9571f" compoundref="codepoint_8hpp" startline="179" endline="181">is_valid_codepoint</references>
+        <references refid="classneforce_1_1codepoint_1abcd63fd3b8f08f7b485d13ce29b96740" compoundref="codepoint_8hpp" startline="129">REPLACEMENT_VALUE</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a2ea69f0e57815353fd0909be9ca57798" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>char32_t</type>
@@ -739,9 +2341,7 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="340" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="340" bodyend="340"/>
-        <references refid="classneforce_1_1codepoint_1a2ea69f0e57815353fd0909be9ca57798" compoundref="codepoint_8hpp" startline="340" endline="340">to_char32</references>
-        <referencedby refid="classneforce_1_1codepoint_1a2ea69f0e57815353fd0909be9ca57798" compoundref="codepoint_8hpp" startline="340" endline="340">to_char32</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="580" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="580" bodyend="580"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a6dfd0f58f741d86fae438da5c9245eed" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -759,7 +2359,7 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="346" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="346" bodyend="346"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="586" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="586" bodyend="586"/>
         <references refid="classneforce_1_1codepoint_1abcd63fd3b8f08f7b485d13ce29b96740" compoundref="codepoint_8hpp" startline="129">REPLACEMENT_VALUE</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1af6b4db2637ad45848bad2cee582d9636" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
@@ -778,7 +2378,7 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="352" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="352" bodyend="352"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="592" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="592" bodyend="592"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a4bdc1950a9eede757aa82039f274dd6f" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -796,7 +2396,7 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="358" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="358" bodyend="358"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="598" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="598" bodyend="598"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a82aa69e643a3880180bcb9b9b77c1591" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -814,10 +2414,10 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="364" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="364" bodyend="366"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="604" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="604" bodyend="606"/>
         <references refid="classneforce_1_1codepoint_1a1ba4538428b5afa62b409d63c5808d91" compoundref="codepoint_8hpp" startline="131">MAX_VALUE</references>
-        <referencedby refid="classneforce_1_1codepoint_1a282a06b9f89a3b1423366865f7f0daa7" compoundref="codepoint_8hpp" startline="372" endline="372">needs_surrogate_pair</referencedby>
-        <referencedby refid="classneforce_1_1codepoint_1a3084a68b878b2bfe0eef83fb512cd707" compoundref="codepoint_8hpp" startline="403" endline="403">utf16_length</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1a282a06b9f89a3b1423366865f7f0daa7" compoundref="codepoint_8hpp" startline="612" endline="612">needs_surrogate_pair</referencedby>
+        <referencedby refid="classneforce_1_1codepoint_1a3084a68b878b2bfe0eef83fb512cd707" compoundref="codepoint_8hpp" startline="643" endline="643">utf16_length</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a282a06b9f89a3b1423366865f7f0daa7" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -835,11 +2435,11 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="372" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="372" bodyend="372"/>
-        <references refid="classneforce_1_1codepoint_1a82aa69e643a3880180bcb9b9b77c1591" compoundref="codepoint_8hpp" startline="364" endline="366">is_supplementary</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="612" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="612" bodyend="612"/>
+        <references refid="classneforce_1_1codepoint_1a82aa69e643a3880180bcb9b9b77c1591" compoundref="codepoint_8hpp" startline="604" endline="606">is_supplementary</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1aa02370baaf68b6543230e62836e42c25" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::codepoint::utf8_length</definition>
         <argsstring>() const noexcept</argsstring>
         <name>utf8_length</name>
@@ -848,7 +2448,7 @@ UTF-32编码直接对应Unicode码点值。 </para>
 <para>UTF-8编码后的字节数 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>字节数（1~4）</para>
+<para><simplesect kind="return"><para>字节数</para>
 </simplesect>
 根据码点值计算所需UTF-8编码长度：<itemizedlist>
 <listitem><para>U+0000 ~ U+007F: 1字节</para>
@@ -860,10 +2460,10 @@ UTF-32编码直接对应Unicode码点值。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="384" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="384" bodyend="395"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="624" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="624" bodyend="635"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a3084a68b878b2bfe0eef83fb512cd707" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::codepoint::utf16_length</definition>
         <argsstring>() const noexcept</argsstring>
         <name>utf16_length</name>
@@ -878,8 +2478,8 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="403" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="403" bodyend="403"/>
-        <references refid="classneforce_1_1codepoint_1a82aa69e643a3880180bcb9b9b77c1591" compoundref="codepoint_8hpp" startline="364" endline="366">is_supplementary</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="643" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="643" bodyend="643"/>
+        <references refid="classneforce_1_1codepoint_1a82aa69e643a3880180bcb9b9b77c1591" compoundref="codepoint_8hpp" startline="604" endline="606">is_supplementary</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1aa403e644ac055f708e1abbb4a06ff0ff" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -900,19 +2500,15 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
 <parametername>result</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>目标字符串</para>
+<para>目标字符串 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-将码点以UTF-8编码追加到string中。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="411" column="10"/>
-        <referencedby refid="structneforce_1_1wcharacter_1ad8e379eb24bd58f68007ba9e7d00104e" compoundref="utf_8hpp" startline="296" endline="313">neforce::wcharacter::to_string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1ad5b156ab2758bbfbf2f751efcc099671" compoundref="utf_8hpp" startline="353" endline="371">neforce::wcharacter::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1a5f14c1bbbc450900c02aa49f87c4ae88" compoundref="utf_8hpp" startline="378" endline="396">neforce::wcharacter::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1abb2cde0f5663a79a451579a252ad0ee0" compoundref="utf_8hpp" startline="328" endline="345">neforce::wcharacter::to_u8string</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="649" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1aa61cbc09c90b7dc816ae78bafdc0b384" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -933,15 +2529,15 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
 <parametername>result</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>目标UTF-8字符串</para>
+<para>目标UTF-8字符串 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-将码点以UTF-8编码追加到u8string中。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="420" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="656" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a01f733b521a8ba5ed651da496e1fe04b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -966,11 +2562,11 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-将码点以UTF-16编码追加到u16string中。 BMP字符追加单个码元，辅助平面字符追加代理对。 </para>
+BMP字符追加单个码元，辅助平面字符追加代理对。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="430" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="665" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a4610e317c5f62f9340011efe515abd94" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -991,16 +2587,15 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
 <parametername>result</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>目标UTF-32字符串</para>
+<para>目标UTF-32字符串 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-将码点直接追加到u32string中（一个码元）。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="438" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="438" bodyend="438"/>
-        <references refid="classneforce_1_1basic__string_1a413f7580699d8fbfe1b139411a554b51" compoundref="basic__string_8hpp" startline="1545" endline="1545">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::push_back</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="671" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="671" bodyend="671"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a8be07304bc03ce847b1ebef24db266d2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1029,7 +2624,7 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="444" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="677" column="10"/>
         <references refid="classneforce_1_1codepoint_1aacbcf965d7d41d282d0e1df75a35de58">codepoint</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a122aa01643076510f8cf676429e0563c" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
@@ -1048,7 +2643,7 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="446" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="446" bodyend="446"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="679" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="679" bodyend="679"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1aca84aba349299d9d55ac7d4dc280e1e7" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1066,7 +2661,7 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="447" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="447" bodyend="447"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="680" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="680" bodyend="680"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1ac6e3031c3652a90e76ad3b2cddb22c67" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1084,7 +2679,7 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="448" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="448" bodyend="448"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="681" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="681" bodyend="681"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1a5e18dd3f6821a754a1fc2825a9d90744" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1102,7 +2697,7 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="449" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="449" bodyend="449"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="682" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="682" bodyend="682"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1affebc768c431d8234d0461665f820f8b" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1120,7 +2715,7 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="450" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="450" bodyend="450"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="683" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="683" bodyend="683"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1aed0b7175f1f4dcf2c06bbae199f37a92" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1138,7 +2733,7 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="451" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="451" bodyend="451"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="684" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="684" bodyend="684"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1acf12b47c1cdb627de86398c2f79100ea" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1156,7 +2751,7 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="453" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="453" bodyend="453"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="686" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="686" bodyend="686"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1codepoint_1ae98310936ad0e11e396b058999f478d4" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1174,7 +2769,7 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="454" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="454" bodyend="454"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="687" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="687" bodyend="687"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1183,8 +2778,13 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
     <detaileddescription>
 <para>封装一个经过验证的Unicode码点（U+0000 ~ U+10FFFF，排除代理项）。 非法值在构造时自动替换为U+FFFD（替换字符）。 提供UTF-8、UTF-16、UTF-32之间的转换功能。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="126" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="126" bodyend="455"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" line="126" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/codepoint.hpp" bodystart="126" bodyend="688"/>
     <listofallmembers>
+      <member refid="classneforce_1_1codepoint_1a93a4f51963ab140c3d7766cd8f60bfa8" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>append_chunk</name></member>
+      <member refid="classneforce_1_1codepoint_1a71a196908ee6a1feae3d2fd965272d1f" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>append_chunk</name></member>
+      <member refid="classneforce_1_1codepoint_1aeda2850d74ee18663136e77af909627c" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>append_chunk</name></member>
+      <member refid="classneforce_1_1codepoint_1a10baa0dac315112bd05f4d5b371e92d2" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>append_chunk</name></member>
+      <member refid="classneforce_1_1codepoint_1a1d9806efe58adbb7e3366e8e2abb3653" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>append_chunk</name></member>
       <member refid="classneforce_1_1codepoint_1aa403e644ac055f708e1abbb4a06ff0ff" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>append_to</name></member>
       <member refid="classneforce_1_1codepoint_1aa61cbc09c90b7dc816ae78bafdc0b384" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>append_to</name></member>
       <member refid="classneforce_1_1codepoint_1a01f733b521a8ba5ed651da496e1fe04b" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>append_to</name></member>
@@ -1198,8 +2798,32 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
       <member refid="classneforce_1_1codepoint_1a0f49532f20dd0408a9c7e1ba2512fe36" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>codepoint</name></member>
       <member refid="classneforce_1_1codepoint_1aebf25c00a363b9d3fb954382929e0ac0" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>combine_surrogates</name></member>
       <member refid="classneforce_1_1codepoint_1a2cd38f62e74b7d8c162d8d64a8ce3003" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf16</name></member>
+      <member refid="classneforce_1_1codepoint_1ad8d083bd644d9c9e30cae0e7c015a682" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf16</name></member>
+      <member refid="classneforce_1_1codepoint_1a29c9996fce5f72d2f6a61248175e2f45" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf16</name></member>
+      <member refid="classneforce_1_1codepoint_1a47f2b04f64992c3d2fc585405b1ff07d" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf16</name></member>
+      <member refid="classneforce_1_1codepoint_1aea9bfa0a175219879aa150ee29af1204" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf16</name></member>
+      <member refid="classneforce_1_1codepoint_1a09fd3fd46ab6898f6db04f67011d24b3" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf16</name></member>
+      <member refid="classneforce_1_1codepoint_1a576d83006d99e7f2bd8d624b972a14d8" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf16_chunk</name></member>
+      <member refid="classneforce_1_1codepoint_1a92c9d67964fd41630b364b0272c10674" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf32_chunk</name></member>
       <member refid="classneforce_1_1codepoint_1ab43cd2fd4c85db812bcb15fda1ead72d" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf8</name></member>
+      <member refid="classneforce_1_1codepoint_1aa1e8de39787f9d0c77b690390fe151ce" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf8</name></member>
+      <member refid="classneforce_1_1codepoint_1ae366c46d292ee86c1f0287c81b20da27" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf8</name></member>
+      <member refid="classneforce_1_1codepoint_1a631f2b1f7ac4d1505d4d508b5c0cf454" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf8</name></member>
+      <member refid="classneforce_1_1codepoint_1ac740985d94b2f555e2fa44c15bd30be4" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf8</name></member>
+      <member refid="classneforce_1_1codepoint_1a574ae08d22672cd006a68d0b75cc8181" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf8</name></member>
+      <member refid="classneforce_1_1codepoint_1a9f6315b547edd5bded8ec38cad15ce96" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_utf8_chunk</name></member>
+      <member refid="classneforce_1_1codepoint_1aaeea080b49c8efd9f6f57038474e1cd6" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_wchar</name></member>
+      <member refid="classneforce_1_1codepoint_1ad50ab705d0def461000ab9cc61a1eac1" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_wchar</name></member>
+      <member refid="classneforce_1_1codepoint_1ad29bca2fce41c6b20b3c1dc74cf91a5a" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_wchar</name></member>
+      <member refid="classneforce_1_1codepoint_1a06e108fc3e4c18a10e87abc4eef952a1" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_wchar</name></member>
+      <member refid="classneforce_1_1codepoint_1a3174a58802f5a13c4d0cbd775461c735" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>decode_wchar</name></member>
       <member refid="classneforce_1_1codepoint_1a8dafa73182b19d1ff87edc262a5fafb7" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>display_width</name></member>
+      <member refid="classneforce_1_1codepoint_1a456203374eb5ba4705f8ad96832a1264" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>display_width_wide</name></member>
+      <member refid="classneforce_1_1codepoint_1ae127c4136e6cea82ca2e9065d9047ec0" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>encode_utf32</name></member>
+      <member refid="classneforce_1_1codepoint_1aad19bd0cec2b640a68fb2d44d1a8997f" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>encode_utf32</name></member>
+      <member refid="classneforce_1_1codepoint_1aa694d1d1f2903f310b304868c8f6e12c" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>encode_utf32</name></member>
+      <member refid="classneforce_1_1codepoint_1aaf2516de215a14c0106903f0e161aa63" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>encode_utf32</name></member>
+      <member refid="classneforce_1_1codepoint_1af22285437b2ceadfdd47293beb81a154" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>encode_utf32</name></member>
       <member refid="classneforce_1_1codepoint_1a88095ae5e00702430a1933a8bd214203" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>from_utf32</name></member>
       <member refid="classneforce_1_1codepoint_1af6b4db2637ad45848bad2cee582d9636" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>is_ascii</name></member>
       <member refid="classneforce_1_1codepoint_1a4bdc1950a9eede757aa82039f274dd6f" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>is_bmp</name></member>
@@ -1224,11 +2848,15 @@ BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。
       <member refid="classneforce_1_1codepoint_1a03414bce8883208cf6d902021ac47053" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>replacement</name></member>
       <member refid="classneforce_1_1codepoint_1abcd63fd3b8f08f7b485d13ce29b96740" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>REPLACEMENT_VALUE</name></member>
       <member refid="classneforce_1_1codepoint_1a2ea69f0e57815353fd0909be9ca57798" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>to_char32</name></member>
-      <member refid="classneforce_1_1codepoint_1adee4b3a3e7cfc3af33fd10ad4fe6c543" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>utf16_codepoint</name></member>
+      <member refid="classneforce_1_1codepoint_1a9ce38a3b74dd7330ef150adf0e8bf610" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>transcode_utf16</name></member>
+      <member refid="classneforce_1_1codepoint_1ad0b8c38658fc91a66a42af46ddd0e773" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>transcode_utf32</name></member>
+      <member refid="classneforce_1_1codepoint_1a369b3467c573cbdefd54ad2ddcc41ee5" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>transcode_utf8</name></member>
+      <member refid="classneforce_1_1codepoint_1ad3d25880f861f2f69a4e6aaffc70ab18" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>utf16_codepoint</name></member>
       <member refid="classneforce_1_1codepoint_1a3084a68b878b2bfe0eef83fb512cd707" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>utf16_length</name></member>
       <member refid="classneforce_1_1codepoint_1aa02370baaf68b6543230e62836e42c25" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>utf8_length</name></member>
       <member refid="classneforce_1_1codepoint_1a7cee39f969dc9deb67e693d455e50c1f" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>value</name></member>
       <member refid="classneforce_1_1codepoint_1a539e724cf8bbb5df8c5260251fbfa8eb" prot="private" virt="non-virtual"><scope>neforce::codepoint</scope><name>value_</name></member>
+      <member refid="classneforce_1_1codepoint_1a6ef8de2a8aea2d2735875683a98db8df" prot="public" virt="non-virtual"><scope>neforce::codepoint</scope><name>write_utf8</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

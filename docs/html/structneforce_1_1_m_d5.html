@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::MD5结构体 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1_m_d5.html','','structneforce_1_1_m_d5-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1_m_d5.html','','structneforce_1_1_m_d5-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,7 +110,7 @@ $(function(){initNavTree('structneforce_1_1_m_d5.html','','structneforce_1_1_m_d
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::MD5结构体 参考<div class="ingroups"><a class="el" href="group___encryption.html">加密算法</a> &raquo; <a class="el" href="group___m_d5.html">MD5</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::MD5结构体 参考<div class="ingroups"><a class="el" href="group___hash.html">哈希</a> &raquo; <a class="el" href="group___hash_crypto.html">密码学哈希</a> &raquo; <a class="el" href="group___m_d5.html">MD5</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -100,17 +121,94 @@ $(function(){initNavTree('structneforce_1_1_m_d5.html','','structneforce_1_1_m_d
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
-<tr class="memitem:ga4bc90ac9adebc716948ac600b5ecaae4" id="r_ga4bc90ac9adebc716948ac600b5ecaae4"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="group___encryption.html#ga4bc90ac9adebc716948ac600b5ecaae4">hash</a> (<a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>)</td></tr>
-<tr class="memdesc:ga4bc90ac9adebc716948ac600b5ecaae4"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算MD5哈希值  <br /></td></tr>
-<tr class="memitem:ga3649222fd76c2b7c47dada2ea5c66de7" id="r_ga3649222fd76c2b7c47dada2ea5c66de7"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="group___encryption.html#ga3649222fd76c2b7c47dada2ea5c66de7">hash_hex</a> (<a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>)</td></tr>
-<tr class="memdesc:ga3649222fd76c2b7c47dada2ea5c66de7"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算MD5哈希值的十六进制表示  <br /></td></tr>
+<tr class="memitem:a963198ae7e5daf56347bbed8aea838d0" id="r_a963198ae7e5daf56347bbed8aea838d0"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a963198ae7e5daf56347bbed8aea838d0">hash</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data)</td></tr>
+<tr class="memdesc:a963198ae7e5daf56347bbed8aea838d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算MD5哈希值  <br /></td></tr>
+<tr class="memitem:aed508692befbfe0fcffec8af8315f9fe" id="r_aed508692befbfe0fcffec8af8315f9fe"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#aed508692befbfe0fcffec8af8315f9fe">hash_hex</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data)</td></tr>
+<tr class="memdesc:aed508692befbfe0fcffec8af8315f9fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算MD5哈希值的十六进制表示  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>MD5哈希算法结构体 </p>
 <p>提供静态方法计算MD5哈希值，支持返回字节数组或十六进制字符串。 </p>
 
-<p class="definition">在文件 <a class="el" href="md5_8hpp_source.html">md5.hpp</a> 第 <a class="el" href="md5_8hpp_source.html#l00074">74</a> 行定义.</p>
-</div><hr/>该结构体的文档由以下文件生成:<ul>
+<p class="definition">在文件 <a class="el" href="md5_8hpp_source.html">md5.hpp</a> 第 <a class="el" href="md5_8hpp_source.html#l00075">75</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a963198ae7e5daf56347bbed8aea838d0" name="a963198ae7e5daf56347bbed8aea838d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a963198ae7e5daf56347bbed8aea838d0">&#9670;&#160;</a></span>hash()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::MD5::hash </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>计算MD5哈希值 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入数据 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>16字节的哈希值 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="md5_8hpp_source.html#l00127">neforce::md5()</a> , 以及 <a class="el" href="md5_8hpp_source.html#l00115">neforce::md5()</a>.</p>
+
+</div>
+</div>
+<a id="aed508692befbfe0fcffec8af8315f9fe" name="aed508692befbfe0fcffec8af8315f9fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed508692befbfe0fcffec8af8315f9fe">&#9670;&#160;</a></span>hash_hex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::MD5::hash_hex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>计算MD5哈希值的十六进制表示 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入数据 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>32字符的十六进制字符串 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="md5_8hpp_source.html#l00106">neforce::md5()</a> , 以及 <a class="el" href="md5_8hpp_source.html#l00097">neforce::md5()</a>.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
 <li><a class="el" href="md5_8hpp_source.html">md5.hpp</a></li>
 </ul>
 </div><!-- contents -->
@@ -127,7 +225,7 @@ $(function(){initNavTree('structneforce_1_1_m_d5.html','','structneforce_1_1_m_d
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="structneforce_1_1_m_d5.html">MD5</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

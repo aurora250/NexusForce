@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::icmp_socket类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1icmp__socket.html','','classneforce_1_1icmp__socket-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1icmp__socket.html','','classneforce_1_1icmp__socket-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,225 +114,210 @@ $(function(){initNavTree('classneforce_1_1icmp__socket.html','','classneforce_1_
 </div><!--header-->
 <div class="contents">
 
-<p>ICMP Socket类  
+<p>IPv4 ICMP 原始 Socket  
  <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="icmp__socket_8hpp_source.html">icmp_socket.hpp</a>&gt;</code></p>
 <div class="dynheader">
 类 neforce::icmp_socket 继承关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1icmp__socket__inherit__graph.svg" width="158" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1icmp__socket__inherit__graph.svg" width="158" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-类</h2></td></tr>
-<tr class="memitem:ping_5Fresult" id="r_ping_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icmp__socket_1_1ping__result.html">ping_result</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ping操作结果  <a href="structneforce_1_1icmp__socket_1_1ping__result.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:traceroute_5Fhop" id="r_traceroute_5Fhop"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icmp__socket_1_1traceroute__hop.html">traceroute_hop</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Traceroute跳点信息  <a href="structneforce_1_1icmp__socket_1_1traceroute__hop.html#details">更多...</a><br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
-Public 类型</h2></td></tr>
-<tr class="memitem:aa7e1c9ee2bb8fe59e3f19c3ca968526b" id="r_aa7e1c9ee2bb8fe59e3f19c3ca968526b"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#aa7e1c9ee2bb8fe59e3f19c3ca968526b">icmp_type</a> : uint8_t { <a class="el" href="#aa7e1c9ee2bb8fe59e3f19c3ca968526ba9b0665cd3059876e4ada1f13c9943069">ICMP_ECHO_REPLY</a> = 0
-, <a class="el" href="#aa7e1c9ee2bb8fe59e3f19c3ca968526ba9ba13c17ded5f46816d67f68c9d355b0">ICMP_ECHO_REQUEST</a> = 8
-, <a class="el" href="#aa7e1c9ee2bb8fe59e3f19c3ca968526baca638ddbcb21f5b46a72b07941e6bdb0">ICMP_TIME_EXCEEDED</a> = 11
- }</td></tr>
-<tr class="memdesc:aa7e1c9ee2bb8fe59e3f19c3ca968526b"><td class="mdescLeft">&#160;</td><td class="mdescRight">ICMP消息类型常量  <a href="#aa7e1c9ee2bb8fe59e3f19c3ca968526b">更多...</a><br /></td></tr>
-<tr class="inherit_header pub_types_classneforce_1_1socket__base"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_types_classneforce_1_1socket__base')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 类型 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
-<tr class="memitem:a322e65239feb4f0d2fa3bf3763f31256 inherit pub_types_classneforce_1_1socket__base" id="r_a322e65239feb4f0d2fa3bf3763f31256"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256">type</a> : int32_t { <br />
-&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256a2f05998d2a71cdc19b7109549bbe2646">STREAM</a> = SOCK_STREAM
-, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256a6a8389c72b69aa95f82e3ba835c8e207">DGRAM</a> = SOCK_DGRAM
-, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256a633d6abff0a3fc22404347728d195059">RAW</a> = SOCK_RAW
-, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256a006795aeeab570e4ca336932c33932f2">RDM</a> = SOCK_RDM
-, <br />
-&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256ab2b74031ec7ab401a06dc71d87906ed2">SEQPACKET</a> = SOCK_SEQPACKET
-, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256a009eaa7119fb4c83c5e487874d7e2218">CLOEXEC</a> = SOCK_CLOEXEC
-, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256aafc3203b70037086fb9aa7f2ced7a9f0">NONBLOCK</a> = SOCK_NONBLOCK
-, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256abf522445105e2f387f205558aadad537">DCCP</a> = SOCK_DCCP
-<br />
- }</td></tr>
-<tr class="memdesc:a322e65239feb4f0d2fa3bf3763f31256"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket 类型枚举  <a href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256">更多...</a><br /></td></tr>
-<tr class="memitem:a8cbdda2bb8a0e190c258eb25bb445992 inherit pub_types_classneforce_1_1socket__base" id="r_a8cbdda2bb8a0e190c258eb25bb445992"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> : int32_t { <br />
-&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ae1f2d5134ed2543d38a0de9751cf75d9">AUTO</a> = 0
-, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a7d6fe0dd606232f7155fdeae2ea620a9">ICMP</a> = IPPROTO_ICMP
-, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ab136ef5f6a01d816991fe3cf7a6ac763">TCP</a> = IPPROTO_TCP
-, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992af5ef036b4d8b630721e51fe23489fbc9">UDP</a> = IPPROTO_UDP
-, <br />
-&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a74096394e1dbe6f5b2ac4d54d4e88c97">SCTP</a> = IPPROTO_SCTP
-, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a633d6abff0a3fc22404347728d195059">RAW</a> = IPPROTO_RAW
-, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a3e30ce90c5b1d89ae09b7d4c73d8e172">ESP</a> = IPPROTO_ESP
-, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ae99c19dec2b574bc5d4990504f6cf550">AH</a> = IPPROTO_AH
-, <br />
-&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992abf522445105e2f387f205558aadad537">DCCP</a> = IPPROTO_DCCP
-, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992aa12a3079e14ced46e69ba52b8a90b21a">IP</a> = ETH_P_IP
-, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ae18712a7bcb07021704b7d53577c8501">ARP</a> = ETH_P_ARP
-, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a3fbcd320695e3a01273994471d09cc36">IPV6</a> = ETH_P_IPV6
-, <br />
-&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ac4a8afa234be2060691c81928eb1b701">LAT</a> = ETH_P_LAT
-, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a9881f82f0dd89588831f9d1682bd5492">VLAN</a> = ETH_P_8021Q
-, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a2bad208e9a1343317d536d15106834ef">LLDP</a> = ETH_P_LLDP
-, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a32ea4687a585ba359fefb81028f20adb">MPLS</a> = ETH_P_MPLS_UC
-<br />
- }</td></tr>
-<tr class="memdesc:a8cbdda2bb8a0e190c258eb25bb445992"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket 协议枚举  <a href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">更多...</a><br /></td></tr>
-<tr class="memitem:a4c5f2953bd5b46ee48a334d5c247bc0d inherit pub_types_classneforce_1_1socket__base" id="r_a4c5f2953bd5b46ee48a334d5c247bc0d"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>native_handle_type</b></td></tr>
-<tr class="memdesc:a4c5f2953bd5b46ee48a334d5c247bc0d inherit pub_types_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">平台原生句柄类型 <br /></td></tr>
-<tr class="memitem:a90d93d8cb0d95db21274a08b6d27205a inherit pub_types_classneforce_1_1socket__base" id="r_a90d93d8cb0d95db21274a08b6d27205a"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>family</b> = <a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_address::family</a></td></tr>
-<tr class="memdesc:a90d93d8cb0d95db21274a08b6d27205a inherit pub_types_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">网络地址族类型 <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a3570c151adec6c416fa41eacd799926c" id="r_a3570c151adec6c416fa41eacd799926c"><td class="memItemLeft"><a id="a3570c151adec6c416fa41eacd799926c" name="a3570c151adec6c416fa41eacd799926c"></a>
-&#160;</td><td class="memItemRight"><b>icmp_socket</b> ()=default</td></tr>
-<tr class="memdesc:a3570c151adec6c416fa41eacd799926c"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数 <br /></td></tr>
-<tr class="memitem:a49870cae561262283efde7e18c05ca66" id="r_a49870cae561262283efde7e18c05ca66"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a49870cae561262283efde7e18c05ca66">icmp_socket</a> (<a class="el" href="classneforce_1_1socket__base.html#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a> fd) noexcept</td></tr>
-<tr class="memdesc:a49870cae561262283efde7e18c05ca66"><td class="mdescLeft">&#160;</td><td class="mdescRight">从原生句柄构造  <br /></td></tr>
+<tr class="memitem:a35b3a4c57f2c09693f5a651a8d4ad56d" id="r_a35b3a4c57f2c09693f5a651a8d4ad56d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a35b3a4c57f2c09693f5a651a8d4ad56d">icmp_socket</a> (<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd) noexcept</td></tr>
+<tr class="memdesc:a35b3a4c57f2c09693f5a651a8d4ad56d"><td class="mdescLeft">&#160;</td><td class="mdescRight">从原生句柄构造  <br /></td></tr>
 <tr class="memitem:a50fc7b97c473a0fbeab35fb917f20727" id="r_a50fc7b97c473a0fbeab35fb917f20727"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a50fc7b97c473a0fbeab35fb917f20727">open</a> ()</td></tr>
-<tr class="memdesc:a50fc7b97c473a0fbeab35fb917f20727"><td class="mdescLeft">&#160;</td><td class="mdescRight">打开ICMP socket  <br /></td></tr>
-<tr class="memitem:ab55084298084be71ee8028d8136a32d8" id="r_ab55084298084be71ee8028d8136a32d8"><td class="memItemLeft"><a class="el" href="structneforce_1_1icmp__socket_1_1ping__result.html">ping_result</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab55084298084be71ee8028d8136a32d8">ping</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;dest, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout, <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> sequence=0, const void *<a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>=nullptr, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> data_len=0)</td></tr>
-<tr class="memdesc:ab55084298084be71ee8028d8136a32d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行Ping操作  <br /></td></tr>
-<tr class="memitem:a463e462f1e68f80e93a3d30195ff1ef3" id="r_a463e462f1e68f80e93a3d30195ff1ef3"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1icmp__socket_1_1traceroute__hop.html">traceroute_hop</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a463e462f1e68f80e93a3d30195ff1ef3">traceroute</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;dest, int max_hops=30, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> probe_timeout=<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(1000), int probes_per_hop=3)</td></tr>
-<tr class="memdesc:a463e462f1e68f80e93a3d30195ff1ef3"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行Traceroute操作  <br /></td></tr>
-<tr class="inherit_header pub_methods_classneforce_1_1socket__base"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classneforce_1_1socket__base')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
-<tr class="memitem:a9b8731a4cb059cf60c43ca97aa688162 inherit pub_methods_classneforce_1_1socket__base" id="r_a9b8731a4cb059cf60c43ca97aa688162"><td class="memItemLeft">
-&#160;</td><td class="memItemRight"><b>socket_base</b> ()</td></tr>
-<tr class="memdesc:a9b8731a4cb059cf60c43ca97aa688162 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数 <br /></td></tr>
-<tr class="memitem:accb5b278a3bc2792f893357f1e7e9812 inherit pub_methods_classneforce_1_1socket__base" id="r_accb5b278a3bc2792f893357f1e7e9812"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#accb5b278a3bc2792f893357f1e7e9812">socket_base</a> (const <a class="el" href="classneforce_1_1socket__base.html#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a> fd) noexcept</td></tr>
-<tr class="memdesc:accb5b278a3bc2792f893357f1e7e9812 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">从原生句柄构造  <br /></td></tr>
-<tr class="memitem:a08db6bdff24ac7930d2010da313fe5f8 inherit pub_methods_classneforce_1_1socket__base" id="r_a08db6bdff24ac7930d2010da313fe5f8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a08db6bdff24ac7930d2010da313fe5f8">socket_base</a> (socket_base &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:a08db6bdff24ac7930d2010da313fe5f8 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
-<tr class="memitem:a9e86d2bd403dbba7ba100a163ea130d0 inherit pub_methods_classneforce_1_1socket__base" id="r_a9e86d2bd403dbba7ba100a163ea130d0"><td class="memItemLeft"><a class="el" href="classneforce_1_1socket__base.html#a9b8731a4cb059cf60c43ca97aa688162">socket_base</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a9e86d2bd403dbba7ba100a163ea130d0">operator=</a> (<a class="el" href="classneforce_1_1socket__base.html#a9b8731a4cb059cf60c43ca97aa688162">socket_base</a> &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:a9e86d2bd403dbba7ba100a163ea130d0 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
-<tr class="memitem:aef05deba68ee95bf9f5a5e3c408851a3 inherit pub_methods_classneforce_1_1socket__base" id="r_aef05deba68ee95bf9f5a5e3c408851a3"><td class="memItemLeft">
-virtual&#160;</td><td class="memItemRight"><b>~socket_base</b> ()</td></tr>
-<tr class="memdesc:aef05deba68ee95bf9f5a5e3c408851a3 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数 <br /></td></tr>
-<tr class="memitem:a55e7e77823236aaf022990256793783d inherit pub_methods_classneforce_1_1socket__base" id="r_a55e7e77823236aaf022990256793783d"><td class="memItemLeft"><a class="el" href="classneforce_1_1socket__base.html#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a55e7e77823236aaf022990256793783d">native_handle</a> () const noexcept</td></tr>
-<tr class="memdesc:a55e7e77823236aaf022990256793783d inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取原生句柄  <br /></td></tr>
-<tr class="memitem:a688c59e456551b33a230cb139dbd685a inherit pub_methods_classneforce_1_1socket__base" id="r_a688c59e456551b33a230cb139dbd685a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a688c59e456551b33a230cb139dbd685a">is_open</a> () const noexcept</td></tr>
-<tr class="memdesc:a688c59e456551b33a230cb139dbd685a inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查socket是否已打开  <br /></td></tr>
-<tr class="memitem:ac4c5240cbfd92f1b31e3f8dc7093987a inherit pub_methods_classneforce_1_1socket__base" id="r_ac4c5240cbfd92f1b31e3f8dc7093987a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ac4c5240cbfd92f1b31e3f8dc7093987a">operator bool</a> () const noexcept</td></tr>
-<tr class="memdesc:ac4c5240cbfd92f1b31e3f8dc7093987a inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">布尔转换运算符  <br /></td></tr>
-<tr class="memitem:aa25cb567f6980041f5dc74b91913eb6d inherit pub_methods_classneforce_1_1socket__base" id="r_aa25cb567f6980041f5dc74b91913eb6d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#aa25cb567f6980041f5dc74b91913eb6d">open</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a> f, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256">type</a> t=<a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256a2f05998d2a71cdc19b7109549bbe2646">type::STREAM</a>, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> p=<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ae1f2d5134ed2543d38a0de9751cf75d9">protocol::AUTO</a>)</td></tr>
-<tr class="memdesc:aa25cb567f6980041f5dc74b91913eb6d inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">打开socket  <br /></td></tr>
-<tr class="memitem:a8de8f78559fccaf6b9ed6da6b89f27c3 inherit pub_methods_classneforce_1_1socket__base" id="r_a8de8f78559fccaf6b9ed6da6b89f27c3"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a8de8f78559fccaf6b9ed6da6b89f27c3">close</a> () noexcept</td></tr>
-<tr class="memdesc:a8de8f78559fccaf6b9ed6da6b89f27c3 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭socket  <br /></td></tr>
-<tr class="memitem:a6b1c0921703871f28d6903be8f02690e inherit pub_methods_classneforce_1_1socket__base" id="r_a6b1c0921703871f28d6903be8f02690e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a6b1c0921703871f28d6903be8f02690e">try_open</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a> f, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256">type</a> t=<a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256a2f05998d2a71cdc19b7109549bbe2646">type::STREAM</a>, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> p=<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ae1f2d5134ed2543d38a0de9751cf75d9">protocol::AUTO</a>) noexcept</td></tr>
-<tr class="memdesc:a6b1c0921703871f28d6903be8f02690e inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试打开socket  <br /></td></tr>
-<tr class="memitem:acf76f07c4bb9652e701eb39247850f76 inherit pub_methods_classneforce_1_1socket__base" id="r_acf76f07c4bb9652e701eb39247850f76"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#acf76f07c4bb9652e701eb39247850f76">is_nonblocking</a> () const noexcept</td></tr>
-<tr class="memdesc:acf76f07c4bb9652e701eb39247850f76 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询是否为非阻塞模式  <br /></td></tr>
-<tr class="memitem:a9b75e2f51a01febdd29f2fd6941fd2ab inherit pub_methods_classneforce_1_1socket__base" id="r_a9b75e2f51a01febdd29f2fd6941fd2ab"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a9b75e2f51a01febdd29f2fd6941fd2ab">set_nonblocking</a> (bool enable) noexcept</td></tr>
-<tr class="memdesc:a9b75e2f51a01febdd29f2fd6941fd2ab inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置非阻塞模式  <br /></td></tr>
-<tr class="memitem:ac0d78cde8681391cedca79f28e89119e inherit pub_methods_classneforce_1_1socket__base" id="r_ac0d78cde8681391cedca79f28e89119e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ac0d78cde8681391cedca79f28e89119e">shutdown_send</a> () noexcept</td></tr>
-<tr class="memdesc:ac0d78cde8681391cedca79f28e89119e inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭发送方向  <br /></td></tr>
-<tr class="memitem:a852458c313e65acc1e74bc16130e0502 inherit pub_methods_classneforce_1_1socket__base" id="r_a852458c313e65acc1e74bc16130e0502"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a852458c313e65acc1e74bc16130e0502">shutdown_receive</a> () noexcept</td></tr>
-<tr class="memdesc:a852458c313e65acc1e74bc16130e0502 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭接收方向  <br /></td></tr>
-<tr class="memitem:a53d78f352e1c34a1d54f475d6eaf7922 inherit pub_methods_classneforce_1_1socket__base" id="r_a53d78f352e1c34a1d54f475d6eaf7922"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a53d78f352e1c34a1d54f475d6eaf7922">shutdown_both</a> () noexcept</td></tr>
-<tr class="memdesc:a53d78f352e1c34a1d54f475d6eaf7922 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭双向通信  <br /></td></tr>
-<tr class="memitem:aebf9cdaaa399bcbdff7e7a47345d039a inherit pub_methods_classneforce_1_1socket__base" id="r_aebf9cdaaa399bcbdff7e7a47345d039a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#aebf9cdaaa399bcbdff7e7a47345d039a">set_option</a> (int level, int optname, const void *value, ::socklen_t len) noexcept</td></tr>
-<tr class="memdesc:aebf9cdaaa399bcbdff7e7a47345d039a inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置socket选项  <br /></td></tr>
-<tr class="memitem:a17ec17b8a17e3bee456b0048596320a8 inherit pub_methods_classneforce_1_1socket__base" id="r_a17ec17b8a17e3bee456b0048596320a8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a17ec17b8a17e3bee456b0048596320a8">get_option</a> (int level, int optname, void *optval, ::socklen_t *optlen) const noexcept</td></tr>
-<tr class="memdesc:a17ec17b8a17e3bee456b0048596320a8 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取socket选项  <br /></td></tr>
-<tr class="memitem:a3fe176f51955f4696822063fb30d726a inherit pub_methods_classneforce_1_1socket__base" id="r_a3fe176f51955f4696822063fb30d726a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a3fe176f51955f4696822063fb30d726a">get_reuse_address</a> () const noexcept</td></tr>
-<tr class="memdesc:a3fe176f51955f4696822063fb30d726a inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询地址重用  <br /></td></tr>
-<tr class="memitem:af311eb5e4b8693da9b1d1e16d0b10d13 inherit pub_methods_classneforce_1_1socket__base" id="r_af311eb5e4b8693da9b1d1e16d0b10d13"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#af311eb5e4b8693da9b1d1e16d0b10d13">set_reuse_address</a> (bool enable=true) noexcept</td></tr>
-<tr class="memdesc:af311eb5e4b8693da9b1d1e16d0b10d13 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置地址重用  <br /></td></tr>
-<tr class="memitem:aa5bb48b1079264d9664fe804212faa37 inherit pub_methods_classneforce_1_1socket__base" id="r_aa5bb48b1079264d9664fe804212faa37"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#aa5bb48b1079264d9664fe804212faa37">get_reuse_port</a> () const noexcept</td></tr>
-<tr class="memdesc:aa5bb48b1079264d9664fe804212faa37 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询端口重用  <br /></td></tr>
-<tr class="memitem:ad2cd6c991e1b7689ecffadc57ec44df5 inherit pub_methods_classneforce_1_1socket__base" id="r_ad2cd6c991e1b7689ecffadc57ec44df5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ad2cd6c991e1b7689ecffadc57ec44df5">set_reuse_port</a> (bool enable=true) noexcept</td></tr>
-<tr class="memdesc:ad2cd6c991e1b7689ecffadc57ec44df5 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置端口重用  <br /></td></tr>
-<tr class="memitem:af49df530dda2a79b2c71300f8288bba7 inherit pub_methods_classneforce_1_1socket__base" id="r_af49df530dda2a79b2c71300f8288bba7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#af49df530dda2a79b2c71300f8288bba7">get_keep_alive</a> () const noexcept</td></tr>
-<tr class="memdesc:af49df530dda2a79b2c71300f8288bba7 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询TCP KeepAlive  <br /></td></tr>
-<tr class="memitem:ab55494ddb7435ace44483bf2a13d1b19 inherit pub_methods_classneforce_1_1socket__base" id="r_ab55494ddb7435ace44483bf2a13d1b19"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ab55494ddb7435ace44483bf2a13d1b19">set_keep_alive</a> (bool enable=true) noexcept</td></tr>
-<tr class="memdesc:ab55494ddb7435ace44483bf2a13d1b19 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置TCP KeepAlive  <br /></td></tr>
-<tr class="memitem:a21579daf2fbc2531ab85713ed529e487 inherit pub_methods_classneforce_1_1socket__base" id="r_a21579daf2fbc2531ab85713ed529e487"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a21579daf2fbc2531ab85713ed529e487">get_tcp_nodelay</a> () const noexcept</td></tr>
-<tr class="memdesc:a21579daf2fbc2531ab85713ed529e487 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询Nagle算法  <br /></td></tr>
-<tr class="memitem:a82ea11bfa98bbbd2ad2d9feeffd44782 inherit pub_methods_classneforce_1_1socket__base" id="r_a82ea11bfa98bbbd2ad2d9feeffd44782"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a82ea11bfa98bbbd2ad2d9feeffd44782">set_tcp_nodelay</a> (bool enable=true) noexcept</td></tr>
-<tr class="memdesc:a82ea11bfa98bbbd2ad2d9feeffd44782 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置禁用Nagle算法  <br /></td></tr>
-<tr class="memitem:a520522c4fdfcdc32ab604032228b959f inherit pub_methods_classneforce_1_1socket__base" id="r_a520522c4fdfcdc32ab604032228b959f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a520522c4fdfcdc32ab604032228b959f">get_receive_buffer_size</a> () const noexcept</td></tr>
-<tr class="memdesc:a520522c4fdfcdc32ab604032228b959f inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询接收缓冲区大小  <br /></td></tr>
-<tr class="memitem:a2b3e9bc783b3e3469bb213604220deed inherit pub_methods_classneforce_1_1socket__base" id="r_a2b3e9bc783b3e3469bb213604220deed"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a2b3e9bc783b3e3469bb213604220deed">set_receive_buffer_size</a> (int <a class="el" href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">size</a>) noexcept</td></tr>
-<tr class="memdesc:a2b3e9bc783b3e3469bb213604220deed inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置接收缓冲区大小  <br /></td></tr>
-<tr class="memitem:a91af69f055fd07c06ce5e03f7714dfcc inherit pub_methods_classneforce_1_1socket__base" id="r_a91af69f055fd07c06ce5e03f7714dfcc"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a91af69f055fd07c06ce5e03f7714dfcc">get_send_buffer_size</a> () const noexcept</td></tr>
-<tr class="memdesc:a91af69f055fd07c06ce5e03f7714dfcc inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询发送缓冲区大小  <br /></td></tr>
-<tr class="memitem:a5b90babf7b270d141fdeeab138550374 inherit pub_methods_classneforce_1_1socket__base" id="r_a5b90babf7b270d141fdeeab138550374"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a5b90babf7b270d141fdeeab138550374">set_send_buffer_size</a> (int <a class="el" href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">size</a>) noexcept</td></tr>
-<tr class="memdesc:a5b90babf7b270d141fdeeab138550374 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置发送缓冲区大小  <br /></td></tr>
-<tr class="memitem:a67995540ea809991a0b57c04be823fc6 inherit pub_methods_classneforce_1_1socket__base" id="r_a67995540ea809991a0b57c04be823fc6"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a67995540ea809991a0b57c04be823fc6">get_send_timeout</a> () const noexcept</td></tr>
-<tr class="memdesc:a67995540ea809991a0b57c04be823fc6 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取发送超时时间  <br /></td></tr>
-<tr class="memitem:a21e4ba35840c0cc904beaaf005a846b1 inherit pub_methods_classneforce_1_1socket__base" id="r_a21e4ba35840c0cc904beaaf005a846b1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a21e4ba35840c0cc904beaaf005a846b1">set_send_timeout</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout) noexcept</td></tr>
-<tr class="memdesc:a21e4ba35840c0cc904beaaf005a846b1 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置发送超时时间  <br /></td></tr>
-<tr class="memitem:acbd2aa324a89474bde619a624e3c9844 inherit pub_methods_classneforce_1_1socket__base" id="r_acbd2aa324a89474bde619a624e3c9844"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#acbd2aa324a89474bde619a624e3c9844">get_receive_timeout</a> () const noexcept</td></tr>
-<tr class="memdesc:acbd2aa324a89474bde619a624e3c9844 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取接收超时时间  <br /></td></tr>
-<tr class="memitem:a3e028a27cad5bca645c4d8f645751dfa inherit pub_methods_classneforce_1_1socket__base" id="r_a3e028a27cad5bca645c4d8f645751dfa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a3e028a27cad5bca645c4d8f645751dfa">set_receive_timeout</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout) noexcept</td></tr>
-<tr class="memdesc:a3e028a27cad5bca645c4d8f645751dfa inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置接收超时时间  <br /></td></tr>
-<tr class="memitem:abaa18d7f634b115ad1989ec023c0bf32 inherit pub_methods_classneforce_1_1socket__base" id="r_abaa18d7f634b115ad1989ec023c0bf32"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#abaa18d7f634b115ad1989ec023c0bf32">local_endpoint</a> () const</td></tr>
-<tr class="memdesc:abaa18d7f634b115ad1989ec023c0bf32 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取本地端点地址  <br /></td></tr>
-<tr class="memitem:ae1a4b45ff284ba83fac92aa5dc4a9adb inherit pub_methods_classneforce_1_1socket__base" id="r_ae1a4b45ff284ba83fac92aa5dc4a9adb"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ae1a4b45ff284ba83fac92aa5dc4a9adb">remote_endpoint</a> () const</td></tr>
-<tr class="memdesc:ae1a4b45ff284ba83fac92aa5dc4a9adb inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取远程端点地址  <br /></td></tr>
-<tr class="memitem:ae7a4566c2df82eb0ba3fff8b5fc7df46 inherit pub_methods_classneforce_1_1socket__base" id="r_ae7a4566c2df82eb0ba3fff8b5fc7df46"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ae7a4566c2df82eb0ba3fff8b5fc7df46">bind</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;endpoint)</td></tr>
-<tr class="memdesc:ae7a4566c2df82eb0ba3fff8b5fc7df46 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定socket到本地地址  <br /></td></tr>
-<tr class="memitem:aada611fdaa46fb9f055ef566be7fbd05 inherit pub_methods_classneforce_1_1socket__base" id="r_aada611fdaa46fb9f055ef566be7fbd05"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#aada611fdaa46fb9f055ef566be7fbd05">listen</a> (int backlog)</td></tr>
-<tr class="memdesc:aada611fdaa46fb9f055ef566be7fbd05 inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始监听连接（TCP）  <br /></td></tr>
-<tr class="memitem:a32f1e147a349925c32839fa1ce3b8fdc inherit pub_methods_classneforce_1_1socket__base" id="r_a32f1e147a349925c32839fa1ce3b8fdc"><td class="memItemLeft"><a class="el" href="classneforce_1_1socket__base.html#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a32f1e147a349925c32839fa1ce3b8fdc">release</a> () noexcept</td></tr>
-<tr class="memdesc:a32f1e147a349925c32839fa1ce3b8fdc inherit pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放socket所有权  <br /></td></tr>
+<tr class="memdesc:a50fc7b97c473a0fbeab35fb917f20727"><td class="mdescLeft">&#160;</td><td class="mdescRight">打开 IPv4 原始 ICMP Socket  <br /></td></tr>
+<tr class="memitem:acc40317eb22951f7ff5958c46d62a944" id="r_acc40317eb22951f7ff5958c46d62a944"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acc40317eb22951f7ff5958c46d62a944">open</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a> family)</td></tr>
+<tr class="memdesc:acc40317eb22951f7ff5958c46d62a944"><td class="mdescLeft">&#160;</td><td class="mdescRight">打开指定地址族的 ICMP Socket  <br /></td></tr>
+<tr class="memitem:adfe0e160795abe5819ca81e260648709" id="r_adfe0e160795abe5819ca81e260648709"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adfe0e160795abe5819ca81e260648709">set_default_ttl</a> (<a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> ttl)</td></tr>
+<tr class="memdesc:adfe0e160795abe5819ca81e260648709"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置默认发送 TTL  <br /></td></tr>
+<tr class="memitem:a186619e3e03a026866fe6f496941bc61" id="r_a186619e3e03a026866fe6f496941bc61"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a186619e3e03a026866fe6f496941bc61">set_default_tos</a> (<a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> tos) noexcept</td></tr>
+<tr class="memdesc:a186619e3e03a026866fe6f496941bc61"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置默认发送 TOS  <br /></td></tr>
+<tr class="memitem:a644fbd04ccf9af280a9813d8a340e39a" id="r_a644fbd04ccf9af280a9813d8a340e39a"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a644fbd04ccf9af280a9813d8a340e39a">default_ttl</a> () const noexcept</td></tr>
+<tr class="memdesc:a644fbd04ccf9af280a9813d8a340e39a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取默认发送 TTL  <br /></td></tr>
+<tr class="memitem:aeb9d7ea458b6c08f3eac5461652658cb" id="r_aeb9d7ea458b6c08f3eac5461652658cb"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#aeb9d7ea458b6c08f3eac5461652658cb">default_tos</a> () const noexcept</td></tr>
+<tr class="memdesc:aeb9d7ea458b6c08f3eac5461652658cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取默认发送 TOS  <br /></td></tr>
+<tr class="memitem:a88dae6878ad2e8dd2dc5389daf05b1eb" id="r_a88dae6878ad2e8dd2dc5389daf05b1eb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a88dae6878ad2e8dd2dc5389daf05b1eb">bind_source</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;source)</td></tr>
+<tr class="memdesc:a88dae6878ad2e8dd2dc5389daf05b1eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定源地址  <br /></td></tr>
+<tr class="memitem:a27706a1a2d4cc22cab59e0c4e6c1f972" id="r_a27706a1a2d4cc22cab59e0c4e6c1f972"><td class="memItemLeft"><a id="a27706a1a2d4cc22cab59e0c4e6c1f972" name="a27706a1a2d4cc22cab59e0c4e6c1f972"></a>
+void&#160;</td><td class="memItemRight"><b>clear_source</b> () noexcept</td></tr>
+<tr class="memdesc:a27706a1a2d4cc22cab59e0c4e6c1f972"><td class="mdescLeft">&#160;</td><td class="mdescRight">清除源地址绑定 <br /></td></tr>
+<tr class="memitem:abae293b0309b7fde446948b36934f013" id="r_abae293b0309b7fde446948b36934f013"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abae293b0309b7fde446948b36934f013">send</a> (const <a class="el" href="classneforce_1_1icmp__message.html">icmp_message</a> &amp;message, const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;destination, <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> ttl, <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> tos)</td></tr>
+<tr class="memdesc:abae293b0309b7fde446948b36934f013"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送一条 ICMP 报文  <br /></td></tr>
+<tr class="memitem:a1e4cd0b135ad71aae60857907979f7e9" id="r_a1e4cd0b135ad71aae60857907979f7e9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1e4cd0b135ad71aae60857907979f7e9">send</a> (const <a class="el" href="classneforce_1_1icmp__message.html">icmp_message</a> &amp;message, const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;destination)</td></tr>
+<tr class="memdesc:a1e4cd0b135ad71aae60857907979f7e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用默认 TTL/TOS 发送 ICMP 报文  <br /></td></tr>
+<tr class="memitem:ae2d110f51d3aeed9550718d60ac31871" id="r_ae2d110f51d3aeed9550718d60ac31871"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1icmp__packet.html">icmp_packet</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae2d110f51d3aeed9550718d60ac31871">receive</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;target, <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> identifier, <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> sequence, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout, bool allow_errors=true)</td></tr>
+<tr class="memdesc:ae2d110f51d3aeed9550718d60ac31871"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收并匹配一条 ICMP 响应  <br /></td></tr>
+<tr class="memitem:ab55084298084be71ee8028d8136a32d8" id="r_ab55084298084be71ee8028d8136a32d8"><td class="memItemLeft"><a class="el" href="structneforce_1_1ping__result.html">ping_result</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab55084298084be71ee8028d8136a32d8">ping</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;dest, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout, <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> sequence=0, const void *data=nullptr, size_t data_len=0)</td></tr>
+<tr class="memdesc:ab55084298084be71ee8028d8136a32d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">单次同步 Ping  <br /></td></tr>
+<tr class="memitem:a7c28d8dbd137ebee264f835e7dc977ac" id="r_a7c28d8dbd137ebee264f835e7dc977ac"><td class="memItemLeft"><a class="el" href="structneforce_1_1ping__result.html">ping_result</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7c28d8dbd137ebee264f835e7dc977ac">ping</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;dest, const <a class="el" href="structneforce_1_1ping__options.html">ping_options</a> &amp;options)</td></tr>
+<tr class="memdesc:a7c28d8dbd137ebee264f835e7dc977ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">单次同步 Ping  <br /></td></tr>
+<tr class="memitem:a463e462f1e68f80e93a3d30195ff1ef3" id="r_a463e462f1e68f80e93a3d30195ff1ef3"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1traceroute__hop.html">traceroute_hop</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a463e462f1e68f80e93a3d30195ff1ef3">traceroute</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;dest, int max_hops=30, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> probe_timeout=<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(1000), int probes_per_hop=3)</td></tr>
+<tr class="memdesc:a463e462f1e68f80e93a3d30195ff1ef3"><td class="mdescLeft">&#160;</td><td class="mdescRight">同步 Traceroute  <br /></td></tr>
+<tr class="memitem:a4ec9c48f420cb81028a41169e03e69d9" id="r_a4ec9c48f420cb81028a41169e03e69d9"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1traceroute__hop.html">traceroute_hop</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4ec9c48f420cb81028a41169e03e69d9">traceroute</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;dest, const <a class="el" href="structneforce_1_1traceroute__options.html">traceroute_options</a> &amp;options)</td></tr>
+<tr class="memdesc:a4ec9c48f420cb81028a41169e03e69d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">同步 Traceroute  <br /></td></tr>
+<tr class="memitem:a9c7fbfa2e6e29429781bf9088769ec61" id="r_a9c7fbfa2e6e29429781bf9088769ec61"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="structneforce_1_1ping__result.html">ping_result</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9c7fbfa2e6e29429781bf9088769ec61">async_ping</a> (<a class="el" href="classneforce_1_1ip__address.html">ip_address</a> dest, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout, <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> sequence=0, const void *data=nullptr, size_t data_len=0, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:a9c7fbfa2e6e29429781bf9088769ec61"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步 Ping  <br /></td></tr>
+<tr class="memitem:ae6b9352aeefefb2d3936dffdac66c6df" id="r_ae6b9352aeefefb2d3936dffdac66c6df"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="structneforce_1_1ping__result.html">ping_result</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae6b9352aeefefb2d3936dffdac66c6df">async_ping</a> (<a class="el" href="classneforce_1_1ip__address.html">ip_address</a> dest, <a class="el" href="structneforce_1_1ping__options.html">ping_options</a> options, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:ae6b9352aeefefb2d3936dffdac66c6df"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步 Ping  <br /></td></tr>
+<tr class="memitem:a5610fc676c032f9a9f8c18c1cb9eca93" id="r_a5610fc676c032f9a9f8c18c1cb9eca93"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1traceroute__hop.html">traceroute_hop</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a5610fc676c032f9a9f8c18c1cb9eca93">async_traceroute</a> (<a class="el" href="classneforce_1_1ip__address.html">ip_address</a> dest, <a class="el" href="structneforce_1_1traceroute__options.html">traceroute_options</a> options={}, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:a5610fc676c032f9a9f8c18c1cb9eca93"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步 Traceroute  <br /></td></tr>
+<tr class="inherit_header pub_methods_classneforce_1_1ip__socket"><td colspan="2">Public 成员函数 继承自 <a class="el" href="classneforce_1_1ip__socket.html">neforce::ip_socket</a></td></tr>
+<tr class="memitem:a4049446373a34fdb1368394b3d17540c pub_methods_classneforce_1_1ip__socket" id="r_a4049446373a34fdb1368394b3d17540c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ip__socket.html#a4049446373a34fdb1368394b3d17540c">ip_socket</a> (<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd) noexcept</td></tr>
+<tr class="memdesc:a4049446373a34fdb1368394b3d17540c pub_methods_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">从原生句柄构造  <br /></td></tr>
+<tr class="memitem:a7b68bd78b961f4ca792f385e296cdb22 pub_methods_classneforce_1_1ip__socket" id="r_a7b68bd78b961f4ca792f385e296cdb22"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a>&#160;</td><td class="memItemRight"><b>address_family</b> () const noexcept</td></tr>
+<tr class="memdesc:a7b68bd78b961f4ca792f385e296cdb22 pub_methods_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取地址族 <br /></td></tr>
+<tr class="memitem:a4931794a3b297db3646a6c8b85e9dec2 pub_methods_classneforce_1_1ip__socket" id="r_a4931794a3b297db3646a6c8b85e9dec2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ip__socket.html#a4931794a3b297db3646a6c8b85e9dec2">is_ipv4</a> () const noexcept</td></tr>
+<tr class="memdesc:a4931794a3b297db3646a6c8b85e9dec2 pub_methods_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否为 IPv4  <br /></td></tr>
+<tr class="memitem:ac145bfaba7d2e8640b40ea30e4b64e0c pub_methods_classneforce_1_1ip__socket" id="r_ac145bfaba7d2e8640b40ea30e4b64e0c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ip__socket.html#ac145bfaba7d2e8640b40ea30e4b64e0c">is_ipv6</a> () const noexcept</td></tr>
+<tr class="memdesc:ac145bfaba7d2e8640b40ea30e4b64e0c pub_methods_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否为 IPv6  <br /></td></tr>
+<tr class="memitem:a4cdbfc7ec62fb1980c9b432567c544b8 pub_methods_classneforce_1_1ip__socket" id="r_a4cdbfc7ec62fb1980c9b432567c544b8"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ip__socket.html#a4cdbfc7ec62fb1980c9b432567c544b8">connect</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;endpoint)</td></tr>
+<tr class="memdesc:a4cdbfc7ec62fb1980c9b432567c544b8 pub_methods_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到远程 TCP 端点  <br /></td></tr>
+<tr class="memitem:ac28c4d988187869d423dd9c881b6c1ad pub_methods_classneforce_1_1ip__socket" id="r_ac28c4d988187869d423dd9c881b6c1ad"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ip__socket.html#ac28c4d988187869d423dd9c881b6c1ad">close</a> () noexcept override</td></tr>
+<tr class="memdesc:ac28c4d988187869d423dd9c881b6c1ad pub_methods_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭 socket  <br /></td></tr>
+<tr class="inherit_header pub_methods_classneforce_1_1socket__base"><td colspan="2">Public 成员函数 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
+<tr class="memitem:a96b13619ad3567ac5d7048b9227bd298 pub_methods_classneforce_1_1socket__base" id="r_a96b13619ad3567ac5d7048b9227bd298"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a96b13619ad3567ac5d7048b9227bd298">socket_base</a> (<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd) noexcept</td></tr>
+<tr class="memdesc:a96b13619ad3567ac5d7048b9227bd298 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">从原生句柄构造  <br /></td></tr>
+<tr class="memitem:a4ed507bf6b8ee968c9eed440901fd9d9 pub_methods_classneforce_1_1socket__base" id="r_a4ed507bf6b8ee968c9eed440901fd9d9"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a4ed507bf6b8ee968c9eed440901fd9d9">native_handle</a> () const noexcept</td></tr>
+<tr class="memdesc:a4ed507bf6b8ee968c9eed440901fd9d9 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取原生句柄  <br /></td></tr>
+<tr class="memitem:a688c59e456551b33a230cb139dbd685a pub_methods_classneforce_1_1socket__base" id="r_a688c59e456551b33a230cb139dbd685a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a688c59e456551b33a230cb139dbd685a">is_open</a> () const noexcept</td></tr>
+<tr class="memdesc:a688c59e456551b33a230cb139dbd685a pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查 socket 是否已打开  <br /></td></tr>
+<tr class="memitem:ac4c5240cbfd92f1b31e3f8dc7093987a pub_methods_classneforce_1_1socket__base" id="r_ac4c5240cbfd92f1b31e3f8dc7093987a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ac4c5240cbfd92f1b31e3f8dc7093987a">operator bool</a> () const noexcept</td></tr>
+<tr class="memdesc:ac4c5240cbfd92f1b31e3f8dc7093987a pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">布尔转换运算符  <br /></td></tr>
+<tr class="memitem:a31410a8014df25c0c3d4d3a22d12eb38 pub_methods_classneforce_1_1socket__base" id="r_a31410a8014df25c0c3d4d3a22d12eb38"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a31410a8014df25c0c3d4d3a22d12eb38">open</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a> f, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256">type</a> t=<a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256af7b44cfafd5c52223d5498196c8a2e7b">type::stream</a>, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> p=<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ae271e2d9f011df547b9b98db5a3f287a">protocol::auto_</a>)</td></tr>
+<tr class="memdesc:a31410a8014df25c0c3d4d3a22d12eb38 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">打开 socket  <br /></td></tr>
+<tr class="memitem:a97f81e976fc2c7ee3022d05b48924a12 pub_methods_classneforce_1_1socket__base" id="r_a97f81e976fc2c7ee3022d05b48924a12"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a97f81e976fc2c7ee3022d05b48924a12">try_open</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a> f, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256">type</a> t=<a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256af7b44cfafd5c52223d5498196c8a2e7b">type::stream</a>, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> p=<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ae271e2d9f011df547b9b98db5a3f287a">protocol::auto_</a>) noexcept</td></tr>
+<tr class="memdesc:a97f81e976fc2c7ee3022d05b48924a12 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试打开 socket  <br /></td></tr>
+<tr class="memitem:acf76f07c4bb9652e701eb39247850f76 pub_methods_classneforce_1_1socket__base" id="r_acf76f07c4bb9652e701eb39247850f76"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#acf76f07c4bb9652e701eb39247850f76">is_nonblocking</a> () const noexcept</td></tr>
+<tr class="memdesc:acf76f07c4bb9652e701eb39247850f76 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询是否为非阻塞模式  <br /></td></tr>
+<tr class="memitem:a9b75e2f51a01febdd29f2fd6941fd2ab pub_methods_classneforce_1_1socket__base" id="r_a9b75e2f51a01febdd29f2fd6941fd2ab"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a9b75e2f51a01febdd29f2fd6941fd2ab">set_nonblocking</a> (bool enable) noexcept</td></tr>
+<tr class="memdesc:a9b75e2f51a01febdd29f2fd6941fd2ab pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置非阻塞模式  <br /></td></tr>
+<tr class="memitem:ac0d78cde8681391cedca79f28e89119e pub_methods_classneforce_1_1socket__base" id="r_ac0d78cde8681391cedca79f28e89119e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ac0d78cde8681391cedca79f28e89119e">shutdown_send</a> () noexcept</td></tr>
+<tr class="memdesc:ac0d78cde8681391cedca79f28e89119e pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭发送方向  <br /></td></tr>
+<tr class="memitem:a852458c313e65acc1e74bc16130e0502 pub_methods_classneforce_1_1socket__base" id="r_a852458c313e65acc1e74bc16130e0502"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a852458c313e65acc1e74bc16130e0502">shutdown_receive</a> () noexcept</td></tr>
+<tr class="memdesc:a852458c313e65acc1e74bc16130e0502 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭接收方向  <br /></td></tr>
+<tr class="memitem:a53d78f352e1c34a1d54f475d6eaf7922 pub_methods_classneforce_1_1socket__base" id="r_a53d78f352e1c34a1d54f475d6eaf7922"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a53d78f352e1c34a1d54f475d6eaf7922">shutdown_both</a> () noexcept</td></tr>
+<tr class="memdesc:a53d78f352e1c34a1d54f475d6eaf7922 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭双向通信  <br /></td></tr>
+<tr class="memitem:a84923cbb37709d8b0c1fc4aa86e3cc93 pub_methods_classneforce_1_1socket__base" id="r_a84923cbb37709d8b0c1fc4aa86e3cc93"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a84923cbb37709d8b0c1fc4aa86e3cc93">set_option</a> (level<a class="el" href="classneforce_1_1socket__base.html#aec889920df86e2f5d303ba0dadc0f6f9">level</a> level<a class="el" href="classneforce_1_1socket__base.html#aec889920df86e2f5d303ba0dadc0f6f9">level</a>, int optname, const void *value, ::socklen_t len) noexcept</td></tr>
+<tr class="memdesc:a84923cbb37709d8b0c1fc4aa86e3cc93 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置socket选项  <br /></td></tr>
+<tr class="memitem:a132e95790a93dcbe26bf152bc36dfa50 pub_methods_classneforce_1_1socket__base" id="r_a132e95790a93dcbe26bf152bc36dfa50"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a132e95790a93dcbe26bf152bc36dfa50">get_option</a> (level<a class="el" href="classneforce_1_1socket__base.html#aec889920df86e2f5d303ba0dadc0f6f9">level</a> level<a class="el" href="classneforce_1_1socket__base.html#aec889920df86e2f5d303ba0dadc0f6f9">level</a>, int optname, void *optval, ::socklen_t *optlen) const noexcept</td></tr>
+<tr class="memdesc:a132e95790a93dcbe26bf152bc36dfa50 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取socket选项  <br /></td></tr>
+<tr class="memitem:a3fe176f51955f4696822063fb30d726a pub_methods_classneforce_1_1socket__base" id="r_a3fe176f51955f4696822063fb30d726a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a3fe176f51955f4696822063fb30d726a">get_reuse_address</a> () const noexcept</td></tr>
+<tr class="memdesc:a3fe176f51955f4696822063fb30d726a pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询地址重用  <br /></td></tr>
+<tr class="memitem:af311eb5e4b8693da9b1d1e16d0b10d13 pub_methods_classneforce_1_1socket__base" id="r_af311eb5e4b8693da9b1d1e16d0b10d13"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#af311eb5e4b8693da9b1d1e16d0b10d13">set_reuse_address</a> (bool enable=true) noexcept</td></tr>
+<tr class="memdesc:af311eb5e4b8693da9b1d1e16d0b10d13 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置地址重用  <br /></td></tr>
+<tr class="memitem:aa5bb48b1079264d9664fe804212faa37 pub_methods_classneforce_1_1socket__base" id="r_aa5bb48b1079264d9664fe804212faa37"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#aa5bb48b1079264d9664fe804212faa37">get_reuse_port</a> () const noexcept</td></tr>
+<tr class="memdesc:aa5bb48b1079264d9664fe804212faa37 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询端口重用  <br /></td></tr>
+<tr class="memitem:ad2cd6c991e1b7689ecffadc57ec44df5 pub_methods_classneforce_1_1socket__base" id="r_ad2cd6c991e1b7689ecffadc57ec44df5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ad2cd6c991e1b7689ecffadc57ec44df5">set_reuse_port</a> (bool enable=true) noexcept</td></tr>
+<tr class="memdesc:ad2cd6c991e1b7689ecffadc57ec44df5 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置端口重用  <br /></td></tr>
+<tr class="memitem:af49df530dda2a79b2c71300f8288bba7 pub_methods_classneforce_1_1socket__base" id="r_af49df530dda2a79b2c71300f8288bba7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#af49df530dda2a79b2c71300f8288bba7">get_keep_alive</a> () const noexcept</td></tr>
+<tr class="memdesc:af49df530dda2a79b2c71300f8288bba7 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询 TCP KeepAlive  <br /></td></tr>
+<tr class="memitem:ab55494ddb7435ace44483bf2a13d1b19 pub_methods_classneforce_1_1socket__base" id="r_ab55494ddb7435ace44483bf2a13d1b19"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ab55494ddb7435ace44483bf2a13d1b19">set_keep_alive</a> (bool enable=true) noexcept</td></tr>
+<tr class="memdesc:ab55494ddb7435ace44483bf2a13d1b19 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 TCP KeepAlive  <br /></td></tr>
+<tr class="memitem:a21579daf2fbc2531ab85713ed529e487 pub_methods_classneforce_1_1socket__base" id="r_a21579daf2fbc2531ab85713ed529e487"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a21579daf2fbc2531ab85713ed529e487">get_tcp_nodelay</a> () const noexcept</td></tr>
+<tr class="memdesc:a21579daf2fbc2531ab85713ed529e487 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询 Nagle 算法  <br /></td></tr>
+<tr class="memitem:a82ea11bfa98bbbd2ad2d9feeffd44782 pub_methods_classneforce_1_1socket__base" id="r_a82ea11bfa98bbbd2ad2d9feeffd44782"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a82ea11bfa98bbbd2ad2d9feeffd44782">set_tcp_nodelay</a> (bool enable=true) noexcept</td></tr>
+<tr class="memdesc:a82ea11bfa98bbbd2ad2d9feeffd44782 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置禁用 Nagle 算法  <br /></td></tr>
+<tr class="memitem:a520522c4fdfcdc32ab604032228b959f pub_methods_classneforce_1_1socket__base" id="r_a520522c4fdfcdc32ab604032228b959f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a520522c4fdfcdc32ab604032228b959f">get_receive_buffer_size</a> () const noexcept</td></tr>
+<tr class="memdesc:a520522c4fdfcdc32ab604032228b959f pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询接收缓冲区大小  <br /></td></tr>
+<tr class="memitem:a2b3e9bc783b3e3469bb213604220deed pub_methods_classneforce_1_1socket__base" id="r_a2b3e9bc783b3e3469bb213604220deed"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a2b3e9bc783b3e3469bb213604220deed">set_receive_buffer_size</a> (int size) noexcept</td></tr>
+<tr class="memdesc:a2b3e9bc783b3e3469bb213604220deed pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置接收缓冲区大小  <br /></td></tr>
+<tr class="memitem:a91af69f055fd07c06ce5e03f7714dfcc pub_methods_classneforce_1_1socket__base" id="r_a91af69f055fd07c06ce5e03f7714dfcc"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a91af69f055fd07c06ce5e03f7714dfcc">get_send_buffer_size</a> () const noexcept</td></tr>
+<tr class="memdesc:a91af69f055fd07c06ce5e03f7714dfcc pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询发送缓冲区大小  <br /></td></tr>
+<tr class="memitem:a5b90babf7b270d141fdeeab138550374 pub_methods_classneforce_1_1socket__base" id="r_a5b90babf7b270d141fdeeab138550374"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a5b90babf7b270d141fdeeab138550374">set_send_buffer_size</a> (int size) noexcept</td></tr>
+<tr class="memdesc:a5b90babf7b270d141fdeeab138550374 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置发送缓冲区大小  <br /></td></tr>
+<tr class="memitem:a67995540ea809991a0b57c04be823fc6 pub_methods_classneforce_1_1socket__base" id="r_a67995540ea809991a0b57c04be823fc6"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a67995540ea809991a0b57c04be823fc6">get_send_timeout</a> () const noexcept</td></tr>
+<tr class="memdesc:a67995540ea809991a0b57c04be823fc6 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取发送超时时间  <br /></td></tr>
+<tr class="memitem:a21e4ba35840c0cc904beaaf005a846b1 pub_methods_classneforce_1_1socket__base" id="r_a21e4ba35840c0cc904beaaf005a846b1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a21e4ba35840c0cc904beaaf005a846b1">set_send_timeout</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout) noexcept</td></tr>
+<tr class="memdesc:a21e4ba35840c0cc904beaaf005a846b1 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置发送超时时间  <br /></td></tr>
+<tr class="memitem:acbd2aa324a89474bde619a624e3c9844 pub_methods_classneforce_1_1socket__base" id="r_acbd2aa324a89474bde619a624e3c9844"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#acbd2aa324a89474bde619a624e3c9844">get_receive_timeout</a> () const noexcept</td></tr>
+<tr class="memdesc:acbd2aa324a89474bde619a624e3c9844 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取接收超时时间  <br /></td></tr>
+<tr class="memitem:a3e028a27cad5bca645c4d8f645751dfa pub_methods_classneforce_1_1socket__base" id="r_a3e028a27cad5bca645c4d8f645751dfa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a3e028a27cad5bca645c4d8f645751dfa">set_receive_timeout</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout) noexcept</td></tr>
+<tr class="memdesc:a3e028a27cad5bca645c4d8f645751dfa pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置接收超时时间  <br /></td></tr>
+<tr class="memitem:abaa18d7f634b115ad1989ec023c0bf32 pub_methods_classneforce_1_1socket__base" id="r_abaa18d7f634b115ad1989ec023c0bf32"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#abaa18d7f634b115ad1989ec023c0bf32">local_endpoint</a> () const</td></tr>
+<tr class="memdesc:abaa18d7f634b115ad1989ec023c0bf32 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取本地端点地址  <br /></td></tr>
+<tr class="memitem:ae1a4b45ff284ba83fac92aa5dc4a9adb pub_methods_classneforce_1_1socket__base" id="r_ae1a4b45ff284ba83fac92aa5dc4a9adb"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ae1a4b45ff284ba83fac92aa5dc4a9adb">remote_endpoint</a> () const</td></tr>
+<tr class="memdesc:ae1a4b45ff284ba83fac92aa5dc4a9adb pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取远程端点地址  <br /></td></tr>
+<tr class="memitem:ae7a4566c2df82eb0ba3fff8b5fc7df46 pub_methods_classneforce_1_1socket__base" id="r_ae7a4566c2df82eb0ba3fff8b5fc7df46"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ae7a4566c2df82eb0ba3fff8b5fc7df46">bind</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;endpoint)</td></tr>
+<tr class="memdesc:ae7a4566c2df82eb0ba3fff8b5fc7df46 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定 socket 到本地地址  <br /></td></tr>
+<tr class="memitem:aada611fdaa46fb9f055ef566be7fbd05 pub_methods_classneforce_1_1socket__base" id="r_aada611fdaa46fb9f055ef566be7fbd05"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#aada611fdaa46fb9f055ef566be7fbd05">listen</a> (int backlog)</td></tr>
+<tr class="memdesc:aada611fdaa46fb9f055ef566be7fbd05 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始监听连接  <br /></td></tr>
+<tr class="memitem:ad2ed90398249a4c85783df561aa53e83 pub_methods_classneforce_1_1socket__base" id="r_ad2ed90398249a4c85783df561aa53e83"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ad2ed90398249a4c85783df561aa53e83">release</a> () noexcept</td></tr>
+<tr class="memdesc:ad2ed90398249a4c85783df561aa53e83 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放 socket 所有权  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a935e7ccb826966971d685331a71bb0af" id="r_a935e7ccb826966971d685331a71bb0af"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a935e7ccb826966971d685331a71bb0af">accepts_response</a> (const <a class="el" href="structneforce_1_1icmp__packet.html">icmp_packet</a> &amp;packet, const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;target, <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> identifier, <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> sequence, bool allow_errors=true) noexcept</td></tr>
+<tr class="memdesc:a935e7ccb826966971d685331a71bb0af"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断收到的包是否匹配一次探测  <br /></td></tr>
+<tr class="inherit_header pub_static_methods_classneforce_1_1socket__base"><td colspan="2">静态 Public 成员函数 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
+<tr class="memitem:a93213518244a4ced639f11db2b16a5d6 pub_static_methods_classneforce_1_1socket__base" id="r_a93213518244a4ced639f11db2b16a5d6"><td class="memItemLeft">static <a class="el" href="classneforce_1_1socket__base.html#a4b09afc94111cd02a8979962e3ceec0f">state</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a93213518244a4ced639f11db2b16a5d6">to_state</a> (<a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> raw, bool udp=false) noexcept</td></tr>
+<tr class="memdesc:a93213518244a4ced639f11db2b16a5d6 pub_static_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">将平台相关的原始状态码归一化为统一枚举  <br /></td></tr>
+<tr class="memitem:a60e36639f89ee4aef7c9c0b4146052cd pub_static_methods_classneforce_1_1socket__base" id="r_a60e36639f89ee4aef7c9c0b4146052cd"><td class="memItemLeft">static <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a60e36639f89ee4aef7c9c0b4146052cd">state_name</a> (<a class="el" href="classneforce_1_1socket__base.html#a4b09afc94111cd02a8979962e3ceec0f">state</a> st) noexcept</td></tr>
+<tr class="memdesc:a60e36639f89ee4aef7c9c0b4146052cd pub_static_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">将统一状态枚举转换为名称字符串  <br /></td></tr>
+<tr class="memitem:a9ecd15aca397ace821e12abd6e951a1a pub_static_methods_classneforce_1_1socket__base" id="r_a9ecd15aca397ace821e12abd6e951a1a"><td class="memItemLeft">static <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a9ecd15aca397ace821e12abd6e951a1a">state_name</a> (<a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> raw, bool udp) noexcept</td></tr>
+<tr class="memdesc:a9ecd15aca397ace821e12abd6e951a1a pub_static_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">将平台原始状态码直接转换为名称  <br /></td></tr>
+<tr class="memitem:a3451466fa1a95f6fbda4cd39b2f8cdf5 pub_static_methods_classneforce_1_1socket__base" id="r_a3451466fa1a95f6fbda4cd39b2f8cdf5"><td class="memItemLeft">static <a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1socket__base_1_1diag__entry.html">diag_entry</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a3451466fa1a95f6fbda4cd39b2f8cdf5">enumerate_sockets</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a> family, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> proto)</td></tr>
+<tr class="memdesc:a3451466fa1a95f6fbda4cd39b2f8cdf5 pub_static_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">枚举指定地址族与协议的套接字表  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 额外继承的成员函数</h2></td></tr>
-<tr class="inherit_header pub_static_attribs_classneforce_1_1socket__base"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_static_attribs_classneforce_1_1socket__base')"><span class="dynarrow"><span class="arrowhead closed"></span></span>静态 Public 属性 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
-<tr class="memitem:af49691de702dac3413c30d84bb64f734 inherit pub_static_attribs_classneforce_1_1socket__base" id="r_af49691de702dac3413c30d84bb64f734"><td class="memItemLeft">static constexpr <a class="el" href="classneforce_1_1socket__base.html#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#af49691de702dac3413c30d84bb64f734">invalid_handle</a></td></tr>
-<tr class="memdesc:af49691de702dac3413c30d84bb64f734 inherit pub_static_attribs_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">无效句柄常量  <br /></td></tr>
-<tr class="inherit_header pro_attribs_classneforce_1_1socket__base"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_classneforce_1_1socket__base')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected 属性 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
-<tr class="memitem:a0d91356affbee30bd1e6f7cc483e508d inherit pro_attribs_classneforce_1_1socket__base" id="r_a0d91356affbee30bd1e6f7cc483e508d"><td class="memItemLeft">
-<a class="el" href="classneforce_1_1socket__base.html#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a>&#160;</td><td class="memItemRight"><b>fd_</b> = <a class="el" href="classneforce_1_1socket__base.html#af49691de702dac3413c30d84bb64f734">invalid_handle</a></td></tr>
-<tr class="memdesc:a0d91356affbee30bd1e6f7cc483e508d inherit pro_attribs_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Socket句柄 <br /></td></tr>
-<tr class="memitem:ad636c7b9448f24dcea9ae92e3b27c263 inherit pro_attribs_classneforce_1_1socket__base" id="r_ad636c7b9448f24dcea9ae92e3b27c263"><td class="memItemLeft">
-bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
-<tr class="memdesc:ad636c7b9448f24dcea9ae92e3b27c263 inherit pro_attribs_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">非阻塞模式状态跟踪 <br /></td></tr>
+<tr class="inherit_header pub_types_classneforce_1_1socket__base"><td colspan="2">Public 类型 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
+<tr class="memitem:a4b09afc94111cd02a8979962e3ceec0f pub_types_classneforce_1_1socket__base" id="r_a4b09afc94111cd02a8979962e3ceec0f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a4b09afc94111cd02a8979962e3ceec0f">state</a> : uint8_t { <br />
+ }</td></tr>
+<tr class="memdesc:a4b09afc94111cd02a8979962e3ceec0f pub_types_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">套接字状态  <a href="classneforce_1_1socket__base.html#a4b09afc94111cd02a8979962e3ceec0f">更多...</a><br /></td></tr>
+<tr class="memitem:a322e65239feb4f0d2fa3bf3763f31256 pub_types_classneforce_1_1socket__base" id="r_a322e65239feb4f0d2fa3bf3763f31256"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256">type</a> : int32_t { <br />
+&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256af7b44cfafd5c52223d5498196c8a2e7b">stream</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256afbf7c787e5a1bb8634a7639a596aa786">dgram</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256abdd166af3a63f7be696dd17a218a6ffb">raw</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256a4625809eb2690f70abd21c4a9aa6b2c7">rdm</a>
+, <br />
+&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256abce1aac2877561e29912f89b78354ae3">seqpacket</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a322e65239feb4f0d2fa3bf3763f31256 pub_types_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket 类型枚举  <a href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256">更多...</a><br /></td></tr>
+<tr class="memitem:aec889920df86e2f5d303ba0dadc0f6f9 pub_types_classneforce_1_1socket__base" id="r_aec889920df86e2f5d303ba0dadc0f6f9"><td class="memItemLeft"><a id="aec889920df86e2f5d303ba0dadc0f6f9" name="aec889920df86e2f5d303ba0dadc0f6f9"></a>enum class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#aec889920df86e2f5d303ba0dadc0f6f9">level</a> : int32_t </td></tr>
+<tr class="memdesc:aec889920df86e2f5d303ba0dadc0f6f9 pub_types_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket 选项层级 <br /></td></tr>
+<tr class="memitem:a8cbdda2bb8a0e190c258eb25bb445992 pub_types_classneforce_1_1socket__base" id="r_a8cbdda2bb8a0e190c258eb25bb445992"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> : int32_t { <br />
+&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ae271e2d9f011df547b9b98db5a3f287a">auto_</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a1249ce19ef6180e143506b5287be8a7a">icmp</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ae20bb202b1d5537b1415e3263a37ed78">tcp</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a84864c1fe095359bc9c5ac068e24e781">udp</a>
+, <br />
+&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992aae57ccdabf12f8d8b4e7daceab17510c">sctp</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992abdd166af3a63f7be696dd17a218a6ffb">raw</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a4878a0c647b31c5074ae45586fefd018">esp</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a3cf4046014cbdfaa7ea8e6904ab04608">ah</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a8cbdda2bb8a0e190c258eb25bb445992 pub_types_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket 协议枚举  <a href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">更多...</a><br /></td></tr>
+<tr class="inherit_header pub_static_attribs_classneforce_1_1socket__base"><td colspan="2">静态 Public 属性 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
+<tr class="memitem:aac239511f1efda7c70753fa254b391ea pub_static_attribs_classneforce_1_1socket__base" id="r_aac239511f1efda7c70753fa254b391ea"><td class="memItemLeft">
+static constexpr int&#160;</td><td class="memItemRight"><b>max_backlog</b></td></tr>
+<tr class="memdesc:aac239511f1efda7c70753fa254b391ea pub_static_attribs_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大连接队列数常量 <br /></td></tr>
+<tr class="inherit_header pro_attribs_classneforce_1_1ip__socket"><td colspan="2">Protected 属性 继承自 <a class="el" href="classneforce_1_1ip__socket.html">neforce::ip_socket</a></td></tr>
+<tr class="memitem:ad112f248857893cb5b44a5d2acea8893 pro_attribs_classneforce_1_1ip__socket" id="r_ad112f248857893cb5b44a5d2acea8893"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a>&#160;</td><td class="memItemRight"><b>family_</b></td></tr>
+<tr class="memdesc:ad112f248857893cb5b44a5d2acea8893 pro_attribs_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">地址族 <br /></td></tr>
+<tr class="inherit_header pro_attribs_classneforce_1_1socket__base"><td colspan="2">Protected 属性 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
+<tr class="memitem:a03cd7eb62ba553b016a8742768b75050 pro_attribs_classneforce_1_1socket__base" id="r_a03cd7eb62ba553b016a8742768b75050"><td class="memItemLeft">
+<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a>&#160;</td><td class="memItemRight"><b>fd_</b></td></tr>
+<tr class="memdesc:a03cd7eb62ba553b016a8742768b75050 pro_attribs_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Socket 句柄 <br /></td></tr>
+<tr class="memitem:ad636c7b9448f24dcea9ae92e3b27c263 pro_attribs_classneforce_1_1socket__base" id="r_ad636c7b9448f24dcea9ae92e3b27c263"><td class="memItemLeft">
+bool&#160;</td><td class="memItemRight"><b>nonblocking_</b></td></tr>
+<tr class="memdesc:ad636c7b9448f24dcea9ae92e3b27c263 pro_attribs_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">非阻塞模式状态跟踪 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>ICMP Socket类 </p>
-<p>实现ICMP协议的原始套接字，支持Ping和Traceroute功能。</p>
-<p>主要功能：</p><ul>
-<li>ICMP Echo请求/回复（Ping）</li>
-<li>网络路径追踪（Traceroute）</li>
-<li>ICMP超时消息处理</li>
-<li>RTT（往返时间）测量</li>
-<li>TTL设置和读取</li>
-</ul>
-<dl class="section note"><dt>注解</dt><dd>在Linux上需要root权限才能创建原始ICMP套接字。 Windows可能需要管理员权限。 </dd></dl>
+<div class="textblock"><p>IPv4 ICMP 原始 Socket </p>
+<dl class="section note"><dt>注解</dt><dd>原始 ICMP Socket 在 Linux/macOS/FreeBSD 需要 root/CAP_NET_RAW，Windows 需要管理员权限 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="icmp__socket_8hpp_source.html">icmp_socket.hpp</a> 第 <a class="el" href="icmp__socket_8hpp_source.html#l00203">203</a> 行定义.</p>
-</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">成员枚举类型说明</h2>
-<a id="aa7e1c9ee2bb8fe59e3f19c3ca968526b" name="aa7e1c9ee2bb8fe59e3f19c3ca968526b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa7e1c9ee2bb8fe59e3f19c3ca968526b">&#9670;&#160;</a></span>icmp_type</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">enum <a class="el" href="#aa7e1c9ee2bb8fe59e3f19c3ca968526b">neforce::icmp_socket::icmp_type</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>ICMP消息类型常量 </p>
-<table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="aa7e1c9ee2bb8fe59e3f19c3ca968526ba9b0665cd3059876e4ada1f13c9943069" name="aa7e1c9ee2bb8fe59e3f19c3ca968526ba9b0665cd3059876e4ada1f13c9943069"></a>ICMP_ECHO_REPLY&#160;</td><td class="fielddoc"><p>Echo Reply（Ping响应） </p>
-</td></tr>
-<tr><td class="fieldname"><a id="aa7e1c9ee2bb8fe59e3f19c3ca968526ba9ba13c17ded5f46816d67f68c9d355b0" name="aa7e1c9ee2bb8fe59e3f19c3ca968526ba9ba13c17ded5f46816d67f68c9d355b0"></a>ICMP_ECHO_REQUEST&#160;</td><td class="fielddoc"><p>Echo Request（Ping请求） </p>
-</td></tr>
-<tr><td class="fieldname"><a id="aa7e1c9ee2bb8fe59e3f19c3ca968526baca638ddbcb21f5b46a72b07941e6bdb0" name="aa7e1c9ee2bb8fe59e3f19c3ca968526baca638ddbcb21f5b46a72b07941e6bdb0"></a>ICMP_TIME_EXCEEDED&#160;</td><td class="fielddoc"><p>Time Exceeded（TTL超时） </p>
-</td></tr>
-</table>
-
-<p class="definition">在文件 <a class="el" href="icmp__socket_8hpp_source.html">icmp_socket.hpp</a> 第 <a class="el" href="icmp__socket_8hpp_source.html#l00209">209</a> 行定义.</p>
-
-</div>
-</div>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
-<a id="a49870cae561262283efde7e18c05ca66" name="a49870cae561262283efde7e18c05ca66"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a49870cae561262283efde7e18c05ca66">&#9670;&#160;</a></span>icmp_socket()</h2>
+<p class="definition">在文件 <a class="el" href="icmp__socket_8hpp_source.html">icmp_socket.hpp</a> 第 <a class="el" href="icmp__socket_8hpp_source.html#l00027">27</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a35b3a4c57f2c09693f5a651a8d4ad56d" name="a35b3a4c57f2c09693f5a651a8d4ad56d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35b3a4c57f2c09693f5a651a8d4ad56d">&#9670;&#160;</a></span>icmp_socket()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -322,13 +328,13 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
         <tr>
           <td class="memname">neforce::icmp_socket::icmp_socket </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1socket__base.html#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a></td>          <td class="paramname"><span class="paramname"><em>fd</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a></td>          <td class="paramname"><span class="paramname"><em>fd</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -336,18 +342,308 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 <p>从原生句柄构造 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fd</td><td>原生socket句柄 </td></tr>
+    <tr><td class="paramname">fd</td><td>原生 Socket 句柄 </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="icmp__socket_8hpp_source.html">icmp_socket.hpp</a> 第 <a class="el" href="icmp__socket_8hpp_source.html#l00254">254</a> 行定义.</p>
-
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a935e7ccb826966971d685331a71bb0af" name="a935e7ccb826966971d685331a71bb0af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a935e7ccb826966971d685331a71bb0af">&#9670;&#160;</a></span>accepts_response()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::icmp_socket::accepts_response </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1icmp__packet.html">icmp_packet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>packet</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>target</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>          <td class="paramname"><span class="paramname"><em>identifier</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>          <td class="paramname"><span class="paramname"><em>sequence</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>allow_errors</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断收到的包是否匹配一次探测 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">packet</td><td>已解析的 IPv4+ICMP 包 </td></tr>
+    <tr><td class="paramname">target</td><td>目标地址 </td></tr>
+    <tr><td class="paramname">identifier</td><td>期望 ID </td></tr>
+    <tr><td class="paramname">sequence</td><td>期望 Sequence </td></tr>
+    <tr><td class="paramname">allow_errors</td><td>是否接受错误类响应 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>匹配返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a935e7ccb826966971d685331a71bb0af">accepts_response()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a935e7ccb826966971d685331a71bb0af">accepts_response()</a>.</p>
+
+</div>
+</div>
+<a id="a9c7fbfa2e6e29429781bf9088769ec61" name="a9c7fbfa2e6e29429781bf9088769ec61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c7fbfa2e6e29429781bf9088769ec61">&#9670;&#160;</a></span>async_ping() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="structneforce_1_1ping__result.html">ping_result</a> &gt; &gt; neforce::icmp_socket::async_ping </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ip__address.html">ip_address</a></td>          <td class="paramname"><span class="paramname"><em>dest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>          <td class="paramname"><span class="paramname"><em>sequence</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>data</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>data_len</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>异步 Ping </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dest</td><td>目标 IPv4 地址 </td></tr>
+    <tr><td class="paramname">timeout</td><td>超时 </td></tr>
+    <tr><td class="paramname">sequence</td><td>序列号；0 表示自动分配 </td></tr>
+    <tr><td class="paramname">data</td><td>附加数据 </td></tr>
+    <tr><td class="paramname">data_len</td><td>附加数据长度 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Ping 结果或错误码 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+</div>
+</div>
+<a id="ae6b9352aeefefb2d3936dffdac66c6df" name="ae6b9352aeefefb2d3936dffdac66c6df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6b9352aeefefb2d3936dffdac66c6df">&#9670;&#160;</a></span>async_ping() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="structneforce_1_1ping__result.html">ping_result</a> &gt; &gt; neforce::icmp_socket::async_ping </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ip__address.html">ip_address</a></td>          <td class="paramname"><span class="paramname"><em>dest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1ping__options.html">ping_options</a></td>          <td class="paramname"><span class="paramname"><em>options</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>异步 Ping </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dest</td><td>目标 IPv4 地址 </td></tr>
+    <tr><td class="paramname">options</td><td>Ping 配置 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Ping 结果或错误码 </dd></dl>
+
+</div>
+</div>
+<a id="a5610fc676c032f9a9f8c18c1cb9eca93" name="a5610fc676c032f9a9f8c18c1cb9eca93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5610fc676c032f9a9f8c18c1cb9eca93">&#9670;&#160;</a></span>async_traceroute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1traceroute__hop.html">traceroute_hop</a> &gt; &gt; &gt; neforce::icmp_socket::async_traceroute </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ip__address.html">ip_address</a></td>          <td class="paramname"><span class="paramname"><em>dest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1traceroute__options.html">traceroute_options</a></td>          <td class="paramname"><span class="paramname"><em>options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>异步 Traceroute </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dest</td><td>目标 IPv4 地址 </td></tr>
+    <tr><td class="paramname">options</td><td>Traceroute 配置 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>跳点列表或错误码 </dd></dl>
+
+</div>
+</div>
+<a id="a88dae6878ad2e8dd2dc5389daf05b1eb" name="a88dae6878ad2e8dd2dc5389daf05b1eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88dae6878ad2e8dd2dc5389daf05b1eb">&#9670;&#160;</a></span>bind_source()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::icmp_socket::bind_source </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>绑定源地址 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source</td><td>源 IPv4 地址 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>地址无效或不是 IPv4 时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>绑定失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a88dae6878ad2e8dd2dc5389daf05b1eb">bind_source()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a88dae6878ad2e8dd2dc5389daf05b1eb">bind_source()</a>.</p>
+
+</div>
+</div>
+<a id="aeb9d7ea458b6c08f3eac5461652658cb" name="aeb9d7ea458b6c08f3eac5461652658cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb9d7ea458b6c08f3eac5461652658cb">&#9670;&#160;</a></span>default_tos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> neforce::icmp_socket::default_tos </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取默认发送 TOS </p>
+<dl class="section return"><dt>返回</dt><dd>TOS </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aeb9d7ea458b6c08f3eac5461652658cb">default_tos()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aeb9d7ea458b6c08f3eac5461652658cb">default_tos()</a>.</p>
+
+</div>
+</div>
+<a id="a644fbd04ccf9af280a9813d8a340e39a" name="a644fbd04ccf9af280a9813d8a340e39a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a644fbd04ccf9af280a9813d8a340e39a">&#9670;&#160;</a></span>default_ttl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> neforce::icmp_socket::default_ttl </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取默认发送 TTL </p>
+<dl class="section return"><dt>返回</dt><dd>TTL </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a644fbd04ccf9af280a9813d8a340e39a">default_ttl()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a644fbd04ccf9af280a9813d8a340e39a">default_ttl()</a>.</p>
+
+</div>
+</div>
 <a id="a50fc7b97c473a0fbeab35fb917f20727" name="a50fc7b97c473a0fbeab35fb917f20727"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a50fc7b97c473a0fbeab35fb917f20727">&#9670;&#160;</a></span>open()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a50fc7b97c473a0fbeab35fb917f20727">&#9670;&#160;</a></span>open() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -361,25 +657,113 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>打开ICMP socket </p>
+<p>打开 IPv4 原始 ICMP Socket </p>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket操作异常类">socket_exception</a></td><td>创建失败时抛出</td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>创建失败时抛出 </td></tr>
   </table>
   </dd>
 </dl>
-<p>创建原始ICMP套接字，需要适当权限。 </p>
+
+<p class="reference">引用了 <a class="el" href="#a50fc7b97c473a0fbeab35fb917f20727">open()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a50fc7b97c473a0fbeab35fb917f20727">open()</a> , 以及 <a class="el" href="#acc40317eb22951f7ff5958c46d62a944">open()</a>.</p>
 
 </div>
 </div>
-<a id="ab55084298084be71ee8028d8136a32d8" name="ab55084298084be71ee8028d8136a32d8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab55084298084be71ee8028d8136a32d8">&#9670;&#160;</a></span>ping()</h2>
+<a id="acc40317eb22951f7ff5958c46d62a944" name="acc40317eb22951f7ff5958c46d62a944"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc40317eb22951f7ff5958c46d62a944">&#9670;&#160;</a></span>open() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structneforce_1_1icmp__socket_1_1ping__result.html">ping_result</a> neforce::icmp_socket::ping </td>
+          <td class="memname">void neforce::icmp_socket::open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a></td>          <td class="paramname"><span class="paramname"><em>family</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>打开指定地址族的 ICMP Socket </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">family</td><td>地址族；当前只支持 inet4 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>地址族不支持时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>创建失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a50fc7b97c473a0fbeab35fb917f20727">open()</a>.</p>
+
+</div>
+</div>
+<a id="a7c28d8dbd137ebee264f835e7dc977ac" name="a7c28d8dbd137ebee264f835e7dc977ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c28d8dbd137ebee264f835e7dc977ac">&#9670;&#160;</a></span>ping() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1ping__result.html">ping_result</a> neforce::icmp_socket::ping </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>dest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1ping__options.html">ping_options</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>单次同步 Ping </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dest</td><td>目标 IPv4 地址 </td></tr>
+    <tr><td class="paramname">options</td><td>Ping 配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Ping 结果 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>参数非法或 socket 未打开时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>发送/接收失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ab55084298084be71ee8028d8136a32d8">ping()</a>.</p>
+
+</div>
+</div>
+<a id="ab55084298084be71ee8028d8136a32d8" name="ab55084298084be71ee8028d8136a32d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab55084298084be71ee8028d8136a32d8">&#9670;&#160;</a></span>ping() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1ping__result.html">ping_result</a> neforce::icmp_socket::ping </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>dest</em></span>, </td>
         </tr>
@@ -401,37 +785,334 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>data_len</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>data_len</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>执行Ping操作 </p>
+<p>单次同步 Ping </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">dest</td><td>目标IPv4地址 </td></tr>
-    <tr><td class="paramname">timeout</td><td>超时时间 </td></tr>
-    <tr><td class="paramname">sequence</td><td>序列号（默认0） </td></tr>
-    <tr><td class="paramname">data</td><td>附加数据（可选） </td></tr>
+    <tr><td class="paramname">dest</td><td>目标 IPv4 地址 </td></tr>
+    <tr><td class="paramname">timeout</td><td>超时 </td></tr>
+    <tr><td class="paramname">sequence</td><td>序列号；0 表示自动分配 </td></tr>
+    <tr><td class="paramname">data</td><td>附加数据 </td></tr>
     <tr><td class="paramname">data_len</td><td>附加数据长度 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>Ping结果</dd></dl>
-<p>发送ICMP Echo请求并等待响应，测量RTT。 </p>
+<dl class="section return"><dt>返回</dt><dd>Ping 结果 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>参数非法或 socket 未打开时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>发送/接收失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>, <a class="el" href="#ab55084298084be71ee8028d8136a32d8">ping()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a7c28d8dbd137ebee264f835e7dc977ac">ping()</a> , 以及 <a class="el" href="#ab55084298084be71ee8028d8136a32d8">ping()</a>.</p>
 
 </div>
 </div>
-<a id="a463e462f1e68f80e93a3d30195ff1ef3" name="a463e462f1e68f80e93a3d30195ff1ef3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a463e462f1e68f80e93a3d30195ff1ef3">&#9670;&#160;</a></span>traceroute()</h2>
+<a id="ae2d110f51d3aeed9550718d60ac31871" name="ae2d110f51d3aeed9550718d60ac31871"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2d110f51d3aeed9550718d60ac31871">&#9670;&#160;</a></span>receive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1icmp__packet.html">icmp_packet</a> &gt; neforce::icmp_socket::receive </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>target</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>          <td class="paramname"><span class="paramname"><em>identifier</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>          <td class="paramname"><span class="paramname"><em>sequence</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>allow_errors</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>接收并匹配一条 ICMP 响应 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">target</td><td>目标地址 </td></tr>
+    <tr><td class="paramname">identifier</td><td>期望 ID </td></tr>
+    <tr><td class="paramname">sequence</td><td>期望 Sequence </td></tr>
+    <tr><td class="paramname">timeout</td><td>超时 </td></tr>
+    <tr><td class="paramname">allow_errors</td><td>是否接受 Time Exceeded/Destination Unreachable/Parameter Problem </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>匹配的 IPv4+ICMP 包，超时返回空 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>socket 未打开或参数非法时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>接收失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>Windows raw socket 可能不交付 Time Exceeded </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ae2d110f51d3aeed9550718d60ac31871">receive()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ae2d110f51d3aeed9550718d60ac31871">receive()</a>.</p>
+
+</div>
+</div>
+<a id="a1e4cd0b135ad71aae60857907979f7e9" name="a1e4cd0b135ad71aae60857907979f7e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e4cd0b135ad71aae60857907979f7e9">&#9670;&#160;</a></span>send() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1icmp__socket_1_1traceroute__hop.html">traceroute_hop</a> &gt; neforce::icmp_socket::traceroute </td>
+          <td class="memname">void neforce::icmp_socket::send </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1icmp__message.html">icmp_message</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>message</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>destination</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>使用默认 TTL/TOS 发送 ICMP 报文 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>ICMP 报文 </td></tr>
+    <tr><td class="paramname">destination</td><td>目标 IPv4 地址 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>参数非法或 socket 未打开时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>发送失败或发送长度不完整时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#abae293b0309b7fde446948b36934f013">send()</a>.</p>
+
+</div>
+</div>
+<a id="abae293b0309b7fde446948b36934f013" name="abae293b0309b7fde446948b36934f013"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abae293b0309b7fde446948b36934f013">&#9670;&#160;</a></span>send() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::icmp_socket::send </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1icmp__message.html">icmp_message</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>message</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>destination</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>ttl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>tos</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>发送一条 ICMP 报文 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>合法 ICMP 报文 </td></tr>
+    <tr><td class="paramname">destination</td><td>目标 IPv4 地址 </td></tr>
+    <tr><td class="paramname">ttl</td><td>发送 TTL </td></tr>
+    <tr><td class="paramname">tos</td><td>发送 TOS </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>参数非法或 socket 未打开时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>发送失败或发送长度不完整时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#abae293b0309b7fde446948b36934f013">send()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a1e4cd0b135ad71aae60857907979f7e9">send()</a> , 以及 <a class="el" href="#abae293b0309b7fde446948b36934f013">send()</a>.</p>
+
+</div>
+</div>
+<a id="a186619e3e03a026866fe6f496941bc61" name="a186619e3e03a026866fe6f496941bc61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a186619e3e03a026866fe6f496941bc61">&#9670;&#160;</a></span>set_default_tos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::icmp_socket::set_default_tos </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>tos</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置默认发送 TOS </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">tos</td><td>TOS 字节 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a186619e3e03a026866fe6f496941bc61">set_default_tos()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a186619e3e03a026866fe6f496941bc61">set_default_tos()</a>.</p>
+
+</div>
+</div>
+<a id="adfe0e160795abe5819ca81e260648709" name="adfe0e160795abe5819ca81e260648709"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfe0e160795abe5819ca81e260648709">&#9670;&#160;</a></span>set_default_ttl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::icmp_socket::set_default_ttl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>ttl</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置默认发送 TTL </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ttl</td><td>1..255 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>越界时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#adfe0e160795abe5819ca81e260648709">set_default_ttl()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#adfe0e160795abe5819ca81e260648709">set_default_ttl()</a>.</p>
+
+</div>
+</div>
+<a id="a4ec9c48f420cb81028a41169e03e69d9" name="a4ec9c48f420cb81028a41169e03e69d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ec9c48f420cb81028a41169e03e69d9">&#9670;&#160;</a></span>traceroute() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1traceroute__hop.html">traceroute_hop</a> &gt; neforce::icmp_socket::traceroute </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>dest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1traceroute__options.html">traceroute_options</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>同步 Traceroute </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dest</td><td>目标 IPv4 地址 </td></tr>
+    <tr><td class="paramname">options</td><td>Traceroute 配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>跳点列表 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>参数非法或 socket 未打开时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>发送/接收失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a463e462f1e68f80e93a3d30195ff1ef3">traceroute()</a>.</p>
+
+</div>
+</div>
+<a id="a463e462f1e68f80e93a3d30195ff1ef3" name="a463e462f1e68f80e93a3d30195ff1ef3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a463e462f1e68f80e93a3d30195ff1ef3">&#9670;&#160;</a></span>traceroute() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1traceroute__hop.html">traceroute_hop</a> &gt; neforce::icmp_socket::traceroute </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>dest</em></span>, </td>
         </tr>
@@ -451,20 +1132,35 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>probes_per_hop</em></span><span class="paramdefsep"> = </span><span class="paramdefval">3</span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>执行Traceroute操作 </p>
+<p>同步 Traceroute </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">dest</td><td>目标IPv4地址 </td></tr>
-    <tr><td class="paramname">max_hops</td><td>最大跳数（默认30） </td></tr>
-    <tr><td class="paramname">probe_timeout</td><td>每跳探测超时时间（默认1000ms） </td></tr>
-    <tr><td class="paramname">probes_per_hop</td><td>每跳探测次数（默认3） </td></tr>
+    <tr><td class="paramname">dest</td><td>目标 IPv4 地址 </td></tr>
+    <tr><td class="paramname">max_hops</td><td>最大跳数 1..255 </td></tr>
+    <tr><td class="paramname">probe_timeout</td><td>单次探测超时 </td></tr>
+    <tr><td class="paramname">probes_per_hop</td><td>每跳探测次数 1..256 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>跳点信息列表</dd></dl>
-<p>通过逐步增加TTL值探测网络路径， 收集每个中间路由器的IP地址和响应时间。 </p>
+<dl class="section return"><dt>返回</dt><dd>跳点列表 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>参数非法或 socket 未打开时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>发送/接收失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a463e462f1e68f80e93a3d30195ff1ef3">traceroute()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a4ec9c48f420cb81028a41169e03e69d9">traceroute()</a> , 以及 <a class="el" href="#a463e462f1e68f80e93a3d30195ff1ef3">traceroute()</a>.</p>
 
 </div>
 </div>
@@ -485,7 +1181,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1icmp__socket.html">icmp_socket</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

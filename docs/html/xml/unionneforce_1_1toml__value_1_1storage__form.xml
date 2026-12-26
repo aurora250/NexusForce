@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="unionneforce_1_1toml__value_1_1storage__form" kind="struct" language="C++" prot="private">
+    <compoundname>neforce::toml_value::storage_form</compoundname>
+    <innerclass refid="structneforce_1_1toml__value_1_1storage__form_1_1extended__form" prot="public">neforce::toml_value::storage_form::extended_form</innerclass>
+    <innerclass refid="structneforce_1_1toml__value_1_1storage__form_1_1inline__form" prot="public">neforce::toml_value::storage_form::inline_form</innerclass>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="unionneforce_1_1toml__value_1_1storage__form_1a1f94072a0822d31be4025addf553908b" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="structneforce_1_1toml__value_1_1storage__form_1_1extended__form" kindref="compound">neforce::toml_value::storage_form::extended_form</ref></type>
+        <definition>struct neforce::toml_value::storage_form::extended_form neforce::toml_value::storage_form::ext_</definition>
+        <argsstring></argsstring>
+        <name>ext_</name>
+        <qualifiedname>neforce::toml_value::storage_form::ext_</qualifiedname>
+        <briefdescription>
+<para>统一形态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="485" column="20"/>
+      </memberdef>
+      <memberdef kind="variable" id="unionneforce_1_1toml__value_1_1storage__form_1a9cec1f5df40ec05ca8d01076d92976fd" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="structneforce_1_1toml__value_1_1storage__form_1_1inline__form" kindref="compound">neforce::toml_value::storage_form::inline_form</ref></type>
+        <definition>struct neforce::toml_value::storage_form::inline_form neforce::toml_value::storage_form::inl_</definition>
+        <argsstring></argsstring>
+        <name>inl_</name>
+        <qualifiedname>neforce::toml_value::storage_form::inl_</qualifiedname>
+        <briefdescription>
+<para>内联形态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="495" column="20"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>值的 16 字节存储 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="7">
+        <label>neforce::istringify&lt; toml_value &gt;</label>
+        <link refid="structneforce_1_1istringify"/>
+      </node>
+      <node id="4">
+        <label>neforce::toml_container</label>
+        <link refid="structneforce_1_1toml__container"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>data</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>neforce::toml_container::payload</label>
+        <link refid="unionneforce_1_1toml__container_1_1payload"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>elements</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>members</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>neforce::toml_member</label>
+        <link refid="structneforce_1_1toml__member"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>value</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>neforce::toml_value</label>
+        <link refid="classneforce_1_1toml__value"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::toml_value::storage_form</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>ext_</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>inl_</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::toml_value::storage_form::extended_form</label>
+        <link refid="structneforce_1_1toml__value_1_1storage__form_1_1extended__form"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>payload_</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::toml_value::storage_form::extended_form::payload</label>
+        <link refid="unionneforce_1_1toml__value_1_1storage__form_1_1extended__form_1_1payload"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>container_</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>neforce::toml_value::storage_form::inline_form</label>
+        <link refid="structneforce_1_1toml__value_1_1storage__form_1_1inline__form"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="463" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="463" bodyend="497"/>
+    <listofallmembers>
+      <member refid="unionneforce_1_1toml__value_1_1storage__form_1a1f94072a0822d31be4025addf553908b" prot="public" virt="non-virtual"><scope>neforce::toml_value::storage_form</scope><name>ext_</name></member>
+      <member refid="unionneforce_1_1toml__value_1_1storage__form_1a9cec1f5df40ec05ca8d01076d92976fd" prot="public" virt="non-virtual"><scope>neforce::toml_value::storage_form</scope><name>inl_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

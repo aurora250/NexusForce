@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['模式匹配算法_0',['模式匹配算法',['../group___pattern_matching_algorithms.html',1,'']]],
-  ['模板操作工具_1',['模板操作工具',['../group___template_traits_utilities.html',1,'']]]
+  ['未初始化内存操作_0',['未初始化内存操作',['../group___uninitialized_memory_operations.html',1,'']]]
 ];

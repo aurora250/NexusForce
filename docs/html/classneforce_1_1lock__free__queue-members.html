@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1lock__free__queue.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1lock__free__queue.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,30 +110,59 @@ $(function(){initNavTree('classneforce_1_1lock__free__queue.html','',''); });
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::lock_free_queue&lt; T &gt; 成员列表</div></div>
+  <div class="headertitle"><div class="title">neforce::lock_free_queue&lt; T, Traits &gt; 成员列表</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>成员的完整列表，这些成员属于 <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T &gt;</a>,包括所有继承而来的类成员</p>
+<p>成员的完整列表，这些成员属于 <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a>,包括所有继承而来的类成员</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a5efc24926d865351196cb6bf23cbe392">BLOCK_SIZE</a></td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T &gt;</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a58c91946d1a2f292c5a9f55e10ad06f8">clear</a>()</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#ad5a9a9d125950b922bf74014b505ece2">empty</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a1bd3c4a7c58aa003d5d07b84f91e10cb">IMPLICIT_INITIAL_INDEX_SIZE</a></td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T &gt;</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a3347de2ff28f696fbdbeb09dc4e4a2a8">INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</a></td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T &gt;</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a1ad4fee33d192832a72c2298547238e2">lock_free_queue</a>(size_t capacity=32 *BLOCK_SIZE)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a275837ae20f9953448cfdb1672410595">pop</a>()</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a0cf1483c2b0838090d8329250c20abef">push</a>(T new_value)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#aec1f4b4b3201c5ca8b43deae86f1779a">size</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a293fe7ba4a32e78dc3ad20511bd67949">try_pop</a>()</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#ad2f8d7e56fd68ceec5e6f36445afd6a6">~lock_free_queue</a>()</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a6fc8cd1d2f142a2ff4621ed15afa0e6f">BLOCK_SIZE</a></td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#aeccbb20903aa640b81a66b9379d63521">clear</a>()</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a7d5e2d8269aeadd51ebc64318befb395">empty</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#acc20dc5022e4a512cea4ac61118538a7">enqueue</a>(const T &amp;item)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a1d0fd9d8d7788a2581af1113b66001f3">enqueue</a>(T &amp;&amp;item)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a521419953707d810c7a63f5f3615defa">enqueue</a>(const producer_token_t &amp;token, const T &amp;item)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#adea6dfef9c592671584e89715cce1bd1">enqueue</a>(const producer_token_t &amp;token, T &amp;&amp;item)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a260e3512e02606ca1dab92c6670b6496">enqueue_bulk</a>(It item_first, const size_t count)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#ab3a142fefd3b67d51fb18d0fe0e85be2">enqueue_bulk</a>(const producer_token_t &amp;token, It item_first, const size_t count)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a33b66168f6674f21a478feb7656e8fbd">EXPLICIT_BLOCK_EMPTY_COUNTER_THRESHOLD</a></td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a2af12db8c1f05382d047e1577da7a710">EXPLICIT_CONSUMER_CONSUMPTION_QUOTA_BEFORE_ROTATE</a></td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#ab8c836b4c34f60ba5fe3a550abb36d5d">EXPLICIT_INITIAL_INDEX_SIZE</a></td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a1fa5a17887e5f4a8ac48059723704336">IMPLICIT_INITIAL_INDEX_SIZE</a></td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a04b0102e0a311681ceafab6574016536">INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</a></td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a3ef5248215145d5f8ba1ddf6e726c8bc">is_lock_free</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a2e9744125633a56153f59ab879cdda43">lock_free_queue</a>(const size_t capacity=32 *BLOCK_SIZE)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a7623a306c22b003e3c68cb3271ca878b">lock_free_queue</a>(const size_t min_capacity, const size_t max_explicit_producers, const size_t max_implicit_producers)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a7d20be764b8a41636cc6bdb41f06af7a">lock_free_queue</a>(lock_free_queue &amp;&amp;other) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a1b886aa672dbffb605792821632a19fe">MAX_SUBQUEUE_SIZE</a></td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#ad7ee8181581751dc58a6d37617ccde48">operator=</a>(lock_free_queue &amp;&amp;other) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#aec169b319f2e70295789455d4021d870">pop</a>()</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a89cd0b69fbb9f31a1a00283f0328984f">push</a>(T new_value)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a0c26f055001aff0328d9e21d8f171be4">size</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#aca4f6c83d893cc2ebd07ae3a01c40778">size_approx</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#ab61efad01ae3fd2350c5a8bd838a3223">swap</a>(lock_free_queue &amp;other) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a66a59d3dc86dafee2ec57b8b093735dd">try_dequeue</a>(U &amp;item)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a279906c4355dc62332f374f1bcef83e1">try_dequeue</a>(consumer_token_t &amp;token, U &amp;item)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#ac141d808959d2afc73fe5290bc5d7b04">try_dequeue_bulk</a>(It item_first, const size_t max)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a07fcc22f32bbb6cd0c909ad50326761d">try_dequeue_bulk</a>(consumer_token_t &amp;token, It item_first, const size_t max)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#aa3f3eab2c40cde83c6bc9be8da4b8e08">try_dequeue_bulk_from_producer</a>(const producer_token_t &amp;producer, It item_first, const size_t max)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a5b83f1f7cea051c1bf514cd8f09c37a1">try_dequeue_from_producer</a>(const producer_token_t &amp;producer, U &amp;item)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a61a80ee741ddbd974d94c3341b256bbe">try_dequeue_non_interleaved</a>(U &amp;item)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a1854175290a59f5f903f64c7d20019de">try_enqueue</a>(const T &amp;item)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#aac7b59a9718a3e1cfe09a7efcc409847">try_enqueue</a>(T &amp;&amp;item)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#af15de1c03312315c2f70eed7ff081a4f">try_enqueue</a>(const producer_token_t &amp;token, const T &amp;item)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a7ba2888eb2dcca885cf7e72fa8eb00e8">try_enqueue</a>(const producer_token_t &amp;token, T &amp;&amp;item)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a92405006174ea1e674ba8b64bc8de0f8">try_enqueue_bulk</a>(It item_first, const size_t count)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#adee2aa2a44c6c304eedc09299c161001">try_enqueue_bulk</a>(const producer_token_t &amp;token, It item_first, const size_t count)</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#a4eb286a4ec34b82eec5517935d14a332">try_pop</a>()</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html#aa3f333ac246a6a845f54738d20b50164">~lock_free_queue</a>()</td><td class="entry"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue&lt; T, Traits &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

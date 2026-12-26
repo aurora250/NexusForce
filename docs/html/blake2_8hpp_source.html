@@ -1,0 +1,248 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: blake2.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('blake2_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">blake2.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="blake2_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_HASH_BLAKE2_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_HASH_BLAKE2_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="string_8hpp.html">NeForce/core/string/string.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="foldopen" id="foldopen00051" data-start="{" data-end="};">
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structneforce_1_1_b_l_a_k_e2b.html">   51</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1_b_l_a_k_e2b.html">BLAKE2b</a> {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structneforce_1_1_b_l_a_k_e2b.html#a1895dfc18752be7060540330f5dbc087">   59</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2b.html#a1895dfc18752be7060540330f5dbc087">hash</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 64);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structneforce_1_1_b_l_a_k_e2b.html#adaa39dce100e1581ea2deefaecad93da">   68</a></span>    <span class="keyword">static</span> <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2b.html#adaa39dce100e1581ea2deefaecad93da">hash_hex</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 64);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="structneforce_1_1_b_l_a_k_e2b.html#a1255b2bbd9490fbf12313cf951922975">   78</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2b.html#a1255b2bbd9490fbf12313cf951922975">keyed_hash</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 64);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="structneforce_1_1_b_l_a_k_e2b.html#a0934dc10c19ac5e804b51e5e48803310">   88</a></span>    <span class="keyword">static</span> <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2b.html#a0934dc10c19ac5e804b51e5e48803310">keyed_hash_hex</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 64);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>};</div>
+</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="foldopen" id="foldopen00095" data-start="{" data-end="};">
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="structneforce_1_1_b_l_a_k_e2s.html">   95</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1_b_l_a_k_e2s.html">BLAKE2s</a> {</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="structneforce_1_1_b_l_a_k_e2s.html#a4301f7b4194de950ebb760c7597e159b">  103</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2s.html#a4301f7b4194de950ebb760c7597e159b">hash</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 32);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="structneforce_1_1_b_l_a_k_e2s.html#a486376ca22bbb01df612dc44425854d8">  112</a></span>    <span class="keyword">static</span> <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2s.html#a486376ca22bbb01df612dc44425854d8">hash_hex</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 32);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="structneforce_1_1_b_l_a_k_e2s.html#a7ff677ce8692d98956ec551168f8ad52">  122</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2s.html#a7ff677ce8692d98956ec551168f8ad52">keyed_hash</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 32);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="structneforce_1_1_b_l_a_k_e2s.html#ad5882f2478cff4eb17f316cfdf91aad6">  132</a></span>    <span class="keyword">static</span> <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2s.html#ad5882f2478cff4eb17f316cfdf91aad6">keyed_hash_hex</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 32);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>};</div>
+</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span></div>
+<div class="foldopen" id="foldopen00142" data-start="{" data-end="}">
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="group___b_l_a_k_e2.html#ga50c27253e7eee1d91fea2909030e8460">  142</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <span class="keywordtype">string</span> <a class="code hl_function" href="group___b_l_a_k_e2.html#ga50c27253e7eee1d91fea2909030e8460">blake2b</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 64) {</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2b.html#adaa39dce100e1581ea2deefaecad93da">BLAKE2b::hash_hex</a>({<span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span><a class="code hl_typedef" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>*<span class="keyword">&gt;</span>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>.data()), <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>.size()}, <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a>);</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>}</div>
+</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span></div>
+<div class="foldopen" id="foldopen00153" data-start="{" data-end="}">
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="group___b_l_a_k_e2.html#gafd6369728467b6e532bbe334d34f577e">  153</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <span class="keywordtype">string</span> <a class="code hl_function" href="group___b_l_a_k_e2.html#ga50c27253e7eee1d91fea2909030e8460">blake2b</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 64) {</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___b_l_a_k_e2.html#ga50c27253e7eee1d91fea2909030e8460">blake2b</a>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>.view(), <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a>);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>}</div>
+</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span></div>
+<div class="foldopen" id="foldopen00164" data-start="{" data-end="}">
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="group___b_l_a_k_e2.html#ga9b35602ff1c10890e8bee5bb76a9221d">  164</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="group___b_l_a_k_e2.html#ga50c27253e7eee1d91fea2909030e8460">blake2b</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 64) {</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2b.html#a1895dfc18752be7060540330f5dbc087">BLAKE2b::hash</a>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a>);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>}</div>
+</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span></div>
+<div class="foldopen" id="foldopen00175" data-start="{" data-end="}">
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno"><a class="line" href="group___b_l_a_k_e2.html#ga7642e0056ae896bf78a4fa8c18fd7f12">  175</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="group___b_l_a_k_e2.html#ga50c27253e7eee1d91fea2909030e8460">blake2b</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&amp; <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 64) {</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2b.html#a1895dfc18752be7060540330f5dbc087">BLAKE2b::hash</a>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>.view(), <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a>);</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>}</div>
+</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span></div>
+<div class="foldopen" id="foldopen00187" data-start="{" data-end="}">
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno"><a class="line" href="group___b_l_a_k_e2.html#ga04174383c4e7df57514a4d189924eddd">  187</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="group___b_l_a_k_e2.html#ga04174383c4e7df57514a4d189924eddd">blake2b_keyed</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keyword">const</span> <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key,</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>                                                       <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 64) {</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2b.html#a1255b2bbd9490fbf12313cf951922975">BLAKE2b::keyed_hash</a>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, key, <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a>);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>}</div>
+</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span></div>
+<div class="foldopen" id="foldopen00199" data-start="{" data-end="}">
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno"><a class="line" href="group___b_l_a_k_e2.html#ga2bfe11faa2982b7f12a267675aad8f8b">  199</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <span class="keywordtype">string</span> <a class="code hl_function" href="group___b_l_a_k_e2.html#ga2bfe11faa2982b7f12a267675aad8f8b">blake2s</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 32) {</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2s.html#a486376ca22bbb01df612dc44425854d8">BLAKE2s::hash_hex</a>({<span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span><a class="code hl_typedef" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>*<span class="keyword">&gt;</span>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>.data()), <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>.size()}, <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a>);</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>}</div>
+</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span></div>
+<div class="foldopen" id="foldopen00210" data-start="{" data-end="}">
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="group___b_l_a_k_e2.html#ga0a5f747b418c4409885a3583eefe2d10">  210</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <span class="keywordtype">string</span> <a class="code hl_function" href="group___b_l_a_k_e2.html#ga2bfe11faa2982b7f12a267675aad8f8b">blake2s</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 32) {</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___b_l_a_k_e2.html#ga2bfe11faa2982b7f12a267675aad8f8b">blake2s</a>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>.view(), <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a>);</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>}</div>
+</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span></div>
+<div class="foldopen" id="foldopen00221" data-start="{" data-end="}">
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno"><a class="line" href="group___b_l_a_k_e2.html#ga66ece1e8997546d8a1c4a495777edb9b">  221</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="group___b_l_a_k_e2.html#ga2bfe11faa2982b7f12a267675aad8f8b">blake2s</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 32) {</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2s.html#a4301f7b4194de950ebb760c7597e159b">BLAKE2s::hash</a>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a>);</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>}</div>
+</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span></div>
+<div class="foldopen" id="foldopen00232" data-start="{" data-end="}">
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno"><a class="line" href="group___b_l_a_k_e2.html#ga37d70f9274d80772bc22c1d0db81c8aa">  232</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="group___b_l_a_k_e2.html#ga2bfe11faa2982b7f12a267675aad8f8b">blake2s</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&amp; <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 32) {</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2s.html#a4301f7b4194de950ebb760c7597e159b">BLAKE2s::hash</a>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>.view(), <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a>);</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>}</div>
+</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span></div>
+<div class="foldopen" id="foldopen00244" data-start="{" data-end="}">
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno"><a class="line" href="group___b_l_a_k_e2.html#ga55ac2f6208165bd6af15dbc08695073d">  244</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="group___b_l_a_k_e2.html#ga55ac2f6208165bd6af15dbc08695073d">blake2s_keyed</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keyword">const</span> <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key,</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>                                                       <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a> = 32) {</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1_b_l_a_k_e2s.html#a7ff677ce8692d98956ec551168f8ad52">BLAKE2s::keyed_hash</a>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, key, <a class="code hl_function" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size</a>);</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>}</div>
+</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span> <span class="comment">// BLAKE2</span></div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span> <span class="comment">// HashCrypto</span></div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_HASH_BLAKE2_HPP__</span></div>
+<div class="ttc" id="agroup___b_l_a_k_e2_html_ga04174383c4e7df57514a4d189924eddd"><div class="ttname"><a href="group___b_l_a_k_e2.html#ga04174383c4e7df57514a4d189924eddd">neforce::blake2b_keyed</a></div><div class="ttdeci">byte_vector blake2b_keyed(const const_byte_view data, const const_byte_view key, const size_t digest_size=64)</div><div class="ttdoc">BLAKE2b 密钥化哈希便捷函数</div><div class="ttdef"><b>定义</b> <a href="#l00187">blake2.hpp:187</a></div></div>
+<div class="ttc" id="agroup___b_l_a_k_e2_html_ga2bfe11faa2982b7f12a267675aad8f8b"><div class="ttname"><a href="group___b_l_a_k_e2.html#ga2bfe11faa2982b7f12a267675aad8f8b">neforce::blake2s</a></div><div class="ttdeci">string blake2s(const string_view data, const size_t digest_size=32)</div><div class="ttdoc">BLAKE2s 哈希便捷函数（字符串视图版本）</div><div class="ttdef"><b>定义</b> <a href="#l00199">blake2.hpp:199</a></div></div>
+<div class="ttc" id="agroup___b_l_a_k_e2_html_ga50c27253e7eee1d91fea2909030e8460"><div class="ttname"><a href="group___b_l_a_k_e2.html#ga50c27253e7eee1d91fea2909030e8460">neforce::blake2b</a></div><div class="ttdeci">string blake2b(const string_view data, const size_t digest_size=64)</div><div class="ttdoc">BLAKE2b 哈希便捷函数（字符串视图版本）</div><div class="ttdef"><b>定义</b> <a href="#l00142">blake2.hpp:142</a></div></div>
+<div class="ttc" id="agroup___b_l_a_k_e2_html_ga55ac2f6208165bd6af15dbc08695073d"><div class="ttname"><a href="group___b_l_a_k_e2.html#ga55ac2f6208165bd6af15dbc08695073d">neforce::blake2s_keyed</a></div><div class="ttdeci">byte_vector blake2s_keyed(const const_byte_view data, const const_byte_view key, const size_t digest_size=32)</div><div class="ttdoc">BLAKE2s 密钥化哈希便捷函数</div><div class="ttdef"><b>定义</b> <a href="#l00244">blake2.hpp:244</a></div></div>
+<div class="ttc" id="agroup___container_html_ga334b1ea628395ee46f944d7eacc50543"><div class="ttname"><a href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">neforce::byte_vector</a></div><div class="ttdeci">vector&lt; byte_t &gt; byte_vector</div><div class="ttdoc">字节向量类型别名</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l01599">vector.hpp:1599</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga146242c39a2b187142d7b3ca35872740"><div class="ttname"><a href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">neforce::byte_t</a></div><div class="ttdeci">unsigned char byte_t</div><div class="ttdoc">字节类型，定义为无符号字符</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00039">typeinfo/types.hpp:39</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gaf841e449c9e0d8809b977d66067540d8"><div class="ttname"><a href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">neforce::digest_size</a></div><div class="ttdeci">size_t digest_size(digest_algorithm algorithm) noexcept</div><div class="ttdoc">获取摘要输出长度</div></div>
+<div class="ttc" id="agroup___memory_view_html_gacb67d3d4fb8c72b8b3ab8fc0583206b2"><div class="ttname"><a href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">neforce::const_byte_view</a></div><div class="ttdeci">memory_view&lt; const byte_t &gt; const_byte_view</div><div class="ttdoc">常量字节视图类型别名</div><div class="ttdef"><b>定义</b> <a href="memory__view_8hpp_source.html#l00473">memory_view.hpp:473</a></div></div>
+<div class="ttc" id="agroup___performance_hints_html_ga844fe12cff03022a86002ef10fdc86b2"><div class="ttname"><a href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a></div><div class="ttdeci">#define NEFORCE_ALWAYS_INLINE_INLINE</div><div class="ttdoc">强制内联并显式添加 inline 关键字</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00809">c++config.hpp:809</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="agroup___type_erasure_functions_html_ga897be37123f1690ffa096c58a510dbbe"><div class="ttname"><a href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">neforce::data</a></div><div class="ttdeci">constexpr decltype(auto) data(Container &amp;cont) noexcept(noexcept(cont.data()))</div><div class="ttdoc">获取容器的底层数据指针</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00395">type_erase.hpp:395</a></div></div>
+<div class="ttc" id="astring_8hpp_html"><div class="ttname"><a href="string_8hpp.html">string.hpp</a></div><div class="ttdoc">字符串类型别名和实用函数</div></div>
+<div class="ttc" id="astructneforce_1_1_b_l_a_k_e2b_html"><div class="ttname"><a href="structneforce_1_1_b_l_a_k_e2b.html">neforce::BLAKE2b</a></div><div class="ttdoc">64 位 BLAKE2b 哈希算法</div><div class="ttdef"><b>定义</b> <a href="#l00051">blake2.hpp:51</a></div></div>
+<div class="ttc" id="astructneforce_1_1_b_l_a_k_e2b_html_a0934dc10c19ac5e804b51e5e48803310"><div class="ttname"><a href="structneforce_1_1_b_l_a_k_e2b.html#a0934dc10c19ac5e804b51e5e48803310">neforce::BLAKE2b::keyed_hash_hex</a></div><div class="ttdeci">static string keyed_hash_hex(const_byte_view data, const_byte_view key, size_t digest_size=64)</div><div class="ttdoc">计算密钥化 BLAKE2b 哈希值的十六进制表示</div></div>
+<div class="ttc" id="astructneforce_1_1_b_l_a_k_e2b_html_a1255b2bbd9490fbf12313cf951922975"><div class="ttname"><a href="structneforce_1_1_b_l_a_k_e2b.html#a1255b2bbd9490fbf12313cf951922975">neforce::BLAKE2b::keyed_hash</a></div><div class="ttdeci">static byte_vector keyed_hash(const_byte_view data, const_byte_view key, size_t digest_size=64)</div><div class="ttdoc">计算密钥化 BLAKE2b 哈希值</div></div>
+<div class="ttc" id="astructneforce_1_1_b_l_a_k_e2b_html_a1895dfc18752be7060540330f5dbc087"><div class="ttname"><a href="structneforce_1_1_b_l_a_k_e2b.html#a1895dfc18752be7060540330f5dbc087">neforce::BLAKE2b::hash</a></div><div class="ttdeci">static byte_vector hash(const_byte_view data, size_t digest_size=64)</div><div class="ttdoc">计算 BLAKE2b 哈希值</div></div>
+<div class="ttc" id="astructneforce_1_1_b_l_a_k_e2b_html_adaa39dce100e1581ea2deefaecad93da"><div class="ttname"><a href="structneforce_1_1_b_l_a_k_e2b.html#adaa39dce100e1581ea2deefaecad93da">neforce::BLAKE2b::hash_hex</a></div><div class="ttdeci">static string hash_hex(const_byte_view data, size_t digest_size=64)</div><div class="ttdoc">计算 BLAKE2b 哈希值的十六进制表示</div></div>
+<div class="ttc" id="astructneforce_1_1_b_l_a_k_e2s_html"><div class="ttname"><a href="structneforce_1_1_b_l_a_k_e2s.html">neforce::BLAKE2s</a></div><div class="ttdoc">32 位 BLAKE2s 哈希算法</div><div class="ttdef"><b>定义</b> <a href="#l00095">blake2.hpp:95</a></div></div>
+<div class="ttc" id="astructneforce_1_1_b_l_a_k_e2s_html_a4301f7b4194de950ebb760c7597e159b"><div class="ttname"><a href="structneforce_1_1_b_l_a_k_e2s.html#a4301f7b4194de950ebb760c7597e159b">neforce::BLAKE2s::hash</a></div><div class="ttdeci">static byte_vector hash(const_byte_view data, size_t digest_size=32)</div><div class="ttdoc">计算 BLAKE2s 哈希值</div></div>
+<div class="ttc" id="astructneforce_1_1_b_l_a_k_e2s_html_a486376ca22bbb01df612dc44425854d8"><div class="ttname"><a href="structneforce_1_1_b_l_a_k_e2s.html#a486376ca22bbb01df612dc44425854d8">neforce::BLAKE2s::hash_hex</a></div><div class="ttdeci">static string hash_hex(const_byte_view data, size_t digest_size=32)</div><div class="ttdoc">计算 BLAKE2s 哈希值的十六进制表示</div></div>
+<div class="ttc" id="astructneforce_1_1_b_l_a_k_e2s_html_a7ff677ce8692d98956ec551168f8ad52"><div class="ttname"><a href="structneforce_1_1_b_l_a_k_e2s.html#a7ff677ce8692d98956ec551168f8ad52">neforce::BLAKE2s::keyed_hash</a></div><div class="ttdeci">static byte_vector keyed_hash(const_byte_view data, const_byte_view key, size_t digest_size=32)</div><div class="ttdoc">计算密钥化 BLAKE2s 哈希值</div></div>
+<div class="ttc" id="astructneforce_1_1_b_l_a_k_e2s_html_ad5882f2478cff4eb17f316cfdf91aad6"><div class="ttname"><a href="structneforce_1_1_b_l_a_k_e2s.html#ad5882f2478cff4eb17f316cfdf91aad6">neforce::BLAKE2s::keyed_hash_hex</a></div><div class="ttdeci">static string keyed_hash_hex(const_byte_view data, const_byte_view key, size_t digest_size=32)</div><div class="ttdoc">计算密钥化 BLAKE2s 哈希值的十六进制表示</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>hash</b></li><li class="navelem"><a href="blake2_8hpp.html">blake2.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

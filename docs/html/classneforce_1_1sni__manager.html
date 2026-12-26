@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::sni_manager类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1sni__manager.html','','classneforce_1_1sni__manager-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1sni__manager.html','','classneforce_1_1sni__manager-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,40 +122,40 @@ $(function(){initNavTree('classneforce_1_1sni__manager.html','','classneforce_1_
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
 <tr class="memitem:a20b232e8f5cb09551d705bda8f9a627e" id="r_a20b232e8f5cb09551d705bda8f9a627e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a20b232e8f5cb09551d705bda8f9a627e">add_host</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;hostname, <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> ctx)</td></tr>
-<tr class="memdesc:a20b232e8f5cb09551d705bda8f9a627e"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加域名及其SSL上下文  <br /></td></tr>
+<tr class="memdesc:a20b232e8f5cb09551d705bda8f9a627e"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加域名及其 SSL 上下文  <br /></td></tr>
 <tr class="memitem:a24ce1cd51f5c15c86481e9a42e8e1572" id="r_a24ce1cd51f5c15c86481e9a42e8e1572"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a24ce1cd51f5c15c86481e9a42e8e1572">remove_host</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;hostname)</td></tr>
 <tr class="memdesc:a24ce1cd51f5c15c86481e9a42e8e1572"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除域名  <br /></td></tr>
 <tr class="memitem:a9fce6e8eec6a25edafeb5f089717d40e" id="r_a9fce6e8eec6a25edafeb5f089717d40e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9fce6e8eec6a25edafeb5f089717d40e">set_default_context</a> (<a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> ctx)</td></tr>
-<tr class="memdesc:a9fce6e8eec6a25edafeb5f089717d40e"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置默认SSL上下文（SNI未匹配时使用）  <br /></td></tr>
+<tr class="memdesc:a9fce6e8eec6a25edafeb5f089717d40e"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置默认 SSL 上下文  <br /></td></tr>
 <tr class="memitem:ae14aaf31894d653a98683899a97f7af0" id="r_ae14aaf31894d653a98683899a97f7af0"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#ae14aaf31894d653a98683899a97f7af0">select_ssl_ctx</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;server_name) const</td></tr>
-<tr class="memdesc:ae14aaf31894d653a98683899a97f7af0"><td class="mdescLeft">&#160;</td><td class="mdescRight">根据SNI hostname选择SSL_CTX  <br /></td></tr>
+<tr class="memdesc:ae14aaf31894d653a98683899a97f7af0"><td class="mdescLeft">&#160;</td><td class="mdescRight">根据 SNI hostname 选择 <a class="el" href="classneforce_1_1ssl__context.html" title="SSL/TLS 上下文管理类">ssl_context</a>  <br /></td></tr>
+<tr class="memitem:a39cae512ea7dae16a15eb1b711951d7c" id="r_a39cae512ea7dae16a15eb1b711951d7c"><td class="memItemLeft">const <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a39cae512ea7dae16a15eb1b711951d7c">select_context</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;server_name) const</td></tr>
+<tr class="memdesc:a39cae512ea7dae16a15eb1b711951d7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">根据 SNI hostname 选择上下文  <br /></td></tr>
+<tr class="memitem:a375af85009a725497a84c4350a80fdcb" id="r_a375af85009a725497a84c4350a80fdcb"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a375af85009a725497a84c4350a80fdcb">share_context</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;server_name) const</td></tr>
+<tr class="memdesc:a375af85009a725497a84c4350a80fdcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取可在配置更新后继续使用的 SNI 上下文引用。  <br /></td></tr>
 <tr class="memitem:a16b693a2146585da38c484fc135c1760" id="r_a16b693a2146585da38c484fc135c1760"><td class="memItemLeft"><a id="a16b693a2146585da38c484fc135c1760" name="a16b693a2146585da38c484fc135c1760"></a>
 bool&#160;</td><td class="memItemRight"><b>has_host</b> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;hostname) const</td></tr>
 <tr class="memdesc:a16b693a2146585da38c484fc135c1760"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否有指定域名的证书 <br /></td></tr>
 <tr class="memitem:a477fc4edc265151ae3b31c0480821a76" id="r_a477fc4edc265151ae3b31c0480821a76"><td class="memItemLeft"><a id="a477fc4edc265151ae3b31c0480821a76" name="a477fc4edc265151ae3b31c0480821a76"></a>
-<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>host_count</b> () const noexcept</td></tr>
+size_t&#160;</td><td class="memItemRight"><b>host_count</b> () const noexcept</td></tr>
 <tr class="memdesc:a477fc4edc265151ae3b31c0480821a76"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取配置的域名数量 <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
-静态 Public 成员函数</h2></td></tr>
-<tr class="memitem:af952ca1a35e8d0db031a11091896e04e" id="r_af952ca1a35e8d0db031a11091896e04e"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#af952ca1a35e8d0db031a11091896e04e">sni_callback</a> (void *ssl, int *alert, void *arg)</td></tr>
-<tr class="memdesc:af952ca1a35e8d0db031a11091896e04e"><td class="mdescLeft">&#160;</td><td class="mdescRight">SNI回调函数（用于SSL_CTX_set_tlsext_servername_callback）  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>SNI (Server Name Indication) 证书管理器 </p>
-<p>支持为不同域名配置不同的SSL证书。 在TLS握手时根据客户端SNI hostname自动选择合适的SSL_CTX。</p>
+<p>支持为不同域名配置不同的 SSL 证书。 在 TLS 握手时根据客户端 SNI hostname 自动选择合适的 ssl_context。</p>
 <p>使用示例： </p><div class="fragment"><div class="line">sni_manager sni;</div>
 <div class="line">sni.<a class="code hl_function" href="#a20b232e8f5cb09551d705bda8f9a627e">add_host</a>(<span class="stringliteral">&quot;example.com&quot;</span>, <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>(cert1, key1));</div>
 <div class="line">sni.<a class="code hl_function" href="#a20b232e8f5cb09551d705bda8f9a627e">add_host</a>(<span class="stringliteral">&quot;api.example.com&quot;</span>, <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>(cert2, key2));</div>
 <div class="line">sni.<a class="code hl_function" href="#a9fce6e8eec6a25edafeb5f089717d40e">set_default_context</a>(<a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>(default_cert, default_key));</div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// 在SSL握手回调中使用:</span></div>
-<div class="line">SSL_CTX* ctx = sni.select_context(servername);</div>
-<div class="ttc" id="aclassneforce_1_1sni__manager_html_a20b232e8f5cb09551d705bda8f9a627e"><div class="ttname"><a href="#a20b232e8f5cb09551d705bda8f9a627e">neforce::sni_manager::add_host</a></div><div class="ttdeci">void add_host(const string &amp;hostname, ssl_context ctx)</div><div class="ttdoc">添加域名及其SSL上下文</div></div>
-<div class="ttc" id="aclassneforce_1_1sni__manager_html_a9fce6e8eec6a25edafeb5f089717d40e"><div class="ttname"><a href="#a9fce6e8eec6a25edafeb5f089717d40e">neforce::sni_manager::set_default_context</a></div><div class="ttdeci">void set_default_context(ssl_context ctx)</div><div class="ttdoc">设置默认SSL上下文（SNI未匹配时使用）</div></div>
-<div class="ttc" id="aclassneforce_1_1ssl__context_html"><div class="ttname"><a href="classneforce_1_1ssl__context.html">neforce::ssl_context</a></div><div class="ttdoc">SSL/TLS上下文管理类</div><div class="ttdef"><b>定义</b> <a href="ssl__context_8hpp_source.html#l00054">ssl_context.hpp:54</a></div></div>
+<div class="line"><span class="comment">// 在 SSL 握手回调中使用:</span></div>
+<div class="line"><span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>* ctx = sni.<a class="code hl_function" href="#a39cae512ea7dae16a15eb1b711951d7c">select_context</a>(servername);</div>
+<div class="ttc" id="aclassneforce_1_1sni__manager_html_a20b232e8f5cb09551d705bda8f9a627e"><div class="ttname"><a href="#a20b232e8f5cb09551d705bda8f9a627e">neforce::sni_manager::add_host</a></div><div class="ttdeci">void add_host(const string &amp;hostname, ssl_context ctx)</div><div class="ttdoc">添加域名及其 SSL 上下文</div></div>
+<div class="ttc" id="aclassneforce_1_1sni__manager_html_a39cae512ea7dae16a15eb1b711951d7c"><div class="ttname"><a href="#a39cae512ea7dae16a15eb1b711951d7c">neforce::sni_manager::select_context</a></div><div class="ttdeci">const ssl_context * select_context(const string &amp;server_name) const</div><div class="ttdoc">根据 SNI hostname 选择上下文</div></div>
+<div class="ttc" id="aclassneforce_1_1sni__manager_html_a9fce6e8eec6a25edafeb5f089717d40e"><div class="ttname"><a href="#a9fce6e8eec6a25edafeb5f089717d40e">neforce::sni_manager::set_default_context</a></div><div class="ttdeci">void set_default_context(ssl_context ctx)</div><div class="ttdoc">设置默认 SSL 上下文</div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__context_html"><div class="ttname"><a href="classneforce_1_1ssl__context.html">neforce::ssl_context</a></div><div class="ttdoc">SSL/TLS 上下文管理类</div><div class="ttdef"><b>定义</b> <a href="ssl__context_8hpp_source.html#l00103">ssl_context.hpp:103</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">在文件 <a class="el" href="sni__manager_8hpp_source.html">sni_manager.hpp</a> 第 <a class="el" href="sni__manager_8hpp_source.html#l00039">39</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sni__manager_8hpp_source.html">sni_manager.hpp</a> 第 <a class="el" href="sni__manager_8hpp_source.html#l00040">40</a> 行定义.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
 <a id="a20b232e8f5cb09551d705bda8f9a627e" name="a20b232e8f5cb09551d705bda8f9a627e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a20b232e8f5cb09551d705bda8f9a627e">&#9670;&#160;</a></span>add_host()</h2>
@@ -155,11 +176,11 @@ bool&#160;</td><td class="memItemRight"><b>has_host</b> (const <a class="el" hre
       </table>
 </div><div class="memdoc">
 
-<p>添加域名及其SSL上下文 </p>
+<p>添加域名及其 SSL 上下文 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">hostname</td><td>域名 </td></tr>
-    <tr><td class="paramname">ctx</td><td>SSL上下文 </td></tr>
+    <tr><td class="paramname">ctx</td><td>SSL 上下文 </td></tr>
   </table>
   </dd>
 </dl>
@@ -191,6 +212,41 @@ bool&#160;</td><td class="memItemRight"><b>has_host</b> (const <a class="el" hre
 
 </div>
 </div>
+<a id="a39cae512ea7dae16a15eb1b711951d7c" name="a39cae512ea7dae16a15eb1b711951d7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39cae512ea7dae16a15eb1b711951d7c">&#9670;&#160;</a></span>select_context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> * neforce::sni_manager::select_context </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>server_name</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>根据 SNI hostname 选择上下文 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">server_name</td><td>客户端发送的 SNI hostname </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>匹配的上下文指针，未匹配时返回默认上下文或 nullptr </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>仅匹配一级标签；借用的指针不得与配置更新并发使用。 </dd></dl>
+
+</div>
+</div>
 <a id="ae14aaf31894d653a98683899a97f7af0" name="ae14aaf31894d653a98683899a97f7af0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae14aaf31894d653a98683899a97f7af0">&#9670;&#160;</a></span>select_ssl_ctx()</h2>
 
@@ -214,14 +270,14 @@ bool&#160;</td><td class="memItemRight"><b>has_host</b> (const <a class="el" hre
 </table>
 </div><div class="memdoc">
 
-<p>根据SNI hostname选择SSL_CTX </p>
+<p>根据 SNI hostname 选择 <a class="el" href="classneforce_1_1ssl__context.html" title="SSL/TLS 上下文管理类">ssl_context</a> </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">server_name</td><td>客户端发送的SNI hostname </td></tr>
+    <tr><td class="paramname">server_name</td><td>客户端发送的 SNI hostname </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>匹配的SSL_CTX指针，未找到返回默认上下文或nullptr</dd></dl>
+<dl class="section return"><dt>返回</dt><dd>匹配的 <a class="el" href="classneforce_1_1ssl__context.html" title="SSL/TLS 上下文管理类">ssl_context</a> 指针，未找到返回默认上下文或 nullptr</dd></dl>
 <p>匹配规则：</p><ol type="1">
 <li>精确匹配 hostname</li>
 <li>通配符匹配 *.domain.com</li>
@@ -245,18 +301,19 @@ bool&#160;</td><td class="memItemRight"><b>has_host</b> (const <a class="el" hre
       </table>
 </div><div class="memdoc">
 
-<p>设置默认SSL上下文（SNI未匹配时使用） </p>
+<p>设置默认 SSL 上下文 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">ctx</td><td>默认SSL上下文 </td></tr>
+    <tr><td class="paramname">ctx</td><td>默认 SSL 上下文 </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>注解</dt><dd>SNI 未匹配时使用 </dd></dl>
 
 </div>
 </div>
-<a id="af952ca1a35e8d0db031a11091896e04e" name="af952ca1a35e8d0db031a11091896e04e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af952ca1a35e8d0db031a11091896e04e">&#9670;&#160;</a></span>sni_callback()</h2>
+<a id="a375af85009a725497a84c4350a80fdcb" name="a375af85009a725497a84c4350a80fdcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a375af85009a725497a84c4350a80fdcb">&#9670;&#160;</a></span>share_context()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -265,30 +322,27 @@ bool&#160;</td><td class="memItemRight"><b>has_host</b> (const <a class="el" hre
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int neforce::sni_manager::sni_callback </td>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> &gt; neforce::sni_manager::share_context </td>
           <td>(</td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ssl</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>alert</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>server_name</em></span></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>SNI回调函数（用于SSL_CTX_set_tlsext_servername_callback） </p>
-<p>此静态函数可作为OpenSSL的SNI回调，自动查询sni_manager实例。 通过SSL_CTX_set_tlsext_servername_arg设置manager指针。 </p>
+<p>获取可在配置更新后继续使用的 SNI 上下文引用。 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">server_name</td><td>客户端 SNI 域名 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>拥有所有权的上下文，未匹配且无默认项时为空 </dd></dl>
 
 </div>
 </div>
@@ -309,7 +363,7 @@ bool&#160;</td><td class="memItemRight"><b>has_host</b> (const <a class="el" hre
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1sni__manager.html">sni_manager</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

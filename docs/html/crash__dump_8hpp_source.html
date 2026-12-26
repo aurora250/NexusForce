@@ -1,0 +1,295 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: crash_dump.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('crash__dump_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">crash_dump.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="crash__dump_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_EXCEPTION_CRASH_DUMP_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_EXCEPTION_CRASH_DUMP_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="errc_8hpp.html">NeForce/core/exception/errc.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="path_8hpp.html">NeForce/core/file/path.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#ifdef exception_code</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#    undef exception_code</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="};">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html">   36</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_struct" href="classneforce_1_1crash__dump.html">crash_dump</a> {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_struct" href="classneforce_1_1crash__dump.html">~crash_dump</a>() = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="foldopen" id="foldopen00044" data-start="{" data-end="};">
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#a732186a2dc1de35d7c5f547467e04785">   44</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classneforce_1_1crash__dump.html#a732186a2dc1de35d7c5f547467e04785">format</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#a732186a2dc1de35d7c5f547467e04785a2bd9c0ed00116be1258e0cc66617d7c8">   45</a></span>        automatic, </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#a732186a2dc1de35d7c5f547467e04785a444b1b2d6a3467abee7f3ddbfc7abfbc">   46</a></span>        minidump,  </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#a732186a2dc1de35d7c5f547467e04785a3d860bfe0b47b494382b124dc148fa82">   47</a></span>        elf_core   </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    };</div>
+</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
+<div class="foldopen" id="foldopen00054" data-start="{" data-end="};">
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#afee41b6b951c888ff17c79251e19253f">   54</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classneforce_1_1crash__dump.html#afee41b6b951c888ff17c79251e19253f">reason</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#afee41b6b951c888ff17c79251e19253fa3c78b35502b2693fefdfc51cba3a53a5">   55</a></span>        manual,              </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#afee41b6b951c888ff17c79251e19253fab0efde43ec953bf7f5e1eb3587816770">   56</a></span>        fatal_signal,        </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#afee41b6b951c888ff17c79251e19253fae86c1dfad3d696d2be508d7c6bf634f6">   57</a></span>        unhandled_exception, </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#afee41b6b951c888ff17c79251e19253fae295c4409e5cda17b72f7103e11fb628">   58</a></span>        structured_exception </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    };</div>
+</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keyword">using </span>crash_format = <a class="code hl_enumeration" href="classneforce_1_1crash__dump.html#a732186a2dc1de35d7c5f547467e04785">crash_dump::format</a>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keyword">using </span>crash_reason = <a class="code hl_enumeration" href="classneforce_1_1crash__dump.html#afee41b6b951c888ff17c79251e19253f">crash_dump::reason</a>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="foldopen" id="foldopen00068" data-start="{" data-end="};">
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1result.html">   68</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1crash__dump_1_1result.html">result</a> {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1result.html#aa2f628deb33839f720a3fb1cb8d9dceb">   69</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1result.html#aa2f628deb33839f720a3fb1cb8d9dceb">written</a>{<span class="keyword">false</span>};                          </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1result.html#ae02b6eb7eaadc5618d963a2a803c26e4">   70</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1result.html#ae02b6eb7eaadc5618d963a2a803c26e4">truncated</a>{<span class="keyword">false</span>};                        </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1result.html#afc106ca83d36477455daaa78c0813ec4">   71</a></span>        crash_format <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1result.html#afc106ca83d36477455daaa78c0813ec4">format</a>{crash_format::automatic}; </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1result.html#aa8096508b77c51c32e40156f9b96e63e">   72</a></span>        <a class="code hl_class" href="classneforce_1_1path.html">path</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1result.html#aa8096508b77c51c32e40156f9b96e63e">file</a>;                                    </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1result.html#ae34c7631658b09e7cc3ada74fbfa7d9d">   73</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1result.html#ae34c7631658b09e7cc3ada74fbfa7d9d">bytes</a>{0};                            </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1result.html#adf22ea8de42232d98c8de9826a7aead1">   74</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1result.html#adf22ea8de42232d98c8de9826a7aead1">segments</a>{0};                         </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1result.html#ac65a3cc6692cf86dad4f957c4f39a3a0">   75</a></span>        <a class="code hl_typedef" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1result.html#ac65a3cc6692cf86dad4f957c4f39a3a0">error</a>{0};                             </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    };</div>
+</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="foldopen" id="foldopen00083" data-start="{" data-end="};">
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1report.html">   83</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1crash__dump_1_1report.html">report</a> {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1report.html#a098ee44a3862293860ed5df769d77126">   84</a></span>        crash_reason <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1report.html#a098ee44a3862293860ed5df769d77126">reason</a>{crash_reason::manual}; </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1report.html#a7a997bf859dd3b01e0394420d3f8cc08">   85</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1report.html#a7a997bf859dd3b01e0394420d3f8cc08">written</a>{<span class="keyword">false</span>};                       </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1report.html#a36db495ff17ba623f319796f3b49c7dc">   86</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1report.html#a36db495ff17ba623f319796f3b49c7dc">truncated</a>{<span class="keyword">false</span>};                     </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1report.html#a3db37d55a1b27b684f4bec4f3b4fc722">   87</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1report.html#a3db37d55a1b27b684f4bec4f3b4fc722">thread_id</a>{0};                     </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1report.html#a17ae50396b5efc32d05624667ac21269">   88</a></span>        <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1report.html#a17ae50396b5efc32d05624667ac21269">file</a>{<span class="keyword">nullptr</span>};                 </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1report.html#a98aa131f02a749a83790e3c94ba5fbb9">   89</a></span>        <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1report.html#a98aa131f02a749a83790e3c94ba5fbb9">message</a>{<span class="keyword">nullptr</span>};              </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1report.html#a9293d85b55e71ecee15406c603c2a811">   90</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1report.html#a9293d85b55e71ecee15406c603c2a811">bytes</a>{0};                         </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1report.html#a054688a7ad2625cb704fa71c9051c4be">   91</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1report.html#a054688a7ad2625cb704fa71c9051c4be">segments</a>{0};                      </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1report.html#a04d0e0775c54be9ef2d678f21b1ed07e">   92</a></span>        <a class="code hl_typedef" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1report.html#a04d0e0775c54be9ef2d678f21b1ed07e">error</a>{0};                          </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1report.html#af39cb37519faac36f63369e54d326cdd">   93</a></span>        <a class="code hl_typedef" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1report.html#af39cb37519faac36f63369e54d326cdd">signal_number</a>{0};                  </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1report.html#a495cbfecd63b1e83255eacdee200e308">   94</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1report.html#a495cbfecd63b1e83255eacdee200e308">exception_code</a>{0};                </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1report.html#a9b2e7c218e518659f15e14e1c5862fca">   95</a></span>        <span class="keyword">const</span> <span class="keywordtype">void</span>* <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1report.html#a9b2e7c218e518659f15e14e1c5862fca">address</a>{<span class="keyword">nullptr</span>};              </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    };</div>
+</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#ad9000e39179c372e2acfa24c3efd796a">  103</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1crash__dump.html#ad9000e39179c372e2acfa24c3efd796a">callback</a> = void (*)(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1crash__dump_1_1report.html">crash_dump::report</a>&amp; <a class="code hl_struct" href="structneforce_1_1crash__dump_1_1report.html">report</a>, <span class="keywordtype">void</span>* user_data) NEFORCE_NOEXCEPT17;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="foldopen" id="foldopen00109" data-start="{" data-end="};">
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html">  109</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1crash__dump_1_1options.html">options</a> {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html#a18598a38e61b0d779471c5bb96d77192">  110</a></span>        <a class="code hl_class" href="classneforce_1_1path.html">path</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1options.html#a18598a38e61b0d779471c5bb96d77192">directory</a>;                   </div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html#a07766be2ff573a9f11df96b072c96915">  111</a></span>        <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1options.html#a07766be2ff573a9f11df96b072c96915">file_prefix</a>{<span class="stringliteral">&quot;nexusforce&quot;</span>}; </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html#a45a26401d6808680682774a2cbc92d0d">  113</a></span>        <a class="code hl_enumeration" href="classneforce_1_1crash__dump.html#a732186a2dc1de35d7c5f547467e04785">crash_dump::format</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1options.html#a45a26401d6808680682774a2cbc92d0d">format</a>{<a class="code hl_enumvalue" href="classneforce_1_1crash__dump.html#a732186a2dc1de35d7c5f547467e04785a2bd9c0ed00116be1258e0cc66617d7c8">crash_dump::format::automatic</a>}; </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html#aec860a4155f1ad494ccea6474741a838">  114</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1options.html#aec860a4155f1ad494ccea6474741a838">include_memory</a>{<span class="keyword">true</span>};                                </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html#a2a3c78bb239e2dbe366eacf9412fc5ca">  116</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1options.html#a2a3c78bb239e2dbe366eacf9412fc5ca">max_segments</a>{2048};                                 </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html#aa083b4afa4d510aeaf76d6e9ba8d6503">  117</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1options.html#aa083b4afa4d510aeaf76d6e9ba8d6503">max_segment_bytes</a>{512ULL * 1024ULL * 1024ULL};      </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html#afa9f8e5c6c8b447359628b383b4c278e">  118</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1options.html#afa9f8e5c6c8b447359628b383b4c278e">max_file_bytes</a>{2ULL * 1024ULL * 1024ULL * 1024ULL}; </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html#a153de7eb59e3fc8438ced1dc2340b83d">  120</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1options.html#a153de7eb59e3fc8438ced1dc2340b83d">install_terminate_handler</a>{<span class="keyword">true</span>}; </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html#aac27cdd148c3b27a28b8e2214318d2ae">  121</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1options.html#aac27cdd148c3b27a28b8e2214318d2ae">install_signal_handlers</a>{<span class="keyword">true</span>};   </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html#a50e4e67cebe24f5cfc7600a72c8b61d5">  122</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1options.html#a50e4e67cebe24f5cfc7600a72c8b61d5">install_exception_filter</a>{<span class="keyword">true</span>};  </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html#a61ce22e957fe890093501502d6dbf667">  124</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1options.html#a61ce22e957fe890093501502d6dbf667">kernel_core_fallback</a>{<span class="keyword">true</span>};        </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html#a677d594543ee486c55a7332303f06158">  125</a></span>        <a class="code hl_typedef" href="classneforce_1_1crash__dump.html#ad9000e39179c372e2acfa24c3efd796a">crash_dump::callback</a> <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1options.html#a677d594543ee486c55a7332303f06158">callback</a>{<span class="keyword">nullptr</span>}; </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="structneforce_1_1crash__dump_1_1options.html#a50acb40fd10457fd9e3a7b015c4ae728">  126</a></span>        <span class="keywordtype">void</span>* <a class="code hl_variable" href="structneforce_1_1crash__dump_1_1options.html#a50acb40fd10457fd9e3a7b015c4ae728">user_data</a>{<span class="keyword">nullptr</span>};               </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    };</div>
+</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#a5e771cbecab0a59efb7799765b7f1af8">  134</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_enumeration" href="classneforce_1_1crash__dump.html#a732186a2dc1de35d7c5f547467e04785">crash_dump::format</a> <a class="code hl_function" href="classneforce_1_1crash__dump.html#a5e771cbecab0a59efb7799765b7f1af8">native_format</a>() noexcept;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#ac5d0e456e717e44e55fdfc8a586c315c">  145</a></span>    NEFORCE_NODISCARD static <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1crash__dump.html#ac5d0e456e717e44e55fdfc8a586c315c">native_supported</a>() noexcept;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#a73377dd4abdcae7f94dc9909021548af">  159</a></span>    static <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1crash__dump.html#a73377dd4abdcae7f94dc9909021548af">install_handlers</a>(const <a class="code hl_struct" href="classneforce_1_1crash__dump.html">crash_dump</a>::<a class="code hl_struct" href="structneforce_1_1crash__dump_1_1options.html">options</a>&amp; <a class="code hl_struct" href="structneforce_1_1crash__dump_1_1options.html">options</a>) noexcept;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#aa1b24760ec9e6f6e1627fb0f308c93ed">  167</a></span>    static <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1crash__dump.html#aa1b24760ec9e6f6e1627fb0f308c93ed">uninstall_handlers</a>() noexcept;</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#a105437d7870f849f88e6b1b69dd78892">  173</a></span>    NEFORCE_NODISCARD static <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1crash__dump.html#a105437d7870f849f88e6b1b69dd78892">handlers_installed</a>() noexcept;</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno"><a class="line" href="classneforce_1_1crash__dump.html#a7beed98d19158fbbf0dd2325666de288">  185</a></span>    NEFORCE_NODISCARD static <a class="code hl_struct" href="classneforce_1_1crash__dump.html">crash_dump</a>::<a class="code hl_struct" href="structneforce_1_1crash__dump_1_1result.html">result</a> <a class="code hl_function" href="classneforce_1_1crash__dump.html#a7beed98d19158fbbf0dd2325666de288">write</a>(const <a class="code hl_struct" href="classneforce_1_1crash__dump.html">crash_dump</a>::<a class="code hl_struct" href="structneforce_1_1crash__dump_1_1options.html">options</a>&amp; <a class="code hl_struct" href="structneforce_1_1crash__dump_1_1options.html">options</a>) noexcept;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>};</div>
+</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno"><a class="line" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">  193</a></span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">string</span> <a class="code hl_function" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">to_string</a>(<a class="code hl_struct" href="classneforce_1_1crash__dump.html">crash_dump</a>::<a class="code hl_function" href="group___format.html#ga0f7c7c59376bf75f938eb88185d5fa5e">format</a> <a class="code hl_function" href="group___format.html#ga0f7c7c59376bf75f938eb88185d5fa5e">format</a>);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span></div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno"><a class="line" href="group___crash_dump.html#ga466dfe230a177e5c58440384997bab73">  199</a></span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">string</span> <a class="code hl_function" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">to_string</a>(<a class="code hl_struct" href="classneforce_1_1crash__dump.html">crash_dump</a>::reason reason);</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span> <span class="comment">// CrashDump</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_EXCEPTION_CRASH_DUMP_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1crash__dump_html"><div class="ttname"><a href="classneforce_1_1crash__dump.html">neforce::crash_dump</a></div><div class="ttdoc">崩溃转储静态类</div><div class="ttdef"><b>定义</b> <a href="#l00036">crash_dump.hpp:36</a></div></div>
+<div class="ttc" id="aclassneforce_1_1crash__dump_html_a105437d7870f849f88e6b1b69dd78892"><div class="ttname"><a href="classneforce_1_1crash__dump.html#a105437d7870f849f88e6b1b69dd78892">neforce::crash_dump::handlers_installed</a></div><div class="ttdeci">static bool handlers_installed() noexcept</div><div class="ttdoc">查询崩溃处理器是否已安装</div></div>
+<div class="ttc" id="aclassneforce_1_1crash__dump_html_a5e771cbecab0a59efb7799765b7f1af8"><div class="ttname"><a href="classneforce_1_1crash__dump.html#a5e771cbecab0a59efb7799765b7f1af8">neforce::crash_dump::native_format</a></div><div class="ttdeci">static crash_dump::format native_format() noexcept</div><div class="ttdoc">平台原生的转储格式</div></div>
+<div class="ttc" id="aclassneforce_1_1crash__dump_html_a732186a2dc1de35d7c5f547467e04785"><div class="ttname"><a href="classneforce_1_1crash__dump.html#a732186a2dc1de35d7c5f547467e04785">neforce::crash_dump::format</a></div><div class="ttdeci">format</div><div class="ttdoc">转储文件格式</div><div class="ttdef"><b>定义</b> <a href="#l00044">crash_dump.hpp:44</a></div></div>
+<div class="ttc" id="aclassneforce_1_1crash__dump_html_a732186a2dc1de35d7c5f547467e04785a2bd9c0ed00116be1258e0cc66617d7c8"><div class="ttname"><a href="classneforce_1_1crash__dump.html#a732186a2dc1de35d7c5f547467e04785a2bd9c0ed00116be1258e0cc66617d7c8">neforce::crash_dump::format::automatic</a></div><div class="ttdeci">@ automatic</div><div class="ttdoc">由当前平台决定</div><div class="ttdef"><b>定义</b> <a href="#l00045">crash_dump.hpp:45</a></div></div>
+<div class="ttc" id="aclassneforce_1_1crash__dump_html_a73377dd4abdcae7f94dc9909021548af"><div class="ttname"><a href="classneforce_1_1crash__dump.html#a73377dd4abdcae7f94dc9909021548af">neforce::crash_dump::install_handlers</a></div><div class="ttdeci">static bool install_handlers(const crash_dump::options &amp;options) noexcept</div><div class="ttdoc">安装崩溃处理器</div></div>
+<div class="ttc" id="aclassneforce_1_1crash__dump_html_a7beed98d19158fbbf0dd2325666de288"><div class="ttname"><a href="classneforce_1_1crash__dump.html#a7beed98d19158fbbf0dd2325666de288">neforce::crash_dump::write</a></div><div class="ttdeci">static crash_dump::result write(const crash_dump::options &amp;options) noexcept</div><div class="ttdoc">主动写出当前进程的转储</div></div>
+<div class="ttc" id="aclassneforce_1_1crash__dump_html_aa1b24760ec9e6f6e1627fb0f308c93ed"><div class="ttname"><a href="classneforce_1_1crash__dump.html#aa1b24760ec9e6f6e1627fb0f308c93ed">neforce::crash_dump::uninstall_handlers</a></div><div class="ttdeci">static void uninstall_handlers() noexcept</div><div class="ttdoc">卸载崩溃处理器</div></div>
+<div class="ttc" id="aclassneforce_1_1crash__dump_html_ac5d0e456e717e44e55fdfc8a586c315c"><div class="ttname"><a href="classneforce_1_1crash__dump.html#ac5d0e456e717e44e55fdfc8a586c315c">neforce::crash_dump::native_supported</a></div><div class="ttdeci">static bool native_supported() noexcept</div><div class="ttdoc">当前平台是否内置了转储写入器</div></div>
+<div class="ttc" id="aclassneforce_1_1crash__dump_html_ad9000e39179c372e2acfa24c3efd796a"><div class="ttname"><a href="classneforce_1_1crash__dump.html#ad9000e39179c372e2acfa24c3efd796a">neforce::crash_dump::callback</a></div><div class="ttdeci">void(*)(const crash_dump::report &amp;report, void *user_data) NEFORCE_NOEXCEPT17 callback</div><div class="ttdoc">转储通知回调</div><div class="ttdef"><b>定义</b> <a href="#l00103">crash_dump.hpp:103</a></div></div>
+<div class="ttc" id="aclassneforce_1_1crash__dump_html_afee41b6b951c888ff17c79251e19253f"><div class="ttname"><a href="classneforce_1_1crash__dump.html#afee41b6b951c888ff17c79251e19253f">neforce::crash_dump::reason</a></div><div class="ttdeci">reason</div><div class="ttdoc">触发转储的原因</div><div class="ttdef"><b>定义</b> <a href="#l00054">crash_dump.hpp:54</a></div></div>
+<div class="ttc" id="aclassneforce_1_1path_html"><div class="ttname"><a href="classneforce_1_1path.html">neforce::path</a></div><div class="ttdoc">文件路径类</div><div class="ttdef"><b>定义</b> <a href="path_8hpp_source.html#l00036">path.hpp:36</a></div></div>
+<div class="ttc" id="aerrc_8hpp_html"><div class="ttname"><a href="errc_8hpp.html">errc.hpp</a></div><div class="ttdoc">系统错误码枚举</div></div>
+<div class="ttc" id="agroup___core_types_html_ga33de6a1cba865b86a4bc63036a465c0f"><div class="ttname"><a href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">neforce::uint64_t</a></div><div class="ttdeci">unsigned long long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00150">typeinfo/types.hpp:150</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gaa0af497ed9ed410d4c911b409653515a"><div class="ttname"><a href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">neforce::int32_t</a></div><div class="ttdeci">int int32_t</div><div class="ttdoc">32位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00109">typeinfo/types.hpp:109</a></div></div>
+<div class="ttc" id="agroup___crash_dump_html_gaaf06f3cc9af1aa90754b497d9bc2bfd2"><div class="ttname"><a href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">neforce::to_string</a></div><div class="ttdeci">string to_string(crash_dump::format format)</div><div class="ttdoc">转储格式的文本表示</div></div>
+<div class="ttc" id="agroup___format_html_ga0f7c7c59376bf75f938eb88185d5fa5e"><div class="ttname"><a href="group___format.html#ga0f7c7c59376bf75f938eb88185d5fa5e">neforce::format</a></div><div class="ttdeci">constexpr string format(const string_view fmt, Args &amp;&amp;... args)</div><div class="ttdoc">格式化字符串</div><div class="ttdef"><b>定义</b> <a href="format_8hpp_source.html#l01256">format.hpp:1256</a></div></div>
+<div class="ttc" id="apath_8hpp_html"><div class="ttname"><a href="path_8hpp.html">path.hpp</a></div><div class="ttdoc">文件路径类</div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html">neforce::crash_dump::options</a></div><div class="ttdoc">崩溃转储配置</div><div class="ttdef"><b>定义</b> <a href="#l00109">crash_dump.hpp:109</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html_a07766be2ff573a9f11df96b072c96915"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html#a07766be2ff573a9f11df96b072c96915">neforce::crash_dump::options::file_prefix</a></div><div class="ttdeci">string file_prefix</div><div class="ttdoc">文件名前缀，非字母数字、-、_ 的字符会被替换为 _</div><div class="ttdef"><b>定义</b> <a href="#l00111">crash_dump.hpp:111</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html_a153de7eb59e3fc8438ced1dc2340b83d"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html#a153de7eb59e3fc8438ced1dc2340b83d">neforce::crash_dump::options::install_terminate_handler</a></div><div class="ttdeci">bool install_terminate_handler</div><div class="ttdoc">是否接管 terminate</div><div class="ttdef"><b>定义</b> <a href="#l00120">crash_dump.hpp:120</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html_a18598a38e61b0d779471c5bb96d77192"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html#a18598a38e61b0d779471c5bb96d77192">neforce::crash_dump::options::directory</a></div><div class="ttdeci">path directory</div><div class="ttdoc">输出目录，为空表示当前工作目录</div><div class="ttdef"><b>定义</b> <a href="#l00110">crash_dump.hpp:110</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html_a2a3c78bb239e2dbe366eacf9412fc5ca"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html#a2a3c78bb239e2dbe366eacf9412fc5ca">neforce::crash_dump::options::max_segments</a></div><div class="ttdeci">uint32_t max_segments</div><div class="ttdoc">内存段数量上限，超出部分截断</div><div class="ttdef"><b>定义</b> <a href="#l00116">crash_dump.hpp:116</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html_a45a26401d6808680682774a2cbc92d0d"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html#a45a26401d6808680682774a2cbc92d0d">neforce::crash_dump::options::format</a></div><div class="ttdeci">crash_dump::format format</div><div class="ttdoc">转储格式</div><div class="ttdef"><b>定义</b> <a href="#l00113">crash_dump.hpp:113</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html_a50acb40fd10457fd9e3a7b015c4ae728"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html#a50acb40fd10457fd9e3a7b015c4ae728">neforce::crash_dump::options::user_data</a></div><div class="ttdeci">void * user_data</div><div class="ttdoc">传给回调的用户数据</div><div class="ttdef"><b>定义</b> <a href="#l00126">crash_dump.hpp:126</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html_a50e4e67cebe24f5cfc7600a72c8b61d5"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html#a50e4e67cebe24f5cfc7600a72c8b61d5">neforce::crash_dump::options::install_exception_filter</a></div><div class="ttdeci">bool install_exception_filter</div><div class="ttdoc">是否接管未处理的结构化异常（Windows）</div><div class="ttdef"><b>定义</b> <a href="#l00122">crash_dump.hpp:122</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html_a61ce22e957fe890093501502d6dbf667"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html#a61ce22e957fe890093501502d6dbf667">neforce::crash_dump::options::kernel_core_fallback</a></div><div class="ttdeci">bool kernel_core_fallback</div><div class="ttdoc">写转储失败时是否重置信号并交回内核 core（POSIX）</div><div class="ttdef"><b>定义</b> <a href="#l00124">crash_dump.hpp:124</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html_a677d594543ee486c55a7332303f06158"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html#a677d594543ee486c55a7332303f06158">neforce::crash_dump::options::callback</a></div><div class="ttdeci">crash_dump::callback callback</div><div class="ttdoc">转储完成回调</div><div class="ttdef"><b>定义</b> <a href="#l00125">crash_dump.hpp:125</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html_aa083b4afa4d510aeaf76d6e9ba8d6503"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html#aa083b4afa4d510aeaf76d6e9ba8d6503">neforce::crash_dump::options::max_segment_bytes</a></div><div class="ttdeci">uint64_t max_segment_bytes</div><div class="ttdoc">单个内存段字节上限，超出部分截断</div><div class="ttdef"><b>定义</b> <a href="#l00117">crash_dump.hpp:117</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html_aac27cdd148c3b27a28b8e2214318d2ae"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html#aac27cdd148c3b27a28b8e2214318d2ae">neforce::crash_dump::options::install_signal_handlers</a></div><div class="ttdeci">bool install_signal_handlers</div><div class="ttdoc">是否接管致命信号（POSIX）</div><div class="ttdef"><b>定义</b> <a href="#l00121">crash_dump.hpp:121</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html_aec860a4155f1ad494ccea6474741a838"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html#aec860a4155f1ad494ccea6474741a838">neforce::crash_dump::options::include_memory</a></div><div class="ttdeci">bool include_memory</div><div class="ttdoc">是否附带内存内容；关闭后无法回溯栈</div><div class="ttdef"><b>定义</b> <a href="#l00114">crash_dump.hpp:114</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1options_html_afa9f8e5c6c8b447359628b383b4c278e"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1options.html#afa9f8e5c6c8b447359628b383b4c278e">neforce::crash_dump::options::max_file_bytes</a></div><div class="ttdeci">uint64_t max_file_bytes</div><div class="ttdoc">转储文件总字节上限，超出部分截断</div><div class="ttdef"><b>定义</b> <a href="#l00118">crash_dump.hpp:118</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1report_html"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1report.html">neforce::crash_dump::report</a></div><div class="ttdoc">传给 callback 回调的现场摘要</div><div class="ttdef"><b>定义</b> <a href="#l00083">crash_dump.hpp:83</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1report_html_a04d0e0775c54be9ef2d678f21b1ed07e"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1report.html#a04d0e0775c54be9ef2d678f21b1ed07e">neforce::crash_dump::report::error</a></div><div class="ttdeci">int32_t error</div><div class="ttdoc">失败时的系统错误码</div><div class="ttdef"><b>定义</b> <a href="#l00092">crash_dump.hpp:92</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1report_html_a054688a7ad2625cb704fa71c9051c4be"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1report.html#a054688a7ad2625cb704fa71c9051c4be">neforce::crash_dump::report::segments</a></div><div class="ttdeci">uint32_t segments</div><div class="ttdoc">写入的内存段数量</div><div class="ttdef"><b>定义</b> <a href="#l00091">crash_dump.hpp:91</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1report_html_a098ee44a3862293860ed5df769d77126"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1report.html#a098ee44a3862293860ed5df769d77126">neforce::crash_dump::report::reason</a></div><div class="ttdeci">crash_reason reason</div><div class="ttdoc">触发转储的原因</div><div class="ttdef"><b>定义</b> <a href="#l00084">crash_dump.hpp:84</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1report_html_a17ae50396b5efc32d05624667ac21269"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1report.html#a17ae50396b5efc32d05624667ac21269">neforce::crash_dump::report::file</a></div><div class="ttdeci">const char * file</div><div class="ttdoc">转储文件路径，未写出时为空字符串</div><div class="ttdef"><b>定义</b> <a href="#l00088">crash_dump.hpp:88</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1report_html_a36db495ff17ba623f319796f3b49c7dc"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1report.html#a36db495ff17ba623f319796f3b49c7dc">neforce::crash_dump::report::truncated</a></div><div class="ttdeci">bool truncated</div><div class="ttdoc">转储是否被截断</div><div class="ttdef"><b>定义</b> <a href="#l00086">crash_dump.hpp:86</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1report_html_a3db37d55a1b27b684f4bec4f3b4fc722"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1report.html#a3db37d55a1b27b684f4bec4f3b4fc722">neforce::crash_dump::report::thread_id</a></div><div class="ttdeci">uint32_t thread_id</div><div class="ttdoc">触发崩溃的线程 ID</div><div class="ttdef"><b>定义</b> <a href="#l00087">crash_dump.hpp:87</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1report_html_a495cbfecd63b1e83255eacdee200e308"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1report.html#a495cbfecd63b1e83255eacdee200e308">neforce::crash_dump::report::exception_code</a></div><div class="ttdeci">uint32_t exception_code</div><div class="ttdoc">结构化异常码（Windows），其余为 0</div><div class="ttdef"><b>定义</b> <a href="#l00094">crash_dump.hpp:94</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1report_html_a7a997bf859dd3b01e0394420d3f8cc08"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1report.html#a7a997bf859dd3b01e0394420d3f8cc08">neforce::crash_dump::report::written</a></div><div class="ttdeci">bool written</div><div class="ttdoc">是否成功写出转储</div><div class="ttdef"><b>定义</b> <a href="#l00085">crash_dump.hpp:85</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1report_html_a9293d85b55e71ecee15406c603c2a811"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1report.html#a9293d85b55e71ecee15406c603c2a811">neforce::crash_dump::report::bytes</a></div><div class="ttdeci">uint64_t bytes</div><div class="ttdoc">转储文件字节数</div><div class="ttdef"><b>定义</b> <a href="#l00090">crash_dump.hpp:90</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1report_html_a98aa131f02a749a83790e3c94ba5fbb9"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1report.html#a98aa131f02a749a83790e3c94ba5fbb9">neforce::crash_dump::report::message</a></div><div class="ttdeci">const char * message</div><div class="ttdoc">单行摘要，含原因、信号/异常、线程与转储信息</div><div class="ttdef"><b>定义</b> <a href="#l00089">crash_dump.hpp:89</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1report_html_a9b2e7c218e518659f15e14e1c5862fca"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1report.html#a9b2e7c218e518659f15e14e1c5862fca">neforce::crash_dump::report::address</a></div><div class="ttdeci">const void * address</div><div class="ttdoc">故障地址，未知时为空</div><div class="ttdef"><b>定义</b> <a href="#l00095">crash_dump.hpp:95</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1report_html_af39cb37519faac36f63369e54d326cdd"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1report.html#af39cb37519faac36f63369e54d326cdd">neforce::crash_dump::report::signal_number</a></div><div class="ttdeci">int32_t signal_number</div><div class="ttdoc">触发信号（POSIX），非信号路径为 0</div><div class="ttdef"><b>定义</b> <a href="#l00093">crash_dump.hpp:93</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1result_html"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1result.html">neforce::crash_dump::result</a></div><div class="ttdoc">一次转储写入的结果</div><div class="ttdef"><b>定义</b> <a href="#l00068">crash_dump.hpp:68</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1result_html_aa2f628deb33839f720a3fb1cb8d9dceb"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1result.html#aa2f628deb33839f720a3fb1cb8d9dceb">neforce::crash_dump::result::written</a></div><div class="ttdeci">bool written</div><div class="ttdoc">是否成功写出可解析的转储</div><div class="ttdef"><b>定义</b> <a href="#l00069">crash_dump.hpp:69</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1result_html_aa8096508b77c51c32e40156f9b96e63e"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1result.html#aa8096508b77c51c32e40156f9b96e63e">neforce::crash_dump::result::file</a></div><div class="ttdeci">path file</div><div class="ttdoc">转储文件路径，未写出时为空</div><div class="ttdef"><b>定义</b> <a href="#l00072">crash_dump.hpp:72</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1result_html_ac65a3cc6692cf86dad4f957c4f39a3a0"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1result.html#ac65a3cc6692cf86dad4f957c4f39a3a0">neforce::crash_dump::result::error</a></div><div class="ttdeci">int32_t error</div><div class="ttdoc">失败时的错误码</div><div class="ttdef"><b>定义</b> <a href="#l00075">crash_dump.hpp:75</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1result_html_adf22ea8de42232d98c8de9826a7aead1"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1result.html#adf22ea8de42232d98c8de9826a7aead1">neforce::crash_dump::result::segments</a></div><div class="ttdeci">uint32_t segments</div><div class="ttdoc">写入的内存段数量（minidump 恒为 0）</div><div class="ttdef"><b>定义</b> <a href="#l00074">crash_dump.hpp:74</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1result_html_ae02b6eb7eaadc5618d963a2a803c26e4"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1result.html#ae02b6eb7eaadc5618d963a2a803c26e4">neforce::crash_dump::result::truncated</a></div><div class="ttdeci">bool truncated</div><div class="ttdoc">是否因条数或大小限制省略了部分内容</div><div class="ttdef"><b>定义</b> <a href="#l00070">crash_dump.hpp:70</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1result_html_ae34c7631658b09e7cc3ada74fbfa7d9d"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1result.html#ae34c7631658b09e7cc3ada74fbfa7d9d">neforce::crash_dump::result::bytes</a></div><div class="ttdeci">uint64_t bytes</div><div class="ttdoc">转储文件字节数</div><div class="ttdef"><b>定义</b> <a href="#l00073">crash_dump.hpp:73</a></div></div>
+<div class="ttc" id="astructneforce_1_1crash__dump_1_1result_html_afc106ca83d36477455daaa78c0813ec4"><div class="ttname"><a href="structneforce_1_1crash__dump_1_1result.html#afc106ca83d36477455daaa78c0813ec4">neforce::crash_dump::result::format</a></div><div class="ttdeci">crash_format format</div><div class="ttdoc">实际使用的格式</div><div class="ttdef"><b>定义</b> <a href="#l00071">crash_dump.hpp:71</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>exception</b></li><li class="navelem"><a href="crash__dump_8hpp.html">crash_dump.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -43,5 +43,6 @@ var logger_8hpp =
     [ "NEFORCE_LOGGER_LOGF_INFO", "group___logging.html#gae48d86dee88321afaf6b5cd098e1653b", null ],
     [ "NEFORCE_LOGGER_LOGF_TRACE", "group___logging.html#gaf312f5a54971c1fd0cce1f64bf19582b", null ],
     [ "NEFORCE_LOGGER_LOGF_WARN", "group___logging.html#ga65dcf26b7992d37fdb4ca35848085599", null ],
-    [ "NEFORCE_ROOT_LOGGER", "group___logging.html#ga2b7f74f87f026b1f9cc26e19fec1eb2c", null ]
+    [ "NEFORCE_ROOT_LOGGER", "group___logging.html#ga2b7f74f87f026b1f9cc26e19fec1eb2c", null ],
+    [ "neforce::log_format_args", "group___logging.html#ga4a1a2f4966dfb5127de96a1eea0fb126", null ]
 ];

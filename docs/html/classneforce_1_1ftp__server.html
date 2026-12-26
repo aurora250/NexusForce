@@ -1,0 +1,520 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::ftp_server类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1ftp__server.html','','classneforce_1_1ftp__server-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::ftp_server类 参考<div class="ingroups"><a class="el" href="group___f_t_p.html">FTP</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>FTP 服务端监听器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="ftp__server_8hpp_source.html">ftp_server.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a46e140d5324f28e7b7a49c6c519ea885" id="r_a46e140d5324f28e7b7a49c6c519ea885"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a46e140d5324f28e7b7a49c6c519ea885">set_session_config</a> (<a class="el" href="structneforce_1_1ftp__session_1_1config.html">ftp_session::config</a> cfg)</td></tr>
+<tr class="memdesc:a46e140d5324f28e7b7a49c6c519ea885"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置新会话的默认配置  <br /></td></tr>
+<tr class="memitem:ad517adf957d88bdd8097ba3e67ffead7" id="r_ad517adf957d88bdd8097ba3e67ffead7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad517adf957d88bdd8097ba3e67ffead7">set_authenticator</a> (<a class="el" href="classneforce_1_1ftp__session.html#a7b0e00a857905ac7f681fb0dd54a6d00">ftp_session::authenticator_handler</a> auth)</td></tr>
+<tr class="memdesc:ad517adf957d88bdd8097ba3e67ffead7"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置新会话使用的认证回调  <br /></td></tr>
+<tr class="memitem:ab453e750a171c71ad91a99e0c8113288" id="r_ab453e750a171c71ad91a99e0c8113288"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab453e750a171c71ad91a99e0c8113288">set_tls_context</a> (const <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> &amp;ctx) noexcept</td></tr>
+<tr class="memdesc:ab453e750a171c71ad91a99e0c8113288"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置新会话使用的 TLS 上下文  <br /></td></tr>
+<tr class="memitem:ac629ac4ce39c52d405281841d0b5e6ee" id="r_ac629ac4ce39c52d405281841d0b5e6ee"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac629ac4ce39c52d405281841d0b5e6ee">set_implicit_tls</a> (bool enable) noexcept</td></tr>
+<tr class="memdesc:ac629ac4ce39c52d405281841d0b5e6ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否在 accept 后立即执行 TLS 握手  <br /></td></tr>
+<tr class="memitem:a0ab6781105d2d3f3a31842e317382f03" id="r_a0ab6781105d2d3f3a31842e317382f03"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0ab6781105d2d3f3a31842e317382f03">listen</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;endpoint, int backlog=<a class="el" href="classneforce_1_1socket__base.html#aac239511f1efda7c70753fa254b391ea">socket_base::max_backlog</a>)</td></tr>
+<tr class="memdesc:a0ab6781105d2d3f3a31842e317382f03"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始监听  <br /></td></tr>
+<tr class="memitem:afd48463108623d2a44ef09058b070f23" id="r_afd48463108623d2a44ef09058b070f23"><td class="memItemLeft"><a class="el" href="classneforce_1_1ftp__session.html">ftp_session</a>&#160;</td><td class="memItemRight"><a class="el" href="#afd48463108623d2a44ef09058b070f23">accept</a> ()</td></tr>
+<tr class="memdesc:afd48463108623d2a44ef09058b070f23"><td class="mdescLeft">&#160;</td><td class="mdescRight">阻塞接受一个会话  <br /></td></tr>
+<tr class="memitem:a61885177fe55f0948fdf395b2a5656ad" id="r_a61885177fe55f0948fdf395b2a5656ad"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ftp__session.html">ftp_session</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a61885177fe55f0948fdf395b2a5656ad">accept_nonblock</a> ()</td></tr>
+<tr class="memdesc:a61885177fe55f0948fdf395b2a5656ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">非阻塞接受一个会话  <br /></td></tr>
+<tr class="memitem:ae300d2a478dd790e842431f3bace2d5b" id="r_ae300d2a478dd790e842431f3bace2d5b"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="classneforce_1_1ftp__session.html">ftp_session</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae300d2a478dd790e842431f3bace2d5b">async_accept</a> (<a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:ae300d2a478dd790e842431f3bace2d5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步接受一个会话  <br /></td></tr>
+<tr class="memitem:aa437ceefb34f940d5393f72365f9103f" id="r_aa437ceefb34f940d5393f72365f9103f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa437ceefb34f940d5393f72365f9103f">set_nonblocking</a> (bool enable) noexcept</td></tr>
+<tr class="memdesc:aa437ceefb34f940d5393f72365f9103f"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 acceptor 非阻塞模式  <br /></td></tr>
+<tr class="memitem:a2e551c55236f943e576aca875a43600e" id="r_a2e551c55236f943e576aca875a43600e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2e551c55236f943e576aca875a43600e">is_listening</a> () const noexcept</td></tr>
+<tr class="memdesc:a2e551c55236f943e576aca875a43600e"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否正在监听  <br /></td></tr>
+<tr class="memitem:aad06d9adc57ee1dd3851238746c64072" id="r_aad06d9adc57ee1dd3851238746c64072"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aad06d9adc57ee1dd3851238746c64072">local_endpoint</a> () const</td></tr>
+<tr class="memdesc:aad06d9adc57ee1dd3851238746c64072"><td class="mdescLeft">&#160;</td><td class="mdescRight">本地监听端点  <br /></td></tr>
+<tr class="memitem:a78d3085cddd62fc3779740c2805f9636" id="r_a78d3085cddd62fc3779740c2805f9636"><td class="memItemLeft"><a id="a78d3085cddd62fc3779740c2805f9636" name="a78d3085cddd62fc3779740c2805f9636"></a>
+void&#160;</td><td class="memItemRight"><b>close</b> () noexcept</td></tr>
+<tr class="memdesc:a78d3085cddd62fc3779740c2805f9636"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭监听 <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>FTP 服务端监听器 </p>
+<p>本类负责把会话配置、认证回调与 TLS 上下文注入新会话。 </p>
+
+<p class="definition">在文件 <a class="el" href="ftp__server_8hpp_source.html">ftp_server.hpp</a> 第 <a class="el" href="ftp__server_8hpp_source.html#l00027">27</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="afd48463108623d2a44ef09058b070f23" name="afd48463108623d2a44ef09058b070f23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd48463108623d2a44ef09058b070f23">&#9670;&#160;</a></span>accept()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1ftp__session.html">ftp_session</a> neforce::ftp_server::accept </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>阻塞接受一个会话 </p>
+<dl class="section return"><dt>返回</dt><dd>新会话 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>接受失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a61885177fe55f0948fdf395b2a5656ad" name="a61885177fe55f0948fdf395b2a5656ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61885177fe55f0948fdf395b2a5656ad">&#9670;&#160;</a></span>accept_nonblock()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ftp__session.html">ftp_session</a> &gt; neforce::ftp_server::accept_nonblock </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>非阻塞接受一个会话 </p>
+<dl class="section return"><dt>返回</dt><dd>有新连接返回会话，否则返回空 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>接受失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae300d2a478dd790e842431f3bace2d5b" name="ae300d2a478dd790e842431f3bace2d5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae300d2a478dd790e842431f3bace2d5b">&#9670;&#160;</a></span>async_accept()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="classneforce_1_1ftp__session.html">ftp_session</a> &gt; &gt; neforce::ftp_server::async_accept </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>异步接受一个会话 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回会话，失败返回错误码 </dd></dl>
+
+</div>
+</div>
+<a id="a2e551c55236f943e576aca875a43600e" name="a2e551c55236f943e576aca875a43600e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e551c55236f943e576aca875a43600e">&#9670;&#160;</a></span>is_listening()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::ftp_server::is_listening </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否正在监听 </p>
+<dl class="section return"><dt>返回</dt><dd>监听返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a0ab6781105d2d3f3a31842e317382f03" name="a0ab6781105d2d3f3a31842e317382f03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ab6781105d2d3f3a31842e317382f03">&#9670;&#160;</a></span>listen()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_server::listen </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>endpoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>backlog</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="classneforce_1_1socket__base.html#aac239511f1efda7c70753fa254b391ea">socket_base::max_backlog</a></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>开始监听 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">endpoint</td><td>本地端点 </td></tr>
+    <tr><td class="paramname">backlog</td><td>连接队列长度 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>绑定或监听失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="socket__base_8hpp_source.html#l00108">neforce::socket_base::max_backlog</a>.</p>
+
+</div>
+</div>
+<a id="aad06d9adc57ee1dd3851238746c64072" name="aad06d9adc57ee1dd3851238746c64072"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad06d9adc57ee1dd3851238746c64072">&#9670;&#160;</a></span>local_endpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &gt; neforce::ftp_server::local_endpoint </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>本地监听端点 </p>
+<dl class="section return"><dt>返回</dt><dd>端点，未打开时返回空 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aad06d9adc57ee1dd3851238746c64072">local_endpoint()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aad06d9adc57ee1dd3851238746c64072">local_endpoint()</a>.</p>
+
+</div>
+</div>
+<a id="ad517adf957d88bdd8097ba3e67ffead7" name="ad517adf957d88bdd8097ba3e67ffead7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad517adf957d88bdd8097ba3e67ffead7">&#9670;&#160;</a></span>set_authenticator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_server::set_authenticator </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ftp__session.html#a7b0e00a857905ac7f681fb0dd54a6d00">ftp_session::authenticator_handler</a></td>          <td class="paramname"><span class="paramname"><em>auth</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置新会话使用的认证回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">auth</td><td>认证回调；为空时仅允许匿名登录 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac629ac4ce39c52d405281841d0b5e6ee" name="ac629ac4ce39c52d405281841d0b5e6ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac629ac4ce39c52d405281841d0b5e6ee">&#9670;&#160;</a></span>set_implicit_tls()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_server::set_implicit_tls </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否在 accept 后立即执行 TLS 握手 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enable</td><td>true 表示隐式 TLS </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa437ceefb34f940d5393f72365f9103f" name="aa437ceefb34f940d5393f72365f9103f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa437ceefb34f940d5393f72365f9103f">&#9670;&#160;</a></span>set_nonblocking()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::ftp_server::set_nonblocking </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置 acceptor 非阻塞模式 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enable</td><td>true 表示非阻塞 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>设置成功返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a46e140d5324f28e7b7a49c6c519ea885" name="a46e140d5324f28e7b7a49c6c519ea885"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46e140d5324f28e7b7a49c6c519ea885">&#9670;&#160;</a></span>set_session_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_server::set_session_config </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1ftp__session_1_1config.html">ftp_session::config</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置新会话的默认配置 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cfg</td><td>会话配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab453e750a171c71ad91a99e0c8113288" name="ab453e750a171c71ad91a99e0c8113288"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab453e750a171c71ad91a99e0c8113288">&#9670;&#160;</a></span>set_tls_context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_server::set_tls_context </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置新会话使用的 TLS 上下文 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ctx</td><td>TLS 上下文 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>上下文生命周期必须覆盖服务器与新会话 </dd></dl>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="ftp__server_8hpp_source.html">ftp_server.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1ftp__server.html">ftp_server</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

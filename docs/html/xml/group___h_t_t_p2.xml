@@ -1,0 +1,996 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___h_t_t_p2" kind="group">
+    <compoundname>HTTP2</compoundname>
+    <title>HTTP/2</title>
+    <innerclass refid="structneforce_1_1http_1_1http2__client__response" prot="public">neforce::http::http2_client_response</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http2__client" prot="public">neforce::http::http2_client</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http2__client__stream" prot="public">neforce::http::http2_client_stream</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http2__connection" prot="public">neforce::http::http2_connection</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__frame__header" prot="public">neforce::http::http2_frame_header</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__settings__entry" prot="public">neforce::http::http2_settings_entry</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__priority" prot="public">neforce::http::http2_priority</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http2__priority__tree" prot="public">neforce::http::http2_priority_tree</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__headers__payload" prot="public">neforce::http::http2_headers_payload</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__data__frame" prot="public">neforce::http::http2_data_frame</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__headers__frame" prot="public">neforce::http::http2_headers_frame</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__rst__stream__frame" prot="public">neforce::http::http2_rst_stream_frame</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__settings__frame" prot="public">neforce::http::http2_settings_frame</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__ping__frame" prot="public">neforce::http::http2_ping_frame</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__goaway__frame" prot="public">neforce::http::http2_goaway_frame</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__window__update__frame" prot="public">neforce::http::http2_window_update_frame</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__push__promise__frame" prot="public">neforce::http::http2_push_promise_frame</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__continuation__frame" prot="public">neforce::http::http2_continuation_frame</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1hpack__header__field" prot="public">neforce::http::hpack_header_field</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http2__request__head__info" prot="public">neforce::http::http2_request_head_info</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1hpack__encoder" prot="public">neforce::http::hpack_encoder</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1hpack__decoder" prot="public">neforce::http::hpack_decoder</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http2__framer" prot="public">neforce::http::http2_framer</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http2__stream" prot="public">neforce::http::http2_stream</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http2__flow__control" prot="public">neforce::http::http2_flow_control</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http2__settings" prot="public">neforce::http::http2_settings</innerclass>
+    <innergroup refid="group__g_r_p_c">gRPC</innergroup>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___h_t_t_p2_1gaa6557819c6ad5297be7948739943c163" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>http2_failure_kind</name>
+        <qualifiedname>neforce::http::http2_failure_kind</qualifiedname>
+        <enumvalue id="group___h_t_t_p2_1ggaa6557819c6ad5297be7948739943c163a334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>未失败 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggaa6557819c6ad5297be7948739943c163a3b440ae2639539a20e74aedd7a748d0f" prot="public">
+          <name>stream_reset</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>流被 RST_STREAM 或流级错误终止，同连接其他流不受影响 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggaa6557819c6ad5297be7948739943c163a8d2c1a7355410b50d6c539db18a7ef6c" prot="public">
+          <name>goaway_retryable</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>收到可重试的 GOAWAY </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggaa6557819c6ad5297be7948739943c163a80c4f7dafc94d1caeb1e3278800c19f1" prot="public">
+          <name>goaway_fatal</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+<para>收到不可重试错误码的 GOAWAY </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggaa6557819c6ad5297be7948739943c163a9665c745d0a9132d8da6ed55e89a0564" prot="public">
+          <name>protocol_error</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+<para>致命协议错误，连接已不可用 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggaa6557819c6ad5297be7948739943c163a90272dda245ae1fb3cf197e91a8689dc" prot="public">
+          <name>timeout</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+<para>请求超时 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggaa6557819c6ad5297be7948739943c163a7b334b7260361141659fa9862e803476" prot="public">
+          <name>transport</name>
+          <initializer>= 6</initializer>
+          <briefdescription>
+<para>传输层失败 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>HTTP/2 请求或连接失败分类 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_client.hpp" line="38" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_client.hpp" bodystart="38" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___h_t_t_p2_1gac11d9ecd1a39eb6d5a1988be691ec0d6" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>http2_frame_type</name>
+        <qualifiedname>neforce::http::http2_frame_type</qualifiedname>
+        <enumvalue id="group___h_t_t_p2_1ggac11d9ecd1a39eb6d5a1988be691ec0d6a8d777f385d3dfec8815d20f7496026dc" prot="public">
+          <name>data</name>
+          <initializer>= 0x0</initializer>
+          <briefdescription>
+<para>请求/响应体数据 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggac11d9ecd1a39eb6d5a1988be691ec0d6a4340fd73e75df7a9d9e45902a59ba3a4" prot="public">
+          <name>headers</name>
+          <initializer>= 0x1</initializer>
+          <briefdescription>
+<para>头部块 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggac11d9ecd1a39eb6d5a1988be691ec0d6ab988295c268025b49dfb3df26171ddc3" prot="public">
+          <name>priority</name>
+          <initializer>= 0x2</initializer>
+          <briefdescription>
+<para>流优先级 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggac11d9ecd1a39eb6d5a1988be691ec0d6a57db3ece4d0549f2fb0cb3674c32193c" prot="public">
+          <name>rst_stream</name>
+          <initializer>= 0x3</initializer>
+          <briefdescription>
+<para>流终止 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggac11d9ecd1a39eb6d5a1988be691ec0d6a2e5d8aa3dfa8ef34ca5131d20f9dad51" prot="public">
+          <name>settings</name>
+          <initializer>= 0x4</initializer>
+          <briefdescription>
+<para>连接配置参数 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggac11d9ecd1a39eb6d5a1988be691ec0d6aef52e7dd536183f7c7457e9cbe061c2e" prot="public">
+          <name>push_promise</name>
+          <initializer>= 0x5</initializer>
+          <briefdescription>
+<para>服务端推送承诺 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggac11d9ecd1a39eb6d5a1988be691ec0d6adf911f0151f9ef021d410b4be5060972" prot="public">
+          <name>ping</name>
+          <initializer>= 0x6</initializer>
+          <briefdescription>
+<para>连接活性检测 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggac11d9ecd1a39eb6d5a1988be691ec0d6a5e6fcb9c648d799cd888502c85db4b84" prot="public">
+          <name>goaway</name>
+          <initializer>= 0x7</initializer>
+          <briefdescription>
+<para>优雅关闭连接 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggac11d9ecd1a39eb6d5a1988be691ec0d6a783e1f536ac2fbed1f47f083616de7c7" prot="public">
+          <name>window_update</name>
+          <initializer>= 0x8</initializer>
+          <briefdescription>
+<para>流控窗口更新 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggac11d9ecd1a39eb6d5a1988be691ec0d6a8b822ac5b82aa7c75a7f7f37fe6ff797" prot="public">
+          <name>continuation</name>
+          <initializer>= 0x9</initializer>
+          <briefdescription>
+<para>头部块续帧 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>HTTP/2 帧类型（RFC 7540 §6） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="69" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="69" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___h_t_t_p2_1gada225e3a5ddc9a71fc7af99daeaebfcf" prot="public" static="no" strong="yes">
+        <type>uint32_t</type>
+        <name>http2_error</name>
+        <qualifiedname>neforce::http::http2_error</qualifiedname>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfa7fa49f1a086c46bfc9e5f5fe279a82c0" prot="public">
+          <name>no_error</name>
+          <initializer>= 0x0</initializer>
+          <briefdescription>
+<para>无错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfa9665c745d0a9132d8da6ed55e89a0564" prot="public">
+          <name>protocol_error</name>
+          <initializer>= 0x1</initializer>
+          <briefdescription>
+<para>协议错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfa3d9fd48f8a61d2ef1bcabffb3e2c2336" prot="public">
+          <name>internal_error</name>
+          <initializer>= 0x2</initializer>
+          <briefdescription>
+<para>内部错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfa9d332214a604d542f0f96b1ceaa20ca3" prot="public">
+          <name>flow_control_error</name>
+          <initializer>= 0x3</initializer>
+          <briefdescription>
+<para>流控违规 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfa4a6e2b9cd51999be2e050d5def428eaf" prot="public">
+          <name>settings_timeout</name>
+          <initializer>= 0x4</initializer>
+          <briefdescription>
+<para>SETTINGS 确认超时 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfabbe399df54da61817971f51c73409303" prot="public">
+          <name>stream_closed</name>
+          <initializer>= 0x5</initializer>
+          <briefdescription>
+<para>流已关闭 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfa968349f0f8a2882b08fd4c2c853243ab" prot="public">
+          <name>frame_size_error</name>
+          <initializer>= 0x6</initializer>
+          <briefdescription>
+<para>帧大小错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfa5d7bcb11800fa8275b4365b0c84986bc" prot="public">
+          <name>refused_stream</name>
+          <initializer>= 0x7</initializer>
+          <briefdescription>
+<para>流被拒绝 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfa10aec35353f9c4096a71c38654c3d402" prot="public">
+          <name>cancel</name>
+          <initializer>= 0x8</initializer>
+          <briefdescription>
+<para>流取消 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfa06c482f6c851c089cca6e06d9994743f" prot="public">
+          <name>compression_error</name>
+          <initializer>= 0x9</initializer>
+          <briefdescription>
+<para>压缩错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfa62c47ac85649a455d1586432e41880b0" prot="public">
+          <name>connect_error</name>
+          <initializer>= 0xA</initializer>
+          <briefdescription>
+<para>CONNECT 错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfad5279a19f88a0ce3ca27096f0455c346" prot="public">
+          <name>enhance_your_calm</name>
+          <initializer>= 0xB</initializer>
+          <briefdescription>
+<para>速率过高 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfaa1840640c0f52e323a5f78698566aacb" prot="public">
+          <name>inadequate_security</name>
+          <initializer>= 0xC</initializer>
+          <briefdescription>
+<para>安全不足 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfaf4e1d04458bd87209b474edbb7cdfc83" prot="public">
+          <name>http_1_1_required</name>
+          <initializer>= 0xD</initializer>
+          <briefdescription>
+<para>需要 HTTP/1.1 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>HTTP/2 错误码（RFC 7540 §7） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="85" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="85" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___h_t_t_p2_1ga732e3de637bb479a0c79de4242f47de8" prot="public" static="no" strong="yes">
+        <type>uint16_t</type>
+        <name>http2_settings_id</name>
+        <qualifiedname>neforce::http::http2_settings_id</qualifiedname>
+        <enumvalue id="group___h_t_t_p2_1gga732e3de637bb479a0c79de4242f47de8a92a2de1c699da39a5d93d23374a8e674" prot="public">
+          <name>header_table_size</name>
+          <initializer>= 0x1</initializer>
+          <briefdescription>
+<para>HPACK 动态表最大大小 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga732e3de637bb479a0c79de4242f47de8a44e275019fec74fe634814cb1e8f86df" prot="public">
+          <name>enable_push</name>
+          <initializer>= 0x2</initializer>
+          <briefdescription>
+<para>是否启用服务端推送 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga732e3de637bb479a0c79de4242f47de8a2c3b0297de3e97edbc03d593fec392ac" prot="public">
+          <name>max_concurrent_streams</name>
+          <initializer>= 0x3</initializer>
+          <briefdescription>
+<para>最大并发流数 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga732e3de637bb479a0c79de4242f47de8ab8ff97abc769a3f48e79624cd61a097d" prot="public">
+          <name>initial_window_size</name>
+          <initializer>= 0x4</initializer>
+          <briefdescription>
+<para>流级初始窗口大小 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga732e3de637bb479a0c79de4242f47de8a0c6e298d2ad950100dd62fbc874f6f47" prot="public">
+          <name>max_frame_size</name>
+          <initializer>= 0x5</initializer>
+          <briefdescription>
+<para>最大帧负载大小 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga732e3de637bb479a0c79de4242f47de8a2907179dca1d239e241e5af3c258553c" prot="public">
+          <name>max_header_list_size</name>
+          <initializer>= 0x6</initializer>
+          <briefdescription>
+<para>最大头部列表大小 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>HTTP/2 SETTINGS 参数标识符（RFC 7540 §6.5.2） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="106" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="106" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___h_t_t_p2_1ga35bbdd7857f65d89f9d32a408de7be00" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>hpack_error</name>
+        <qualifiedname>neforce::http::hpack_error</qualifiedname>
+        <enumvalue id="group___h_t_t_p2_1gga35bbdd7857f65d89f9d32a408de7be00a334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>无错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga35bbdd7857f65d89f9d32a408de7be00ace2e53604d020926718c98407e16189b" prot="public">
+          <name>invalid_index</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>非法索引 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga35bbdd7857f65d89f9d32a408de7be00ae9a83ecfce47bad5a02cf347e7cd5796" prot="public">
+          <name>integer_overflow</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>整数编码超出 32 位可表示范围 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga35bbdd7857f65d89f9d32a408de7be00aac273a9aa2a7a6e63ef477fa7f6d1980" prot="public">
+          <name>truncated</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+<para>数据不完整 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga35bbdd7857f65d89f9d32a408de7be00aaf265b738e45b43c82770e5ee8fa762c" prot="public">
+          <name>table_size_exceeded</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+<para>动态表大小更新超过本端 SETTINGS_HEADER_TABLE_SIZE </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga35bbdd7857f65d89f9d32a408de7be00ac06a3724d60601e37a4d3c82cc536152" prot="public">
+          <name>invalid_table_size_update</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+<para>动态表大小更新未出现在头部块开头 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga35bbdd7857f65d89f9d32a408de7be00ac1f2a01bcc526b14ec34b898db87bb48" prot="public">
+          <name>huffman_invalid</name>
+          <initializer>= 6</initializer>
+          <briefdescription>
+<para>Huffman 码字非法或超过 30 位 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga35bbdd7857f65d89f9d32a408de7be00a7ab663cc7bc33ef9042395d232657a5b" prot="public">
+          <name>huffman_eos</name>
+          <initializer>= 7</initializer>
+          <briefdescription>
+<para>出现 Huffman EOS 符号 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga35bbdd7857f65d89f9d32a408de7be00ac12b7b75f2d73174c7e8ffc69676ca5c" prot="public">
+          <name>huffman_padding</name>
+          <initializer>= 8</initializer>
+          <briefdescription>
+<para>Huffman 填充非法 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>HPACK 解码错误类型（RFC 7541 §5、§6） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="118" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="118" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___h_t_t_p2_1ga6051c9df9aa9261e0fa179599f47f7c6" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>http2_header_validation</name>
+        <qualifiedname>neforce::http::http2_header_validation</qualifiedname>
+        <enumvalue id="group___h_t_t_p2_1gga6051c9df9aa9261e0fa179599f47f7c6a444bcb3a3fcf8389296c49467f27e1d6" prot="public">
+          <name>ok</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>校验通过 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga6051c9df9aa9261e0fa179599f47f7c6a02d45be55db335844123cc0891d5fa06" prot="public">
+          <name>missing_method</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>缺少 :method </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga6051c9df9aa9261e0fa179599f47f7c6a57721d349bd14e57f510e30c0b1fa7a3" prot="public">
+          <name>missing_scheme</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>非 CONNECT 请求缺少 :scheme </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga6051c9df9aa9261e0fa179599f47f7c6a9e498da0ae486b7938ed542444bb6ecf" prot="public">
+          <name>missing_path</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+<para>非 CONNECT 请求缺少或空缺 :path </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga6051c9df9aa9261e0fa179599f47f7c6a413319cb8fbc9b9ca73f3482055d2f7d" prot="public">
+          <name>missing_authority</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+<para>CONNECT 请求缺少 :authority </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga6051c9df9aa9261e0fa179599f47f7c6afb54b5ee2f08008d750095570e4f4f4c" prot="public">
+          <name>invalid_pseudo_header</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+<para>伪头非法 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga6051c9df9aa9261e0fa179599f47f7c6a7afbb37210c4006b7bf9b72d5f1b5478" prot="public">
+          <name>pseudo_header_after_regular</name>
+          <initializer>= 6</initializer>
+          <briefdescription>
+<para>伪头出现在普通头之后 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga6051c9df9aa9261e0fa179599f47f7c6a40f004fa5cbb8f27b510222e3d957076" prot="public">
+          <name>duplicate_pseudo_header</name>
+          <initializer>= 7</initializer>
+          <briefdescription>
+<para>伪头重复 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga6051c9df9aa9261e0fa179599f47f7c6a2300f535bb77a342d79b381f413133dc" prot="public">
+          <name>uppercase_header_name</name>
+          <initializer>= 8</initializer>
+          <briefdescription>
+<para>头名包含大写字母 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga6051c9df9aa9261e0fa179599f47f7c6ac0a2462a9d5cee4a6d2346e7e639393d" prot="public">
+          <name>forbidden_connection_header</name>
+          <initializer>= 9</initializer>
+          <briefdescription>
+<para>出现 HTTP/2 禁止的连接特定头 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga6051c9df9aa9261e0fa179599f47f7c6a71a71896bf56998dc401df0e4da14400" prot="public">
+          <name>invalid_content_length</name>
+          <initializer>= 10</initializer>
+          <briefdescription>
+<para>content-length 取值非法 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga6051c9df9aa9261e0fa179599f47f7c6a0e4357d1570ee7b088e5462039492cf6" prot="public">
+          <name>invalid_te</name>
+          <initializer>= 11</initializer>
+          <briefdescription>
+<para>TE 字段取值不是 trailers </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>HTTP/2 请求头部语义校验结果（RFC 7540 §8.1.2） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="133" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="133" bodyend="146"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___h_t_t_p2_1ga72c574390d28fc61403d0e6bf0627ff5" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>http2_flag</name>
+        <qualifiedname>neforce::http::http2_flag</qualifiedname>
+        <enumvalue id="group___h_t_t_p2_1gga72c574390d28fc61403d0e6bf0627ff5a334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <initializer>= 0x0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga72c574390d28fc61403d0e6bf0627ff5ab182004b1a61a77331f600772117e468" prot="public">
+          <name>end_stream</name>
+          <initializer>= 0x1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga72c574390d28fc61403d0e6bf0627ff5ab079816df1c343de48ce15138635762b" prot="public">
+          <name>end_headers</name>
+          <initializer>= 0x4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga72c574390d28fc61403d0e6bf0627ff5a5cf32afe38209e996df2e130da9fbedb" prot="public">
+          <name>padded</name>
+          <initializer>= 0x8</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga72c574390d28fc61403d0e6bf0627ff5ab988295c268025b49dfb3df26171ddc3" prot="public">
+          <name>priority</name>
+          <initializer>= 0x20</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1gga72c574390d28fc61403d0e6bf0627ff5a82d7ba7ea655a2bbde5a4e2153a66dae" prot="public">
+          <name>ack</name>
+          <initializer>= 0x1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>HTTP/2 标志位 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="152" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="152" bodyend="159"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___h_t_t_p2_1gaadc69c9550350c47c775873440200c15" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>http2_stream_state</name>
+        <qualifiedname>neforce::http::http2_stream_state</qualifiedname>
+        <enumvalue id="group___h_t_t_p2_1ggaadc69c9550350c47c775873440200c15aec2f993aec2c27fc750119ab17b16cdb" prot="public">
+          <name>idle</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggaadc69c9550350c47c775873440200c15a46dadbdd1d43675ec4380f0ad07a20d1" prot="public">
+          <name>reserved_local</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggaadc69c9550350c47c775873440200c15a746c59b10ea035fde039e96b8787baac" prot="public">
+          <name>reserved_remote</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggaadc69c9550350c47c775873440200c15a7cef8a734855777c2a9d0caf42666e69" prot="public">
+          <name>open</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggaadc69c9550350c47c775873440200c15ae60ac8952eb01c5cfaf2e5fcb39002e1" prot="public">
+          <name>half_closed_local</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggaadc69c9550350c47c775873440200c15a9e9b23d70c6c769ee106f6671967920d" prot="public">
+          <name>half_closed_remote</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p2_1ggaadc69c9550350c47c775873440200c15a349e686330723975502e9ef4f939a5ac" prot="public">
+          <name>closed</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>HTTP/2 流状态（RFC 7540 §5.1） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="709" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="709" bodyend="717"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="group___h_t_t_p2_1ga7e3e65080712043d4165e090eae4c1c9" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto neforce::http::http2_max_frame_size</definition>
+        <argsstring></argsstring>
+        <name>http2_max_frame_size</name>
+        <qualifiedname>neforce::http::http2_max_frame_size</qualifiedname>
+        <briefdescription>
+<para>HTTP/2 最大帧负载大小（RFC 7540 §4.1） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="33" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___h_t_t_p2_1gaf18225c970cb9e399d6af98f135a4361" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto neforce::http::http2_min_max_frame_size</definition>
+        <argsstring></argsstring>
+        <name>http2_min_max_frame_size</name>
+        <qualifiedname>neforce::http::http2_min_max_frame_size</qualifiedname>
+        <briefdescription>
+<para>HTTP/2 最小 SETTINGS_MAX_FRAME_SIZE（RFC 7540 §6.5.2） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="38" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___h_t_t_p2_1ga67284162f753eaa9152901e0cfbfa8ff" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto neforce::http::http2_max_max_frame_size</definition>
+        <argsstring></argsstring>
+        <name>http2_max_max_frame_size</name>
+        <qualifiedname>neforce::http::http2_max_max_frame_size</qualifiedname>
+        <briefdescription>
+<para>HTTP/2 最大 SETTINGS_MAX_FRAME_SIZE（RFC 7540 §6.5.2） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="43" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___h_t_t_p2_1ga79a53eb97117b8bd3443758f30f37658" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto neforce::http::http2_default_header_table_size</definition>
+        <argsstring></argsstring>
+        <name>http2_default_header_table_size</name>
+        <qualifiedname>neforce::http::http2_default_header_table_size</qualifiedname>
+        <briefdescription>
+<para>HPACK 默认动态表大小 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="48" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___h_t_t_p2_1ga9419f76d20cbd27a73ce6d43cd45fd3c" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto neforce::http::http2_default_initial_window_size</definition>
+        <argsstring></argsstring>
+        <name>http2_default_initial_window_size</name>
+        <qualifiedname>neforce::http::http2_default_initial_window_size</qualifiedname>
+        <briefdescription>
+<para>默认初始流控窗口 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="53" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___h_t_t_p2_1gaf9c4c516226b73ea491e4b9f15aaaaea" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto neforce::http::http2_max_window_size</definition>
+        <argsstring></argsstring>
+        <name>http2_max_window_size</name>
+        <qualifiedname>neforce::http::http2_max_window_size</qualifiedname>
+        <briefdescription>
+<para>流控窗口上限（RFC 7540 §6.9.1） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="58" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___h_t_t_p2_1ga0028d6866a51ed10ba2cda5ef3b325c3" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>string_view</type>
+        <definition>string_view neforce::http::http2_client_preface</definition>
+        <argsstring></argsstring>
+        <name>http2_client_preface</name>
+        <qualifiedname>neforce::http::http2_client_preface</qualifiedname>
+        <briefdescription>
+<para>HTTP/2 客户端连接前言（RFC 7540 §3.5） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="63" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___h_t_t_p2_1ga40b8612f9712863d51953e5e6382c7c4" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>http2_flag</type>
+        <definition>http2_flag neforce::http::operator|</definition>
+        <argsstring>(const http2_flag lhs, const http2_flag rhs) noexcept</argsstring>
+        <name>operator|</name>
+        <qualifiedname>neforce::http::operator|</qualifiedname>
+        <param>
+          <type>const http2_flag</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const http2_flag</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="161" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="161" bodyend="163"/>
+      </memberdef>
+      <memberdef kind="function" id="group___h_t_t_p2_1gac4b5636453e21fee39f6cac84d0da25b" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>http2_flag</type>
+        <definition>http2_flag neforce::http::operator&amp;</definition>
+        <argsstring>(const http2_flag lhs, const http2_flag rhs) noexcept</argsstring>
+        <name>operator&amp;</name>
+        <qualifiedname>neforce::http::operator&amp;</qualifiedname>
+        <param>
+          <type>const http2_flag</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const http2_flag</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="165" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="165" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="function" id="group___h_t_t_p2_1gafc2576115b5be31141f33180ad1678d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>http2_header_validation</type>
+        <definition>http2_header_validation neforce::http::http2_validate_request_headers</definition>
+        <argsstring>(const vector&lt; hpack_header_field &gt; &amp;headers, http2_request_head_info &amp;info)</argsstring>
+        <name>http2_validate_request_headers</name>
+        <qualifiedname>neforce::http::http2_validate_request_headers</qualifiedname>
+        <param>
+          <type>const vector&lt; hpack_header_field &gt; &amp;</type>
+          <declname>headers</declname>
+        </param>
+        <param>
+          <type>http2_request_head_info &amp;</type>
+          <declname>info</declname>
+        </param>
+        <briefdescription>
+<para>校验 HTTP/2 请求头部语义（RFC 7540 §8.1.2） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>headers</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>解码后的头部字段列表 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>info</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出与 content-length 相关的信息 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>校验结果，ok 表示合法</para>
+</simplesect>
+校验内容包括：</para>
+<para>伪头必须位于普通头之前、伪头不得重复、头名必须小写、 :method 必须存在、非 CONNECT 请求必须有 :scheme 与 :path、CONNECT 请求必须有 :authority、 禁止 connection/keep-alive/proxy-connection/transfer-encoding/upgrade 头，并解析 content-length。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="463" column="26" declfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" declline="463" declcolumn="26"/>
+        <references refid="group___h_t_t_p2_1gafc2576115b5be31141f33180ad1678d4">neforce::http::http2_validate_request_headers</references>
+        <referencedby refid="group___h_t_t_p2_1gafc2576115b5be31141f33180ad1678d4">neforce::http::http2_validate_request_headers</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___h_t_t_p2_1ga6988a34ed566e3c63999a695846548e3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>http2_error</type>
+        <definition>http2_error neforce::http::http2_validate_settings</definition>
+        <argsstring>(const vector&lt; http2_settings_entry &gt; &amp;entries)</argsstring>
+        <name>http2_validate_settings</name>
+        <qualifiedname>neforce::http::http2_validate_settings</qualifiedname>
+        <param>
+          <type>const vector&lt; http2_settings_entry &gt; &amp;</type>
+          <declname>entries</declname>
+        </param>
+        <briefdescription>
+<para>校验 SETTINGS 帧条目的取值（RFC 7540 §6.5.2） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entries</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SETTINGS 条目列表 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>应发送的错误码，全部合法时返回 <ref refid="group___h_t_t_p2_1ggada225e3a5ddc9a71fc7af99daeaebfcfa7fa49f1a086c46bfc9e5f5fe279a82c0" kindref="member">http2_error::no_error</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="471" column="14" declfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" declline="471" declcolumn="14"/>
+        <references refid="group___h_t_t_p2_1ga6988a34ed566e3c63999a695846548e3">neforce::http::http2_validate_settings</references>
+        <referencedby refid="group___h_t_t_p2_1ga6988a34ed566e3c63999a695846548e3">neforce::http::http2_validate_settings</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>HTTP/2 组件 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

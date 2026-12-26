@@ -1,0 +1,334 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1http_1_1redis__rate__limit__options" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::http::redis_rate_limit_options</compoundname>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="structneforce_1_1http_1_1redis__rate__limit__options_1a307f5e8126fd56dfe723d0345ba8ce17" prot="public" static="no" strong="yes">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <name>failure_policy</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::failure_policy</qualifiedname>
+        <enumvalue id="structneforce_1_1http_1_1redis__rate__limit__options_1a307f5e8126fd56dfe723d0345ba8ce17a085d83e0186ef21be28c46a051c00972" prot="public">
+          <name>fallback_local</name>
+          <briefdescription>
+<para>回退到进程内令牌桶 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1http_1_1redis__rate__limit__options_1a307f5e8126fd56dfe723d0345ba8ce17a98e81be817363df421280ca04af00b9c" prot="public">
+          <name>fail_open</name>
+          <briefdescription>
+<para>放行并记录回退头 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1http_1_1redis__rate__limit__options_1a307f5e8126fd56dfe723d0345ba8ce17adf16bd89a2221e4e61db9efb5931e3e2" prot="public">
+          <name>fail_closed</name>
+          <briefdescription>
+<para>返回 429 拒绝 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Redis 不可用时的失败策略 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="35" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="35" bodyend="39"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1a68ad1f649620fa0fd158017c883dff32" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::http::redis_rate_limit_options::limit</definition>
+        <argsstring></argsstring>
+        <name>limit</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::limit</qualifiedname>
+        <briefdescription>
+<para>固定窗口内允许的请求数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="41" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="41" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1acb9eb3bd65683728a4df86480e3ada03" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::http::redis_rate_limit_options::window</definition>
+        <argsstring></argsstring>
+        <name>window</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::window</qualifiedname>
+        <briefdescription>
+<para>固定窗口长度 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="42" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="42" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1a5244e8e596bad9c24d4ffff209c2b6c3" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double neforce::http::redis_rate_limit_options::fallback_rate</definition>
+        <argsstring></argsstring>
+        <name>fallback_rate</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::fallback_rate</qualifiedname>
+        <briefdescription>
+<para>回退令牌桶每秒补充速率 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="43" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="43" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1ae0ccbaa781adef883b770c69458d2b2b" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double neforce::http::redis_rate_limit_options::fallback_burst</definition>
+        <argsstring></argsstring>
+        <name>fallback_burst</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::fallback_burst</qualifiedname>
+        <briefdescription>
+<para>回退令牌桶容量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="44" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="44" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1aa5f7c2cb70c7c917555b16acc5addfee" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::redis_rate_limit_options::per_route</definition>
+        <argsstring></argsstring>
+        <name>per_route</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::per_route</qualifiedname>
+        <briefdescription>
+<para>是否按路由独立限流 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="45" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="45" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1a8cfdaa0347b5cb561f701b1bd7a3319f" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::redis_rate_limit_options::emit_rate_limit_headers</definition>
+        <argsstring></argsstring>
+        <name>emit_rate_limit_headers</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::emit_rate_limit_headers</qualifiedname>
+        <briefdescription>
+<para>是否下发 X-RateLimit-* 头 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="46" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="46" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1aaa9dc5e441050a263daea9e13a602dc0" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::redis_rate_limit_options::emit_fallback_header</definition>
+        <argsstring></argsstring>
+        <name>emit_fallback_header</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::emit_fallback_header</qualifiedname>
+        <briefdescription>
+<para>回退时是否下发 <computeroutput>X-RateLimit-Fallback</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="47" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="47" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1a4417c3c8cc29e903e23212b160065fc2" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::redis_rate_limit_options::key_prefix</definition>
+        <argsstring></argsstring>
+        <name>key_prefix</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::key_prefix</qualifiedname>
+        <briefdescription>
+<para>Redis key 前缀 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="48" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="48" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1aafeb0ae3491cdf86bff91cb28d50e907" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::redis_rate_limit_options::max_redirects</definition>
+        <argsstring></argsstring>
+        <name>max_redirects</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::max_redirects</qualifiedname>
+        <briefdescription>
+<para>Redis Cluster MOVED/ASK 最大重定向次数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="49" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1a5d5b472f7b210a2a65c0febfe49b9992" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::redis_rate_limit_options::trusted_proxy_hops</definition>
+        <argsstring></argsstring>
+        <name>trusted_proxy_hops</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::trusted_proxy_hops</qualifiedname>
+        <briefdescription>
+<para>trust_forwarded_headers 为真时，右侧可信代理跳数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="50" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="50" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1a14873efed9b2ea5ddad790a11ef8ec46" prot="public" static="no" mutable="no">
+        <type><ref refid="group___h_t_t_p_session_1ga35ce4d5e20270e381c8bc16557c20a93" kindref="member">redis_transport_factory</ref></type>
+        <definition>redis_transport_factory neforce::http::redis_rate_limit_options::transport_factory</definition>
+        <argsstring></argsstring>
+        <name>transport_factory</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::transport_factory</qualifiedname>
+        <briefdescription>
+<para>重定向节点传输工厂，空表示使用 redis_make_transport </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="51" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1a1c0e7fded976627fdbddab0b9cdb9458" prot="public" static="no" mutable="no">
+        <type>failure_policy</type>
+        <definition>failure_policy neforce::http::redis_rate_limit_options::on_failure</definition>
+        <argsstring></argsstring>
+        <name>on_failure</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::on_failure</qualifiedname>
+        <briefdescription>
+<para>Redis 失败策略 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="52" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="52" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1aad8934fb0f0b4b99bf0c1e9d438c4363" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::http::redis_rate_limit_options::slow_io_warning_threshold</definition>
+        <argsstring></argsstring>
+        <name>slow_io_warning_threshold</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::slow_io_warning_threshold</qualifiedname>
+        <briefdescription>
+<para>Redis 连接/执行超过该耗时输出一次告警，&lt;=0 关闭 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="53" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="53" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1a6d3e61cb6b281cd530fdba2836ceac62" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::redis_rate_limit_options::warn_on_fallback</definition>
+        <argsstring></argsstring>
+        <name>warn_on_fallback</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::warn_on_fallback</qualifiedname>
+        <briefdescription>
+<para>首次回退本地桶时输出告警 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="54" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="54" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__rate__limit__options_1a6639ef6410ff307a68f996f273371a6d" prot="public" static="no" mutable="no">
+        <type>function&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>(const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;)&gt;</type>
+        <definition>function&lt;string(const http_request&amp;)&gt; neforce::http::redis_rate_limit_options::user_key_resolver</definition>
+        <argsstring></argsstring>
+        <name>user_key_resolver</name>
+        <qualifiedname>neforce::http::redis_rate_limit_options::user_key_resolver</qualifiedname>
+        <briefdescription>
+<para>每用户维度 key 钩子 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>返回非空字符串时使用 <computeroutput>user:&lt;返回值&gt;</computeroutput> 作为身份，否则使用客户端 IP。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="61" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="61" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::duration&lt; int64_t, milli &gt;</label>
+        <link refid="structneforce_1_1duration"/>
+      </node>
+      <node id="1">
+        <label>neforce::http::redis_rate_limit_options</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>slow_io_warning_threshold</edgelabel>
+          <edgelabel>window</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>key_prefix</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="6">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" line="31" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_rate_limiter.hpp" bodystart="31" bodyend="62"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1aaa9dc5e441050a263daea9e13a602dc0" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>emit_fallback_header</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1a8cfdaa0347b5cb561f701b1bd7a3319f" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>emit_rate_limit_headers</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1a307f5e8126fd56dfe723d0345ba8ce17" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>failure_policy</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1ae0ccbaa781adef883b770c69458d2b2b" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>fallback_burst</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1a5244e8e596bad9c24d4ffff209c2b6c3" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>fallback_rate</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1a4417c3c8cc29e903e23212b160065fc2" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>key_prefix</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1a68ad1f649620fa0fd158017c883dff32" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>limit</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1aafeb0ae3491cdf86bff91cb28d50e907" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>max_redirects</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1a1c0e7fded976627fdbddab0b9cdb9458" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>on_failure</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1aa5f7c2cb70c7c917555b16acc5addfee" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>per_route</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1aad8934fb0f0b4b99bf0c1e9d438c4363" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>slow_io_warning_threshold</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1a14873efed9b2ea5ddad790a11ef8ec46" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>transport_factory</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1a5d5b472f7b210a2a65c0febfe49b9992" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>trusted_proxy_hops</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1a6639ef6410ff307a68f996f273371a6d" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>user_key_resolver</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1a6d3e61cb6b281cd530fdba2836ceac62" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>warn_on_fallback</name></member>
+      <member refid="structneforce_1_1http_1_1redis__rate__limit__options_1acb9eb3bd65683728a4df86480e3ada03" prot="public" virt="non-virtual"><scope>neforce::http::redis_rate_limit_options</scope><name>window</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

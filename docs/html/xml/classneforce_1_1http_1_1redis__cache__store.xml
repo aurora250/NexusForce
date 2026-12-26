@@ -1,0 +1,586 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1redis__cache__store" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::redis_cache_store</compoundname>
+    <includes refid="redis__cache_8hpp" local="no">redis_cache.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1redis__cache__store_1af021be2e070ad167ac94f722874b6fe8" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::http::redis_cache_store::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>neforce::http::redis_cache_store::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="135" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" bodystart="135" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1redis__cache__store_1a2290f79b582c6ef6d6392c8107996bf7" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1redis__transport" kindref="compound">redis_transport</ref> &gt;</type>
+        <definition>shared_ptr&lt;redis_transport&gt; neforce::http::redis_cache_store::transport_</definition>
+        <argsstring></argsstring>
+        <name>transport_</name>
+        <qualifiedname>neforce::http::redis_cache_store::transport_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="136" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" bodystart="136" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1redis__cache__store_1aac34034a435f8132ac9ef139cfde99b8" prot="private" static="no" mutable="no">
+        <type><ref refid="group___h_t_t_p_session_1ga35ce4d5e20270e381c8bc16557c20a93" kindref="member">redis_transport_factory</ref></type>
+        <definition>redis_transport_factory neforce::http::redis_cache_store::factory_</definition>
+        <argsstring></argsstring>
+        <name>factory_</name>
+        <qualifiedname>neforce::http::redis_cache_store::factory_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="137" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" bodystart="137" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1redis__cache__store_1a016e38fa87808727b2066a3803afdc47" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1http_1_1redis__cache__options" kindref="compound">redis_cache_options</ref></type>
+        <definition>redis_cache_options neforce::http::redis_cache_store::options_</definition>
+        <argsstring></argsstring>
+        <name>options_</name>
+        <qualifiedname>neforce::http::redis_cache_store::options_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="138" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" bodystart="138" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1redis__cache__store_1a1a7a56d0f8fb05e32a734f00e59b4fae" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::http::redis_cache_store::hits_</definition>
+        <argsstring></argsstring>
+        <name>hits_</name>
+        <qualifiedname>neforce::http::redis_cache_store::hits_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="139" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" bodystart="139" bodyend="139"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1redis__cache__store_1a0d8b92269fd1996c4d74b9ce4044061e" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::http::redis_cache_store::misses_</definition>
+        <argsstring></argsstring>
+        <name>misses_</name>
+        <qualifiedname>neforce::http::redis_cache_store::misses_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="140" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" bodystart="140" bodyend="140"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1redis__cache__store_1abbbe1ddd698c1dad480fddad414027dc" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::http::redis_cache_store::errors_</definition>
+        <argsstring></argsstring>
+        <name>errors_</name>
+        <qualifiedname>neforce::http::redis_cache_store::errors_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="141" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" bodystart="141" bodyend="141"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1redis__cache__store_1a68bd978838ba1b76b34db4dfee72f915" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::http::redis_cache_store::writes_</definition>
+        <argsstring></argsstring>
+        <name>writes_</name>
+        <qualifiedname>neforce::http::redis_cache_store::writes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="142" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" bodystart="142" bodyend="142"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1redis__cache__store_1aae8b3dc5b1f370481b7f9338c8c12913" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::http::redis_cache_store::redirects_</definition>
+        <argsstring></argsstring>
+        <name>redirects_</name>
+        <qualifiedname>neforce::http::redis_cache_store::redirects_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="143" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" bodystart="143" bodyend="143"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__cache__store_1a5cceebc6ca1cdf9926476fa297583603" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::redis_cache_store::redis_cache_store</definition>
+        <argsstring>(shared_ptr&lt; redis_transport &gt; transport, redis_cache_options options={}, redis_transport_factory factory={})</argsstring>
+        <name>redis_cache_store</name>
+        <qualifiedname>neforce::http::redis_cache_store::redis_cache_store</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1redis__transport" kindref="compound">redis_transport</ref> &gt;</type>
+          <declname>transport</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1redis__cache__options" kindref="compound">redis_cache_options</ref></type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_session_1ga35ce4d5e20270e381c8bc16557c20a93" kindref="member">redis_transport_factory</ref></type>
+          <declname>factory</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>使用已有传输构造 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>transport</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Redis 传输 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>缓存选项 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>factory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>重定向时使用的传输工厂 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="65" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__cache__store_1a88ad64d3f922038bcb1432edab10573d" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::redis_cache_store::redis_cache_store</definition>
+        <argsstring>(redis_endpoint endpoint, redis_cache_options options={})</argsstring>
+        <name>redis_cache_store</name>
+        <qualifiedname>neforce::http::redis_cache_store::redis_cache_store</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1redis__endpoint" kindref="compound">redis_endpoint</ref></type>
+          <declname>endpoint</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1redis__cache__options" kindref="compound">redis_cache_options</ref></type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>使用节点地址构造 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>endpoint</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Redis 节点 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>缓存选项 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="73" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__cache__store_1a7754cfd9afd38b7ecb7af43deff23052" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::redis_cache_store::set_transport</definition>
+        <argsstring>(shared_ptr&lt; redis_transport &gt; transport)</argsstring>
+        <name>set_transport</name>
+        <qualifiedname>neforce::http::redis_cache_store::set_transport</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1redis__transport" kindref="compound">redis_transport</ref> &gt;</type>
+          <declname>transport</declname>
+        </param>
+        <briefdescription>
+<para>替换 Redis 传输 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>transport</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新传输，可为空 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="79" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__cache__store_1aa9126d73c1be9128f6c0f3f5797e068b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::redis_cache_store::set_transport_factory</definition>
+        <argsstring>(redis_transport_factory factory)</argsstring>
+        <name>set_transport_factory</name>
+        <qualifiedname>neforce::http::redis_cache_store::set_transport_factory</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_session_1ga35ce4d5e20270e381c8bc16557c20a93" kindref="member">redis_transport_factory</ref></type>
+          <declname>factory</declname>
+        </param>
+        <briefdescription>
+<para>设置重定向传输工厂 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>factory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>工厂，空表示使用 <computeroutput><ref refid="group___h_t_t_p_session_1ga137f3103ec21746210e1b4ffaf6adde1" kindref="member">redis_make_transport</ref></computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="85" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__cache__store_1a9f2bab8bcbf175644b3df95d47a98d16" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1http_1_1response__cache_1_1cached__response" kindref="compound">response_cache::cached_response</ref> &gt;</type>
+        <definition>optional&lt; response_cache::cached_response &gt; neforce::http::redis_cache_store::get</definition>
+        <argsstring>(const string &amp;key)</argsstring>
+        <name>get</name>
+        <qualifiedname>neforce::http::redis_cache_store::get</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>读取缓存 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>基础缓存键 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>命中且未过期返回响应，未命中、过期或传输失败返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="92" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__cache__store_1a21368d6782bace9fe3b8990ce1cff694" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::redis_cache_store::put</definition>
+        <argsstring>(const string &amp;key, const response_cache::cached_response &amp;response, seconds ttl=-1_s)</argsstring>
+        <name>put</name>
+        <qualifiedname>neforce::http::redis_cache_store::put</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1response__cache_1_1cached__response" kindref="compound">response_cache::cached_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+          <declname>ttl</declname>
+          <defval>-1_s</defval>
+        </param>
+        <briefdescription>
+<para>写入缓存 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>基础缓存键 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>缓存响应 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ttl</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>有效期，&lt;=0 使用 options.default_ttl </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>写入成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="101" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__cache__store_1aa3accc7017c2144de6c413801ed57429" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::redis_cache_store::remove</definition>
+        <argsstring>(const string &amp;key)</argsstring>
+        <name>remove</name>
+        <qualifiedname>neforce::http::redis_cache_store::remove</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>删除缓存 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>基础缓存键 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>删除命令执行成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="108" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__cache__store_1a6da59ee80c35f571a7629f4f039e37a9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+        <definition>seconds neforce::http::redis_cache_store::default_ttl</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>default_ttl</name>
+        <qualifiedname>neforce::http::redis_cache_store::default_ttl</qualifiedname>
+        <briefdescription>
+<para>获取默认 TTL </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="113" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__cache__store_1af454ba0385dd5144783a85ba716e704d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1redis__cache__stats" kindref="compound">redis_cache_stats</ref></type>
+        <definition>redis_cache_stats neforce::http::redis_cache_store::stats</definition>
+        <argsstring>() const</argsstring>
+        <name>stats</name>
+        <qualifiedname>neforce::http::redis_cache_store::stats</qualifiedname>
+        <briefdescription>
+<para>获取统计快照 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="118" column="24"/>
+        <references refid="classneforce_1_1http_1_1redis__cache__store_1af454ba0385dd5144783a85ba716e704d">stats</references>
+        <referencedby refid="classneforce_1_1http_1_1redis__cache__store_1af454ba0385dd5144783a85ba716e704d">stats</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__cache__store_1a5800680775daa89cf4d4e1492458607f" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::http::redis_cache_store::serialize_response</definition>
+        <argsstring>(const response_cache::cached_response &amp;response)</argsstring>
+        <name>serialize_response</name>
+        <qualifiedname>neforce::http::redis_cache_store::serialize_response</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1response__cache_1_1cached__response" kindref="compound">response_cache::cached_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <briefdescription>
+<para>序列化缓存响应 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>缓存响应 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>长度前缀二进制数据 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="125" column="20"/>
+        <references refid="classneforce_1_1http_1_1redis__cache__store_1a5800680775daa89cf4d4e1492458607f">serialize_response</references>
+        <referencedby refid="classneforce_1_1http_1_1redis__cache__store_1a5800680775daa89cf4d4e1492458607f">serialize_response</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__cache__store_1ac4242ad96c9bc3d32d52aa5cfbb6d109" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1http_1_1response__cache_1_1cached__response" kindref="compound">response_cache::cached_response</ref> &gt;</type>
+        <definition>static optional&lt; response_cache::cached_response &gt; neforce::http::redis_cache_store::deserialize_response</definition>
+        <argsstring>(string_view payload)</argsstring>
+        <name>deserialize_response</name>
+        <qualifiedname>neforce::http::redis_cache_store::deserialize_response</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>payload</declname>
+        </param>
+        <briefdescription>
+<para>反序列化缓存响应 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>payload</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列化数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回响应，格式非法返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="132" column="22"/>
+        <references refid="classneforce_1_1http_1_1redis__cache__store_1ac4242ad96c9bc3d32d52aa5cfbb6d109">deserialize_response</references>
+        <referencedby refid="classneforce_1_1http_1_1redis__cache__store_1ac4242ad96c9bc3d32d52aa5cfbb6d109">deserialize_response</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__cache__store_1aca6d764212c3e53eb643bf2d847d6914" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1redis__reply" kindref="compound">redis_reply</ref></type>
+        <definition>redis_reply neforce::http::redis_cache_store::execute</definition>
+        <argsstring>(const vector&lt; string &gt; &amp;args)</argsstring>
+        <name>execute</name>
+        <qualifiedname>neforce::http::redis_cache_store::execute</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &amp;</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="145" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__cache__store_1a46a9a21714fcaed61b55676c47e43c6b" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1redis__transport" kindref="compound">redis_transport</ref> &gt;</type>
+        <definition>shared_ptr&lt; redis_transport &gt; neforce::http::redis_cache_store::make_redirect_transport</definition>
+        <argsstring>(const redis_endpoint &amp;endpoint, const redis_endpoint &amp;current)</argsstring>
+        <name>make_redirect_transport</name>
+        <qualifiedname>neforce::http::redis_cache_store::make_redirect_transport</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1redis__endpoint" kindref="compound">redis_endpoint</ref> &amp;</type>
+          <declname>endpoint</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1redis__endpoint" kindref="compound">redis_endpoint</ref> &amp;</type>
+          <declname>current</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="146" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Redis 共享响应缓存 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>使用 GET/SETEX/DEL 存取长度前缀二进制序列化结果。 支持 MOVED/ASK 重定向重试，传输失败返回空/失败并计入统计。</para>
+<para><simplesect kind="note"><para>该存储不处理 <computeroutput>Vary</computeroutput> 变体，变体缓存应使用本地 <computeroutput><ref refid="classneforce_1_1http_1_1response__cache" kindref="compound">response_cache</ref></computeroutput> </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" line="57" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/redis_cache.hpp" bodystart="57" bodyend="148"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1a6da59ee80c35f571a7629f4f039e37a9" prot="public" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>default_ttl</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1ac4242ad96c9bc3d32d52aa5cfbb6d109" prot="public" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>deserialize_response</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1abbbe1ddd698c1dad480fddad414027dc" prot="private" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>errors_</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1aca6d764212c3e53eb643bf2d847d6914" prot="private" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>execute</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1aac34034a435f8132ac9ef139cfde99b8" prot="private" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>factory_</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1a9f2bab8bcbf175644b3df95d47a98d16" prot="public" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>get</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1a1a7a56d0f8fb05e32a734f00e59b4fae" prot="private" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>hits_</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1a46a9a21714fcaed61b55676c47e43c6b" prot="private" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>make_redirect_transport</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1a0d8b92269fd1996c4d74b9ce4044061e" prot="private" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>misses_</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1af021be2e070ad167ac94f722874b6fe8" prot="private" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>mutex_</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1a016e38fa87808727b2066a3803afdc47" prot="private" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>options_</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1a21368d6782bace9fe3b8990ce1cff694" prot="public" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>put</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1aae8b3dc5b1f370481b7f9338c8c12913" prot="private" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>redirects_</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1a5cceebc6ca1cdf9926476fa297583603" prot="public" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>redis_cache_store</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1a88ad64d3f922038bcb1432edab10573d" prot="public" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>redis_cache_store</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1aa3accc7017c2144de6c413801ed57429" prot="public" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>remove</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1a5800680775daa89cf4d4e1492458607f" prot="public" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>serialize_response</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1a7754cfd9afd38b7ecb7af43deff23052" prot="public" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>set_transport</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1aa9126d73c1be9128f6c0f3f5797e068b" prot="public" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>set_transport_factory</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1af454ba0385dd5144783a85ba716e704d" prot="public" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>stats</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1a2290f79b582c6ef6d6392c8107996bf7" prot="private" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>transport_</name></member>
+      <member refid="classneforce_1_1http_1_1redis__cache__store_1a68bd978838ba1b76b34db4dfee72f915" prot="private" virt="non-virtual"><scope>neforce::http::redis_cache_store</scope><name>writes_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

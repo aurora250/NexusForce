@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 字符串格式化</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___format.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___format.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -130,43 +151,49 @@ $(function(){initNavTree('group___format.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
 <tr class="memitem:gabfe08c9a7372ae52e6005a274674b4c1" id="r_gabfe08c9a7372ae52e6005a274674b4c1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gabfe08c9a7372ae52e6005a274674b4c1">neforce::format_align</a> { <br />
-&#160;&#160;<a class="el" href="#ggabfe08c9a7372ae52e6005a274674b4c1a5b39c8b553c821e7cddc6da64b5bd2ee">format_align::DEFAULT</a>
-, <a class="el" href="#ggabfe08c9a7372ae52e6005a274674b4c1a684d325a7303f52e64011467ff5c5758">format_align::LEFT</a>
-, <a class="el" href="#ggabfe08c9a7372ae52e6005a274674b4c1a21507b40c80068eda19865706fdc2403">format_align::RIGHT</a>
-, <a class="el" href="#ggabfe08c9a7372ae52e6005a274674b4c1ac397289ee45877be0cd49811fe245b4e">format_align::CENTER</a>
+&#160;&#160;<a class="el" href="#ggabfe08c9a7372ae52e6005a274674b4c1a172b03053216c6158fe380805998ad6c">format_align::default_</a>
+, <a class="el" href="#ggabfe08c9a7372ae52e6005a274674b4c1a811882fecd5c7618d7099ebbd39ea254">format_align::left</a>
+, <a class="el" href="#ggabfe08c9a7372ae52e6005a274674b4c1a7c4f29407893c334a6cb7a87bf045c0d">format_align::right</a>
+, <a class="el" href="#ggabfe08c9a7372ae52e6005a274674b4c1aadb115059e28d960fa8badfac5516667">format_align::center</a>
 , <br />
-&#160;&#160;<a class="el" href="#ggabfe08c9a7372ae52e6005a274674b4c1ab22f521f17b09d0fd389e231f8f6d66d">format_align::NUMERIC</a>
+&#160;&#160;<a class="el" href="#ggabfe08c9a7372ae52e6005a274674b4c1a49057168d24dc9566533ec48326ced2c">format_align::numeric</a>
 <br />
  }</td></tr>
 <tr class="memdesc:gabfe08c9a7372ae52e6005a274674b4c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">对齐方式枚举  <a href="#gabfe08c9a7372ae52e6005a274674b4c1">更多...</a><br /></td></tr>
 <tr class="memitem:ga507a04b1fc3e8d6738bfa4a3b8e11087" id="r_ga507a04b1fc3e8d6738bfa4a3b8e11087"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga507a04b1fc3e8d6738bfa4a3b8e11087">neforce::format_type</a> : uint8_t { <br />
-&#160;&#160;<a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087a5b39c8b553c821e7cddc6da64b5bd2ee">format_type::DEFAULT</a>
-, <a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087a13d992d671957e9a2b3e936ca0cf14a4">format_type::DECIMAL</a>
-, <a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087a98ad0e8750ae10ad556ed7a62affb452">format_type::BINARY</a>
-, <a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087a62bfcf2abd9e92ff5e7cc7f6aa552d14">format_type::OCTAL</a>
+&#160;&#160;<a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087a172b03053216c6158fe380805998ad6c">format_type::default_</a>
+, <a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087abdaa3c20a3e3851599514f7c6be5f62f">format_type::decimal</a>
+, <a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087a9d7183f16acce70658f686ae7f1a4d20">format_type::binary</a>
+, <a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087a34d0e21ea08f041727cd3c62f02535e3">format_type::octal</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087a58c9566f3c750ce7147b045fdd14202b">format_type::HEX</a>
-, <a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087aba3fc8d7ed55e1aeae64e5a01ffa1454">format_type::SCIENTIFIC</a>
-, <a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087ac6e6dc18b53b4c2681394b9d8aefcec7">format_type::FIXED</a>
-, <a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087ab61773b9b3968a9988d765d728985862">format_type::GENERAL</a>
+&#160;&#160;<a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087ab8d1b43eae73587ba56baef574709ecb">format_type::hex</a>
+, <a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087a55a95650a66b53ecbb960b53d985b964">format_type::scientific</a>
+, <a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087acec315e3d0975e5cc2811d5d8725f149">format_type::fixed</a>
+, <a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087a958153f1b8b96ec4c4eb2147429105d9">format_type::general</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087a027acd3aa6b1dd7f26119d3cf0f9a063">format_type::CHAR</a>
+&#160;&#160;<a class="el" href="#gga507a04b1fc3e8d6738bfa4a3b8e11087a5f3043d0c85e63e75b57dc147346f74a">format_type::char_</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ga507a04b1fc3e8d6738bfa4a3b8e11087"><td class="mdescLeft">&#160;</td><td class="mdescRight">数值类型格式枚举  <a href="#ga507a04b1fc3e8d6738bfa4a3b8e11087">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
+<tr class="memitem:ga427eb313566c718dccf2190b17d0053d" id="r_ga427eb313566c718dccf2190b17d0053d"><td class="memTemplParams" colspan="2">template&lt;typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ga427eb313566c718dccf2190b17d0053d template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#ga427eb313566c718dccf2190b17d0053d">neforce::format_to</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;out, const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> fmt, Args &amp;&amp;... args)</td></tr>
+<tr class="memdesc:ga427eb313566c718dccf2190b17d0053d"><td class="mdescLeft">&#160;</td><td class="mdescRight">格式化并追加到既有字符串  <br /></td></tr>
+<tr class="memitem:ga2f7c3996d4cf8d67802e2a77f71ba1fb" id="r_ga2f7c3996d4cf8d67802e2a77f71ba1fb"><td class="memTemplParams" colspan="2">template&lt;size_t N, typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ga2f7c3996d4cf8d67802e2a77f71ba1fb template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#ga2f7c3996d4cf8d67802e2a77f71ba1fb">neforce::format_to</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;out, const char(&amp;fmt)[N], Args &amp;&amp;... args)</td></tr>
+<tr class="memdesc:ga2f7c3996d4cf8d67802e2a77f71ba1fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">格式化并追加到既有字符串  <br /></td></tr>
 <tr class="memitem:ga0f7c7c59376bf75f938eb88185d5fa5e" id="r_ga0f7c7c59376bf75f938eb88185d5fa5e"><td class="memTemplParams" colspan="2">template&lt;typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </td></tr>
 <tr class="memitem:ga0f7c7c59376bf75f938eb88185d5fa5e template"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga0f7c7c59376bf75f938eb88185d5fa5e">neforce::format</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> fmt, Args &amp;&amp;... args)</td></tr>
 <tr class="memdesc:ga0f7c7c59376bf75f938eb88185d5fa5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">格式化字符串  <br /></td></tr>
-<tr class="memitem:ga1c8c4d671f79d5bd18066bef99e2e3ee" id="r_ga1c8c4d671f79d5bd18066bef99e2e3ee"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> N, typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ga1c8c4d671f79d5bd18066bef99e2e3ee" id="r_ga1c8c4d671f79d5bd18066bef99e2e3ee"><td class="memTemplParams" colspan="2">template&lt;size_t N, typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </td></tr>
 <tr class="memitem:ga1c8c4d671f79d5bd18066bef99e2e3ee template"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga1c8c4d671f79d5bd18066bef99e2e3ee">neforce::format</a> (const char(&amp;fmt)[N], Args &amp;&amp;... args)</td></tr>
 <tr class="memdesc:ga1c8c4d671f79d5bd18066bef99e2e3ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">格式化字符串  <br /></td></tr>
 <tr class="memitem:gaa31d68bed135d1e2d1041fc932392edb" id="r_gaa31d68bed135d1e2d1041fc932392edb"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaa31d68bed135d1e2d1041fc932392edb">neforce::format_named</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> fmt, const std::initializer_list&lt; <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; const char *, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> &gt; &gt; params)</td></tr>
 <tr class="memdesc:gaa31d68bed135d1e2d1041fc932392edb"><td class="mdescLeft">&#160;</td><td class="mdescRight">命名参数格式化  <br /></td></tr>
 <tr class="memitem:ga7c3ad23dabba57d1996c3543112d5910" id="r_ga7c3ad23dabba57d1996c3543112d5910"><td class="memTemplParams" colspan="2">template&lt;typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </td></tr>
-<tr class="memitem:ga7c3ad23dabba57d1996c3543112d5910 template"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga7c3ad23dabba57d1996c3543112d5910">neforce::format</a> (const <a class="el" href="classneforce_1_1locale.html">locale</a> &amp;loc, const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> fmt, Args &amp;&amp;... args)</td></tr>
+<tr class="memitem:ga7c3ad23dabba57d1996c3543112d5910 template"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga7c3ad23dabba57d1996c3543112d5910">neforce::format</a> (const <a class="el" href="classlocale.html">locale</a> &amp;loc, const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> fmt, Args &amp;&amp;... args)</td></tr>
 <tr class="memdesc:ga7c3ad23dabba57d1996c3543112d5910"><td class="mdescLeft">&#160;</td><td class="mdescRight">locale 感知的格式化  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -194,15 +221,15 @@ $(function(){initNavTree('group___format.html','',''); });
 
 <p>对齐方式枚举 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggabfe08c9a7372ae52e6005a274674b4c1a5b39c8b553c821e7cddc6da64b5bd2ee" name="ggabfe08c9a7372ae52e6005a274674b4c1a5b39c8b553c821e7cddc6da64b5bd2ee"></a>DEFAULT&#160;</td><td class="fielddoc"><p>默认（数字右对齐，其他左对齐） </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggabfe08c9a7372ae52e6005a274674b4c1a172b03053216c6158fe380805998ad6c" name="ggabfe08c9a7372ae52e6005a274674b4c1a172b03053216c6158fe380805998ad6c"></a>default_&#160;</td><td class="fielddoc"><p>默认（数字右对齐，其他左对齐） </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggabfe08c9a7372ae52e6005a274674b4c1a684d325a7303f52e64011467ff5c5758" name="ggabfe08c9a7372ae52e6005a274674b4c1a684d325a7303f52e64011467ff5c5758"></a>LEFT&#160;</td><td class="fielddoc"><p>左对齐 '&lt;' </p>
+<tr><td class="fieldname"><a id="ggabfe08c9a7372ae52e6005a274674b4c1a811882fecd5c7618d7099ebbd39ea254" name="ggabfe08c9a7372ae52e6005a274674b4c1a811882fecd5c7618d7099ebbd39ea254"></a>left&#160;</td><td class="fielddoc"><p>左对齐 '&lt;' </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggabfe08c9a7372ae52e6005a274674b4c1a21507b40c80068eda19865706fdc2403" name="ggabfe08c9a7372ae52e6005a274674b4c1a21507b40c80068eda19865706fdc2403"></a>RIGHT&#160;</td><td class="fielddoc"><p>右对齐 '&gt;' </p>
+<tr><td class="fieldname"><a id="ggabfe08c9a7372ae52e6005a274674b4c1a7c4f29407893c334a6cb7a87bf045c0d" name="ggabfe08c9a7372ae52e6005a274674b4c1a7c4f29407893c334a6cb7a87bf045c0d"></a>right&#160;</td><td class="fielddoc"><p>右对齐 '&gt;' </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggabfe08c9a7372ae52e6005a274674b4c1ac397289ee45877be0cd49811fe245b4e" name="ggabfe08c9a7372ae52e6005a274674b4c1ac397289ee45877be0cd49811fe245b4e"></a>CENTER&#160;</td><td class="fielddoc"><p>居中 '^' </p>
+<tr><td class="fieldname"><a id="ggabfe08c9a7372ae52e6005a274674b4c1aadb115059e28d960fa8badfac5516667" name="ggabfe08c9a7372ae52e6005a274674b4c1aadb115059e28d960fa8badfac5516667"></a>center&#160;</td><td class="fielddoc"><p>居中 '^' </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggabfe08c9a7372ae52e6005a274674b4c1ab22f521f17b09d0fd389e231f8f6d66d" name="ggabfe08c9a7372ae52e6005a274674b4c1ab22f521f17b09d0fd389e231f8f6d66d"></a>NUMERIC&#160;</td><td class="fielddoc"><p>符号感知填充 '=' </p>
+<tr><td class="fieldname"><a id="ggabfe08c9a7372ae52e6005a274674b4c1a49057168d24dc9566533ec48326ced2c" name="ggabfe08c9a7372ae52e6005a274674b4c1a49057168d24dc9566533ec48326ced2c"></a>numeric&#160;</td><td class="fielddoc"><p>符号感知填充 '=' </p>
 </td></tr>
 </table>
 
@@ -232,23 +259,23 @@ $(function(){initNavTree('group___format.html','',''); });
 
 <p>数值类型格式枚举 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087a5b39c8b553c821e7cddc6da64b5bd2ee" name="gga507a04b1fc3e8d6738bfa4a3b8e11087a5b39c8b553c821e7cddc6da64b5bd2ee"></a>DEFAULT&#160;</td><td class="fielddoc"><p>默认（由类型决定） </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087a172b03053216c6158fe380805998ad6c" name="gga507a04b1fc3e8d6738bfa4a3b8e11087a172b03053216c6158fe380805998ad6c"></a>default_&#160;</td><td class="fielddoc"><p>默认（由类型决定） </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087a13d992d671957e9a2b3e936ca0cf14a4" name="gga507a04b1fc3e8d6738bfa4a3b8e11087a13d992d671957e9a2b3e936ca0cf14a4"></a>DECIMAL&#160;</td><td class="fielddoc"><p>十进制 'd' / 'f' / 'g' </p>
+<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087abdaa3c20a3e3851599514f7c6be5f62f" name="gga507a04b1fc3e8d6738bfa4a3b8e11087abdaa3c20a3e3851599514f7c6be5f62f"></a>decimal&#160;</td><td class="fielddoc"><p>十进制 'd' / 'f' / 'g' </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087a98ad0e8750ae10ad556ed7a62affb452" name="gga507a04b1fc3e8d6738bfa4a3b8e11087a98ad0e8750ae10ad556ed7a62affb452"></a>BINARY&#160;</td><td class="fielddoc"><p>二进制 'b' </p>
+<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087a9d7183f16acce70658f686ae7f1a4d20" name="gga507a04b1fc3e8d6738bfa4a3b8e11087a9d7183f16acce70658f686ae7f1a4d20"></a>binary&#160;</td><td class="fielddoc"><p>二进制 'b' </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087a62bfcf2abd9e92ff5e7cc7f6aa552d14" name="gga507a04b1fc3e8d6738bfa4a3b8e11087a62bfcf2abd9e92ff5e7cc7f6aa552d14"></a>OCTAL&#160;</td><td class="fielddoc"><p>八进制 'o' </p>
+<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087a34d0e21ea08f041727cd3c62f02535e3" name="gga507a04b1fc3e8d6738bfa4a3b8e11087a34d0e21ea08f041727cd3c62f02535e3"></a>octal&#160;</td><td class="fielddoc"><p>八进制 'o' </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087a58c9566f3c750ce7147b045fdd14202b" name="gga507a04b1fc3e8d6738bfa4a3b8e11087a58c9566f3c750ce7147b045fdd14202b"></a>HEX&#160;</td><td class="fielddoc"><p>十六进制 'x' / 'X' </p>
+<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087ab8d1b43eae73587ba56baef574709ecb" name="gga507a04b1fc3e8d6738bfa4a3b8e11087ab8d1b43eae73587ba56baef574709ecb"></a>hex&#160;</td><td class="fielddoc"><p>十六进制 'x' / 'X' </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087aba3fc8d7ed55e1aeae64e5a01ffa1454" name="gga507a04b1fc3e8d6738bfa4a3b8e11087aba3fc8d7ed55e1aeae64e5a01ffa1454"></a>SCIENTIFIC&#160;</td><td class="fielddoc"><p>科学计数法 'e' / 'E' </p>
+<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087a55a95650a66b53ecbb960b53d985b964" name="gga507a04b1fc3e8d6738bfa4a3b8e11087a55a95650a66b53ecbb960b53d985b964"></a>scientific&#160;</td><td class="fielddoc"><p>科学计数法 'e' / 'E' </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087ac6e6dc18b53b4c2681394b9d8aefcec7" name="gga507a04b1fc3e8d6738bfa4a3b8e11087ac6e6dc18b53b4c2681394b9d8aefcec7"></a>FIXED&#160;</td><td class="fielddoc"><p>固定小数 'f' </p>
+<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087acec315e3d0975e5cc2811d5d8725f149" name="gga507a04b1fc3e8d6738bfa4a3b8e11087acec315e3d0975e5cc2811d5d8725f149"></a>fixed&#160;</td><td class="fielddoc"><p>固定小数 'f' </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087ab61773b9b3968a9988d765d728985862" name="gga507a04b1fc3e8d6738bfa4a3b8e11087ab61773b9b3968a9988d765d728985862"></a>GENERAL&#160;</td><td class="fielddoc"><p>通用浮点 'g' / 'G' </p>
+<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087a958153f1b8b96ec4c4eb2147429105d9" name="gga507a04b1fc3e8d6738bfa4a3b8e11087a958153f1b8b96ec4c4eb2147429105d9"></a>general&#160;</td><td class="fielddoc"><p>通用浮点 'g' / 'G' </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087a027acd3aa6b1dd7f26119d3cf0f9a063" name="gga507a04b1fc3e8d6738bfa4a3b8e11087a027acd3aa6b1dd7f26119d3cf0f9a063"></a>CHAR&#160;</td><td class="fielddoc"><p>字符 'c' </p>
+<tr><td class="fieldname"><a id="gga507a04b1fc3e8d6738bfa4a3b8e11087a5f3043d0c85e63e75b57dc147346f74a" name="gga507a04b1fc3e8d6738bfa4a3b8e11087a5f3043d0c85e63e75b57dc147346f74a"></a>char_&#160;</td><td class="fielddoc"><p>字符 'c' </p>
 </td></tr>
 </table>
 
@@ -263,7 +290,7 @@ $(function(){initNavTree('group___format.html','',''); });
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> N, typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </div>
+template&lt;size_t N, typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -310,9 +337,9 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 </dl>
 <p>在编译期验证格式字符串中花括号的平衡性。 用法：format("Hello, {}!", name) </p>
 
-<p class="definition">在文件 <a class="el" href="format_8hpp_source.html">format.hpp</a> 第 <a class="el" href="format_8hpp_source.html#l00828">828</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="format_8hpp_source.html">format.hpp</a> 第 <a class="el" href="format_8hpp_source.html#l01276">1276</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="format_8hpp_source.html#l00805">format()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>.</p>
+<p class="reference">引用了 <a class="el" href="format_8hpp_source.html#l01256">format()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>.</p>
 
 </div>
 </div>
@@ -330,7 +357,7 @@ template&lt;typename... Args, <a class="el" href="group___type_traits_utilities.
         <tr>
           <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::format </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="classneforce_1_1locale.html">locale</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>loc</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classlocale.html">locale</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>loc</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -368,9 +395,9 @@ template&lt;typename... Args, <a class="el" href="group___type_traits_utilities.
 <dl class="section return"><dt>返回</dt><dd>格式化后的字符串</dd></dl>
 <p>格式选项中的 loc 指针将被设置为 &amp;loc，所有 formatter 特化 均可通过 opts.loc 访问 locale 以进行本地化格式化。 </p>
 
-<p class="definition">在文件 <a class="el" href="format_8hpp_source.html">format.hpp</a> 第 <a class="el" href="format_8hpp_source.html#l00901">901</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="format_8hpp_source.html">format.hpp</a> 第 <a class="el" href="format_8hpp_source.html#l01355">1355</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="format_8hpp_source.html#l00805">format()</a>, <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>, <a class="el" href="format_8hpp_source.html#l00068">neforce::format_options::loc</a>, <a class="el" href="basic__string_8hpp_source.html#l01275">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::reserve()</a> , 以及 <a class="el" href="basic__string__view_8hpp_source.html#l00306">neforce::basic_string_view&lt; CharT, Traits &gt;::size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="format_8hpp_source.html#l01256">format()</a>, <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>, <a class="el" href="format_8hpp_source.html#l00068">neforce::format_options::loc</a> , 以及 <a class="el" href="basic__string__view_8hpp_source.html#l00306">neforce::basic_string_view&lt; CharT, Traits &gt;::size()</a>.</p>
 
 </div>
 </div>
@@ -432,11 +459,11 @@ template&lt;typename... Args, <a class="el" href="group___type_traits_utilities.
 <li><span class="tt">{{</span> <span class="tt">}}</span>：转义花括号 </li>
 </ul>
 
-<p class="definition">在文件 <a class="el" href="format_8hpp_source.html">format.hpp</a> 第 <a class="el" href="format_8hpp_source.html#l00805">805</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="format_8hpp_source.html">format.hpp</a> 第 <a class="el" href="format_8hpp_source.html#l01256">1256</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="format_8hpp_source.html#l00805">format()</a>, <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>, <a class="el" href="tuple_8hpp_source.html#l00774">forward_as_tuple()</a>, <a class="el" href="basic__string_8hpp_source.html#l01275">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::reserve()</a> , 以及 <a class="el" href="basic__string__view_8hpp_source.html#l00306">neforce::basic_string_view&lt; CharT, Traits &gt;::size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="format_8hpp_source.html#l01256">format()</a>, <a class="el" href="format_8hpp_source.html#l01217">format_to()</a>, <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a> , 以及 <a class="el" href="basic__string__view_8hpp_source.html#l00306">neforce::basic_string_view&lt; CharT, Traits &gt;::size()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="zlib__compress_8hpp_source.html#l00190">neforce::zlib_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00211">neforce::zlib_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00169">neforce::zlib_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00252">neforce::zlib_compressor::decompress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00231">neforce::zlib_compressor::decompress()</a>, <a class="el" href="console_8hpp_source.html#l00343">neforce::sys_console::eprintf()</a>, <a class="el" href="console_8hpp_source.html#l00372">neforce::sys_console::eprintfln()</a>, <a class="el" href="format_8hpp_source.html#l00828">format()</a>, <a class="el" href="format_8hpp_source.html#l00901">format()</a>, <a class="el" href="format_8hpp_source.html#l00805">format()</a>, <a class="el" href="console_8hpp_source.html#l00260">neforce::sys_console::printcf()</a>, <a class="el" href="console_8hpp_source.html#l00318">neforce::sys_console::printcfln()</a>, <a class="el" href="console_8hpp_source.html#l00233">neforce::sys_console::printf()</a>, <a class="el" href="console_8hpp_source.html#l00290">neforce::sys_console::printfln()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__compressor.html#ac7612b50161b5ee8dbf2902ae4b463e7">neforce::zlib_compressor::stream_compressor::reset()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__decompressor.html#af33977a3f41c40d0e8f3e6078f420c5c">neforce::zlib_compressor::stream_decompressor::reset()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__compressor.html#a15f628cfeef18be4e1310e882a437abf">neforce::zlib_compressor::stream_compressor::stream_compressor()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a72c6ed265e81a510f4cdd1656cb6350c">neforce::zlib_compressor::stream_decompressor::stream_decompressor()</a>, <a class="el" href="datetime_8hpp_source.html#l01167">neforce::datetime::to_offset_string()</a>, <a class="el" href="datetime_8hpp_source.html#l01295">neforce::datetime::to_RFC1123()</a>, <a class="el" href="color_8hpp_source.html#l00620">neforce::color::to_string()</a>, <a class="el" href="datetime_8hpp_source.html#l00416">neforce::date::to_string()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l00691">neforce::time::to_string()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="zlib__compress_8hpp_source.html#l00168">neforce::zlib_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00189">neforce::zlib_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00147">neforce::zlib_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00230">neforce::zlib_compressor::decompress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00209">neforce::zlib_compressor::decompress()</a>, <a class="el" href="format_8hpp_source.html#l01276">format()</a>, <a class="el" href="format_8hpp_source.html#l01355">format()</a>, <a class="el" href="format_8hpp_source.html#l01256">format()</a>, <a class="el" href="logger_8hpp_source.html#l00401">log_format_args()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__compressor.html#ac7612b50161b5ee8dbf2902ae4b463e7">neforce::zlib_compressor::stream_compressor::reset()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__decompressor.html#af33977a3f41c40d0e8f3e6078f420c5c">neforce::zlib_compressor::stream_decompressor::reset()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__compressor.html#a15f628cfeef18be4e1310e882a437abf">neforce::zlib_compressor::stream_compressor::stream_compressor()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a72c6ed265e81a510f4cdd1656cb6350c">neforce::zlib_compressor::stream_decompressor::stream_decompressor()</a>, <a class="el" href="datetime_8hpp_source.html#l01167">neforce::datetime::to_offset_string()</a>, <a class="el" href="datetime_8hpp_source.html#l01308">neforce::datetime::to_RFC1123()</a>, <a class="el" href="color_8hpp_source.html#l00621">neforce::color::to_string()</a>, <a class="el" href="datetime_8hpp_source.html#l00416">neforce::date::to_string()</a>, <a class="el" href="datetime_8hpp_source.html#l00691">neforce::time::to_string()</a> , 以及 <a class="el" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">to_string()</a>.</p>
 
 </div>
 </div>
@@ -478,11 +505,140 @@ template&lt;typename... Args, <a class="el" href="group___type_traits_utilities.
 <dl class="section return"><dt>返回</dt><dd>格式化后的字符串</dd></dl>
 <p>将格式字符串中的 {name} 替换为 params 中的对应值。 不支持格式选项，仅做纯文本替换。 用法：format_named("{greeting}, {name}!", {{"greeting", "Hello"}, {"name", "World"}}) </p>
 
-<p class="definition">在文件 <a class="el" href="format_8hpp_source.html">format.hpp</a> 第 <a class="el" href="format_8hpp_source.html#l00843">843</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="format_8hpp_source.html">format.hpp</a> 第 <a class="el" href="format_8hpp_source.html#l01291">1291</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="format_8hpp_source.html#l00843">format_named()</a>, <a class="el" href="basic__string_8hpp_source.html#l01275">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::reserve()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00306">neforce::basic_string_view&lt; CharT, Traits &gt;::size()</a> , 以及 <a class="el" href="basic__string__view_8hpp_source.html#l00444">neforce::basic_string_view&lt; CharT, Traits &gt;::view()</a>.</p>
+<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a>, <a class="el" href="format_8hpp_source.html#l01291">format_named()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00306">neforce::basic_string_view&lt; CharT, Traits &gt;::size()</a> , 以及 <a class="el" href="basic__string__view_8hpp_source.html#l00447">neforce::basic_string_view&lt; CharT, Traits &gt;::view()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="format_8hpp_source.html#l00843">format_named()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="format_8hpp_source.html#l01291">format_named()</a>.</p>
+
+</div>
+</div>
+<a id="ga2f7c3996d4cf8d67802e2a77f71ba1fb" name="ga2f7c3996d4cf8d67802e2a77f71ba1fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2f7c3996d4cf8d67802e2a77f71ba1fb">&#9670;&#160;</a></span>format_to() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;size_t N, typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::format_to </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char(&amp;)</td>          <td class="paramname"><span class="paramname"><em>fmt</em></span>[N], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>格式化并追加到既有字符串 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">N</td><td>格式字符串长度 </td></tr>
+    <tr><td class="paramname">Args</td><td>参数类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>目标字符串（追加语义） </td></tr>
+    <tr><td class="paramname">fmt</td><td>格式字符串字面量 </td></tr>
+    <tr><td class="paramname">args</td><td>要格式化的参数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>如果格式错误</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>与 <a class="el" href="#ga0f7c7c59376bf75f938eb88185d5fa5e" title="格式化字符串">format()</a> 语义一致，但不创建新字符串。 </p>
+
+<p class="definition">在文件 <a class="el" href="format_8hpp_source.html">format.hpp</a> 第 <a class="el" href="format_8hpp_source.html#l01236">1236</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="format_8hpp_source.html#l01217">format_to()</a>, <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a> , 以及 <a class="el" href="reactor_8hpp_source.html#l00046">out</a>.</p>
+
+</div>
+</div>
+<a id="ga427eb313566c718dccf2190b17d0053d" name="ga427eb313566c718dccf2190b17d0053d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga427eb313566c718dccf2190b17d0053d">&#9670;&#160;</a></span>format_to() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::format_to </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>fmt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>格式化并追加到既有字符串 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Args</td><td>参数类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>目标字符串（追加语义） </td></tr>
+    <tr><td class="paramname">fmt</td><td>格式字符串 </td></tr>
+    <tr><td class="paramname">args</td><td>要格式化的参数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>如果格式错误</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>与 <a class="el" href="#ga0f7c7c59376bf75f938eb88185d5fa5e" title="格式化字符串">format()</a> 语义一致，但不创建新字符串。 </p>
+
+<p class="definition">在文件 <a class="el" href="format_8hpp_source.html">format.hpp</a> 第 <a class="el" href="format_8hpp_source.html#l01217">1217</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="format_8hpp_source.html#l01217">format_to()</a>, <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>, <a class="el" href="tuple_8hpp_source.html#l00775">forward_as_tuple()</a> , 以及 <a class="el" href="reactor_8hpp_source.html#l00046">out</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="format_8hpp_source.html#l01256">format()</a>, <a class="el" href="format_8hpp_source.html#l01236">format_to()</a>, <a class="el" href="format_8hpp_source.html#l01217">format_to()</a> , 以及 <a class="el" href="logger_8hpp_source.html#l00301">neforce::logger::log_formatted()</a>.</p>
 
 </div>
 </div>
@@ -499,7 +655,7 @@ template&lt;typename... Args, <a class="el" href="group___type_traits_utilities.
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

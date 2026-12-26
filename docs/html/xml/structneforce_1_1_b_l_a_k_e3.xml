@@ -1,0 +1,244 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1_b_l_a_k_e3" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::BLAKE3</compoundname>
+    <includes refid="blake3_8hpp" local="no">blake3.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1_b_l_a_k_e3_1a1c3e0b548a39092ef60792772e5ea88f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::BLAKE3::hash</definition>
+        <argsstring>(const_byte_view data)</argsstring>
+        <name>hash</name>
+        <qualifiedname>neforce::BLAKE3::hash</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>计算 32 字节 <ref refid="structneforce_1_1_b_l_a_k_e3" kindref="compound">BLAKE3</ref> 哈希值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>32 字节的哈希值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/blake3.hpp" line="63" column="24"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="group___b_l_a_k_e3_1ga21a348e087bb5269fda9ba2a6d732b5a" compoundref="blake3_8hpp" startline="127" endline="127">neforce::blake3</referencedby>
+        <referencedby refid="group___b_l_a_k_e3_1ga696144797e672c6227bc99dad2a3ac9f" compoundref="blake3_8hpp" startline="120" endline="120">neforce::blake3</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1_b_l_a_k_e3_1ad47b0691c737435f9b5c0a152c5b4208" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::BLAKE3::hash_hex</definition>
+        <argsstring>(const_byte_view data)</argsstring>
+        <name>hash_hex</name>
+        <qualifiedname>neforce::BLAKE3::hash_hex</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>计算 <ref refid="structneforce_1_1_b_l_a_k_e3" kindref="compound">BLAKE3</ref> 哈希值的十六进制表示 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>64 字符的小写十六进制字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/blake3.hpp" line="70" column="19"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="group___b_l_a_k_e3_1ga61db0e3be0368a0bfc5b4691461c3dcb" compoundref="blake3_8hpp" startline="104" endline="106">neforce::blake3</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1_b_l_a_k_e3_1a1f2551b45fb6a825034b12451ef7bb71" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::BLAKE3::hash_xof</definition>
+        <argsstring>(const_byte_view data, size_t length)</argsstring>
+        <name>hash_xof</name>
+        <qualifiedname>neforce::BLAKE3::hash_xof</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>length</declname>
+        </param>
+        <briefdescription>
+<para>计算可扩展输出 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>length</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望的输出字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>指定长度的输出 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/blake3.hpp" line="78" column="24"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1_b_l_a_k_e3_1af99e30df47aec7711d6f85cb546aca76" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::BLAKE3::keyed_hash</definition>
+        <argsstring>(const_byte_view key, const_byte_view data)</argsstring>
+        <name>keyed_hash</name>
+        <qualifiedname>neforce::BLAKE3::keyed_hash</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>密钥化 <ref refid="structneforce_1_1_b_l_a_k_e3" kindref="compound">BLAKE3</ref> 哈希 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>32 字节密钥 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>32 字节的哈希值 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当密钥长度不是 32 字节时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/blake3.hpp" line="87" column="24"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="group___b_l_a_k_e3_1ga171783b501f38e980828cd143ca8ca88" compoundref="blake3_8hpp" startline="136" endline="138">neforce::blake3_keyed</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1_b_l_a_k_e3_1ab4af347680d0939873b117fc51a14c38" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::BLAKE3::derive_key</definition>
+        <argsstring>(const_byte_view context, const_byte_view key_material, size_t length=32)</argsstring>
+        <name>derive_key</name>
+        <qualifiedname>neforce::BLAKE3::derive_key</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>key_material</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>length</declname>
+          <defval>32</defval>
+        </param>
+        <briefdescription>
+<para><ref refid="structneforce_1_1_b_l_a_k_e3" kindref="compound">BLAKE3</ref> 密钥派生模式 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>context</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>应用上下文，用于域分离 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key_material</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>高熵密钥材料 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>length</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望的输出字节数，默认 32 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>派生出的密钥材料 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/blake3.hpp" line="96" column="24"/>
+        <referencedby refid="group___b_l_a_k_e3_1ga32f8939daa80fa75727bc659375f539f" compoundref="blake3_8hpp" startline="147" endline="151">neforce::blake3_derive_key</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="structneforce_1_1_b_l_a_k_e3" kindref="compound">BLAKE3</ref> 哈希算法结构体 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/blake3.hpp" line="57" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/blake3.hpp" bodystart="57" bodyend="97"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1_b_l_a_k_e3_1ab4af347680d0939873b117fc51a14c38" prot="public" virt="non-virtual"><scope>neforce::BLAKE3</scope><name>derive_key</name></member>
+      <member refid="structneforce_1_1_b_l_a_k_e3_1a1c3e0b548a39092ef60792772e5ea88f" prot="public" virt="non-virtual"><scope>neforce::BLAKE3</scope><name>hash</name></member>
+      <member refid="structneforce_1_1_b_l_a_k_e3_1ad47b0691c737435f9b5c0a152c5b4208" prot="public" virt="non-virtual"><scope>neforce::BLAKE3</scope><name>hash_hex</name></member>
+      <member refid="structneforce_1_1_b_l_a_k_e3_1a1f2551b45fb6a825034b12451ef7bb71" prot="public" virt="non-virtual"><scope>neforce::BLAKE3</scope><name>hash_xof</name></member>
+      <member refid="structneforce_1_1_b_l_a_k_e3_1af99e30df47aec7711d6f85cb546aca76" prot="public" virt="non-virtual"><scope>neforce::BLAKE3</scope><name>keyed_hash</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

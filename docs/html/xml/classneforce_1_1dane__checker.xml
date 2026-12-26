@@ -1,0 +1,352 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1dane__checker" kind="class" language="C++" prot="public">
+    <compoundname>neforce::dane_checker</compoundname>
+    <includes refid="smtp__transport__policy_8hpp" local="no">smtp_transport_policy.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1dane__checker_1afa29a69f4a2faca3c2855b5b4313dcb1" prot="public" static="no">
+        <type>function&lt; <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref> &gt;(<ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref> name)&gt;</type>
+        <definition>using neforce::dane_checker::tlsa_provider = function&lt;vector&lt;byte_vector&gt;(string_view name)&gt;</definition>
+        <argsstring></argsstring>
+        <name>tlsa_provider</name>
+        <qualifiedname>neforce::dane_checker::tlsa_provider</qualifiedname>
+        <briefdescription>
+<para>DANE TLSA 原始 RDATA 查询回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完整查询域名，形如 <computeroutput>_25._tcp.mail.example.com</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>所有 TLSA 记录的原始 RDATA </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="323" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="323" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1dane__checker_1a1208102efea31b6985a1a7f99088c586" prot="private" static="no" mutable="no">
+        <type>dns::dns_resolver *</type>
+        <definition>dns::dns_resolver* neforce::dane_checker::resolver_</definition>
+        <argsstring></argsstring>
+        <name>resolver_</name>
+        <qualifiedname>neforce::dane_checker::resolver_</qualifiedname>
+        <briefdescription>
+<para>DNS 解析器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="374" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="374" bodyend="374"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1dane__checker_1a214b0d2af1962d13776294f09745c1fa" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1dane__checker_1afa29a69f4a2faca3c2855b5b4313dcb1" kindref="member">tlsa_provider</ref></type>
+        <definition>tlsa_provider neforce::dane_checker::provider_</definition>
+        <argsstring></argsstring>
+        <name>provider_</name>
+        <qualifiedname>neforce::dane_checker::provider_</qualifiedname>
+        <briefdescription>
+<para>TLSA RDATA 查询回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="375" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="375" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1dane__checker_1aafa74a7db91fde889d6ce438329e79e0" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dane_checker::dane_checker</definition>
+        <argsstring>(dns::dns_resolver &amp;resolver)</argsstring>
+        <name>dane_checker</name>
+        <qualifiedname>neforce::dane_checker::dane_checker</qualifiedname>
+        <param>
+          <type>dns::dns_resolver &amp;</type>
+          <declname>resolver</declname>
+        </param>
+        <briefdescription>
+<para>构造使用 DNS 解析器的检查器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resolver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNS 解析器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="330" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dane__checker_1ab55f042f3c63971bacad6583e21a8422" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dane_checker::dane_checker</definition>
+        <argsstring>(dns::dns_resolver &amp;resolver, tlsa_provider provider)</argsstring>
+        <name>dane_checker</name>
+        <qualifiedname>neforce::dane_checker::dane_checker</qualifiedname>
+        <param>
+          <type>dns::dns_resolver &amp;</type>
+          <declname>resolver</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1dane__checker_1afa29a69f4a2faca3c2855b5b4313dcb1" kindref="member">tlsa_provider</ref></type>
+          <declname>provider</declname>
+        </param>
+        <briefdescription>
+<para>构造使用自定义 TLSA provider 的检查器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resolver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNS 解析器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>provider</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>TLSA RDATA 查询回调；为空时使用 DNS 解析器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="337" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dane__checker_1a2b8519cc22a8e79faf82f12826ca4e86" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1dane__policy" kindref="compound">dane_policy</ref></type>
+        <definition>dane_policy neforce::dane_checker::check</definition>
+        <argsstring>(string_view host, uint16_t port, const byte_vector &amp;certificate_der) const</argsstring>
+        <name>check</name>
+        <qualifiedname>neforce::dane_checker::check</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>host</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>port</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref> &amp;</type>
+          <declname>certificate_der</declname>
+        </param>
+        <briefdescription>
+<para>使用证书 DER 校验目标主机的 TLSA 记录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>host</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标 MX 主机名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标端口 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>certificate_der</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>服务器证书的 DER 编码 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>校验结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="346" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dane__checker_1a1aed7dd1d70ef49bd5d8d794956d94ea" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1dane__policy" kindref="compound">dane_policy</ref></type>
+        <definition>dane_policy neforce::dane_checker::check_certificate</definition>
+        <argsstring>(string_view host, uint16_t port, const x509_cert &amp;certificate) const</argsstring>
+        <name>check_certificate</name>
+        <qualifiedname>neforce::dane_checker::check_certificate</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>host</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>port</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &amp;</type>
+          <declname>certificate</declname>
+        </param>
+        <briefdescription>
+<para>使用 X.509 证书校验目标主机的 TLSA 记录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>host</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标 MX 主机名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标端口 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>certificate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>服务器证书 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>校验结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="355" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1dane__checker_1a02596498d54ce7c0138758dd90c646cc" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1dane__tlsa__record" kindref="compound">dane_tlsa_record</ref> &gt;</type>
+        <definition>static optional&lt; dane_tlsa_record &gt; neforce::dane_checker::parse_tlsa</definition>
+        <argsstring>(const byte_vector &amp;rdata)</argsstring>
+        <name>parse_tlsa</name>
+        <qualifiedname>neforce::dane_checker::parse_tlsa</qualifiedname>
+        <param>
+          <type>const <ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref> &amp;</type>
+          <declname>rdata</declname>
+        </param>
+        <briefdescription>
+<para>从 TLSA RDATA 解析记录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rdata</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始 RDATA </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>字段合法时返回记录，长度不足或字段越界时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="363" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dane__checker_1aef7797874f751f092e72b899b8714b92" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::dane_checker::query_name</definition>
+        <argsstring>(string_view host, uint16_t port)</argsstring>
+        <name>query_name</name>
+        <qualifiedname>neforce::dane_checker::query_name</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>host</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>port</declname>
+        </param>
+        <briefdescription>
+<para>构造 TLSA 查询域名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>host</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标主机名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标端口 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>_&lt;port&gt;._tcp.&lt;host&gt;</computeroutput> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="371" column="20"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>DANE TLSA 证书检查器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>校验流程：<orderedlist>
+<listitem><para>查询 <computeroutput>_&lt;port&gt;._tcp.&lt;host&gt;</computeroutput> 的 TLSA 记录</para>
+</listitem><listitem><para>只采用 usage 3（DANE-EE）记录校验服务器证书</para>
+</listitem><listitem><para>按 selector 选择完整证书或 SubjectPublicKeyInfo 再比较</para>
+</listitem></orderedlist>
+</para>
+<para><simplesect kind="note"><para>TLSA 记录不存在时返回 none，存在但无 usage 3 时返回 insecure，证书不匹配或记录格式非法时返回 invalid </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="316" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="316" bodyend="376"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1dane__checker_1a2b8519cc22a8e79faf82f12826ca4e86" prot="public" virt="non-virtual"><scope>neforce::dane_checker</scope><name>check</name></member>
+      <member refid="classneforce_1_1dane__checker_1a1aed7dd1d70ef49bd5d8d794956d94ea" prot="public" virt="non-virtual"><scope>neforce::dane_checker</scope><name>check_certificate</name></member>
+      <member refid="classneforce_1_1dane__checker_1aafa74a7db91fde889d6ce438329e79e0" prot="public" virt="non-virtual"><scope>neforce::dane_checker</scope><name>dane_checker</name></member>
+      <member refid="classneforce_1_1dane__checker_1ab55f042f3c63971bacad6583e21a8422" prot="public" virt="non-virtual"><scope>neforce::dane_checker</scope><name>dane_checker</name></member>
+      <member refid="classneforce_1_1dane__checker_1a02596498d54ce7c0138758dd90c646cc" prot="public" virt="non-virtual"><scope>neforce::dane_checker</scope><name>parse_tlsa</name></member>
+      <member refid="classneforce_1_1dane__checker_1a214b0d2af1962d13776294f09745c1fa" prot="private" virt="non-virtual"><scope>neforce::dane_checker</scope><name>provider_</name></member>
+      <member refid="classneforce_1_1dane__checker_1aef7797874f751f092e72b899b8714b92" prot="public" virt="non-virtual"><scope>neforce::dane_checker</scope><name>query_name</name></member>
+      <member refid="classneforce_1_1dane__checker_1a1208102efea31b6985a1a7f99088c586" prot="private" virt="non-virtual"><scope>neforce::dane_checker</scope><name>resolver_</name></member>
+      <member refid="classneforce_1_1dane__checker_1afa29a69f4a2faca3c2855b5b4313dcb1" prot="public" virt="non-virtual"><scope>neforce::dane_checker</scope><name>tlsa_provider</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

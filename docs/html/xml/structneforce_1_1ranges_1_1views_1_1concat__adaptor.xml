@@ -1,9 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1views_1_1concat__adaptor" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::views::concat_adaptor</compoundname>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1concat__adaptor_1a6b8e0a019ee2b6452aa9ad4d70470de2" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1concat__adaptor_1abdb78c121d2715144b19ae2d4de6d88b" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename V2</type>
@@ -18,13 +19,37 @@
           <type>V2 &amp;&amp;</type>
           <declname>v2</declname>
         </param>
+    <requiresclause>Range&lt;V2&gt;    </requiresclause>
         <briefdescription>
+<para>绑定被拼接的后置范围，得到可管道闭包 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>V2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第二个范围的类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>v2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第二个范围 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="structneforce_1_1ranges_1_1views_1_1concat__adaptor__closure" kindref="compound">concat_adaptor_closure&lt;V2&gt;</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2203" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2203" bodyend="2205"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="784" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="784" bodyend="786"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1concat__adaptor_1a7971267c28668db006e55c2267f16ef9" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -49,21 +74,61 @@
           <declname>v2</declname>
         </param>
         <briefdescription>
+<para>直接顺序拼接两个范围 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>V1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第一个范围类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>V2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第二个范围类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>v1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>前置范围 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>v2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>后置范围 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>先 v1 后 v2 的 <ref refid="classneforce_1_1ranges_1_1concat__view" kindref="compound">concat_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2208" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2208" bodyend="2210"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="797" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="797" bodyend="799"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>concat 适配器，绑定第二个范围得到闭包或直接拼接两个范围 </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2201" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2201" bodyend="2211"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="775" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="775" bodyend="800"/>
     <listofallmembers>
-      <member refid="structneforce_1_1ranges_1_1views_1_1concat__adaptor_1a6b8e0a019ee2b6452aa9ad4d70470de2" prot="public" virt="non-virtual"><scope>neforce::ranges::views::concat_adaptor</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1views_1_1concat__adaptor_1abdb78c121d2715144b19ae2d4de6d88b" prot="public" virt="non-virtual"><scope>neforce::ranges::views::concat_adaptor</scope><name>operator()</name></member>
       <member refid="structneforce_1_1ranges_1_1views_1_1concat__adaptor_1a7971267c28668db006e55c2267f16ef9" prot="public" virt="non-virtual"><scope>neforce::ranges::views::concat_adaptor</scope><name>operator()</name></member>
     </listofallmembers>
   </compounddef>

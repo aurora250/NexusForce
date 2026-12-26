@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1async__byte__sink" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>neforce::async_byte_sink</compoundname>
+    <includes refid="byte__stream_8hpp" local="no">byte_stream.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1async__byte__sink_1a98a018a906f0201ac45a49724e63a139" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual neforce::async_byte_sink::~async_byte_sink</definition>
+        <argsstring>()=default</argsstring>
+        <name>~async_byte_sink</name>
+        <qualifiedname>neforce::async_byte_sink::~async_byte_sink</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="174" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1async__byte__sink_1a0762f567b8215bf61eafe621a0188fee" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___i_o_error_1gae223f0ccfce79e9877893e847b85430a" kindref="member">io_result</ref>&lt; size_t &gt; &gt;</type>
+        <definition>virtual task&lt; io_result&lt; size_t &gt; &gt; neforce::async_byte_sink::async_write_some</definition>
+        <argsstring>(const_byte_view buffer, cancellation_slot slot={})=0</argsstring>
+        <name>async_write_some</name>
+        <qualifiedname>neforce::async_byte_sink::async_write_some</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>异步写入一次 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>写入字节数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="182" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>异步字节写入目标 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="172" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" bodystart="172" bodyend="183"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1async__byte__sink_1a0762f567b8215bf61eafe621a0188fee" prot="public" virt="pure-virtual"><scope>neforce::async_byte_sink</scope><name>async_write_some</name></member>
+      <member refid="classneforce_1_1async__byte__sink_1a98a018a906f0201ac45a49724e63a139" prot="public" virt="virtual"><scope>neforce::async_byte_sink</scope><name>~async_byte_sink</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

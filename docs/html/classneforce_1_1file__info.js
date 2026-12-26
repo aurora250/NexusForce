@@ -1,7 +1,8 @@
 var classneforce_1_1file__info =
 [
+    [ "difference_type", "classneforce_1_1file__info.html#ae8cea78b3b98074b87a20b48147e4549", null ],
     [ "native_handle_type", "classneforce_1_1file__info.html#a2678ab16a788ae5811a045e4b7ee9f30", null ],
-    [ "size_type", "classneforce_1_1file__info.html#a84bc32a81408aac4a469927c9ea51115", null ],
+    [ "size_type", "classneforce_1_1file__info.html#a760a3f9d106c6db955896780c3576291", null ],
     [ "file_info", "classneforce_1_1file__info.html#ae7b12dbe614acf29899a925866acf094", null ],
     [ "attributes", "classneforce_1_1file__info.html#a53d861d80d1328e5e3cd70b241a87579", null ],
     [ "creation_time", "classneforce_1_1file__info.html#a2be202c51bbd20748db899e294851189", null ],

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::database_pool类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1database__pool.html','','classneforce_1_1database__pool-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1database__pool.html','','classneforce_1_1database__pool-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -107,7 +128,7 @@ $(function(){initNavTree('classneforce_1_1database__pool.html','','classneforce_
 Public 成员函数</h2></td></tr>
 <tr class="memitem:ab2f615af2b3b26dbdcb7da265fe455ad" id="r_ab2f615af2b3b26dbdcb7da265fe455ad"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab2f615af2b3b26dbdcb7da265fe455ad">database_pool</a> (<a class="el" href="group___database.html#ga7451fab9155dbad9bd8877f7761573f1">db_type</a> type, const <a class="el" href="structneforce_1_1db__config.html">db_config</a> &amp;config)</td></tr>
 <tr class="memdesc:ab2f615af2b3b26dbdcb7da265fe455ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
-<tr class="memitem:a8e9f53aaf21b87c2335ba12237c482c1" id="r_a8e9f53aaf21b87c2335ba12237c482c1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8e9f53aaf21b87c2335ba12237c482c1">database_pool</a> (<a class="el" href="group___database.html#ga7451fab9155dbad9bd8877f7761573f1">db_type</a> type, const <a class="el" href="structneforce_1_1db__config.html">db_config</a> &amp;config, const <a class="el" href="structneforce_1_1database__pool_1_1pool__config.html">pool_config</a> &amp;<a class="el" href="structneforce_1_1database__pool_1_1pool__config.html">pool_config</a>)</td></tr>
+<tr class="memitem:a8e9f53aaf21b87c2335ba12237c482c1" id="r_a8e9f53aaf21b87c2335ba12237c482c1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8e9f53aaf21b87c2335ba12237c482c1">database_pool</a> (<a class="el" href="group___database.html#ga7451fab9155dbad9bd8877f7761573f1">db_type</a> type, const <a class="el" href="structneforce_1_1db__config.html">db_config</a> &amp;config, const pool_config &amp;pool_config)</td></tr>
 <tr class="memdesc:a8e9f53aaf21b87c2335ba12237c482c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
 <tr class="memitem:ad844f1c1c74a8e08e864eeca6a8574ea" id="r_ad844f1c1c74a8e08e864eeca6a8574ea"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad844f1c1c74a8e08e864eeca6a8574ea">~database_pool</a> ()</td></tr>
 <tr class="memdesc:ad844f1c1c74a8e08e864eeca6a8574ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数  <br /></td></tr>
@@ -117,13 +138,13 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:af1036c29c7c5cdbe0ac2352713138fc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取关系型数据库连接  <br /></td></tr>
 <tr class="memitem:ad0008c72660062435840713afd670959" id="r_ad0008c72660062435840713afd670959"><td class="memItemLeft"><a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="structneforce_1_1idb__kv__connect.html">idb_kv_connect</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad0008c72660062435840713afd670959">get_kv_connect</a> ()</td></tr>
 <tr class="memdesc:ad0008c72660062435840713afd670959"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取键值存储连接  <br /></td></tr>
-<tr class="memitem:a70a68b379abdf4502df32e52f18e8529" id="r_a70a68b379abdf4502df32e52f18e8529"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a70a68b379abdf4502df32e52f18e8529">idle_count</a> () const noexcept</td></tr>
+<tr class="memitem:a70a68b379abdf4502df32e52f18e8529" id="r_a70a68b379abdf4502df32e52f18e8529"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a70a68b379abdf4502df32e52f18e8529">idle_count</a> () const noexcept</td></tr>
 <tr class="memdesc:a70a68b379abdf4502df32e52f18e8529"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取空闲连接数  <br /></td></tr>
-<tr class="memitem:ad3412f018c9a98889458e0af24d67282" id="r_ad3412f018c9a98889458e0af24d67282"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad3412f018c9a98889458e0af24d67282">active_count</a> () const noexcept</td></tr>
+<tr class="memitem:ad3412f018c9a98889458e0af24d67282" id="r_ad3412f018c9a98889458e0af24d67282"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ad3412f018c9a98889458e0af24d67282">active_count</a> () const noexcept</td></tr>
 <tr class="memdesc:ad3412f018c9a98889458e0af24d67282"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取活跃连接数  <br /></td></tr>
-<tr class="memitem:a72ef4e5cee357724b5d22aebe9a1f717" id="r_a72ef4e5cee357724b5d22aebe9a1f717"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a72ef4e5cee357724b5d22aebe9a1f717">total_count</a> () const noexcept</td></tr>
+<tr class="memitem:a72ef4e5cee357724b5d22aebe9a1f717" id="r_a72ef4e5cee357724b5d22aebe9a1f717"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a72ef4e5cee357724b5d22aebe9a1f717">total_count</a> () const noexcept</td></tr>
 <tr class="memdesc:a72ef4e5cee357724b5d22aebe9a1f717"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取总连接数  <br /></td></tr>
-<tr class="memitem:a554a4fbecbae8581b91f1d2fbbad4c24" id="r_a554a4fbecbae8581b91f1d2fbbad4c24"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a554a4fbecbae8581b91f1d2fbbad4c24">warm_up</a> (<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> n)</td></tr>
+<tr class="memitem:a554a4fbecbae8581b91f1d2fbbad4c24" id="r_a554a4fbecbae8581b91f1d2fbbad4c24"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a554a4fbecbae8581b91f1d2fbbad4c24">warm_up</a> (size_t n)</td></tr>
 <tr class="memdesc:a554a4fbecbae8581b91f1d2fbbad4c24"><td class="mdescLeft">&#160;</td><td class="mdescRight">预热连接池  <br /></td></tr>
 <tr class="memitem:af05de998b7179f40a59c8531238d3331" id="r_af05de998b7179f40a59c8531238d3331"><td class="memTemplParams" colspan="2">template&lt;typename Rep, typename Period&gt; </td></tr>
 <tr class="memitem:af05de998b7179f40a59c8531238d3331 template"><td class="memItemLeft"><a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="structneforce_1_1idb__connect.html">idb_connect</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af05de998b7179f40a59c8531238d3331">get_connect_for</a> (const <a class="el" href="structneforce_1_1duration.html">duration</a>&lt; Rep, Period &gt; &amp;timeout)</td></tr>
@@ -227,7 +248,7 @@ Public 成员函数</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">type</td><td>数据库类型 </td></tr>
     <tr><td class="paramname">config</td><td>数据库连接配置 </td></tr>
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1database__pool_1_1pool__config.html" title="连接池配置">pool_config</a></td><td>连接池配置 </td></tr>
+    <tr><td class="paramname">pool_config</td><td>连接池配置 </td></tr>
   </table>
   </dd>
 </dl>
@@ -273,7 +294,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::database_pool::active_count </td>
+          <td class="memname">size_t neforce::database_pool::active_count </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -359,7 +380,7 @@ template&lt;typename Rep, typename Period&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="database__pool_8hpp_source.html">database_pool.hpp</a> 第 <a class="el" href="database__pool_8hpp_source.html#l00188">188</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="database__pool_8hpp_source.html#l00188">get_connect_for()</a> , 以及 <a class="el" href="condition__variable_8hpp_source.html#l00035">timeout</a>.</p>
+<p class="reference">引用了 <a class="el" href="database__pool_8hpp_source.html#l00188">get_connect_for()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="database__pool_8hpp_source.html#l00188">get_connect_for()</a>.</p>
 
@@ -429,7 +450,7 @@ template&lt;typename Rep, typename Period&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="database__pool_8hpp_source.html">database_pool.hpp</a> 第 <a class="el" href="database__pool_8hpp_source.html#l00212">212</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="condition__variable_8hpp_source.html#l00035">timeout</a>.</p>
+<p class="reference">引用了 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
 
 </div>
 </div>
@@ -497,7 +518,7 @@ template&lt;typename Rep, typename Period&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="database__pool_8hpp_source.html">database_pool.hpp</a> 第 <a class="el" href="database__pool_8hpp_source.html#l00200">200</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="condition__variable_8hpp_source.html#l00035">timeout</a>.</p>
+<p class="reference">引用了 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
 
 </div>
 </div>
@@ -511,7 +532,7 @@ template&lt;typename Rep, typename Period&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::database_pool::idle_count </td>
+          <td class="memname">size_t neforce::database_pool::idle_count </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -557,7 +578,7 @@ template&lt;typename Rep, typename Period&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="database__pool_8hpp_source.html">database_pool.hpp</a> 第 <a class="el" href="database__pool_8hpp_source.html#l00220">220</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00177">neforce::memory_order_acquire</a>.</p>
+<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a>.</p>
 
 </div>
 </div>
@@ -591,7 +612,7 @@ template&lt;typename Rep, typename Period&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::database_pool::total_count </td>
+          <td class="memname">size_t neforce::database_pool::total_count </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -622,7 +643,7 @@ template&lt;typename Rep, typename Period&gt; </div>
         <tr>
           <td class="memname">void neforce::database_pool::warm_up </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -660,7 +681,7 @@ template&lt;typename Rep, typename Period&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1database__pool.html">database_pool</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

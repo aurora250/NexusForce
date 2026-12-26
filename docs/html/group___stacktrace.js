@@ -1,16 +1,17 @@
 var group___stacktrace =
 [
-    [ "neforce::trace_allocator&lt; T &gt;", "classneforce_1_1trace__allocator.html", [
+    [ "neforce::trace_allocator&lt; T, Alloc &gt;", "classneforce_1_1trace__allocator.html", [
       [ "rebind", "structneforce_1_1trace__allocator_1_1rebind.html", null ],
-      [ "trace_allocator", "classneforce_1_1trace__allocator.html#a52ef8eeaddfc3b7896a388ff59853463", null ],
-      [ "trace_allocator", "classneforce_1_1trace__allocator.html#a85fe6a5bac3d0449635dfb4a6d9c33e3", null ],
-      [ "~trace_allocator", "classneforce_1_1trace__allocator.html#a917bca15648decab0fed23192e774cd9", null ],
-      [ "allocate", "classneforce_1_1trace__allocator.html#af74019be188c60b501b2d4e75af19031", null ],
-      [ "allocate", "classneforce_1_1trace__allocator.html#ae62d26ee0bf14c557d0ea868b19cd393", null ],
-      [ "deallocate", "classneforce_1_1trace__allocator.html#a94ea5c3652004ec26313d967c597f5fb", null ],
-      [ "deallocate", "classneforce_1_1trace__allocator.html#af0bf2ccaf8ab5c60d81d5069ac574760", null ],
-      [ "operator=", "classneforce_1_1trace__allocator.html#a4d0a3e2cd6a1d66d92a620482443a41f", null ],
-      [ "print_stacktrace", "classneforce_1_1trace__allocator.html#a14eb849280a9a27f23f3099a20a09f7e", null ]
+      [ "trace_allocator", "classneforce_1_1trace__allocator.html#ab5e3c141cbb4f687f035767610f1ae1e", null ],
+      [ "trace_allocator", "classneforce_1_1trace__allocator.html#a835bc9e9b1157a9d7af88e664a35434a", null ],
+      [ "~trace_allocator", "classneforce_1_1trace__allocator.html#a6286dd7b7c2d21298c940d2f8bc20255", null ],
+      [ "allocate", "classneforce_1_1trace__allocator.html#a0e72d44361e1e14363cf2a730e9c3b31", null ],
+      [ "allocate", "classneforce_1_1trace__allocator.html#a2569984a6d01cddb3d2b610112887275", null ],
+      [ "deallocate", "classneforce_1_1trace__allocator.html#aacaf8150a8e0b47f91a1e710db3ed4a7", null ],
+      [ "deallocate", "classneforce_1_1trace__allocator.html#a0b184893d5781acc85e4fbe5df03eee1", null ],
+      [ "max_size", "classneforce_1_1trace__allocator.html#a8d11aa51e00bb96ee5fe9ca5e64f6245", null ],
+      [ "operator=", "classneforce_1_1trace__allocator.html#af6a3f67678ca47f51cae6fdd340c4a5d", null ],
+      [ "print_stacktrace", "classneforce_1_1trace__allocator.html#a649c275bfa38d702c8256f034fd995fd", null ]
     ] ],
     [ "neforce::stacktrace", "classneforce_1_1stacktrace.html", [
       [ "frame", "classneforce_1_1stacktrace_1_1frame.html", [
@@ -42,7 +43,5 @@ var group___stacktrace =
       [ "to_string", "classneforce_1_1stacktrace.html#a2650fe3e68ecf79f1e0a190c8e289363", null ],
       [ "operator&", "classneforce_1_1stacktrace.html#a70cdd3612e7d2d1e39767a9abd969561", null ],
       [ "operator|", "classneforce_1_1stacktrace.html#ab3359fd7eea228b171bb3223bd284f65", null ]
-    ] ],
-    [ "neforce::operator!=", "group___stacktrace.html#ga446c3e332d415505e697d2a4b4e2b698", null ],
-    [ "neforce::operator==", "group___stacktrace.html#gad78eaa30a3df7643ae4987cd245baeef", null ]
+    ] ]
 ];

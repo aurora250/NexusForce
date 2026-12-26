@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: ENV配置</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___env_config.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___env_config.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -104,19 +125,68 @@ ENV配置 的协作图:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
 <tr class="memitem:neforce_3A_3Aenv_5Fbuilder" id="r_neforce_3A_3Aenv_5Fbuilder"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1env__builder.html">neforce::env_builder</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">ENV配置格式构建器  <a href="classneforce_1_1env__builder.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">流式构建 ENV 文档  <a href="classneforce_1_1env__builder.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Aenv_5Fparser" id="r_neforce_3A_3Aenv_5Fparser"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1env__parser.html">neforce::env_parser</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">环境变量文件解析器  <a href="classneforce_1_1env__parser.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">ENV 配置解析器  <a href="classneforce_1_1env__parser.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Aenv_5Fvalue" id="r_neforce_3A_3Aenv_5Fvalue"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1env__value.html">neforce::env_value</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">环境值抽象基类  <a href="classneforce_1_1env__value.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">环境变量值，16 字节、平凡可析构  <a href="classneforce_1_1env__value.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Aenv_5Fvariable" id="r_neforce_3A_3Aenv_5Fvariable"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1env__variable.html">neforce::env_variable</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">环境变量类  <a href="classneforce_1_1env__variable.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">环境变量只读视图  <a href="classneforce_1_1env__variable.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aenv_5Fmember" id="r_neforce_3A_3Aenv_5Fmember"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1env__member.html">neforce::env_member</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">文档中的一个环境变量  <a href="structneforce_1_1env__member.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aenv_5Fvariables" id="r_neforce_3A_3Aenv_5Fvariables"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1env__variables.html">neforce::env_variables</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">变量列表只读视图  <a href="classneforce_1_1env__variables.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aenv_5Fcomments" id="r_neforce_3A_3Aenv_5Fcomments"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1env__comments.html">neforce::env_comments</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">注释列表只读视图  <a href="classneforce_1_1env__comments.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Aenv_5Fdocument" id="r_neforce_3A_3Aenv_5Fdocument"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1env__document.html">neforce::env_document</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">环境变量文档类  <a href="classneforce_1_1env__document.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">拥有 DOM 内存的环境变量文档  <a href="classneforce_1_1env__document.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:ga716747d7f6468d830302662439718e34" id="r_ga716747d7f6468d830302662439718e34"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga716747d7f6468d830302662439718e34">neforce::env_quote</a> : uint8_t { <a class="el" href="#gga716747d7f6468d830302662439718e34a334c4a4c42fdb79d7ebc3e73b517e6f8">env_quote::none</a>
+, <a class="el" href="#gga716747d7f6468d830302662439718e34add5c07036f2975ff4bce568b6511d3bc">env_quote::single</a>
+, <a class="el" href="#gga716747d7f6468d830302662439718e34a3ca3e74a265bca3ad989dc1ab0373493">env_quote::double_quote</a>
+ }</td></tr>
+<tr class="memdesc:ga716747d7f6468d830302662439718e34"><td class="mdescLeft">&#160;</td><td class="mdescRight">值引号类型  <a href="#ga716747d7f6468d830302662439718e34">更多...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>ENV配置格式管理 </p>
-</div></div><!-- contents -->
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">枚举类型说明</h2>
+<a id="ga716747d7f6468d830302662439718e34" name="ga716747d7f6468d830302662439718e34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga716747d7f6468d830302662439718e34">&#9670;&#160;</a></span>env_quote</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga716747d7f6468d830302662439718e34">neforce::env_quote</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>值引号类型 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga716747d7f6468d830302662439718e34a334c4a4c42fdb79d7ebc3e73b517e6f8" name="gga716747d7f6468d830302662439718e34a334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>无引号 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga716747d7f6468d830302662439718e34add5c07036f2975ff4bce568b6511d3bc" name="gga716747d7f6468d830302662439718e34add5c07036f2975ff4bce568b6511d3bc"></a>single&#160;</td><td class="fielddoc"><p>单引号 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga716747d7f6468d830302662439718e34a3ca3e74a265bca3ad989dc1ab0373493" name="gga716747d7f6468d830302662439718e34a3ca3e74a265bca3ad989dc1ab0373493"></a>double_quote&#160;</td><td class="fielddoc"><p>双引号 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="env__value_8hpp_source.html">env_value.hpp</a> 第 <a class="el" href="env__value_8hpp_source.html#l00053">53</a> 行定义.</p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
@@ -129,7 +199,7 @@ ENV配置 的协作图:</div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

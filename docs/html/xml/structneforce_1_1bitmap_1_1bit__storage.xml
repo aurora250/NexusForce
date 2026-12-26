@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1bitmap_1_1bit__storage" kind="struct" language="C++" prot="private">
     <compoundname>neforce::bitmap::bit_storage</compoundname>
     <sectiondef kind="public-attrib">
@@ -9,7 +9,6 @@
         <argsstring></argsstring>
         <name>ptr</name>
         <qualifiedname>neforce::bitmap::bit_storage::ptr</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>指向存储数组的指针 </para>
         </briefdescription>
@@ -20,12 +19,11 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" line="388" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" bodystart="388" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1bitmap_1_1bit__storage_1ac3a4a325a6456ab3bcd7fa52f0cd7385" prot="public" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1compressed__pair" kindref="compound">compressed_pair</ref>&lt; <ref refid="classneforce_1_1bitmap_1ada4e97e8f00366045bfb23b3fb270145" kindref="member">allocator_type</ref>, <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &gt;</type>
+        <type><ref refid="structneforce_1_1compressed__pair" kindref="compound">compressed_pair</ref>&lt; <ref refid="classneforce_1_1bitmap_1ada4e97e8f00366045bfb23b3fb270145" kindref="member">allocator_type</ref>, size_t &gt;</type>
         <definition>compressed_pair&lt;allocator_type, size_t&gt; neforce::bitmap::bit_storage::cpair</definition>
         <argsstring></argsstring>
         <name>cpair</name>
         <qualifiedname>neforce::bitmap::bit_storage::cpair</qualifiedname>
-        <initializer>{<ref refid="structneforce_1_1default__construct__tag" kindref="compound">default_construct_tag</ref>{}, 0}</initializer>
         <briefdescription>
 <para>压缩存储分配器和容量 </para>
         </briefdescription>
@@ -59,7 +57,7 @@
         <name>bit_storage</name>
         <qualifiedname>neforce::bitmap::bit_storage::bit_storage</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>word</declname>
         </param>
         <briefdescription>
@@ -202,7 +200,7 @@
           <defval>nullptr</defval>
         </param>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>cap</declname>
           <defval>0</defval>
         </param>
@@ -240,7 +238,7 @@
         <name>allocate</name>
         <qualifiedname>neforce::bitmap::bit_storage::allocate</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>word</declname>
         </param>
         <briefdescription>
@@ -281,7 +279,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" line="474" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" bodystart="474" bodyend="474"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1bitmap_1_1bit__storage_1a7d6429b7704b293d3abb05b62fc8132d" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bitmap::bit_storage::capacity</definition>
         <argsstring>() const noexcept</argsstring>
         <name>capacity</name>

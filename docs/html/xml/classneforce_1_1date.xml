@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1date" kind="class" language="C++" prot="public">
     <compoundname>neforce::date</compoundname>
     <basecompoundref refid="structneforce_1_1iobject" prot="public" virt="non-virtual">neforce::iobject&lt; date &gt;</basecompoundref>
@@ -29,7 +29,6 @@
         <argsstring></argsstring>
         <name>year_</name>
         <qualifiedname>neforce::date::year_</qualifiedname>
-        <initializer>= 1970</initializer>
         <briefdescription>
 <para>年份 </para>
         </briefdescription>
@@ -45,7 +44,6 @@
         <argsstring></argsstring>
         <name>month_</name>
         <qualifiedname>neforce::date::month_</qualifiedname>
-        <initializer>= 1</initializer>
         <briefdescription>
 <para>月份（1-12） </para>
         </briefdescription>
@@ -61,7 +59,6 @@
         <argsstring></argsstring>
         <name>day_</name>
         <qualifiedname>neforce::date::day_</qualifiedname>
-        <initializer>= 1</initializer>
         <briefdescription>
 <para>日期（1-31） </para>
         </briefdescription>
@@ -79,7 +76,6 @@
         <argsstring>[12]</argsstring>
         <name>month_days</name>
         <qualifiedname>neforce::date::month_days</qualifiedname>
-        <initializer>= {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}</initializer>
         <briefdescription>
 <para>每月天数表（非闰年） </para>
         </briefdescription>
@@ -112,6 +108,7 @@
         <referencedby refid="classneforce_1_1date_1ae60eec5f4f5b2d85386e2d00083793cc" compoundref="datetime_8hpp" startline="180" endline="180">epoch</referencedby>
         <referencedby refid="classneforce_1_1date_1ac02fcd88aaba4152cef3d81be88437e4" compoundref="datetime_8hpp" startline="275" endline="277">equal_to</referencedby>
         <referencedby refid="classneforce_1_1date_1ae867f63da66effb7183ed48bf06128f1" compoundref="datetime_8hpp" startline="248" endline="261">from_julian_day</referencedby>
+        <referencedby refid="structneforce_1_1sqlite__result_1ac49f571063d6affe0b4951f187898455" compoundref="sqlite__result_8hpp" startline="205" endline="205">neforce::sqlite_result::get_date</referencedby>
         <referencedby refid="classneforce_1_1date_1aac4221ea9abbeba0accbff4159342429" compoundref="datetime_8hpp" startline="282" endline="293">less_than</referencedby>
         <referencedby refid="classneforce_1_1date_1af030dcd4d950f191670e818b616303be" compoundref="datetime_8hpp" startline="360" endline="364">operator+</referencedby>
         <referencedby refid="classneforce_1_1date_1abe97ee81968db716b64160e67a74cc5b" compoundref="datetime_8hpp" startline="380" endline="383">operator++</referencedby>
@@ -405,7 +402,7 @@
         <references refid="classneforce_1_1date_1af92c7601be30731233b7de9a62c7e457" compoundref="datetime_8hpp" startline="212" endline="218">days_of_month</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1date_1accd859e2b9ad4545c4589906c8a295b8" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+        <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
         <definition>int64_t neforce::date::to_julian_day</definition>
         <argsstring>() const noexcept</argsstring>
         <name>to_julian_day</name>
@@ -686,7 +683,7 @@
         <references refid="classneforce_1_1date_1accd859e2b9ad4545c4589906c8a295b8" compoundref="datetime_8hpp" startline="236" endline="241">to_julian_day</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1date_1a4f156a42b72f8cac7b106533826f05cf" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::date::to_hash</definition>
         <argsstring>() const noexcept</argsstring>
         <name>to_hash</name>
@@ -724,7 +721,7 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" line="416" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" bodystart="416" bodyend="418"/>
         <references refid="classneforce_1_1date_1a187bf1e8653897dc07c8c3928a5c4625" compoundref="datetime_8hpp" startline="151" endline="151">day</references>
-        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="805" endline="813">neforce::format</references>
+        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="1256" endline="1261">neforce::format</references>
         <references refid="classneforce_1_1date_1a451af9a42b84f5589cac01a83ed4f619" compoundref="datetime_8hpp" startline="145" endline="145">month</references>
         <references refid="classneforce_1_1date_1af7a9cb48a1c469f365cade607c2a9925" compoundref="datetime_8hpp" startline="139" endline="139">year</references>
       </memberdef>
@@ -757,7 +754,8 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" line="440" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" bodystart="440" bodyend="444"/>
         <references refid="classneforce_1_1date_1a26407ec7e06f4f47fb02e816e0ff0ea3">date</references>
-        <references refid="group___swap_utility_1ga71b9da583fb3cb5d5f79ff8cfc663540">neforce::swap</references>
+        <references refid="classneforce_1_1date_1a990cb2591f0c9a520ad06ea1cbc739da" compoundref="datetime_8hpp" startline="440" endline="444">swap</references>
+        <referencedby refid="classneforce_1_1date_1a990cb2591f0c9a520ad06ea1cbc739da" compoundref="datetime_8hpp" startline="440" endline="444">swap</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -932,7 +930,7 @@
         <name>from_julian_day</name>
         <qualifiedname>neforce::date::from_julian_day</qualifiedname>
         <param>
-          <type>const <ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+          <type>const <ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
           <declname>julian_day</declname>
         </param>
         <briefdescription>
@@ -1004,11 +1002,11 @@
         <references refid="classneforce_1_1date_1a187bf1e8653897dc07c8c3928a5c4625" compoundref="datetime_8hpp" startline="151" endline="151">day</references>
         <references refid="classneforce_1_1date_1a451af9a42b84f5589cac01a83ed4f619" compoundref="datetime_8hpp" startline="145" endline="145">month</references>
         <references refid="classneforce_1_1basic__string__view_1a5c3cc7bb70d1ce39a7e41c31d66cf1b3" compoundref="basic__string__view_8hpp" startline="306" endline="306">neforce::basic_string_view&lt; CharT, Traits &gt;::size</references>
-        <references refid="classneforce_1_1basic__string__view_1ab638e982a36599b447fcb8943c8d3512" compoundref="basic__string__view_8hpp" startline="418" endline="422">neforce::basic_string_view&lt; CharT, Traits &gt;::substr</references>
+        <references refid="classneforce_1_1basic__string__view_1aea2d56d7641f3e47ee9b24da90c9009a" compoundref="basic__string__view_8hpp" startline="418" endline="423">neforce::basic_string_view&lt; CharT, Traits &gt;::substr</references>
         <references refid="classneforce_1_1date_1af7a9cb48a1c469f365cade607c2a9925" compoundref="datetime_8hpp" startline="139" endline="139">year</references>
-        <referencedby refid="classneforce_1_1datetime_1a2cfee7769cbd30a851a1170e80ac1f8b" compoundref="datetime_8hpp" startline="1426" endline="1433">neforce::datetime::parse</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1a434fbd8432315ce87b797d644460fa9a" compoundref="datetime_8hpp" startline="1384" endline="1395">neforce::datetime::parse_ISO8601</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1a26c6c2faf41d8e2cadb2bfb2d7007a7b" compoundref="datetime_8hpp" startline="1233" endline="1274">neforce::datetime::parse_RFC3339</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1a2cfee7769cbd30a851a1170e80ac1f8b" compoundref="datetime_8hpp" startline="1442" endline="1449">neforce::datetime::parse</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1a434fbd8432315ce87b797d644460fa9a" compoundref="datetime_8hpp" startline="1399" endline="1410">neforce::datetime::parse_ISO8601</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1a26c6c2faf41d8e2cadb2bfb2d7007a7b" compoundref="datetime_8hpp" startline="1233" endline="1286">neforce::datetime::parse_RFC3339</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

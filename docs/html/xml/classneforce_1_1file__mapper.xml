@@ -1,18 +1,71 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1file__mapper" kind="class" language="C++" prot="public">
     <compoundname>neforce::file_mapper</compoundname>
     <includes refid="file__mapper_8hpp" local="no">file_mapper.hpp</includes>
-    <innerclass refid="structneforce_1_1file__mapper_1_1map__info" prot="public">neforce::file_mapper::map_info</innerclass>
+    <innerclass refid="structneforce_1_1file__mapper_1_1snapshot" prot="public">neforce::file_mapper::snapshot</innerclass>
     <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" prot="public" static="no">
-        <type>::DWORD</type>
-        <definition>using neforce::file_mapper::size_type = ::DWORD</definition>
+      <memberdef kind="enum" id="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>hint</name>
+        <qualifiedname>neforce::file_mapper::hint</qualifiedname>
+        <enumvalue id="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434afea087517c26fadd409bd4b9dc642555" prot="public">
+          <name>normal</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>常规访问模式 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434a6ec7489017b25b5fff20d353b6d2162e" prot="public">
+          <name>sequential</name>
+          <briefdescription>
+<para>顺序访问模式 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434a7ddf32e17a6ac5ce04a8ecbf782ca509" prot="public">
+          <name>random</name>
+          <briefdescription>
+<para>随机访问模式 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>内存映射文件访问提示枚举 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="67" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="67" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" prot="public" static="no">
+        <type>unsigned long</type>
+        <definition>using neforce::file_mapper::size_type = unsigned long</definition>
         <argsstring></argsstring>
         <name>size_type</name>
         <qualifiedname>neforce::file_mapper::size_type</qualifiedname>
         <briefdescription>
 <para>大小类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="47" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1file__mapper_1a277537f2fea816a4524037845757643d" prot="public" static="no">
+        <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
+        <definition>using neforce::file_mapper::difference_type = int64_t</definition>
+        <argsstring></argsstring>
+        <name>difference_type</name>
+        <qualifiedname>neforce::file_mapper::difference_type</qualifiedname>
+        <briefdescription>
+<para>偏移量类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -33,7 +86,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="53" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="53" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="49" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="49" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -49,7 +102,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="70" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="70" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="74" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="74" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1file__mapper_1ae807998b420069ad05299dfcb533f179" prot="private" static="no" mutable="no">
         <type>void *</type>
@@ -57,59 +110,55 @@
         <argsstring></argsstring>
         <name>ptr_</name>
         <qualifiedname>neforce::file_mapper::ptr_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="71" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="71" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="75" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="75" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1file__mapper_1a68d14867c856cb9389a6ae64ad9866fb" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref></type>
+        <type><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref></type>
         <definition>size_type neforce::file_mapper::size_</definition>
         <argsstring></argsstring>
         <name>size_</name>
         <qualifiedname>neforce::file_mapper::size_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="72" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="72" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="76" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="76" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1file__mapper_1add818a976c76d1bdfbb8669c832c2b8b" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref></type>
+        <type><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref></type>
         <definition>size_type neforce::file_mapper::offset_</definition>
         <argsstring></argsstring>
         <name>offset_</name>
         <qualifiedname>neforce::file_mapper::offset_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="73" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="73" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="77" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="77" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1file__mapper_1a82b74d43c468c7d5d21b820d71076c20" prot="private" static="no" mutable="no">
-        <type><ref refid="group___file_1gaf69b29599e7335c104e563f1e2c7057f" kindref="member">file_access</ref></type>
+        <type><ref refid="group___file_1ga4f9516d10d4618b3ceab734ced941b93" kindref="member">file_access</ref></type>
         <definition>file_access neforce::file_mapper::access_</definition>
         <argsstring></argsstring>
         <name>access_</name>
         <qualifiedname>neforce::file_mapper::access_</qualifiedname>
-        <initializer>= <ref refid="group___file_1ggaf69b29599e7335c104e563f1e2c7057fa3466fab4975481651940ed328aa990e4" kindref="member">file_access::READ</ref></initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="74" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="74" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="78" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1file__mapper_1a3420878c5b89f02e2d2a70030bc1944e" prot="private" static="no" mutable="yes">
         <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
@@ -123,7 +172,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="75" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="75" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="79" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="79" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1file__mapper_1a8ade00c1bafb90726e82a3e057e1977b" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1file__mapper_1ad0cc72b48e4f83d991d4e93df7b3725b" kindref="member">native_handle_type</ref></type>
@@ -131,22 +180,20 @@
         <argsstring></argsstring>
         <name>mapping_handle_</name>
         <qualifiedname>neforce::file_mapper::mapping_handle_</qualifiedname>
-        <initializer>= INVALID_HANDLE_VALUE</initializer>
         <briefdescription>
-<para>映射句柄 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="78" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="78" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="80" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="80" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" prot="public" static="no" const="no" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::file_mapper::file_mapper</definition>
-        <argsstring>(native_handle_type file_handle)</argsstring>
+        <argsstring>(native_handle_type file_handle) noexcept</argsstring>
         <name>file_mapper</name>
         <qualifiedname>neforce::file_mapper::file_mapper</qualifiedname>
         <param>
@@ -170,7 +217,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="89" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="90" column="14"/>
         <referencedby refid="classneforce_1_1file__mapper_1a58de08db8828d70258bef898e5b25826">file_mapper</referencedby>
         <referencedby refid="classneforce_1_1file__mapper_1afc6b9e0c3d5397116650c79f3f741911">operator=</referencedby>
         <referencedby refid="classneforce_1_1file__mapper_1ae773c76c0a97fa0fcb4c2b3b8eff5104">~file_mapper</referencedby>
@@ -189,8 +236,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="96" column="5"/>
-        <references refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64">file_mapper</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="97" column="5"/>
+        <references refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac">file_mapper</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1file__mapper_1af8e30c41bc23a5fd64a380a5d6620896" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -207,16 +254,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="98" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="99" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1file__mapper_1a85dcf2930d07eedc385e47d6ab6d59f3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" kindref="member">file_mapper</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" kindref="member">file_mapper</ref> &amp;</type>
         <definition>file_mapper &amp; neforce::file_mapper::operator=</definition>
         <argsstring>(const file_mapper &amp;)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::file_mapper::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" kindref="member">file_mapper</ref> &amp;</type>
+          <type>const <ref refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" kindref="member">file_mapper</ref> &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -224,7 +271,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="99" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="100" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1file__mapper_1a58de08db8828d70258bef898e5b25826" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -253,17 +300,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="105" column="5"/>
-        <references refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64">file_mapper</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="106" column="5"/>
+        <references refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac">file_mapper</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1file__mapper_1afc6b9e0c3d5397116650c79f3f741911" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" kindref="member">file_mapper</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" kindref="member">file_mapper</ref> &amp;</type>
         <definition>file_mapper &amp; neforce::file_mapper::operator=</definition>
         <argsstring>(file_mapper &amp;&amp;other) noexcept</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::file_mapper::operator=</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" kindref="member">file_mapper</ref> &amp;&amp;</type>
+          <type><ref refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" kindref="member">file_mapper</ref> &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -285,34 +332,34 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="112" column="17"/>
-        <references refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64">file_mapper</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="113" column="17"/>
+        <references refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac">file_mapper</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1file__mapper_1aca470eec36db5c36b4ba0a183fd5fabd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1file__mapper_1a0865d4f81354e1510cf400166ac32c2a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::file_mapper::map</definition>
-        <argsstring>(size_type offset=0, size_type size=0, file_access access=file_access::READ, file_map_hint hint=file_map_hint::SEQUENTIAL)</argsstring>
+        <argsstring>(size_type offset=0, size_type size=0, file_access access=file_access::read, file_mapper::hint hint=file_mapper::hint::sequential)</argsstring>
         <name>map</name>
         <qualifiedname>neforce::file_mapper::map</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref></type>
+          <type><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref></type>
           <declname>offset</declname>
           <defval>0</defval>
         </param>
         <param>
-          <type><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref></type>
+          <type><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref></type>
           <declname>size</declname>
           <defval>0</defval>
         </param>
         <param>
-          <type><ref refid="group___file_1gaf69b29599e7335c104e563f1e2c7057f" kindref="member">file_access</ref></type>
+          <type><ref refid="group___file_1ga4f9516d10d4618b3ceab734ced941b93" kindref="member">file_access</ref></type>
           <declname>access</declname>
-          <defval><ref refid="group___file_1ggaf69b29599e7335c104e563f1e2c7057fa3466fab4975481651940ed328aa990e4" kindref="member">file_access::READ</ref></defval>
+          <defval><ref refid="group___file_1gga4f9516d10d4618b3ceab734ced941b93aecae13117d6f0584c25a9da6c8f8415e" kindref="member">file_access::read</ref></defval>
         </param>
         <param>
-          <type><ref refid="group___file_1ga99194a9bdc017af4c8530be2975b4693" kindref="member">file_map_hint</ref></type>
+          <type><ref refid="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434" kindref="member">file_mapper::hint</ref></type>
           <declname>hint</declname>
-          <defval><ref refid="group___file_1gga99194a9bdc017af4c8530be2975b4693a39403cd282d944abcd4f14996cb71bcb" kindref="member">file_map_hint::SEQUENTIAL</ref></defval>
+          <defval><ref refid="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434a6ec7489017b25b5fff20d353b6d2162e" kindref="member">file_mapper::hint::sequential</ref></defval>
         </param>
         <briefdescription>
 <para>映射文件到内存 </para>
@@ -362,12 +409,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="129" column="10"/>
-        <references refid="classneforce_1_1file__mapper_1a49e83861dd83df4881398a46f075c4e2" compoundref="file__mapper_8hpp" startline="191" endline="191">access</references>
-        <references refid="classneforce_1_1file__mapper_1a5d302a5461c5776f3f5174692f16d6a0" compoundref="file__mapper_8hpp" startline="186" endline="186">offset</references>
-        <references refid="group___file_1ggaf69b29599e7335c104e563f1e2c7057fa3466fab4975481651940ed328aa990e4" compoundref="file__constants_8hpp" startline="57">READ</references>
-        <references refid="group___file_1gga99194a9bdc017af4c8530be2975b4693a39403cd282d944abcd4f14996cb71bcb" compoundref="file__constants_8hpp" startline="263">SEQUENTIAL</references>
-        <references refid="classneforce_1_1file__mapper_1adf4a65d81b7410d341656a23a7e893d6" compoundref="file__mapper_8hpp" startline="181" endline="181">size</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="130" column="10"/>
+        <references refid="classneforce_1_1file__mapper_1a49e83861dd83df4881398a46f075c4e2" compoundref="file__mapper_8hpp" startline="192" endline="192">access</references>
+        <references refid="classneforce_1_1file__mapper_1a5d302a5461c5776f3f5174692f16d6a0" compoundref="file__mapper_8hpp" startline="187" endline="187">offset</references>
+        <references refid="group___file_1gga4f9516d10d4618b3ceab734ced941b93aecae13117d6f0584c25a9da6c8f8415e" compoundref="file__constants_8hpp" startline="45">read</references>
+        <references refid="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434a6ec7489017b25b5fff20d353b6d2162e" compoundref="file__mapper_8hpp" startline="69">sequential</references>
+        <references refid="classneforce_1_1file__mapper_1adf4a65d81b7410d341656a23a7e893d6" compoundref="file__mapper_8hpp" startline="182" endline="182">size</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1file__mapper_1aa05938b8db00bcc2ff84f33bcd70f65b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -383,7 +430,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="137" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="138" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1file__mapper_1accb15b1990c3c4d7c8b21a7d16a21c68" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -392,11 +439,11 @@
         <name>remap</name>
         <qualifiedname>neforce::file_mapper::remap</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref></type>
+          <type><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref></type>
           <declname>new_offset</declname>
         </param>
         <param>
-          <type><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref></type>
+          <type><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref></type>
           <declname>new_size</declname>
         </param>
         <briefdescription>
@@ -426,7 +473,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="148" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="149" column="10"/>
         <references refid="classneforce_1_1file__mapper_1accb15b1990c3c4d7c8b21a7d16a21c68">remap</references>
         <referencedby refid="classneforce_1_1file__mapper_1accb15b1990c3c4d7c8b21a7d16a21c68">remap</referencedby>
       </memberdef>
@@ -460,7 +507,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="158" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="159" column="10"/>
         <references refid="group___async_1ga3b100cc284ba1351140d99912b389764" compoundref="async_8hpp" startline="43" endline="56">neforce::async</references>
         <references refid="classneforce_1_1file__mapper_1aec636fb0486d7b064e3740a799c6c2dd">flush</references>
         <referencedby refid="classneforce_1_1file__mapper_1aec636fb0486d7b064e3740a799c6c2dd">flush</referencedby>
@@ -499,7 +546,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="171" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="172" column="10"/>
         <references refid="classneforce_1_1file__mapper_1a3f64abc9527fc4f64281cacf4dc0eb2f">lock_pages</references>
         <referencedby refid="classneforce_1_1file__mapper_1a3f64abc9527fc4f64281cacf4dc0eb2f">lock_pages</referencedby>
       </memberdef>
@@ -516,12 +563,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="176" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="176" bodyend="176"/>
-        <references refid="classneforce_1_1file__mapper_1a5c6de48829293f032de17f2bd0a7edb3" compoundref="file__mapper_8hpp" startline="176" endline="176">data</references>
-        <referencedby refid="classneforce_1_1file__mapper_1a5c6de48829293f032de17f2bd0a7edb3" compoundref="file__mapper_8hpp" startline="176" endline="176">data</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="177" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="177" bodyend="177"/>
+        <references refid="classneforce_1_1file__mapper_1a5c6de48829293f032de17f2bd0a7edb3" compoundref="file__mapper_8hpp" startline="177" endline="177">data</references>
+        <referencedby refid="classneforce_1_1file__mapper_1a5c6de48829293f032de17f2bd0a7edb3" compoundref="file__mapper_8hpp" startline="177" endline="177">data</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1file__mapper_1adf4a65d81b7410d341656a23a7e893d6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref></type>
+        <type><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref></type>
         <definition>size_type neforce::file_mapper::size</definition>
         <argsstring>() const noexcept</argsstring>
         <name>size</name>
@@ -533,11 +580,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="181" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="181" bodyend="181"/>
-        <referencedby refid="classneforce_1_1file__mapper_1aca470eec36db5c36b4ba0a183fd5fabd">map</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="182" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="182" bodyend="182"/>
+        <referencedby refid="classneforce_1_1file__mapper_1a0865d4f81354e1510cf400166ac32c2a">map</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1file__mapper_1a5d302a5461c5776f3f5174692f16d6a0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref></type>
+        <type><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref></type>
         <definition>size_type neforce::file_mapper::offset</definition>
         <argsstring>() const noexcept</argsstring>
         <name>offset</name>
@@ -549,11 +596,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="186" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="186" bodyend="186"/>
-        <referencedby refid="classneforce_1_1file__mapper_1aca470eec36db5c36b4ba0a183fd5fabd">map</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="187" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="187" bodyend="187"/>
+        <referencedby refid="classneforce_1_1file__mapper_1a0865d4f81354e1510cf400166ac32c2a">map</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1file__mapper_1a49e83861dd83df4881398a46f075c4e2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___file_1gaf69b29599e7335c104e563f1e2c7057f" kindref="member">file_access</ref></type>
+        <type><ref refid="group___file_1ga4f9516d10d4618b3ceab734ced941b93" kindref="member">file_access</ref></type>
         <definition>file_access neforce::file_mapper::access</definition>
         <argsstring>() const noexcept</argsstring>
         <name>access</name>
@@ -565,8 +612,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="191" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="191" bodyend="191"/>
-        <referencedby refid="classneforce_1_1file__mapper_1aca470eec36db5c36b4ba0a183fd5fabd">map</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="192" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="192" bodyend="192"/>
+        <referencedby refid="classneforce_1_1file__mapper_1a0865d4f81354e1510cf400166ac32c2a">map</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1file__mapper_1a9ce718714ec729afc612e75b1b04fa89" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -581,14 +628,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="196" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="196" bodyend="196"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="197" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="197" bodyend="197"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1file__mapper_1ab8c474de3376c5aa22f9113af746b188" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="structneforce_1_1file__mapper_1_1map__info" kindref="compound">map_info</ref></type>
-        <definition>map_info neforce::file_mapper::info</definition>
+      <memberdef kind="function" id="classneforce_1_1file__mapper_1a126e867af7bfdc81d726d8ef413e2050" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structneforce_1_1file__mapper_1_1snapshot" kindref="compound">snapshot</ref></type>
+        <definition>snapshot neforce::file_mapper::get_snapshot</definition>
         <argsstring>() const noexcept</argsstring>
-        <name>info</name>
-        <qualifiedname>neforce::file_mapper::info</qualifiedname>
+        <name>get_snapshot</name>
+        <qualifiedname>neforce::file_mapper::get_snapshot</qualifiedname>
         <briefdescription>
 <para>获取映射状态快照 </para>
         </briefdescription>
@@ -596,7 +643,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="201" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="202" column="15"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -626,20 +673,22 @@
 </simplesect>
 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="45" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="45" bodyend="202"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" line="45" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp" bodystart="45" bodyend="203"/>
     <listofallmembers>
       <member refid="classneforce_1_1file__mapper_1a49e83861dd83df4881398a46f075c4e2" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>access</name></member>
       <member refid="classneforce_1_1file__mapper_1a82b74d43c468c7d5d21b820d71076c20" prot="private" virt="non-virtual"><scope>neforce::file_mapper</scope><name>access_</name></member>
       <member refid="classneforce_1_1file__mapper_1a5c6de48829293f032de17f2bd0a7edb3" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>data</name></member>
+      <member refid="classneforce_1_1file__mapper_1a277537f2fea816a4524037845757643d" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>difference_type</name></member>
       <member refid="classneforce_1_1file__mapper_1a5a4ddcd25f1181cf14601c1a408538f7" prot="private" virt="non-virtual"><scope>neforce::file_mapper</scope><name>file_handle_</name></member>
-      <member refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>file_mapper</name></member>
+      <member refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>file_mapper</name></member>
       <member refid="classneforce_1_1file__mapper_1af8e30c41bc23a5fd64a380a5d6620896" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>file_mapper</name></member>
       <member refid="classneforce_1_1file__mapper_1a58de08db8828d70258bef898e5b25826" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>file_mapper</name></member>
       <member refid="classneforce_1_1file__mapper_1aec636fb0486d7b064e3740a799c6c2dd" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>flush</name></member>
-      <member refid="classneforce_1_1file__mapper_1ab8c474de3376c5aa22f9113af746b188" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>info</name></member>
+      <member refid="classneforce_1_1file__mapper_1a126e867af7bfdc81d726d8ef413e2050" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>get_snapshot</name></member>
+      <member refid="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>hint</name></member>
       <member refid="classneforce_1_1file__mapper_1a9ce718714ec729afc612e75b1b04fa89" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>is_mapped</name></member>
       <member refid="classneforce_1_1file__mapper_1a3f64abc9527fc4f64281cacf4dc0eb2f" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>lock_pages</name></member>
-      <member refid="classneforce_1_1file__mapper_1aca470eec36db5c36b4ba0a183fd5fabd" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>map</name></member>
+      <member refid="classneforce_1_1file__mapper_1a0865d4f81354e1510cf400166ac32c2a" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>map</name></member>
       <member refid="classneforce_1_1file__mapper_1a8ade00c1bafb90726e82a3e057e1977b" prot="private" virt="non-virtual"><scope>neforce::file_mapper</scope><name>mapping_handle_</name></member>
       <member refid="classneforce_1_1file__mapper_1a3420878c5b89f02e2d2a70030bc1944e" prot="private" virt="non-virtual"><scope>neforce::file_mapper</scope><name>mutex_</name></member>
       <member refid="classneforce_1_1file__mapper_1ad0cc72b48e4f83d991d4e93df7b3725b" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>native_handle_type</name></member>
@@ -651,7 +700,7 @@
       <member refid="classneforce_1_1file__mapper_1accb15b1990c3c4d7c8b21a7d16a21c68" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>remap</name></member>
       <member refid="classneforce_1_1file__mapper_1adf4a65d81b7410d341656a23a7e893d6" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>size</name></member>
       <member refid="classneforce_1_1file__mapper_1a68d14867c856cb9389a6ae64ad9866fb" prot="private" virt="non-virtual"><scope>neforce::file_mapper</scope><name>size_</name></member>
-      <member refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>size_type</name></member>
+      <member refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>size_type</name></member>
       <member refid="classneforce_1_1file__mapper_1aa05938b8db00bcc2ff84f33bcd70f65b" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>unmap</name></member>
       <member refid="classneforce_1_1file__mapper_1ae773c76c0a97fa0fcb4c2b3b8eff5104" prot="public" virt="non-virtual"><scope>neforce::file_mapper</scope><name>~file_mapper</name></member>
     </listofallmembers>

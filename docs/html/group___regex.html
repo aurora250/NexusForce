@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 正则表达式</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___regex.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___regex.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -106,10 +127,215 @@ $(function(){initNavTree('group___regex.html','',''); });
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">正则表达式匹配迭代器  <a href="classneforce_1_1regex__iterator.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Aregex_5Ftoken_5Fiterator" id="r_neforce_3A_3Aregex_5Ftoken_5Fiterator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1regex__token__iterator.html">neforce::regex_token_iterator</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">正则表达式令牌迭代器  <a href="classneforce_1_1regex__token__iterator.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:ga388ff6dfcf432f462ad470b1ce7b87fb" id="r_ga388ff6dfcf432f462ad470b1ce7b87fb"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga388ff6dfcf432f462ad470b1ce7b87fb">neforce::regex_option</a> : uint32_t { <br />
+&#160;&#160;<a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fba334c4a4c42fdb79d7ebc3e73b517e6f8">regex_option::none</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fbaa1f0997c28472b54a4ec0ce897f99b91">regex_option::allow_empty_class</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fba4f0946a8db2b772b65289d47fea96ff1">regex_option::alt_bsux</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fba3ac668fa7e05d62e3a98a8322b58c9d5">regex_option::caseless</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fbaee5d8131b114b68f0a7aed7435b10b04">regex_option::dollar_endonly</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fba0fdce9eea3ed7233d20492751a845c01">regex_option::dotall</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fba374feb0bd9c3a1ca61a529ccc4f60c6a">regex_option::dupnames</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fbad3e78e3d3b68cb0fbd9f66dcaef93cea">regex_option::extended</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fbaa8e2dffd07575e297f7b58007779562b">regex_option::firstline</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fba49c11091c2c95b0e074287da6733d573">regex_option::match_unset_backref</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fbadfbce84c747c2c9d2627445fa0d8fa3b">regex_option::multiline</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fba47a62436a8fbcac731d1c2760ab2e901">regex_option::no_auto_capture</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fbaaffcd816bb3a272336e4409414ff10fb">regex_option::ucp</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fbac908dbd0e6c4c5e0bddebb4f364146a6">regex_option::ungreedy</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fbaa7f38035beaefe30a11d6f601051230f">regex_option::utf</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fba1f12bdbfbcf1d661870854775fa0f3cd">regex_option::alt_circumflex</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fbaf0d674f1e0ed4292267f149c5983db02">regex_option::literal</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fba234844da087c7a401b93bdf3af6c983b">regex_option::ecmascript</a>
+, <a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fba4ff0f72f750722cfa7798fbaf120efc3">regex_option::posix_extended</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga388ff6dfcf432f462ad470b1ce7b87fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">正则表达式选项枚举  <a href="#ga388ff6dfcf432f462ad470b1ce7b87fb">更多...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>正则表达式操作实现 </p>
-</div></div><!-- contents -->
+<p>提供一个自包含的回溯式正则引擎。</p>
+<p>模式在构造时编译为字节码，匹配在显式栈上执行。 引擎直接处理 UTF-8 字节序列，提供编译、匹配、查找、替换、分割与遍历迭代器。</p>
+<h1 class="doxsection"><a class="anchor" id="standards"></a>
+遵循的国际标准</h1>
+<p><b>正则语法产生式：</b></p><ul>
+<li>**ECMA-262 §22.2**：ECMAScript Pattern（Disjunction / Alternative / Term / Assertion / Quantifier / CharacterClass / AtomEscape） <a href="https://tc39.es/ecma262/#sec-patterns">https://tc39.es/ecma262/#sec-patterns</a></li>
+<li>**IEEE POSIX.1-2017 (ISO/IEC 9945) §9**：BRE / ERE 的元字符、括号表达式与区间 <a href="https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap09.html">https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap09.html</a></li>
+</ul>
+<p><b>Unicode 支持：</b></p><ul>
+<li>**Unicode UTS #18**：Unicode Regular Expressions（Level 1 字符类与 \p{...}） <a href="https://www.unicode.org/reports/tr18/">https://www.unicode.org/reports/tr18/</a></li>
+<li>**Unicode UAX #29**：Unicode Text Segmentation（\X 扩展字素簇） <a href="https://www.unicode.org/reports/tr29/">https://www.unicode.org/reports/tr29/</a></li>
+<li>**Unicode UAX #44**：Unicode Character Database（通用类别） <a href="https://www.unicode.org/reports/tr44/">https://www.unicode.org/reports/tr44/</a></li>
+</ul>
+<p><b>文本编码：</b></p><ul>
+<li>**IETF RFC 3629**：UTF-8 的字节序列与合法性约束 <a href="https://www.rfc-editor.org/rfc/rfc3629.html">https://www.rfc-editor.org/rfc/rfc3629.html</a></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="support"></a>
+支持的语法</h1>
+<p><b>ECMAScript Pattern（ECMA-262 §22.2）</b></p><ul>
+<li>字面量、<span class="tt">.</span>、<span class="tt">^ $</span>、<span class="tt">\\b</span> <span class="tt">\\B</span>、分支 <span class="tt">|</span></li>
+<li>字符类 <span class="tt">[...]</span>：区间、取反、<span class="tt">]</span> 作为首字符、<span class="tt">\\d \\D \\w \\W \\s \\S</span></li>
+<li>捕获组 <span class="tt">(...)</span>、非捕获组 <span class="tt">(?:...)</span>、命名组 <span class="tt">(?&lt;name&gt;...)</span></li>
+<li>前瞻 <span class="tt">(?=...)</span> <span class="tt">(?!...)</span>、后顾 <span class="tt">(?&lt;=...)</span> <span class="tt">(?&lt;!...)</span></li>
+<li>量词 <span class="tt">* + ? {n} {n,} {n,m} {,n}</span> 及其惰性形式（尾部 <span class="tt">?</span>）</li>
+<li>反向引用 <span class="tt">\\1</span>..<span class="tt">\\9</span>、<span class="tt">\\k&lt;name&gt;</span></li>
+<li>属性转义 <span class="tt">\\p{L}</span> <span class="tt">\\P{L}</span>、<span class="tt">\\p{Script=Greek}</span>、<span class="tt">\\p{Alphabetic}</span> 等</li>
+<li>转义 <span class="tt">\\n \\r \\t \\f \\v \\0nn \\xHH \\x{...} \\uHHHH \\u{...} \\cX \\N{U+XXXX}</span></li>
+<li><span class="tt">[^]</span> 与 <span class="tt">[]</span>（<span class="tt">ecmascript</span> 或 <span class="tt">allow_empty_class</span> 下合法）</li>
+</ul>
+<p><b>POSIX ERE（ISO/IEC 9945 §9.4）</b></p><ul>
+<li>括号表达式与区间、<span class="tt">[:alpha:]</span> <span class="tt">[:digit:]</span> 等字符类、<span class="tt">^ $</span> 锚点、<span class="tt">|</span> 分支</li>
+<li>排序元素 <span class="tt">[[.a.]]</span>、等价类 <span class="tt">[[=a=]]</span>（含 <span class="tt">[[.a-c.]]</span> 区间写法）</li>
+<li><span class="tt">posix_extended</span> 选项开启严格 ERE 语义</li>
+</ul>
+<p><b>Unicode（UTS #18 Level 1 / UAX #29）</b></p><ul>
+<li><span class="tt">\\p{L}</span> 等 30 个通用类别与二级类别（<span class="tt">\\p{Lu}</span> <span class="tt">\\p{Nd}</span> …）</li>
+<li>脚本名：Han、Hiragana、Katakana、Hangul、Latin、Greek、Cyrillic、Arabic、Thai、Devanagari、 Armenian、Hebrew、Common、Inherited、Mongolian，接受 <span class="tt">\\p{Greek}</span>、<span class="tt">\\p{Script=Greek}</span>、<span class="tt">\\p{sc=Greek}</span>、 <span class="tt">\\p{Script_Extensions=Greek}</span>、<span class="tt">\\p{gc=Lu}</span>、<span class="tt">\\p{General_Category=Lu}</span> 等写法</li>
+<li>二进制属性 <span class="tt">\\p{Alphabetic}</span> <span class="tt">\\p{White_Space}</span> <span class="tt">\\p{Xps}</span> <span class="tt">\\p{Xuc}</span> <span class="tt">\\p{Emoji}</span></li>
+<li>属性别名 <span class="tt">\\p{<a class="el" href="group___any.html" title="任意类型及其工具函数的实现">任意类</a>}</span> <span class="tt">\\p{ASCII}</span> <span class="tt">\\p{Alnum}</span> <span class="tt">\\p{Word}</span> <span class="tt">\\p{Space}</span> 等</li>
+<li><span class="tt">ucp</span> 下 <span class="tt">\\w</span>、<span class="tt">\\W</span>、<span class="tt">\\b</span>、<span class="tt">\\B</span> 包含字母、数字、全部组合标记、连接标点与 ZWJ/ZWNJ</li>
+<li><span class="tt">/i</span> 下 <span class="tt">\\p{Lu}</span>、<span class="tt">\\p{Ll}</span>、<span class="tt">\\p{Lt}</span> 按 <span class="tt">\\p{Lc}</span> 折叠</li>
+<li><span class="tt">\\X</span> 扩展字素簇：Prepend、组合符、ZWJ 序列、CRLF、Hangul 音节、区域指示符对（国旗）</li>
+<li>字符数据版本 Unicode 13.0.0，由 <span class="tt">scripts/generate_regex_ucd.py</span> 生成</li>
+</ul>
+<p><b>Perl 扩展（不属于标准）</b></p><ul>
+<li><span class="tt">(?|...)</span> 分支重置、<span class="tt">(?&gt;...)</span> 原子组、<span class="tt">(?R)</span> / <span class="tt">(?N)</span> 递归、<span class="tt">(?&amp;name)</span> 子程序</li>
+<li>占有量词 <span class="tt">*+ ++ ?+ {n,m}+</span>、<span class="tt">\\Q...\\E</span> 字面量引用（含计数量词内）</li>
+<li>内联选项 <span class="tt">(?imsxU)</span>、<span class="tt">(?i:...)</span>、<span class="tt">(?-i)</span></li>
+<li><span class="tt">\\A \\z \\Z</span> 锚点、<span class="tt">\\G</span>（搜索起点锚点）、<span class="tt">\\K</span>（重置匹配起点）</li>
+<li><span class="tt">\\R</span> 通用换行：CRLF 作为一个整体，或 LF / VT / FF / CR / NEL / LS / PS</li>
+<li><span class="tt">\\h \\H \\v \\V</span> 水平 / 垂直空白类，<span class="tt">\\C</span> 单个码元</li>
+<li><span class="tt">\\g{-1}</span> <span class="tt">\\g-1</span> 相对反向引用与 <span class="tt">\\g{+1}</span> <span class="tt">\\g+1</span> 前向相对引用</li>
+<li>条件组 <span class="tt">(?(1)yes|no)</span>、<span class="tt">(?(name)yes|no)</span>、<span class="tt">(?(?=...)yes|no)</span>、<span class="tt">(?(?&lt;=...)yes|no)</span>、<span class="tt">(?(DEFINE)...)</span></li>
+<li>回溯控制动词 <span class="tt">(*ACCEPT)</span>、&lt;tt&gt;(*FAIL)</li>
+</ul>
+<p>/ <span class="tt">(*F)</span>、&lt;tt&gt;(*SKIP)、&lt;tt&gt;(*PRUNE)、&lt;tt&gt;(*THEN)</p>
+<h1 class="doxsection"><a class="anchor" id="differences"></a>
+与各标准的差异</h1>
+<p>引擎默认采用 **PCRE2（Perl）语义**，需要 ECMAScript 或 POSIX ERE 语义时通过选项显式切换， 未开启对应选项时不保证与这些标准逐条一致。匹配一律为最左最先（leftmost-first）回溯语义， **不提供 POSIX 的最左最长（leftmost-longest）语义**。</p>
+<p><b>通用差异</b></p><ul>
+<li>位置与长度以 UTF-8 字节为单位，不是码位索引</li>
+<li><span class="tt">^</span> 在 <span class="tt">multiline</span> 下匹配串首或内部换行之后，不匹配末尾换行之后（与 PCRE2 一致，ECMAScript 模式按 ES 允许末尾换行之后）</li>
+<li><span class="tt">$</span> 默认匹配串尾或串尾换行符之前，严格串尾用 <span class="tt"><a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fbaee5d8131b114b68f0a7aed7435b10b04" title="$ 仅匹配字符串末尾，不匹配末尾换行符之前">regex_option::dollar_endonly</a></span>（按 PCRE2 语义，启用 <span class="tt">multiline</span> 时该选项被忽略）</li>
+<li>未开启 <span class="tt">utf</span> 时 <span class="tt">.</span>、字符类与 <span class="tt">\\X</span> 都按字节而不是码位工作</li>
+</ul>
+<p><b>ECMAScript（ECMA-262 §22.2）</b></p><ul>
+<li>默认（未开 <span class="tt"><a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fba234844da087c7a401b93bdf3af6c983b" title="ECMAScript 语义：. 排除 CR/LF/LS/PS，\\s 用 ES 空白集，\\d \\w 保持 ASCII，\\v 为单个 VT，[^] / [] 与 \\u{....">regex_option::ecmascript</a></span>）时 <span class="tt">.</span> 只排除 LF，而 ES 排除 CR、LF、U+2028、U+2029， <span class="tt">\\s</span> 默认是 POSIX 空白集，ES 还含 U+00A0、U+FEFF 与 LS/PS，<span class="tt">\\d</span> <span class="tt">\\w</span> <span class="tt">\\b</span> 在 <span class="tt">ucp</span> 下变为 Unicode 语义，而 ES 即使带 <span class="tt">u</span> 标志也保持 ASCII</li>
+<li>未启用 <span class="tt">m</span> 时 <span class="tt">$</span> 只匹配串尾，不会匹配末尾换行符之前，启用 <span class="tt">m</span> 时按 ES 语义匹配行尾</li>
+<li>量词内部的子表达式可匹配空串时，重复迭代与捕获组记录沿用 PCRE2/Perl 语义，不完全等同 ES （例如 <span class="tt">(b?)?</span> 的捕获组参与状态和 <span class="tt">(?:\\d{0,2}?){0,2}</span> 的实际匹配长度可能不同）</li>
+<li><span class="tt">[^]</span>（任意字符）与 <span class="tt">[]</span>（空类）默认非法，需 <span class="tt">ecmascript</span> 或 <span class="tt">allow_empty_class</span></li>
+<li><span class="tt">\\uHHHH</span> 与 <span class="tt">\\u{...}</span> 默认非法，需 <span class="tt">ecmascript</span> 或 <span class="tt">alt_bsux</span></li>
+<li>即使开启 <span class="tt">ecmascript</span>，仍有以下差异：<span class="tt">m</span> 标志的行终止符只识别 LF（ES 含 CR、U+2028、U+2029）， v 标志的集合运算 <span class="tt">[a&amp;&amp;b]</span>、<span class="tt">[a--b]</span>、<span class="tt">[\\q{...}]</span> 不支持，Annex B 的宽松解析（无对应组时 <span class="tt">\\1</span> 按 八进制、<span class="tt">[\\d-a]</span> 等）未逐项对齐，<span class="tt">\\p{...}</span> 之外的 <span class="tt">u</span> 模式大小写折叠未按 ES 的特殊映射表处理</li>
+<li><span class="tt">{,n}</span> 量词在本引擎中总是等价 <span class="tt">{0,n}</span>（ES 与 PCRE2 10.43+ 一致）</li>
+</ul>
+<p><b>POSIX ERE（ISO/IEC 9945 §9.4）</b></p><ul>
+<li>默认（未开 <span class="tt"><a class="el" href="#gga388ff6dfcf432f462ad470b1ce7b87fba4ff0f72f750722cfa7798fbaf120efc3" title="POSIX ERE 语义：反斜杠加普通字符按字面量处理，. 匹配任意字符，$ 仅匹配串尾">regex_option::posix_extended</a></span>）时反斜杠转义按 PCRE 语义解释（<span class="tt">\\d</span> 是数字类而非字面 <span class="tt">d</span>）、 <span class="tt">.</span> 不匹配 LF、<span class="tt">$</span> 会匹配串尾换行之前，这三点都与严格 ERE 不同</li>
+<li>开启 <span class="tt">posix_extended</span> 后：反斜杠加普通字符按字面量、<span class="tt">.</span> 匹配任意字符、<span class="tt">$</span> 仅匹配串尾、<span class="tt">^</span> / <span class="tt">$</span> 不在首尾时按字面量处理。 但**仍不提供最左最长语义**，<span class="tt">[[=a=]]</span> 只包含该字符自身（不按 locale 排序规则扩展）， 多字符排序元素 <span class="tt">[[.ch.]]</span> 在编译期报错</li>
+<li>**BRE 未实现**：<span class="tt">\\(</span> <span class="tt">\\)</span> <span class="tt">\\{m,n\\}</span> 这套语法没有独立的解析入口，传入对应选项会抛出 <span class="tt"><a class="el" href="structregex__exception.html" title="正则操作异常">regex_exception</a></span></li>
+<li>开启 <span class="tt">posix_extended</span> 后量词后缀 <span class="tt">?</span> / <span class="tt">+</span> 仍按 PCRE 风格解析（POSIX ERE 不定义惰性/占有量词），严格 POSIX 输入不应依赖这些后缀</li>
+</ul>
+<p><b>Perl 5 / PCRE2</b></p><ul>
+<li>未实现：&lt;tt&gt;(*COMMIT)</li>
+</ul>
+<p>、callout <span class="tt">(?C...)</span>、<span class="tt">(?[...])</span> 扩展字符类、<span class="tt">(??{ })</span> 运行时代码块、 <span class="tt">\\b{wb}</span> 等词界变体、Unicode 块名 <span class="tt">\\p{InGreek}</span> / <span class="tt">\\p{blk=...}</span>（PCRE2 亦不支持块名）</p><ul>
+<li>已有 <span class="tt">\\p{Xps}</span> <span class="tt">\\p{Xuc}</span> <span class="tt">\\p{Xan}</span> <span class="tt">\\p{Xwd}</span> <span class="tt">\\p{Xsp}</span> <span class="tt">\\p{<a class="el" href="group___any.html" title="任意类型及其工具函数的实现">任意类</a>}</span> <span class="tt">\\p{ASCII}</span> 等 PCRE2 别名。 <span class="tt">\\p{Script_Extensions=...}</span> 按脚本主集近似（未区分逐字符扩展集），<span class="tt">\\p{Assigned}</span> <span class="tt">\\p{Grapheme_Base}</span> 一类二进制属性未提供</li>
+<li><span class="tt">Common</span> / <span class="tt">Emoji</span> 属性为手工整理的近似区间，不是完整 UCD 数据</li>
+<li><span class="tt">\\K</span> 在后顾 / 前瞻断言内按 PCRE2 默认行为在编译期报错（PCRE2 需额外选项才允许）</li>
+<li>独占资源上限：单次尝试 1,000,000 步、整次调用 20,000,000 步、递归 1000 层、后顾窗口 32767 字节</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="unsupported"></a>
+未实现的构造</h1>
+<p>下列语法在编译期抛出 <span class="tt"><a class="el" href="structregex__exception.html" title="正则操作异常">regex_exception</a></span>，不会静默降级为其他语义：</p>
+<ul>
+<li>回溯控制动词 <span class="tt">(*COMMIT)</span></li>
+<li>callout <span class="tt">(?C...)</span></li>
+<li><span class="tt">(?[...])</span> 扩展字符类、<span class="tt">(??{ })</span> 运行时代码块、<span class="tt">\\b{wb}</span> 等词界变体</li>
+<li>Unicode 块名 <span class="tt">\\p{InGreek}</span> / <span class="tt">\\p{blk=...}</span>、多字符排序元素 <span class="tt">[[.ch.]]</span></li>
+<li>长度无界的后顾断言</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="limits"></a>
+运行期约束</h1>
+<ul>
+<li>单次匹配尝试的回溯上限 1,000,000 步、整次调用的总上限 20,000,000 步、递归深度上限 1000 层，超出时抛出 <span class="tt"><a class="el" href="structregex__exception.html" title="正则操作异常">regex_exception</a></span></li>
+<li>编译期自动占有化：贪婪量词后接的字符集与量词原子不相交时，转换为原子量词</li>
+<li>无法占有化的嵌套量词会触发指数级回溯，优先使用锚点与具体字符类缩窄起点，或改写为等价的无嵌套形式，可用 <a class="el" href="classneforce_1_1regex.html#a25314fbcc78a6e55d1787734e5265867" title="获取模式的结构分析结果">regex::analysis()</a> 在注册期识别这类模式</li>
+<li>后顾断言的匹配窗口上限 32767 字节</li>
+<li>位置与长度以 UTF-8 **字节**为单位，不是码位索引 </li>
+</ul>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">枚举类型说明</h2>
+<a id="ga388ff6dfcf432f462ad470b1ce7b87fb" name="ga388ff6dfcf432f462ad470b1ce7b87fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga388ff6dfcf432f462ad470b1ce7b87fb">&#9670;&#160;</a></span>regex_option</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga388ff6dfcf432f462ad470b1ce7b87fb">neforce::regex_option</a> : <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>正则表达式选项枚举 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fba334c4a4c42fdb79d7ebc3e73b517e6f8" name="gga388ff6dfcf432f462ad470b1ce7b87fba334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>无选项 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fbaa1f0997c28472b54a4ec0ce897f99b91" name="gga388ff6dfcf432f462ad470b1ce7b87fbaa1f0997c28472b54a4ec0ce897f99b91"></a>allow_empty_class&#160;</td><td class="fielddoc"><p>允许空字符类 []，空类不匹配任何字符 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fba4f0946a8db2b772b65289d47fea96ff1" name="gga388ff6dfcf432f462ad470b1ce7b87fba4f0946a8db2b772b65289d47fea96ff1"></a>alt_bsux&#160;</td><td class="fielddoc"><p>允许 \uHHHH 形式的 Unicode 转义（ECMAScript 风格） </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fba3ac668fa7e05d62e3a98a8322b58c9d5" name="gga388ff6dfcf432f462ad470b1ce7b87fba3ac668fa7e05d62e3a98a8322b58c9d5"></a>caseless&#160;</td><td class="fielddoc"><p>大小写不敏感匹配 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fbaee5d8131b114b68f0a7aed7435b10b04" name="gga388ff6dfcf432f462ad470b1ce7b87fbaee5d8131b114b68f0a7aed7435b10b04"></a>dollar_endonly&#160;</td><td class="fielddoc"><p>$ 仅匹配字符串末尾，不匹配末尾换行符之前 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fba0fdce9eea3ed7233d20492751a845c01" name="gga388ff6dfcf432f462ad470b1ce7b87fba0fdce9eea3ed7233d20492751a845c01"></a>dotall&#160;</td><td class="fielddoc"><p>点号 . 匹配任意字符，包括换行符 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fba374feb0bd9c3a1ca61a529ccc4f60c6a" name="gga388ff6dfcf432f462ad470b1ce7b87fba374feb0bd9c3a1ca61a529ccc4f60c6a"></a>dupnames&#160;</td><td class="fielddoc"><p>允许重复的命名捕获组 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fbad3e78e3d3b68cb0fbd9f66dcaef93cea" name="gga388ff6dfcf432f462ad470b1ce7b87fbad3e78e3d3b68cb0fbd9f66dcaef93cea"></a>extended&#160;</td><td class="fielddoc"><p>扩展模式，忽略空白与 # 注释 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fbaa8e2dffd07575e297f7b58007779562b" name="gga388ff6dfcf432f462ad470b1ce7b87fbaa8e2dffd07575e297f7b58007779562b"></a>firstline&#160;</td><td class="fielddoc"><p>仅在第一行内进行匹配 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fba49c11091c2c95b0e074287da6733d573" name="gga388ff6dfcf432f462ad470b1ce7b87fba49c11091c2c95b0e074287da6733d573"></a>match_unset_backref&#160;</td><td class="fielddoc"><p>反向引用指向未参与匹配的组时按空串处理 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fbadfbce84c747c2c9d2627445fa0d8fa3b" name="gga388ff6dfcf432f462ad470b1ce7b87fbadfbce84c747c2c9d2627445fa0d8fa3b"></a>multiline&#160;</td><td class="fielddoc"><p>多行模式，^ 和 $ 匹配行首行尾 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fba47a62436a8fbcac731d1c2760ab2e901" name="gga388ff6dfcf432f462ad470b1ce7b87fba47a62436a8fbcac731d1c2760ab2e901"></a>no_auto_capture&#160;</td><td class="fielddoc"><p>禁止自动捕获组，() 不作为捕获组 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fbaaffcd816bb3a272336e4409414ff10fb" name="gga388ff6dfcf432f462ad470b1ce7b87fbaaffcd816bb3a272336e4409414ff10fb"></a>ucp&#160;</td><td class="fielddoc"><p>启用 Unicode 属性语义（\d \w \s 与大小写折叠） </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fbac908dbd0e6c4c5e0bddebb4f364146a6" name="gga388ff6dfcf432f462ad470b1ce7b87fbac908dbd0e6c4c5e0bddebb4f364146a6"></a>ungreedy&#160;</td><td class="fielddoc"><p>量词默认非贪婪模式 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fbaa7f38035beaefe30a11d6f601051230f" name="gga388ff6dfcf432f462ad470b1ce7b87fbaa7f38035beaefe30a11d6f601051230f"></a>utf&#160;</td><td class="fielddoc"><p>启用 UTF-8 模式，按码位匹配 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fba1f12bdbfbcf1d661870854775fa0f3cd" name="gga388ff6dfcf432f462ad470b1ce7b87fba1f12bdbfbcf1d661870854775fa0f3cd"></a>alt_circumflex&#160;</td><td class="fielddoc"><p>多行模式下 ^ 仅匹配字符串开头 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fbaf0d674f1e0ed4292267f149c5983db02" name="gga388ff6dfcf432f462ad470b1ce7b87fbaf0d674f1e0ed4292267f149c5983db02"></a>literal&#160;</td><td class="fielddoc"><p>将整个模式视为字面量字符串 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fba234844da087c7a401b93bdf3af6c983b" name="gga388ff6dfcf432f462ad470b1ce7b87fba234844da087c7a401b93bdf3af6c983b"></a>ecmascript&#160;</td><td class="fielddoc"><p>ECMAScript 语义：<span class="tt">.</span> 排除 CR/LF/LS/PS，<span class="tt">\\s</span> 用 ES 空白集，<span class="tt">\\d</span> <span class="tt">\\w</span> 保持 ASCII，<span class="tt">\\v</span> 为单个 VT，<span class="tt">[^]</span> / <span class="tt">[]</span> 与 <span class="tt">\\u{...}</span> 合法 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga388ff6dfcf432f462ad470b1ce7b87fba4ff0f72f750722cfa7798fbaf120efc3" name="gga388ff6dfcf432f462ad470b1ce7b87fba4ff0f72f750722cfa7798fbaf120efc3"></a>posix_extended&#160;</td><td class="fielddoc"><p>POSIX ERE 语义：反斜杠加普通字符按字面量处理，<span class="tt">.</span> 匹配任意字符，<span class="tt">$</span> 仅匹配串尾 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00461">461</a> 行定义.</p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
@@ -122,7 +348,7 @@ $(function(){initNavTree('group___regex.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

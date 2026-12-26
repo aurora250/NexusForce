@@ -1,0 +1,359 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http3__transport" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>neforce::http::http3_transport</compoundname>
+    <derivedcompoundref refid="classneforce_1_1http_1_1quic__udp__transport" prot="public" virt="non-virtual">neforce::http::quic_udp_transport</derivedcompoundref>
+    <includes refid="http3__transport_8hpp" local="no">http3_transport.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1http_1_1http3__transport_1a1858204f6e60e04fc0ffaf1303086795" prot="public" static="no">
+        <type>function&lt; void(<ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref>, <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref>)&gt;</type>
+        <definition>using neforce::http::http3_transport::stream_error_handler = function&lt;void(uint64_t, uint64_t)&gt;</definition>
+        <argsstring></argsstring>
+        <name>stream_error_handler</name>
+        <qualifiedname>neforce::http::http3_transport::stream_error_handler</qualifiedname>
+        <briefdescription>
+<para>收到对端流重置或停止发送的通知 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="40" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1http_1_1http3__transport_1a7700e10ece60290722aa21e1248bec3c" prot="public" static="no">
+        <type>function&lt; void(<ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> stream_id, bool unidirectional, const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *<ref refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" kindref="member">data</ref>, size_t len, bool fin)&gt;</type>
+        <definition>using neforce::http::http3_transport::receive_handler = 
+function&lt;void(uint64_t stream_id, bool unidirectional, const byte_t* data, size_t len, bool fin)&gt;</definition>
+        <argsstring></argsstring>
+        <name>receive_handler</name>
+        <qualifiedname>neforce::http::http3_transport::receive_handler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="67" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" bodystart="67" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__transport_1a27de7d010ca670468ee429dbddc221b7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void neforce::http::http3_transport::set_manual_receive_credit</definition>
+        <argsstring>(bool)</argsstring>
+        <name>set_manual_receive_credit</name>
+        <qualifiedname>neforce::http::http3_transport::set_manual_receive_credit</qualifiedname>
+        <reimplementedby refid="classneforce_1_1http_1_1quic__udp__transport_1a548154c7921359747f78eb07c78d4b54">set_manual_receive_credit</reimplementedby>
+        <param>
+          <type>bool</type>
+        </param>
+        <briefdescription>
+<para>启用手工接收流控 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="45" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" bodystart="45" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__transport_1a9c71dfbb77ff3e4be22a4462f38f2f66" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void neforce::http::http3_transport::consume_stream_data</definition>
+        <argsstring>(uint64_t, size_t)</argsstring>
+        <name>consume_stream_data</name>
+        <qualifiedname>neforce::http::http3_transport::consume_stream_data</qualifiedname>
+        <reimplementedby refid="classneforce_1_1http_1_1quic__udp__transport_1a34f3820329e0b88401d2106ea1d6f6c3">consume_stream_data</reimplementedby>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        </param>
+        <param>
+          <type>size_t</type>
+        </param>
+        <briefdescription>
+<para>归还该流上已消费的字节额度 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="50" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" bodystart="50" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__transport_1aa86c50a23f25719556de18dd66fcb826" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void neforce::http::http3_transport::cancel_stream</definition>
+        <argsstring>(uint64_t, http3_error)</argsstring>
+        <name>cancel_stream</name>
+        <qualifiedname>neforce::http::http3_transport::cancel_stream</qualifiedname>
+        <reimplementedby refid="classneforce_1_1http_1_1quic__udp__transport_1aa074353f2af29b36957b0c73525cea2a">cancel_stream</reimplementedby>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p3_1ga60970e0db5a69fc0d5bb0bcb7d48054e" kindref="member">http3_error</ref></type>
+        </param>
+        <briefdescription>
+<para>取消指定请求流 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="55" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" bodystart="55" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__transport_1a4352b73b23a1fc246b6865582fb439ca" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void neforce::http::http3_transport::close_connection</definition>
+        <argsstring>(http3_error)</argsstring>
+        <name>close_connection</name>
+        <qualifiedname>neforce::http::http3_transport::close_connection</qualifiedname>
+        <reimplementedby refid="classneforce_1_1http_1_1quic__udp__transport_1ae7f7a409aae693071089e93df699cd9d">close_connection</reimplementedby>
+        <param>
+          <type><ref refid="group___h_t_t_p3_1ga60970e0db5a69fc0d5bb0bcb7d48054e" kindref="member">http3_error</ref></type>
+        </param>
+        <briefdescription>
+<para>以应用协议错误关闭连接 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="60" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" bodystart="60" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__transport_1ae153a56220ce6eea6c4e42dab3c288f6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void neforce::http::http3_transport::set_stream_error_handler</definition>
+        <argsstring>(stream_error_handler)</argsstring>
+        <name>set_stream_error_handler</name>
+        <qualifiedname>neforce::http::http3_transport::set_stream_error_handler</qualifiedname>
+        <reimplementedby refid="classneforce_1_1http_1_1quic__udp__transport_1a09064277478249cb1e48f6318047dff4">set_stream_error_handler</reimplementedby>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http3__transport_1a1858204f6e60e04fc0ffaf1303086795" kindref="member">stream_error_handler</ref></type>
+        </param>
+        <briefdescription>
+<para>设置对端流错误回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="65" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" bodystart="65" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__transport_1a07e1cf577e13368e532feb2b00b7eb41" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual neforce::http::http3_transport::~http3_transport</definition>
+        <argsstring>()=default</argsstring>
+        <name>~http3_transport</name>
+        <qualifiedname>neforce::http::http3_transport::~http3_transport</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="70" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__transport_1a750e5bb0417a4a00ebf0c03aaa80c797" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool neforce::http::http3_transport::connected</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>connected</name>
+        <qualifiedname>neforce::http::http3_transport::connected</qualifiedname>
+        <reimplementedby refid="classneforce_1_1http_1_1quic__udp__transport_1a3e93f4ef6f6b838b76346fda6a60dcb1">connected</reimplementedby>
+        <briefdescription>
+<para>查询传输是否仍可处理流数据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>传输未关闭或失败时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="76" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" bodystart="76" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__transport_1a41c1693f2a6f7ecae4fdf0d76b8e16dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void neforce::http::http3_transport::set_receive_handler</definition>
+        <argsstring>(receive_handler handler)=0</argsstring>
+        <name>set_receive_handler</name>
+        <qualifiedname>neforce::http::http3_transport::set_receive_handler</qualifiedname>
+        <reimplementedby refid="classneforce_1_1http_1_1quic__udp__transport_1a4b650cd28581404b8849d1e845093132">set_receive_handler</reimplementedby>
+        <param>
+          <type>receive_handler</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>设置接收回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>收到流数据时调用</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+清除回调时等待正在执行的回调退出，回调内不得再次设置或清除。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="84" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__transport_1a9d46b11690b49975514790b5eb307d0d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>virtual uint64_t neforce::http::http3_transport::open_bidirectional</definition>
+        <argsstring>()=0</argsstring>
+        <name>open_bidirectional</name>
+        <qualifiedname>neforce::http::http3_transport::open_bidirectional</qualifiedname>
+        <reimplementedby refid="classneforce_1_1http_1_1quic__udp__transport_1a67f8affef4eb90e32bb9890caf35e5ce">open_bidirectional</reimplementedby>
+        <briefdescription>
+<para>打开双向流 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>流 ID </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="90" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__transport_1a46ac88a08f65579af63b97346f6c2172" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>virtual uint64_t neforce::http::http3_transport::open_unidirectional</definition>
+        <argsstring>()=0</argsstring>
+        <name>open_unidirectional</name>
+        <qualifiedname>neforce::http::http3_transport::open_unidirectional</qualifiedname>
+        <reimplementedby refid="classneforce_1_1http_1_1quic__udp__transport_1afce79e71229be54b068a9dfee727607d">open_unidirectional</reimplementedby>
+        <briefdescription>
+<para>打开单向流 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>流 ID </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="96" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__transport_1ab6b52ba8b75ea630ce9ba517991b4d48" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="group___h_t_t_p3_1ga6e1c4e443d1e14de20c111ec1cc3030e" kindref="member">http3_send_result</ref></type>
+        <definition>virtual http3_send_result neforce::http::http3_transport::send_stream</definition>
+        <argsstring>(uint64_t stream_id, bool unidirectional, const byte_t *data, size_t len, bool fin)=0</argsstring>
+        <name>send_stream</name>
+        <qualifiedname>neforce::http::http3_transport::send_stream</qualifiedname>
+        <reimplementedby refid="classneforce_1_1http_1_1quic__udp__transport_1a8609f19a9dce67220ae2d1d59021da2d">send_stream</reimplementedby>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>unidirectional</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>fin</declname>
+        </param>
+        <briefdescription>
+<para>发送流数据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流 ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>unidirectional</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否为单向流 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据，可为空 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fin</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否结束发送方向 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>写入是否被完整接收，或被拒绝的原因 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="107" column="31"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>HTTP/3 的 QUIC 流传输抽象 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>每个端点维护自己的双向/单向流编号空间。 </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>neforce::http::http3_transport</label>
+        <link refid="classneforce_1_1http_1_1http3__transport"/>
+      </node>
+      <node id="2">
+        <label>neforce::http::quic_udp_transport</label>
+        <link refid="classneforce_1_1http_1_1quic__udp__transport"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="35" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" bodystart="35" bodyend="109"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http3__transport_1aa86c50a23f25719556de18dd66fcb826" prot="public" virt="virtual"><scope>neforce::http::http3_transport</scope><name>cancel_stream</name></member>
+      <member refid="classneforce_1_1http_1_1http3__transport_1a4352b73b23a1fc246b6865582fb439ca" prot="public" virt="virtual"><scope>neforce::http::http3_transport</scope><name>close_connection</name></member>
+      <member refid="classneforce_1_1http_1_1http3__transport_1a750e5bb0417a4a00ebf0c03aaa80c797" prot="public" virt="virtual"><scope>neforce::http::http3_transport</scope><name>connected</name></member>
+      <member refid="classneforce_1_1http_1_1http3__transport_1a9c71dfbb77ff3e4be22a4462f38f2f66" prot="public" virt="virtual"><scope>neforce::http::http3_transport</scope><name>consume_stream_data</name></member>
+      <member refid="classneforce_1_1http_1_1http3__transport_1a9d46b11690b49975514790b5eb307d0d" prot="public" virt="pure-virtual"><scope>neforce::http::http3_transport</scope><name>open_bidirectional</name></member>
+      <member refid="classneforce_1_1http_1_1http3__transport_1a46ac88a08f65579af63b97346f6c2172" prot="public" virt="pure-virtual"><scope>neforce::http::http3_transport</scope><name>open_unidirectional</name></member>
+      <member refid="classneforce_1_1http_1_1http3__transport_1a7700e10ece60290722aa21e1248bec3c" prot="public" virt="non-virtual"><scope>neforce::http::http3_transport</scope><name>receive_handler</name></member>
+      <member refid="classneforce_1_1http_1_1http3__transport_1ab6b52ba8b75ea630ce9ba517991b4d48" prot="public" virt="pure-virtual"><scope>neforce::http::http3_transport</scope><name>send_stream</name></member>
+      <member refid="classneforce_1_1http_1_1http3__transport_1a27de7d010ca670468ee429dbddc221b7" prot="public" virt="virtual"><scope>neforce::http::http3_transport</scope><name>set_manual_receive_credit</name></member>
+      <member refid="classneforce_1_1http_1_1http3__transport_1a41c1693f2a6f7ecae4fdf0d76b8e16dd" prot="public" virt="pure-virtual"><scope>neforce::http::http3_transport</scope><name>set_receive_handler</name></member>
+      <member refid="classneforce_1_1http_1_1http3__transport_1ae153a56220ce6eea6c4e42dab3c288f6" prot="public" virt="virtual"><scope>neforce::http::http3_transport</scope><name>set_stream_error_handler</name></member>
+      <member refid="classneforce_1_1http_1_1http3__transport_1a1858204f6e60e04fc0ffaf1303086795" prot="public" virt="non-virtual"><scope>neforce::http::http3_transport</scope><name>stream_error_handler</name></member>
+      <member refid="classneforce_1_1http_1_1http3__transport_1a07e1cf577e13368e532feb2b00b7eb41" prot="public" virt="virtual"><scope>neforce::http::http3_transport</scope><name>~http3_transport</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

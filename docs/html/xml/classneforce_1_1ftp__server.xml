@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ftp__server" kind="class" language="C++" prot="public">
     <compoundname>neforce::ftp_server</compoundname>
+    <includes refid="ftp__server_8hpp" local="no">ftp_server.hpp</includes>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classneforce_1_1ftp__server_1a9a43f482dedcbdd09411dcbe75dec494" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1tcp__acceptor" kindref="compound">tcp_acceptor</ref></type>
@@ -17,12 +18,68 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="29" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" bodystart="29" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ftp__server_1ad96afccb9e7be5a3da7986b16964657a" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1ftp__session_1_1config" kindref="compound">ftp_session::config</ref></type>
+        <definition>ftp_session::config neforce::ftp_server::session_config_</definition>
+        <argsstring></argsstring>
+        <name>session_config_</name>
+        <qualifiedname>neforce::ftp_server::session_config_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="30" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" bodystart="30" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ftp__server_1af40363ee12feb74e57d5abdfdb2136d1" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1ftp__session_1a7b0e00a857905ac7f681fb0dd54a6d00" kindref="member">ftp_session::authenticator_handler</ref></type>
+        <definition>ftp_session::authenticator_handler neforce::ftp_server::authenticator_</definition>
+        <argsstring></argsstring>
+        <name>authenticator_</name>
+        <qualifiedname>neforce::ftp_server::authenticator_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="31" column="40" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ftp__server_1a5cc1fdc038e9c3d807ccf1ac2d6a871e" prot="private" static="no" mutable="no">
+        <type>const <ref refid="classneforce_1_1ssl__context" kindref="compound">ssl_context</ref> *</type>
+        <definition>const ssl_context* neforce::ftp_server::tls_ctx_</definition>
+        <argsstring></argsstring>
+        <name>tls_ctx_</name>
+        <qualifiedname>neforce::ftp_server::tls_ctx_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="32" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" bodystart="32" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ftp__server_1abeec41e5022c9a7319a50a791ad0ab99" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::ftp_server::implicit_tls_</definition>
+        <argsstring></argsstring>
+        <name>implicit_tls_</name>
+        <qualifiedname>neforce::ftp_server::implicit_tls_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="33" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" bodystart="33" bodyend="33"/>
+      </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1ftp__server_1ad048e5938e0e12c69251b66d3c269f99" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1a7de9797364e78e0e88582da99859f096" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::ftp_server::ftp_server</definition>
-        <argsstring>()=default</argsstring>
+        <argsstring>()</argsstring>
         <name>ftp_server</name>
         <qualifiedname>neforce::ftp_server::ftp_server</qualifiedname>
         <briefdescription>
@@ -31,7 +88,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="32" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="36" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ftp__server_1a61e9a01abe8c378faee48a66db833864" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -48,7 +105,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="34" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="38" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ftp__server_1a8becf6e83a2c3424a3aa05b951ebf7b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>ftp_server &amp;</type>
@@ -65,12 +122,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="35" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="39" column="16"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ftp__server_1a3f5c7ec6095479ea18e5d8ed4f15bab7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1a57fa01c1ae63f581dd7b7537cc9a0bf2" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::ftp_server::ftp_server</definition>
-        <argsstring>(ftp_server &amp;&amp;)=default</argsstring>
+        <argsstring>(ftp_server &amp;&amp;) noexcept</argsstring>
         <name>ftp_server</name>
         <qualifiedname>neforce::ftp_server::ftp_server</qualifiedname>
         <param>
@@ -82,12 +139,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="37" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="41" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ftp__server_1a23e41da7609d43e84dff5ac3f14a05d1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1a5cd6e1b6a6ec80dd8651165337c3cfdb" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>ftp_server &amp;</type>
         <definition>ftp_server &amp; neforce::ftp_server::operator=</definition>
-        <argsstring>(ftp_server &amp;&amp;)=default</argsstring>
+        <argsstring>(ftp_server &amp;&amp;) noexcept</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::ftp_server::operator=</qualifiedname>
         <param>
@@ -99,12 +156,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="38" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="42" column="16"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ftp__server_1a108b326718450d260fa98ecfcd83ec1a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1a02cd2e6b51553107c3e3d0dd38e51adb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::ftp_server::~ftp_server</definition>
-        <argsstring>()=default</argsstring>
+        <argsstring>()</argsstring>
         <name>~ftp_server</name>
         <qualifiedname>neforce::ftp_server::~ftp_server</qualifiedname>
         <briefdescription>
@@ -113,12 +170,130 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="40" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="44" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ftp__server_1a411fc3701fd231436ab16ebce8a087a1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1a46e140d5324f28e7b7a49c6c519ea885" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ftp_server::set_session_config</definition>
+        <argsstring>(ftp_session::config cfg)</argsstring>
+        <name>set_session_config</name>
+        <qualifiedname>neforce::ftp_server::set_session_config</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1ftp__session_1_1config" kindref="compound">ftp_session::config</ref></type>
+          <declname>cfg</declname>
+        </param>
+        <briefdescription>
+<para>设置新会话的默认配置 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cfg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>会话配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="50" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1ad517adf957d88bdd8097ba3e67ffead7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ftp_server::set_authenticator</definition>
+        <argsstring>(ftp_session::authenticator_handler auth)</argsstring>
+        <name>set_authenticator</name>
+        <qualifiedname>neforce::ftp_server::set_authenticator</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1ftp__session_1a7b0e00a857905ac7f681fb0dd54a6d00" kindref="member">ftp_session::authenticator_handler</ref></type>
+          <declname>auth</declname>
+        </param>
+        <briefdescription>
+<para>设置新会话使用的认证回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>auth</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>认证回调；为空时仅允许匿名登录 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="56" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1ab453e750a171c71ad91a99e0c8113288" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ftp_server::set_tls_context</definition>
+        <argsstring>(const ssl_context &amp;ctx) noexcept</argsstring>
+        <name>set_tls_context</name>
+        <qualifiedname>neforce::ftp_server::set_tls_context</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1ssl__context" kindref="compound">ssl_context</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+<para>设置新会话使用的 TLS 上下文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ctx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>TLS 上下文 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>上下文生命周期必须覆盖服务器与新会话 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="63" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1ac629ac4ce39c52d405281841d0b5e6ee" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ftp_server::set_implicit_tls</definition>
+        <argsstring>(bool enable) noexcept</argsstring>
+        <name>set_implicit_tls</name>
+        <qualifiedname>neforce::ftp_server::set_implicit_tls</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>enable</declname>
+        </param>
+        <briefdescription>
+<para>是否在 accept 后立即执行 TLS 握手 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>enable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>true 表示隐式 TLS </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="69" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1a0ab6781105d2d3f3a31842e317382f03" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::ftp_server::listen</definition>
-        <argsstring>(const ip_address &amp;endpoint, int backlog=SOMAXCONN)</argsstring>
+        <argsstring>(const ip_address &amp;endpoint, int backlog=socket_base::max_backlog)</argsstring>
         <name>listen</name>
         <qualifiedname>neforce::ftp_server::listen</qualifiedname>
         <param>
@@ -128,106 +303,249 @@
         <param>
           <type>int</type>
           <declname>backlog</declname>
-          <defval>SOMAXCONN</defval>
+          <defval><ref refid="classneforce_1_1socket__base_1aac239511f1efda7c70753fa254b391ea" kindref="member">socket_base::max_backlog</ref></defval>
         </param>
         <briefdescription>
+<para>开始监听 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>endpoint</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本地端点 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>backlog</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>连接队列长度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>绑定或监听失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="42" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" bodystart="42" bodyend="42"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="77" column="10"/>
+        <references refid="classneforce_1_1socket__base_1aac239511f1efda7c70753fa254b391ea" compoundref="socket__base_8hpp" startline="108">neforce::socket_base::max_backlog</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ftp__server_1afd48463108623d2a44ef09058b070f23" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>ftp_session</type>
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1afd48463108623d2a44ef09058b070f23" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ftp__session" kindref="compound">ftp_session</ref></type>
         <definition>ftp_session neforce::ftp_server::accept</definition>
         <argsstring>()</argsstring>
         <name>accept</name>
         <qualifiedname>neforce::ftp_server::accept</qualifiedname>
         <briefdescription>
+<para>阻塞接受一个会话 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>新会话 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>接受失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="44" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" bodystart="44" bodyend="44"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="84" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ftp__server_1a61885177fe55f0948fdf395b2a5656ad" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; ftp_session &gt;</type>
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1a61885177fe55f0948fdf395b2a5656ad" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1ftp__session" kindref="compound">ftp_session</ref> &gt;</type>
         <definition>optional&lt; ftp_session &gt; neforce::ftp_server::accept_nonblock</definition>
         <argsstring>()</argsstring>
         <name>accept_nonblock</name>
         <qualifiedname>neforce::ftp_server::accept_nonblock</qualifiedname>
         <briefdescription>
+<para>非阻塞接受一个会话 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>有新连接返回会话，否则返回空 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>接受失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="46" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" bodystart="46" bodyend="52"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="91" column="15"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ftp__server_1a2e551c55236f943e576aca875a43600e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1ae300d2a478dd790e842431f3bace2d5b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; <ref refid="classneforce_1_1ftp__session" kindref="compound">ftp_session</ref> &gt; &gt;</type>
+        <definition>task&lt; result&lt; ftp_session &gt; &gt; neforce::ftp_server::async_accept</definition>
+        <argsstring>(cancellation_slot slot={})</argsstring>
+        <name>async_accept</name>
+        <qualifiedname>neforce::ftp_server::async_accept</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>异步接受一个会话 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回会话，失败返回错误码 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="99" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1aa437ceefb34f940d5393f72365f9103f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ftp_server::set_nonblocking</definition>
+        <argsstring>(bool enable) noexcept</argsstring>
+        <name>set_nonblocking</name>
+        <qualifiedname>neforce::ftp_server::set_nonblocking</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>enable</declname>
+        </param>
+        <briefdescription>
+<para>设置 acceptor 非阻塞模式 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>enable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>true 表示非阻塞 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>设置成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="107" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1a2e551c55236f943e576aca875a43600e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::ftp_server::is_listening</definition>
         <argsstring>() const noexcept</argsstring>
         <name>is_listening</name>
         <qualifiedname>neforce::ftp_server::is_listening</qualifiedname>
         <briefdescription>
+<para>是否正在监听 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>监听返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="54" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" bodystart="54" bodyend="54"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="113" column="11"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ftp__server_1aad06d9adc57ee1dd3851238746c64072" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1aad06d9adc57ee1dd3851238746c64072" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &gt;</type>
         <definition>optional&lt; ip_address &gt; neforce::ftp_server::local_endpoint</definition>
         <argsstring>() const</argsstring>
         <name>local_endpoint</name>
         <qualifiedname>neforce::ftp_server::local_endpoint</qualifiedname>
         <briefdescription>
+<para>本地监听端点 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>端点，未打开时返回空 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="56" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" bodystart="56" bodyend="56"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="119" column="15"/>
+        <references refid="classneforce_1_1ftp__server_1aad06d9adc57ee1dd3851238746c64072">local_endpoint</references>
+        <referencedby refid="classneforce_1_1ftp__server_1aad06d9adc57ee1dd3851238746c64072">local_endpoint</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ftp__server_1a78d3085cddd62fc3779740c2805f9636" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ftp__server_1a78d3085cddd62fc3779740c2805f9636" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::ftp_server::close</definition>
         <argsstring>() noexcept</argsstring>
         <name>close</name>
         <qualifiedname>neforce::ftp_server::close</qualifiedname>
         <briefdescription>
+<para>关闭监听 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="58" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" bodystart="58" bodyend="58"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="124" column="10"/>
+        <references refid="classneforce_1_1ftp__server_1a78d3085cddd62fc3779740c2805f9636">close</references>
+        <referencedby refid="classneforce_1_1ftp__server_1a78d3085cddd62fc3779740c2805f9636">close</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>FTP 服务端监听器 </para>
     </briefdescription>
     <detaileddescription>
+<para>本类负责把会话配置、认证回调与 TLS 上下文注入新会话。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="27" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" bodystart="27" bodyend="59"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" line="27" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_server.hpp" bodystart="27" bodyend="125"/>
     <listofallmembers>
       <member refid="classneforce_1_1ftp__server_1afd48463108623d2a44ef09058b070f23" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>accept</name></member>
       <member refid="classneforce_1_1ftp__server_1a61885177fe55f0948fdf395b2a5656ad" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>accept_nonblock</name></member>
       <member refid="classneforce_1_1ftp__server_1a9a43f482dedcbdd09411dcbe75dec494" prot="private" virt="non-virtual"><scope>neforce::ftp_server</scope><name>acceptor_</name></member>
+      <member refid="classneforce_1_1ftp__server_1ae300d2a478dd790e842431f3bace2d5b" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>async_accept</name></member>
+      <member refid="classneforce_1_1ftp__server_1af40363ee12feb74e57d5abdfdb2136d1" prot="private" virt="non-virtual"><scope>neforce::ftp_server</scope><name>authenticator_</name></member>
       <member refid="classneforce_1_1ftp__server_1a78d3085cddd62fc3779740c2805f9636" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>close</name></member>
-      <member refid="classneforce_1_1ftp__server_1ad048e5938e0e12c69251b66d3c269f99" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>ftp_server</name></member>
+      <member refid="classneforce_1_1ftp__server_1a7de9797364e78e0e88582da99859f096" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>ftp_server</name></member>
       <member refid="classneforce_1_1ftp__server_1a61e9a01abe8c378faee48a66db833864" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>ftp_server</name></member>
-      <member refid="classneforce_1_1ftp__server_1a3f5c7ec6095479ea18e5d8ed4f15bab7" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>ftp_server</name></member>
+      <member refid="classneforce_1_1ftp__server_1a57fa01c1ae63f581dd7b7537cc9a0bf2" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>ftp_server</name></member>
+      <member refid="classneforce_1_1ftp__server_1abeec41e5022c9a7319a50a791ad0ab99" prot="private" virt="non-virtual"><scope>neforce::ftp_server</scope><name>implicit_tls_</name></member>
       <member refid="classneforce_1_1ftp__server_1a2e551c55236f943e576aca875a43600e" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>is_listening</name></member>
-      <member refid="classneforce_1_1ftp__server_1a411fc3701fd231436ab16ebce8a087a1" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>listen</name></member>
+      <member refid="classneforce_1_1ftp__server_1a0ab6781105d2d3f3a31842e317382f03" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>listen</name></member>
       <member refid="classneforce_1_1ftp__server_1aad06d9adc57ee1dd3851238746c64072" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>local_endpoint</name></member>
       <member refid="classneforce_1_1ftp__server_1a8becf6e83a2c3424a3aa05b951ebf7b1" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>operator=</name></member>
-      <member refid="classneforce_1_1ftp__server_1a23e41da7609d43e84dff5ac3f14a05d1" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>operator=</name></member>
-      <member refid="classneforce_1_1ftp__server_1a108b326718450d260fa98ecfcd83ec1a" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>~ftp_server</name></member>
+      <member refid="classneforce_1_1ftp__server_1a5cd6e1b6a6ec80dd8651165337c3cfdb" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1ftp__server_1ad96afccb9e7be5a3da7986b16964657a" prot="private" virt="non-virtual"><scope>neforce::ftp_server</scope><name>session_config_</name></member>
+      <member refid="classneforce_1_1ftp__server_1ad517adf957d88bdd8097ba3e67ffead7" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>set_authenticator</name></member>
+      <member refid="classneforce_1_1ftp__server_1ac629ac4ce39c52d405281841d0b5e6ee" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>set_implicit_tls</name></member>
+      <member refid="classneforce_1_1ftp__server_1aa437ceefb34f940d5393f72365f9103f" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>set_nonblocking</name></member>
+      <member refid="classneforce_1_1ftp__server_1a46e140d5324f28e7b7a49c6c519ea885" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>set_session_config</name></member>
+      <member refid="classneforce_1_1ftp__server_1ab453e750a171c71ad91a99e0c8113288" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>set_tls_context</name></member>
+      <member refid="classneforce_1_1ftp__server_1a5cc1fdc038e9c3d807ccf1ac2d6a871e" prot="private" virt="non-virtual"><scope>neforce::ftp_server</scope><name>tls_ctx_</name></member>
+      <member refid="classneforce_1_1ftp__server_1a02cd2e6b51553107c3e3d0dd38e51adb" prot="public" virt="non-virtual"><scope>neforce::ftp_server</scope><name>~ftp_server</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

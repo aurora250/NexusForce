@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['颜色_0',['颜色',['../group___color.html',1,'']]]
+  ['选择运算仿函数_0',['选择运算仿函数',['../group___selection_functors.html',1,'']]]
 ];

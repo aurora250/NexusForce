@@ -1,0 +1,176 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: engine.hpp 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('engine_8hpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">engine.hpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>随机数引擎公共设施  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="msvc__intrinsic_8hpp_source.html">NeForce/core/config/msvc_intrinsic.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="numeric__traits_8hpp_source.html">NeForce/core/numeric/numeric_traits.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="type__traits_8hpp_source.html">NeForce/core/typeinfo/type_traits.hpp</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+engine.hpp 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="engine_8hpp__incl.svg" width="448" height="491"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="engine_8hpp_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Arandom_5Fengine_3C_20Derived_20_3E" id="r_neforce_3A_3Arandom_5Fengine_3C_20Derived_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1random__engine.html">neforce::random_engine&lt; Derived &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">随机数引擎公共基类  <a href="classneforce_1_1random__engine.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga1e5233a05d7780be1a4831bbaa5bab45" id="r_ga1e5233a05d7780be1a4831bbaa5bab45"><td class="memTemplParams" colspan="2">template&lt;typename Generator&gt; </td></tr>
+<tr class="memitem:ga1e5233a05d7780be1a4831bbaa5bab45 template"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___random_generators.html#ga1e5233a05d7780be1a4831bbaa5bab45">neforce::lemire_bounded</a> (Generator &amp;&amp;gen, const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> max) noexcept(noexcept(gen()))</td></tr>
+<tr class="memdesc:ga1e5233a05d7780be1a4831bbaa5bab45"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用 Lemire 算法将均匀 64 位随机数无偏映射到 [0, max)  <br /></td></tr>
+<tr class="memitem:gaae0fe3b7cfd676e8aa4a7b81a3b3b5af" id="r_gaae0fe3b7cfd676e8aa4a7b81a3b3b5af"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___random_generators.html#gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">neforce::random_seed</a> () noexcept</td></tr>
+<tr class="memdesc:gaae0fe3b7cfd676e8aa4a7b81a3b3b5af"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成默认随机种子  <br /></td></tr>
+<tr class="memitem:ga003ff55050b4dd3ed330ff799c968043" id="r_ga003ff55050b4dd3ed330ff799c968043"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___random_generators.html#ga003ff55050b4dd3ed330ff799c968043">neforce::splitmix64</a> (<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &amp;state) noexcept</td></tr>
+<tr class="memdesc:ga003ff55050b4dd3ed330ff799c968043"><td class="mdescLeft">&#160;</td><td class="mdescRight">SplitMix64 种子扩展  <br /></td></tr>
+<tr class="memitem:ga406d5d3b26a660ecb1147ef173537d68" id="r_ga406d5d3b26a660ecb1147ef173537d68"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="group___random_generators.html#ga406d5d3b26a660ecb1147ef173537d68">neforce::random_range_bits</a> (const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> min_value, const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> max_value, const size_t type_bits) noexcept</td></tr>
+<tr class="memdesc:ga406d5d3b26a660ecb1147ef173537d68"><td class="mdescLeft">&#160;</td><td class="mdescRight">根据均匀随机数范围计算均匀随机位数  <br /></td></tr>
+<tr class="memitem:ga8792ed7c3df7f3edabc6e488f402277b" id="r_ga8792ed7c3df7f3edabc6e488f402277b"><td class="memTemplParams" colspan="2">template&lt;typename Engine&gt; </td></tr>
+<tr class="memitem:ga8792ed7c3df7f3edabc6e488f402277b template"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="group___random_generators.html#ga8792ed7c3df7f3edabc6e488f402277b">neforce::engine_word_bits</a> () noexcept</td></tr>
+<tr class="memdesc:ga8792ed7c3df7f3edabc6e488f402277b"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取满足 UniformRandomBitGenerator 的引擎单次输出的均匀随机位数  <br /></td></tr>
+<tr class="memitem:gaebb4d096b4589e56eee6f2d237a569c0" id="r_gaebb4d096b4589e56eee6f2d237a569c0"><td class="memTemplParams" colspan="2">template&lt;typename Engine&gt; </td></tr>
+<tr class="memitem:gaebb4d096b4589e56eee6f2d237a569c0 template"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___random_generators.html#gaebb4d096b4589e56eee6f2d237a569c0">neforce::extract_bits</a> (<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &amp;buffer, size_t &amp;available, Engine &amp;engine, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gaebb4d096b4589e56eee6f2d237a569c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">从随机数引擎中提取指定位数的均匀随机位  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>随机数引擎公共设施 </p>
+<p>此文件提供了随机数引擎的公共基类、无偏区间映射、均匀位提取、默认种子生成与种子扩展等基础设施。 </p>
+
+<p class="definition">在文件 <a class="el" href="engine_8hpp_source.html">engine.hpp</a> 中定义.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>numeric</b></li><li class="navelem"><b>random</b></li><li class="navelem"><a href="engine_8hpp.html">engine.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

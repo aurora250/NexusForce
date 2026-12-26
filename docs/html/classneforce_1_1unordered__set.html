@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1unordered__set.html','','classneforce_1_1unordered__set-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1unordered__set.html','','classneforce_1_1unordered__set-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,43 +122,43 @@ $(function(){initNavTree('classneforce_1_1unordered__set.html','','classneforce_
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:a6278020c7466666d5d7effcc42397d4c" id="r_a6278020c7466666d5d7effcc42397d4c"><td class="memItemLeft"><a id="a6278020c7466666d5d7effcc42397d4c" name="a6278020c7466666d5d7effcc42397d4c"></a>
-using&#160;</td><td class="memItemRight"><b>key_type</b> = typename <a class="el" href="classneforce_1_1hashtable.html#a7a98dc10f90001eab1bdbdcccabaf3bc">base_type::key_type</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>key_type</b></td></tr>
 <tr class="memdesc:a6278020c7466666d5d7effcc42397d4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">键类型 <br /></td></tr>
 <tr class="memitem:ac5c2fbb2000912521f955fa682014e09" id="r_ac5c2fbb2000912521f955fa682014e09"><td class="memItemLeft"><a id="ac5c2fbb2000912521f955fa682014e09" name="ac5c2fbb2000912521f955fa682014e09"></a>
-using&#160;</td><td class="memItemRight"><b>value_type</b> = typename <a class="el" href="classneforce_1_1hashtable.html#a36229d31e40396ad7a453f2e7761d633">base_type::value_type</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>value_type</b></td></tr>
 <tr class="memdesc:ac5c2fbb2000912521f955fa682014e09"><td class="mdescLeft">&#160;</td><td class="mdescRight">值类型 <br /></td></tr>
 <tr class="memitem:a4377f9c3cd0bf5e3c5c9afaff94eb749" id="r_a4377f9c3cd0bf5e3c5c9afaff94eb749"><td class="memItemLeft"><a id="a4377f9c3cd0bf5e3c5c9afaff94eb749" name="a4377f9c3cd0bf5e3c5c9afaff94eb749"></a>
-using&#160;</td><td class="memItemRight"><b>hasher</b> = typename <a class="el" href="classneforce_1_1hashtable.html#ad157fb75879f334c6f51fee5c9024901">base_type::hasher</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>hasher</b></td></tr>
 <tr class="memdesc:a4377f9c3cd0bf5e3c5c9afaff94eb749"><td class="mdescLeft">&#160;</td><td class="mdescRight">哈希函数类型 <br /></td></tr>
 <tr class="memitem:a040dc5bc1d55f1175d340a3d6276a84a" id="r_a040dc5bc1d55f1175d340a3d6276a84a"><td class="memItemLeft"><a id="a040dc5bc1d55f1175d340a3d6276a84a" name="a040dc5bc1d55f1175d340a3d6276a84a"></a>
-using&#160;</td><td class="memItemRight"><b>key_equal</b> = typename <a class="el" href="classneforce_1_1hashtable.html#a244ed6e691bf1b1a789f4e695e1818bd">base_type::key_equal</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>key_equal</b></td></tr>
 <tr class="memdesc:a040dc5bc1d55f1175d340a3d6276a84a"><td class="mdescLeft">&#160;</td><td class="mdescRight">键相等比较函数类型 <br /></td></tr>
 <tr class="memitem:aacd5f86b90ac98eb0fc86863c82e4b35" id="r_aacd5f86b90ac98eb0fc86863c82e4b35"><td class="memItemLeft"><a id="aacd5f86b90ac98eb0fc86863c82e4b35" name="aacd5f86b90ac98eb0fc86863c82e4b35"></a>
-using&#160;</td><td class="memItemRight"><b>size_type</b> = typename <a class="el" href="classneforce_1_1hashtable.html#ad6a89b2717b7877f9160bd3b6f3d2043">base_type::size_type</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>size_type</b></td></tr>
 <tr class="memdesc:aacd5f86b90ac98eb0fc86863c82e4b35"><td class="mdescLeft">&#160;</td><td class="mdescRight">大小类型 <br /></td></tr>
 <tr class="memitem:aeaf079c1d43ccc6a9a1cf4a15a89e46b" id="r_aeaf079c1d43ccc6a9a1cf4a15a89e46b"><td class="memItemLeft"><a id="aeaf079c1d43ccc6a9a1cf4a15a89e46b" name="aeaf079c1d43ccc6a9a1cf4a15a89e46b"></a>
-using&#160;</td><td class="memItemRight"><b>difference_type</b> = typename <a class="el" href="classneforce_1_1hashtable.html#aa02fc78affd2f1bf107f8a8313943833">base_type::difference_type</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>difference_type</b></td></tr>
 <tr class="memdesc:aeaf079c1d43ccc6a9a1cf4a15a89e46b"><td class="mdescLeft">&#160;</td><td class="mdescRight">差值类型 <br /></td></tr>
 <tr class="memitem:aab097caa3d3b9b35cbe8442b3337c337" id="r_aab097caa3d3b9b35cbe8442b3337c337"><td class="memItemLeft"><a id="aab097caa3d3b9b35cbe8442b3337c337" name="aab097caa3d3b9b35cbe8442b3337c337"></a>
-using&#160;</td><td class="memItemRight"><b>pointer</b> = typename <a class="el" href="classneforce_1_1hashtable.html#abeb4688a4c54eda6fb4ce08c3d87bf26">base_type::const_pointer</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>pointer</b></td></tr>
 <tr class="memdesc:aab097caa3d3b9b35cbe8442b3337c337"><td class="mdescLeft">&#160;</td><td class="mdescRight">指针类型 <br /></td></tr>
 <tr class="memitem:a972201139f840cad08db64cc33bd5893" id="r_a972201139f840cad08db64cc33bd5893"><td class="memItemLeft"><a id="a972201139f840cad08db64cc33bd5893" name="a972201139f840cad08db64cc33bd5893"></a>
-using&#160;</td><td class="memItemRight"><b>const_pointer</b> = typename <a class="el" href="classneforce_1_1hashtable.html#abeb4688a4c54eda6fb4ce08c3d87bf26">base_type::const_pointer</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>const_pointer</b></td></tr>
 <tr class="memdesc:a972201139f840cad08db64cc33bd5893"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量指针类型 <br /></td></tr>
 <tr class="memitem:ad1b545797792d40ce031fff7c0c92bab" id="r_ad1b545797792d40ce031fff7c0c92bab"><td class="memItemLeft"><a id="ad1b545797792d40ce031fff7c0c92bab" name="ad1b545797792d40ce031fff7c0c92bab"></a>
-using&#160;</td><td class="memItemRight"><b>reference</b> = typename <a class="el" href="classneforce_1_1hashtable.html#a6688f3d749cf166d2ecb55924b091afa">base_type::const_reference</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>reference</b></td></tr>
 <tr class="memdesc:ad1b545797792d40ce031fff7c0c92bab"><td class="mdescLeft">&#160;</td><td class="mdescRight">引用类型 <br /></td></tr>
 <tr class="memitem:a7ecf46a45f2f1cb2b89390479185cfea" id="r_a7ecf46a45f2f1cb2b89390479185cfea"><td class="memItemLeft"><a id="a7ecf46a45f2f1cb2b89390479185cfea" name="a7ecf46a45f2f1cb2b89390479185cfea"></a>
-using&#160;</td><td class="memItemRight"><b>const_reference</b> = typename <a class="el" href="classneforce_1_1hashtable.html#a6688f3d749cf166d2ecb55924b091afa">base_type::const_reference</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>const_reference</b></td></tr>
 <tr class="memdesc:a7ecf46a45f2f1cb2b89390479185cfea"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量引用类型 <br /></td></tr>
 <tr class="memitem:a1c331b0374b3b05bfe57f4ad7dafbff3" id="r_a1c331b0374b3b05bfe57f4ad7dafbff3"><td class="memItemLeft"><a id="a1c331b0374b3b05bfe57f4ad7dafbff3" name="a1c331b0374b3b05bfe57f4ad7dafbff3"></a>
-using&#160;</td><td class="memItemRight"><b>iterator</b> = typename <a class="el" href="classneforce_1_1hashtable.html#aee447c96dc5ebe31fc8bfe15d62d43fb">base_type::iterator</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>iterator</b></td></tr>
 <tr class="memdesc:a1c331b0374b3b05bfe57f4ad7dafbff3"><td class="mdescLeft">&#160;</td><td class="mdescRight">迭代器类型 <br /></td></tr>
 <tr class="memitem:afd5ccf8c49f588f2f56cb0a37f37e8c6" id="r_afd5ccf8c49f588f2f56cb0a37f37e8c6"><td class="memItemLeft"><a id="afd5ccf8c49f588f2f56cb0a37f37e8c6" name="afd5ccf8c49f588f2f56cb0a37f37e8c6"></a>
-using&#160;</td><td class="memItemRight"><b>const_iterator</b> = typename <a class="el" href="classneforce_1_1hashtable.html#aa0a584c8b3f5f4e645cf841260d81005">base_type::const_iterator</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>const_iterator</b></td></tr>
 <tr class="memdesc:afd5ccf8c49f588f2f56cb0a37f37e8c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量迭代器类型 <br /></td></tr>
 <tr class="memitem:a5945fbfb3da6ec0e25c7ec59e8bc6a5a" id="r_a5945fbfb3da6ec0e25c7ec59e8bc6a5a"><td class="memItemLeft"><a id="a5945fbfb3da6ec0e25c7ec59e8bc6a5a" name="a5945fbfb3da6ec0e25c7ec59e8bc6a5a"></a>
-using&#160;</td><td class="memItemRight"><b>allocator_type</b> = typename <a class="el" href="classneforce_1_1hashtable.html#a74354ef6e9c5e0360d3aa5dabfdf978d">base_type::allocator_type</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>allocator_type</b></td></tr>
 <tr class="memdesc:a5945fbfb3da6ec0e25c7ec59e8bc6a5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">分配器类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -162,7 +183,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:ab665940bc9d3bb269431e862a46b5cf6 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab665940bc9d3bb269431e862a46b5cf6">unordered_set</a> (Iterator first, Iterator last)</td></tr>
 <tr class="memdesc:ab665940bc9d3bb269431e862a46b5cf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">范围构造函数  <br /></td></tr>
 <tr class="memitem:a07900b4fb4e270d62b9a2bedf6001a31" id="r_a07900b4fb4e270d62b9a2bedf6001a31"><td class="memTemplParams" colspan="2">template&lt;typename Iterator&gt; </td></tr>
-<tr class="memitem:a07900b4fb4e270d62b9a2bedf6001a31 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a07900b4fb4e270d62b9a2bedf6001a31">unordered_set</a> (Iterator first, Iterator <a class="el" href="classneforce_1_1list.html">list</a>, <a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a> n)</td></tr>
+<tr class="memitem:a07900b4fb4e270d62b9a2bedf6001a31 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a07900b4fb4e270d62b9a2bedf6001a31">unordered_set</a> (Iterator first, Iterator list, <a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a> n)</td></tr>
 <tr class="memdesc:a07900b4fb4e270d62b9a2bedf6001a31"><td class="mdescLeft">&#160;</td><td class="mdescRight">范围构造函数，指定初始桶数  <br /></td></tr>
 <tr class="memitem:a1c8d381a1459e6d5429e3ce2c18176a9" id="r_a1c8d381a1459e6d5429e3ce2c18176a9"><td class="memTemplParams" colspan="2">template&lt;typename Iterator&gt; </td></tr>
 <tr class="memitem:a1c8d381a1459e6d5429e3ce2c18176a9 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1c8d381a1459e6d5429e3ce2c18176a9">unordered_set</a> (Iterator first, Iterator last, <a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a> n, const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;hf)</td></tr>
@@ -178,6 +199,38 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a0ede913a9ccef4f94e5ac5c66a1ca953"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化列表构造函数，指定初始桶数和哈希函数  <br /></td></tr>
 <tr class="memitem:a6b3eae51e1c89fd0de6ea1b5acb04236" id="r_a6b3eae51e1c89fd0de6ea1b5acb04236"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6b3eae51e1c89fd0de6ea1b5acb04236">unordered_set</a> (std::initializer_list&lt; <a class="el" href="#ac5c2fbb2000912521f955fa682014e09">value_type</a> &gt; ilist, <a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a> n, const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;hf, const <a class="el" href="#a040dc5bc1d55f1175d340a3d6276a84a">key_equal</a> &amp;eql)</td></tr>
 <tr class="memdesc:a6b3eae51e1c89fd0de6ea1b5acb04236"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化列表构造函数，指定初始桶数、哈希函数和键相等比较函数  <br /></td></tr>
+<tr class="memitem:a9920eacda95afbab5b3caf9e4f3ce741" id="r_a9920eacda95afbab5b3caf9e4f3ce741"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9920eacda95afbab5b3caf9e4f3ce741">unordered_set</a> (const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a9920eacda95afbab5b3caf9e4f3ce741"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器构造空 <a class="el" href="classneforce_1_1unordered__set.html" title="无序集合容器">unordered_set</a>  <br /></td></tr>
+<tr class="memitem:ad40d8042a6d51ac908345341ff32ab80" id="r_ad40d8042a6d51ac908345341ff32ab80"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad40d8042a6d51ac908345341ff32ab80">unordered_set</a> (<a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a> n, const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:ad40d8042a6d51ac908345341ff32ab80"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器和初始桶数构造  <br /></td></tr>
+<tr class="memitem:a2555ba70e2976878d60597b2e8e3ccfd" id="r_a2555ba70e2976878d60597b2e8e3ccfd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2555ba70e2976878d60597b2e8e3ccfd">unordered_set</a> (<a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a> n, const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;hf, const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a2555ba70e2976878d60597b2e8e3ccfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器、初始桶数和哈希函数构造  <br /></td></tr>
+<tr class="memitem:a2c2a2cb56186103183a06979482ca71b" id="r_a2c2a2cb56186103183a06979482ca71b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2c2a2cb56186103183a06979482ca71b">unordered_set</a> (<a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a> n, const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;hf, const <a class="el" href="#a040dc5bc1d55f1175d340a3d6276a84a">key_equal</a> &amp;eql, const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a2c2a2cb56186103183a06979482ca71b"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器、初始桶数、哈希函数和键相等比较函数构造  <br /></td></tr>
+<tr class="memitem:a391f62df001f2db71d199f109fbfce08" id="r_a391f62df001f2db71d199f109fbfce08"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a391f62df001f2db71d199f109fbfce08">unordered_set</a> (const unordered_set &amp;other, const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a391f62df001f2db71d199f109fbfce08"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝构造并指定分配器  <br /></td></tr>
+<tr class="memitem:a41412213b2fcf03a324d97a2f6685b13" id="r_a41412213b2fcf03a324d97a2f6685b13"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a41412213b2fcf03a324d97a2f6685b13">unordered_set</a> (unordered_set &amp;&amp;other, const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a41412213b2fcf03a324d97a2f6685b13"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造并指定分配器  <br /></td></tr>
+<tr class="memitem:a6ccbaea524fd6ec7470efd9252ea9369" id="r_a6ccbaea524fd6ec7470efd9252ea9369"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:a6ccbaea524fd6ec7470efd9252ea9369 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6ccbaea524fd6ec7470efd9252ea9369">unordered_set</a> (Iterator first, Iterator last, const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a6ccbaea524fd6ec7470efd9252ea9369"><td class="mdescLeft">&#160;</td><td class="mdescRight">范围构造并指定分配器  <br /></td></tr>
+<tr class="memitem:a06d8948e291c0880641b35158e8d4f50" id="r_a06d8948e291c0880641b35158e8d4f50"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:a06d8948e291c0880641b35158e8d4f50 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a06d8948e291c0880641b35158e8d4f50">unordered_set</a> (Iterator first, Iterator last, <a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a> n, const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a06d8948e291c0880641b35158e8d4f50"><td class="mdescLeft">&#160;</td><td class="mdescRight">范围构造并指定分配器和初始桶数  <br /></td></tr>
+<tr class="memitem:ae7a9230cb4a53d62c182858db6610d79" id="r_ae7a9230cb4a53d62c182858db6610d79"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ae7a9230cb4a53d62c182858db6610d79 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae7a9230cb4a53d62c182858db6610d79">unordered_set</a> (Iterator first, Iterator last, <a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a> n, const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;hf, const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:ae7a9230cb4a53d62c182858db6610d79"><td class="mdescLeft">&#160;</td><td class="mdescRight">范围构造并指定分配器、初始桶数和哈希函数  <br /></td></tr>
+<tr class="memitem:a7388a54872647ffccbe5884987c3cb24" id="r_a7388a54872647ffccbe5884987c3cb24"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:a7388a54872647ffccbe5884987c3cb24 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7388a54872647ffccbe5884987c3cb24">unordered_set</a> (Iterator first, Iterator last, <a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a> n, const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;hf, const <a class="el" href="#a040dc5bc1d55f1175d340a3d6276a84a">key_equal</a> &amp;eql, const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a7388a54872647ffccbe5884987c3cb24"><td class="mdescLeft">&#160;</td><td class="mdescRight">范围构造并指定分配器、初始桶数、哈希函数和键相等比较函数  <br /></td></tr>
+<tr class="memitem:a76d5747ca359f90effb4f6a63eb3a7ac" id="r_a76d5747ca359f90effb4f6a63eb3a7ac"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a76d5747ca359f90effb4f6a63eb3a7ac">unordered_set</a> (std::initializer_list&lt; <a class="el" href="#ac5c2fbb2000912521f955fa682014e09">value_type</a> &gt; ilist, const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a76d5747ca359f90effb4f6a63eb3a7ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化列表构造并指定分配器  <br /></td></tr>
+<tr class="memitem:ac3a0ccbacfc31af8dc2139c795306f1d" id="r_ac3a0ccbacfc31af8dc2139c795306f1d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac3a0ccbacfc31af8dc2139c795306f1d">unordered_set</a> (std::initializer_list&lt; <a class="el" href="#ac5c2fbb2000912521f955fa682014e09">value_type</a> &gt; ilist, <a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a> n, const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:ac3a0ccbacfc31af8dc2139c795306f1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化列表构造并指定分配器和初始桶数  <br /></td></tr>
+<tr class="memitem:a0a9f5a42a5168bc96de30c68da0591a0" id="r_a0a9f5a42a5168bc96de30c68da0591a0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0a9f5a42a5168bc96de30c68da0591a0">unordered_set</a> (std::initializer_list&lt; <a class="el" href="#ac5c2fbb2000912521f955fa682014e09">value_type</a> &gt; ilist, <a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a> n, const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;hf, const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a0a9f5a42a5168bc96de30c68da0591a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化列表构造并指定分配器、初始桶数和哈希函数  <br /></td></tr>
+<tr class="memitem:abad8a9a48b2b09cb697b9f44f6ae3326" id="r_abad8a9a48b2b09cb697b9f44f6ae3326"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abad8a9a48b2b09cb697b9f44f6ae3326">unordered_set</a> (std::initializer_list&lt; <a class="el" href="#ac5c2fbb2000912521f955fa682014e09">value_type</a> &gt; ilist, <a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a> n, const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;hf, const <a class="el" href="#a040dc5bc1d55f1175d340a3d6276a84a">key_equal</a> &amp;eql, const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:abad8a9a48b2b09cb697b9f44f6ae3326"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化列表构造并指定分配器、初始桶数、哈希函数和键相等比较函数  <br /></td></tr>
 <tr class="memitem:aa8323f5519b2eb6d2c30773d42f425ac" id="r_aa8323f5519b2eb6d2c30773d42f425ac"><td class="memItemLeft"><a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa8323f5519b2eb6d2c30773d42f425ac">begin</a> () noexcept</td></tr>
 <tr class="memdesc:aa8323f5519b2eb6d2c30773d42f425ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取起始迭代器  <br /></td></tr>
 <tr class="memitem:a71c1911e12e92d21e31d633175707056" id="r_a71c1911e12e92d21e31d633175707056"><td class="memItemLeft"><a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a71c1911e12e92d21e31d633175707056">end</a> () noexcept</td></tr>
@@ -194,6 +247,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:aab5bb067fdef13aff4ded33504893b69"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取元素数量  <br /></td></tr>
 <tr class="memitem:a9e9ae1fe14c74e80b662bc68cdcc4d8d" id="r_a9e9ae1fe14c74e80b662bc68cdcc4d8d"><td class="memItemLeft"><a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9e9ae1fe14c74e80b662bc68cdcc4d8d">max_size</a> () const noexcept</td></tr>
 <tr class="memdesc:a9e9ae1fe14c74e80b662bc68cdcc4d8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最大可能大小  <br /></td></tr>
+<tr class="memitem:aaddf687ca864f50eff0853190fcd5e06" id="r_aaddf687ca864f50eff0853190fcd5e06"><td class="memItemLeft"><a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaddf687ca864f50eff0853190fcd5e06">get_allocator</a> () const noexcept</td></tr>
+<tr class="memdesc:aaddf687ca864f50eff0853190fcd5e06"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前分配器  <br /></td></tr>
 <tr class="memitem:a56410c58fe57fa66469e6ad306a63ddd" id="r_a56410c58fe57fa66469e6ad306a63ddd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a56410c58fe57fa66469e6ad306a63ddd">empty</a> () const noexcept</td></tr>
 <tr class="memdesc:a56410c58fe57fa66469e6ad306a63ddd"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否为空  <br /></td></tr>
 <tr class="memitem:a8f4e05758ffe9fa17a9aeaec9aa706ba" id="r_a8f4e05758ffe9fa17a9aeaec9aa706ba"><td class="memItemLeft"><a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8f4e05758ffe9fa17a9aeaec9aa706ba">count</a> (const <a class="el" href="#a6278020c7466666d5d7effcc42397d4c">key_type</a> &amp;key) const noexcept(noexcept(ht_.count(key)))</td></tr>
@@ -230,10 +285,14 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:aeadf95c91c84798d638669d093f50c4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">范围插入元素  <br /></td></tr>
 <tr class="memitem:a9faca385502f4ef02da63d86db80c434" id="r_a9faca385502f4ef02da63d86db80c434"><td class="memItemLeft"><a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9faca385502f4ef02da63d86db80c434">erase</a> (const <a class="el" href="#a6278020c7466666d5d7effcc42397d4c">key_type</a> &amp;key) noexcept</td></tr>
 <tr class="memdesc:a9faca385502f4ef02da63d86db80c434"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除所有具有指定键的元素  <br /></td></tr>
-<tr class="memitem:aa084db17500b5f2b301754c715b396d4" id="r_aa084db17500b5f2b301754c715b396d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa084db17500b5f2b301754c715b396d4">erase</a> (<a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a> position) noexcept</td></tr>
-<tr class="memdesc:aa084db17500b5f2b301754c715b396d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除指定位置的元素  <br /></td></tr>
-<tr class="memitem:a98a0478e52af698154575363a96ca3da" id="r_a98a0478e52af698154575363a96ca3da"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a98a0478e52af698154575363a96ca3da">erase</a> (<a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a> first, <a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a> last) noexcept</td></tr>
-<tr class="memdesc:a98a0478e52af698154575363a96ca3da"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除指定范围内的元素  <br /></td></tr>
+<tr class="memitem:a9aa6cf9f6f09e20d291927691868207f" id="r_a9aa6cf9f6f09e20d291927691868207f"><td class="memItemLeft"><a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9aa6cf9f6f09e20d291927691868207f">erase</a> (<a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a> position) noexcept(noexcept(ht_.erase(position)))</td></tr>
+<tr class="memdesc:a9aa6cf9f6f09e20d291927691868207f"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除指定位置的元素  <br /></td></tr>
+<tr class="memitem:abb7be3d22249c523de1b3952e99f67d8" id="r_abb7be3d22249c523de1b3952e99f67d8"><td class="memItemLeft"><a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#abb7be3d22249c523de1b3952e99f67d8">erase</a> (<a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a> first, <a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a> last) noexcept(noexcept(ht_.erase(first, last)))</td></tr>
+<tr class="memdesc:abb7be3d22249c523de1b3952e99f67d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除指定范围内的元素  <br /></td></tr>
+<tr class="memitem:a9a67abec833f3b964daf5b98af7eac75" id="r_a9a67abec833f3b964daf5b98af7eac75"><td class="memItemLeft"><a class="el" href="#afd5ccf8c49f588f2f56cb0a37f37e8c6">const_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9a67abec833f3b964daf5b98af7eac75">erase</a> (<a class="el" href="#afd5ccf8c49f588f2f56cb0a37f37e8c6">const_iterator</a> position) noexcept(noexcept(ht_.erase(position)))</td></tr>
+<tr class="memdesc:a9a67abec833f3b964daf5b98af7eac75"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除指定位置的常量元素  <br /></td></tr>
+<tr class="memitem:a81256f4be4b75292e47a1143ca87180c" id="r_a81256f4be4b75292e47a1143ca87180c"><td class="memItemLeft"><a class="el" href="#afd5ccf8c49f588f2f56cb0a37f37e8c6">const_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a81256f4be4b75292e47a1143ca87180c">erase</a> (<a class="el" href="#afd5ccf8c49f588f2f56cb0a37f37e8c6">const_iterator</a> first, <a class="el" href="#afd5ccf8c49f588f2f56cb0a37f37e8c6">const_iterator</a> last) noexcept(noexcept(ht_.erase(first, last)))</td></tr>
+<tr class="memdesc:a81256f4be4b75292e47a1143ca87180c"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除指定范围内的常量元素  <br /></td></tr>
 <tr class="memitem:addf1102d7366c485fb6d03edab108b4f" id="r_addf1102d7366c485fb6d03edab108b4f"><td class="memItemLeft"><a id="addf1102d7366c485fb6d03edab108b4f" name="addf1102d7366c485fb6d03edab108b4f"></a>
 void&#160;</td><td class="memItemRight"><b>clear</b> () noexcept</td></tr>
 <tr class="memdesc:addf1102d7366c485fb6d03edab108b4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空unordered_set <br /></td></tr>
@@ -269,7 +328,7 @@ class neforce::unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</div><p>�
 <p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00037">37</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="a6a91dcf06abc525cead4903ad35d7101" name="a6a91dcf06abc525cead4903ad35d7101"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6a91dcf06abc525cead4903ad35d7101">&#9670;&#160;</a></span>unordered_set() <span class="overload">[1/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a91dcf06abc525cead4903ad35d7101">&#9670;&#160;</a></span>unordered_set() <span class="overload">[1/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -298,12 +357,12 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 
 <p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00071">71</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="unordered__set_8hpp_source.html#l00450">equal_to()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00459">less_than()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00110">operator=()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00127">operator=()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00443">swap()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00102">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00190">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00198">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00207">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00217">unordered_set()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00119">unordered_set()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="unordered__set_8hpp_source.html#l00627">equal_to()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00636">less_than()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00110">operator=()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00127">operator=()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00620">swap()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00102">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00259">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00190">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00334">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00198">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00343">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00207">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00353">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00217">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00364">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00119">unordered_set()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00267">unordered_set()</a>.</p>
 
 </div>
 </div>
 <a id="a514a6e384df3ddc624c5eb56af2a88e6" name="a514a6e384df3ddc624c5eb56af2a88e6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a514a6e384df3ddc624c5eb56af2a88e6">&#9670;&#160;</a></span>unordered_set() <span class="overload">[2/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a514a6e384df3ddc624c5eb56af2a88e6">&#9670;&#160;</a></span>unordered_set() <span class="overload">[2/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -340,7 +399,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </div>
 </div>
 <a id="a16cf11530c289cf0ebb3062b72c84abb" name="a16cf11530c289cf0ebb3062b72c84abb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a16cf11530c289cf0ebb3062b72c84abb">&#9670;&#160;</a></span>unordered_set() <span class="overload">[3/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a16cf11530c289cf0ebb3062b72c84abb">&#9670;&#160;</a></span>unordered_set() <span class="overload">[3/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -382,7 +441,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </div>
 </div>
 <a id="aa8b4c0f2d53f0ac277d92197e31c7337" name="aa8b4c0f2d53f0ac277d92197e31c7337"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa8b4c0f2d53f0ac277d92197e31c7337">&#9670;&#160;</a></span>unordered_set() <span class="overload">[4/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8b4c0f2d53f0ac277d92197e31c7337">&#9670;&#160;</a></span>unordered_set() <span class="overload">[4/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -430,7 +489,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </div>
 </div>
 <a id="a48055f754e3f4315ea4166ca74aadfa4" name="a48055f754e3f4315ea4166ca74aadfa4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a48055f754e3f4315ea4166ca74aadfa4">&#9670;&#160;</a></span>unordered_set() <span class="overload">[5/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a48055f754e3f4315ea4166ca74aadfa4">&#9670;&#160;</a></span>unordered_set() <span class="overload">[5/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -469,7 +528,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </div>
 </div>
 <a id="a1c9cc714f5abdca0e2294d253d7e9fc4" name="a1c9cc714f5abdca0e2294d253d7e9fc4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1c9cc714f5abdca0e2294d253d7e9fc4">&#9670;&#160;</a></span>unordered_set() <span class="overload">[6/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c9cc714f5abdca0e2294d253d7e9fc4">&#9670;&#160;</a></span>unordered_set() <span class="overload">[6/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -503,12 +562,12 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 
 <p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00119">119</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l02862">neforce::is_nothrow_move_constructible_v</a>, <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l02862">neforce::is_nothrow_move_constructible_v</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
 
 </div>
 </div>
 <a id="ab665940bc9d3bb269431e862a46b5cf6" name="ab665940bc9d3bb269431e862a46b5cf6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab665940bc9d3bb269431e862a46b5cf6">&#9670;&#160;</a></span>unordered_set() <span class="overload">[7/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab665940bc9d3bb269431e862a46b5cf6">&#9670;&#160;</a></span>unordered_set() <span class="overload">[7/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -558,7 +617,7 @@ template&lt;typename Iterator&gt; </div>
 </div>
 </div>
 <a id="a07900b4fb4e270d62b9a2bedf6001a31" name="a07900b4fb4e270d62b9a2bedf6001a31"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a07900b4fb4e270d62b9a2bedf6001a31">&#9670;&#160;</a></span>unordered_set() <span class="overload">[8/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a07900b4fb4e270d62b9a2bedf6001a31">&#9670;&#160;</a></span>unordered_set() <span class="overload">[8/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -614,7 +673,7 @@ template&lt;typename Iterator&gt; </div>
 </div>
 </div>
 <a id="a1c8d381a1459e6d5429e3ce2c18176a9" name="a1c8d381a1459e6d5429e3ce2c18176a9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1c8d381a1459e6d5429e3ce2c18176a9">&#9670;&#160;</a></span>unordered_set() <span class="overload">[9/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c8d381a1459e6d5429e3ce2c18176a9">&#9670;&#160;</a></span>unordered_set() <span class="overload">[9/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -676,7 +735,7 @@ template&lt;typename Iterator&gt; </div>
 </div>
 </div>
 <a id="a28d975d48629a9c4847021c6427632ec" name="a28d975d48629a9c4847021c6427632ec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a28d975d48629a9c4847021c6427632ec">&#9670;&#160;</a></span>unordered_set() <span class="overload">[10/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a28d975d48629a9c4847021c6427632ec">&#9670;&#160;</a></span>unordered_set() <span class="overload">[10/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -744,7 +803,7 @@ template&lt;typename Iterator&gt; </div>
 </div>
 </div>
 <a id="a255e0f1c62a2363d67c5ab48f2b07a72" name="a255e0f1c62a2363d67c5ab48f2b07a72"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a255e0f1c62a2363d67c5ab48f2b07a72">&#9670;&#160;</a></span>unordered_set() <span class="overload">[11/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a255e0f1c62a2363d67c5ab48f2b07a72">&#9670;&#160;</a></span>unordered_set() <span class="overload">[11/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -778,12 +837,12 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 
 <p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00190">190</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00224">begin()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00230">end()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
+<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00372">begin()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00378">end()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
 
 </div>
 </div>
 <a id="aedb4f1e00f22ad7a37849471c826a89d" name="aedb4f1e00f22ad7a37849471c826a89d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aedb4f1e00f22ad7a37849471c826a89d">&#9670;&#160;</a></span>unordered_set() <span class="overload">[12/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aedb4f1e00f22ad7a37849471c826a89d">&#9670;&#160;</a></span>unordered_set() <span class="overload">[12/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -822,12 +881,12 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 
 <p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00198">198</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00224">begin()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00230">end()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
+<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00372">begin()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00378">end()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
 
 </div>
 </div>
 <a id="a0ede913a9ccef4f94e5ac5c66a1ca953" name="a0ede913a9ccef4f94e5ac5c66a1ca953"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0ede913a9ccef4f94e5ac5c66a1ca953">&#9670;&#160;</a></span>unordered_set() <span class="overload">[13/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ede913a9ccef4f94e5ac5c66a1ca953">&#9670;&#160;</a></span>unordered_set() <span class="overload">[13/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -872,12 +931,12 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 
 <p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00207">207</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00224">begin()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00230">end()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
+<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00372">begin()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00378">end()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
 
 </div>
 </div>
 <a id="a6b3eae51e1c89fd0de6ea1b5acb04236" name="a6b3eae51e1c89fd0de6ea1b5acb04236"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6b3eae51e1c89fd0de6ea1b5acb04236">&#9670;&#160;</a></span>unordered_set() <span class="overload">[14/14]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b3eae51e1c89fd0de6ea1b5acb04236">&#9670;&#160;</a></span>unordered_set() <span class="overload">[14/28]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -928,7 +987,748 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 
 <p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00217">217</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00224">begin()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00230">end()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
+<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00372">begin()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00378">end()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
+
+</div>
+</div>
+<a id="a9920eacda95afbab5b3caf9e4f3ce741" name="a9920eacda95afbab5b3caf9e4f3ce741"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9920eacda95afbab5b3caf9e4f3ce741">&#9670;&#160;</a></span>unordered_set() <span class="overload">[15/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器构造空 <a class="el" href="classneforce_1_1unordered__set.html" title="无序集合容器">unordered_set</a> </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00224">224</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad40d8042a6d51ac908345341ff32ab80" name="ad40d8042a6d51ac908345341ff32ab80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad40d8042a6d51ac908345341ff32ab80">&#9670;&#160;</a></span>unordered_set() <span class="overload">[16/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器和初始桶数构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>初始桶数 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00232">232</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2555ba70e2976878d60597b2e8e3ccfd" name="a2555ba70e2976878d60597b2e8e3ccfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2555ba70e2976878d60597b2e8e3ccfd">&#9670;&#160;</a></span>unordered_set() <span class="overload">[17/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>hf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器、初始桶数和哈希函数构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>初始桶数 </td></tr>
+    <tr><td class="paramname">hf</td><td>哈希函数 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00241">241</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2c2a2cb56186103183a06979482ca71b" name="a2c2a2cb56186103183a06979482ca71b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c2a2cb56186103183a06979482ca71b">&#9670;&#160;</a></span>unordered_set() <span class="overload">[18/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>hf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a040dc5bc1d55f1175d340a3d6276a84a">key_equal</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>eql</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器、初始桶数、哈希函数和键相等比较函数构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>初始桶数 </td></tr>
+    <tr><td class="paramname">hf</td><td>哈希函数 </td></tr>
+    <tr><td class="paramname">eql</td><td>键相等比较函数 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00251">251</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a391f62df001f2db71d199f109fbfce08" name="a391f62df001f2db71d199f109fbfce08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a391f62df001f2db71d199f109fbfce08">&#9670;&#160;</a></span>unordered_set() <span class="overload">[19/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype">const unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>拷贝构造并指定分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源 <a class="el" href="classneforce_1_1unordered__set.html" title="无序集合容器">unordered_set</a> </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00259">259</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
+
+</div>
+</div>
+<a id="a41412213b2fcf03a324d97a2f6685b13" name="a41412213b2fcf03a324d97a2f6685b13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41412213b2fcf03a324d97a2f6685b13">&#9670;&#160;</a></span>unordered_set() <span class="overload">[20/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype">unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动构造并指定分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源 <a class="el" href="classneforce_1_1unordered__set.html" title="无序集合容器">unordered_set</a> </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00267">267</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
+
+</div>
+</div>
+<a id="a6ccbaea524fd6ec7470efd9252ea9369" name="a6ccbaea524fd6ec7470efd9252ea9369"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ccbaea524fd6ec7470efd9252ea9369">&#9670;&#160;</a></span>unordered_set() <span class="overload">[21/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<div class="memtemplate">
+template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>范围构造并指定分配器 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Iterator</td><td>迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>起始迭代器 </td></tr>
+    <tr><td class="paramname">last</td><td>结束迭代器 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00278">278</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a06d8948e291c0880641b35158e8d4f50" name="a06d8948e291c0880641b35158e8d4f50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06d8948e291c0880641b35158e8d4f50">&#9670;&#160;</a></span>unordered_set() <span class="overload">[22/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<div class="memtemplate">
+template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>范围构造并指定分配器和初始桶数 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Iterator</td><td>迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>起始迭代器 </td></tr>
+    <tr><td class="paramname">last</td><td>结束迭代器 </td></tr>
+    <tr><td class="paramname">n</td><td>初始桶数 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00292">292</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae7a9230cb4a53d62c182858db6610d79" name="ae7a9230cb4a53d62c182858db6610d79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7a9230cb4a53d62c182858db6610d79">&#9670;&#160;</a></span>unordered_set() <span class="overload">[23/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<div class="memtemplate">
+template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>hf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>范围构造并指定分配器、初始桶数和哈希函数 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Iterator</td><td>迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>起始迭代器 </td></tr>
+    <tr><td class="paramname">last</td><td>结束迭代器 </td></tr>
+    <tr><td class="paramname">n</td><td>初始桶数 </td></tr>
+    <tr><td class="paramname">hf</td><td>哈希函数 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00307">307</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a7388a54872647ffccbe5884987c3cb24" name="a7388a54872647ffccbe5884987c3cb24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7388a54872647ffccbe5884987c3cb24">&#9670;&#160;</a></span>unordered_set() <span class="overload">[24/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<div class="memtemplate">
+template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>hf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a040dc5bc1d55f1175d340a3d6276a84a">key_equal</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>eql</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>范围构造并指定分配器、初始桶数、哈希函数和键相等比较函数 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Iterator</td><td>迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>起始迭代器 </td></tr>
+    <tr><td class="paramname">last</td><td>结束迭代器 </td></tr>
+    <tr><td class="paramname">n</td><td>初始桶数 </td></tr>
+    <tr><td class="paramname">hf</td><td>哈希函数 </td></tr>
+    <tr><td class="paramname">eql</td><td>键相等比较函数 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00323">323</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a76d5747ca359f90effb4f6a63eb3a7ac" name="a76d5747ca359f90effb4f6a63eb3a7ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76d5747ca359f90effb4f6a63eb3a7ac">&#9670;&#160;</a></span>unordered_set() <span class="overload">[25/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="#ac5c2fbb2000912521f955fa682014e09">value_type</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>ilist</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>初始化列表构造并指定分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ilist</td><td>初始化列表 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00334">334</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00372">begin()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00378">end()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
+
+</div>
+</div>
+<a id="ac3a0ccbacfc31af8dc2139c795306f1d" name="ac3a0ccbacfc31af8dc2139c795306f1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3a0ccbacfc31af8dc2139c795306f1d">&#9670;&#160;</a></span>unordered_set() <span class="overload">[26/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="#ac5c2fbb2000912521f955fa682014e09">value_type</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>ilist</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>初始化列表构造并指定分配器和初始桶数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ilist</td><td>初始化列表 </td></tr>
+    <tr><td class="paramname">n</td><td>初始桶数 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00343">343</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00372">begin()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00378">end()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
+
+</div>
+</div>
+<a id="a0a9f5a42a5168bc96de30c68da0591a0" name="a0a9f5a42a5168bc96de30c68da0591a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a9f5a42a5168bc96de30c68da0591a0">&#9670;&#160;</a></span>unordered_set() <span class="overload">[27/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="#ac5c2fbb2000912521f955fa682014e09">value_type</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>ilist</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>hf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>初始化列表构造并指定分配器、初始桶数和哈希函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ilist</td><td>初始化列表 </td></tr>
+    <tr><td class="paramname">n</td><td>初始桶数 </td></tr>
+    <tr><td class="paramname">hf</td><td>哈希函数 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00353">353</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00372">begin()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00378">end()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
+
+</div>
+</div>
+<a id="abad8a9a48b2b09cb697b9f44f6ae3326" name="abad8a9a48b2b09cb697b9f44f6ae3326"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abad8a9a48b2b09cb697b9f44f6ae3326">&#9670;&#160;</a></span>unordered_set() <span class="overload">[28/28]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::unordered_set </td>
+          <td>(</td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="#ac5c2fbb2000912521f955fa682014e09">value_type</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>ilist</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aacd5f86b90ac98eb0fc86863c82e4b35">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a4377f9c3cd0bf5e3c5c9afaff94eb749">hasher</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>hf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a040dc5bc1d55f1175d340a3d6276a84a">key_equal</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>eql</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>初始化列表构造并指定分配器、初始桶数、哈希函数和键相等比较函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ilist</td><td>初始化列表 </td></tr>
+    <tr><td class="paramname">n</td><td>初始桶数 </td></tr>
+    <tr><td class="paramname">hf</td><td>哈希函数 </td></tr>
+    <tr><td class="paramname">eql</td><td>键相等比较函数 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00364">364</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00372">begin()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00378">end()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
 
 </div>
 </div>
@@ -961,7 +1761,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取常量起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00236">236</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00384">384</a> 行定义.</p>
 
 </div>
 </div>
@@ -993,9 +1793,9 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00224">224</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00372">372</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="unordered__set_8hpp_source.html#l00190">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00198">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00207">unordered_set()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00217">unordered_set()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="unordered__set_8hpp_source.html#l00190">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00334">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00198">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00343">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00207">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00353">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00217">unordered_set()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00364">unordered_set()</a>.</p>
 
 </div>
 </div>
@@ -1033,7 +1833,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </dl>
 <dl class="section return"><dt>返回</dt><dd>桶中的元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00300">300</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00454">454</a> 行定义.</p>
 
 </div>
 </div>
@@ -1065,7 +1865,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取桶数量 </p>
 <dl class="section return"><dt>返回</dt><dd>桶数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00287">287</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00441">441</a> 行定义.</p>
 
 </div>
 </div>
@@ -1097,7 +1897,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取常量起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00248">248</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00396">396</a> 行定义.</p>
 
 </div>
 </div>
@@ -1129,7 +1929,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取常量结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素之后位置的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00254">254</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00402">402</a> 行定义.</p>
 
 </div>
 </div>
@@ -1167,7 +1967,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </dl>
 <dl class="section return"><dt>返回</dt><dd>匹配的元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00279">279</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00433">433</a> 行定义.</p>
 
 </div>
 </div>
@@ -1213,7 +2013,7 @@ template&lt;typename... Args&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>插入结果（迭代器和是否成功） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00355">355</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00509">509</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a>.</p>
 
@@ -1247,7 +2047,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>检查是否为空 </p>
 <dl class="section return"><dt>返回</dt><dd>是否为空 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00272">272</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00426">426</a> 行定义.</p>
 
 </div>
 </div>
@@ -1279,7 +2079,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取常量结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素之后位置的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00242">242</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00390">390</a> 行定义.</p>
 
 </div>
 </div>
@@ -1311,9 +2111,9 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素之后位置的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00230">230</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00378">378</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="unordered__set_8hpp_source.html#l00190">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00198">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00207">unordered_set()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00217">unordered_set()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="unordered__set_8hpp_source.html#l00190">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00334">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00198">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00343">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00207">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00353">unordered_set()</a>, <a class="el" href="unordered__set_8hpp_source.html#l00217">unordered_set()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00364">unordered_set()</a>.</p>
 
 </div>
 </div>
@@ -1351,7 +2151,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </dl>
 <dl class="section return"><dt>返回</dt><dd>包含范围起始和结束的pair </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00428">428</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00605">605</a> 行定义.</p>
 
 </div>
 </div>
@@ -1389,7 +2189,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </dl>
 <dl class="section return"><dt>返回</dt><dd>包含范围起始和结束的pair </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00435">435</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00612">612</a> 行定义.</p>
 
 </div>
 </div>
@@ -1427,14 +2227,14 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </dl>
 <dl class="section return"><dt>返回</dt><dd>如果两个unordered_set大小相等且对应元素相等返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00450">450</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00627">627</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
 
 </div>
 </div>
 <a id="a9faca385502f4ef02da63d86db80c434" name="a9faca385502f4ef02da63d86db80c434"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9faca385502f4ef02da63d86db80c434">&#9670;&#160;</a></span>erase() <span class="overload">[1/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a9faca385502f4ef02da63d86db80c434">&#9670;&#160;</a></span>erase() <span class="overload">[1/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1467,12 +2267,12 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </dl>
 <dl class="section return"><dt>返回</dt><dd>删除的元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00389">389</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00543">543</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a98a0478e52af698154575363a96ca3da" name="a98a0478e52af698154575363a96ca3da"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a98a0478e52af698154575363a96ca3da">&#9670;&#160;</a></span>erase() <span class="overload">[2/3]</span></h2>
+<a id="a81256f4be4b75292e47a1143ca87180c" name="a81256f4be4b75292e47a1143ca87180c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81256f4be4b75292e47a1143ca87180c">&#9670;&#160;</a></span>erase() <span class="overload">[2/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1483,7 +2283,88 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::erase </td>
+          <td class="memname"><a class="el" href="#afd5ccf8c49f588f2f56cb0a37f37e8c6">const_iterator</a> <a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::erase </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#afd5ccf8c49f588f2f56cb0a37f37e8c6">const_iterator</a></td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#afd5ccf8c49f588f2f56cb0a37f37e8c6">const_iterator</a></td>          <td class="paramname"><span class="paramname"><em>last</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>删除指定范围内的常量元素 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>起始迭代器 </td></tr>
+    <tr><td class="paramname">last</td><td>结束迭代器 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>指向最后一个被删除元素之后位置的常量迭代器 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00577">577</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9a67abec833f3b964daf5b98af7eac75" name="a9a67abec833f3b964daf5b98af7eac75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a67abec833f3b964daf5b98af7eac75">&#9670;&#160;</a></span>erase() <span class="overload">[3/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#afd5ccf8c49f588f2f56cb0a37f37e8c6">const_iterator</a> <a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::erase </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#afd5ccf8c49f588f2f56cb0a37f37e8c6">const_iterator</a></td>          <td class="paramname"><span class="paramname"><em>position</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>删除指定位置的常量元素 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">position</td><td>要删除的位置 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>指向被删除元素之后位置的常量迭代器 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00567">567</a> 行定义.</p>
+
+</div>
+</div>
+<a id="abb7be3d22249c523de1b3952e99f67d8" name="abb7be3d22249c523de1b3952e99f67d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb7be3d22249c523de1b3952e99f67d8">&#9670;&#160;</a></span>erase() <span class="overload">[4/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a> <a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::erase </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a></td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
         </tr>
@@ -1508,13 +2389,14 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
   </table>
   </dd>
 </dl>
+<dl class="section return"><dt>返回</dt><dd>指向最后一个被删除元素之后位置的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00402">402</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00558">558</a> 行定义.</p>
 
 </div>
 </div>
-<a id="aa084db17500b5f2b301754c715b396d4" name="aa084db17500b5f2b301754c715b396d4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa084db17500b5f2b301754c715b396d4">&#9670;&#160;</a></span>erase() <span class="overload">[3/3]</span></h2>
+<a id="a9aa6cf9f6f09e20d291927691868207f" name="a9aa6cf9f6f09e20d291927691868207f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9aa6cf9f6f09e20d291927691868207f">&#9670;&#160;</a></span>erase() <span class="overload">[5/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1525,7 +2407,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::erase </td>
+          <td class="memname"><a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a> <a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::erase </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="#a1c331b0374b3b05bfe57f4ad7dafbff3">iterator</a></td>          <td class="paramname"><span class="paramname"><em>position</em></span></td><td>)</td>
           <td></td>
@@ -1545,8 +2427,9 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
   </table>
   </dd>
 </dl>
+<dl class="section return"><dt>返回</dt><dd>指向被删除元素之后位置的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00395">395</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00550">550</a> 行定义.</p>
 
 </div>
 </div>
@@ -1584,7 +2467,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个匹配元素的迭代器，未找到则返回end() </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00414">414</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00591">591</a> 行定义.</p>
 
 </div>
 </div>
@@ -1622,7 +2505,39 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个匹配元素的常量迭代器，未找到则返回cend() </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00421">421</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00598">598</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aaddf687ca864f50eff0853190fcd5e06" name="aaddf687ca864f50eff0853190fcd5e06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaddf687ca864f50eff0853190fcd5e06">&#9670;&#160;</a></span>get_allocator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename EqualKey = equal_to&lt;Value&gt;, typename Alloc = allocator&lt;hashtable_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a5945fbfb3da6ec0e25c7ec59e8bc6a5a">allocator_type</a> <a class="el" href="classneforce_1_1unordered__set.html">neforce::unordered_set</a>&lt; Value, HashFcn, EqualKey, Alloc &gt;::get_allocator </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前分配器 </p>
+<dl class="section return"><dt>返回</dt><dd>分配器副本 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00420">420</a> 行定义.</p>
 
 </div>
 </div>
@@ -1654,11 +2569,11 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取哈希函数对象 </p>
 <dl class="section return"><dt>返回</dt><dd>哈希函数对象的副本 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00306">306</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00460">460</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00306">hash_function()</a>.</p>
+<p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00460">hash_function()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="unordered__set_8hpp_source.html#l00306">hash_function()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="unordered__set_8hpp_source.html#l00460">hash_function()</a>.</p>
 
 </div>
 </div>
@@ -1696,7 +2611,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </dl>
 <dl class="section return"><dt>返回</dt><dd>插入结果（迭代器和是否成功） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00364">364</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00518">518</a> 行定义.</p>
 
 </div>
 </div>
@@ -1746,7 +2661,7 @@ template&lt;typename Iterator&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00380">380</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00534">534</a> 行定义.</p>
 
 </div>
 </div>
@@ -1784,7 +2699,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </dl>
 <dl class="section return"><dt>返回</dt><dd>插入结果（迭代器和是否成功） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00371">371</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00525">525</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a>.</p>
 
@@ -1818,7 +2733,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取键相等比较函数对象 </p>
 <dl class="section return"><dt>返回</dt><dd>键相等比较函数对象的副本 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00314">314</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00468">468</a> 行定义.</p>
 
 </div>
 </div>
@@ -1856,7 +2771,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </dl>
 <dl class="section return"><dt>返回</dt><dd>按字典序比较结果 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00459">459</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00636">636</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
 
@@ -1890,7 +2805,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取当前负载因子 </p>
 <dl class="section return"><dt>返回</dt><dd>负载因子 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00320">320</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00474">474</a> 行定义.</p>
 
 </div>
 </div>
@@ -1922,7 +2837,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取最大桶数量 </p>
 <dl class="section return"><dt>返回</dt><dd>最大桶数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00293">293</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00447">447</a> 行定义.</p>
 
 </div>
 </div>
@@ -1954,7 +2869,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取最大负载因子 </p>
 <dl class="section return"><dt>返回</dt><dd>最大负载因子 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00326">326</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00480">480</a> 行定义.</p>
 
 </div>
 </div>
@@ -1991,7 +2906,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00332">332</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00486">486</a> 行定义.</p>
 
 </div>
 </div>
@@ -2023,7 +2938,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取最大可能大小 </p>
 <dl class="section return"><dt>返回</dt><dd>最大元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00266">266</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00414">414</a> 行定义.</p>
 
 </div>
 </div>
@@ -2103,7 +3018,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 
 <p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00127">127</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l02923">neforce::is_nothrow_move_assignable_v</a>, <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l02923">neforce::is_nothrow_move_assignable_v</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
 
 </div>
 </div>
@@ -2140,7 +3055,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00338">338</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00492">492</a> 行定义.</p>
 
 </div>
 </div>
@@ -2178,7 +3093,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 </dl>
 <p>确保unordered_set至少能容纳n个元素而不触发rehash。 </p>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00346">346</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00500">500</a> 行定义.</p>
 
 </div>
 </div>
@@ -2210,7 +3125,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <p>获取元素数量 </p>
 <dl class="section return"><dt>返回</dt><dd>unordered_set中的元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00260">260</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00408">408</a> 行定义.</p>
 
 </div>
 </div>
@@ -2247,7 +3162,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00443">443</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unordered__set_8hpp_source.html">unordered_set.hpp</a> 第 <a class="el" href="unordered__set_8hpp_source.html#l00620">620</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03967">neforce::is_nothrow_swappable_v</a> , 以及 <a class="el" href="unordered__set_8hpp_source.html#l00071">unordered_set()</a>.</p>
 
@@ -2270,7 +3185,7 @@ template&lt;typename Value, typename HashFcn = hash&lt;Value&gt;, typename Equal
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1unordered__set.html">unordered_set</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

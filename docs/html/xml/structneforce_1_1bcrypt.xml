@@ -1,0 +1,245 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1bcrypt" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::bcrypt</compoundname>
+    <includes refid="bcrypt_8hpp" local="no">bcrypt.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1bcrypt_1a5d110e00af290876ccef556be96897b8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::bcrypt::hash</definition>
+        <argsstring>(string_view password, uint32_t cost=12)</argsstring>
+        <name>hash</name>
+        <qualifiedname>neforce::bcrypt::hash</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>password</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>cost</declname>
+          <defval>12</defval>
+        </param>
+        <briefdescription>
+<para>使用随机盐计算口令哈希 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>password</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>口令 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cost</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>计算成本，范围 4-31，默认 12 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>60 字符的 <computeroutput>$2b$</computeroutput> 格式哈希 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当 cost 超出范围时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="warning"><para>不要从不可信输入读取 cost </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/kdf/bcrypt.hpp" line="57" column="19"/>
+        <referencedby refid="group___b_crypt_1gaf4e3f2c4c54ff0dd1c2a9eba6f3c4740" compoundref="bcrypt_8hpp" startline="95" endline="97">neforce::bcrypt_hash</referencedby>
+        <referencedby refid="structneforce_1_1bcrypt_1a0c1b4b67c6df5d52cd6a372916afbd5f">is_valid_hash</referencedby>
+        <referencedby refid="structneforce_1_1bcrypt_1a916f7abab40159988f79e81291d5bb4e">verify</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1bcrypt_1a2e8835517dc487f7363ef75a9e5246f6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::bcrypt::hash</definition>
+        <argsstring>(string_view password, const_byte_view salt, uint32_t cost=12)</argsstring>
+        <name>hash</name>
+        <qualifiedname>neforce::bcrypt::hash</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>password</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>salt</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>cost</declname>
+          <defval>12</defval>
+        </param>
+        <briefdescription>
+<para>使用指定盐计算口令哈希 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>password</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>口令 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>salt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>16 字节盐 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cost</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>计算成本，范围 4-31，默认 12 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>60 字符的 <computeroutput>$2b$</computeroutput> 格式哈希 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当 cost 超出范围或盐长度不是 16 字节时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/kdf/bcrypt.hpp" line="67" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1bcrypt_1a916f7abab40159988f79e81291d5bb4e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::bcrypt::verify</definition>
+        <argsstring>(string_view password, string_view hash, uint32_t max_cost=16)</argsstring>
+        <name>verify</name>
+        <qualifiedname>neforce::bcrypt::verify</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>password</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>hash</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>max_cost</declname>
+          <defval>16</defval>
+        </param>
+        <briefdescription>
+<para>校验口令与哈希是否匹配 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>password</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待校验口令 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hash</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>$2a$</computeroutput>、<computeroutput>$2b$</computeroutput> 或 <computeroutput>$2y$</computeroutput> 格式的哈希 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max_cost</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>允许执行的最大 bcrypt cost，取值范围 [4, 31] </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>匹配返回 true，哈希格式非法、cost 超过 max_cost 或不匹配返回 false </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>max_cost 不在 [4, 31] 范围内时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="warning"><para>处理来自不可信来源的哈希串时应把 max_cost 设为应用可接受的上限 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/kdf/bcrypt.hpp" line="78" column="17"/>
+        <references refid="structneforce_1_1bcrypt_1a5d110e00af290876ccef556be96897b8">hash</references>
+        <referencedby refid="group___b_crypt_1gae57f5e59e804447b4bb5e38125f19592" compoundref="bcrypt_8hpp" startline="105" endline="107">neforce::bcrypt_verify</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1bcrypt_1a0c1b4b67c6df5d52cd6a372916afbd5f" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::bcrypt::is_valid_hash</definition>
+        <argsstring>(string_view hash) noexcept</argsstring>
+        <name>is_valid_hash</name>
+        <qualifiedname>neforce::bcrypt::is_valid_hash</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>hash</declname>
+        </param>
+        <briefdescription>
+<para>判断字符串是否为合法的 bcrypt 哈希 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>hash</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待检查的字符串 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>格式合法返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/kdf/bcrypt.hpp" line="85" column="17"/>
+        <references refid="structneforce_1_1bcrypt_1a5d110e00af290876ccef556be96897b8">hash</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>bcrypt 口令哈希结构体 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/kdf/bcrypt.hpp" line="48" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/kdf/bcrypt.hpp" bodystart="48" bodyend="86"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1bcrypt_1a5d110e00af290876ccef556be96897b8" prot="public" virt="non-virtual"><scope>neforce::bcrypt</scope><name>hash</name></member>
+      <member refid="structneforce_1_1bcrypt_1a2e8835517dc487f7363ef75a9e5246f6" prot="public" virt="non-virtual"><scope>neforce::bcrypt</scope><name>hash</name></member>
+      <member refid="structneforce_1_1bcrypt_1a0c1b4b67c6df5d52cd6a372916afbd5f" prot="public" virt="non-virtual"><scope>neforce::bcrypt</scope><name>is_valid_hash</name></member>
+      <member refid="structneforce_1_1bcrypt_1a916f7abab40159988f79e81291d5bb4e" prot="public" virt="non-virtual"><scope>neforce::bcrypt</scope><name>verify</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___a_e_s_g_c_m" kind="group">
+    <compoundname>AESGCM</compoundname>
+    <title>AES-GCM</title>
+    <innerclass refid="classneforce_1_1aes__gcm" prot="public">neforce::aes_gcm</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___a_e_s_g_c_m_1ga4abf8f724ee5460321ee8b3bc37ecde9" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>aes_key_size</name>
+        <qualifiedname>neforce::aes_key_size</qualifiedname>
+        <enumvalue id="group___a_e_s_g_c_m_1gga4abf8f724ee5460321ee8b3bc37ecde9ac1d917f79f302d3c616714b418764a75" prot="public">
+          <name>bits_128</name>
+          <briefdescription>
+<para>128 位密钥，10 轮 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___a_e_s_g_c_m_1gga4abf8f724ee5460321ee8b3bc37ecde9adb895ef807c4f4d479117451e551b183" prot="public">
+          <name>bits_192</name>
+          <briefdescription>
+<para>192 位密钥，12 轮 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___a_e_s_g_c_m_1gga4abf8f724ee5460321ee8b3bc37ecde9a4cfb31ba18bfff503d80f951601391d0" prot="public">
+          <name>bits_256</name>
+          <briefdescription>
+<para>256 位密钥，14 轮 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>AES 密钥长度 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes_gcm.hpp" line="48" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes_gcm.hpp" bodystart="48" bodyend="52"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>AES-GCM 认证加密算法实现 </para>
+    </briefdescription>
+    <detaileddescription>
+<sect1 id="group___a_e_s128_1standards">
+<title>遵循的国际标准</title><para><itemizedlist>
+<listitem><para>**NIST FIPS PUB 197:2001**：高级加密标准 (AES) <ulink url="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf">https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf</ulink></para>
+</listitem><listitem><para>**NIST SP 800-38D:2007**：Galois/Counter Mode (GCM) 推荐 <ulink url="https://csrc.nist.gov/pubs/sp/800/38/d/final">https://csrc.nist.gov/pubs/sp/800/38/d/final</ulink></para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="group___a_e_s128_1implementation_details">
+<title>实现细节</title><para><table rows="4" cols="2"><row>
+<entry thead="yes"><para>特性  </para>
+</entry><entry thead="yes"><para>规范参数  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>密钥长度  </para>
+</entry><entry thead="no"><para>128 / 192 / 256 位  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>分组长度  </para>
+</entry><entry thead="no"><para>128 位  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>GCM 标签长度  </para>
+</entry><entry thead="no"><para>4 ~ 16 字节  </para>
+</entry></row>
+</table>
+| nonce 长度 | 任意长度；96 位使用 J0 = nonce || 0x00000001 快速路径 | | J0 派生 | 非 96 位 nonce 按 SP 800-38D 算法 4 使用 GHASH 派生 | | 明文长度 | 单条消息不超过 2^36-32 字节（2^32-2 个分组） | | 调用次数 | 同一密钥最多 2^32 次认证加密（SP 800-38D §8.3） |</para>
+<para><simplesect kind="see"><para><ulink url="https://csrc.nist.gov/pubs/sp/800/38/d/final">https://csrc.nist.gov/pubs/sp/800/38/d/final</ulink> </para>
+</simplesect>
+</para>
+</sect1>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

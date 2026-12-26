@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1u32character.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1u32character.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -140,11 +161,11 @@ $(function(){initNavTree('structneforce_1_1u32character.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1ipackage.html#acde7b1c934c36bd7a20bb9fd73139de2">to_hash</a>() const noexcept</td><td class="entry"><a class="el" href="structneforce_1_1ipackage.html">neforce::ipackage&lt; T, PackageT &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1ihashable.html#a3bedfaa42740465ea8b6e58309c1f67e">to_ihash</a>() const noexcept(noexcept(derived().to_hash()))</td><td class="entry"><a class="el" href="structneforce_1_1ihashable.html">neforce::ihashable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1ipackage.html#ac278cde2c6bdf631880a1752d27d1b33">to_int64</a>() const noexcept</td><td class="entry"><a class="el" href="structneforce_1_1ipackage.html">neforce::ipackage&lt; T, PackageT &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1u32character.html#af02e6147c6a0ef7b51d88418b8da4e66">to_string</a>(const basic_string_view&lt; value_type &gt; &amp;obj)</td><td class="entry"><a class="el" href="structneforce_1_1u32character.html">neforce::u32character</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1u32character.html#a0c8a6dd53dc3d26ba21c53f0477d00f1">to_u16string</a>(const basic_string_view&lt; value_type &gt; &amp;obj)</td><td class="entry"><a class="el" href="structneforce_1_1u32character.html">neforce::u32character</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1u32character.html#a55b62d15369dd3ffc0a2f6a422bdb958">to_string</a>(const basic_string_view&lt; value_type &gt; &amp;obj)</td><td class="entry"><a class="el" href="structneforce_1_1u32character.html">neforce::u32character</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1u32character.html#ad26509077ba5aeb794e7e7eb9e45e310">to_u16string</a>(const basic_string_view&lt; value_type &gt; &amp;obj)</td><td class="entry"><a class="el" href="structneforce_1_1u32character.html">neforce::u32character</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1u32character.html#a83dfb8ad55b5ce0c5e3b63423a940d74">to_u32string</a>(const basic_string_view&lt; value_type &gt; &amp;obj)</td><td class="entry"><a class="el" href="structneforce_1_1u32character.html">neforce::u32character</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1u32character.html#a1ec5f2ff4f49cfd09b17c137324e7dd8">to_u8string</a>(const basic_string_view&lt; value_type &gt; &amp;obj)</td><td class="entry"><a class="el" href="structneforce_1_1u32character.html">neforce::u32character</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1u32character.html#a831527bfb2ad7f7e8bee56a90981aace">to_wstring</a>(const basic_string_view&lt; value_type &gt; &amp;obj)</td><td class="entry"><a class="el" href="structneforce_1_1u32character.html">neforce::u32character</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1u32character.html#a5cc9b660963a60121b24b890c06f2a77">to_u8string</a>(const basic_string_view&lt; value_type &gt; &amp;obj)</td><td class="entry"><a class="el" href="structneforce_1_1u32character.html">neforce::u32character</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1u32character.html#aa55851dbbdebee29aa1e2fcd370beccf">to_wstring</a>(const basic_string_view&lt; value_type &gt; &amp;obj)</td><td class="entry"><a class="el" href="structneforce_1_1u32character.html">neforce::u32character</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1ipackage.html#ada39825f8477a3477689e82e869c24b1">value</a>() const noexcept</td><td class="entry"><a class="el" href="structneforce_1_1ipackage.html">neforce::ipackage&lt; T, PackageT &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1ipackage.html#a74278dfe7631eaa0ef16d03365cb2e10">value_</a></td><td class="entry"><a class="el" href="structneforce_1_1ipackage.html">neforce::ipackage&lt; T, PackageT &gt;</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1u32character.html#a2fbeb17edb489fb730e7ca9c458d0663">value_type</a> typedef</td><td class="entry"><a class="el" href="structneforce_1_1u32character.html">neforce::u32character</a></td><td class="entry"></td></tr>
@@ -155,7 +176,7 @@ $(function(){initNavTree('structneforce_1_1u32character.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

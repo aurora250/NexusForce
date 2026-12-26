@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: DNS</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___d_n_s.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___d_n_s.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -99,84 +120,195 @@ $(function(){initNavTree('group___d_n_s.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 命名空间</h2></td></tr>
 <tr class="memitem:edns" id="r_edns"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespaceedns.html">edns</a></td></tr>
-<tr class="memdesc:namespaceedns"><td class="mdescLeft">&#160;</td><td class="mdescRight">EDNS0 协议常量（RFC 6891） <br /></td></tr>
+<tr class="memdesc:namespaceedns"><td class="mdescLeft">&#160;</td><td class="mdescRight">EDNS0 协议常量 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
-<tr class="memitem:neforce_3A_3Adns_5Fclient" id="r_neforce_3A_3Adns_5Fclient"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dns__client.html">neforce::dns_client</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS客户端类  <a href="classneforce_1_1dns__client.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fcache_5Fconfig" id="r_neforce_3A_3Adns_5Fcache_5Fconfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__cache__config.html">neforce::dns_cache_config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 缓存配置  <a href="structneforce_1_1dns__cache__config.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fcache_5Fstats" id="r_neforce_3A_3Adns_5Fcache_5Fstats"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__cache__stats.html">neforce::dns_cache_stats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 缓存统计计数  <a href="structneforce_1_1dns__cache__stats.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fcache" id="r_neforce_3A_3Adns_5Fcache"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dns__cache.html">neforce::dns_cache</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 查询结果缓存  <a href="classneforce_1_1dns__cache.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Adns_5Frecord" id="r_neforce_3A_3Adns_5Frecord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS资源记录结构  <a href="structneforce_1_1dns__record.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fquestion" id="r_neforce_3A_3Adns_5Fquestion"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__question.html">neforce::dns_question</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 问题段条目  <a href="structneforce_1_1dns__question.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fedns_5Foption" id="r_neforce_3A_3Adns_5Fedns_5Foption"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__edns__option.html">neforce::dns_edns_option</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">EDNS0 选项  <a href="structneforce_1_1dns__edns__option.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Arecords" id="r_neforce_3A_3Arecords"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1records.html">neforce::records</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">常见资源记录 RDATA 的强类型解析  <a href="structneforce_1_1records.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Adns_5Fquery_5Fresult" id="r_neforce_3A_3Adns_5Fquery_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__query__result.html">neforce::dns_query_result</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS查询结果结构  <a href="structneforce_1_1dns__query__result.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Adns_5Fheader" id="r_neforce_3A_3Adns_5Fheader"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__header.html">neforce::dns_header</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS消息头部结构  <a href="structneforce_1_1dns__header.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fparse_5Foptions" id="r_neforce_3A_3Adns_5Fparse_5Foptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__parse__options.html">neforce::dns_parse_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 消息解析选项  <a href="structneforce_1_1dns__parse__options.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fmessage" id="r_neforce_3A_3Adns_5Fmessage"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dns__message.html">neforce::dns_message</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">可读写的 DNS 报文  <a href="classneforce_1_1dns__message.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Adns_5Fsrv_5Frecord" id="r_neforce_3A_3Adns_5Fsrv_5Frecord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__srv__record.html">neforce::dns_srv_record</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS SRV资源记录  <a href="structneforce_1_1dns__srv__record.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Adns_5Fsoa_5Frecord" id="r_neforce_3A_3Adns_5Fsoa_5Frecord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__soa__record.html">neforce::dns_soa_record</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS SOA（Start of Authority）资源记录  <a href="structneforce_1_1dns__soa__record.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fendpoint" id="r_neforce_3A_3Adns_5Fendpoint"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__endpoint.html">neforce::dns_endpoint</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 解析得到的地址与端口  <a href="structneforce_1_1dns__endpoint.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fresolver" id="r_neforce_3A_3Adns_5Fresolver"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dns__resolver.html">neforce::dns_resolver</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 解析器  <a href="classneforce_1_1dns__resolver.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fserver" id="r_neforce_3A_3Adns_5Fserver"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__server.html">neforce::dns_server</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 上游服务器及其健康状态  <a href="structneforce_1_1dns__server.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fserver_5Fpool" id="r_neforce_3A_3Adns_5Fserver_5Fpool"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dns__server__pool.html">neforce::dns_server_pool</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 上游服务器池  <a href="classneforce_1_1dns__server__pool.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fsystem_5Fconfig" id="r_neforce_3A_3Adns_5Fsystem_5Fconfig"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dns__system__config.html">neforce::dns_system_config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">系统 DNS 配置  <a href="classneforce_1_1dns__system__config.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fupdate" id="r_neforce_3A_3Adns_5Fupdate"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dns__update.html">neforce::dns_update</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">动态更新请求构造器  <a href="classneforce_1_1dns__update.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fupdate_5Fresult" id="r_neforce_3A_3Adns_5Fupdate_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__update__result.html">neforce::dns_update_result</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">动态更新/NOTIFY 响应  <a href="structneforce_1_1dns__update__result.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fupdate_5Fclient" id="r_neforce_3A_3Adns_5Fupdate_5Fclient"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dns__update__client.html">neforce::dns_update_client</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">RFC 2136 UPDATE / RFC 1996 NOTIFY 传输客户端  <a href="classneforce_1_1dns__update__client.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fzone_5Ftransfer" id="r_neforce_3A_3Adns_5Fzone_5Ftransfer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dns__zone__transfer.html">neforce::dns_zone_transfer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 区域传输客户端  <a href="classneforce_1_1dns__zone__transfer.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adnssec_5Fdnskey" id="r_neforce_3A_3Adnssec_5Fdnskey"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dnssec__dnskey.html">neforce::dnssec_dnskey</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析后的 DNSKEY 记录=  <a href="structneforce_1_1dnssec__dnskey.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adnssec_5Fds" id="r_neforce_3A_3Adnssec_5Fds"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dnssec__ds.html">neforce::dnssec_ds</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析后的 DS 记录  <a href="structneforce_1_1dnssec__ds.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adnssec_5Frrsig" id="r_neforce_3A_3Adnssec_5Frrsig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dnssec__rrsig.html">neforce::dnssec_rrsig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析后的 RRSIG 记录  <a href="structneforce_1_1dnssec__rrsig.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adnssec_5Fvalidation" id="r_neforce_3A_3Adnssec_5Fvalidation"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dnssec__validation.html">neforce::dnssec_validation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNSSEC 验证结论  <a href="structneforce_1_1dnssec__validation.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Ftrust_5Fanchor_5Fstore" id="r_neforce_3A_3Adns_5Ftrust_5Fanchor_5Fstore"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dns__trust__anchor__store.html">neforce::dns_trust_anchor_store</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">信任锚状态机  <a href="classneforce_1_1dns__trust__anchor__store.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adnssec_5Fvalidator" id="r_neforce_3A_3Adnssec_5Fvalidator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dnssec__validator.html">neforce::dnssec_validator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNSSEC 验证器  <a href="classneforce_1_1dnssec__validator.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+类型定义</h2></td></tr>
+<tr class="memitem:gafbbaf9437973f74091ec26ff9ffffbda" id="r_gafbbaf9437973f74091ec26ff9ffffbda"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gafbbaf9437973f74091ec26ff9ffffbda">neforce::dnssec_fetch</a></td></tr>
+<tr class="memdesc:gafbbaf9437973f74091ec26ff9ffffbda"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNSSEC 辅助查询回调  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
 <tr class="memitem:gaf089145255700aa06c27bd9442ec6a7d" id="r_gaf089145255700aa06c27bd9442ec6a7d"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gaf089145255700aa06c27bd9442ec6a7d">neforce::dns_opcode</a> : uint8_t { <br />
-&#160;&#160;<a class="el" href="#ggaf089145255700aa06c27bd9442ec6a7da5662080872eece1e1ceeec5750198283">dns_opcode::QUERY</a> = 0
-, <a class="el" href="#ggaf089145255700aa06c27bd9442ec6a7da418263145671bab1c1942979a2f30355">dns_opcode::IQUERY</a> = 1
-, <a class="el" href="#ggaf089145255700aa06c27bd9442ec6a7da5f241c8c8f985b3c51e05d39cf030f4c">dns_opcode::STATUS</a> = 2
-, <a class="el" href="#ggaf089145255700aa06c27bd9442ec6a7da9d087bfb809874e1b3e9adcbae8ca761">dns_opcode::NOTIFY</a> = 4
+&#160;&#160;<a class="el" href="#ggaf089145255700aa06c27bd9442ec6a7da1b1cc7f086b3f074da452bc3129981eb">dns_opcode::query</a>
+, <a class="el" href="#ggaf089145255700aa06c27bd9442ec6a7dad0b1d9d744e07950139e18bd05be5b0c">dns_opcode::iquery</a>
+, <a class="el" href="#ggaf089145255700aa06c27bd9442ec6a7da9acb44549b41563697bb490144ec6258">dns_opcode::status</a>
+, <a class="el" href="#ggaf089145255700aa06c27bd9442ec6a7daa4510384236c8e83a0cf3b6d8b987aef">dns_opcode::notify</a>
 , <br />
-&#160;&#160;<a class="el" href="#ggaf089145255700aa06c27bd9442ec6a7da15a8022d0ed9cd9c2a2e756822703eb4">dns_opcode::UPDATE</a> = 5
+&#160;&#160;<a class="el" href="#ggaf089145255700aa06c27bd9442ec6a7da3ac340832f29c11538fbe2d6f75e8bcc">dns_opcode::update</a>
 <br />
  }</td></tr>
-<tr class="memdesc:gaf089145255700aa06c27bd9442ec6a7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS操作码枚举  <a href="#gaf089145255700aa06c27bd9442ec6a7d">更多...</a><br /></td></tr>
-<tr class="memitem:gacf25e2c681fec01ffd7aa44f4fc73b06" id="r_gacf25e2c681fec01ffd7aa44f4fc73b06"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gacf25e2c681fec01ffd7aa44f4fc73b06">neforce::dns_class</a> : uint16_t { <a class="el" href="#ggacf25e2c681fec01ffd7aa44f4fc73b06ae43bd933c18b06d29f9c46cce78de0f2">dns_class::INTERNET</a> = 1
-, <a class="el" href="#ggacf25e2c681fec01ffd7aa44f4fc73b06a7f903fc95c5f6059a3c0d1b22820dbf7">dns_class::CHAOS</a> = 3
-, <a class="el" href="#ggacf25e2c681fec01ffd7aa44f4fc73b06a968ced8fabc2a848519f87df57607aee">dns_class::HESIOD</a> = 4
-, <a class="el" href="#ggacf25e2c681fec01ffd7aa44f4fc73b06a8e1bde3c3d303163521522cf1d62f21f">dns_class::ANY</a> = 255
+<tr class="memdesc:gaf089145255700aa06c27bd9442ec6a7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 操作码枚举  <a href="#gaf089145255700aa06c27bd9442ec6a7d">更多...</a><br /></td></tr>
+<tr class="memitem:gacf25e2c681fec01ffd7aa44f4fc73b06" id="r_gacf25e2c681fec01ffd7aa44f4fc73b06"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gacf25e2c681fec01ffd7aa44f4fc73b06">neforce::dns_class</a> : uint16_t { <br />
+&#160;&#160;<a class="el" href="#ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e">dns_class::internet</a>
+, <a class="el" href="#ggacf25e2c681fec01ffd7aa44f4fc73b06ae922898342e5f93212d28406d9e7f706">dns_class::chaos</a>
+, <a class="el" href="#ggacf25e2c681fec01ffd7aa44f4fc73b06abe422e28540d5e5c3f754dc6be7740a9">dns_class::hesiod</a>
+, <a class="el" href="#ggacf25e2c681fec01ffd7aa44f4fc73b06a334c4a4c42fdb79d7ebc3e73b517e6f8">dns_class::none</a>
+, <br />
+&#160;&#160;<a class="el" href="#ggacf25e2c681fec01ffd7aa44f4fc73b06a100b8cad7cf2a56f6df78f171f97a1ec">dns_class::any</a>
+<br />
  }</td></tr>
-<tr class="memdesc:gacf25e2c681fec01ffd7aa44f4fc73b06"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS查询类枚举  <a href="#gacf25e2c681fec01ffd7aa44f4fc73b06">更多...</a><br /></td></tr>
+<tr class="memdesc:gacf25e2c681fec01ffd7aa44f4fc73b06"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 查询类枚举  <a href="#gacf25e2c681fec01ffd7aa44f4fc73b06">更多...</a><br /></td></tr>
 <tr class="memitem:ga0b9f4bdc924a9cc1e31f3eef0ff95b8a" id="r_ga0b9f4bdc924a9cc1e31f3eef0ff95b8a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga0b9f4bdc924a9cc1e31f3eef0ff95b8a">neforce::dns_response</a> : uint8_t { <br />
-&#160;&#160;<a class="el" href="#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa71b596df7cfe9f22486d013e022dab21">dns_response::NON_ERROR</a> = 0
-, <a class="el" href="#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa57779da5393b24165afff75397dd8862">dns_response::FORMAT_ERROR</a> = 1
-, <a class="el" href="#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aaf3be33aa3dbdb9c86e55775e9c67ffb5">dns_response::SERVER_FAILURE</a> = 2
-, <a class="el" href="#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aaf8776b19ae67c635b8a9dff25f1fae8d">dns_response::NAME_ERROR</a> = 3
+&#160;&#160;<a class="el" href="#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa7329021f2ca1ac065d61bfb192fd4c53">dns_response::non_error</a>
+, <a class="el" href="#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa0f045e5fc756540d919108e3229df7cb">dns_response::format_error</a>
+, <a class="el" href="#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa3a169f67a2b179c0dcdd889bfce54d5f">dns_response::server_failure</a>
+, <a class="el" href="#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aaf9d45d9df79a994db1c6d2275123acbd">dns_response::name_error</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa3e860a081575fc82cc7b6ed2ca602947">dns_response::NOT_IMPLEMENTED</a> = 4
-, <a class="el" href="#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa392253eaea22aafdb199bc238bafc082">dns_response::REFUSED</a> = 5
+&#160;&#160;<a class="el" href="#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa63877363c706f5095d05a54f8b57b0ae">dns_response::not_implemented</a>
+, <a class="el" href="#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa723634aa8cde73188d4661bb3fe81ce4">dns_response::refused</a>
 <br />
  }</td></tr>
-<tr class="memdesc:ga0b9f4bdc924a9cc1e31f3eef0ff95b8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS响应码枚举  <a href="#ga0b9f4bdc924a9cc1e31f3eef0ff95b8a">更多...</a><br /></td></tr>
+<tr class="memdesc:ga0b9f4bdc924a9cc1e31f3eef0ff95b8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 响应码枚举  <a href="#ga0b9f4bdc924a9cc1e31f3eef0ff95b8a">更多...</a><br /></td></tr>
+<tr class="memitem:ga123c237a2a6ad8b5c5a077ef761bb86a" id="r_ga123c237a2a6ad8b5c5a077ef761bb86a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga123c237a2a6ad8b5c5a077ef761bb86a">neforce::dns_section</a> : uint8_t { <a class="el" href="#gga123c237a2a6ad8b5c5a077ef761bb86aa5494af1f14a8c19939968c3e9e2d4f79">dns_section::question</a>
+, <a class="el" href="#gga123c237a2a6ad8b5c5a077ef761bb86aaa363b8d13575101a0226e8d0d054f2e7">dns_section::answer</a>
+, <a class="el" href="#gga123c237a2a6ad8b5c5a077ef761bb86aa873e9c0b50183b613336eea1020f4369">dns_section::authority</a>
+, <a class="el" href="#gga123c237a2a6ad8b5c5a077ef761bb86aa15610cc2660e28558e4b5db089797908">dns_section::additional</a>
+ }</td></tr>
+<tr class="memdesc:ga123c237a2a6ad8b5c5a077ef761bb86a"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 消息段标识  <a href="#ga123c237a2a6ad8b5c5a077ef761bb86a">更多...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>DNS组件 </p>
-<p>本模块提供了 DNS（域名系统）协议的完整客户端实现，支持消息构建、查询发送、 响应解析、缓存管理以及多种记录类型的查询。</p>
+<p>本模块提供完整的 DNS 报文构建/解析、存根与迭代解析（可选 RFC 9156 QNAME 最小化）、 LRU/TTL/负缓存与 serve-stale、系统 DNS 配置与上游健康池、UDP/TCP、同步/异步 DoT 与 DoH（HTTP/2 连接复用）、 DNSSEC 本地验证与 RFC 5011 信任锚、AXFR/IXFR + TSIG、 RFC 2136 UPDATE / RFC 1996 NOTIFY。</p>
 <h1 class="doxsection"><a class="anchor" id="standards"></a>
 遵循的国际标准</h1>
-<p>本实现严格遵循以下 IETF RFC 规范与相关标准：</p>
 <p><b>DNS 核心协议规范：</b></p><ul>
 <li>**IETF STD 13 / RFC 1034**：域名 — 概念与设施 <a href="https://www.rfc-editor.org/rfc/rfc1034.html">https://www.rfc-editor.org/rfc/rfc1034.html</a></li>
 <li>**IETF STD 13 / RFC 1035**：域名 — 实现与规范 <a href="https://www.rfc-editor.org/rfc/rfc1035.html">https://www.rfc-editor.org/rfc/rfc1035.html</a></li>
+<li>**IETF RFC 2181**：DNS 规范的澄清（含 TTL 范围）</li>
+<li>**IETF RFC 2308**：DNS 查询的否定缓存</li>
 </ul>
 <p><b>DNS 扩展与更新：</b></p><ul>
-<li>**IETF RFC 2181**：DNS 规范的澄清 <a href="https://www.rfc-editor.org/rfc/rfc2181.html">https://www.rfc-editor.org/rfc/rfc2181.html</a></li>
 <li>**IETF RFC 6891**：DNS 扩展机制 (EDNS0) <a href="https://www.rfc-editor.org/rfc/rfc6891.html">https://www.rfc-editor.org/rfc/rfc6891.html</a></li>
+<li>**IETF RFC 7871**：EDNS Client Subnet <a href="https://www.rfc-editor.org/rfc/rfc7871.html">https://www.rfc-editor.org/rfc/rfc7871.html</a></li>
+<li>**IETF RFC 7873 / RFC 9018**：DNS Cookies 与其互操作</li>
+<li>**IETF RFC 7830**：EDNS Padding</li>
+<li>**IETF RFC 2136**：DNS 动态更新 <a href="https://www.rfc-editor.org/rfc/rfc2136.html">https://www.rfc-editor.org/rfc/rfc2136.html</a></li>
+<li>**IETF RFC 1996**：区域变更通知 (NOTIFY) <a href="https://www.rfc-editor.org/rfc/rfc1996.html">https://www.rfc-editor.org/rfc/rfc1996.html</a></li>
 </ul>
 <p><b>DNS 记录类型定义：</b></p><ul>
 <li>**IANA DNS Parameters Registry**：DNS 参数注册表 <a href="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml">https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml</a></li>
+<li>**IETF RFC 2782**：SRV 记录与 priority/weight 选择</li>
+<li>**IETF RFC 3596**：AAAA 记录</li>
+<li>**IETF RFC 7505**：空 MX 记录</li>
+<li>**IETF RFC 9460**：SVCB / HTTPS 服务绑定</li>
+<li>**IETF RFC 8659**：CAA 记录</li>
 </ul>
 <p><b>DNS 传输协议：</b></p><ul>
 <li>**IETF RFC 7766**：DNS over TCP 实现要求 <a href="https://www.rfc-editor.org/rfc/rfc7766.html">https://www.rfc-editor.org/rfc/rfc7766.html</a></li>
-<li>**IETF RFC 8484**：DNS over HTTPS (DoH)（参考） <a href="https://www.rfc-editor.org/rfc/rfc8484.html">https://www.rfc-editor.org/rfc/rfc8484.html</a></li>
+<li>**IETF RFC 7858**：DNS over TLS <a href="https://www.rfc-editor.org/rfc/rfc7858.html">https://www.rfc-editor.org/rfc/rfc7858.html</a></li>
+<li>**IETF RFC 8484**：DNS over HTTPS (DoH) <a href="https://www.rfc-editor.org/rfc/rfc8484.html">https://www.rfc-editor.org/rfc/rfc8484.html</a></li>
+<li>**IETF RFC 8305**：Happy Eyeballs v2</li>
 </ul>
-<p><b>IPv6 地址记录：</b></p><ul>
-<li>**IETF RFC 3596**：DNS 对 IPv6 的扩展 (AAAA 记录) <a href="https://www.rfc-editor.org/rfc/rfc3596.html">https://www.rfc-editor.org/rfc/rfc3596.html</a></li>
+<p><b>DNSSEC：</b></p><ul>
+<li>**IETF RFC 4033 / 4034 / 4035**：DNSSEC 简介、资源记录与协议修改</li>
+<li>**IETF RFC 5011**：DNSSEC 信任锚自动更新</li>
+<li>**IETF RFC 5155**：NSEC3 哈希认证拒绝</li>
+<li>**IETF RFC 5702 / 6605 / 8080**：RSA、ECDSA、Ed25519/Ed448</li>
+<li>**IETF RFC 8767**：serve-stale</li>
+<li>**IETF RFC 8945**：TSIG</li>
+<li>**IETF RFC 9156**：QNAME 最小化</li>
 </ul>
-<p><b>邮件交换记录：</b></p><ul>
-<li>**IETF RFC 1035 §3.3.9**：MX 记录定义</li>
-<li>**IETF RFC 7505**：空 MX 记录（"." 表示不接收邮件） <a href="https://www.rfc-editor.org/rfc/rfc7505.html">https://www.rfc-editor.org/rfc/rfc7505.html</a></li>
+<p><b>区域传输与本地名称：</b></p><ul>
+<li>**IETF RFC 5936**：AXFR</li>
+<li>**IETF RFC 1995**：IXFR</li>
+<li>**IETF RFC 6761**：localhost 特殊用途域名</li>
 </ul>
-<p><b>服务定位记录：</b></p><ul>
-<li>**IETF RFC 2782**：DNS SRV 记录 <a href="https://www.rfc-editor.org/rfc/rfc2782.html">https://www.rfc-editor.org/rfc/rfc2782.html</a></li>
-</ul>
+<h1 class="doxsection"><a class="anchor" id="dns_capabilities"></a>
+实现能力</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">能力  </th><th class="markdownTableHeadNone">覆盖  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">报文/记录 API  </td><td class="markdownTableBodyNone">完整 <span class="tt"><a class="el" href="classneforce_1_1dns__message.html" title="可读写的 DNS 报文">dns_message</a></span> 创建/解析/序列化、任意 section/opcode、<span class="tt">RAW_RR</span>、未知类型与最大名称边界  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">解析严格性  </td><td class="markdownTableBodyNone">压缩指针环/前向/越界/保留标签拒绝，OPT 仅 ADDITIONAL 且唯一，TTL 高位归零，SVCB 参数有序，CAA Tag/Value 校验  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">传输  </td><td class="markdownTableBodyNone">UDP/TCP、TC 回退、同步/异步 DoT（会话恢复/TFO/空闲池）、DoH（HTTP/1.1 chunked、HTTP/2 同步/异步连接复用/HPACK/流控）  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">缓存  </td><td class="markdownTableBodyNone">LRU 容量、TTL、RFC 2308 正/负缓存、RFC 8767 serve-stale、prefetch、ECS 精确隔离与 scope 安全  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">EDNS  </td><td class="markdownTableBodyNone">ECS/Cookie/Padding、扩展 RCODE、FORMERR/NOTIMP 无 EDNS 回退与服务器能力缓存  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Cookie  </td><td class="markdownTableBodyNone">客户端生命周期、BADCOOKIE 重试、server cookie 轮换保留/无新 cookie 清理  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">记录类型  </td><td class="markdownTableBodyNone">A、AAAA、NS、CNAME、SOA、PTR、HINFO、MX、TXT、SIG、SRV、NAPTR、DS、SSHFP、RRSIG、NSEC、DNSKEY、NSEC3、NSEC3PARAM、TLSA、SVCB/HTTPS、URI、CAA、ANY  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">名称策略  </td><td class="markdownTableBodyNone">search_domains、ndots、hosts 多地址、<span class="tt">localhost.</span>/<span class="tt">*.localhost.</span>、系统 resolv.conf/注册表、sortlist  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">上游  </td><td class="markdownTableBodyNone">主/备服务器、健康评分、隔离/探测、动态超时、rotate，非零 RCODE/空 NOERROR 切换  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DNSSEC  </td><td class="markdownTableBodyNone">RRSIG/DNSKEY/DS 链、AD、NSEC/NSEC3、opt-out、aggressive cache、Ed448、RFC 5011  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">区域传输  </td><td class="markdownTableBodyNone">AXFR/IXFR、TCP/DoT、TSIG（md5/sha1/sha256/sha512）、流式回调、IXFR 回退、总 deadline  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">动态更新  </td><td class="markdownTableBodyNone">RFC 2136 Zone/Prerequisite/Update，RFC 1996 NOTIFY，UDP/TCP  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">服务选择  </td><td class="markdownTableBodyNone">RFC 2782 SRV priority/weight 排序与 <span class="tt">select_srv</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">并发  </td><td class="markdownTableBodyNone">内置 reactor/coroutine，<span class="tt">set_context</span>/<span class="tt">poll</span>/<span class="tt"><a class="el" href="group___executor.html#gaeed212374a5b8ed0d2cdda90e7bbb4f9" title="向执行器投递 handler">post</a></span> 供外部事件循环驱动，异步 DoH/DoT 连接池  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">安全  </td><td class="markdownTableBodyNone">0x20 大小写随机化、随机 TXID、源端口轮换、TSIG、严格报文校验  </td></tr>
+</table>
 <h1 class="doxsection"><a class="anchor" id="dns_message_structure"></a>
 DNS 消息结构</h1>
 <p>根据 RFC 1035 §4.1，DNS 消息由以下部分组成：</p>
@@ -210,7 +342,11 @@ DNS 消息结构</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">8  </td><td class="markdownTableBodyNone">RA  </td><td class="markdownTableBodyNone">递归可用  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">9-11  </td><td class="markdownTableBodyNone">Z  </td><td class="markdownTableBodyNone">保留位（必须为0）  </td></tr>
+<td class="markdownTableBodyNone">9  </td><td class="markdownTableBodyNone">Z  </td><td class="markdownTableBodyNone">保留位  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">10  </td><td class="markdownTableBodyNone">AD  </td><td class="markdownTableBodyNone">数据已通过 DNSSEC 验证（RFC 4035）  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">11  </td><td class="markdownTableBodyNone">CD  </td><td class="markdownTableBodyNone">关闭 DNSSEC 检查（RFC 4035）  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">12-15  </td><td class="markdownTableBodyNone">RCODE  </td><td class="markdownTableBodyNone">响应码：0=无错误, 1=格式错误, 2=服务器失败, 3=名称错误等  </td></tr>
 </table>
@@ -238,6 +374,32 @@ DNS 记录类型</h1>
 <td class="markdownTableBodyNone">AAAA  </td><td class="markdownTableBodyNone">28  </td><td class="markdownTableBodyNone">RFC 3596  </td><td class="markdownTableBodyNone">IPv6 地址  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">SRV  </td><td class="markdownTableBodyNone">33  </td><td class="markdownTableBodyNone">RFC 2782  </td><td class="markdownTableBodyNone">服务定位器  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">NAPTR  </td><td class="markdownTableBodyNone">35  </td><td class="markdownTableBodyNone">RFC 3403  </td><td class="markdownTableBodyNone">命名权威指针  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DS  </td><td class="markdownTableBodyNone">43  </td><td class="markdownTableBodyNone">RFC 4034  </td><td class="markdownTableBodyNone">委派签名  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">SSHFP  </td><td class="markdownTableBodyNone">44  </td><td class="markdownTableBodyNone">RFC 4255  </td><td class="markdownTableBodyNone">SSH 主机密钥指纹  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RRSIG  </td><td class="markdownTableBodyNone">46  </td><td class="markdownTableBodyNone">RFC 4034  </td><td class="markdownTableBodyNone">资源记录签名  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">NSEC  </td><td class="markdownTableBodyNone">47  </td><td class="markdownTableBodyNone">RFC 4034  </td><td class="markdownTableBodyNone">下一安全记录  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DNSKEY  </td><td class="markdownTableBodyNone">48  </td><td class="markdownTableBodyNone">RFC 4034  </td><td class="markdownTableBodyNone">DNS 公钥  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">NSEC3  </td><td class="markdownTableBodyNone">50  </td><td class="markdownTableBodyNone">RFC 5155  </td><td class="markdownTableBodyNone">哈希认证拒绝  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">NSEC3PARAM  </td><td class="markdownTableBodyNone">51  </td><td class="markdownTableBodyNone">RFC 5155  </td><td class="markdownTableBodyNone">NSEC3 参数  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">TLSA  </td><td class="markdownTableBodyNone">52  </td><td class="markdownTableBodyNone">RFC 6698  </td><td class="markdownTableBodyNone">TLS 证书关联  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">SVCB  </td><td class="markdownTableBodyNone">64  </td><td class="markdownTableBodyNone">RFC 9460  </td><td class="markdownTableBodyNone">服务绑定  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">HTTPS  </td><td class="markdownTableBodyNone">65  </td><td class="markdownTableBodyNone">RFC 9460  </td><td class="markdownTableBodyNone">HTTPS 服务绑定  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">URI  </td><td class="markdownTableBodyNone">256  </td><td class="markdownTableBodyNone">RFC 7553  </td><td class="markdownTableBodyNone">URI 映射  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">CAA  </td><td class="markdownTableBodyNone">257  </td><td class="markdownTableBodyNone">RFC 8659  </td><td class="markdownTableBodyNone">证书颁发机构授权  </td></tr>
 </table>
 <h1 class="doxsection"><a class="anchor" id="dns_opcodes"></a>
 操作码与响应码</h1>
@@ -283,22 +445,27 @@ DNS 记录类型</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">4  </td><td class="markdownTableBodyNone">HS  </td><td class="markdownTableBodyNone">Hesiod  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">254  </td><td class="markdownTableBodyNone">NONE  </td><td class="markdownTableBodyNone">动态更新删除/不存在  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">255  </td><td class="markdownTableBodyNone">ANY  </td><td class="markdownTableBodyNone">任何类（通配）  </td></tr>
 </table>
 <h1 class="doxsection"><a class="anchor" id="dns_transport"></a>
 DNS 传输协议</h1>
-<p>根据 RFC 1035 §4.2 和 RFC 7766：</p><ul>
-<li>**UDP**：默认传输协议，消息大小限制为 512 字节（EDNS0 可扩展）</li>
-<li>**TCP**：当响应被截断（TC 标志置位）或消息超过 UDP 限制时自动切换</li>
-<li>**本实现**：优先使用 UDP，若响应截断则自动通过 TCP 重试</li>
+<p>根据 RFC 1035 §4.2、RFC 7766、RFC 7858 与 RFC 8484：</p><ul>
+<li>**UDP**：默认传输，传统 512 字节上限，EDNS0 可协商更大载荷</li>
+<li>**TCP**：TC 截断或超过 UDP 限制时自动回退，支持长度分帧与连接复用</li>
+<li>**DoT**：TLS + ALPN，支持 SNI/证书校验、TLS 会话恢复与 TCP Fast Open</li>
+<li>**DoH**：HTTP/1.1 chunked 与 HTTP/2 HPACK、流控、连接复用</li>
+<li>**本实现**：优先 UDP，截断自动 TCP，可显式选择 TCP/DoT/DoH</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="dns_caching"></a>
 DNS 缓存机制</h1>
-<p>根据 RFC 1035 §7.2 的 TTL 规范：</p><ul>
-<li>每条资源记录包含 TTL（生存时间，秒）</li>
-<li>缓存条目按记录的 TTL 值过期</li>
-<li>本实现支持自定义缓存 TTL 上限（默认 300 秒）</li>
-<li>缓存条目在查询前检查有效期，过期后自动刷新</li>
+<p>根据 RFC 2181、RFC 2308 与 RFC 8767：</p><ul>
+<li>每条资源记录包含 TTL，最高位为 1 的非法 TTL 按 0 处理</li>
+<li>缓存使用 LRU 容量上限，并可配置 TTL 上限</li>
+<li>NXDOMAIN/NODATA 使用 SOA TTL 与 MINIMUM 的较小值，无 SOA 的 NODATA 不缓存</li>
+<li><span class="tt">serve_stale</span> 在上游失败时可在窗口内返回过期数据并标记 <span class="tt">stale</span></li>
+<li>ECS 响应 scope&gt;0 时不写入无 ECS 的全局键，避免跨客户端串缓存</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="reverse_dns"></a>
 反向 DNS 查询</h1>
@@ -317,7 +484,27 @@ DNS 缓存机制</h1>
 <a href="https://developers.google.com/speed/public-dns">https://developers.google.com/speed/public-dns</a> </dd>
 <dd>
 <a href="https://www.cloudflare.com/learning/dns/what-is-dns/">https://www.cloudflare.com/learning/dns/what-is-dns/</a></dd></dl>
-</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">枚举类型说明</h2>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">类型定义说明</h2>
+<a id="gafbbaf9437973f74091ec26ff9ffffbda" name="gafbbaf9437973f74091ec26ff9ffffbda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafbbaf9437973f74091ec26ff9ffffbda">&#9670;&#160;</a></span>dnssec_fetch</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#gafbbaf9437973f74091ec26ff9ffffbda">neforce::dnssec_fetch</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>DNSSEC 辅助查询回调 </p>
+<p>用于获取指定名称与类型的 RRset。回调应返回原始应答验证器，自身负责筛选与校验。 </p>
+
+<p class="definition">在文件 <a class="el" href="dnssec_8hpp_source.html">dnssec.hpp</a> 第 <a class="el" href="dnssec_8hpp_source.html#l00169">169</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">枚举类型说明</h2>
 <a id="gacf25e2c681fec01ffd7aa44f4fc73b06" name="gacf25e2c681fec01ffd7aa44f4fc73b06"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gacf25e2c681fec01ffd7aa44f4fc73b06">&#9670;&#160;</a></span>dns_class</h2>
 
@@ -338,20 +525,21 @@ DNS 缓存机制</h1>
 </table>
 </div><div class="memdoc">
 
-<p>DNS查询类枚举 </p>
-<p>定义DNS查询的类别（CLASS），指定查询的协议族。 符合 RFC 1035 §3.2.4 和 IANA DNS Parameters 注册表。 </p>
+<p>DNS 查询类枚举 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggacf25e2c681fec01ffd7aa44f4fc73b06ae43bd933c18b06d29f9c46cce78de0f2" name="ggacf25e2c681fec01ffd7aa44f4fc73b06ae43bd933c18b06d29f9c46cce78de0f2"></a>INTERNET&#160;</td><td class="fielddoc"><p>Internet (IN) </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e" name="ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e"></a>internet&#160;</td><td class="fielddoc"><p>Internet (IN) </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggacf25e2c681fec01ffd7aa44f4fc73b06a7f903fc95c5f6059a3c0d1b22820dbf7" name="ggacf25e2c681fec01ffd7aa44f4fc73b06a7f903fc95c5f6059a3c0d1b22820dbf7"></a>CHAOS&#160;</td><td class="fielddoc"><p>CHAOS </p>
+<tr><td class="fieldname"><a id="ggacf25e2c681fec01ffd7aa44f4fc73b06ae922898342e5f93212d28406d9e7f706" name="ggacf25e2c681fec01ffd7aa44f4fc73b06ae922898342e5f93212d28406d9e7f706"></a>chaos&#160;</td><td class="fielddoc"><p>CHAOS </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggacf25e2c681fec01ffd7aa44f4fc73b06a968ced8fabc2a848519f87df57607aee" name="ggacf25e2c681fec01ffd7aa44f4fc73b06a968ced8fabc2a848519f87df57607aee"></a>HESIOD&#160;</td><td class="fielddoc"><p>Hesiod </p>
+<tr><td class="fieldname"><a id="ggacf25e2c681fec01ffd7aa44f4fc73b06abe422e28540d5e5c3f754dc6be7740a9" name="ggacf25e2c681fec01ffd7aa44f4fc73b06abe422e28540d5e5c3f754dc6be7740a9"></a>hesiod&#160;</td><td class="fielddoc"><p>Hesiod </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggacf25e2c681fec01ffd7aa44f4fc73b06a8e1bde3c3d303163521522cf1d62f21f" name="ggacf25e2c681fec01ffd7aa44f4fc73b06a8e1bde3c3d303163521522cf1d62f21f"></a>ANY&#160;</td><td class="fielddoc"><p>任何类 </p>
+<tr><td class="fieldname"><a id="ggacf25e2c681fec01ffd7aa44f4fc73b06a334c4a4c42fdb79d7ebc3e73b517e6f8" name="ggacf25e2c681fec01ffd7aa44f4fc73b06a334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>NONE </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggacf25e2c681fec01ffd7aa44f4fc73b06a100b8cad7cf2a56f6df78f171f97a1ec" name="ggacf25e2c681fec01ffd7aa44f4fc73b06a100b8cad7cf2a56f6df78f171f97a1ec"></a>any&#160;</td><td class="fielddoc"><p>任何类 </p>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dns__message_8hpp_source.html">dns_message.hpp</a> 第 <a class="el" href="dns__message_8hpp_source.html#l00191">191</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dns__message_8hpp_source.html">dns_message.hpp</a> 第 <a class="el" href="dns__message_8hpp_source.html#l00291">291</a> 行定义.</p>
 
 </div>
 </div>
@@ -375,22 +563,21 @@ DNS 缓存机制</h1>
 </table>
 </div><div class="memdoc">
 
-<p>DNS操作码枚举 </p>
-<p>定义DNS消息的操作类型，指定查询或响应的目的。 </p>
+<p>DNS 操作码枚举 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggaf089145255700aa06c27bd9442ec6a7da5662080872eece1e1ceeec5750198283" name="ggaf089145255700aa06c27bd9442ec6a7da5662080872eece1e1ceeec5750198283"></a>QUERY&#160;</td><td class="fielddoc"><p>标准查询 </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggaf089145255700aa06c27bd9442ec6a7da1b1cc7f086b3f074da452bc3129981eb" name="ggaf089145255700aa06c27bd9442ec6a7da1b1cc7f086b3f074da452bc3129981eb"></a>query&#160;</td><td class="fielddoc"><p>标准查询 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggaf089145255700aa06c27bd9442ec6a7da418263145671bab1c1942979a2f30355" name="ggaf089145255700aa06c27bd9442ec6a7da418263145671bab1c1942979a2f30355"></a>IQUERY&#160;</td><td class="fielddoc"><p>反向查询 </p>
+<tr><td class="fieldname"><a id="ggaf089145255700aa06c27bd9442ec6a7dad0b1d9d744e07950139e18bd05be5b0c" name="ggaf089145255700aa06c27bd9442ec6a7dad0b1d9d744e07950139e18bd05be5b0c"></a>iquery&#160;</td><td class="fielddoc"><p>反向查询 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggaf089145255700aa06c27bd9442ec6a7da5f241c8c8f985b3c51e05d39cf030f4c" name="ggaf089145255700aa06c27bd9442ec6a7da5f241c8c8f985b3c51e05d39cf030f4c"></a>STATUS&#160;</td><td class="fielddoc"><p>服务器状态请求 </p>
+<tr><td class="fieldname"><a id="ggaf089145255700aa06c27bd9442ec6a7da9acb44549b41563697bb490144ec6258" name="ggaf089145255700aa06c27bd9442ec6a7da9acb44549b41563697bb490144ec6258"></a>status&#160;</td><td class="fielddoc"><p>服务器状态请求 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggaf089145255700aa06c27bd9442ec6a7da9d087bfb809874e1b3e9adcbae8ca761" name="ggaf089145255700aa06c27bd9442ec6a7da9d087bfb809874e1b3e9adcbae8ca761"></a>NOTIFY&#160;</td><td class="fielddoc"><p>区域通知 </p>
+<tr><td class="fieldname"><a id="ggaf089145255700aa06c27bd9442ec6a7daa4510384236c8e83a0cf3b6d8b987aef" name="ggaf089145255700aa06c27bd9442ec6a7daa4510384236c8e83a0cf3b6d8b987aef"></a>notify&#160;</td><td class="fielddoc"><p>区域通知 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggaf089145255700aa06c27bd9442ec6a7da15a8022d0ed9cd9c2a2e756822703eb4" name="ggaf089145255700aa06c27bd9442ec6a7da15a8022d0ed9cd9c2a2e756822703eb4"></a>UPDATE&#160;</td><td class="fielddoc"><p>区域更新 </p>
+<tr><td class="fieldname"><a id="ggaf089145255700aa06c27bd9442ec6a7da3ac340832f29c11538fbe2d6f75e8bcc" name="ggaf089145255700aa06c27bd9442ec6a7da3ac340832f29c11538fbe2d6f75e8bcc"></a>update&#160;</td><td class="fielddoc"><p>区域更新 </p>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dns__message_8hpp_source.html">dns_message.hpp</a> 第 <a class="el" href="dns__message_8hpp_source.html#l00176">176</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dns__message_8hpp_source.html">dns_message.hpp</a> 第 <a class="el" href="dns__message_8hpp_source.html#l00279">279</a> 行定义.</p>
 
 </div>
 </div>
@@ -414,24 +601,59 @@ DNS 缓存机制</h1>
 </table>
 </div><div class="memdoc">
 
-<p>DNS响应码枚举 </p>
-<p>定义DNS服务器返回的响应状态码。 </p>
+<p>DNS 响应码枚举 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa71b596df7cfe9f22486d013e022dab21" name="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa71b596df7cfe9f22486d013e022dab21"></a>NON_ERROR&#160;</td><td class="fielddoc"><p>无错误，查询成功 </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa7329021f2ca1ac065d61bfb192fd4c53" name="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa7329021f2ca1ac065d61bfb192fd4c53"></a>non_error&#160;</td><td class="fielddoc"><p>无错误，查询成功 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa57779da5393b24165afff75397dd8862" name="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa57779da5393b24165afff75397dd8862"></a>FORMAT_ERROR&#160;</td><td class="fielddoc"><p>格式错误，服务器无法解析查询 </p>
+<tr><td class="fieldname"><a id="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa0f045e5fc756540d919108e3229df7cb" name="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa0f045e5fc756540d919108e3229df7cb"></a>format_error&#160;</td><td class="fielddoc"><p>格式错误，服务器无法解析查询 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aaf3be33aa3dbdb9c86e55775e9c67ffb5" name="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aaf3be33aa3dbdb9c86e55775e9c67ffb5"></a>SERVER_FAILURE&#160;</td><td class="fielddoc"><p>服务器失败，无法处理查询 </p>
+<tr><td class="fieldname"><a id="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa3a169f67a2b179c0dcdd889bfce54d5f" name="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa3a169f67a2b179c0dcdd889bfce54d5f"></a>server_failure&#160;</td><td class="fielddoc"><p>服务器失败，无法处理查询 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aaf8776b19ae67c635b8a9dff25f1fae8d" name="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aaf8776b19ae67c635b8a9dff25f1fae8d"></a>NAME_ERROR&#160;</td><td class="fielddoc"><p>名称错误，域名不存在 </p>
+<tr><td class="fieldname"><a id="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aaf9d45d9df79a994db1c6d2275123acbd" name="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aaf9d45d9df79a994db1c6d2275123acbd"></a>name_error&#160;</td><td class="fielddoc"><p>名称错误，域名不存在 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa3e860a081575fc82cc7b6ed2ca602947" name="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa3e860a081575fc82cc7b6ed2ca602947"></a>NOT_IMPLEMENTED&#160;</td><td class="fielddoc"><p>未实现，服务器不支持该查询类型 </p>
+<tr><td class="fieldname"><a id="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa63877363c706f5095d05a54f8b57b0ae" name="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa63877363c706f5095d05a54f8b57b0ae"></a>not_implemented&#160;</td><td class="fielddoc"><p>未实现，服务器不支持该查询类型 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa392253eaea22aafdb199bc238bafc082" name="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa392253eaea22aafdb199bc238bafc082"></a>REFUSED&#160;</td><td class="fielddoc"><p>拒绝，服务器拒绝执行查询 </p>
+<tr><td class="fieldname"><a id="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa723634aa8cde73188d4661bb3fe81ce4" name="gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa723634aa8cde73188d4661bb3fe81ce4"></a>refused&#160;</td><td class="fielddoc"><p>拒绝，服务器拒绝执行查询 </p>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="dns__message_8hpp_source.html">dns_message.hpp</a> 第 <a class="el" href="dns__message_8hpp_source.html#l00204">204</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="dns__message_8hpp_source.html">dns_message.hpp</a> 第 <a class="el" href="dns__message_8hpp_source.html#l00303">303</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga123c237a2a6ad8b5c5a077ef761bb86a" name="ga123c237a2a6ad8b5c5a077ef761bb86a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga123c237a2a6ad8b5c5a077ef761bb86a">&#9670;&#160;</a></span>dns_section</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga123c237a2a6ad8b5c5a077ef761bb86a">neforce::dns_section</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>DNS 消息段标识 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga123c237a2a6ad8b5c5a077ef761bb86aa5494af1f14a8c19939968c3e9e2d4f79" name="gga123c237a2a6ad8b5c5a077ef761bb86aa5494af1f14a8c19939968c3e9e2d4f79"></a>question&#160;</td><td class="fielddoc"><p>问题段 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga123c237a2a6ad8b5c5a077ef761bb86aaa363b8d13575101a0226e8d0d054f2e7" name="gga123c237a2a6ad8b5c5a077ef761bb86aaa363b8d13575101a0226e8d0d054f2e7"></a>answer&#160;</td><td class="fielddoc"><p>回答段 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga123c237a2a6ad8b5c5a077ef761bb86aa873e9c0b50183b613336eea1020f4369" name="gga123c237a2a6ad8b5c5a077ef761bb86aa873e9c0b50183b613336eea1020f4369"></a>authority&#160;</td><td class="fielddoc"><p>权威段 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga123c237a2a6ad8b5c5a077ef761bb86aa15610cc2660e28558e4b5db089797908" name="gga123c237a2a6ad8b5c5a077ef761bb86aa15610cc2660e28558e4b5db089797908"></a>additional&#160;</td><td class="fielddoc"><p>附加段 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="dns__message_8hpp_source.html">dns_message.hpp</a> 第 <a class="el" href="dns__message_8hpp_source.html#l00410">410</a> 行定义.</p>
 
 </div>
 </div>
@@ -448,7 +670,7 @@ DNS 缓存机制</h1>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

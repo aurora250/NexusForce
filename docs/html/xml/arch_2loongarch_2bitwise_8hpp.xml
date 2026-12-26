@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="arch_2loongarch_2bitwise_8hpp" kind="file" language="C++">
+    <compoundname>arch/loongarch/bitwise.hpp</compoundname>
+    <includes refid="scalar_2bitwise_8hpp" local="yes">NeForce/core/simd/scalar/bitwise.hpp</includes>
+    <includedby refid="bitwise_8hpp" local="yes">bitwise.hpp</includedby>
+    <incdepgraph>
+      <node id="6">
+        <label>NeForce/core/config/c++config.hpp</label>
+        <link refid="c_09_09config_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>NeForce/core/config/version.hpp</label>
+        <link refid="version_8hpp_source"/>
+      </node>
+      <node id="1">
+        <label>bitwise.hpp</label>
+        <link refid="arch_2loongarch_2bitwise_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>NeForce/core/simd/scalar/bitwise.hpp</label>
+        <link refid="scalar_2bitwise_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>NeForce/core/simd/scalar/lane.hpp</label>
+        <link refid="lane_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>NeForce/core/simd/types.hpp</label>
+        <link refid="simd_2types_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>NeForce/core/typeinfo/types.hpp</label>
+        <link refid="typeinfo_2types_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>cassert</label>
+      </node>
+      <node id="9">
+        <label>immintrin.h</label>
+      </node>
+      <node id="10">
+        <label>intrin.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>block.hpp</label>
+        <link refid="arch_2arm_2block_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>bitwise.hpp</label>
+        <link refid="arch_2loongarch_2bitwise_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>block.hpp</label>
+        <link refid="arch_2loongarch_2block_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>block.hpp</label>
+        <link refid="arch_2riscv_2block_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>block.hpp</label>
+        <link refid="arch_2x86_2block_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>bitwise.hpp</label>
+        <link refid="bitwise_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>block.hpp</label>
+        <link refid="block_8hpp"/>
+      </node>
+    </invincdepgraph>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>NEFORCE_CORE_SIMD_BITWISE_LOONGARCH_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_CORE_SIMD_BITWISE_LOONGARCH_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeForce/core/simd/scalar/bitwise.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>NEFORCE_SIMD_BRANCH_LOONGARCH</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
+<codeline lineno="6"><highlight class="normal">NEFORCE_BEGIN_SIMD__</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga5c8f817bfdd41e91d544a024fb2ce13d" kindref="member">bit_and</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>__lsx_vand_v(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gaa32a9f26b9f22692c768af72a0e9fa70" kindref="member">bit_or</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>__lsx_vor_v(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga0927cb19883cca7480d7e07e2229334c" kindref="member">bit_xor</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>__lsx_vxor_v(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga6cd2bf2dd5a7f6785e7370db545ffef3" kindref="member">bit_not</ref>(vec128_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>__lsx_vnor_v(v,<sp/>v);<sp/>}</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga05dabcf3c667e889b84fec87b90cdf62" kindref="member">bit_andnot</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>__lsx_vand_v(a,<sp/>__lsx_vnor_v(b,<sp/>b));</highlight></codeline>
+<codeline lineno="47"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga36ddb548398ae3dc5477eabc7c4facf6" kindref="member">vec256_t</ref><sp/><ref refid="group___s_i_m_d_1ga5c8f817bfdd41e91d544a024fb2ce13d" kindref="member">bit_and</ref>(vec256_t<sp/>a,<sp/>vec256_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_LASX)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lasx_xvand_v(a,<sp/>b);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::bit_and(a,<sp/>b);</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga36ddb548398ae3dc5477eabc7c4facf6" kindref="member">vec256_t</ref><sp/><ref refid="group___s_i_m_d_1gaa32a9f26b9f22692c768af72a0e9fa70" kindref="member">bit_or</ref>(vec256_t<sp/>a,<sp/>vec256_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_LASX)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lasx_xvor_v(a,<sp/>b);</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::bit_or(a,<sp/>b);</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga36ddb548398ae3dc5477eabc7c4facf6" kindref="member">vec256_t</ref><sp/><ref refid="group___s_i_m_d_1ga0927cb19883cca7480d7e07e2229334c" kindref="member">bit_xor</ref>(vec256_t<sp/>a,<sp/>vec256_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_LASX)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lasx_xvxor_v(a,<sp/>b);</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::bit_xor(a,<sp/>b);</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga544eea78d226cbd1b5ce43ca5101cbcc" kindref="member">vec512_t</ref><sp/><ref refid="group___s_i_m_d_1ga5c8f817bfdd41e91d544a024fb2ce13d" kindref="member">bit_and</ref>(vec512_t<sp/>a,<sp/>vec512_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::bit_and(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga544eea78d226cbd1b5ce43ca5101cbcc" kindref="member">vec512_t</ref><sp/><ref refid="group___s_i_m_d_1gaa32a9f26b9f22692c768af72a0e9fa70" kindref="member">bit_or</ref>(vec512_t<sp/>a,<sp/>vec512_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::bit_or(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga544eea78d226cbd1b5ce43ca5101cbcc" kindref="member">vec512_t</ref><sp/><ref refid="group___s_i_m_d_1ga0927cb19883cca7480d7e07e2229334c" kindref="member">bit_xor</ref>(vec512_t<sp/>a,<sp/>vec512_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::bit_xor(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">scalar::popcount;</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">scalar::shift_left_bytes;</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">scalar::shift_right_bytes;</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal">NEFORCE_END_SIMD__</highlight></codeline>
+<codeline lineno="121"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_SIMD_BRANCH_LOONGARCH</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_SIMD_BITWISE_LOONGARCH_HPP__</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/simd/arch/loongarch/bitwise.hpp"/>
+  </compounddef>
+</doxygen>

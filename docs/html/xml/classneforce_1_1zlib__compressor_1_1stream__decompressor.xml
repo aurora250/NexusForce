@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1zlib__compressor_1_1stream__decompressor" kind="class" language="C++" prot="public">
     <compoundname>neforce::zlib_compressor::stream_decompressor</compoundname>
     <includes refid="zlib__compress_8hpp" local="no">zlib_compress.hpp</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a8682e97dcfd2476c776e350b62d21ecf" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt;::z_stream, decompressor_stream_deleter &gt;</type>
-        <definition>unique_ptr&lt;::z_stream, decompressor_stream_deleter&gt; neforce::zlib_compressor::stream_decompressor::stream_</definition>
+      <memberdef kind="variable" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a7d651ab2d117a8b533bbe808fabcbba0" prot="private" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* neforce::zlib_compressor::stream_decompressor::stream_</definition>
         <argsstring></argsstring>
         <name>stream_</name>
         <qualifiedname>neforce::zlib_compressor::stream_decompressor::stream_</qualifiedname>
@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="379" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="379" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="358" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="358" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1ad3ee6a49cab5c98178001815662ce64b" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -25,7 +25,6 @@
         <argsstring></argsstring>
         <name>initialized_</name>
         <qualifiedname>neforce::zlib_compressor::stream_decompressor::initialized_</qualifiedname>
-        <initializer>= false</initializer>
         <briefdescription>
 <para>是否已初始化 </para>
         </briefdescription>
@@ -33,15 +32,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="381" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="381" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="359" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="359" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a868f62484307f6033e7658c53d7d767c" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::zlib_compressor::stream_decompressor::bytes_input_</definition>
         <argsstring></argsstring>
         <name>bytes_input_</name>
         <qualifiedname>neforce::zlib_compressor::stream_decompressor::bytes_input_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>输入字节计数 </para>
         </briefdescription>
@@ -49,15 +47,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="382" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="382" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="360" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="360" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a4958f12fab44ac448120c0df33e0e6fb" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::zlib_compressor::stream_decompressor::bytes_output_</definition>
         <argsstring></argsstring>
         <name>bytes_output_</name>
         <qualifiedname>neforce::zlib_compressor::stream_decompressor::bytes_output_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>输出字节计数 </para>
         </briefdescription>
@@ -65,7 +62,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="383" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="383" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="361" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="361" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a0133bde7d1c714c78175e4ed60b74b3c" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::zlib_compressor::stream_decompressor::free_stream</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>free_stream</name>
+        <qualifiedname>neforce::zlib_compressor::stream_decompressor::free_stream</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="363" column="14"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -106,17 +119,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="391" column="18"/>
-        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="805" endline="813">neforce::format</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="371" column="18"/>
+        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="1256" endline="1261">neforce::format</references>
         <references refid="group___compression_1gga1de2655b7d87272a330ca4f143da4f32a7a990d405d2c6fb93aa8fbb0ec1a3b23" compoundref="zlib__compress_8hpp" startline="89">zlib</references>
         <referencedby refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1ac8327218dac2aab81bcd49bc7ff904e4">operator=</referencedby>
         <referencedby refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a304ca2e28f1371f5069db7d40f65056c">stream_decompressor</referencedby>
-        <referencedby refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a9c1d8abc380305c389e7c44e4f35e649">~stream_decompressor</referencedby>
+        <referencedby refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a671339e1a8fa438891065f8237570a6a">~stream_decompressor</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a9c1d8abc380305c389e7c44e4f35e649" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a671339e1a8fa438891065f8237570a6a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::zlib_compressor::stream_decompressor::~stream_decompressor</definition>
-        <argsstring>()=default</argsstring>
+        <argsstring>()</argsstring>
         <name>~stream_decompressor</name>
         <qualifiedname>neforce::zlib_compressor::stream_decompressor::~stream_decompressor</qualifiedname>
         <briefdescription>
@@ -126,7 +139,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="396" column="9"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="376" column="9"/>
         <references refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a72c6ed265e81a510f4cdd1656cb6350c">stream_decompressor</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a330315895ae2cfbd074c70911b439fd1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -144,7 +157,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="398" column="9"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="378" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a02f37b960a92d20eee0d7e1a743c39d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a72c6ed265e81a510f4cdd1656cb6350c" kindref="member">stream_decompressor</ref> &amp;</type>
@@ -161,7 +174,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="399" column="29"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="379" column="29"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a304ca2e28f1371f5069db7d40f65056c" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -190,7 +203,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="405" column="9"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="385" column="9"/>
         <references refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a72c6ed265e81a510f4cdd1656cb6350c">stream_decompressor</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1ac8327218dac2aab81bcd49bc7ff904e4" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
@@ -222,7 +235,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="412" column="29"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="392" column="29"/>
         <references refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a72c6ed265e81a510f4cdd1656cb6350c">stream_decompressor</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a8afcff2c61510ca7fd01405337bdadec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -276,7 +289,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="421" column="21"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="401" column="21"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
         <references refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a7e6a4d2585de1825f651b1a975ea4eed">finish</references>
       </memberdef>
@@ -305,7 +318,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="428" column="21"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="408" column="21"/>
         <referencedby refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a8afcff2c61510ca7fd01405337bdadec">decompress</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1af33977a3f41c40d0e8f3e6078f420c5c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -345,8 +358,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="435" column="14"/>
-        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="805" endline="813">neforce::format</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="415" column="14"/>
+        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="1256" endline="1261">neforce::format</references>
         <references refid="group___compression_1gga1de2655b7d87272a330ca4f143da4f32a7a990d405d2c6fb93aa8fbb0ec1a3b23" compoundref="zlib__compress_8hpp" startline="89">zlib</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a0c483ec1b97ff37977d815d79cf718bb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -372,10 +385,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="443" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="423" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a04fd891b17646ed490abd9c308967b1d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::zlib_compressor::stream_decompressor::bytes_input</definition>
         <argsstring>() const noexcept</argsstring>
         <name>bytes_input</name>
@@ -390,10 +403,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="449" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="449" bodyend="449"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="429" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="429" bodyend="429"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a777a2c91f93c4cae3be527ae810a4beb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::zlib_compressor::stream_decompressor::bytes_output</definition>
         <argsstring>() const noexcept</argsstring>
         <name>bytes_output</name>
@@ -408,7 +421,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="455" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="455" bodyend="455"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="435" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="435" bodyend="435"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1_1stream__decompressor_1aea9bd29f83005c3d2e58dadfd99a9040" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>double</type>
@@ -426,7 +439,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="461" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="461" bodyend="463"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="441" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="441" bodyend="443"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -435,7 +448,7 @@
     <detaileddescription>
 <para>支持分块解压缩数据，适用于处理流式压缩的数据。 维护解压缩状态，可以多次添加数据并最终完成。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="377" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="377" bodyend="464"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="356" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="356" bodyend="444"/>
     <listofallmembers>
       <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a04fd891b17646ed490abd9c308967b1d" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>bytes_input</name></member>
       <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a868f62484307f6033e7658c53d7d767c" prot="private" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>bytes_input_</name></member>
@@ -444,16 +457,17 @@
       <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a8afcff2c61510ca7fd01405337bdadec" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>decompress</name></member>
       <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1aea9bd29f83005c3d2e58dadfd99a9040" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>expansion_ratio</name></member>
       <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a7e6a4d2585de1825f651b1a975ea4eed" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>finish</name></member>
+      <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a0133bde7d1c714c78175e4ed60b74b3c" prot="private" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>free_stream</name></member>
       <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1ad3ee6a49cab5c98178001815662ce64b" prot="private" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>initialized_</name></member>
       <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a02f37b960a92d20eee0d7e1a743c39d9" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>operator=</name></member>
       <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1ac8327218dac2aab81bcd49bc7ff904e4" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>operator=</name></member>
       <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1af33977a3f41c40d0e8f3e6078f420c5c" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>reset</name></member>
       <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a0c483ec1b97ff37977d815d79cf718bb" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>soft_reset</name></member>
-      <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a8682e97dcfd2476c776e350b62d21ecf" prot="private" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>stream_</name></member>
+      <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a7d651ab2d117a8b533bbe808fabcbba0" prot="private" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>stream_</name></member>
       <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a72c6ed265e81a510f4cdd1656cb6350c" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>stream_decompressor</name></member>
       <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a330315895ae2cfbd074c70911b439fd1" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>stream_decompressor</name></member>
       <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a304ca2e28f1371f5069db7d40f65056c" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>stream_decompressor</name></member>
-      <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a9c1d8abc380305c389e7c44e4f35e649" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>~stream_decompressor</name></member>
+      <member refid="classneforce_1_1zlib__compressor_1_1stream__decompressor_1a671339e1a8fa438891065f8237570a6a" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor::stream_decompressor</scope><name>~stream_decompressor</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ranges_1_1join__view" kind="class" language="C++" prot="public">
     <compoundname>neforce::ranges::join_view</compoundname>
     <basecompoundref refid="structneforce_1_1ranges_1_1view__base" prot="public" virt="non-virtual">neforce::ranges::view_base&lt; join_view&lt; V &gt; &gt;</basecompoundref>
+    <includes refid="join__view_8hpp" local="no">join_view.hpp</includes>
     <templateparamlist>
       <param>
         <type>View</type>
@@ -12,46 +13,49 @@
     </templateparamlist>
     <sectiondef kind="public-type">
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1join__view_1ab735d2244dd8c79b37c4a5f655ef88a6" prot="public" static="no">
-        <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; V &gt;().begin())</type>
+        <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; V &gt;().<ref refid="classneforce_1_1ranges_1_1join__view_1abc8344500c540cc225238903152e0e6f" kindref="member">begin</ref>())</type>
         <definition>using neforce::ranges::join_view&lt; V &gt;::outer_iterator = decltype(_NEFORCE declval&lt;V&gt;().begin())</definition>
         <argsstring></argsstring>
         <name>outer_iterator</name>
         <qualifiedname>neforce::ranges::join_view::outer_iterator</qualifiedname>
         <briefdescription>
+<para>外层迭代器类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1319" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1319" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" line="132" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" bodystart="132" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1join__view_1af0777e818f907040746555675e0581a0" prot="public" static="no">
-        <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; V &gt;().end())</type>
+        <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; V &gt;().<ref refid="classneforce_1_1ranges_1_1join__view_1a662ffc73876195f43b0d200e1ffff49f" kindref="member">end</ref>())</type>
         <definition>using neforce::ranges::join_view&lt; V &gt;::outer_sentinel = decltype(_NEFORCE declval&lt;V&gt;().end())</definition>
         <argsstring></argsstring>
         <name>outer_sentinel</name>
         <qualifiedname>neforce::ranges::join_view::outer_sentinel</qualifiedname>
         <briefdescription>
+<para>外层哨兵类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1320" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1320" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" line="133" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" bodystart="133" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1join__view_1a1edeaecab0bab7969a6e86ef24ceb351" prot="public" static="no">
-        <type>join_iterator&lt; outer_iterator, outer_sentinel &gt;</type>
+        <type><ref refid="classneforce_1_1ranges_1_1join__iterator" kindref="compound">join_iterator</ref>&lt; <ref refid="classneforce_1_1ranges_1_1join__view_1ab735d2244dd8c79b37c4a5f655ef88a6" kindref="member">outer_iterator</ref>, <ref refid="classneforce_1_1ranges_1_1join__view_1af0777e818f907040746555675e0581a0" kindref="member">outer_sentinel</ref> &gt;</type>
         <definition>using neforce::ranges::join_view&lt; V &gt;::iterator = join_iterator&lt;outer_iterator, outer_sentinel&gt;</definition>
         <argsstring></argsstring>
         <name>iterator</name>
         <qualifiedname>neforce::ranges::join_view::iterator</qualifiedname>
         <briefdescription>
+<para>迭代器类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1321" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1321" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" line="134" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" bodystart="134" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -67,7 +71,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1349" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1349" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" line="193" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" bodystart="193" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -78,12 +82,13 @@
         <name>join_view</name>
         <qualifiedname>neforce::ranges::join_view::join_view</qualifiedname>
         <briefdescription>
+<para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1323" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" line="139" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1join__view_1a8359464eb1190cb697fc66557e6393cd" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -96,70 +101,99 @@
           <declname>base</declname>
         </param>
         <briefdescription>
+<para>构造函数 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>base</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层嵌套范围视图 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1324" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1324" bodyend="1325"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" line="144" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" bodystart="144" bodyend="145"/>
+        <references refid="classneforce_1_1ranges_1_1join__view_1a14e2ecd27ed2e60d4d330577d68b1d50" compoundref="join__view_8hpp" startline="181" endline="185">neforce::ranges::join_view&lt; V &gt;::base</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1join__view_1abc8344500c540cc225238903152e0e6f" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>iterator</type>
+        <type><ref refid="classneforce_1_1ranges_1_1join__view_1a1edeaecab0bab7969a6e86ef24ceb351" kindref="member">iterator</ref></type>
         <definition>iterator neforce::ranges::join_view&lt; V &gt;::begin</definition>
         <argsstring>()</argsstring>
         <name>begin</name>
         <qualifiedname>neforce::ranges::join_view::begin</qualifiedname>
         <briefdescription>
+<para>获取起始迭代器 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>指向第一个非空内层范围首元素的迭代器 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1327" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1327" bodyend="1327"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" line="151" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" bodystart="151" bodyend="151"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1join__view_1a662ffc73876195f43b0d200e1ffff49f" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>iterator</type>
+        <type><ref refid="classneforce_1_1ranges_1_1join__view_1a1edeaecab0bab7969a6e86ef24ceb351" kindref="member">iterator</ref></type>
         <definition>iterator neforce::ranges::join_view&lt; V &gt;::end</definition>
         <argsstring>()</argsstring>
         <name>end</name>
         <qualifiedname>neforce::ranges::join_view::end</qualifiedname>
         <briefdescription>
+<para>获取末尾迭代器 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>外层已到达末尾的迭代器 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1328" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1328" bodyend="1328"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" line="156" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" bodystart="156" bodyend="156"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1join__view_1a9758fed6c55ec5696570799e55722378" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>iterator</type>
+        <type><ref refid="classneforce_1_1ranges_1_1join__view_1a1edeaecab0bab7969a6e86ef24ceb351" kindref="member">iterator</ref></type>
         <definition>iterator neforce::ranges::join_view&lt; V &gt;::begin</definition>
         <argsstring>() const</argsstring>
         <name>begin</name>
         <qualifiedname>neforce::ranges::join_view::begin</qualifiedname>
     <requiresclause>Range&lt;const V&gt;    </requiresclause>
         <briefdescription>
+<para>获取常量起始迭代器 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>指向第一个非空内层范围首元素的迭代器 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1330" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1330" bodyend="1334"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" line="162" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" bodystart="162" bodyend="166"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1join__view_1ab3d7ec266acd010d9aa42dac2d6539cf" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>iterator</type>
+        <type><ref refid="classneforce_1_1ranges_1_1join__view_1a1edeaecab0bab7969a6e86ef24ceb351" kindref="member">iterator</ref></type>
         <definition>iterator neforce::ranges::join_view&lt; V &gt;::end</definition>
         <argsstring>() const</argsstring>
         <name>end</name>
         <qualifiedname>neforce::ranges::join_view::end</qualifiedname>
     <requiresclause>Range&lt;const V&gt;    </requiresclause>
         <briefdescription>
+<para>获取常量末尾迭代器 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>外层已到达末尾的迭代器 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1335" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1335" bodyend="1339"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" line="171" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" bodystart="171" bodyend="175"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1join__view_1a14e2ecd27ed2e60d4d330577d68b1d50" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
         <type>V</type>
@@ -169,12 +203,17 @@
         <qualifiedname>neforce::ranges::join_view::base</qualifiedname>
     <requiresclause>copy_constructible&lt;V&gt;    </requiresclause>
         <briefdescription>
+<para>获取底层视图的副本 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>底层视图的拷贝 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1341" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1341" bodyend="1345"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" line="181" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" bodystart="181" bodyend="185"/>
+        <referencedby refid="classneforce_1_1ranges_1_1join__view_1a8359464eb1190cb697fc66557e6393cd" compoundref="join__view_8hpp" startline="144" endline="145">neforce::ranges::join_view&lt; V &gt;::join_view</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1join__view_1a3b23455dae9c5b47c9ceb082c629ec2b" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
         <type>V</type>
@@ -183,22 +222,39 @@
         <name>base</name>
         <qualifiedname>neforce::ranges::join_view::base</qualifiedname>
         <briefdescription>
+<para>移出底层视图 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>被移动的底层视图 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1346" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1346" bodyend="1346"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" line="190" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" bodystart="190" bodyend="190"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
     </sectiondef>
-    <requiresclause>Range&lt;<ref refid="group___iterator_traits_1ga40e6d1c7cc7b8dad6c787116a34245da" kindref="member">iter_reference_t</ref>&lt;decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt;V&gt;().begin())&gt;&gt;    </requiresclause>
+    <requiresclause>Range&lt;<ref refid="group___iterator_traits_1ga40e6d1c7cc7b8dad6c787116a34245da" kindref="member">iter_reference_t</ref>&lt;decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt;V&gt;().<ref refid="classneforce_1_1ranges_1_1join__view_1abc8344500c540cc225238903152e0e6f" kindref="member">begin</ref>())&gt;&gt; &amp;&amp; common_range&lt;V&gt;    </requiresclause>
     <briefdescription>
+<para>展平嵌套范围的视图 </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>V</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>外层视图类型，其元素本身必须是范围 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
         <label>neforce::ranges::join_view&lt; V &gt;</label>
+        <link refid="classneforce_1_1ranges_1_1join__view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
@@ -210,6 +266,7 @@
     <collaborationgraph>
       <node id="1">
         <label>neforce::ranges::join_view&lt; V &gt;</label>
+        <link refid="classneforce_1_1ranges_1_1join__view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
@@ -218,7 +275,7 @@
         <link refid="structneforce_1_1ranges_1_1view__base"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1317" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1317" bodyend="1350"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" line="130" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/join_view.hpp" bodystart="130" bodyend="194"/>
     <listofallmembers>
       <member refid="classneforce_1_1ranges_1_1join__view_1a14e2ecd27ed2e60d4d330577d68b1d50" prot="public" virt="non-virtual"><scope>neforce::ranges::join_view</scope><name>base</name></member>
       <member refid="classneforce_1_1ranges_1_1join__view_1a3b23455dae9c5b47c9ceb082c629ec2b" prot="public" virt="non-virtual"><scope>neforce::ranges::join_view</scope><name>base</name></member>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1sparse__vector.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1sparse__vector.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -126,52 +147,63 @@ $(function(){initNavTree('classneforce_1_1sparse__vector.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#aba75ed6a9696ac5610d0f726c807ba35">erase</a>(iterator first, iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a44e6ad694253dfcdc846cac0b82cd12d">find</a>(const key_type &amp;key)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a9212d5c0eda3f7bb3f4447fd0ad95345">find</a>(const key_type &amp;key) const</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ab103a38ac7b6eba2db47acb94985d57a">insert_equal</a>(const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ae0d94c42fb66a67926b01789d6c32174">insert_equal</a>(value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a0f40f7a786a7127ff060c60cc644d087">insert_equal</a>(iterator position, const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#aaa6b9122cbb54c1809e103a3e1ea3071">insert_equal</a>(iterator position, value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a59451d47aaaaf5feca534e63cc352a49">insert_equal</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a30de301b6a7d1fd3ff75dbd0cbfe2923">insert_unique</a>(const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#aafab70f192c48c329b7db5495386cee9">insert_unique</a>(value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a251a3eb424a704ee8dc3d1fad0180239">insert_unique</a>(iterator position, const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a956acb923fb7a8761a0f77471d4e1519">insert_unique</a>(iterator position, value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#af34094ab6f5912fbb4a042a926ef66a8">insert_unique</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a1fb96ba60c4aee5b96dc7b9bfc47baaa">iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a5305a36ccb92fd00f392ea078b308f7e">key_compare</a>() const noexcept(is_nothrow_copy_constructible_v&lt; Compare &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a094827ba8598c87dbe9b964e70ea09b7">key_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a788cbe1b781c2068edd4d4eef53104bb">less_than</a>(const sparse_vector &amp;rhs) const noexcept(noexcept(_NEFORCE lexicographical_compare(cbegin(), cend(), rhs.cbegin(), rhs.cend())))</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a0a9eff3cd11c1a5eebb8d7070a70658b">lower_bound</a>(const key_type &amp;key)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a6e6f8868f4bca2a0df6c5c7ee690c7d6">lower_bound</a>(const key_type &amp;key) const</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ad43c5e035eda5dbcfcad08904946eb8c">max_size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a8224ee3f8f57eaacd0d1be946e92bdf1">get_allocator</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ab103a38ac7b6eba2db47acb94985d57a">insert_equal</a>(const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ae0d94c42fb66a67926b01789d6c32174">insert_equal</a>(value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a0f40f7a786a7127ff060c60cc644d087">insert_equal</a>(iterator position, const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#aaa6b9122cbb54c1809e103a3e1ea3071">insert_equal</a>(iterator position, value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a59451d47aaaaf5feca534e63cc352a49">insert_equal</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a30de301b6a7d1fd3ff75dbd0cbfe2923">insert_unique</a>(const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#aafab70f192c48c329b7db5495386cee9">insert_unique</a>(value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a251a3eb424a704ee8dc3d1fad0180239">insert_unique</a>(iterator position, const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a956acb923fb7a8761a0f77471d4e1519">insert_unique</a>(iterator position, value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#af34094ab6f5912fbb4a042a926ef66a8">insert_unique</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a1fb96ba60c4aee5b96dc7b9bfc47baaa">iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a5305a36ccb92fd00f392ea078b308f7e">key_compare</a>() const noexcept(is_nothrow_copy_constructible_v&lt; Compare &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a094827ba8598c87dbe9b964e70ea09b7">key_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a788cbe1b781c2068edd4d4eef53104bb">less_than</a>(const sparse_vector &amp;rhs) const noexcept(noexcept(_NEFORCE lexicographical_compare(cbegin(), cend(), rhs.cbegin(), rhs.cend())))</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a0a9eff3cd11c1a5eebb8d7070a70658b">lower_bound</a>(const key_type &amp;key)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a6e6f8868f4bca2a0df6c5c7ee690c7d6">lower_bound</a>(const key_type &amp;key) const</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ad43c5e035eda5dbcfcad08904946eb8c">max_size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#aa385e40eb8ac8bdae736966ad0cf568f">operator!=</a>(const T &amp;rhs) const noexcept(noexcept(!(derived().equal_to(rhs))))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a>(const T &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a>(const T &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a3c878d302be39625472032270558015b">operator=</a>(const sparse_vector &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#aefe27abf70f83fad4ce9d70edc54cff8">operator=</a>(sparse_vector &amp;&amp;other) noexcept(is_nothrow_move_assignable_v&lt; container_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ae1a278e7762bea8a9146b91b4bf79aed">pointer</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#adc1f99103e1326a9980a69bb5343973b">rbegin</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a0f383c8d0a171c8cd33482422ed94da2">rbegin</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#adadc469352d34a63d4969c8721466a73">reference</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a1a770aeb02023438bfaf9059d6a944b4">rend</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a3d2ad7a3c50945208cb5da7d75162714">rend</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a957e1131d382d123012f75316aa6e1ab">reserve</a>(size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a2d323da9710ba783db29c4c1cfe2fe8a">reverse_iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a2839b62dfa4df155329942aad30d947b">shrink_to_fit</a>()</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a8c5e04c5819fea4a82e40a1b4e9f6e9a">size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a5ed5f24476fd91ebc55343f2d07c8e02">size_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a3b77ecbf233b0114ed54a33a3b2b4ae8">sparse_vector</a>()=default</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ae5d831198a7da5e0e233acfb19b3fb1a">sparse_vector</a>(const Compare &amp;comp)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a48691703627e143c542e5d0d75a1aa4c">sparse_vector</a>(const sparse_vector &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a8a03ee00e94cc1c9a4637b8ed2ef6c11">sparse_vector</a>(sparse_vector &amp;&amp;other) noexcept(is_nothrow_move_constructible_v&lt; container_type &gt; &amp;&amp;is_nothrow_move_constructible_v&lt; Compare &gt; &amp;&amp;is_nothrow_move_constructible_v&lt; KeyOfValue &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#afba65bf6a2ddac79c9d6ad1194defc50">swap</a>(sparse_vector &amp;other) noexcept(is_nothrow_swappable_v&lt; container_type &gt; &amp;&amp;is_nothrow_swappable_v&lt; Compare &gt; &amp;&amp;is_nothrow_swappable_v&lt; KeyOfValue &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ad2d42a24e2aedd0cfcf9c177ddb130ff">upper_bound</a>(const key_type &amp;key)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a897159fc845868f4f2a312c6cfe199ae">upper_bound</a>(const key_type &amp;key) const</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#acaffafabe4866e0e9a35cc227abe23ce">value_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ae2e9b10fee956dd604b492acadc085e0">~sparse_vector</a>()=default</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a>(const T &amp;rhs) const noexcept(noexcept(derived().equal_to(rhs)))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a>(const T &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a>(const T &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ae1a278e7762bea8a9146b91b4bf79aed">pointer</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#adc1f99103e1326a9980a69bb5343973b">rbegin</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a0f383c8d0a171c8cd33482422ed94da2">rbegin</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#adadc469352d34a63d4969c8721466a73">reference</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a1a770aeb02023438bfaf9059d6a944b4">rend</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a3d2ad7a3c50945208cb5da7d75162714">rend</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a957e1131d382d123012f75316aa6e1ab">reserve</a>(size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a2d323da9710ba783db29c4c1cfe2fe8a">reverse_iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a2839b62dfa4df155329942aad30d947b">shrink_to_fit</a>()</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a8c5e04c5819fea4a82e40a1b4e9f6e9a">size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a5ed5f24476fd91ebc55343f2d07c8e02">size_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a3b77ecbf233b0114ed54a33a3b2b4ae8">sparse_vector</a>()=default</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ae5d831198a7da5e0e233acfb19b3fb1a">sparse_vector</a>(const Compare &amp;comp)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a48691703627e143c542e5d0d75a1aa4c">sparse_vector</a>(const sparse_vector &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a8a03ee00e94cc1c9a4637b8ed2ef6c11">sparse_vector</a>(sparse_vector &amp;&amp;other) noexcept(is_nothrow_move_constructible_v&lt; container_type &gt; &amp;&amp;is_nothrow_move_constructible_v&lt; Compare &gt; &amp;&amp;is_nothrow_move_constructible_v&lt; KeyOfValue &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#adfa5531bd5801f681a2166f18ab65a7e">sparse_vector</a>(const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a509d5bc2a439168397046e06fe63bd14">sparse_vector</a>(const Compare &amp;comp, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#acdfaf35d7ac2f5e28e6b21371bac733d">sparse_vector</a>(const sparse_vector &amp;other, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a7f74019b347d392351b3bde8ae9ba2a6">sparse_vector</a>(sparse_vector &amp;&amp;other, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#afba65bf6a2ddac79c9d6ad1194defc50">swap</a>(sparse_vector &amp;other) noexcept(is_nothrow_swappable_v&lt; container_type &gt; &amp;&amp;is_nothrow_swappable_v&lt; Compare &gt; &amp;&amp;is_nothrow_swappable_v&lt; KeyOfValue &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ad2d42a24e2aedd0cfcf9c177ddb130ff">upper_bound</a>(const key_type &amp;key)</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#a897159fc845868f4f2a312c6cfe199ae">upper_bound</a>(const key_type &amp;key) const</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#acaffafabe4866e0e9a35cc227abe23ce">value_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html#ae2e9b10fee956dd604b492acadc085e0">~sparse_vector</a>()=default</td><td class="entry"><a class="el" href="classneforce_1_1sparse__vector.html">neforce::sparse_vector&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

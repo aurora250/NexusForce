@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___mermaid" kind="group">
+    <compoundname>Mermaid</compoundname>
+    <title>Mermaid</title>
+    <innerclass refid="structneforce_1_1mermaid__run" prot="public">neforce::mermaid_run</innerclass>
+    <innerclass refid="structneforce_1_1mermaid__art" prot="public">neforce::mermaid_art</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___mermaid_1ga6c0e45957647c2eb16136d0214fe5748" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>mermaid_role</name>
+        <qualifiedname>neforce::mermaid_role</qualifiedname>
+        <enumvalue id="group___mermaid_1gga6c0e45957647c2eb16136d0214fe5748aac7938d40cfc2307e2bf325d28e7884e" prot="public">
+          <name>plain</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>无样式 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___mermaid_1gga6c0e45957647c2eb16136d0214fe5748a2de42fbb00305f8282310f1b3e10ce9a" prot="public">
+          <name>border</name>
+          <briefdescription>
+<para>边框 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___mermaid_1gga6c0e45957647c2eb16136d0214fe5748a1cb251ec0d568de6a929b520c4aed8d1" prot="public">
+          <name>text</name>
+          <briefdescription>
+<para>节点文字 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___mermaid_1gga6c0e45957647c2eb16136d0214fe5748a09039bd1628a3c1b25fda3134a4fe050" prot="public">
+          <name>edge</name>
+          <briefdescription>
+<para>连线 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___mermaid_1gga6c0e45957647c2eb16136d0214fe5748a8a78126f5076eec4314fc43d863618b0" prot="public">
+          <name>edge_label</name>
+          <briefdescription>
+<para>连线标签 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___mermaid_1gga6c0e45957647c2eb16136d0214fe5748ad5d3db1765287eef77d7927cc956f50a" prot="public">
+          <name>title</name>
+          <briefdescription>
+<para>标题 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>图形角色 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/mermaid/mermaid.hpp" line="26" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/mermaid/mermaid.hpp" bodystart="26" bodyend="33"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___mermaid_1ga925bd99e4d53a78954793d6a0bf3dbea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>optional&lt; mermaid_art &gt;</type>
+        <definition>optional&lt; mermaid_art &gt; neforce::render_mermaid</definition>
+        <argsstring>(string_view source)</argsstring>
+        <name>render_mermaid</name>
+        <qualifiedname>neforce::render_mermaid</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>source</declname>
+        </param>
+        <briefdescription>
+<para>把 Mermaid 源码渲染成字符图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>source</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Mermaid 源码 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>结果；不支持的图类型或解析失败返回 none</para>
+</simplesect>
+支持 flowchart（TD/TB/LR）、sequenceDiagram、stateDiagram-v2 的常见语法，另支持 classDiagram、 erDiagram、gitGraph、pie、mindmap、timeline、gantt、journey、quadrantChart、requirementDiagram。 类图/ER 图/需求图按纵向堆叠布局，甘特图按任务时长归一化到固定宽度，gitGraph 仅绘制纵向泳道。 空输入、仅包含空白或注释的输入、超过 20000 字节的输入均返回 none。 每行都会用空格补齐到 width，<computeroutput>styled</computeroutput> 中所有段按顺序拼接后与对应行完全一致。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/mermaid/mermaid.hpp" line="64" column="11" declfile="D:/Workspace/NexusForce/include/NeForce/core/file/mermaid/mermaid.hpp" declline="64" declcolumn="11"/>
+        <references refid="group___mermaid_1ga925bd99e4d53a78954793d6a0bf3dbea">neforce::render_mermaid</references>
+        <referencedby refid="group___mermaid_1ga925bd99e4d53a78954793d6a0bf3dbea">neforce::render_mermaid</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Mermaid Unicode 渲染 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

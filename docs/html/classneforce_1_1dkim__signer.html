@@ -1,0 +1,364 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::dkim_signer类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1dkim__signer.html','','classneforce_1_1dkim__signer-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::dkim_signer类 参考<span class="mlabels"><span class="mlabel final">final</span></span><div class="ingroups"><a class="el" href="group___s_m_t_p.html">SMTP</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>DKIM 签名器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a63d1442592d24cedf01d8bfff84d5a0a" id="r_a63d1442592d24cedf01d8bfff84d5a0a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a63d1442592d24cedf01d8bfff84d5a0a">dkim_signer</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> private_key_pem)</td></tr>
+<tr class="memdesc:a63d1442592d24cedf01d8bfff84d5a0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">从 PEM 私钥构造签名器  <br /></td></tr>
+<tr class="memitem:a1860869d5d056d58cda01c91c9f232ce" id="r_a1860869d5d056d58cda01c91c9f232ce"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1860869d5d056d58cda01c91c9f232ce">valid</a> () const noexcept</td></tr>
+<tr class="memdesc:a1860869d5d056d58cda01c91c9f232ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断签名器是否持有可用私钥  <br /></td></tr>
+<tr class="memitem:a0efd56094c2eab465ed20227f28288c3" id="r_a0efd56094c2eab465ed20227f28288c3"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0efd56094c2eab465ed20227f28288c3">algorithm</a> () const</td></tr>
+<tr class="memdesc:a0efd56094c2eab465ed20227f28288c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取签名算法名  <br /></td></tr>
+<tr class="memitem:aad4ada162438a5a8d9c60490387049cf" id="r_aad4ada162438a5a8d9c60490387049cf"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#aad4ada162438a5a8d9c60490387049cf">sign_header</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> raw_message, const <a class="el" href="structneforce_1_1dkim__signing__options.html">dkim_signing_options</a> &amp;options) const</td></tr>
+<tr class="memdesc:aad4ada162438a5a8d9c60490387049cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">为邮件生成 DKIM-Signature 头  <br /></td></tr>
+<tr class="memitem:add4f64100ea7e9c45b437411357fb9a2" id="r_add4f64100ea7e9c45b437411357fb9a2"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#add4f64100ea7e9c45b437411357fb9a2">sign</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> raw_message, const <a class="el" href="structneforce_1_1dkim__signing__options.html">dkim_signing_options</a> &amp;options) const</td></tr>
+<tr class="memdesc:add4f64100ea7e9c45b437411357fb9a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">为邮件签名并返回带签名邮件  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>DKIM 签名器 </p>
+<p>从 PEM 私钥加载 RSA 或 Ed25519 密钥，生成 rsa-sha256 或 ed25519-sha256 的 DKIM-Signature。 </p>
+
+<p class="definition">在文件 <a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a> 第 <a class="el" href="smtp__security_8hpp_source.html#l00270">270</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a63d1442592d24cedf01d8bfff84d5a0a" name="a63d1442592d24cedf01d8bfff84d5a0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63d1442592d24cedf01d8bfff84d5a0a">&#9670;&#160;</a></span>dkim_signer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::dkim_signer::dkim_signer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>private_key_pem</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从 PEM 私钥构造签名器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">private_key_pem</td><td>PEM 编码的 RSA 或 Ed25519 私钥 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>私钥为空、无法解析或算法不支持时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a63d1442592d24cedf01d8bfff84d5a0a">dkim_signer()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a63d1442592d24cedf01d8bfff84d5a0a">dkim_signer()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a0efd56094c2eab465ed20227f28288c3" name="a0efd56094c2eab465ed20227f28288c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0efd56094c2eab465ed20227f28288c3">&#9670;&#160;</a></span>algorithm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::dkim_signer::algorithm </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取签名算法名 </p>
+<dl class="section return"><dt>返回</dt><dd>"rsa-sha256" 或 "ed25519-sha256" </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a0efd56094c2eab465ed20227f28288c3">algorithm()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a0efd56094c2eab465ed20227f28288c3">algorithm()</a>.</p>
+
+</div>
+</div>
+<a id="add4f64100ea7e9c45b437411357fb9a2" name="add4f64100ea7e9c45b437411357fb9a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add4f64100ea7e9c45b437411357fb9a2">&#9670;&#160;</a></span>sign()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::dkim_signer::sign </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>raw_message</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1dkim__signing__options.html">dkim_signing_options</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>为邮件签名并返回带签名邮件 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">raw_message</td><td>原始邮件 </td></tr>
+    <tr><td class="paramname">options</td><td>签名选项 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>在邮件头部插入 DKIM-Signature 后的完整邮件 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>d=/s= 缺失、h= 不含 From、正文长度 l= 非法或签名失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#add4f64100ea7e9c45b437411357fb9a2">sign()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#add4f64100ea7e9c45b437411357fb9a2">sign()</a>.</p>
+
+</div>
+</div>
+<a id="aad4ada162438a5a8d9c60490387049cf" name="aad4ada162438a5a8d9c60490387049cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad4ada162438a5a8d9c60490387049cf">&#9670;&#160;</a></span>sign_header()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::dkim_signer::sign_header </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>raw_message</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1dkim__signing__options.html">dkim_signing_options</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>为邮件生成 DKIM-Signature 头 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">raw_message</td><td>原始邮件 </td></tr>
+    <tr><td class="paramname">options</td><td>签名选项 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>不含 CRLF 的完整 "DKIM-Signature: ..." 头 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>d=/s= 缺失、h= 不含 From、正文长度 l= 非法或签名失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#aad4ada162438a5a8d9c60490387049cf">sign_header()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aad4ada162438a5a8d9c60490387049cf">sign_header()</a>.</p>
+
+</div>
+</div>
+<a id="a1860869d5d056d58cda01c91c9f232ce" name="a1860869d5d056d58cda01c91c9f232ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1860869d5d056d58cda01c91c9f232ce">&#9670;&#160;</a></span>valid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::dkim_signer::valid </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断签名器是否持有可用私钥 </p>
+<dl class="section return"><dt>返回</dt><dd>持有可用私钥返回 true </dd></dl>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1dkim__signer.html">dkim_signer</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

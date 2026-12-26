@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1select__result" kind="class" language="C++" prot="public">
+    <compoundname>neforce::select_result</compoundname>
+    <includes refid="select_8hpp" local="no">select.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename...</type>
+        <declname>Awaiters</declname>
+        <defname>Awaiters</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1select__result_1a1e4f160857277a21812b8a9466971be7" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::select_result&lt; Awaiters &gt;::npos</definition>
+        <argsstring></argsstring>
+        <name>npos</name>
+        <qualifiedname>neforce::select_result::npos</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" line="36" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1select__result_1af599d378d5265ccd4996ecd986d0b669" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::select_result&lt; Awaiters &gt;::index_</definition>
+        <argsstring></argsstring>
+        <name>index_</name>
+        <qualifiedname>neforce::select_result::index_</qualifiedname>
+        <briefdescription>
+<para>赢家下标 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" line="38" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" bodystart="38" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1select__result_1a6b5dad20d36e68dba22c35c2765282d2" prot="private" static="no" mutable="no">
+        <type>tuple&lt; <ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; typename Awaiters::value_type &gt;... &gt;</type>
+        <definition>tuple&lt;optional&lt;typename Awaiters::value_type&gt;...&gt; neforce::select_result&lt; Awaiters &gt;::values_</definition>
+        <argsstring></argsstring>
+        <name>values_</name>
+        <qualifiedname>neforce::select_result::values_</qualifiedname>
+        <briefdescription>
+<para>各操作结果 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" line="39" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1select__result_1a96b14f1b8d1cb1021ff21a9188a22136" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::select_result&lt; Awaiters &gt;::set_index</definition>
+        <argsstring>(const size_t index) noexcept</argsstring>
+        <name>set_index</name>
+        <qualifiedname>neforce::select_result::set_index</qualifiedname>
+        <param>
+          <type>const size_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>设置赢家下标 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>下标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" line="46" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" bodystart="46" bodyend="46"/>
+        <references refid="classneforce_1_1select__result_1abfe05091a087b34b83924eaca2dd2355" compoundref="select_8hpp" startline="52" endline="52">neforce::select_result&lt; Awaiters &gt;::index</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1select__result_1abfe05091a087b34b83924eaca2dd2355" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::select_result&lt; Awaiters &gt;::index</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>index</name>
+        <qualifiedname>neforce::select_result::index</qualifiedname>
+        <briefdescription>
+<para>获取赢家下标 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>赢家下标，被取消时返回 npos </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" line="52" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" bodystart="52" bodyend="52"/>
+        <referencedby refid="classneforce_1_1select__result_1a96b14f1b8d1cb1021ff21a9188a22136" compoundref="select_8hpp" startline="46" endline="46">neforce::select_result&lt; Awaiters &gt;::set_index</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1select__result_1ac840e204cb0e6bb99402c38bc074f25c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::select_result&lt; Awaiters &gt;::cancelled</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cancelled</name>
+        <qualifiedname>neforce::select_result::cancelled</qualifiedname>
+        <briefdescription>
+<para>检查是否被取消 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>被取消返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" line="58" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" bodystart="58" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1select__result_1a293da2591177073e015f9081e1157eab" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>size_t</type>
+            <declname>I</declname>
+            <defname>I</defname>
+          </param>
+        </templateparamlist>
+        <type>auto &amp;</type>
+        <definition>auto &amp; neforce::select_result&lt; Awaiters &gt;::at</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>at</name>
+        <qualifiedname>neforce::select_result::at</qualifiedname>
+        <briefdescription>
+<para>获取指定位置的结果存储 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>I</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>下标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>结果存储引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" line="66" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" bodystart="66" bodyend="68"/>
+        <references refid="classneforce_1_1select__result_1a9c96e3209ad695302fbcb166b6e21a20" compoundref="select_8hpp" startline="76" endline="78">neforce::select_result&lt; Awaiters &gt;::get</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1select__result_1a9c96e3209ad695302fbcb166b6e21a20" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>size_t</type>
+            <declname>I</declname>
+            <defname>I</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::select_result&lt; Awaiters &gt;::get</definition>
+        <argsstring>()</argsstring>
+        <name>get</name>
+        <qualifiedname>neforce::select_result::get</qualifiedname>
+        <briefdescription>
+<para>取走指定位置的结果 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>I</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>下标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>操作结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" line="76" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" bodystart="76" bodyend="78"/>
+        <references refid="classneforce_1_1select__result_1a9c96e3209ad695302fbcb166b6e21a20" compoundref="select_8hpp" startline="76" endline="78">neforce::select_result&lt; Awaiters &gt;::get</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <referencedby refid="classneforce_1_1select__result_1a293da2591177073e015f9081e1157eab" compoundref="select_8hpp" startline="66" endline="68">neforce::select_result&lt; Awaiters &gt;::at</referencedby>
+        <referencedby refid="classneforce_1_1select__result_1a9c96e3209ad695302fbcb166b6e21a20" compoundref="select_8hpp" startline="76" endline="78">neforce::select_result&lt; Awaiters &gt;::get</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>多路等待结果 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Awaiters</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参与等待的操作类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" line="34" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" bodystart="34" bodyend="79"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1select__result_1a293da2591177073e015f9081e1157eab" prot="public" virt="non-virtual"><scope>neforce::select_result</scope><name>at</name></member>
+      <member refid="classneforce_1_1select__result_1ac840e204cb0e6bb99402c38bc074f25c" prot="public" virt="non-virtual"><scope>neforce::select_result</scope><name>cancelled</name></member>
+      <member refid="classneforce_1_1select__result_1a9c96e3209ad695302fbcb166b6e21a20" prot="public" virt="non-virtual"><scope>neforce::select_result</scope><name>get</name></member>
+      <member refid="classneforce_1_1select__result_1abfe05091a087b34b83924eaca2dd2355" prot="public" virt="non-virtual"><scope>neforce::select_result</scope><name>index</name></member>
+      <member refid="classneforce_1_1select__result_1af599d378d5265ccd4996ecd986d0b669" prot="private" virt="non-virtual"><scope>neforce::select_result</scope><name>index_</name></member>
+      <member refid="classneforce_1_1select__result_1a1e4f160857277a21812b8a9466971be7" prot="private" virt="non-virtual"><scope>neforce::select_result</scope><name>npos</name></member>
+      <member refid="classneforce_1_1select__result_1a96b14f1b8d1cb1021ff21a9188a22136" prot="public" virt="non-virtual"><scope>neforce::select_result</scope><name>set_index</name></member>
+      <member refid="classneforce_1_1select__result_1a6b5dad20d36e68dba22c35c2765282d2" prot="private" virt="non-virtual"><scope>neforce::select_result</scope><name>values_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

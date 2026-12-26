@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___memory_functions" kind="group">
     <compoundname>MemoryFunctions</compoundname>
     <title>内存操作函数</title>
     <sectiondef kind="func">
-      <memberdef kind="function" id="group___memory_functions_1ga5e08d60da165a1ac99e892d9efa6626f" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="group___memory_functions_1ga5e08d60da165a1ac99e892d9efa6626f" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void *</type>
         <definition>void * neforce::memory_copy</definition>
         <argsstring>(void *__restrict dest, const void *__restrict src, size_t count) noexcept</argsstring>
@@ -59,18 +59,19 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="29" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="29" bodyend="48"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="31" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="31" bodyend="97"/>
         <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
-        <references refid="group___memory_functions_1ga5e08d60da165a1ac99e892d9efa6626f" compoundref="memory_2memory_8hpp" startline="29" endline="48">neforce::memory_copy</references>
-        <referencedby refid="group___atomic_operations_1ga200568b48ab0edf93f5e944c02b9ab90" compoundref="atomic__base_8hpp" startline="1130" endline="1146">neforce::atomic_load_any</referencedby>
-        <referencedby refid="structneforce_1_1base__char__traits_1aa802156ac7923d7979fd6f8ff8ef50e4" compoundref="char__traits_8hpp" startline="48" endline="51">neforce::base_char_traits&lt; CharT, IntT &gt;::copy</referencedby>
-        <referencedby refid="structneforce_1_1exception_1a9ae6ab2dc5699adfc63ec7571e87ec94" compoundref="exception_8hpp" startline="97" endline="97">neforce::exception::exception</referencedby>
-        <referencedby refid="structneforce_1_1exception_1a295286b9d2ce7d9338815964b564e289" compoundref="exception_8hpp" startline="115" endline="118">neforce::exception::exception</referencedby>
-        <referencedby refid="group___memory_functions_1ga00796bd51f127d25f5291c15f35a8946" compoundref="memory_2memory_8hpp" startline="310" endline="324">neforce::memory_cast</referencedby>
-        <referencedby refid="group___memory_functions_1ga55209f5d75dd1fa831aeb6c946840c77" compoundref="memory_2memory_8hpp" startline="59" endline="61">neforce::memory_copy</referencedby>
-        <referencedby refid="group___memory_functions_1ga5e08d60da165a1ac99e892d9efa6626f" compoundref="memory_2memory_8hpp" startline="29" endline="48">neforce::memory_copy</referencedby>
-        <referencedby refid="structneforce_1_1exception_1a159169892770b6020d5ab0bcbf6066e5" compoundref="exception_8hpp" startline="102" endline="110">neforce::exception::operator=</referencedby>
-        <referencedby refid="structneforce_1_1exception_1a9e4ddd8f9b01a26777cff21e282511a5" compoundref="exception_8hpp" startline="123" endline="133">neforce::exception::operator=</referencedby>
+        <references refid="group___debug_a_assertions_a_optimize_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="114" endline="116">neforce::is_constant_evaluated</references>
+        <references refid="group___memory_functions_1ga5e08d60da165a1ac99e892d9efa6626f" compoundref="memory_2memory_8hpp" startline="31" endline="97">neforce::memory_copy</references>
+        <references refid="group___s_i_m_d_1ga61589d074862e58ab750455c33faf44a" compoundref="simd_2scalar_2memory_8hpp" startline="352" endline="402">neforce::simd::memory_copy</references>
+        <references refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" compoundref="c_09_09config_8hpp" startline="797">NEFORCE_ALWAYS_INLINE</references>
+        <references refid="group___performance_hints_1ga17d0cfc7c81d5a4e0c4af9368890425e" compoundref="c_09_09config_8hpp" startline="911">NEFORCE_RESTRICT</references>
+        <referencedby refid="group___atomic_operations_1ga200568b48ab0edf93f5e944c02b9ab90" compoundref="atomic__base_8hpp" startline="1152" endline="1168">neforce::atomic_load_any</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1a258f704a1d1000bc325adb45c385a76a" compoundref="basic__string_8hpp" startline="676" endline="697">neforce::basic_string&lt; char &gt;::basic_string</referencedby>
+        <referencedby refid="structneforce_1_1base__char__traits_1aa802156ac7923d7979fd6f8ff8ef50e4" compoundref="char__traits_8hpp" startline="49" endline="52">neforce::base_char_traits&lt; CharT, IntT &gt;::copy</referencedby>
+        <referencedby refid="group___memory_functions_1ga00796bd51f127d25f5291c15f35a8946" compoundref="memory_2memory_8hpp" startline="442" endline="456">neforce::memory_cast</referencedby>
+        <referencedby refid="group___memory_functions_1ga55209f5d75dd1fa831aeb6c946840c77" compoundref="memory_2memory_8hpp" startline="108" endline="110">neforce::memory_copy</referencedby>
+        <referencedby refid="group___memory_functions_1ga5e08d60da165a1ac99e892d9efa6626f" compoundref="memory_2memory_8hpp" startline="31" endline="97">neforce::memory_copy</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___memory_functions_1ga55209f5d75dd1fa831aeb6c946840c77" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -129,10 +130,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="59" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="59" bodyend="61"/>
-        <references refid="group___memory_functions_1ga5e08d60da165a1ac99e892d9efa6626f" compoundref="memory_2memory_8hpp" startline="29" endline="48">neforce::memory_copy</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="108" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="108" bodyend="110"/>
+        <references refid="group___memory_functions_1ga5e08d60da165a1ac99e892d9efa6626f" compoundref="memory_2memory_8hpp" startline="31" endline="97">neforce::memory_copy</references>
+        <references refid="group___performance_hints_1ga17d0cfc7c81d5a4e0c4af9368890425e" compoundref="c_09_09config_8hpp" startline="911">NEFORCE_RESTRICT</references>
       </memberdef>
-      <memberdef kind="function" id="group___memory_functions_1ga23f3f1e1c8c0e5a34459525fccdfac03" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="group___memory_functions_1ga23f3f1e1c8c0e5a34459525fccdfac03" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void *</type>
         <definition>void * neforce::memory_copy_offset</definition>
         <argsstring>(void *__restrict dest, const void *__restrict src, size_t count) noexcept</argsstring>
@@ -187,10 +189,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="71" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="71" bodyend="85"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="121" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="121" bodyend="137"/>
         <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
-        <references refid="group___memory_functions_1ga23f3f1e1c8c0e5a34459525fccdfac03" compoundref="memory_2memory_8hpp" startline="71" endline="85">neforce::memory_copy_offset</references>
-        <referencedby refid="group___memory_functions_1ga23f3f1e1c8c0e5a34459525fccdfac03" compoundref="memory_2memory_8hpp" startline="71" endline="85">neforce::memory_copy_offset</referencedby>
+        <references refid="group___debug_a_assertions_a_optimize_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="114" endline="116">neforce::is_constant_evaluated</references>
+        <references refid="group___memory_functions_1ga23f3f1e1c8c0e5a34459525fccdfac03" compoundref="memory_2memory_8hpp" startline="121" endline="137">neforce::memory_copy_offset</references>
+        <references refid="group___s_i_m_d_1ga03350bcea401aca912573278f6356f0b" compoundref="simd_2scalar_2memory_8hpp" startline="411" endline="432">neforce::simd::memory_copy_offset</references>
+        <references refid="group___performance_hints_1ga17d0cfc7c81d5a4e0c4af9368890425e" compoundref="c_09_09config_8hpp" startline="911">NEFORCE_RESTRICT</references>
+        <referencedby refid="group___memory_functions_1ga23f3f1e1c8c0e5a34459525fccdfac03" compoundref="memory_2memory_8hpp" startline="121" endline="137">neforce::memory_copy_offset</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___memory_functions_1ga15652324e3f09255d2052bd4eacf40f9" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void *</type>
@@ -257,12 +262,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="95" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="95" bodyend="113"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="147" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="147" bodyend="165"/>
         <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
-        <references refid="group___memory_functions_1ga15652324e3f09255d2052bd4eacf40f9" compoundref="memory_2memory_8hpp" startline="95" endline="113">neforce::memory_copy_until</references>
-        <referencedby refid="group___memory_functions_1ga15652324e3f09255d2052bd4eacf40f9" compoundref="memory_2memory_8hpp" startline="95" endline="113">neforce::memory_copy_until</referencedby>
+        <references refid="group___file_1gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000" compoundref="file__constants_8hpp" startline="190">current</references>
+        <references refid="group___memory_functions_1ga15652324e3f09255d2052bd4eacf40f9" compoundref="memory_2memory_8hpp" startline="147" endline="165">neforce::memory_copy_until</references>
+        <referencedby refid="group___memory_functions_1ga15652324e3f09255d2052bd4eacf40f9" compoundref="memory_2memory_8hpp" startline="147" endline="165">neforce::memory_copy_until</referencedby>
       </memberdef>
-      <memberdef kind="function" id="group___memory_functions_1ga8211a331e086472eec2629de2ea7f163" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="group___memory_functions_1ga8211a331e086472eec2629de2ea7f163" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>int</type>
         <definition>int neforce::memory_compare</definition>
         <argsstring>(const void *lhs, const void *rhs, size_t count) noexcept</argsstring>
@@ -320,13 +326,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="125" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="125" bodyend="144"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="177" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="177" bodyend="200"/>
         <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
-        <references refid="group___memory_functions_1ga8211a331e086472eec2629de2ea7f163" compoundref="memory_2memory_8hpp" startline="125" endline="144">neforce::memory_compare</references>
-        <referencedby refid="group___atomic_operations_1gabb221e34eb57f5c5301f200bfe969b3d" compoundref="atomic__base_8hpp" startline="1073" endline="1099">neforce::atomic_cmpexch_strong_any</referencedby>
-        <referencedby refid="structneforce_1_1narrow__char__traits_1a60ea32fdade801236a9877db377e4e8b" compoundref="char__traits_8hpp" startline="182" endline="185">neforce::narrow_char_traits&lt; CharT, IntT &gt;::compare</referencedby>
-        <referencedby refid="group___memory_functions_1ga32b854ce6d0ab3d6efa934fa79e683bf" compoundref="memory_2memory_8hpp" startline="157" endline="159">neforce::memory_compare</referencedby>
-        <referencedby refid="group___memory_functions_1ga8211a331e086472eec2629de2ea7f163" compoundref="memory_2memory_8hpp" startline="125" endline="144">neforce::memory_compare</referencedby>
+        <references refid="group___debug_a_assertions_a_optimize_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="114" endline="116">neforce::is_constant_evaluated</references>
+        <references refid="group___memory_functions_1ga8211a331e086472eec2629de2ea7f163" compoundref="memory_2memory_8hpp" startline="177" endline="200">neforce::memory_compare</references>
+        <references refid="group___s_i_m_d_1ga1d8c71d020685a31737b736aa3ffe1d7" compoundref="simd_2scalar_2memory_8hpp" startline="441" endline="478">neforce::simd::memory_compare</references>
+        <references refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" compoundref="c_09_09config_8hpp" startline="797">NEFORCE_ALWAYS_INLINE</references>
+        <references refid="group___performance_hints_1ga57f5b8bc73dede46895fd107b82475d3" compoundref="c_09_09config_8hpp" startline="855">NEFORCE_PURE_FUNCTION</references>
+        <referencedby refid="group___atomic_operations_1gabb221e34eb57f5c5301f200bfe969b3d" compoundref="atomic__base_8hpp" startline="1095" endline="1121">neforce::atomic_cmpexch_strong_any</referencedby>
+        <referencedby refid="structneforce_1_1narrow__char__traits_1a60ea32fdade801236a9877db377e4e8b" compoundref="char__traits_8hpp" startline="183" endline="186">neforce::narrow_char_traits&lt; CharT, IntT &gt;::compare</referencedby>
+        <referencedby refid="group___memory_functions_1ga32b854ce6d0ab3d6efa934fa79e683bf" compoundref="memory_2memory_8hpp" startline="213" endline="215">neforce::memory_compare</referencedby>
+        <referencedby refid="group___memory_functions_1ga8211a331e086472eec2629de2ea7f163" compoundref="memory_2memory_8hpp" startline="177" endline="200">neforce::memory_compare</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___memory_functions_1ga32b854ce6d0ab3d6efa934fa79e683bf" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -388,10 +398,74 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="157" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="157" bodyend="159"/>
-        <references refid="group___memory_functions_1ga8211a331e086472eec2629de2ea7f163" compoundref="memory_2memory_8hpp" startline="125" endline="144">neforce::memory_compare</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="213" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="213" bodyend="215"/>
+        <references refid="group___memory_functions_1ga8211a331e086472eec2629de2ea7f163" compoundref="memory_2memory_8hpp" startline="177" endline="200">neforce::memory_compare</references>
+        <references refid="group___performance_hints_1ga57f5b8bc73dede46895fd107b82475d3" compoundref="c_09_09config_8hpp" startline="855">NEFORCE_PURE_FUNCTION</references>
       </memberdef>
-      <memberdef kind="function" id="group___memory_functions_1gaff8a4e50848006da9520683f2cdfc2b2" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="group___memory_functions_1ga52ddbed325ff2c2527f0b094850413ce" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::constant_time_equal</definition>
+        <argsstring>(const void *lhs, const void *rhs, size_t count) noexcept</argsstring>
+        <name>constant_time_equal</name>
+        <qualifiedname>neforce::constant_time_equal</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>rhs</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>恒定时间比较两个内存区域 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>左侧内存指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>右侧内存指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要比较的字节数，count 大于 0 时指针不可为空 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>两个内存区域内容完全相同返回 true </para>
+</simplesect>
+<simplesect kind="warning"><para>调用者需保证 count 不大于两个内存区域的实际大小 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="225" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="225" bodyend="233"/>
+        <references refid="group___memory_functions_1ga52ddbed325ff2c2527f0b094850413ce" compoundref="memory_2memory_8hpp" startline="225" endline="233">neforce::constant_time_equal</references>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="group___markdown_1ggad552491b3dcc9e791a2124275f95da54a811882fecd5c7618d7099ebbd39ea254" compoundref="markdown__value_8hpp" startline="264">left</references>
+        <references refid="group___markdown_1ggad552491b3dcc9e791a2124275f95da54a7c4f29407893c334a6cb7a87bf045c0d" compoundref="markdown__value_8hpp" startline="266">right</references>
+        <referencedby refid="group___memory_view_1gac9243ccb836cc7c64b5bef7eadda3cb6" compoundref="memory__view_8hpp" startline="482" endline="484">neforce::constant_time_equal</referencedby>
+        <referencedby refid="group___memory_functions_1ga52ddbed325ff2c2527f0b094850413ce" compoundref="memory_2memory_8hpp" startline="225" endline="233">neforce::constant_time_equal</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___memory_functions_1gaff8a4e50848006da9520683f2cdfc2b2" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void *</type>
         <definition>void * neforce::memory_move</definition>
         <argsstring>(void *dest, const void *src, size_t count) noexcept</argsstring>
@@ -446,14 +520,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="169" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="169" bodyend="189"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="243" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="243" bodyend="266"/>
         <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
-        <references refid="group___memory_functions_1gaff8a4e50848006da9520683f2cdfc2b2" compoundref="memory_2memory_8hpp" startline="169" endline="189">neforce::memory_move</references>
-        <referencedby refid="classneforce_1_1dynamic__buffer_1adf92915f3469913b2562f87bd4584d73" compoundref="buffer_8hpp" startline="269" endline="277">neforce::dynamic_buffer::consume</referencedby>
-        <referencedby refid="group___memory_functions_1gaff8a4e50848006da9520683f2cdfc2b2" compoundref="memory_2memory_8hpp" startline="169" endline="189">neforce::memory_move</referencedby>
-        <referencedby refid="structneforce_1_1base__char__traits_1a92630f47aaf9d77e08625259066f1d47" compoundref="char__traits_8hpp" startline="60" endline="63">neforce::base_char_traits&lt; CharT, IntT &gt;::move</referencedby>
+        <references refid="group___debug_a_assertions_a_optimize_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="114" endline="116">neforce::is_constant_evaluated</references>
+        <references refid="group___memory_functions_1gaff8a4e50848006da9520683f2cdfc2b2" compoundref="memory_2memory_8hpp" startline="243" endline="266">neforce::memory_move</references>
+        <references refid="group___s_i_m_d_1ga52067ad0ab4dd6e0b37bc54d4cbb774a" compoundref="simd_2scalar_2memory_8hpp" startline="528" endline="566">neforce::simd::memory_move</references>
+        <references refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" compoundref="c_09_09config_8hpp" startline="797">NEFORCE_ALWAYS_INLINE</references>
+        <referencedby refid="classneforce_1_1dynamic__buffer_1a045e132b9987f1b67256cae96c5047e9" compoundref="buffer_8hpp" startline="250" endline="258">neforce::dynamic_buffer::consume</referencedby>
+        <referencedby refid="group___memory_functions_1gaff8a4e50848006da9520683f2cdfc2b2" compoundref="memory_2memory_8hpp" startline="243" endline="266">neforce::memory_move</referencedby>
+        <referencedby refid="structneforce_1_1base__char__traits_1a92630f47aaf9d77e08625259066f1d47" compoundref="char__traits_8hpp" startline="61" endline="64">neforce::base_char_traits&lt; CharT, IntT &gt;::move</referencedby>
       </memberdef>
-      <memberdef kind="function" id="group___memory_functions_1gab5ff3054f92c4812dc7271397c900065" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="group___memory_functions_1gab5ff3054f92c4812dc7271397c900065" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void *</type>
         <definition>void * neforce::memory_set</definition>
         <argsstring>(void *dest, const byte_t value, size_t count) noexcept</argsstring>
@@ -506,11 +583,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="198" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="198" bodyend="210"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="275" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="275" bodyend="332"/>
         <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
-        <references refid="group___memory_functions_1gab5ff3054f92c4812dc7271397c900065" compoundref="memory_2memory_8hpp" startline="198" endline="210">neforce::memory_set</references>
-        <referencedby refid="structneforce_1_1narrow__char__traits_1a5dd6ef1a9a25d74899ccd679d81a9618" compoundref="char__traits_8hpp" startline="206" endline="208">neforce::narrow_char_traits&lt; CharT, IntT &gt;::assign</referencedby>
-        <referencedby refid="group___memory_functions_1gab5ff3054f92c4812dc7271397c900065" compoundref="memory_2memory_8hpp" startline="198" endline="210">neforce::memory_set</referencedby>
+        <references refid="group___debug_a_assertions_a_optimize_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="114" endline="116">neforce::is_constant_evaluated</references>
+        <references refid="group___memory_functions_1gab5ff3054f92c4812dc7271397c900065" compoundref="memory_2memory_8hpp" startline="275" endline="332">neforce::memory_set</references>
+        <references refid="group___s_i_m_d_1gaf1517480fdabb5ed542526d9647491fa" compoundref="simd_2scalar_2memory_8hpp" startline="575" endline="621">neforce::simd::memory_set</references>
+        <references refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" compoundref="c_09_09config_8hpp" startline="797">NEFORCE_ALWAYS_INLINE</references>
+        <referencedby refid="structneforce_1_1narrow__char__traits_1a5dd6ef1a9a25d74899ccd679d81a9618" compoundref="char__traits_8hpp" startline="207" endline="209">neforce::narrow_char_traits&lt; CharT, IntT &gt;::assign</referencedby>
+        <referencedby refid="group___memory_functions_1gab5ff3054f92c4812dc7271397c900065" compoundref="memory_2memory_8hpp" startline="275" endline="332">neforce::memory_set</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___memory_functions_1gac83273a48377e6a3b08b0fc155778229" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -551,12 +631,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="219" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="219" bodyend="228"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="341" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="341" bodyend="354"/>
         <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
-        <references refid="group___memory_functions_1gac83273a48377e6a3b08b0fc155778229" compoundref="memory_2memory_8hpp" startline="219" endline="228">neforce::memory_zero</references>
-        <referencedby refid="group___memory_functions_1ga2a1b5b55c287398506cc55d2f65e854c" compoundref="memory_2memory_8hpp" startline="238" endline="240">neforce::memory_zero</referencedby>
-        <referencedby refid="group___memory_functions_1gac83273a48377e6a3b08b0fc155778229" compoundref="memory_2memory_8hpp" startline="219" endline="228">neforce::memory_zero</referencedby>
-        <referencedby refid="classneforce_1_1uuid_1a7d110a26ea7c9c4c3618bb48a9dcb054" compoundref="uuid_8hpp" startline="61" endline="61">neforce::uuid::uuid</referencedby>
+        <references refid="group___debug_a_assertions_a_optimize_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="114" endline="116">neforce::is_constant_evaluated</references>
+        <references refid="group___memory_functions_1gac83273a48377e6a3b08b0fc155778229" compoundref="memory_2memory_8hpp" startline="341" endline="354">neforce::memory_zero</references>
+        <references refid="group___s_i_m_d_1ga82f6a417fea653664c6217b997c67a39" compoundref="simd_2scalar_2memory_8hpp" startline="628" endline="645">neforce::simd::memory_zero</references>
+        <referencedby refid="group___memory_functions_1ga2a1b5b55c287398506cc55d2f65e854c" compoundref="memory_2memory_8hpp" startline="364" endline="366">neforce::memory_zero</referencedby>
+        <referencedby refid="group___memory_functions_1gac83273a48377e6a3b08b0fc155778229" compoundref="memory_2memory_8hpp" startline="341" endline="354">neforce::memory_zero</referencedby>
+        <referencedby refid="classneforce_1_1uuid_1a7d110a26ea7c9c4c3618bb48a9dcb054" compoundref="uuid_8hpp" startline="62" endline="62">neforce::uuid::uuid</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___memory_functions_1ga2a1b5b55c287398506cc55d2f65e854c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -599,10 +681,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="238" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="238" bodyend="240"/>
-        <references refid="group___memory_functions_1gac83273a48377e6a3b08b0fc155778229" compoundref="memory_2memory_8hpp" startline="219" endline="228">neforce::memory_zero</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="364" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="364" bodyend="366"/>
+        <references refid="group___memory_functions_1gac83273a48377e6a3b08b0fc155778229" compoundref="memory_2memory_8hpp" startline="341" endline="354">neforce::memory_zero</references>
       </memberdef>
-      <memberdef kind="function" id="group___memory_functions_1ga435d7aa3f981d443f484d01019e34163" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="group___memory_functions_1ga435d7aa3f981d443f484d01019e34163" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>const void *</type>
         <definition>const void * neforce::memory_find</definition>
         <argsstring>(const void *dest, const byte_t value, size_t count) noexcept</argsstring>
@@ -655,11 +737,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="249" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="249" bodyend="262"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="376" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="376" bodyend="391"/>
         <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
-        <references refid="group___memory_functions_1ga435d7aa3f981d443f484d01019e34163" compoundref="memory_2memory_8hpp" startline="249" endline="262">neforce::memory_find</references>
-        <referencedby refid="structneforce_1_1narrow__char__traits_1a7e6150cf675734e1e3feff4dba577424" compoundref="char__traits_8hpp" startline="194" endline="197">neforce::narrow_char_traits&lt; CharT, IntT &gt;::find</referencedby>
-        <referencedby refid="group___memory_functions_1ga435d7aa3f981d443f484d01019e34163" compoundref="memory_2memory_8hpp" startline="249" endline="262">neforce::memory_find</referencedby>
+        <references refid="group___debug_a_assertions_a_optimize_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="114" endline="116">neforce::is_constant_evaluated</references>
+        <references refid="group___memory_functions_1ga435d7aa3f981d443f484d01019e34163" compoundref="memory_2memory_8hpp" startline="376" endline="391">neforce::memory_find</references>
+        <references refid="group___s_i_m_d_1ga2e8b08a435262c181daca97fd3298d33" compoundref="simd_2scalar_2memory_8hpp" startline="655" endline="687">neforce::simd::memory_find</references>
+        <referencedby refid="structneforce_1_1narrow__char__traits_1a7e6150cf675734e1e3feff4dba577424" compoundref="char__traits_8hpp" startline="195" endline="198">neforce::narrow_char_traits&lt; CharT, IntT &gt;::find</referencedby>
+        <referencedby refid="group___memory_functions_1ga435d7aa3f981d443f484d01019e34163" compoundref="memory_2memory_8hpp" startline="376" endline="391">neforce::memory_find</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___memory_functions_1gaeb5007eb063ac03dcc5d0605d58e80c3" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>const void *</type>
@@ -726,10 +810,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="272" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="272" bodyend="297"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="401" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="401" bodyend="429"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
-        <references refid="group___memory_functions_1gaeb5007eb063ac03dcc5d0605d58e80c3" compoundref="memory_2memory_8hpp" startline="272" endline="297">neforce::memory_find_pattern</references>
-        <referencedby refid="group___memory_functions_1gaeb5007eb063ac03dcc5d0605d58e80c3" compoundref="memory_2memory_8hpp" startline="272" endline="297">neforce::memory_find_pattern</referencedby>
+        <references refid="group___debug_a_assertions_a_optimize_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="114" endline="116">neforce::is_constant_evaluated</references>
+        <references refid="group___memory_functions_1gaeb5007eb063ac03dcc5d0605d58e80c3" compoundref="memory_2memory_8hpp" startline="401" endline="429">neforce::memory_find_pattern</references>
+        <references refid="group___s_i_m_d_1ga5efd59aaeb5287f983f53a43a04302fc" compoundref="simd_2scalar_2memory_8hpp" startline="696" endline="755">neforce::simd::memory_find_pattern</references>
+        <referencedby refid="group___memory_functions_1gaeb5007eb063ac03dcc5d0605d58e80c3" compoundref="memory_2memory_8hpp" startline="401" endline="429">neforce::memory_find_pattern</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___memory_functions_1ga00796bd51f127d25f5291c15f35a8946" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -787,12 +873,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="310" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="310" bodyend="324"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" line="442" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory.hpp" bodystart="442" bodyend="456"/>
         <references refid="group___type_special_member_function_checks_1ga59d16c8fd9940071a34de559fba8573f" compoundref="type__traits_8hpp" startline="2410">neforce::is_default_constructible_v</references>
         <references refid="group___type_special_member_function_checks_1ga5e7f30dadba0c4f41e7f8171ca435976" compoundref="type__traits_8hpp" startline="2337">neforce::is_trivially_copyable_v</references>
-        <references refid="group___memory_functions_1ga00796bd51f127d25f5291c15f35a8946" compoundref="memory_2memory_8hpp" startline="310" endline="324">neforce::memory_cast</references>
-        <references refid="group___memory_functions_1ga5e08d60da165a1ac99e892d9efa6626f" compoundref="memory_2memory_8hpp" startline="29" endline="48">neforce::memory_copy</references>
-        <referencedby refid="group___memory_functions_1ga00796bd51f127d25f5291c15f35a8946" compoundref="memory_2memory_8hpp" startline="310" endline="324">neforce::memory_cast</referencedby>
+        <references refid="group___memory_functions_1ga00796bd51f127d25f5291c15f35a8946" compoundref="memory_2memory_8hpp" startline="442" endline="456">neforce::memory_cast</references>
+        <references refid="group___memory_functions_1ga5e08d60da165a1ac99e892d9efa6626f" compoundref="memory_2memory_8hpp" startline="31" endline="97">neforce::memory_copy</references>
+        <referencedby refid="group___memory_functions_1ga00796bd51f127d25f5291c15f35a8946" compoundref="memory_2memory_8hpp" startline="442" endline="456">neforce::memory_cast</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

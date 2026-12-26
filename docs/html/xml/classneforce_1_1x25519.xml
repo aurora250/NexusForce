@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1x25519" kind="class" language="C++" prot="public">
+    <compoundname>neforce::x25519</compoundname>
+    <includes refid="curve25519_8hpp" local="no">curve25519.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1x25519_1aa242dc21ba0e7d7a1f99ce40db6af0ac" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___crypto_1ga09fcd2088c680b61cf2b103f5e88d074" kindref="member">x25519_private_key</ref></type>
+        <definition>static x25519_private_key neforce::x25519::generate_private</definition>
+        <argsstring>()</argsstring>
+        <name>generate_private</name>
+        <qualifiedname>neforce::x25519::generate_private</qualifiedname>
+        <briefdescription>
+<para>生成随机私钥 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>32 字节随机私钥 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="48" column="32"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x25519_1a791649f2608f42de031a9efda226fdd9" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___crypto_1gaaa0d6f823e414c9982e6ee878240a5ae" kindref="member">x25519_public_key</ref></type>
+        <definition>static x25519_public_key neforce::x25519::public_from_private</definition>
+        <argsstring>(const x25519_private_key &amp;private_key)</argsstring>
+        <name>public_from_private</name>
+        <qualifiedname>neforce::x25519::public_from_private</qualifiedname>
+        <param>
+          <type>const <ref refid="group___crypto_1ga09fcd2088c680b61cf2b103f5e88d074" kindref="member">x25519_private_key</ref> &amp;</type>
+          <declname>private_key</declname>
+        </param>
+        <briefdescription>
+<para>从私钥计算公钥 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>private_key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>私钥 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>32 字节公钥 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="55" column="31"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x25519_1a95dd14fd09bf83de6dfecec84da5ff2a" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___crypto_1gaaa0d6f823e414c9982e6ee878240a5ae" kindref="member">x25519_public_key</ref></type>
+        <definition>static x25519_public_key neforce::x25519::exchange</definition>
+        <argsstring>(const x25519_private_key &amp;private_key, const x25519_public_key &amp;peer_public)</argsstring>
+        <name>exchange</name>
+        <qualifiedname>neforce::x25519::exchange</qualifiedname>
+        <param>
+          <type>const <ref refid="group___crypto_1ga09fcd2088c680b61cf2b103f5e88d074" kindref="member">x25519_private_key</ref> &amp;</type>
+          <declname>private_key</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___crypto_1gaaa0d6f823e414c9982e6ee878240a5ae" kindref="member">x25519_public_key</ref> &amp;</type>
+          <declname>peer_public</declname>
+        </param>
+        <briefdescription>
+<para>计算共享密钥 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>private_key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本方私钥 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>peer_public</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>对端公钥 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>32 字节共享密钥 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>对端公钥产生全零共享密钥时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="64" column="31"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>X25519 密钥交换 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="42" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" bodystart="42" bodyend="66"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1x25519_1a95dd14fd09bf83de6dfecec84da5ff2a" prot="public" virt="non-virtual"><scope>neforce::x25519</scope><name>exchange</name></member>
+      <member refid="classneforce_1_1x25519_1aa242dc21ba0e7d7a1f99ce40db6af0ac" prot="public" virt="non-virtual"><scope>neforce::x25519</scope><name>generate_private</name></member>
+      <member refid="classneforce_1_1x25519_1a791649f2608f42de031a9efda226fdd9" prot="public" virt="non-virtual"><scope>neforce::x25519</scope><name>public_from_private</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,14 +1,18 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="namespaceneforce_1_1constants" kind="namespace" language="C++">
     <compoundname>neforce::constants</compoundname>
+    <innerclass refid="structneforce_1_1constants_1_1exponential__coefficients__table" prot="public">neforce::constants::exponential_coefficients_table</innerclass>
+    <innerclass refid="structneforce_1_1constants_1_1logarithm__coefficients__table" prot="public">neforce::constants::logarithm_coefficients_table</innerclass>
+    <innerclass refid="structneforce_1_1constants_1_1logarithm__1p__coefficients__table" prot="public">neforce::constants::logarithm_1p_coefficients_table</innerclass>
+    <innerclass refid="structneforce_1_1constants_1_1logarithm__factorial__table" prot="public">neforce::constants::logarithm_factorial_table</innerclass>
     <sectiondef kind="var">
-      <memberdef kind="variable" id="hashtable_8hpp_1a399ac710030fa6a592cf33dc6aafdb88" prot="public" static="no" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::constants::HASH_PRIME_LIST[]</definition>
+      <memberdef kind="variable" id="hashtable_8hpp_1a0a23c25f2b58d20f3e11a1e4c9af8efc" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::constants::hash_prime_list[]</definition>
         <argsstring>[]</argsstring>
-        <name>HASH_PRIME_LIST</name>
-        <qualifiedname>neforce::constants::HASH_PRIME_LIST</qualifiedname>
+        <name>hash_prime_list</name>
+        <qualifiedname>neforce::constants::hash_prime_list</qualifiedname>
         <briefdescription>
 <para>哈希表素数列表（64位系统） </para>
         </briefdescription>
@@ -17,43 +21,58 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/hashtable.hpp" line="274" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/hashtable.hpp" bodystart="274" bodyend="369"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/hashtable.hpp" line="269" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/hashtable.hpp" bodystart="269" bodyend="364"/>
       </memberdef>
-      <memberdef kind="variable" id="hashtable_8hpp_1a333c9fbccd58dd05921530a06866bbcc" prot="public" static="no" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::constants::HASH_PRIMER_COUNT</definition>
-        <argsstring></argsstring>
-        <name>HASH_PRIMER_COUNT</name>
-        <qualifiedname>neforce::constants::HASH_PRIMER_COUNT</qualifiedname>
-        <initializer>= <ref refid="group___array_properties_1ga23c219df31b58b6fe3545bd8fdf2b986" kindref="member">extent_v</ref>&lt;decltype(<ref refid="hashtable_8hpp_1a399ac710030fa6a592cf33dc6aafdb88" kindref="member">HASH_PRIME_LIST</ref>)&gt;</initializer>
-        <briefdescription>
-<para>素数列表长度 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/hashtable.hpp" line="384" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/hashtable.hpp" bodystart="384" bodyend="-1"/>
-      </memberdef>
-      <member refid="group___hash_primary_1ga1b0e6d502da5248efd1c6290a1b915ce" kind="variable"><name>FNV_OFFSET_BASIS</name></member>
-      <member refid="group___hash_primary_1gaff8f076d3a6ebcc6156bc85ef76ad716" kind="variable"><name>FNV_PRIME</name></member>
-      <member refid="group___math_constants_1gabc0180af76e928c95b713b386cabc5fe" kind="variable"><name>EULER</name></member>
-      <member refid="group___math_constants_1ga0b8083f84702c7b4a6e2029fd6ff31bc" kind="variable"><name>PI</name></member>
-      <member refid="group___math_constants_1ga3e74b0abd6602caee7dbdfa9568449f1" kind="variable"><name>PHI</name></member>
-      <member refid="group___math_constants_1ga01421da451c281b0925aa91e96778eee" kind="variable"><name>SEMI_CIRCLE</name></member>
-      <member refid="group___math_constants_1gaa3919fd6c1b9c6659194707fdc875703" kind="variable"><name>CIRCLE</name></member>
-      <member refid="group___math_constants_1ga48acde106c0267bf6446f26649e49214" kind="variable"><name>TWO_PI_HI</name></member>
-      <member refid="group___math_constants_1ga8a80b907f18a6a1ba38fb1b1818adc6d" kind="variable"><name>TWO_PI_LO</name></member>
-      <member refid="group___math_constants_1ga7091c52270e3d84044528fcb5c99f9ea" kind="variable"><name>MACHINE_EPSILON</name></member>
-      <member refid="group___math_constants_1ga4941b41cd281b5a5da16c1a4bda67dee" kind="variable"><name>DEFAULT_TOLERANCE</name></member>
-      <member refid="group___math_constants_1ga628a1a9dc3ee8e6672dd5cb1e51699bd" kind="variable"><name>LOOSE_TOLERANCE</name></member>
-      <member refid="group___math_constants_1ga47424f27742041be5f1675c5239f7fbd" kind="variable"><name>FIBONACCI_LIST</name></member>
-      <member refid="group___math_constants_1ga214efcd05bdec2a7890ca44e03ac5cdc" kind="variable"><name>FIBONACCI_COUNT</name></member>
+      <member refid="group___math_constants_1ga477236af1004eb5296b2ed30359a6022" kind="variable"><name>e_v</name></member>
+      <member refid="group___math_constants_1gabd14d25132fb8f815dbf117af6d380fd" kind="variable"><name>log2e_v</name></member>
+      <member refid="group___math_constants_1ga2f31cb8eb0c52ccd16789e85e5b3a308" kind="variable"><name>log10e_v</name></member>
+      <member refid="group___math_constants_1gaec890d9df8392a42fa0378f7c9b4b777" kind="variable"><name>pi_v</name></member>
+      <member refid="group___math_constants_1ga0a7103e347fba2384e93f1e05a8c851c" kind="variable"><name>inv_pi_v</name></member>
+      <member refid="group___math_constants_1ga0ad8611b4a8f2fcdeb6aaf064c7ca38e" kind="variable"><name>inv_sqrtpi_v</name></member>
+      <member refid="group___math_constants_1gad6b1cf95f5a90fa4f202c201d7127e08" kind="variable"><name>ln2_v</name></member>
+      <member refid="group___math_constants_1ga93f85427ed66593c4ff20c377fff6514" kind="variable"><name>ln10_v</name></member>
+      <member refid="group___math_constants_1ga50aca090a602d8d7f257263c019664d0" kind="variable"><name>sqrt2_v</name></member>
+      <member refid="group___math_constants_1ga8981c3f33e0598f281c5f31cb4a74bdf" kind="variable"><name>sqrt3_v</name></member>
+      <member refid="group___math_constants_1gae5ef990bc960e75ffcc0666624ce0da6" kind="variable"><name>inv_sqrt3_v</name></member>
+      <member refid="group___math_constants_1gaa023e63a9163bc4c2a7b6ab34bbcf31f" kind="variable"><name>egamma_v</name></member>
+      <member refid="group___math_constants_1ga9b34bfac7068b40c8d1456c1132252c5" kind="variable"><name>phi_v</name></member>
+      <member refid="group___math_constants_1ga97a5e3c9bcb57d1954a02deb99f2d0d5" kind="variable"><name>semi_circle_v</name></member>
+      <member refid="group___math_constants_1gae2423ec779e044056cd75184fd732774" kind="variable"><name>circle_v</name></member>
+      <member refid="group___math_constants_1ga7b770c417583f323ecd26f7c9a3613fd" kind="variable"><name>machine_epsilon_v</name></member>
+      <member refid="group___math_constants_1ga99f389aecd23ca238ec54f1f4d4bc9ee" kind="variable"><name>default_tolerance_v</name></member>
+      <member refid="group___math_constants_1ga00102d016eff8a63357a94e8789db74e" kind="variable"><name>loose_tolerance_v</name></member>
+      <member refid="group___math_constants_1ga165e364fa18dff3979b137898a5f0cc5" kind="variable"><name>e</name></member>
+      <member refid="group___math_constants_1ga2bcb2fbfac6a37cc9b1749329cd4fb88" kind="variable"><name>log2e</name></member>
+      <member refid="group___math_constants_1ga3047bb209297fb80dfff182b1ed965a8" kind="variable"><name>log10e</name></member>
+      <member refid="group___math_constants_1ga5e8f1a7b650ec2c928979c11f1de34f7" kind="variable"><name>pi</name></member>
+      <member refid="group___math_constants_1gae6be326359b01c66c2a038743f58d2e1" kind="variable"><name>inv_pi</name></member>
+      <member refid="group___math_constants_1gaf76c3b1922a0fcc4da0ea4c4575ab15e" kind="variable"><name>inv_sqrtpi</name></member>
+      <member refid="group___math_constants_1gaff7fa326f3213e218d5b779564cf6cef" kind="variable"><name>ln2</name></member>
+      <member refid="group___math_constants_1ga6a28517a8fd8f53a17d3a309bda30c7c" kind="variable"><name>ln10</name></member>
+      <member refid="group___math_constants_1ga4d632aceb2edfca9c25d2783a6e350b0" kind="variable"><name>sqrt2</name></member>
+      <member refid="group___math_constants_1ga876033227a8373df0944835852796701" kind="variable"><name>sqrt3</name></member>
+      <member refid="group___math_constants_1gacd90c84d882a6bcd0e94ab42df9c6b64" kind="variable"><name>inv_sqrt3</name></member>
+      <member refid="group___math_constants_1ga95b93bbe76f27eebf50f278f6b9cf9de" kind="variable"><name>egamma</name></member>
+      <member refid="group___math_constants_1ga0087ff62bab17cf44b4d42b3d5263e29" kind="variable"><name>phi</name></member>
+      <member refid="group___math_constants_1ga6f3bbe72e72f5f3c50036bbe66080316" kind="variable"><name>semi_circle</name></member>
+      <member refid="group___math_constants_1ga467677a4629bae0471d07ddd994d2127" kind="variable"><name>circle</name></member>
+      <member refid="group___math_constants_1gaec855aa6c7318c51e3127b72ecbeb2de" kind="variable"><name>machine_epsilon</name></member>
+      <member refid="group___math_constants_1gaf19433d84a156d12d489868e694b0b7c" kind="variable"><name>default_tolerance</name></member>
+      <member refid="group___math_constants_1gafd440a0a57f0db09e14583ea6c080e6f" kind="variable"><name>loose_tolerance</name></member>
+      <member refid="group___math_constants_1gaf3fc1711ba58d607c4f21f7990419bc0" kind="variable"><name>exponential_coefficients_table&lt; T &gt;::value</name></member>
+      <member refid="group___math_constants_1gac3c29aaab9e31f0a9337e077327d2f20" kind="variable"><name>logarithm_coefficients_table&lt; T &gt;::value</name></member>
+      <member refid="group___math_constants_1ga08ffc6680565801fa76ccdd27153ed0c" kind="variable"><name>logarithm_1p_coefficients_table&lt; T &gt;::value</name></member>
+      <member refid="group___math_constants_1gaa14e7af68ab70af26723e4c5d2822f06" kind="variable"><name>logarithm_factorial_table&lt; T &gt;::value</name></member>
+      <member refid="group___math_constants_1ga99df1099ed01112a1724211774011b7d" kind="variable"><name>fibonacci_table</name></member>
+      <member refid="group___math_constants_1gacfd581122c9d7969d69126170e2140bd" kind="variable"><name>fnv_offset_basis64</name></member>
+      <member refid="group___math_constants_1gadbb6292bf58712622f60fb2f779454aa" kind="variable"><name>fnv_prime64</name></member>
+      <member refid="group___math_constants_1gaec2204ad3dfe4c3b601107b71331acae" kind="variable"><name>fnv_offset_basis32</name></member>
+      <member refid="group___math_constants_1gae7794c404d1cb336c61c2f35b9e4260e" kind="variable"><name>fnv_prime32</name></member>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/hashtable.hpp" line="266" column="1"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/hashtable.hpp" line="261" column="1"/>
   </compounddef>
 </doxygen>

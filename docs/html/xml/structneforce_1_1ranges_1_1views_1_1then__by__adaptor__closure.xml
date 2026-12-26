@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::ranges::views::then_by_adaptor_closure</compoundname>
+    <basecompoundref refid="structneforce_1_1ranges_1_1range__adaptor__closure" prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; then_by_adaptor_closure&lt; Key &gt; &gt;</basecompoundref>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Key</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure_1a0647e5afb98af960b1ed883b256a2bba" prot="public" static="no" mutable="no">
+        <type>Key</type>
+        <definition>Key neforce::ranges::views::then_by_adaptor_closure&lt; Key &gt;::key</definition>
+        <argsstring></argsstring>
+        <name>key</name>
+        <qualifiedname>neforce::ranges::views::then_by_adaptor_closure::key</qualifiedname>
+        <briefdescription>
+<para>次级键函数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="1149" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="1149" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure_1adbadb679580d2333321ecb5de0c8d69d" compoundref="views_8hpp" startline="1165" endline="1177">neforce::ranges::views::then_by_adaptor_closure&lt; Key &gt;::operator()</referencedby>
+        <referencedby refid="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure_1a4c5943d0bfd6a9c0e676803dc3691edf" compoundref="views_8hpp" startline="1155" endline="1156">neforce::ranges::views::then_by_adaptor_closure&lt; Key &gt;::then_by_adaptor_closure</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure_1a4c5943d0bfd6a9c0e676803dc3691edf" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>neforce::ranges::views::then_by_adaptor_closure&lt; Key &gt;::then_by_adaptor_closure</definition>
+        <argsstring>(Key k)</argsstring>
+        <name>then_by_adaptor_closure</name>
+        <qualifiedname>neforce::ranges::views::then_by_adaptor_closure::then_by_adaptor_closure</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>k</declname>
+        </param>
+        <briefdescription>
+<para>构造追加次级键闭包 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>k</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>次级键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="1155" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="1155" bodyend="1156"/>
+        <references refid="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure_1a0647e5afb98af960b1ed883b256a2bba" compoundref="views_8hpp" startline="1149">neforce::ranges::views::then_by_adaptor_closure&lt; Key &gt;::key</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure_1adbadb679580d2333321ecb5de0c8d69d" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>Range</type>
+            <declname>R</declname>
+            <defname>R</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::ranges::views::then_by_adaptor_closure&lt; Key &gt;::operator()</definition>
+        <argsstring>(R &amp;&amp;range) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>neforce::ranges::views::then_by_adaptor_closure::operator()</qualifiedname>
+        <param>
+          <type>R &amp;&amp;</type>
+          <declname>range</declname>
+        </param>
+        <briefdescription>
+<para>为排序视图追加一级升序排序键 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>范围类型，必须是 <ref refid="classneforce_1_1ranges_1_1order__by__view" kindref="compound">order_by_view</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>排序视图 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>复合排序视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="1165" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="1165" bodyend="1177"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="group___range_views_1gaf3a4c7fa4552dee5f888d00d67b43fd8" compoundref="order__by__view_8hpp" startline="274">neforce::ranges::is_order_by_view_v</references>
+        <references refid="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure_1a0647e5afb98af960b1ed883b256a2bba" compoundref="views_8hpp" startline="1149">neforce::ranges::views::then_by_adaptor_closure&lt; Key &gt;::key</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>追加升序次级键的适配器闭包 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>次级键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; then_by_adaptor_closure&lt; Key &gt; &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::then_by_adaptor_closure&lt; Key &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; then_by_adaptor_closure&lt; Key &gt; &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::then_by_adaptor_closure&lt; Key &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="1148" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="1148" bodyend="1178"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure_1a0647e5afb98af960b1ed883b256a2bba" prot="public" virt="non-virtual"><scope>neforce::ranges::views::then_by_adaptor_closure</scope><name>key</name></member>
+      <member refid="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure_1adbadb679580d2333321ecb5de0c8d69d" prot="public" virt="non-virtual"><scope>neforce::ranges::views::then_by_adaptor_closure</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1range__adaptor__closure_1a9f05abb95e3b1f7948665febc9932098" prot="protected" virt="non-virtual"><scope>neforce::ranges::views::then_by_adaptor_closure</scope><name>range_adaptor_closure</name></member>
+      <member refid="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure_1a4c5943d0bfd6a9c0e676803dc3691edf" prot="public" virt="non-virtual"><scope>neforce::ranges::views::then_by_adaptor_closure</scope><name>then_by_adaptor_closure</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

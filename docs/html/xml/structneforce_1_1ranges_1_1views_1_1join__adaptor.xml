@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1views_1_1join__adaptor" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::views::join_adaptor</compoundname>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1join__adaptor_1a00ae5b55d2d1fb8adb7c32813c0df23c" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -10,14 +11,18 @@
         <name>operator()</name>
         <qualifiedname>neforce::ranges::views::join_adaptor::operator()</qualifiedname>
         <briefdescription>
+<para>得到可管道闭包 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para><ref refid="structneforce_1_1ranges_1_1views_1_1join__adaptor__closure" kindref="compound">join_adaptor_closure</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2099" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2099" bodyend="2099"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="635" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="635" bodyend="635"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1join__adaptor_1a3ddb86b4603b0faae9f54424e1064286" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1join__adaptor_1a34820ffaeaaa5a29faa44621bd802578" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>Range</type>
@@ -34,23 +39,48 @@
           <type>R &amp;&amp;</type>
           <declname>range</declname>
         </param>
+    <requiresclause>Range&lt;<ref refid="group___iterator_traits_1ga40e6d1c7cc7b8dad6c787116a34245da" kindref="member">iter_reference_t</ref>&lt;decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt;R&gt;().<ref refid="group___type_erasure_functions_1ga95ec604cbbeaea30e64f01a8790b5a92" kindref="member">begin</ref>())&gt;&gt;    </requiresclause>
         <briefdescription>
+<para>直接展平嵌套范围 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>嵌套范围类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>元素本身也是 <ref refid="conceptneforce_1_1ranges_1_1_range" kindref="compound">Range</ref> 的范围 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>展平后的 <ref refid="classneforce_1_1ranges_1_1join__view" kindref="compound">join_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2103" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2103" bodyend="2105"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="645" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="645" bodyend="647"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>join 适配器，产生闭包或直接展平嵌套范围 </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2098" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2098" bodyend="2106"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="630" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="630" bodyend="648"/>
     <listofallmembers>
       <member refid="structneforce_1_1ranges_1_1views_1_1join__adaptor_1a00ae5b55d2d1fb8adb7c32813c0df23c" prot="public" virt="non-virtual"><scope>neforce::ranges::views::join_adaptor</scope><name>operator()</name></member>
-      <member refid="structneforce_1_1ranges_1_1views_1_1join__adaptor_1a3ddb86b4603b0faae9f54424e1064286" prot="public" virt="non-virtual"><scope>neforce::ranges::views::join_adaptor</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1views_1_1join__adaptor_1a34820ffaeaaa5a29faa44621bd802578" prot="public" virt="non-virtual"><scope>neforce::ranges::views::join_adaptor</scope><name>operator()</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

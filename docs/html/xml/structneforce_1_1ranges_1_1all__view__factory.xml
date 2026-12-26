@@ -1,9 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1all__view__factory" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::all_view_factory</compoundname>
+    <includes refid="ref__view_8hpp" local="no">ref_view.hpp</includes>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1ranges_1_1all__view__factory_1a1cdd228897be265e700042bb9260f096" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1all__view__factory_1ac57c0e3c8cc1dc92a82cba7418e6f055" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="is_nothrow_move_constructible_v&lt; remove_cvref_t&lt; V &gt; &gt;" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename V</type>
@@ -11,22 +12,96 @@
         </templateparamlist>
         <type>auto</type>
         <definition>auto neforce::ranges::all_view_factory::operator()</definition>
-        <argsstring>(V &amp;&amp;v) const noexcept</argsstring>
+        <argsstring>(V &amp;&amp;v) const</argsstring>
         <name>operator()</name>
         <qualifiedname>neforce::ranges::all_view_factory::operator()</qualifiedname>
         <param>
           <type>V &amp;&amp;</type>
           <declname>v</declname>
         </param>
+    <requiresclause>View&lt;<ref refid="group___remove_qualifiers_1ga878454a8799ed6276098016ab4bd5975" kindref="member">remove_cvref_t</ref>&lt;V&gt;&gt; &amp;&amp; (!<ref refid="group___base_type_qualifier_check_1ga92107c82e4b9a366be94415c6ac66fe4" kindref="member">is_lvalue_reference_v</ref>&lt;V&gt;)    </requiresclause>
         <briefdescription>
+<para>处理右值 view </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>V</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>view 类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>v</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被移动的 view </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>移动构造的 view </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="83" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="83" bodyend="85"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="239" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="239" bodyend="241"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="group___type_special_member_function_checks_1gae20ac6ad74f8179d6959c23cbda15965" compoundref="type__traits_8hpp" startline="2862">neforce::is_nothrow_move_constructible_v</references>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1ranges_1_1all__view__factory_1a9bdc2fb6cd31d56bc00e1730af34d523" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1all__view__factory_1a91ac794b3cfc88aaecd327e7e7459673" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="is_nothrow_copy_constructible_v&lt; remove_cvref_t&lt; V &gt; &gt;" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename V</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::ranges::all_view_factory::operator()</definition>
+        <argsstring>(V &amp;&amp;v) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>neforce::ranges::all_view_factory::operator()</qualifiedname>
+        <param>
+          <type>V &amp;&amp;</type>
+          <declname>v</declname>
+        </param>
+    <requiresclause>View&lt;<ref refid="group___remove_qualifiers_1ga878454a8799ed6276098016ab4bd5975" kindref="member">remove_cvref_t</ref>&lt;V&gt;&gt; &amp;&amp; <ref refid="group___base_type_qualifier_check_1ga92107c82e4b9a366be94415c6ac66fe4" kindref="member">is_lvalue_reference_v</ref>&lt;V&gt; &amp;&amp; copy_constructible&lt;<ref refid="group___remove_qualifiers_1ga878454a8799ed6276098016ab4bd5975" kindref="member">remove_cvref_t</ref>&lt;V&gt;&gt;    </requiresclause>
+        <briefdescription>
+<para>处理左值 view </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>V</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>view 类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>v</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被拷贝的 view </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>view 的拷贝 </para>
+</simplesect>
+<simplesect kind="note"><para>仅当 view 可拷贝构造时可用。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="252" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="252" bodyend="254"/>
+        <references refid="group___type_special_member_function_checks_1gac2ccc147b2ba5ce7bccbbda00d6f9fda" compoundref="type__traits_8hpp" startline="2826">neforce::is_nothrow_copy_constructible_v</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1all__view__factory_1a0e3b3417c26ec00d9d38dacc02a19853" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename R</type>
@@ -41,15 +116,38 @@
           <type>R &amp;</type>
           <declname>r</declname>
         </param>
+    <requiresclause>Range&lt;R&gt; &amp;&amp; (!View&lt;<ref refid="group___remove_qualifiers_1ga878454a8799ed6276098016ab4bd5975" kindref="member">remove_cvref_t</ref>&lt;R&gt;&gt;)    </requiresclause>
         <briefdescription>
+<para>处理左值 range </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>范围类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>r</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被引用的左值范围 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>包装 r 的 <ref refid="classneforce_1_1ranges_1_1ref__view" kindref="compound">ref_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="89" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="89" bodyend="91"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="264" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="264" bodyend="266"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1ranges_1_1all__view__factory_1aef62e9737c344952e10b401f4df61e8c" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="is_nothrow_move_constructible_v&lt; remove_cvref_t&lt; R &gt; &gt;" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1all__view__factory_1ad366f52c749a50546263f90976990ca4" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="is_nothrow_move_constructible_v&lt; R &gt;" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename R</type>
@@ -64,24 +162,51 @@
           <type>R &amp;&amp;</type>
           <declname>r</declname>
         </param>
+    <requiresclause>Range&lt;R&gt; &amp;&amp; (!View&lt;<ref refid="group___remove_qualifiers_1ga878454a8799ed6276098016ab4bd5975" kindref="member">remove_cvref_t</ref>&lt;R&gt;&gt;) &amp;&amp; (!<ref refid="group___base_type_qualifier_check_1ga92107c82e4b9a366be94415c6ac66fe4" kindref="member">is_lvalue_reference_v</ref>&lt;R&gt;) &amp;&amp; move_constructible&lt;R&gt;    </requiresclause>
         <briefdescription>
+<para>处理右值 range </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>范围类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>r</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被移动的右值范围 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>拥有该范围的 <ref refid="classneforce_1_1ranges_1_1owning__view" kindref="compound">owning_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="95" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="95" bodyend="97"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="276" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="276" bodyend="278"/>
+        <references refid="group___type_special_member_function_checks_1gae20ac6ad74f8179d6959c23cbda15965" compoundref="type__traits_8hpp" startline="2862">neforce::is_nothrow_move_constructible_v</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>all 视图工厂类型 </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="80" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="80" bodyend="98"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="230" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="230" bodyend="279"/>
     <listofallmembers>
-      <member refid="structneforce_1_1ranges_1_1all__view__factory_1a1cdd228897be265e700042bb9260f096" prot="public" virt="non-virtual"><scope>neforce::ranges::all_view_factory</scope><name>operator()</name></member>
-      <member refid="structneforce_1_1ranges_1_1all__view__factory_1a9bdc2fb6cd31d56bc00e1730af34d523" prot="public" virt="non-virtual"><scope>neforce::ranges::all_view_factory</scope><name>operator()</name></member>
-      <member refid="structneforce_1_1ranges_1_1all__view__factory_1aef62e9737c344952e10b401f4df61e8c" prot="public" virt="non-virtual"><scope>neforce::ranges::all_view_factory</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1all__view__factory_1ac57c0e3c8cc1dc92a82cba7418e6f055" prot="public" virt="non-virtual"><scope>neforce::ranges::all_view_factory</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1all__view__factory_1a91ac794b3cfc88aaecd327e7e7459673" prot="public" virt="non-virtual"><scope>neforce::ranges::all_view_factory</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1all__view__factory_1a0e3b3417c26ec00d9d38dacc02a19853" prot="public" virt="non-virtual"><scope>neforce::ranges::all_view_factory</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1all__view__factory_1ad366f52c749a50546263f90976990ca4" prot="public" virt="non-virtual"><scope>neforce::ranges::all_view_factory</scope><name>operator()</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

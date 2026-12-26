@@ -1,0 +1,218 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1ed25519" kind="class" language="C++" prot="public">
+    <compoundname>neforce::ed25519</compoundname>
+    <includes refid="curve25519_8hpp" local="no">curve25519.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1ed25519_1a44e19660e4de51aeb6558883585e3773" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___crypto_1ga1ab10b0da95d44d97ca18bc8ff2c9819" kindref="member">ed25519_private_key</ref></type>
+        <definition>static ed25519_private_key neforce::ed25519::generate_private</definition>
+        <argsstring>()</argsstring>
+        <name>generate_private</name>
+        <qualifiedname>neforce::ed25519::generate_private</qualifiedname>
+        <briefdescription>
+<para>生成随机私钥种子 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>32 字节私钥种子 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="78" column="33"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ed25519_1a0b9f8e1239b2c9c7eb3cecbc77c8c4b2" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::ed25519::is_valid_private_key</definition>
+        <argsstring>(const ed25519_private_key &amp;private_key) noexcept</argsstring>
+        <name>is_valid_private_key</name>
+        <qualifiedname>neforce::ed25519::is_valid_private_key</qualifiedname>
+        <param>
+          <type>const <ref refid="group___crypto_1ga1ab10b0da95d44d97ca18bc8ff2c9819" kindref="member">ed25519_private_key</ref> &amp;</type>
+          <declname>private_key</declname>
+        </param>
+        <briefdescription>
+<para>判断私钥种子是否可用 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>private_key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>32 字节种子 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>种子不全为零时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="85" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ed25519_1aaf68b4839a182f9ccd06ca263c392a39" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___crypto_1ga83dfb8caa76d95a22ecceb02452b15e4" kindref="member">ed25519_public_key</ref></type>
+        <definition>static ed25519_public_key neforce::ed25519::public_from_private</definition>
+        <argsstring>(const ed25519_private_key &amp;private_key)</argsstring>
+        <name>public_from_private</name>
+        <qualifiedname>neforce::ed25519::public_from_private</qualifiedname>
+        <param>
+          <type>const <ref refid="group___crypto_1ga1ab10b0da95d44d97ca18bc8ff2c9819" kindref="member">ed25519_private_key</ref> &amp;</type>
+          <declname>private_key</declname>
+        </param>
+        <briefdescription>
+<para>从私钥种子计算公钥 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>private_key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>32 字节种子 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>32 字节压缩公钥 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>种子未初始化时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="93" column="32"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ed25519_1a1395ade79a1678cd871e52d9df1f37f5" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1array" kindref="compound">array</ref>&lt; <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref>, 64 &gt;</type>
+        <definition>static array&lt; byte_t, 64 &gt; neforce::ed25519::sign</definition>
+        <argsstring>(const ed25519_private_key &amp;private_key, const_byte_view message)</argsstring>
+        <name>sign</name>
+        <qualifiedname>neforce::ed25519::sign</qualifiedname>
+        <param>
+          <type>const <ref refid="group___crypto_1ga1ab10b0da95d44d97ca18bc8ff2c9819" kindref="member">ed25519_private_key</ref> &amp;</type>
+          <declname>private_key</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>对消息签名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>private_key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>32 字节种子 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>消息 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>64 字节签名 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>种子未初始化时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="102" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ed25519_1a0645d3df06ff8ad8c7798c1445abe442" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::ed25519::verify</definition>
+        <argsstring>(const ed25519_public_key &amp;public_key, const_byte_view message, const_byte_view signature)</argsstring>
+        <name>verify</name>
+        <qualifiedname>neforce::ed25519::verify</qualifiedname>
+        <param>
+          <type>const <ref refid="group___crypto_1ga83dfb8caa76d95a22ecceb02452b15e4" kindref="member">ed25519_public_key</ref> &amp;</type>
+          <declname>public_key</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>signature</declname>
+        </param>
+        <briefdescription>
+<para>验证签名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>public_key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>32 字节压缩公钥 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>消息 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>signature</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>64 字节签名 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>验证通过返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="111" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Ed25519 签名 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="72" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" bodystart="72" bodyend="113"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1ed25519_1a44e19660e4de51aeb6558883585e3773" prot="public" virt="non-virtual"><scope>neforce::ed25519</scope><name>generate_private</name></member>
+      <member refid="classneforce_1_1ed25519_1a0b9f8e1239b2c9c7eb3cecbc77c8c4b2" prot="public" virt="non-virtual"><scope>neforce::ed25519</scope><name>is_valid_private_key</name></member>
+      <member refid="classneforce_1_1ed25519_1aaf68b4839a182f9ccd06ca263c392a39" prot="public" virt="non-virtual"><scope>neforce::ed25519</scope><name>public_from_private</name></member>
+      <member refid="classneforce_1_1ed25519_1a1395ade79a1678cd871e52d9df1f37f5" prot="public" virt="non-virtual"><scope>neforce::ed25519</scope><name>sign</name></member>
+      <member refid="classneforce_1_1ed25519_1a0645d3df06ff8ad8c7798c1445abe442" prot="public" virt="non-virtual"><scope>neforce::ed25519</scope><name>verify</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

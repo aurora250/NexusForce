@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1task.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1task.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,23 +116,52 @@ $(function(){initNavTree('classneforce_1_1task.html','',''); });
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a>,包括所有继承而来的类成员</p>
 <table class="directory">
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#a1b45005f92925b4dc1ccaf4b3da6f85f">await_ready</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#aa270f0b5be92bb70ed9039a2f0efc15b">await_resume</a>()</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#a4629094308154693512b9291fce423b3">await_suspend</a>(handle parent)</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#a610b88a0c86f714eb5cea58b076734d8">cancellation_reason</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#a610b88a0c86f714eb5cea58b076734d8">cancellation_reason</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#a0dda2b51cf52c66d19eaf4e3cdfeae69">detach</a>(task&lt; T &gt; t)</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">friend</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#ad9d0f187ac854c4ff8f3a1cb7c6b2078">done</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#aa7f6a3b9550bcc79330cb14fbcb7d372">get</a>()</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#ad9d0f187ac854c4ff8f3a1cb7c6b2078">done</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#af7bad9291cfe5b776d348786917e8877">frame_handle</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#ae613d9da7bf282e73cf74cfa7abdc0fb">from_handle</a>(handle h) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#aa7f6a3b9550bcc79330cb14fbcb7d372">get</a>()</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#a79e2a8b0f5babfe45d8e0d5c77973256">get_awaiter</a>() &amp;&amp;noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#ad332dcfcf18ce5f60d4a103fdffd38db">get_cancellation_slot</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#afb9a354d85a3e43e7fb8100432c981ef">get_executor</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#afb9a354d85a3e43e7fb8100432c981ef">get_executor</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#a9a6aee73df5b03494d55b23fe8f70cb3">is_cancelled</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#a9a6aee73df5b03494d55b23fe8f70cb3">is_cancelled</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#ad3fe7c0ac549d6b193c38ac00972f057">operator co_await</a>()</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#ace8993a0e934d1ab2b348202cf1b9d7b">operator=</a>(task &amp;&amp;other) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#a9aa547581573c4c07e97a50b6d44a46a">resume</a>()</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#aa57d83607866a8ab367eac4f88594316">set_cancellation_token</a>(cancellation_token &amp;token)</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#abca764b629538220c7d49272ccb4c950">task</a>(coroutine_handle&lt; promise_type &gt; h)</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#afa39b847607407f4f2433c6e7c5f5b4a">task</a>(task &amp;&amp;other) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#a1f9481eef6db3f162d56395986f4f420">~task</a>()</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#a2a8ad571414e37e67134caee5dfb427f">on</a>(any_executor ex) &amp;&amp;</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#a2a8ad571414e37e67134caee5dfb427f">on</a>(any_executor ex) &amp;&amp;</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#acaf3ee45236b7b42ae150878c4aefd93">operator co_await</a>() &amp;noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#a062be0c0f1025bae885c035b4d0d748b">operator co_await</a>() &amp;&amp;noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#ace8993a0e934d1ab2b348202cf1b9d7b">operator=</a>(task &amp;&amp;other) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#acedc67497a99dfa1048a3662a64f0866">release</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#af1721c06b3e4e611183349d5caecef6c">request_cancel</a>()</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#a9aa547581573c4c07e97a50b6d44a46a">resume</a>()</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#ab1a922ea1a97821c4fe38270a35a1cac">set_cancellation_slot</a>(const cancellation_slot &amp;slot)</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#ab1a922ea1a97821c4fe38270a35a1cac">set_cancellation_slot</a>(const cancellation_slot &amp;slot)</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#ab295880a0a4b784c30c7d5a80418514c">spawn</a>(any_executor ex, task&lt; T &gt; t)</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">friend</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#a2a56b693c27a9404fce4416b1f6dba66">started</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#a2a56b693c27a9404fce4416b1f6dba66">started</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#a6a6e88cad8255a85853df5a93e7e0878">sync_wait</a>(task&lt; T &gt; t)</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">friend</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#ace2718f767b39bb32c0eb7ed6bb1dd44">sync_wait</a>(task&lt; T &gt; t, any_executor ex)</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">friend</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#a9af7658f08e9f18ec9eb2ae4851bb5af">take</a>()</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#afa39b847607407f4f2433c6e7c5f5b4a">task</a>(task &amp;&amp;other) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#a6bee1b75ae064d4a92b1fb80d12ad59a">try_sync_wait</a>(task&lt; T &gt; t)</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">friend</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#ac0629d40b563023161b25d7a3ebfe4f0">try_sync_wait</a>(task&lt; T &gt; t, milliseconds timeout)</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">friend</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#a9ea22156fcf91193f897dcf7ffb770a6">valid</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1task.html#a9ea22156fcf91193f897dcf7ffb770a6">valid</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1task.html#a70c3a06225d566b61ba3708bb8518a05">value_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

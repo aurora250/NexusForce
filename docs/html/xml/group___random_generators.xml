@@ -1,13 +1,684 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___random_generators" kind="group">
     <compoundname>RandomGenerators</compoundname>
     <title>随机数生成器</title>
+    <innerclass refid="classneforce_1_1bit__generator" prot="public">neforce::bit_generator</innerclass>
+    <innerclass refid="classneforce_1_1random__engine" prot="public">neforce::random_engine</innerclass>
     <innerclass refid="classneforce_1_1random__lcd" prot="public">neforce::random_lcd</innerclass>
     <innerclass refid="classneforce_1_1random__mt" prot="public">neforce::random_mt</innerclass>
+    <innerclass refid="classneforce_1_1random__pcg32" prot="public">neforce::random_pcg32</innerclass>
+    <innerclass refid="classneforce_1_1random__pcg64" prot="public">neforce::random_pcg64</innerclass>
     <innerclass refid="classneforce_1_1secret" prot="public">neforce::secret</innerclass>
+    <innerclass refid="classneforce_1_1random__xoroshiro128" prot="public">neforce::random_xoroshiro128</innerclass>
+    <innerclass refid="classneforce_1_1random__xoroshiro256" prot="public">neforce::random_xoroshiro256</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___random_generators_1ga519b41427b519ac5a91f9b262a6bc631" prot="public" static="no" strong="yes">
+        <type>byte_t</type>
+        <name>xoroshiro_scramble</name>
+        <qualifiedname>neforce::xoroshiro_scramble</qualifiedname>
+        <enumvalue id="group___random_generators_1gga519b41427b519ac5a91f9b262a6bc631a883acd43c77567e1c3baced84ccf6ed7" prot="public">
+          <name>PLUS</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para><itemizedlist>
+<listitem><para>混淆：输出为两个状态字之和，速度最快 </para>
+</listitem></itemizedlist>
+</para>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___random_generators_1gga519b41427b519ac5a91f9b262a6bc631a41478dbc562bc2cdaa328e2fa04558b2" prot="public">
+          <name>STAR_STAR</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>** 混淆：乘法混淆后循环移位，速度与质量折中 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___random_generators_1gga519b41427b519ac5a91f9b262a6bc631a94dd72b8bd6edcf98323d5b12f301841" prot="public">
+          <name>PLUS_PLUS</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>++ 混淆：求和循环移位后加回状态字，统计质量最好 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>异或移位旋转生成器的输出混淆方式 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="21" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="21" bodyend="25"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="func">
-      <memberdef kind="function" id="group___random_generators_1ga57aa6af79f9f3fd13a47dc24e6c5e81c" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" noexceptexpression="noexcept(gen())" virt="non-virtual">
+      <memberdef kind="function" id="group___random_generators_1ga74ed1334e4a060dc65236747ec4dbd41" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Engine</type>
+          </param>
+        </templateparamlist>
+        <type>uint64_t</type>
+        <definition>uint64_t neforce::uniform_bits</definition>
+        <argsstring>(Engine &amp;engine, const size_t bits) noexcept</argsstring>
+        <name>uniform_bits</name>
+        <qualifiedname>neforce::uniform_bits</qualifiedname>
+        <param>
+          <type>Engine &amp;</type>
+          <declname>engine</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>bits</declname>
+        </param>
+        <briefdescription>
+<para>从随机数引擎中提取指定位数的均匀随机位 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bits</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>提取的位数，取值范围 [1, 64] </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>均匀分布于 [0, 2^bits) 的随机数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" line="29" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" bodystart="29" bodyend="42"/>
+        <references refid="group___random_generators_1ga8792ed7c3df7f3edabc6e488f402277b" compoundref="engine_8hpp" startline="104" endline="107">neforce::engine_word_bits</references>
+        <references refid="group___random_generators_1ga74ed1334e4a060dc65236747ec4dbd41" compoundref="distribution_8hpp" startline="29" endline="42">neforce::uniform_bits</references>
+        <referencedby refid="group___random_generators_1ga74ed1334e4a060dc65236747ec4dbd41" compoundref="distribution_8hpp" startline="29" endline="42">neforce::uniform_bits</referencedby>
+        <referencedby refid="group___random_generators_1ga83ac88ea9032e8f7cf275800ac76e188" compoundref="distribution_8hpp" startline="83" endline="94">neforce::uniform_int</referencedby>
+        <referencedby refid="group___random_generators_1ga17166f46c12d591e5a3f7065ac8d669a" compoundref="distribution_8hpp" startline="53" endline="55">neforce::uniform_real</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1ga17166f46c12d591e5a3f7065ac8d669a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Engine</type>
+          </param>
+        </templateparamlist>
+        <type>double</type>
+        <definition>double neforce::uniform_real</definition>
+        <argsstring>(Engine &amp;engine) noexcept</argsstring>
+        <name>uniform_real</name>
+        <qualifiedname>neforce::uniform_real</qualifiedname>
+        <param>
+          <type>Engine &amp;</type>
+          <declname>engine</declname>
+        </param>
+        <briefdescription>
+<para>生成 [0, 1) 范围内均匀分布的浮点数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>[0, 1) 范围内的均匀随机浮点数</para>
+</simplesect>
+使用 53 位随机精度构造，结果严格小于 1。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" line="53" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" bodystart="53" bodyend="55"/>
+        <references refid="group___random_generators_1ga74ed1334e4a060dc65236747ec4dbd41" compoundref="distribution_8hpp" startline="29" endline="42">neforce::uniform_bits</references>
+        <references refid="group___random_generators_1ga17166f46c12d591e5a3f7065ac8d669a" compoundref="distribution_8hpp" startline="53" endline="55">neforce::uniform_real</references>
+        <referencedby refid="group___random_generators_1gad7308a4f518e33c93d83bf788d855399" compoundref="distribution_8hpp" startline="104" endline="112">neforce::bernoulli</referencedby>
+        <referencedby refid="group___random_generators_1ga49e8d46065b8a6de4d9664177ce883b2" compoundref="distribution_8hpp" startline="150" endline="152">neforce::exponential</referencedby>
+        <referencedby refid="group___random_generators_1ga680abc245c30a176454a0dbaa1f63a1a" compoundref="distribution_8hpp" startline="163" endline="168">neforce::log_uniform</referencedby>
+        <referencedby refid="group___random_generators_1ga8023589606de5276d38a7c03cb1f2020" compoundref="distribution_8hpp" startline="125" endline="140">neforce::normal</referencedby>
+        <referencedby refid="group___random_generators_1ga0e3c4f80eca62fd73eb437bb446bebde" compoundref="distribution_8hpp" startline="178" endline="220">neforce::poisson</referencedby>
+        <referencedby refid="group___random_generators_1ga17166f46c12d591e5a3f7065ac8d669a" compoundref="distribution_8hpp" startline="53" endline="55">neforce::uniform_real</referencedby>
+        <referencedby refid="group___random_generators_1gaba895c7fb204c532402376ba30b5662c" compoundref="distribution_8hpp" startline="66" endline="71">neforce::uniform_real</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1gaba895c7fb204c532402376ba30b5662c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Engine</type>
+          </param>
+        </templateparamlist>
+        <type>double</type>
+        <definition>double neforce::uniform_real</definition>
+        <argsstring>(Engine &amp;engine, const double min, const double max) noexcept</argsstring>
+        <name>uniform_real</name>
+        <qualifiedname>neforce::uniform_real</qualifiedname>
+        <param>
+          <type>Engine &amp;</type>
+          <declname>engine</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>min</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+<para>生成 [min, max) 范围内均匀分布的浮点数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>min</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>下限（包含） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上限（不包含） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>[min, max) 范围内的均匀随机浮点数，max 不大于 min 时返回 min </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" line="66" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" bodystart="66" bodyend="71"/>
+        <references refid="group___compare_algorithms_1gacc7ec6cd2134fb437b992f481b7e5057" compoundref="algorithm_2compare_8hpp" startline="133" endline="135">neforce::max</references>
+        <references refid="group___compare_algorithms_1ga7bddcf59f3f004edc5551486bdbf5595" compoundref="algorithm_2compare_8hpp" startline="163" endline="165">neforce::min</references>
+        <references refid="group___random_generators_1ga17166f46c12d591e5a3f7065ac8d669a" compoundref="distribution_8hpp" startline="53" endline="55">neforce::uniform_real</references>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1ga83ac88ea9032e8f7cf275800ac76e188" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Engine</type>
+          </param>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::uniform_int</definition>
+        <argsstring>(Engine &amp;engine, const T min, const T max) noexcept</argsstring>
+        <name>uniform_int</name>
+        <qualifiedname>neforce::uniform_int</qualifiedname>
+        <param>
+          <type>Engine &amp;</type>
+          <declname>engine</declname>
+        </param>
+        <param>
+          <type>const T</type>
+          <declname>min</declname>
+        </param>
+        <param>
+          <type>const T</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+<para>生成 [min, max) 范围内均匀分布的整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>整形类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>min</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>下限（包含） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上限（不包含） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>[min, max) 范围内的均匀随机整数，max 不大于 min 时返回 min </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" line="83" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" bodystart="83" bodyend="94"/>
+        <references refid="group___base_type_properties_1gae89b1cceebf060e6fc2c22b76bc69869" compoundref="type__traits_8hpp" startline="889">neforce::is_integral_v</references>
+        <references refid="group___random_generators_1ga1e5233a05d7780be1a4831bbaa5bab45" compoundref="engine_8hpp" startline="31" endline="44">neforce::lemire_bounded</references>
+        <references refid="group___compare_algorithms_1gacc7ec6cd2134fb437b992f481b7e5057" compoundref="algorithm_2compare_8hpp" startline="133" endline="135">neforce::max</references>
+        <references refid="group___compare_algorithms_1ga7bddcf59f3f004edc5551486bdbf5595" compoundref="algorithm_2compare_8hpp" startline="163" endline="165">neforce::min</references>
+        <references refid="group___random_generators_1ga74ed1334e4a060dc65236747ec4dbd41" compoundref="distribution_8hpp" startline="29" endline="42">neforce::uniform_bits</references>
+        <references refid="group___random_generators_1ga83ac88ea9032e8f7cf275800ac76e188" compoundref="distribution_8hpp" startline="83" endline="94">neforce::uniform_int</references>
+        <referencedby refid="group___random_generators_1ga83ac88ea9032e8f7cf275800ac76e188" compoundref="distribution_8hpp" startline="83" endline="94">neforce::uniform_int</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1gad7308a4f518e33c93d83bf788d855399" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Engine</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::bernoulli</definition>
+        <argsstring>(Engine &amp;engine, const double probability) noexcept</argsstring>
+        <name>bernoulli</name>
+        <qualifiedname>neforce::bernoulli</qualifiedname>
+        <param>
+          <type>Engine &amp;</type>
+          <declname>engine</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>probability</declname>
+        </param>
+        <briefdescription>
+<para>生成服从伯努利分布的随机布尔值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>probability</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>返回 true 的概率，取值范围 [0, 1] </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>以 probability 的概率返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" line="104" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" bodystart="104" bodyend="112"/>
+        <references refid="group___random_generators_1gad7308a4f518e33c93d83bf788d855399" compoundref="distribution_8hpp" startline="104" endline="112">neforce::bernoulli</references>
+        <references refid="group___random_generators_1ga17166f46c12d591e5a3f7065ac8d669a" compoundref="distribution_8hpp" startline="53" endline="55">neforce::uniform_real</references>
+        <referencedby refid="group___random_generators_1gad7308a4f518e33c93d83bf788d855399" compoundref="distribution_8hpp" startline="104" endline="112">neforce::bernoulli</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1ga8023589606de5276d38a7c03cb1f2020" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Engine</type>
+          </param>
+        </templateparamlist>
+        <type>double</type>
+        <definition>double neforce::normal</definition>
+        <argsstring>(Engine &amp;engine, const double mean=0.0, const double stddev=1.0) noexcept</argsstring>
+        <name>normal</name>
+        <qualifiedname>neforce::normal</qualifiedname>
+        <param>
+          <type>Engine &amp;</type>
+          <declname>engine</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>mean</declname>
+          <defval>0.0</defval>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>stddev</declname>
+          <defval>1.0</defval>
+        </param>
+        <briefdescription>
+<para>生成服从正态分布的随机浮点数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mean</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>均值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>stddev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标准差，必须为正数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>服从 N(mean, stddev^2) 的随机浮点数</para>
+</simplesect>
+使用 Marsaglia 极坐标法，不需要分布对象保存状态。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" line="125" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" bodystart="125" bodyend="140"/>
+        <references refid="group___math_functions_1ga27407f05535681a10ab5ef443cbd8401" compoundref="math_8hpp" startline="500" endline="538">neforce::logarithm_e</references>
+        <references refid="group___random_generators_1ga8023589606de5276d38a7c03cb1f2020" compoundref="distribution_8hpp" startline="125" endline="140">neforce::normal</references>
+        <references refid="group___math_functions_1ga365d557b317d4da67654e3d2215ff71e" compoundref="math_8hpp" startline="643" endline="677">neforce::square_root</references>
+        <references refid="group___random_generators_1ga17166f46c12d591e5a3f7065ac8d669a" compoundref="distribution_8hpp" startline="53" endline="55">neforce::uniform_real</references>
+        <referencedby refid="classneforce_1_1file_1af34cbf5dbe64f13c32d6a031d65e60d4">neforce::file::file</referencedby>
+        <referencedby refid="group___random_generators_1ga8023589606de5276d38a7c03cb1f2020" compoundref="distribution_8hpp" startline="125" endline="140">neforce::normal</referencedby>
+        <referencedby refid="classneforce_1_1file_1ab6719e07552d4f7ddee87801ebca5edc">neforce::file::open</referencedby>
+        <referencedby refid="classneforce_1_1file_1a252b7a76db73f8e8b8fcc4746c4d7c61">neforce::file::open</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1ga49e8d46065b8a6de4d9664177ce883b2" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Engine</type>
+          </param>
+        </templateparamlist>
+        <type>double</type>
+        <definition>double neforce::exponential</definition>
+        <argsstring>(Engine &amp;engine, const double lambda) noexcept</argsstring>
+        <name>exponential</name>
+        <qualifiedname>neforce::exponential</qualifiedname>
+        <param>
+          <type>Engine &amp;</type>
+          <declname>engine</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>lambda</declname>
+        </param>
+        <briefdescription>
+<para>生成服从指数分布的随机浮点数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>lambda</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>速率参数，必须为正数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>服从 Exp(lambda) 的随机浮点数，期望为 1 / lambda </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" line="150" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" bodystart="150" bodyend="152"/>
+        <references refid="group___math_functions_1gaa30aab8a8db1ccd519d511f39c47ff41" compoundref="math_8hpp" startline="369" endline="372">neforce::exponential</references>
+        <references refid="group___math_functions_1ga7630c52ebb81dadcd7e8c88504d6232f" compoundref="math_8hpp" startline="565" endline="592">neforce::logarithm_1p</references>
+        <references refid="group___random_generators_1ga17166f46c12d591e5a3f7065ac8d669a" compoundref="distribution_8hpp" startline="53" endline="55">neforce::uniform_real</references>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1ga680abc245c30a176454a0dbaa1f63a1a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Engine</type>
+          </param>
+        </templateparamlist>
+        <type>double</type>
+        <definition>double neforce::log_uniform</definition>
+        <argsstring>(Engine &amp;engine, const double min, const double max) noexcept</argsstring>
+        <name>log_uniform</name>
+        <qualifiedname>neforce::log_uniform</qualifiedname>
+        <param>
+          <type>Engine &amp;</type>
+          <declname>engine</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>min</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+<para>生成服从对数均匀分布的随机浮点数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>min</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>下限（包含），必须为正数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上限（不包含），必须大于 min </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>服从 [min, max) 上对数均匀分布的随机浮点数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" line="163" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" bodystart="163" bodyend="168"/>
+        <references refid="group___math_functions_1ga8fc078baf08c02af008156fd5195606d" compoundref="math_8hpp" startline="447" endline="491">neforce::exponential_e</references>
+        <references refid="group___random_generators_1ga680abc245c30a176454a0dbaa1f63a1a" compoundref="distribution_8hpp" startline="163" endline="168">neforce::log_uniform</references>
+        <references refid="group___math_functions_1ga27407f05535681a10ab5ef443cbd8401" compoundref="math_8hpp" startline="500" endline="538">neforce::logarithm_e</references>
+        <references refid="group___hexadecimal_1gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a" compoundref="hexadecimal_8hpp" startline="312">lower</references>
+        <references refid="group___compare_algorithms_1gacc7ec6cd2134fb437b992f481b7e5057" compoundref="algorithm_2compare_8hpp" startline="133" endline="135">neforce::max</references>
+        <references refid="group___compare_algorithms_1ga7bddcf59f3f004edc5551486bdbf5595" compoundref="algorithm_2compare_8hpp" startline="163" endline="165">neforce::min</references>
+        <references refid="group___random_generators_1ga17166f46c12d591e5a3f7065ac8d669a" compoundref="distribution_8hpp" startline="53" endline="55">neforce::uniform_real</references>
+        <references refid="group___hexadecimal_1gga4c23db8d6179415899ee28dc0e6605fda0122b4c2c01ee1c698ecc309d2b8eb5a" compoundref="hexadecimal_8hpp" startline="313">upper</references>
+        <referencedby refid="group___random_generators_1ga680abc245c30a176454a0dbaa1f63a1a" compoundref="distribution_8hpp" startline="163" endline="168">neforce::log_uniform</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1ga0e3c4f80eca62fd73eb437bb446bebde" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Engine</type>
+          </param>
+        </templateparamlist>
+        <type>uint64_t</type>
+        <definition>uint64_t neforce::poisson</definition>
+        <argsstring>(Engine &amp;engine, const double mean) noexcept</argsstring>
+        <name>poisson</name>
+        <qualifiedname>neforce::poisson</qualifiedname>
+        <param>
+          <type>Engine &amp;</type>
+          <declname>engine</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>mean</declname>
+        </param>
+        <briefdescription>
+<para>生成服从泊松分布的随机整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mean</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>均值，必须为非负数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>服从 Poisson(mean) 的随机整数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" line="178" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/distribution.hpp" bodystart="178" bodyend="220"/>
+        <references refid="group___math_functions_1gadc2eba7edcbf6a7f6eb94b9cdd72a948" compoundref="math_8hpp" startline="199" endline="201">neforce::absolute</references>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="group___math_functions_1ga8fc078baf08c02af008156fd5195606d" compoundref="math_8hpp" startline="447" endline="491">neforce::exponential_e</references>
+        <references refid="group___math_functions_1gaa8240fe0940251097c148f8f6774795d" compoundref="math_8hpp" startline="767" endline="791">neforce::floor</references>
+        <references refid="group___math_functions_1ga27407f05535681a10ab5ef443cbd8401" compoundref="math_8hpp" startline="500" endline="538">neforce::logarithm_e</references>
+        <references refid="group___math_functions_1ga7b0dd6737458d19a25e9af434b3e2396" compoundref="math_8hpp" startline="744" endline="758">neforce::logarithm_factorial</references>
+        <references refid="group___random_generators_1ga0e3c4f80eca62fd73eb437bb446bebde" compoundref="distribution_8hpp" startline="178" endline="220">neforce::poisson</references>
+        <references refid="group___math_functions_1ga6824edd30bdaafa0d264827f3ecc870e" compoundref="math_8hpp" startline="110" endline="122">neforce::safe_truncate</references>
+        <references refid="group___math_functions_1ga365d557b317d4da67654e3d2215ff71e" compoundref="math_8hpp" startline="643" endline="677">neforce::square_root</references>
+        <references refid="group___random_generators_1ga17166f46c12d591e5a3f7065ac8d669a" compoundref="distribution_8hpp" startline="53" endline="55">neforce::uniform_real</references>
+        <referencedby refid="group___random_generators_1ga0e3c4f80eca62fd73eb437bb446bebde" compoundref="distribution_8hpp" startline="178" endline="220">neforce::poisson</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1ga1e5233a05d7780be1a4831bbaa5bab45" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" noexceptexpression="noexcept(gen())" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename Generator</type>
@@ -27,19 +698,295 @@
           <declname>max</declname>
         </param>
         <briefdescription>
+<para>使用 Lemire 算法将均匀 64 位随机数无偏映射到 [0, max) </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Generator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>无参可调用对象类型，返回均匀分布的 64 位随机数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>gen</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数产生器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上限（不包含） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>[0, max) 范围内的随机数，max 为 0 或 1 时返回 0</para>
+</simplesect>
+相比简单取模，该算法避免了分布偏差，且期望拒绝次数小于 1 次。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="67" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="67" bodyend="80"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="31" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="31" bodyend="44"/>
+        <references refid="group___m_s_v_c_compiler_intrinsics_1ga21b0dbf9ccb844a937336db8f3c24e22" compoundref="msvc__intrinsic_8hpp" startline="86" endline="103">neforce::__umul128</references>
+        <references refid="group___random_generators_1ga1e5233a05d7780be1a4831bbaa5bab45" compoundref="engine_8hpp" startline="31" endline="44">neforce::lemire_bounded</references>
+        <references refid="group___compare_algorithms_1gacc7ec6cd2134fb437b992f481b7e5057" compoundref="algorithm_2compare_8hpp" startline="133" endline="135">neforce::max</references>
+        <referencedby refid="group___random_generators_1ga1e5233a05d7780be1a4831bbaa5bab45" compoundref="engine_8hpp" startline="31" endline="44">neforce::lemire_bounded</referencedby>
+        <referencedby refid="classneforce_1_1random__engine_1ac579c504b1e609d3533bc955b1f85d9f" compoundref="engine_8hpp" startline="202" endline="210">neforce::random_engine&lt; Derived &gt;::next_int</referencedby>
+        <referencedby refid="classneforce_1_1secret_1a07933bad4ee3de386fbc93c122960c8f" compoundref="secret_8hpp" startline="55" endline="66">neforce::secret::next_int</referencedby>
+        <referencedby refid="classneforce_1_1random__engine_1afae9bd4c55f0bd0eadb358c740216d49" compoundref="engine_8hpp" startline="243" endline="248">neforce::random_engine&lt; Derived &gt;::next_uint64</referencedby>
+        <referencedby refid="classneforce_1_1secret_1a475ecac9342a9ae2894fece012259405" compoundref="secret_8hpp" startline="99" endline="104">neforce::secret::next_uint64</referencedby>
+        <referencedby refid="group___random_generators_1ga83ac88ea9032e8f7cf275800ac76e188" compoundref="distribution_8hpp" startline="83" endline="94">neforce::uniform_int</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1gaae0fe3b7cfd676e8aa4a7b81a3b3b5af" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t neforce::random_seed</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>random_seed</name>
+        <qualifiedname>neforce::random_seed</qualifiedname>
+        <briefdescription>
+<para>生成默认随机种子 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>64 位随机种子</para>
+</simplesect>
+种子由当前时间戳、线程局部调用序号与地址熵混合得到， 同一时刻的多次调用也会返回互不相同的值，适合为多个生成器分别播种。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="53" column="11" declfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" declline="53" declcolumn="11"/>
+        <references refid="group___random_generators_1gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">neforce::random_seed</references>
+        <referencedby refid="group___random_generators_1gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">neforce::random_seed</referencedby>
+        <referencedby refid="classneforce_1_1random__xoroshiro128_1a130c0e5d71f319f8e31e06cf46149bd3" compoundref="xoroshiro_8hpp" startline="82" endline="82">neforce::random_xoroshiro128&lt; Scramble &gt;::random_xoroshiro128</referencedby>
+        <referencedby refid="classneforce_1_1random__xoroshiro256_1a3585bf8d7f44f5003976a50ab424a269" compoundref="xoroshiro_8hpp" startline="158" endline="158">neforce::random_xoroshiro256&lt; Scramble &gt;::random_xoroshiro256</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1ga003ff55050b4dd3ed330ff799c968043" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t neforce::splitmix64</definition>
+        <argsstring>(uint64_t &amp;state) noexcept</argsstring>
+        <name>splitmix64</name>
+        <qualifiedname>neforce::splitmix64</qualifiedname>
+        <param>
+          <type>uint64_t &amp;</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+<para>SplitMix64 种子扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入输出参数，种子状态，调用后推进一个步长 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>混合后的 64 位随机数</para>
+</simplesect>
+使用 SplitMix64 算法把单个种子扩展为任意长度且相互独立的随机状态字， 常用于为异或移位旋转类生成器播种。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="63" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="63" bodyend="69"/>
+        <references refid="group___random_generators_1ga003ff55050b4dd3ed330ff799c968043" compoundref="engine_8hpp" startline="63" endline="69">neforce::splitmix64</references>
+        <referencedby refid="classneforce_1_1random__xoroshiro128_1a960ccaee04bab6a56f95451ad496c765" compoundref="xoroshiro_8hpp" startline="94" endline="102">neforce::random_xoroshiro128&lt; Scramble &gt;::set_seed</referencedby>
+        <referencedby refid="classneforce_1_1random__xoroshiro256_1ab8cf0bf9bed9aec6ce9689ebb62d15e0" compoundref="xoroshiro_8hpp" startline="170" endline="179">neforce::random_xoroshiro256&lt; Scramble &gt;::set_seed</referencedby>
+        <referencedby refid="group___random_generators_1ga003ff55050b4dd3ed330ff799c968043" compoundref="engine_8hpp" startline="63" endline="69">neforce::splitmix64</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1ga406d5d3b26a660ecb1147ef173537d68" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::random_range_bits</definition>
+        <argsstring>(const uint64_t min_value, const uint64_t max_value, const size_t type_bits) noexcept</argsstring>
+        <name>random_range_bits</name>
+        <qualifiedname>neforce::random_range_bits</qualifiedname>
+        <param>
+          <type>const uint64_t</type>
+          <declname>min_value</declname>
+        </param>
+        <param>
+          <type>const uint64_t</type>
+          <declname>max_value</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>type_bits</declname>
+        </param>
+        <briefdescription>
+<para>根据均匀随机数范围计算均匀随机位数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>min_value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数下界 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max_value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数上界 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>type_bits</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数类型的位数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>均匀随机位数</para>
+</simplesect>
+用于从随机数引擎的 <ref refid="group___compare_algorithms_1ga7bddcf59f3f004edc5551486bdbf5595" kindref="member">min()</ref> / <ref refid="group___compare_algorithms_1gacc7ec6cd2134fb437b992f481b7e5057" kindref="member">max()</ref> 推导其单次输出包含的均匀随机位数， 要求 <ref refid="structneforce_1_1max__value" kindref="compound">max_value</ref> - min_value + 1 为 2 的整数次幂。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="81" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="81" bodyend="96"/>
+        <references refid="group___random_generators_1ga406d5d3b26a660ecb1147ef173537d68" compoundref="engine_8hpp" startline="81" endline="96">neforce::random_range_bits</references>
+        <referencedby refid="group___random_generators_1ga8792ed7c3df7f3edabc6e488f402277b" compoundref="engine_8hpp" startline="104" endline="107">neforce::engine_word_bits</referencedby>
+        <referencedby refid="group___random_generators_1ga406d5d3b26a660ecb1147ef173537d68" compoundref="engine_8hpp" startline="81" endline="96">neforce::random_range_bits</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1ga8792ed7c3df7f3edabc6e488f402277b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Engine</type>
+          </param>
+        </templateparamlist>
+        <type>size_t</type>
+        <definition>size_t neforce::engine_word_bits</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>engine_word_bits</name>
+        <qualifiedname>neforce::engine_word_bits</qualifiedname>
+        <briefdescription>
+<para>获取满足 UniformRandomBitGenerator 的引擎单次输出的均匀随机位数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>均匀随机位数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="104" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="104" bodyend="107"/>
+        <references refid="group___random_generators_1ga8792ed7c3df7f3edabc6e488f402277b" compoundref="engine_8hpp" startline="104" endline="107">neforce::engine_word_bits</references>
+        <references refid="group___random_generators_1ga406d5d3b26a660ecb1147ef173537d68" compoundref="engine_8hpp" startline="81" endline="96">neforce::random_range_bits</references>
+        <referencedby refid="group___random_generators_1ga8792ed7c3df7f3edabc6e488f402277b" compoundref="engine_8hpp" startline="104" endline="107">neforce::engine_word_bits</referencedby>
+        <referencedby refid="group___random_generators_1gaebb4d096b4589e56eee6f2d237a569c0" compoundref="engine_8hpp" startline="119" endline="140">neforce::extract_bits</referencedby>
+        <referencedby refid="group___random_generators_1ga74ed1334e4a060dc65236747ec4dbd41" compoundref="distribution_8hpp" startline="29" endline="42">neforce::uniform_bits</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___random_generators_1gaebb4d096b4589e56eee6f2d237a569c0" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Engine</type>
+          </param>
+        </templateparamlist>
+        <type>uint64_t</type>
+        <definition>uint64_t neforce::extract_bits</definition>
+        <argsstring>(uint64_t &amp;buffer, size_t &amp;available, Engine &amp;engine, const size_t count) noexcept</argsstring>
+        <name>extract_bits</name>
+        <qualifiedname>neforce::extract_bits</qualifiedname>
+        <param>
+          <type>uint64_t &amp;</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>size_t &amp;</type>
+          <declname>available</declname>
+        </param>
+        <param>
+          <type>Engine &amp;</type>
+          <declname>engine</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>从随机数引擎中提取指定位数的均匀随机位 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入输出参数，位缓冲区，低位为尚未使用的随机位 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>available</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入输出参数，位缓冲区中可用的随机位数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>engine</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>随机数引擎 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>需要提取的位数，取值范围 [1, 64] </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>提取到的 count 位均匀随机数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" line="119" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/engine.hpp" bodystart="119" bodyend="140"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="group___random_generators_1ga8792ed7c3df7f3edabc6e488f402277b" compoundref="engine_8hpp" startline="104" endline="107">neforce::engine_word_bits</references>
+        <references refid="group___random_generators_1gaebb4d096b4589e56eee6f2d237a569c0" compoundref="engine_8hpp" startline="119" endline="140">neforce::extract_bits</references>
+        <referencedby refid="group___random_generators_1gaebb4d096b4589e56eee6f2d237a569c0" compoundref="engine_8hpp" startline="119" endline="140">neforce::extract_bits</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>线性同余法、梅森旋转算法和硬件真随机数生成器实现 </para>
+<para>线性同余法、梅森旋转算法、置换同余法、异或移位旋转算法、位宽适配与硬件真随机数生成器实现 </para>
     </briefdescription>
     <detaileddescription>
-<sect1 id="group___s_m_t_p_1standards">
+<sect1 id="group___a_e_s128_1standards">
 <title>遵循的国际标准</title><para>本实现严格遵循以下密码学与随机数生成相关标准规范：</para>
 <para><bold>伪随机数生成器 (PRNG) 标准：</bold><itemizedlist>
 <listitem><para>ISO/IEC 18031:2011：信息技术 — 安全技术 — 随机比特生成 <ulink url="https://www.iso.org/standard/54945.html">https://www.iso.org/standard/54945.html</ulink></para>
@@ -55,11 +1002,15 @@
 <listitem><para>线性同余生成器 (LCG)：遵循 POSIX.1-2001 rand() 规范 <ulink url="https://pubs.opengroup.org/onlinepubs/009695399/functions/rand.html">https://pubs.opengroup.org/onlinepubs/009695399/functions/rand.html</ulink></para>
 </listitem><listitem><para>梅森旋转算法 (MT19937)：遵循松本真、西村拓士 1998 年原始论文 <ulink url="http://www.math.sci.hiroshima-u.ac.jp/m-mat/MT/ARTICLES/mt.pdf">http://www.math.sci.hiroshima-u.ac.jp/m-mat/MT/ARTICLES/mt.pdf</ulink></para>
 </listitem><listitem><para>无偏整数映射算法：Daniel Lemire, 2019 <ulink url="https://arxiv.org/abs/1805.10941">https://arxiv.org/abs/1805.10941</ulink></para>
+</listitem><listitem><para>置换同余生成器 (PCG)：Melissa E. O&apos;Neill, 2014 <ulink url="https://www.pcg-random.org/pdf/hmc-cs-2014-0905.pdf">https://www.pcg-random.org/pdf/hmc-cs-2014-0905.pdf</ulink></para>
+</listitem><listitem><para>异或移位旋转生成器 (xoroshiro/xoshiro)：David Blackman, Sebastiano Vigna, 2018 <ulink url="https://arxiv.org/abs/1805.01407">https://arxiv.org/abs/1805.01407</ulink></para>
+</listitem><listitem><para>SplitMix 种子扩展：Sebastiano Vigna, 2014 <ulink url="https://arxiv.org/abs/1404.0390">https://arxiv.org/abs/1404.0390</ulink></para>
+</listitem><listitem><para>泊松分布 PTRS 算法：Wolfgang Hörmann, 1993, Insurance: Mathematics and Economics 12(1)</para>
 </listitem></itemizedlist>
 </para>
 </sect1>
-<sect1 id="group___h_t_t_p_1implementation_details">
-<title>实现细节</title><para><table rows="4" cols="4"><row>
+<sect1 id="group___a_e_s128_1implementation_details">
+<title>实现细节</title><para><table rows="9" cols="4"><row>
 <entry thead="yes"><para>生成器  </para>
 </entry><entry thead="yes"><para>算法  </para>
 </entry><entry thead="yes"><para>周期长度  </para>
@@ -78,6 +1029,36 @@
 </entry><entry thead="no"><para>科学计算、统计分析  </para>
 </entry></row>
 <row>
+<entry thead="no"><para><ref refid="classneforce_1_1random__pcg32" kindref="compound">random_pcg32</ref>  </para>
+</entry><entry thead="no"><para>PCG XSH-RR 64/32  </para>
+</entry><entry thead="no"><para>2^64  </para>
+</entry><entry thead="no"><para>高性能模拟、并行流  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><ref refid="classneforce_1_1random__pcg64" kindref="compound">random_pcg64</ref>  </para>
+</entry><entry thead="no"><para>PCG XSL-RR 128/64  </para>
+</entry><entry thead="no"><para>2^128  </para>
+</entry><entry thead="no"><para>大规模蒙特卡洛  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><ref refid="classneforce_1_1random__xoroshiro128" kindref="compound">random_xoroshiro128</ref>  </para>
+</entry><entry thead="no"><para>异或移位旋转 2×64 位状态  </para>
+</entry><entry thead="no"><para>2^128 - 1  </para>
+</entry><entry thead="no"><para>高性能模拟、并行流  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><ref refid="classneforce_1_1random__xoroshiro256" kindref="compound">random_xoroshiro256</ref>  </para>
+</entry><entry thead="no"><para>异或移位旋转 4×64 位状态  </para>
+</entry><entry thead="no"><para>2^256 - 1  </para>
+</entry><entry thead="no"><para>超长周期模拟  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>bit_gen  </para>
+</entry><entry thead="no"><para>位宽适配 (1-64 位)  </para>
+</entry><entry thead="no"><para>取决于底层引擎  </para>
+</entry><entry thead="no"><para>非 2 的幂次位宽随机数  </para>
+</entry></row>
+<row>
 <entry thead="no"><para>secret  </para>
 </entry><entry thead="no"><para>操作系统熵源  </para>
 </entry><entry thead="no"><para>不可预测  </para>
@@ -85,6 +1066,53 @@
 </entry></row>
 </table>
 </para>
+</sect1>
+<sect1 id="group___random_generators_1distribution_details">
+<title>分布函数</title><para><table rows="8" cols="3"><row>
+<entry thead="yes"><para>分布函数  </para>
+</entry><entry thead="yes"><para>分布  </para>
+</entry><entry thead="yes"><para>说明  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>uniform_int  </para>
+</entry><entry thead="no"><para>离散均匀分布  </para>
+</entry><entry thead="no"><para>[min, max) 上的均匀整数  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>uniform_real  </para>
+</entry><entry thead="no"><para>连续均匀分布  </para>
+</entry><entry thead="no"><para>[0, 1) 或 [min, max) 上的均匀浮点数  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>bernoulli  </para>
+</entry><entry thead="no"><para>伯努利分布  </para>
+</entry><entry thead="no"><para>以给定概率返回 true  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>normal  </para>
+</entry><entry thead="no"><para>正态分布  </para>
+</entry><entry thead="no"><para>可指定均值与标准差，无样本缓存  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>exponential  </para>
+</entry><entry thead="no"><para>指数分布  </para>
+</entry><entry thead="no"><para>可指定速率参数  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>log_uniform  </para>
+</entry><entry thead="no"><para>对数均匀分布  </para>
+</entry><entry thead="no"><para>区间端点必须为正数  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>poisson  </para>
+</entry><entry thead="no"><para>泊松分布  </para>
+</entry><entry thead="no"><para>小均值用乘积法，大均值用 PTRS 精确算法  </para>
+</entry></row>
+</table>
+</para>
+</sect1>
+<sect1 id="group___random_generators_1engine_concept">
+<title>引擎接口约定</title><para>所有引擎都提供符合 UniformRandomBitGenerator 的接口以及本库统一的取值接口， 因此既可以配合标准分布函数使用，也可以直接使用 <ref refid="distribution_8hpp" kindref="compound">random/distribution.hpp</ref> 中的分布函数； bit_gen 可以把任意引擎适配为指定 1-64 位字宽的随机源。</para>
 </sect1>
 <sect1 id="group___random_generators_1next_int_algorithm">
 <title>next_int 无偏映射算法</title><para>使用 Lemire 算法将均匀分布的 64 位随机数无偏映射到 [0, max)：</para>
@@ -96,7 +1124,7 @@
 </para>
 <para><simplesect kind="see"><para><ulink url="https://www.iso.org/standard/54945.html">https://www.iso.org/standard/54945.html</ulink> </para>
 </simplesect>
-<simplesect kind="see"><para><ulink url="https://csrc.nist.gov/projects/random-bit-generation">https://csrc.nist.gov/projects/random-bit-generation</ulink> </para>
+<simplesect kind="see"><para><ulink url="https://csrc.nist.gov/projects/random-bit-generation">https://csrc.nist.gov/projects/random-bit-generation</ulink></para>
 </simplesect>
 </para>
 </sect1>

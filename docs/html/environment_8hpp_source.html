@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: environment.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('environment_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('environment_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -96,7 +117,7 @@ $(function(){initNavTree('environment_8hpp_source.html','',''); });
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_SYSTEM_ENV_VARIABLE_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="unordered__map_8hpp.html">NeForce/core/container/unordered_map.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="flat__unordered__map_8hpp.html">NeForce/core/container/flat_unordered_map.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="string_8hpp.html">NeForce/core/string/string.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
@@ -118,7 +139,7 @@ $(function(){initNavTree('environment_8hpp_source.html','',''); });
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structneforce_1_1environment.html#a65f3615bc678a8c72f6db4271a3ea765">   67</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1environment.html#a65f3615bc678a8c72f6db4271a3ea765">exists</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; name);</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structneforce_1_1environment.html#a8e1cf9d695213d63aeb2a0598f49b260">   73</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_class" href="classneforce_1_1unordered__map.html">unordered_map&lt;string, string&gt;</a> <a class="code hl_function" href="structneforce_1_1environment.html#a8e1cf9d695213d63aeb2a0598f49b260">all_envs</a>();</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structneforce_1_1environment.html#af2d2f1cac3111c3ac81988a77918bbdf">   73</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_class" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map&lt;string, string&gt;</a> <a class="code hl_function" href="structneforce_1_1environment.html#af2d2f1cac3111c3ac81988a77918bbdf">all_envs</a>();</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="structneforce_1_1environment.html#a74645029a87f6d231603961af95d8319">   79</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> <a class="code hl_function" href="structneforce_1_1environment.html#a74645029a87f6d231603961af95d8319">path_list</a>();</div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
@@ -141,9 +162,10 @@ $(function(){initNavTree('environment_8hpp_source.html','',''); });
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>NEFORCE_END_NAMESPACE__</div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_SYSTEM_ENV_VARIABLE_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1flat__unordered__map_html"><div class="ttname"><a href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map</a></div><div class="ttdoc">平坦无序映射容器</div><div class="ttdef"><b>定义</b> <a href="flat__unordered__map_8hpp_source.html#l00041">flat_unordered_map.hpp:41</a></div></div>
 <div class="ttc" id="aclassneforce_1_1path_html"><div class="ttname"><a href="classneforce_1_1path.html">neforce::path</a></div><div class="ttdoc">文件路径类</div><div class="ttdef"><b>定义</b> <a href="path_8hpp_source.html#l00036">path.hpp:36</a></div></div>
-<div class="ttc" id="aclassneforce_1_1unordered__map_html"><div class="ttname"><a href="classneforce_1_1unordered__map.html">neforce::unordered_map</a></div><div class="ttdoc">无序映射容器</div><div class="ttdef"><b>定义</b> <a href="unordered__map_8hpp_source.html#l00038">unordered_map.hpp:38</a></div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00167">vector.hpp:167</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aflat__unordered__map_8hpp_html"><div class="ttname"><a href="flat__unordered__map_8hpp.html">flat_unordered_map.hpp</a></div><div class="ttdoc">平坦无序映射容器</div></div>
 <div class="ttc" id="astring_8hpp_html"><div class="ttname"><a href="string_8hpp.html">string.hpp</a></div><div class="ttdoc">字符串类型别名和实用函数</div></div>
 <div class="ttc" id="astructneforce_1_1environment_html"><div class="ttname"><a href="structneforce_1_1environment.html">neforce::environment</a></div><div class="ttdoc">环境变量管理类</div><div class="ttdef"><b>定义</b> <a href="#l00028">environment.hpp:28</a></div></div>
 <div class="ttc" id="astructneforce_1_1environment_html_a3171db154f3ac43e1a2d21de6a99dac1"><div class="ttname"><a href="structneforce_1_1environment.html#a3171db154f3ac43e1a2d21de6a99dac1">neforce::environment::current_directory</a></div><div class="ttdeci">static string current_directory()</div><div class="ttdoc">获取当前工作目录</div></div>
@@ -155,12 +177,11 @@ $(function(){initNavTree('environment_8hpp_source.html','',''); });
 <div class="ttc" id="astructneforce_1_1environment_html_a74645029a87f6d231603961af95d8319"><div class="ttname"><a href="structneforce_1_1environment.html#a74645029a87f6d231603961af95d8319">neforce::environment::path_list</a></div><div class="ttdeci">static vector&lt; string &gt; path_list()</div><div class="ttdoc">获取PATH环境变量的路径列表</div></div>
 <div class="ttc" id="astructneforce_1_1environment_html_a82bf1f2c343fbee3be25aa16b823634a"><div class="ttname"><a href="structneforce_1_1environment.html#a82bf1f2c343fbee3be25aa16b823634a">neforce::environment::config_directory</a></div><div class="ttdeci">static string config_directory()</div><div class="ttdoc">获取应用程序配置目录路径</div></div>
 <div class="ttc" id="astructneforce_1_1environment_html_a89db33129443326459f91c3f45cb28b3"><div class="ttname"><a href="structneforce_1_1environment.html#a89db33129443326459f91c3f45cb28b3">neforce::environment::unset</a></div><div class="ttdeci">static bool unset(const string &amp;name)</div><div class="ttdoc">删除环境变量</div></div>
-<div class="ttc" id="astructneforce_1_1environment_html_a8e1cf9d695213d63aeb2a0598f49b260"><div class="ttname"><a href="structneforce_1_1environment.html#a8e1cf9d695213d63aeb2a0598f49b260">neforce::environment::all_envs</a></div><div class="ttdeci">static unordered_map&lt; string, string &gt; all_envs()</div><div class="ttdoc">获取所有环境变量</div></div>
 <div class="ttc" id="astructneforce_1_1environment_html_aa4850c58e821df65accc4a5fac97c174"><div class="ttname"><a href="structneforce_1_1environment.html#aa4850c58e821df65accc4a5fac97c174">neforce::environment::get</a></div><div class="ttdeci">static string get(const string &amp;name)</div><div class="ttdoc">获取环境变量值</div></div>
 <div class="ttc" id="astructneforce_1_1environment_html_ab76f0311f0fd5b82bf4eda48a9ea4395"><div class="ttname"><a href="structneforce_1_1environment.html#ab76f0311f0fd5b82bf4eda48a9ea4395">neforce::environment::set</a></div><div class="ttdeci">static bool set(const string &amp;name, const string &amp;value, bool overwrite=true)</div><div class="ttdoc">设置环境变量</div></div>
 <div class="ttc" id="astructneforce_1_1environment_html_ad852ab7a04f9878d2ef97ae223ae88e2"><div class="ttname"><a href="structneforce_1_1environment.html#ad852ab7a04f9878d2ef97ae223ae88e2">neforce::environment::app_data_directory</a></div><div class="ttdeci">static string app_data_directory()</div><div class="ttdoc">获取应用程序数据目录路径</div></div>
 <div class="ttc" id="astructneforce_1_1environment_html_aecb317566917f2282929ddf5c49b0771"><div class="ttname"><a href="structneforce_1_1environment.html#aecb317566917f2282929ddf5c49b0771">neforce::environment::add_to_path</a></div><div class="ttdeci">static bool add_to_path(const string &amp;path, int position=1)</div><div class="ttdoc">向PATH环境变量添加路径</div></div>
-<div class="ttc" id="aunordered__map_8hpp_html"><div class="ttname"><a href="unordered__map_8hpp.html">unordered_map.hpp</a></div><div class="ttdoc">无序映射容器</div></div>
+<div class="ttc" id="astructneforce_1_1environment_html_af2d2f1cac3111c3ac81988a77918bbdf"><div class="ttname"><a href="structneforce_1_1environment.html#af2d2f1cac3111c3ac81988a77918bbdf">neforce::environment::all_envs</a></div><div class="ttdeci">static flat_unordered_map&lt; string, string &gt; all_envs()</div><div class="ttdoc">获取所有环境变量</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -168,7 +189,7 @@ $(function(){initNavTree('environment_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>system</b></li><li class="navelem"><a href="environment_8hpp.html">environment.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

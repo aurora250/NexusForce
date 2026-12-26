@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: remove.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('remove_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('remove_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -104,33 +125,33 @@ $(function(){initNavTree('remove_8hpp_source.html','',''); });
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Iterator1, <span class="keyword">typename</span> Iterator2, <span class="keyword">typename</span> T&gt;</div>
 <div class="foldopen" id="foldopen00045" data-start="{" data-end="}">
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="group___remove_algorithms.html#gaf22dbf71711f571a1e196dcffdf2ab63">   45</a></span><span class="keyword">constexpr</span> Iterator2 <a class="code hl_function" href="group___remove_algorithms.html#gaf22dbf71711f571a1e196dcffdf2ab63">remove_copy</a>(Iterator1 first, Iterator1 last, Iterator2 result, <span class="keyword">const</span> T&amp; value) {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="group___remove_algorithms.html#gaf22dbf71711f571a1e196dcffdf2ab63">   45</a></span><span class="keyword">constexpr</span> Iterator2 <a class="code hl_function" href="group___remove_algorithms.html#gaf22dbf71711f571a1e196dcffdf2ab63">remove_copy</a>(Iterator1 first, Iterator1 last, Iterator2 <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>, <span class="keyword">const</span> T&amp; value) {</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="group___iterator_category_checks.html#gace1b5811f58b26e736680d8234eb5627">is_ranges_fwd_iter_v&lt;Iterator1&gt;</a> &amp;&amp; <a class="code hl_variable" href="group___iterator_category_checks.html#gace1b5811f58b26e736680d8234eb5627">is_ranges_fwd_iter_v&lt;Iterator2&gt;</a>,</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                  <span class="stringliteral">&quot;Iterator must be forward_iterator&quot;</span>);</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordflow">for</span> (; first != last; ++first) {</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keywordflow">if</span> (*first != value) {</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>            *result = *first;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            ++result;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>            *<a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = *first;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            ++<a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        }</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    }</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
 </div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Iterator1, <span class="keyword">typename</span> Iterator2, <span class="keyword">typename</span> Predicate&gt;</div>
 <div class="foldopen" id="foldopen00073" data-start="{" data-end="}">
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="group___remove_algorithms.html#ga7b135817a5ced7418449924032d3c8d9">   73</a></span><span class="keyword">constexpr</span> Iterator2 <a class="code hl_function" href="group___remove_algorithms.html#ga7b135817a5ced7418449924032d3c8d9">remove_copy_if</a>(Iterator1 first, Iterator1 last, Iterator2 result, Predicate pred) {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="group___remove_algorithms.html#ga7b135817a5ced7418449924032d3c8d9">   73</a></span><span class="keyword">constexpr</span> Iterator2 <a class="code hl_function" href="group___remove_algorithms.html#ga7b135817a5ced7418449924032d3c8d9">remove_copy_if</a>(Iterator1 first, Iterator1 last, Iterator2 <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>, Predicate pred) {</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="group___iterator_category_checks.html#gace1b5811f58b26e736680d8234eb5627">is_ranges_fwd_iter_v&lt;Iterator1&gt;</a> &amp;&amp; <a class="code hl_variable" href="group___iterator_category_checks.html#gace1b5811f58b26e736680d8234eb5627">is_ranges_fwd_iter_v&lt;Iterator2&gt;</a>,</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>                  <span class="stringliteral">&quot;Iterator must be forward_iterator&quot;</span>);</div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordflow">for</span> (; first != last; ++first) {</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <span class="keywordflow">if</span> (!pred(*first)) {</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            *result = *first;</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            ++result;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            *<a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = *first;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            ++<a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        }</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    }</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>}</div>
 </div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
@@ -201,9 +222,10 @@ $(function(){initNavTree('remove_8hpp_source.html','',''); });
 <div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
 <div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>NEFORCE_END_NAMESPACE__</div>
 <div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ALGORITHM_REMOVE_HPP__</span></div>
+<div class="ttc" id="agroup___coroutine_html_ga40d1af08f5dcd924d9f0953cde5c6d14"><div class="ttname"><a href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">neforce::result</a></div><div class="ttdeci">expected&lt; T, error_code &gt; result</div><div class="ttdoc">协程结果类型</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00033">fiber/task.hpp:33</a></div></div>
 <div class="ttc" id="agroup___finding_algorithms_html_ga916f45df9d86316096fdf27abacc277e"><div class="ttname"><a href="group___finding_algorithms.html#ga916f45df9d86316096fdf27abacc277e">neforce::find_if</a></div><div class="ttdeci">constexpr Iterator find_if(Iterator first, Iterator last, Predicate pred)</div><div class="ttdoc">查找范围内第一个满足谓词的元素</div><div class="ttdef"><b>定义</b> <a href="search_8hpp_source.html#l00432">search.hpp:432</a></div></div>
 <div class="ttc" id="agroup___finding_algorithms_html_ga969f0071b4078ce0f8f8fed37a674551"><div class="ttname"><a href="group___finding_algorithms.html#ga969f0071b4078ce0f8f8fed37a674551">neforce::find</a></div><div class="ttdeci">constexpr Iterator find(Iterator first, Iterator last, const T &amp;value)</div><div class="ttdoc">查找范围内第一个等于指定值的元素</div><div class="ttdef"><b>定义</b> <a href="search_8hpp_source.html#l00413">search.hpp:413</a></div></div>
-<div class="ttc" id="agroup___iterator_category_checks_html_gace1b5811f58b26e736680d8234eb5627"><div class="ttname"><a href="group___iterator_category_checks.html#gace1b5811f58b26e736680d8234eb5627">neforce::is_ranges_fwd_iter_v</a></div><div class="ttdeci">constexpr bool is_ranges_fwd_iter_v</div><div class="ttdoc">检查是否为范围前向迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00561">concepts.hpp:561</a></div></div>
+<div class="ttc" id="agroup___iterator_category_checks_html_gace1b5811f58b26e736680d8234eb5627"><div class="ttname"><a href="group___iterator_category_checks.html#gace1b5811f58b26e736680d8234eb5627">neforce::is_ranges_fwd_iter_v</a></div><div class="ttdeci">constexpr bool is_ranges_fwd_iter_v</div><div class="ttdoc">检查是否为范围前向迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00573">concepts.hpp:573</a></div></div>
 <div class="ttc" id="agroup___reference_wrapper_html_gae07530a0f43e9c46acfc5a1632d57a00"><div class="ttname"><a href="group___reference_wrapper.html#gae07530a0f43e9c46acfc5a1632d57a00">neforce::ref</a></div><div class="ttdeci">constexpr reference_wrapper&lt; T &gt; ref(T &amp;val) noexcept</div><div class="ttdoc">创建引用包装器</div><div class="ttdef"><b>定义</b> <a href="reference__wrapper_8hpp_source.html#l00132">reference_wrapper.hpp:132</a></div></div>
 <div class="ttc" id="agroup___remove_algorithms_html_ga146602eb771f779b293fa34bc3c72966"><div class="ttname"><a href="group___remove_algorithms.html#ga146602eb771f779b293fa34bc3c72966">neforce::erase</a></div><div class="ttdeci">constexpr size_t erase(Container &amp;cont, const U &amp;value)</div><div class="ttdoc">从容器中删除所有等于指定值的元素</div><div class="ttdef"><b>定义</b> <a href="#l00162">remove.hpp:162</a></div></div>
 <div class="ttc" id="agroup___remove_algorithms_html_ga7b135817a5ced7418449924032d3c8d9"><div class="ttname"><a href="group___remove_algorithms.html#ga7b135817a5ced7418449924032d3c8d9">neforce::remove_copy_if</a></div><div class="ttdeci">constexpr Iterator2 remove_copy_if(Iterator1 first, Iterator1 last, Iterator2 result, Predicate pred)</div><div class="ttdoc">复制范围中不满足谓词的元素</div><div class="ttdef"><b>定义</b> <a href="#l00073">remove.hpp:73</a></div></div>
@@ -211,7 +233,7 @@ $(function(){initNavTree('remove_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___remove_algorithms_html_gaeed66e3840ca89e8469c9cee5c147987"><div class="ttname"><a href="group___remove_algorithms.html#gaeed66e3840ca89e8469c9cee5c147987">neforce::remove</a></div><div class="ttdeci">constexpr Iterator remove(Iterator first, Iterator last, const T &amp;value)</div><div class="ttdoc">移除范围中等于指定值的元素</div><div class="ttdef"><b>定义</b> <a href="#l00102">remove.hpp:102</a></div></div>
 <div class="ttc" id="agroup___remove_algorithms_html_gaf22dbf71711f571a1e196dcffdf2ab63"><div class="ttname"><a href="group___remove_algorithms.html#gaf22dbf71711f571a1e196dcffdf2ab63">neforce::remove_copy</a></div><div class="ttdeci">constexpr Iterator2 remove_copy(Iterator1 first, Iterator1 last, Iterator2 result, const T &amp;value)</div><div class="ttdoc">复制范围中不等于指定值的元素</div><div class="ttdef"><b>定义</b> <a href="#l00045">remove.hpp:45</a></div></div>
 <div class="ttc" id="agroup___remove_algorithms_html_gafe93cfbcbfba8fccb49c198ad3bbe4b1"><div class="ttname"><a href="group___remove_algorithms.html#gafe93cfbcbfba8fccb49c198ad3bbe4b1">neforce::remove_if</a></div><div class="ttdeci">constexpr Iterator remove_if(Iterator first, Iterator last, Predicate pred)</div><div class="ttdoc">移除范围中满足谓词的元素</div><div class="ttdef"><b>定义</b> <a href="#l00133">remove.hpp:133</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
 <div class="ttc" id="agroup___type_erasure_functions_html_ga79793088dcb7b92aa900ebaef2c77aad"><div class="ttname"><a href="group___type_erasure_functions.html#ga79793088dcb7b92aa900ebaef2c77aad">neforce::end</a></div><div class="ttdeci">constexpr decltype(auto) end(Container &amp;cont) noexcept(noexcept(cont.end()))</div><div class="ttdoc">获取容器的结束迭代器</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00041">type_erase.hpp:41</a></div></div>
 <div class="ttc" id="areference__wrapper_8hpp_html"><div class="ttname"><a href="reference__wrapper_8hpp.html">reference_wrapper.hpp</a></div><div class="ttdoc">引用包装器</div></div>
 <div class="ttc" id="asearch_8hpp_html"><div class="ttname"><a href="search_8hpp.html">search.hpp</a></div><div class="ttdoc">查找和搜索算法</div></div>
@@ -222,7 +244,7 @@ $(function(){initNavTree('remove_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>algorithm</b></li><li class="navelem"><a href="remove_8hpp.html">remove.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

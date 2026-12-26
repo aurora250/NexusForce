@@ -1,0 +1,306 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::HKDF_SHA384结构体 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1_h_k_d_f___s_h_a384.html','','structneforce_1_1_h_k_d_f___s_h_a384-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::HKDF_SHA384结构体 参考<div class="ingroups"><a class="el" href="group___k_d_f.html">密钥派生</a> &raquo; <a class="el" href="group___h_k_d_f.html">HKDF</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>基于 HMAC-SHA384 的密钥派生函数  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="hkdf_8hpp_source.html">hkdf.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:aaba75e41706a1f234400d4fb13e91562" id="r_aaba75e41706a1f234400d4fb13e91562"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaba75e41706a1f234400d4fb13e91562">extract</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> salt, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> ikm)</td></tr>
+<tr class="memdesc:aaba75e41706a1f234400d4fb13e91562"><td class="mdescLeft">&#160;</td><td class="mdescRight">HKDF-Extract 从输入密钥材料提取伪随机密钥  <br /></td></tr>
+<tr class="memitem:aea4946c60a843746725e64785890236d" id="r_aea4946c60a843746725e64785890236d"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#aea4946c60a843746725e64785890236d">expand</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> prk, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> info, size_t length)</td></tr>
+<tr class="memdesc:aea4946c60a843746725e64785890236d"><td class="mdescLeft">&#160;</td><td class="mdescRight">HKDF-Expand 将伪随机密钥扩展为指定长度的输出  <br /></td></tr>
+<tr class="memitem:af115bbad746b45cb5c12caa886b88ddd" id="r_af115bbad746b45cb5c12caa886b88ddd"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#af115bbad746b45cb5c12caa886b88ddd">derive</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> ikm, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> salt, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> info, size_t length)</td></tr>
+<tr class="memdesc:af115bbad746b45cb5c12caa886b88ddd"><td class="mdescLeft">&#160;</td><td class="mdescRight">组合执行 Extract 与 Expand  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>基于 HMAC-SHA384 的密钥派生函数 </p>
+
+<p class="definition">在文件 <a class="el" href="hkdf_8hpp_source.html">hkdf.hpp</a> 第 <a class="el" href="hkdf_8hpp_source.html#l00121">121</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="af115bbad746b45cb5c12caa886b88ddd" name="af115bbad746b45cb5c12caa886b88ddd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af115bbad746b45cb5c12caa886b88ddd">&#9670;&#160;</a></span>derive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::HKDF_SHA384::derive </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>ikm</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>salt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>info</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>length</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>组合执行 Extract 与 Expand </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ikm</td><td>输入密钥材料 </td></tr>
+    <tr><td class="paramname">salt</td><td>盐值，可为空 </td></tr>
+    <tr><td class="paramname">info</td><td>上下文与应用特定信息，可为空 </td></tr>
+    <tr><td class="paramname">length</td><td>期望的输出字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>派生出的密钥材料 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当 length 超过 255 × 48 字节时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="hkdf_8hpp_source.html#l00189">neforce::hkdf_sha384()</a>.</p>
+
+</div>
+</div>
+<a id="aea4946c60a843746725e64785890236d" name="aea4946c60a843746725e64785890236d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea4946c60a843746725e64785890236d">&#9670;&#160;</a></span>expand()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::HKDF_SHA384::expand </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>prk</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>info</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>length</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>HKDF-Expand 将伪随机密钥扩展为指定长度的输出 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prk</td><td>伪随机密钥 </td></tr>
+    <tr><td class="paramname">info</td><td>上下文与应用特定信息，可为空 </td></tr>
+    <tr><td class="paramname">length</td><td>期望的输出字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>派生出的密钥材料 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当 length 超过 255 × 48 字节时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aaba75e41706a1f234400d4fb13e91562" name="aaba75e41706a1f234400d4fb13e91562"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaba75e41706a1f234400d4fb13e91562">&#9670;&#160;</a></span>extract()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::HKDF_SHA384::extract </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>salt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>ikm</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>HKDF-Extract 从输入密钥材料提取伪随机密钥 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">salt</td><td>盐值，可为空 </td></tr>
+    <tr><td class="paramname">ikm</td><td>输入密钥材料 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>48 字节的伪随机密钥 PRK </dd></dl>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li><a class="el" href="hkdf_8hpp_source.html">hkdf.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="structneforce_1_1_h_k_d_f___s_h_a384.html">HKDF_SHA384</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

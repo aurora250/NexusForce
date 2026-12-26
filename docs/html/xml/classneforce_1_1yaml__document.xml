@@ -1,0 +1,712 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1yaml__document" kind="class" language="C++" prot="public">
+    <compoundname>neforce::yaml_document</compoundname>
+    <includes refid="yaml__value_8hpp" local="no">yaml_value.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1yaml__document_1a3607e14f7f062679329aa5c073d81750" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1bump__arena" kindref="compound">bump_arena</ref></type>
+        <definition>bump_arena neforce::yaml_document::arena_</definition>
+        <argsstring></argsstring>
+        <name>arena_</name>
+        <qualifiedname>neforce::yaml_document::arena_</qualifiedname>
+        <briefdescription>
+<para>分配器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="839" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="839" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1yaml__document_1a04068928eb325376266875249a6746be" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref></type>
+        <definition>yaml_value neforce::yaml_document::root_</definition>
+        <argsstring></argsstring>
+        <name>root_</name>
+        <qualifiedname>neforce::yaml_document::root_</qualifiedname>
+        <briefdescription>
+<para>根值 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="840" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="840" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1yaml__document_1aace6423419420a7899a8027b13e6d180" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class yaml_parser</definition>
+        <argsstring></argsstring>
+        <name>yaml_parser</name>
+        <qualifiedname>neforce::yaml_document::yaml_parser</qualifiedname>
+        <param>
+          <type>yaml_parser</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="909" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="909" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classneforce_1_1yaml__document_1a24f3bf6e6d9b37a3a8fbb15ca2b3ffad" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class yaml_builder</definition>
+        <argsstring></argsstring>
+        <name>yaml_builder</name>
+        <qualifiedname>neforce::yaml_document::yaml_builder</qualifiedname>
+        <param>
+          <type>yaml_builder</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="910" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="910" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1aeb54dac939c96e43bf360642c5c85533" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref> *</type>
+        <definition>yaml_value * neforce::yaml_document::new_sequence</definition>
+        <argsstring>(bool flow)</argsstring>
+        <name>new_sequence</name>
+        <qualifiedname>neforce::yaml_document::new_sequence</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>flow</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="843" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1aac43aea0aa573bb2b1acb345389b082f" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref> *</type>
+        <definition>yaml_value * neforce::yaml_document::new_mapping</definition>
+        <argsstring>(bool flow)</argsstring>
+        <name>new_mapping</name>
+        <qualifiedname>neforce::yaml_document::new_mapping</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>flow</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="844" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a8995b50baa54a2fda3682cb7dd30a77b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::yaml_document::mapping_append</definition>
+        <argsstring>(yaml_value &amp;node, string_view key, yaml_value value, bool copy_key)</argsstring>
+        <name>mapping_append</name>
+        <qualifiedname>neforce::yaml_document::mapping_append</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref> &amp;</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref></type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>copy_key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="846" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1ad44a4fa44ac295fe221913765270f95e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::yaml_document::sequence_append</definition>
+        <argsstring>(yaml_value &amp;node, yaml_value value)</argsstring>
+        <name>sequence_append</name>
+        <qualifiedname>neforce::yaml_document::sequence_append</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref> &amp;</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="847" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a72fbf10517458dceb09499d545961174" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::yaml_document::set_meta</definition>
+        <argsstring>(yaml_value &amp;value, string_view anchor, string_view tag, bool copy)</argsstring>
+        <name>set_meta</name>
+        <qualifiedname>neforce::yaml_document::set_meta</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>anchor</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>tag</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>copy</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="849" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a2be74f013734c5d653c0089eacd58e01" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref></type>
+        <definition>yaml_value neforce::yaml_document::make_string_value</definition>
+        <argsstring>(const string_view text, const uint8_t style, const bool copy)</argsstring>
+        <name>make_string_value</name>
+        <qualifiedname>neforce::yaml_document::make_string_value</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>style</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>copy</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="851" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="851" bodyend="876"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a0b76cd70456bca241f237355cdb910dd" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref></type>
+        <definition>yaml_value neforce::yaml_document::make_null_value</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>make_null_value</name>
+        <qualifiedname>neforce::yaml_document::make_null_value</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="878" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="878" bodyend="878"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1aadd04f4e35f8410793f2a6cee2962ee6" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref></type>
+        <definition>yaml_value neforce::yaml_document::make_boolean_value</definition>
+        <argsstring>(const bool value) const noexcept</argsstring>
+        <name>make_boolean_value</name>
+        <qualifiedname>neforce::yaml_document::make_boolean_value</qualifiedname>
+        <param>
+          <type>const bool</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="880" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="880" bodyend="886"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1af54376de4b21bd3e4d4a9b59ffaa0833" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref></type>
+        <definition>yaml_value neforce::yaml_document::make_integer_value</definition>
+        <argsstring>(const int64_t value) const noexcept</argsstring>
+        <name>make_integer_value</name>
+        <qualifiedname>neforce::yaml_document::make_integer_value</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="888" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="888" bodyend="894"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a18f0e9594d403361078b7cfde7a547b6" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref></type>
+        <definition>yaml_value neforce::yaml_document::make_float_value</definition>
+        <argsstring>(const double value) const noexcept</argsstring>
+        <name>make_float_value</name>
+        <qualifiedname>neforce::yaml_document::make_float_value</qualifiedname>
+        <param>
+          <type>const double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="896" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="896" bodyend="902"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a1a22a7872fb62894091cbb38661a731d" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref></type>
+        <definition>yaml_value neforce::yaml_document::make_timestamp_value</definition>
+        <argsstring>(const datetime &amp;value) noexcept</argsstring>
+        <name>make_timestamp_value</name>
+        <qualifiedname>neforce::yaml_document::make_timestamp_value</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1datetime" kindref="compound">datetime</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="904" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1aade68ae2586ae6118e9ca58737cfa576" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>string_view neforce::yaml_document::store_string</definition>
+        <argsstring>(string_view text, bool copy)</argsstring>
+        <name>store_string</name>
+        <qualifiedname>neforce::yaml_document::store_string</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>copy</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="905" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a911ccc9e9fcd2dbf15f06cfbe43d4132" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::yaml_document::append_missing</definition>
+        <argsstring>(yaml_value &amp;target, const yaml_mapping &amp;source)</argsstring>
+        <name>append_missing</name>
+        <qualifiedname>neforce::yaml_document::append_missing</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref> &amp;</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1yaml__mapping" kindref="compound">yaml_mapping</ref> &amp;</type>
+          <declname>source</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="906" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1ab84c2c3f1dd3c89d4dac7907d921e72b" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::yaml_document::set_size_hint</definition>
+        <argsstring>(yaml_value &amp;root, size_t size) noexcept</argsstring>
+        <name>set_size_hint</name>
+        <qualifiedname>neforce::yaml_document::set_size_hint</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref> &amp;</type>
+          <declname>root</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="907" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1ae4aed241040de3df4f7c04c1c3c686eb" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::yaml_document::yaml_document</definition>
+        <argsstring>() noexcept=default</argsstring>
+        <name>yaml_document</name>
+        <qualifiedname>neforce::yaml_document::yaml_document</qualifiedname>
+        <briefdescription>
+<para>构造空文档 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="916" column="5"/>
+        <references refid="classneforce_1_1yaml__document_1ae4aed241040de3df4f7c04c1c3c686eb">yaml_document</references>
+        <referencedby refid="classneforce_1_1yaml__document_1a8e4f9fa4074d8ed26df19aa1db56c202">operator=</referencedby>
+        <referencedby refid="classneforce_1_1yaml__document_1ae4aed241040de3df4f7c04c1c3c686eb">yaml_document</referencedby>
+        <referencedby refid="classneforce_1_1yaml__document_1acd955326682dbef59c9655dad772997e">yaml_document</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1ae52643b3b98d27874358ae42ee4b90ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::yaml_document::yaml_document</definition>
+        <argsstring>(const yaml_document &amp;)=delete</argsstring>
+        <name>yaml_document</name>
+        <qualifiedname>neforce::yaml_document::yaml_document</qualifiedname>
+        <param>
+          <type>const yaml_document &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="918" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1ab6f3c4a4ceb6dde3fe205709da5b731d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1yaml__document_1ae4aed241040de3df4f7c04c1c3c686eb" kindref="member">yaml_document</ref> &amp;</type>
+        <definition>yaml_document &amp; neforce::yaml_document::operator=</definition>
+        <argsstring>(const yaml_document &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::yaml_document::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1yaml__document_1ae4aed241040de3df4f7c04c1c3c686eb" kindref="member">yaml_document</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="919" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1acd955326682dbef59c9655dad772997e" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::yaml_document::yaml_document</definition>
+        <argsstring>(yaml_document &amp;&amp;other) noexcept=default</argsstring>
+        <name>yaml_document</name>
+        <qualifiedname>neforce::yaml_document::yaml_document</qualifiedname>
+        <param>
+          <type>yaml_document &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>移动构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源文档 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="925" column="5"/>
+        <references refid="classneforce_1_1yaml__document_1ae4aed241040de3df4f7c04c1c3c686eb">yaml_document</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a8e4f9fa4074d8ed26df19aa1db56c202" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1yaml__document_1ae4aed241040de3df4f7c04c1c3c686eb" kindref="member">yaml_document</ref> &amp;</type>
+        <definition>yaml_document &amp; neforce::yaml_document::operator=</definition>
+        <argsstring>(yaml_document &amp;&amp;other) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::yaml_document::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1yaml__document_1ae4aed241040de3df4f7c04c1c3c686eb" kindref="member">yaml_document</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>移动赋值运算符 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源文档 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>自身引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="932" column="19"/>
+        <references refid="classneforce_1_1yaml__document_1ae4aed241040de3df4f7c04c1c3c686eb">yaml_document</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1aa3dd52ad9569cf3e19158ae1e3720ee7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::yaml_document::~yaml_document</definition>
+        <argsstring>()=default</argsstring>
+        <name>~yaml_document</name>
+        <qualifiedname>neforce::yaml_document::~yaml_document</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="934" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a995f8558c5c146d8c39937377cecaaa3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::yaml_document::operator==</definition>
+        <argsstring>(nullptr_t np) const noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>neforce::yaml_document::operator==</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gacb98a47b9e384b2934a9c2dbd3c2d598" kindref="member">nullptr_t</ref></type>
+          <declname>np</declname>
+        </param>
+        <briefdescription>
+<para>与空指针比较 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>np</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>空指针 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>始终为 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="941" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="941" bodyend="944"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1acc23f362b979f0c5c68cdfc6b6cc5ad8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::yaml_document::operator!=</definition>
+        <argsstring>(nullptr_t np) const noexcept</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>neforce::yaml_document::operator!=</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gacb98a47b9e384b2934a9c2dbd3c2d598" kindref="member">nullptr_t</ref></type>
+          <declname>np</declname>
+        </param>
+        <briefdescription>
+<para>与空指针比较 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>np</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>空指针 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>始终为 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="951" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="951" bodyend="954"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1aae1a34bcc32bfed7b5e3453146657f4f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref> &amp;</type>
+        <definition>yaml_value &amp; neforce::yaml_document::root</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>root</name>
+        <qualifiedname>neforce::yaml_document::root</qualifiedname>
+        <briefdescription>
+<para>获取根值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="960" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="960" bodyend="960"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a2ad9eb90136be48ebe4034d3577d7607" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref> &amp;</type>
+        <definition>const yaml_value &amp; neforce::yaml_document::root</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>root</name>
+        <qualifiedname>neforce::yaml_document::root</qualifiedname>
+        <briefdescription>
+<para>获取根值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值常量引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="966" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="966" bodyend="966"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a4b11daea7eb92cd65c09cfec06ccd7bc" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref> *</type>
+        <definition>yaml_value * neforce::yaml_document::operator-&gt;</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>operator-&gt;</name>
+        <qualifiedname>neforce::yaml_document::operator-&gt;</qualifiedname>
+        <briefdescription>
+<para>访问根值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值指针 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="972" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="972" bodyend="972"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a5a2969c8f3be24e077349a44a81c3012" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref> *</type>
+        <definition>const yaml_value * neforce::yaml_document::operator-&gt;</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator-&gt;</name>
+        <qualifiedname>neforce::yaml_document::operator-&gt;</qualifiedname>
+        <briefdescription>
+<para>访问根值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值常量指针 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="978" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="978" bodyend="978"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a92fd1b2e164a47195fb086f1bf8d40bd" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref> &amp;</type>
+        <definition>yaml_value &amp; neforce::yaml_document::operator*</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>operator*</name>
+        <qualifiedname>neforce::yaml_document::operator*</qualifiedname>
+        <briefdescription>
+<para>访问根值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="984" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="984" bodyend="984"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1yaml__document_1a20912de7f9f19281d3997cfadcdec51d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classneforce_1_1yaml__value" kindref="compound">yaml_value</ref> &amp;</type>
+        <definition>const yaml_value &amp; neforce::yaml_document::operator*</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator*</name>
+        <qualifiedname>neforce::yaml_document::operator*</qualifiedname>
+        <briefdescription>
+<para>访问根值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值常量引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="990" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="990" bodyend="990"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>YAML 文档 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" line="837" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/yaml/yaml_value.hpp" bodystart="837" bodyend="991"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1yaml__document_1a911ccc9e9fcd2dbf15f06cfbe43d4132" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>append_missing</name></member>
+      <member refid="classneforce_1_1yaml__document_1a3607e14f7f062679329aa5c073d81750" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>arena_</name></member>
+      <member refid="classneforce_1_1yaml__document_1aadd04f4e35f8410793f2a6cee2962ee6" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>make_boolean_value</name></member>
+      <member refid="classneforce_1_1yaml__document_1a18f0e9594d403361078b7cfde7a547b6" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>make_float_value</name></member>
+      <member refid="classneforce_1_1yaml__document_1af54376de4b21bd3e4d4a9b59ffaa0833" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>make_integer_value</name></member>
+      <member refid="classneforce_1_1yaml__document_1a0b76cd70456bca241f237355cdb910dd" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>make_null_value</name></member>
+      <member refid="classneforce_1_1yaml__document_1a2be74f013734c5d653c0089eacd58e01" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>make_string_value</name></member>
+      <member refid="classneforce_1_1yaml__document_1a1a22a7872fb62894091cbb38661a731d" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>make_timestamp_value</name></member>
+      <member refid="classneforce_1_1yaml__document_1a8995b50baa54a2fda3682cb7dd30a77b" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>mapping_append</name></member>
+      <member refid="classneforce_1_1yaml__document_1aac43aea0aa573bb2b1acb345389b082f" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>new_mapping</name></member>
+      <member refid="classneforce_1_1yaml__document_1aeb54dac939c96e43bf360642c5c85533" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>new_sequence</name></member>
+      <member refid="classneforce_1_1yaml__document_1acc23f362b979f0c5c68cdfc6b6cc5ad8" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>operator!=</name></member>
+      <member refid="classneforce_1_1yaml__document_1a92fd1b2e164a47195fb086f1bf8d40bd" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>operator*</name></member>
+      <member refid="classneforce_1_1yaml__document_1a20912de7f9f19281d3997cfadcdec51d" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>operator*</name></member>
+      <member refid="classneforce_1_1yaml__document_1a4b11daea7eb92cd65c09cfec06ccd7bc" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>operator-&gt;</name></member>
+      <member refid="classneforce_1_1yaml__document_1a5a2969c8f3be24e077349a44a81c3012" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>operator-&gt;</name></member>
+      <member refid="classneforce_1_1yaml__document_1ab6f3c4a4ceb6dde3fe205709da5b731d" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1yaml__document_1a8e4f9fa4074d8ed26df19aa1db56c202" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1yaml__document_1a995f8558c5c146d8c39937377cecaaa3" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>operator==</name></member>
+      <member refid="classneforce_1_1yaml__document_1aae1a34bcc32bfed7b5e3453146657f4f" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>root</name></member>
+      <member refid="classneforce_1_1yaml__document_1a2ad9eb90136be48ebe4034d3577d7607" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>root</name></member>
+      <member refid="classneforce_1_1yaml__document_1a04068928eb325376266875249a6746be" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>root_</name></member>
+      <member refid="classneforce_1_1yaml__document_1ad44a4fa44ac295fe221913765270f95e" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>sequence_append</name></member>
+      <member refid="classneforce_1_1yaml__document_1a72fbf10517458dceb09499d545961174" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>set_meta</name></member>
+      <member refid="classneforce_1_1yaml__document_1ab84c2c3f1dd3c89d4dac7907d921e72b" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>set_size_hint</name></member>
+      <member refid="classneforce_1_1yaml__document_1aade68ae2586ae6118e9ca58737cfa576" prot="private" virt="non-virtual"><scope>neforce::yaml_document</scope><name>store_string</name></member>
+      <member refid="classneforce_1_1yaml__document_1ae4aed241040de3df4f7c04c1c3c686eb" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>yaml_document</name></member>
+      <member refid="classneforce_1_1yaml__document_1ae52643b3b98d27874358ae42ee4b90ef" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>yaml_document</name></member>
+      <member refid="classneforce_1_1yaml__document_1acd955326682dbef59c9655dad772997e" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>yaml_document</name></member>
+      <member refid="classneforce_1_1yaml__document_1aa3dd52ad9569cf3e19158ae1e3720ee7" prot="public" virt="non-virtual"><scope>neforce::yaml_document</scope><name>~yaml_document</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1sysinfo_1_1disk__info" kind="struct" language="C++" prot="public">
     <compoundname>neforce::sysinfo::disk_info</compoundname>
     <includes refid="sysinfo_8hpp" local="no">sysinfo.hpp</includes>
@@ -11,7 +11,22 @@
         <name>path</name>
         <qualifiedname>neforce::sysinfo::disk_info::path</qualifiedname>
         <briefdescription>
-<para>磁盘路径或挂载点 </para>
+<para>查询路径或挂载点 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="92" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="92" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1disk__info_1aedaad490f63378d4d8f0ab068913aad4" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::sysinfo::disk_info::filesystem</definition>
+        <argsstring></argsstring>
+        <name>filesystem</name>
+        <qualifiedname>neforce::sysinfo::disk_info::filesystem</qualifiedname>
+        <briefdescription>
+<para>文件系统类型名，无法确定时为空 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -20,12 +35,11 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="93" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="93" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1disk__info_1ab0f67a84b7d44fe00584e2bf199c2095" prot="public" static="no" mutable="no">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
         <definition>uint64_t neforce::sysinfo::disk_info::total_bytes</definition>
         <argsstring></argsstring>
         <name>total_bytes</name>
         <qualifiedname>neforce::sysinfo::disk_info::total_bytes</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>总容量（字节） </para>
         </briefdescription>
@@ -34,17 +48,16 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="94" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="94" bodyend="94"/>
-        <referencedby refid="structneforce_1_1sysinfo_1_1disk__info_1a3a59684dbf1310ba04621d97002b13d6" compoundref="sysinfo_8hpp" startline="102" endline="107">usage_percent</referencedby>
+        <referencedby refid="structneforce_1_1sysinfo_1_1disk__info_1a3a59684dbf1310ba04621d97002b13d6" compoundref="sysinfo_8hpp" startline="103" endline="108">usage_percent</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1disk__info_1ac63b34cff59d36190895d1b6150ce37f" prot="public" static="no" mutable="no">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
         <definition>uint64_t neforce::sysinfo::disk_info::free_bytes</definition>
         <argsstring></argsstring>
         <name>free_bytes</name>
         <qualifiedname>neforce::sysinfo::disk_info::free_bytes</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
-<para>可用空间（字节） </para>
+<para>空闲空间（字节，含保留块） </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -52,22 +65,36 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="95" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="95" bodyend="95"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1disk__info_1a5fd3677bcc760682a5d6e08a7b6fa762" prot="public" static="no" mutable="no">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
-        <definition>uint64_t neforce::sysinfo::disk_info::used_bytes</definition>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1disk__info_1a44fff822a01f2f9007e87c99bf031a8f" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::sysinfo::disk_info::available_bytes</definition>
         <argsstring></argsstring>
-        <name>used_bytes</name>
-        <qualifiedname>neforce::sysinfo::disk_info::used_bytes</qualifiedname>
-        <initializer>{0}</initializer>
+        <name>available_bytes</name>
+        <qualifiedname>neforce::sysinfo::disk_info::available_bytes</qualifiedname>
         <briefdescription>
-<para>已用空间（字节） </para>
+<para>非特权用户可用空间（字节） </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="96" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="96" bodyend="96"/>
-        <referencedby refid="structneforce_1_1sysinfo_1_1disk__info_1a3a59684dbf1310ba04621d97002b13d6" compoundref="sysinfo_8hpp" startline="102" endline="107">usage_percent</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1disk__info_1a5fd3677bcc760682a5d6e08a7b6fa762" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::sysinfo::disk_info::used_bytes</definition>
+        <argsstring></argsstring>
+        <name>used_bytes</name>
+        <qualifiedname>neforce::sysinfo::disk_info::used_bytes</qualifiedname>
+        <briefdescription>
+<para>已用空间（字节，等于总容量减空闲空间） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="97" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="97" bodyend="97"/>
+        <referencedby refid="structneforce_1_1sysinfo_1_1disk__info_1a3a59684dbf1310ba04621d97002b13d6" compoundref="sysinfo_8hpp" startline="103" endline="108">usage_percent</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -87,9 +114,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="102" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="102" bodyend="107"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="103" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="103" bodyend="108"/>
         <references refid="structneforce_1_1sysinfo_1_1disk__info_1ab0f67a84b7d44fe00584e2bf199c2095" compoundref="sysinfo_8hpp" startline="94" endline="94">total_bytes</references>
-        <references refid="structneforce_1_1sysinfo_1_1disk__info_1a5fd3677bcc760682a5d6e08a7b6fa762" compoundref="sysinfo_8hpp" startline="96" endline="96">used_bytes</references>
+        <references refid="structneforce_1_1sysinfo_1_1disk__info_1a5fd3677bcc760682a5d6e08a7b6fa762" compoundref="sysinfo_8hpp" startline="97" endline="97">used_bytes</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -125,12 +152,15 @@
         <label>neforce::sysinfo::disk_info</label>
         <link refid="structneforce_1_1sysinfo_1_1disk__info"/>
         <childnode refid="2" relation="usage">
+          <edgelabel>filesystem</edgelabel>
           <edgelabel>path</edgelabel>
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="92" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="92" bodyend="108"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="91" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="91" bodyend="109"/>
     <listofallmembers>
+      <member refid="structneforce_1_1sysinfo_1_1disk__info_1a44fff822a01f2f9007e87c99bf031a8f" prot="public" virt="non-virtual"><scope>neforce::sysinfo::disk_info</scope><name>available_bytes</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1disk__info_1aedaad490f63378d4d8f0ab068913aad4" prot="public" virt="non-virtual"><scope>neforce::sysinfo::disk_info</scope><name>filesystem</name></member>
       <member refid="structneforce_1_1sysinfo_1_1disk__info_1ac63b34cff59d36190895d1b6150ce37f" prot="public" virt="non-virtual"><scope>neforce::sysinfo::disk_info</scope><name>free_bytes</name></member>
       <member refid="structneforce_1_1sysinfo_1_1disk__info_1a01c2a82b367e4bfd4ad03324655b6c8e" prot="public" virt="non-virtual"><scope>neforce::sysinfo::disk_info</scope><name>path</name></member>
       <member refid="structneforce_1_1sysinfo_1_1disk__info_1ab0f67a84b7d44fe00584e2bf199c2095" prot="public" virt="non-virtual"><scope>neforce::sysinfo::disk_info</scope><name>total_bytes</name></member>

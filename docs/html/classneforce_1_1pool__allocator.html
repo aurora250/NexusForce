@@ -1,0 +1,538 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::pool_allocator&lt; T &gt; 模板类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1pool__allocator.html','','classneforce_1_1pool__allocator-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::pool_allocator&lt; T &gt; 模板类 参考<div class="ingroups"><a class="el" href="group___memory_pool.html">内存池</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>内存池分配器适配器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="memory__pool_8hpp_source.html">memory_pool.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:rebind" id="r_rebind"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1pool__allocator_1_1rebind.html">rebind</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">重新绑定模板  <a href="structneforce_1_1pool__allocator_1_1rebind.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a5380a495ec97ad264baa5aea1bb76a2c" id="r_a5380a495ec97ad264baa5aea1bb76a2c"><td class="memItemLeft"><a id="a5380a495ec97ad264baa5aea1bb76a2c" name="a5380a495ec97ad264baa5aea1bb76a2c"></a>
+using&#160;</td><td class="memItemRight"><b>value_type</b></td></tr>
+<tr class="memdesc:a5380a495ec97ad264baa5aea1bb76a2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">元素类型 <br /></td></tr>
+<tr class="memitem:a845c22d842ffb1d448cbc766e8a3165b" id="r_a845c22d842ffb1d448cbc766e8a3165b"><td class="memItemLeft"><a id="a845c22d842ffb1d448cbc766e8a3165b" name="a845c22d842ffb1d448cbc766e8a3165b"></a>
+using&#160;</td><td class="memItemRight"><b>pointer</b></td></tr>
+<tr class="memdesc:a845c22d842ffb1d448cbc766e8a3165b"><td class="mdescLeft">&#160;</td><td class="mdescRight">指针类型 <br /></td></tr>
+<tr class="memitem:aac10949f9db5caa1aaa92588441df03e" id="r_aac10949f9db5caa1aaa92588441df03e"><td class="memItemLeft"><a id="aac10949f9db5caa1aaa92588441df03e" name="aac10949f9db5caa1aaa92588441df03e"></a>
+using&#160;</td><td class="memItemRight"><b>const_pointer</b></td></tr>
+<tr class="memdesc:aac10949f9db5caa1aaa92588441df03e"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量指针类型 <br /></td></tr>
+<tr class="memitem:a284751b179651480f2ba416826d083cc" id="r_a284751b179651480f2ba416826d083cc"><td class="memItemLeft"><a id="a284751b179651480f2ba416826d083cc" name="a284751b179651480f2ba416826d083cc"></a>
+using&#160;</td><td class="memItemRight"><b>size_type</b></td></tr>
+<tr class="memdesc:a284751b179651480f2ba416826d083cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">大小类型 <br /></td></tr>
+<tr class="memitem:a0396c87a858b342844fa69b16a2a8eb6" id="r_a0396c87a858b342844fa69b16a2a8eb6"><td class="memItemLeft"><a id="a0396c87a858b342844fa69b16a2a8eb6" name="a0396c87a858b342844fa69b16a2a8eb6"></a>
+using&#160;</td><td class="memItemRight"><b>difference_type</b></td></tr>
+<tr class="memdesc:a0396c87a858b342844fa69b16a2a8eb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">差值类型 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ac290751059e9298574bdafc0f2cea10e" id="r_ac290751059e9298574bdafc0f2cea10e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac290751059e9298574bdafc0f2cea10e">pool_allocator</a> () noexcept=default</td></tr>
+<tr class="memdesc:ac290751059e9298574bdafc0f2cea10e"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数  <br /></td></tr>
+<tr class="memitem:a3874c589f8d9fef61295686bb70ff3a1" id="r_a3874c589f8d9fef61295686bb70ff3a1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3874c589f8d9fef61295686bb70ff3a1">pool_allocator</a> (<a class="el" href="classneforce_1_1memory__pool.html">memory_pool</a> &amp;pool) noexcept</td></tr>
+<tr class="memdesc:a3874c589f8d9fef61295686bb70ff3a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:a8348fcf347c131e3de18f4f3c2c90529" id="r_a8348fcf347c131e3de18f4f3c2c90529"><td class="memTemplParams" colspan="2">template&lt;typename U&gt; </td></tr>
+<tr class="memitem:a8348fcf347c131e3de18f4f3c2c90529 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8348fcf347c131e3de18f4f3c2c90529">pool_allocator</a> (const pool_allocator&lt; U &gt; &amp;other) noexcept</td></tr>
+<tr class="memdesc:a8348fcf347c131e3de18f4f3c2c90529"><td class="mdescLeft">&#160;</td><td class="mdescRight">从其他元素类型的分配器转换构造  <br /></td></tr>
+<tr class="memitem:a7c2b0b3ff9382bd895c50731f680e97e" id="r_a7c2b0b3ff9382bd895c50731f680e97e"><td class="memItemLeft">NEFORCE_LEAK_NODISCARD <a class="el" href="#a845c22d842ffb1d448cbc766e8a3165b">pointer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7c2b0b3ff9382bd895c50731f680e97e">allocate</a> ()</td></tr>
+<tr class="memdesc:a7c2b0b3ff9382bd895c50731f680e97e"><td class="mdescLeft">&#160;</td><td class="mdescRight">分配内存  <br /></td></tr>
+<tr class="memitem:a8e5fd9d0f1207fd931c458eb0e199d6d" id="r_a8e5fd9d0f1207fd931c458eb0e199d6d"><td class="memItemLeft">NEFORCE_LEAK_NODISCARD <a class="el" href="#a845c22d842ffb1d448cbc766e8a3165b">pointer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8e5fd9d0f1207fd931c458eb0e199d6d">allocate</a> (<a class="el" href="#a284751b179651480f2ba416826d083cc">size_type</a> n)</td></tr>
+<tr class="memdesc:a8e5fd9d0f1207fd931c458eb0e199d6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">分配内存  <br /></td></tr>
+<tr class="memitem:ae5283741b738c641b232b7aa4be1d3ab" id="r_ae5283741b738c641b232b7aa4be1d3ab"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae5283741b738c641b232b7aa4be1d3ab">deallocate</a> (<a class="el" href="#a845c22d842ffb1d448cbc766e8a3165b">pointer</a> p) noexcept</td></tr>
+<tr class="memdesc:ae5283741b738c641b232b7aa4be1d3ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放内存  <br /></td></tr>
+<tr class="memitem:a400f4dbd99b03d6a21e47554d1d09a66" id="r_a400f4dbd99b03d6a21e47554d1d09a66"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a400f4dbd99b03d6a21e47554d1d09a66">deallocate</a> (<a class="el" href="#a845c22d842ffb1d448cbc766e8a3165b">pointer</a> p, <a class="el" href="#a284751b179651480f2ba416826d083cc">size_type</a> n) noexcept</td></tr>
+<tr class="memdesc:a400f4dbd99b03d6a21e47554d1d09a66"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放内存  <br /></td></tr>
+<tr class="memitem:ad4458b8806594dd6ff0ff24a341b71e8" id="r_ad4458b8806594dd6ff0ff24a341b71e8"><td class="memItemLeft"><a class="el" href="#a284751b179651480f2ba416826d083cc">size_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad4458b8806594dd6ff0ff24a341b71e8">max_size</a> () const noexcept</td></tr>
+<tr class="memdesc:ad4458b8806594dd6ff0ff24a341b71e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询可分配的最大元素数量  <br /></td></tr>
+<tr class="memitem:a0c15a0e336b3e0dcb5102376181baca3" id="r_a0c15a0e336b3e0dcb5102376181baca3"><td class="memItemLeft"><a class="el" href="classneforce_1_1memory__pool.html">memory_pool</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a0c15a0e336b3e0dcb5102376181baca3">pool</a> () const noexcept</td></tr>
+<tr class="memdesc:a0c15a0e336b3e0dcb5102376181baca3"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询绑定的内存池  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
+class neforce::pool_allocator&lt; T &gt;</div><p>内存池分配器适配器 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>要分配的元素类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="memory__pool_8hpp_source.html">memory_pool.hpp</a> 第 <a class="el" href="memory__pool_8hpp_source.html#l00476">476</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="ac290751059e9298574bdafc0f2cea10e" name="ac290751059e9298574bdafc0f2cea10e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac290751059e9298574bdafc0f2cea10e">&#9670;&#160;</a></span>pool_allocator() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1pool__allocator.html">neforce::pool_allocator</a>&lt; T &gt;::pool_allocator </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>默认构造函数 </p>
+<p>绑定系统内存池 </p>
+
+</div>
+</div>
+<a id="a3874c589f8d9fef61295686bb70ff3a1" name="a3874c589f8d9fef61295686bb70ff3a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3874c589f8d9fef61295686bb70ff3a1">&#9670;&#160;</a></span>pool_allocator() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1pool__allocator.html">neforce::pool_allocator</a>&lt; T &gt;::pool_allocator </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1memory__pool.html">memory_pool</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>pool</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pool</td><td>绑定的内存池实例 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="memory__pool_8hpp_source.html">memory_pool.hpp</a> 第 <a class="el" href="memory__pool_8hpp_source.html#l00512">512</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a8348fcf347c131e3de18f4f3c2c90529" name="a8348fcf347c131e3de18f4f3c2c90529"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8348fcf347c131e3de18f4f3c2c90529">&#9670;&#160;</a></span>pool_allocator() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<div class="memtemplate">
+template&lt;typename U&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1pool__allocator.html">neforce::pool_allocator</a>&lt; T &gt;::pool_allocator </td>
+          <td>(</td>
+          <td class="paramtype">const pool_allocator&lt; U &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从其他元素类型的分配器转换构造 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">U</td><td>源元素类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="memory__pool_8hpp_source.html">memory_pool.hpp</a> 第 <a class="el" href="memory__pool_8hpp_source.html#l00521">521</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a7c2b0b3ff9382bd895c50731f680e97e" name="a7c2b0b3ff9382bd895c50731f680e97e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c2b0b3ff9382bd895c50731f680e97e">&#9670;&#160;</a></span>allocate() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">NEFORCE_LEAK_NODISCARD <a class="el" href="#a845c22d842ffb1d448cbc766e8a3165b">pointer</a> <a class="el" href="classneforce_1_1pool__allocator.html">neforce::pool_allocator</a>&lt; T &gt;::allocate </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>分配内存 </p>
+<dl class="section return"><dt>返回</dt><dd>指向分配内存的指针 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1allocate__exception.html" title="内存分配异常">allocate_exception</a></td><td>当内存分配失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="memory__pool_8hpp_source.html">memory_pool.hpp</a> 第 <a class="el" href="memory__pool_8hpp_source.html#l00529">529</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a8e5fd9d0f1207fd931c458eb0e199d6d" name="a8e5fd9d0f1207fd931c458eb0e199d6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e5fd9d0f1207fd931c458eb0e199d6d">&#9670;&#160;</a></span>allocate() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">NEFORCE_LEAK_NODISCARD <a class="el" href="#a845c22d842ffb1d448cbc766e8a3165b">pointer</a> <a class="el" href="classneforce_1_1pool__allocator.html">neforce::pool_allocator</a>&lt; T &gt;::allocate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a284751b179651480f2ba416826d083cc">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>分配内存 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>元素数量 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>指向分配内存的指针 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1allocate__exception.html" title="内存分配异常">allocate_exception</a></td><td>当内存分配失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="memory__pool_8hpp_source.html">memory_pool.hpp</a> 第 <a class="el" href="memory__pool_8hpp_source.html#l00539">539</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae5283741b738c641b232b7aa4be1d3ab" name="ae5283741b738c641b232b7aa4be1d3ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5283741b738c641b232b7aa4be1d3ab">&#9670;&#160;</a></span>deallocate() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classneforce_1_1pool__allocator.html">neforce::pool_allocator</a>&lt; T &gt;::deallocate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a845c22d842ffb1d448cbc766e8a3165b">pointer</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>释放内存 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>待释放指针 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="memory__pool_8hpp_source.html">memory_pool.hpp</a> 第 <a class="el" href="memory__pool_8hpp_source.html#l00550">550</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a400f4dbd99b03d6a21e47554d1d09a66" name="a400f4dbd99b03d6a21e47554d1d09a66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a400f4dbd99b03d6a21e47554d1d09a66">&#9670;&#160;</a></span>deallocate() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classneforce_1_1pool__allocator.html">neforce::pool_allocator</a>&lt; T &gt;::deallocate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a845c22d842ffb1d448cbc766e8a3165b">pointer</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a284751b179651480f2ba416826d083cc">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>释放内存 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>待释放指针 </td></tr>
+    <tr><td class="paramname">n</td><td>元素数量 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="memory__pool_8hpp_source.html">memory_pool.hpp</a> 第 <a class="el" href="memory__pool_8hpp_source.html#l00557">557</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad4458b8806594dd6ff0ff24a341b71e8" name="ad4458b8806594dd6ff0ff24a341b71e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4458b8806594dd6ff0ff24a341b71e8">&#9670;&#160;</a></span>max_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a284751b179651480f2ba416826d083cc">size_type</a> <a class="el" href="classneforce_1_1pool__allocator.html">neforce::pool_allocator</a>&lt; T &gt;::max_size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查询可分配的最大元素数量 </p>
+<dl class="section return"><dt>返回</dt><dd>最大元素数量 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="memory__pool_8hpp_source.html">memory_pool.hpp</a> 第 <a class="el" href="memory__pool_8hpp_source.html#l00563">563</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a0c15a0e336b3e0dcb5102376181baca3" name="a0c15a0e336b3e0dcb5102376181baca3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c15a0e336b3e0dcb5102376181baca3">&#9670;&#160;</a></span>pool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1memory__pool.html">memory_pool</a> * <a class="el" href="classneforce_1_1pool__allocator.html">neforce::pool_allocator</a>&lt; T &gt;::pool </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查询绑定的内存池 </p>
+<dl class="section return"><dt>返回</dt><dd>内存池指针 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="memory__pool_8hpp_source.html">memory_pool.hpp</a> 第 <a class="el" href="memory__pool_8hpp_source.html#l00569">569</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="memory__pool_8hpp_source.html">memory_pool.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1pool__allocator.html">pool_allocator</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

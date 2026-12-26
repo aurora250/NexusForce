@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1semaphore" kind="class" language="C++" prot="public">
     <compoundname>neforce::semaphore</compoundname>
     <includes refid="semaphore_8hpp" local="no">semaphore.hpp</includes>
@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="179" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" bodystart="179" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="181" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" bodystart="181" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
@@ -27,7 +27,6 @@
         <argsstring></argsstring>
         <name>max_count</name>
         <qualifiedname>neforce::semaphore::max_count</qualifiedname>
-        <initializer>= <ref refid="classneforce_1_1numeric__traits" kindref="compound">numeric_traits</ref>&lt;long&gt;<ref refid="group___compare_algorithms_1gacc7ec6cd2134fb437b992f481b7e5057" kindref="member">::max</ref>()</initializer>
         <briefdescription>
 <para>最大计数值 </para>
         </briefdescription>
@@ -35,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="178" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" bodystart="178" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="180" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" bodystart="180" bodyend="-1"/>
         <referencedby refid="classneforce_1_1semaphore_1a38db619f9edbdbf52e9903c7f8cb2727">semaphore</referencedby>
       </memberdef>
     </sectiondef>
@@ -46,26 +45,29 @@
         <argsstring></argsstring>
         <name>handle_</name>
         <qualifiedname>neforce::semaphore::handle_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="187" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" bodystart="187" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="189" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" bodystart="189" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="classneforce_1_1semaphore_1ae8aecd37a6db70baef6e94144d91c463" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1semaphore_1a21b57288b99bcc99bf0c0c9186d960db" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::semaphore::try_acquire_for_impl</definition>
-        <argsstring>(milliseconds timeout) noexcept</argsstring>
+        <argsstring>(milliseconds ms, nanoseconds ns) noexcept</argsstring>
         <name>try_acquire_for_impl</name>
         <qualifiedname>neforce::semaphore::try_acquire_for_impl</qualifiedname>
         <param>
           <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
-          <declname>timeout</declname>
+          <declname>ms</declname>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1ga2f6a67b4ec57cd92a9212f6489d42b81" kindref="member">nanoseconds</ref></type>
+          <declname>ns</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -73,7 +75,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="193" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="194" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -127,8 +129,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="205" column="14"/>
-        <references refid="classneforce_1_1semaphore_1a4662b6347d403b50b8d056d13c8d6cc3" compoundref="semaphore_8hpp" startline="178">max_count</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="203" column="14"/>
+        <references refid="classneforce_1_1semaphore_1a4662b6347d403b50b8d056d13c8d6cc3" compoundref="semaphore_8hpp" startline="180">max_count</references>
         <referencedby refid="classneforce_1_1semaphore_1a8b351ee93c7c6891265e4589ad11052c">~semaphore</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1semaphore_1a8b351ee93c7c6891265e4589ad11052c" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
@@ -144,7 +146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="210" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="208" column="5"/>
         <references refid="classneforce_1_1semaphore_1a38db619f9edbdbf52e9903c7f8cb2727">semaphore</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1semaphore_1ae01c13d524a0626352a5f84f3de30fd0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -162,7 +164,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="212" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="210" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1semaphore_1aedd89e345c76ab7ab1d5b5b86773c1c5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1semaphore_1a38db619f9edbdbf52e9903c7f8cb2727" kindref="member">semaphore</ref> &amp;</type>
@@ -179,7 +181,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="213" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="211" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1semaphore_1a67811dac986fd6292499adb989510cfb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -196,7 +198,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="214" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="212" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1semaphore_1ad6ac0de3316ca69118d4a6a28e819067" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1semaphore_1a38db619f9edbdbf52e9903c7f8cb2727" kindref="member">semaphore</ref> &amp;</type>
@@ -213,7 +215,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="215" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="213" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1semaphore_1a47d12a9351669d282a8d01c3e11ba548" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -229,7 +231,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="223" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="221" column="10"/>
         <references refid="classneforce_1_1semaphore_1a47d12a9351669d282a8d01c3e11ba548">acquire</references>
         <referencedby refid="classneforce_1_1semaphore_1a47d12a9351669d282a8d01c3e11ba548">acquire</referencedby>
       </memberdef>
@@ -249,10 +251,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="232" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="230" column="10"/>
         <references refid="classneforce_1_1semaphore_1ae67b7fe04a2604b0587f809949908c6d">try_acquire</references>
         <referencedby refid="classneforce_1_1semaphore_1ae67b7fe04a2604b0587f809949908c6d">try_acquire</referencedby>
-        <referencedby refid="classneforce_1_1semaphore_1a2b66d8e19d819b73a06f55e221bb087b" compoundref="semaphore_8hpp" startline="264" endline="270">try_acquire_until</referencedby>
+        <referencedby refid="classneforce_1_1semaphore_1a2b66d8e19d819b73a06f55e221bb087b" compoundref="semaphore_8hpp" startline="258" endline="264">try_acquire_until</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1semaphore_1a3d68506d378eb87769c368988d0ab273" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -302,17 +304,17 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>成功获取返回true，超时返回false</para>
+<simplesect kind="return"><para>成功获取返回true，超时返回false </para>
 </simplesect>
-阻塞当前线程，直到成功获取信号量或超时。 超时时间从调用开始计算。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="245" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" bodystart="245" bodyend="251"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="240" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" bodystart="240" bodyend="246"/>
         <references refid="group___duration_1ga89d9c0e7540c0ac580481c7de279ad3b" compoundref="duration_8hpp" startline="144" endline="152">neforce::time_cast</references>
-        <references refid="classneforce_1_1semaphore_1a3d68506d378eb87769c368988d0ab273" compoundref="semaphore_8hpp" startline="245" endline="251">try_acquire_for</references>
-        <referencedby refid="classneforce_1_1semaphore_1a3d68506d378eb87769c368988d0ab273" compoundref="semaphore_8hpp" startline="245" endline="251">try_acquire_for</referencedby>
-        <referencedby refid="classneforce_1_1semaphore_1a2b66d8e19d819b73a06f55e221bb087b" compoundref="semaphore_8hpp" startline="264" endline="270">try_acquire_until</referencedby>
+        <references refid="classneforce_1_1semaphore_1a3d68506d378eb87769c368988d0ab273" compoundref="semaphore_8hpp" startline="240" endline="246">try_acquire_for</references>
+        <referencedby refid="classneforce_1_1semaphore_1a3d68506d378eb87769c368988d0ab273" compoundref="semaphore_8hpp" startline="240" endline="246">try_acquire_for</referencedby>
+        <referencedby refid="classneforce_1_1semaphore_1a2b66d8e19d819b73a06f55e221bb087b" compoundref="semaphore_8hpp" startline="258" endline="264">try_acquire_until</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1semaphore_1a2b66d8e19d819b73a06f55e221bb087b" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -364,14 +366,14 @@
 </parameterlist>
 <simplesect kind="return"><para>成功获取返回true，超时返回false</para>
 </simplesect>
-阻塞当前线程，直到成功获取信号量或到达指定时间点。 如果timeout &lt;= now，则立即调用try_acquire()。 </para>
+阻塞当前线程，直到成功获取信号量或到达指定时间点。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="264" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" bodystart="264" bodyend="270"/>
-        <references refid="group___condition_variables_1gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc" compoundref="condition__variable_8hpp" startline="35">timeout</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="258" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" bodystart="258" bodyend="264"/>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
         <references refid="classneforce_1_1semaphore_1ae67b7fe04a2604b0587f809949908c6d">try_acquire</references>
-        <references refid="classneforce_1_1semaphore_1a3d68506d378eb87769c368988d0ab273" compoundref="semaphore_8hpp" startline="245" endline="251">try_acquire_for</references>
+        <references refid="classneforce_1_1semaphore_1a3d68506d378eb87769c368988d0ab273" compoundref="semaphore_8hpp" startline="240" endline="246">try_acquire_for</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1semaphore_1a166d350d6f82e32668295406491ad368" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -410,7 +412,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="279" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="273" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1semaphore_1ab075fdb1f01d60f65f7a570131ba28e3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>int</type>
@@ -424,13 +426,13 @@
         <detaileddescription>
 <para><simplesect kind="return"><para>当前计数值，失败返回-1 </para>
 </simplesect>
-<simplesect kind="warning"><para>返回值仅供参考，不保证时序一致性。</para>
+<simplesect kind="warning"><para>返回值仅供参考，不保证时序一致性。 </para>
 </simplesect>
-查询后立即可能有其他线程改变信号量值。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="288" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="280" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -439,7 +441,7 @@
     <detaileddescription>
 <para>操作系统原生信号量，适用于跨进程同步或需要系统级支持的场景。 提供比原子信号量更丰富的功能，但性能相对较低。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" line="175" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/semaphore.hpp" bodystart="175" bodyend="289"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" line="177" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/semaphore.hpp" bodystart="177" bodyend="281"/>
     <listofallmembers>
       <member refid="classneforce_1_1semaphore_1a47d12a9351669d282a8d01c3e11ba548" prot="public" virt="non-virtual"><scope>neforce::semaphore</scope><name>acquire</name></member>
       <member refid="classneforce_1_1semaphore_1a6f9650549cdafb63d3eb88fe2285e953" prot="private" virt="non-virtual"><scope>neforce::semaphore</scope><name>handle_</name></member>
@@ -453,7 +455,7 @@
       <member refid="classneforce_1_1semaphore_1a67811dac986fd6292499adb989510cfb" prot="public" virt="non-virtual"><scope>neforce::semaphore</scope><name>semaphore</name></member>
       <member refid="classneforce_1_1semaphore_1ae67b7fe04a2604b0587f809949908c6d" prot="public" virt="non-virtual"><scope>neforce::semaphore</scope><name>try_acquire</name></member>
       <member refid="classneforce_1_1semaphore_1a3d68506d378eb87769c368988d0ab273" prot="public" virt="non-virtual"><scope>neforce::semaphore</scope><name>try_acquire_for</name></member>
-      <member refid="classneforce_1_1semaphore_1ae8aecd37a6db70baef6e94144d91c463" prot="private" virt="non-virtual"><scope>neforce::semaphore</scope><name>try_acquire_for_impl</name></member>
+      <member refid="classneforce_1_1semaphore_1a21b57288b99bcc99bf0c0c9186d960db" prot="private" virt="non-virtual"><scope>neforce::semaphore</scope><name>try_acquire_for_impl</name></member>
       <member refid="classneforce_1_1semaphore_1a2b66d8e19d819b73a06f55e221bb087b" prot="public" virt="non-virtual"><scope>neforce::semaphore</scope><name>try_acquire_until</name></member>
       <member refid="classneforce_1_1semaphore_1ab075fdb1f01d60f65f7a570131ba28e3" prot="public" virt="non-virtual"><scope>neforce::semaphore</scope><name>value</name></member>
       <member refid="classneforce_1_1semaphore_1a8b351ee93c7c6891265e4589ad11052c" prot="public" virt="non-virtual"><scope>neforce::semaphore</scope><name>~semaphore</name></member>

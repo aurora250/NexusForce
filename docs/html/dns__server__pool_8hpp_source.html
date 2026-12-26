@@ -1,0 +1,261 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: dns_server_pool.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dns__server__pool_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">dns_server_pool.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dns__server__pool_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_DNS_DNS_SERVER_POOL_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_DNS_DNS_SERVER_POOL_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &quot;<a class="code" href="mt_8hpp.html">NeForce/core/numeric/random/mt.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#include &quot;<a class="code" href="mutex_8hpp.html">NeForce/core/sync/mutex.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#include &quot;<a class="code" href="clocks_8hpp.html">NeForce/core/time/clocks.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#include &quot;<a class="code" href="dns__message_8hpp.html">NeForce/network/dns/dns_message.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#include &quot;<a class="code" href="ports_8hpp.html">NeForce/network/util/ports.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>NEFORCE_BEGIN_DNS__</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="foldopen" id="foldopen00045" data-start="{" data-end="};">
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server.html">   45</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1dns__server.html">dns_server</a> {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server.html#af0e511210e47f2899700ad7deb09eb91">   46</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1dns__server.html#af0e511210e47f2899700ad7deb09eb91">address</a>;                           </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server.html#a1cfcff6ba6f76475d5bc3987fa652004">   47</a></span>    <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_variable" href="structneforce_1_1dns__server.html#a1cfcff6ba6f76475d5bc3987fa652004">port</a>{<a class="code hl_enumvalue" href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8">ports::dns</a>};                   </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server.html#afc9151ffe53a342902d2c14c65b0189d">   48</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="code hl_variable" href="structneforce_1_1dns__server.html#afc9151ffe53a342902d2c14c65b0189d">consecutive_failures</a>{0};         </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server.html#a425840385ec048c8c8f1b1e29b6b7a5f">   49</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_variable" href="structneforce_1_1dns__server.html#a425840385ec048c8c8f1b1e29b6b7a5f">successes</a>{0};                    </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server.html#a821e287b9664af9b7e8e310bd5fc93ec">   50</a></span>    <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1dns__server.html#a821e287b9664af9b7e8e310bd5fc93ec">rtt_ema</a>{0};                  </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server.html#a594b636a82cbb59b78b92aeb71ceb028">   51</a></span>    <a class="code hl_typedef" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> <a class="code hl_variable" href="structneforce_1_1dns__server.html#a594b636a82cbb59b78b92aeb71ceb028">isolation_until</a>; </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server.html#a3694c03d76a56a26e06f8457dbdb431c">   52</a></span>    <a class="code hl_typedef" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> <a class="code hl_variable" href="structneforce_1_1dns__server.html#a3694c03d76a56a26e06f8457dbdb431c">last_used</a>;       </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>};</div>
+</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="foldopen" id="foldopen00061" data-start="{" data-end="};">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html">   61</a></span><span class="keyword">class </span>NEFORCE_API dns_server_pool {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00067" data-start="{" data-end="};">
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server__pool_1_1config.html">   67</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1dns__server__pool_1_1config.html">config</a> {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server__pool_1_1config.html#a60b37dba918476f9a8335848ef1a6f19">   68</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="code hl_variable" href="structneforce_1_1dns__server__pool_1_1config.html#a60b37dba918476f9a8335848ef1a6f19">max_failures</a>{3};           </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server__pool_1_1config.html#a0623cea2e8c00fe50ff7465ec46fc878">   69</a></span>        <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1dns__server__pool_1_1config.html#a0623cea2e8c00fe50ff7465ec46fc878">isolation_time</a>{5000};  </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server__pool_1_1config.html#a53d45faa1c3e2651a7d241be1fe153d7">   70</a></span>        <span class="keywordtype">double</span> <a class="code hl_variable" href="structneforce_1_1dns__server__pool_1_1config.html#a53d45faa1c3e2651a7d241be1fe153d7">probe_probability</a>{0.1};      </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server__pool_1_1config.html#ad6f4815f39c7923e0ec41b04d1ebe4dc">   71</a></span>        <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1dns__server__pool_1_1config.html#ad6f4815f39c7923e0ec41b04d1ebe4dc">min_timeout</a>{250};      </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server__pool_1_1config.html#af65dd4934cddf9c7ca41ccff675dc72b">   72</a></span>        <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1dns__server__pool_1_1config.html#af65dd4934cddf9c7ca41ccff675dc72b">max_timeout</a>{5000};     </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server__pool_1_1config.html#a7170781aafd87725180f262adf0376a7">   73</a></span>        <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1dns__server__pool_1_1config.html#a7170781aafd87725180f262adf0376a7">default_timeout</a>{2000}; </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server__pool_1_1config.html#adef09824665666aecd2fdbcade3708e5">   74</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1dns__server__pool_1_1config.html#adef09824665666aecd2fdbcade3708e5">rotate</a>{<span class="keyword">false</span>};                 </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__server__pool_1_1config.html#a5030ae3b7a7d0a4a1a94a6a87c3f1831">   75</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_variable" href="structneforce_1_1dns__server__pool_1_1config.html#a5030ae3b7a7d0a4a1a94a6a87c3f1831">probe_seed</a>{0};             </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    };</div>
+</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordtype">size_t</span> find_index(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; address) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    config config_;              </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keyword">mutable</span> <a class="code hl_class" href="classneforce_1_1mutex.html">mutex</a> mutex_;        </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_server&gt;</a> servers_; </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <a class="code hl_class" href="classneforce_1_1random__mt.html">random_mt</a> rng_;              </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordtype">size_t</span> rotate_position_{0};  </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    dns_server_pool();</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html#aa8553c571130f02abd2dd3a8800e754b">   95</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1dns__server__pool.html#aa8553c571130f02abd2dd3a8800e754b">dns_server_pool</a>(<a class="code hl_struct" href="structneforce_1_1dns__server__pool_1_1config.html">config</a> <a class="code hl_struct" href="structneforce_1_1dns__server__pool_1_1config.html">config</a>);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    dns_server_pool(<span class="keyword">const</span> dns_server_pool&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    dns_server_pool&amp; operator=(<span class="keyword">const</span> dns_server_pool&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    dns_server_pool(dns_server_pool&amp;&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    dns_server_pool&amp; operator=(dns_server_pool&amp;&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html#ad9d8fcc61a694f8f187ad984ba1c9940">  108</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__server__pool.html#ad9d8fcc61a694f8f187ad984ba1c9940">add_server</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; address, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> port = <a class="code hl_enumvalue" href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8">ports::dns</a>);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html#a07450dfeca9eddd9664fc600197b017b">  115</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__server__pool.html#a07450dfeca9eddd9664fc600197b017b">add_server</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1dns__server.html">dns_server</a>&amp; server);</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html#abc767c3a9aa0e34533faf1713eb60b42">  124</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__server__pool.html#abc767c3a9aa0e34533faf1713eb60b42">set_servers</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a>&amp; addresses, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> port = <a class="code hl_enumvalue" href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8">ports::dns</a>);</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html#a1894069fafd04e1081a3da38aa524113">  131</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__server__pool.html#a1894069fafd04e1081a3da38aa524113">set_servers</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_server&gt;</a>&amp; servers);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span></div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html#ac45de1364000fb77070735b218c299f8">  139</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_server&gt;</a> <a class="code hl_function" href="classneforce_1_1dns__server__pool.html#ac45de1364000fb77070735b218c299f8">candidates</a>();</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html#afc0b4013599805659f0a7a15db10b137">  146</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__server__pool.html#afc0b4013599805659f0a7a15db10b137">record_success</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; address, <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> rtt);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html#a4563634de44421c8162c322a83fd4040">  152</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__server__pool.html#a4563634de44421c8162c322a83fd4040">record_failure</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; address);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html#acc569b62b09687a5400dfa18a0559d37">  159</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_function" href="classneforce_1_1dns__server__pool.html#acc569b62b09687a5400dfa18a0559d37">timeout_for</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; address) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html#a0074518785b6aa96b3ec9522ab100027">  165</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__server__pool.html#a0074518785b6aa96b3ec9522ab100027">reset</a>() noexcept;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html#a9adc619f3d398bc01bad73128487f970">  171</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_struct" href="structneforce_1_1dns__server.html">dns_server</a>&gt; <a class="code hl_function" href="classneforce_1_1dns__server__pool.html#a9adc619f3d398bc01bad73128487f970">snapshot</a>() const;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html#ab6b8ce2fa64fd402da9b68f0d4be0219">  177</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1dns__server__pool.html#ab6b8ce2fa64fd402da9b68f0d4be0219">size</a>() const noexcept;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__server__pool.html#ac4e5a6e271e93f856006a655baa7db14">  183</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1dns__server__pool.html#ac4e5a6e271e93f856006a655baa7db14">empty</a>() const noexcept;</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>};</div>
+</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span> <span class="comment">// DNS</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>NEFORCE_END_DNS__</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_DNS_DNS_SERVER_POOL_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1dns__server__pool_html_a0074518785b6aa96b3ec9522ab100027"><div class="ttname"><a href="classneforce_1_1dns__server__pool.html#a0074518785b6aa96b3ec9522ab100027">neforce::dns_server_pool::reset</a></div><div class="ttdeci">void reset() noexcept</div><div class="ttdoc">重置全部健康状态</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__server__pool_html_a07450dfeca9eddd9664fc600197b017b"><div class="ttname"><a href="classneforce_1_1dns__server__pool.html#a07450dfeca9eddd9664fc600197b017b">neforce::dns_server_pool::add_server</a></div><div class="ttdeci">void add_server(const dns_server &amp;server)</div><div class="ttdoc">添加/更新一台带初始健康状态的上游服务器</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__server__pool_html_a1894069fafd04e1081a3da38aa524113"><div class="ttname"><a href="classneforce_1_1dns__server__pool.html#a1894069fafd04e1081a3da38aa524113">neforce::dns_server_pool::set_servers</a></div><div class="ttdeci">void set_servers(const vector&lt; dns_server &gt; &amp;servers)</div><div class="ttdoc">替换全部上游服务器</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__server__pool_html_a4563634de44421c8162c322a83fd4040"><div class="ttname"><a href="classneforce_1_1dns__server__pool.html#a4563634de44421c8162c322a83fd4040">neforce::dns_server_pool::record_failure</a></div><div class="ttdeci">void record_failure(const string &amp;address)</div><div class="ttdoc">记录一次查询失败</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__server__pool_html_a9adc619f3d398bc01bad73128487f970"><div class="ttname"><a href="classneforce_1_1dns__server__pool.html#a9adc619f3d398bc01bad73128487f970">neforce::dns_server_pool::snapshot</a></div><div class="ttdeci">vector&lt; dns_server &gt; snapshot() const</div><div class="ttdoc">获取全部服务器的状态快照</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__server__pool_html_aa8553c571130f02abd2dd3a8800e754b"><div class="ttname"><a href="classneforce_1_1dns__server__pool.html#aa8553c571130f02abd2dd3a8800e754b">neforce::dns_server_pool::dns_server_pool</a></div><div class="ttdeci">dns_server_pool(config config)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__server__pool_html_ab6b8ce2fa64fd402da9b68f0d4be0219"><div class="ttname"><a href="classneforce_1_1dns__server__pool.html#ab6b8ce2fa64fd402da9b68f0d4be0219">neforce::dns_server_pool::size</a></div><div class="ttdeci">size_t size() const noexcept</div><div class="ttdoc">获取服务器数量</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__server__pool_html_abc767c3a9aa0e34533faf1713eb60b42"><div class="ttname"><a href="classneforce_1_1dns__server__pool.html#abc767c3a9aa0e34533faf1713eb60b42">neforce::dns_server_pool::set_servers</a></div><div class="ttdeci">void set_servers(const vector&lt; string &gt; &amp;addresses, ports port=ports::dns)</div><div class="ttdoc">替换全部上游服务器</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__server__pool_html_ac45de1364000fb77070735b218c299f8"><div class="ttname"><a href="classneforce_1_1dns__server__pool.html#ac45de1364000fb77070735b218c299f8">neforce::dns_server_pool::candidates</a></div><div class="ttdeci">vector&lt; dns_server &gt; candidates()</div><div class="ttdoc">产生候选上游列表</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__server__pool_html_ac4e5a6e271e93f856006a655baa7db14"><div class="ttname"><a href="classneforce_1_1dns__server__pool.html#ac4e5a6e271e93f856006a655baa7db14">neforce::dns_server_pool::empty</a></div><div class="ttdeci">bool empty() const noexcept</div><div class="ttdoc">检查服务器池是否为空</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__server__pool_html_acc569b62b09687a5400dfa18a0559d37"><div class="ttname"><a href="classneforce_1_1dns__server__pool.html#acc569b62b09687a5400dfa18a0559d37">neforce::dns_server_pool::timeout_for</a></div><div class="ttdeci">milliseconds timeout_for(const string &amp;address) const</div><div class="ttdoc">获取指定上游的建议超时</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__server__pool_html_ad9d8fcc61a694f8f187ad984ba1c9940"><div class="ttname"><a href="classneforce_1_1dns__server__pool.html#ad9d8fcc61a694f8f187ad984ba1c9940">neforce::dns_server_pool::add_server</a></div><div class="ttdeci">void add_server(const string &amp;address, ports port=ports::dns)</div><div class="ttdoc">添加/更新一台上游服务器</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__server__pool_html_afc0b4013599805659f0a7a15db10b137"><div class="ttname"><a href="classneforce_1_1dns__server__pool.html#afc0b4013599805659f0a7a15db10b137">neforce::dns_server_pool::record_success</a></div><div class="ttdeci">void record_success(const string &amp;address, milliseconds rtt)</div><div class="ttdoc">记录一次查询成功</div></div>
+<div class="ttc" id="aclassneforce_1_1mutex_html"><div class="ttname"><a href="classneforce_1_1mutex.html">neforce::mutex</a></div><div class="ttdoc">非递归互斥锁</div><div class="ttdef"><b>定义</b> <a href="mutex_8hpp_source.html#l00045">mutex.hpp:45</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__mt_html"><div class="ttname"><a href="classneforce_1_1random__mt.html">neforce::random_mt</a></div><div class="ttdoc">梅森旋转随机数生成器</div><div class="ttdef"><b>定义</b> <a href="mt_8hpp_source.html#l00026">mt.hpp:26</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aclocks_8hpp_html"><div class="ttname"><a href="clocks_8hpp.html">clocks.hpp</a></div><div class="ttdoc">时钟类型</div></div>
+<div class="ttc" id="adns__message_8hpp_html"><div class="ttname"><a href="dns__message_8hpp.html">dns_message.hpp</a></div><div class="ttdoc">DNS协议消息定义</div></div>
+<div class="ttc" id="agroup___core_types_html_ga33de6a1cba865b86a4bc63036a465c0f"><div class="ttname"><a href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">neforce::uint64_t</a></div><div class="ttdeci">unsigned long long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00150">typeinfo/types.hpp:150</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="amt_8hpp_html"><div class="ttname"><a href="mt_8hpp.html">mt.hpp</a></div><div class="ttdoc">梅森旋转随机数生成器</div></div>
+<div class="ttc" id="amutex_8hpp_html"><div class="ttname"><a href="mutex_8hpp.html">mutex.hpp</a></div><div class="ttdoc">互斥锁</div></div>
+<div class="ttc" id="aports_8hpp_html"><div class="ttname"><a href="ports_8hpp.html">ports.hpp</a></div><div class="ttdoc">网络端口定义和转换工具</div></div>
+<div class="ttc" id="astructneforce_1_1dns__server__pool_1_1config_html"><div class="ttname"><a href="structneforce_1_1dns__server__pool_1_1config.html">neforce::dns_server_pool::config</a></div><div class="ttdoc">服务器池配置</div><div class="ttdef"><b>定义</b> <a href="#l00067">dns_server_pool.hpp:67</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server__pool_1_1config_html_a0623cea2e8c00fe50ff7465ec46fc878"><div class="ttname"><a href="structneforce_1_1dns__server__pool_1_1config.html#a0623cea2e8c00fe50ff7465ec46fc878">neforce::dns_server_pool::config::isolation_time</a></div><div class="ttdeci">milliseconds isolation_time</div><div class="ttdoc">隔离持续时间</div><div class="ttdef"><b>定义</b> <a href="#l00069">dns_server_pool.hpp:69</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server__pool_1_1config_html_a5030ae3b7a7d0a4a1a94a6a87c3f1831"><div class="ttname"><a href="structneforce_1_1dns__server__pool_1_1config.html#a5030ae3b7a7d0a4a1a94a6a87c3f1831">neforce::dns_server_pool::config::probe_seed</a></div><div class="ttdeci">uint64_t probe_seed</div><div class="ttdoc">探测随机源种子，0 表示使用系统随机种子</div><div class="ttdef"><b>定义</b> <a href="#l00075">dns_server_pool.hpp:75</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server__pool_1_1config_html_a53d45faa1c3e2651a7d241be1fe153d7"><div class="ttname"><a href="structneforce_1_1dns__server__pool_1_1config.html#a53d45faa1c3e2651a7d241be1fe153d7">neforce::dns_server_pool::config::probe_probability</a></div><div class="ttdeci">double probe_probability</div><div class="ttdoc">隔离服务器每次被选为探测候选的概率，范围 [0, 1]</div><div class="ttdef"><b>定义</b> <a href="#l00070">dns_server_pool.hpp:70</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server__pool_1_1config_html_a60b37dba918476f9a8335848ef1a6f19"><div class="ttname"><a href="structneforce_1_1dns__server__pool_1_1config.html#a60b37dba918476f9a8335848ef1a6f19">neforce::dns_server_pool::config::max_failures</a></div><div class="ttdeci">uint32_t max_failures</div><div class="ttdoc">触发隔离的连续失败次数，0 表示禁用隔离</div><div class="ttdef"><b>定义</b> <a href="#l00068">dns_server_pool.hpp:68</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server__pool_1_1config_html_a7170781aafd87725180f262adf0376a7"><div class="ttname"><a href="structneforce_1_1dns__server__pool_1_1config.html#a7170781aafd87725180f262adf0376a7">neforce::dns_server_pool::config::default_timeout</a></div><div class="ttdeci">milliseconds default_timeout</div><div class="ttdoc">无 RTT 样本时使用的默认超时</div><div class="ttdef"><b>定义</b> <a href="#l00073">dns_server_pool.hpp:73</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server__pool_1_1config_html_ad6f4815f39c7923e0ec41b04d1ebe4dc"><div class="ttname"><a href="structneforce_1_1dns__server__pool_1_1config.html#ad6f4815f39c7923e0ec41b04d1ebe4dc">neforce::dns_server_pool::config::min_timeout</a></div><div class="ttdeci">milliseconds min_timeout</div><div class="ttdoc">动态超时下界</div><div class="ttdef"><b>定义</b> <a href="#l00071">dns_server_pool.hpp:71</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server__pool_1_1config_html_adef09824665666aecd2fdbcade3708e5"><div class="ttname"><a href="structneforce_1_1dns__server__pool_1_1config.html#adef09824665666aecd2fdbcade3708e5">neforce::dns_server_pool::config::rotate</a></div><div class="ttdeci">bool rotate</div><div class="ttdoc">是否在每次选择后轮转候选起点</div><div class="ttdef"><b>定义</b> <a href="#l00074">dns_server_pool.hpp:74</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server__pool_1_1config_html_af65dd4934cddf9c7ca41ccff675dc72b"><div class="ttname"><a href="structneforce_1_1dns__server__pool_1_1config.html#af65dd4934cddf9c7ca41ccff675dc72b">neforce::dns_server_pool::config::max_timeout</a></div><div class="ttdeci">milliseconds max_timeout</div><div class="ttdoc">动态超时上界</div><div class="ttdef"><b>定义</b> <a href="#l00072">dns_server_pool.hpp:72</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server_html"><div class="ttname"><a href="structneforce_1_1dns__server.html">neforce::dns_server</a></div><div class="ttdoc">DNS 上游服务器及其健康状态</div><div class="ttdef"><b>定义</b> <a href="#l00045">dns_server_pool.hpp:45</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server_html_a1cfcff6ba6f76475d5bc3987fa652004"><div class="ttname"><a href="structneforce_1_1dns__server.html#a1cfcff6ba6f76475d5bc3987fa652004">neforce::dns_server::port</a></div><div class="ttdeci">ports port</div><div class="ttdoc">上游端口</div><div class="ttdef"><b>定义</b> <a href="#l00047">dns_server_pool.hpp:47</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server_html_a3694c03d76a56a26e06f8457dbdb431c"><div class="ttname"><a href="structneforce_1_1dns__server.html#a3694c03d76a56a26e06f8457dbdb431c">neforce::dns_server::last_used</a></div><div class="ttdeci">steady_clock::time_point last_used</div><div class="ttdoc">最后一次进入候选列表的时间</div><div class="ttdef"><b>定义</b> <a href="#l00052">dns_server_pool.hpp:52</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server_html_a425840385ec048c8c8f1b1e29b6b7a5f"><div class="ttname"><a href="structneforce_1_1dns__server.html#a425840385ec048c8c8f1b1e29b6b7a5f">neforce::dns_server::successes</a></div><div class="ttdeci">uint64_t successes</div><div class="ttdoc">成功次数，同时表示 RTT 样本数量</div><div class="ttdef"><b>定义</b> <a href="#l00049">dns_server_pool.hpp:49</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server_html_a594b636a82cbb59b78b92aeb71ceb028"><div class="ttname"><a href="structneforce_1_1dns__server.html#a594b636a82cbb59b78b92aeb71ceb028">neforce::dns_server::isolation_until</a></div><div class="ttdeci">steady_clock::time_point isolation_until</div><div class="ttdoc">隔离截止时间，默认值表示未隔离</div><div class="ttdef"><b>定义</b> <a href="#l00051">dns_server_pool.hpp:51</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server_html_a821e287b9664af9b7e8e310bd5fc93ec"><div class="ttname"><a href="structneforce_1_1dns__server.html#a821e287b9664af9b7e8e310bd5fc93ec">neforce::dns_server::rtt_ema</a></div><div class="ttdeci">milliseconds rtt_ema</div><div class="ttdoc">RTT 指数移动平均，无样本时为 0</div><div class="ttdef"><b>定义</b> <a href="#l00050">dns_server_pool.hpp:50</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server_html_af0e511210e47f2899700ad7deb09eb91"><div class="ttname"><a href="structneforce_1_1dns__server.html#af0e511210e47f2899700ad7deb09eb91">neforce::dns_server::address</a></div><div class="ttdeci">string address</div><div class="ttdoc">上游地址</div><div class="ttdef"><b>定义</b> <a href="#l00046">dns_server_pool.hpp:46</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__server_html_afc9151ffe53a342902d2c14c65b0189d"><div class="ttname"><a href="structneforce_1_1dns__server.html#afc9151ffe53a342902d2c14c65b0189d">neforce::dns_server::consecutive_failures</a></div><div class="ttdeci">uint32_t consecutive_failures</div><div class="ttdoc">连续失败次数，成功时清零</div><div class="ttdef"><b>定义</b> <a href="#l00048">dns_server_pool.hpp:48</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00125">ports.hpp:125</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html_a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8"><div class="ttname"><a href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8">neforce::ports::dns</a></div><div class="ttdeci">@ dns</div><div class="ttdoc">DNS协议端口</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00138">ports.hpp:138</a></div></div>
+<div class="ttc" id="astructneforce_1_1steady__clock_html_a571235516977f769fec5e0eaaf49e077"><div class="ttname"><a href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">neforce::steady_clock::time_point</a></div><div class="ttdeci">_NEFORCE time_point&lt; steady_clock &gt; time_point</div><div class="ttdoc">时间点类型</div><div class="ttdef"><b>定义</b> <a href="clocks_8hpp_source.html#l00102">clocks.hpp:102</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>dns</b></li><li class="navelem"><a href="dns__server__pool_8hpp.html">dns_server_pool.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

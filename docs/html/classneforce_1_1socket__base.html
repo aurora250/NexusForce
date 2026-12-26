@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::socket_base类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1socket__base.html','','classneforce_1_1socket__base-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1socket__base.html','','classneforce_1_1socket__base-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,91 +110,72 @@ $(function(){initNavTree('classneforce_1_1socket__base.html','','classneforce_1_
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::socket_base类 参考<div class="ingroups"><a class="el" href="group___socket_base.html">socket基类</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::socket_base类 参考<div class="ingroups"><a class="el" href="group___socket_base.html">Socket</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Socket基础类  
+<p>Socket 基础类  
  <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a>&gt;</code></p>
 <div class="dynheader">
 类 neforce::socket_base 继承关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1socket__base__inherit__graph.svg" width="654" height="262"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1socket__base__inherit__graph.svg" width="918" height="240"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:diag_5Fentry" id="r_diag_5Fentry"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1socket__base_1_1diag__entry.html">diag_entry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">跨平台套接字条目  <a href="structneforce_1_1socket__base_1_1diag__entry.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
+<tr class="memitem:a4b09afc94111cd02a8979962e3ceec0f" id="r_a4b09afc94111cd02a8979962e3ceec0f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a4b09afc94111cd02a8979962e3ceec0f">state</a> : uint8_t { <br />
+ }</td></tr>
+<tr class="memdesc:a4b09afc94111cd02a8979962e3ceec0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">套接字状态  <a href="#a4b09afc94111cd02a8979962e3ceec0f">更多...</a><br /></td></tr>
 <tr class="memitem:a322e65239feb4f0d2fa3bf3763f31256" id="r_a322e65239feb4f0d2fa3bf3763f31256"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256">type</a> : int32_t { <br />
-&#160;&#160;<a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256a2f05998d2a71cdc19b7109549bbe2646">STREAM</a> = SOCK_STREAM
-, <a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256a6a8389c72b69aa95f82e3ba835c8e207">DGRAM</a> = SOCK_DGRAM
-, <a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256a633d6abff0a3fc22404347728d195059">RAW</a> = SOCK_RAW
-, <a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256a006795aeeab570e4ca336932c33932f2">RDM</a> = SOCK_RDM
+&#160;&#160;<a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256af7b44cfafd5c52223d5498196c8a2e7b">stream</a>
+, <a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256afbf7c787e5a1bb8634a7639a596aa786">dgram</a>
+, <a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256abdd166af3a63f7be696dd17a218a6ffb">raw</a>
+, <a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256a4625809eb2690f70abd21c4a9aa6b2c7">rdm</a>
 , <br />
-&#160;&#160;<a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256ab2b74031ec7ab401a06dc71d87906ed2">SEQPACKET</a> = SOCK_SEQPACKET
-, <a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256a009eaa7119fb4c83c5e487874d7e2218">CLOEXEC</a> = SOCK_CLOEXEC
-, <a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256aafc3203b70037086fb9aa7f2ced7a9f0">NONBLOCK</a> = SOCK_NONBLOCK
-, <a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256abf522445105e2f387f205558aadad537">DCCP</a> = SOCK_DCCP
+&#160;&#160;<a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256abce1aac2877561e29912f89b78354ae3">seqpacket</a>
 <br />
  }</td></tr>
 <tr class="memdesc:a322e65239feb4f0d2fa3bf3763f31256"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket 类型枚举  <a href="#a322e65239feb4f0d2fa3bf3763f31256">更多...</a><br /></td></tr>
+<tr class="memitem:aec889920df86e2f5d303ba0dadc0f6f9" id="r_aec889920df86e2f5d303ba0dadc0f6f9"><td class="memItemLeft"><a id="aec889920df86e2f5d303ba0dadc0f6f9" name="aec889920df86e2f5d303ba0dadc0f6f9"></a>enum class &#160;</td><td class="memItemRight"><a class="el" href="#aec889920df86e2f5d303ba0dadc0f6f9">level</a> : int32_t </td></tr>
+<tr class="memdesc:aec889920df86e2f5d303ba0dadc0f6f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket 选项层级 <br /></td></tr>
 <tr class="memitem:a8cbdda2bb8a0e190c258eb25bb445992" id="r_a8cbdda2bb8a0e190c258eb25bb445992"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> : int32_t { <br />
-&#160;&#160;<a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ae1f2d5134ed2543d38a0de9751cf75d9">AUTO</a> = 0
-, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992a7d6fe0dd606232f7155fdeae2ea620a9">ICMP</a> = IPPROTO_ICMP
-, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ab136ef5f6a01d816991fe3cf7a6ac763">TCP</a> = IPPROTO_TCP
-, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992af5ef036b4d8b630721e51fe23489fbc9">UDP</a> = IPPROTO_UDP
+&#160;&#160;<a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ae271e2d9f011df547b9b98db5a3f287a">auto_</a>
+, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992a1249ce19ef6180e143506b5287be8a7a">icmp</a>
+, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ae20bb202b1d5537b1415e3263a37ed78">tcp</a>
+, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992a84864c1fe095359bc9c5ac068e24e781">udp</a>
 , <br />
-&#160;&#160;<a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992a74096394e1dbe6f5b2ac4d54d4e88c97">SCTP</a> = IPPROTO_SCTP
-, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992a633d6abff0a3fc22404347728d195059">RAW</a> = IPPROTO_RAW
-, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992a3e30ce90c5b1d89ae09b7d4c73d8e172">ESP</a> = IPPROTO_ESP
-, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ae99c19dec2b574bc5d4990504f6cf550">AH</a> = IPPROTO_AH
-, <br />
-&#160;&#160;<a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992abf522445105e2f387f205558aadad537">DCCP</a> = IPPROTO_DCCP
-, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992aa12a3079e14ced46e69ba52b8a90b21a">IP</a> = ETH_P_IP
-, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ae18712a7bcb07021704b7d53577c8501">ARP</a> = ETH_P_ARP
-, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992a3fbcd320695e3a01273994471d09cc36">IPV6</a> = ETH_P_IPV6
-, <br />
-&#160;&#160;<a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ac4a8afa234be2060691c81928eb1b701">LAT</a> = ETH_P_LAT
-, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992a9881f82f0dd89588831f9d1682bd5492">VLAN</a> = ETH_P_8021Q
-, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992a2bad208e9a1343317d536d15106834ef">LLDP</a> = ETH_P_LLDP
-, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992a32ea4687a585ba359fefb81028f20adb">MPLS</a> = ETH_P_MPLS_UC
+&#160;&#160;<a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992aae57ccdabf12f8d8b4e7daceab17510c">sctp</a>
+, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992abdd166af3a63f7be696dd17a218a6ffb">raw</a>
+, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992a4878a0c647b31c5074ae45586fefd018">esp</a>
+, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992a3cf4046014cbdfaa7ea8e6904ab04608">ah</a>
 <br />
  }</td></tr>
 <tr class="memdesc:a8cbdda2bb8a0e190c258eb25bb445992"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket 协议枚举  <a href="#a8cbdda2bb8a0e190c258eb25bb445992">更多...</a><br /></td></tr>
-<tr class="memitem:a4c5f2953bd5b46ee48a334d5c247bc0d" id="r_a4c5f2953bd5b46ee48a334d5c247bc0d"><td class="memItemLeft"><a id="a4c5f2953bd5b46ee48a334d5c247bc0d" name="a4c5f2953bd5b46ee48a334d5c247bc0d"></a>
-using&#160;</td><td class="memItemRight"><b>native_handle_type</b></td></tr>
-<tr class="memdesc:a4c5f2953bd5b46ee48a334d5c247bc0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">平台原生句柄类型 <br /></td></tr>
-<tr class="memitem:a90d93d8cb0d95db21274a08b6d27205a" id="r_a90d93d8cb0d95db21274a08b6d27205a"><td class="memItemLeft"><a id="a90d93d8cb0d95db21274a08b6d27205a" name="a90d93d8cb0d95db21274a08b6d27205a"></a>
-using&#160;</td><td class="memItemRight"><b>family</b> = <a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_address::family</a></td></tr>
-<tr class="memdesc:a90d93d8cb0d95db21274a08b6d27205a"><td class="mdescLeft">&#160;</td><td class="mdescRight">网络地址族类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a9b8731a4cb059cf60c43ca97aa688162" id="r_a9b8731a4cb059cf60c43ca97aa688162"><td class="memItemLeft"><a id="a9b8731a4cb059cf60c43ca97aa688162" name="a9b8731a4cb059cf60c43ca97aa688162"></a>
-&#160;</td><td class="memItemRight"><b>socket_base</b> ()</td></tr>
-<tr class="memdesc:a9b8731a4cb059cf60c43ca97aa688162"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数 <br /></td></tr>
-<tr class="memitem:accb5b278a3bc2792f893357f1e7e9812" id="r_accb5b278a3bc2792f893357f1e7e9812"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#accb5b278a3bc2792f893357f1e7e9812">socket_base</a> (const <a class="el" href="#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a> fd) noexcept</td></tr>
-<tr class="memdesc:accb5b278a3bc2792f893357f1e7e9812"><td class="mdescLeft">&#160;</td><td class="mdescRight">从原生句柄构造  <br /></td></tr>
-<tr class="memitem:a08db6bdff24ac7930d2010da313fe5f8" id="r_a08db6bdff24ac7930d2010da313fe5f8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a08db6bdff24ac7930d2010da313fe5f8">socket_base</a> (socket_base &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:a08db6bdff24ac7930d2010da313fe5f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
-<tr class="memitem:a9e86d2bd403dbba7ba100a163ea130d0" id="r_a9e86d2bd403dbba7ba100a163ea130d0"><td class="memItemLeft"><a class="el" href="#a9b8731a4cb059cf60c43ca97aa688162">socket_base</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9e86d2bd403dbba7ba100a163ea130d0">operator=</a> (<a class="el" href="#a9b8731a4cb059cf60c43ca97aa688162">socket_base</a> &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:a9e86d2bd403dbba7ba100a163ea130d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
-<tr class="memitem:aef05deba68ee95bf9f5a5e3c408851a3" id="r_aef05deba68ee95bf9f5a5e3c408851a3"><td class="memItemLeft"><a id="aef05deba68ee95bf9f5a5e3c408851a3" name="aef05deba68ee95bf9f5a5e3c408851a3"></a>
-virtual&#160;</td><td class="memItemRight"><b>~socket_base</b> ()</td></tr>
-<tr class="memdesc:aef05deba68ee95bf9f5a5e3c408851a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数 <br /></td></tr>
-<tr class="memitem:a55e7e77823236aaf022990256793783d" id="r_a55e7e77823236aaf022990256793783d"><td class="memItemLeft"><a class="el" href="#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a55e7e77823236aaf022990256793783d">native_handle</a> () const noexcept</td></tr>
-<tr class="memdesc:a55e7e77823236aaf022990256793783d"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取原生句柄  <br /></td></tr>
+<tr class="memitem:a96b13619ad3567ac5d7048b9227bd298" id="r_a96b13619ad3567ac5d7048b9227bd298"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a96b13619ad3567ac5d7048b9227bd298">socket_base</a> (<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd) noexcept</td></tr>
+<tr class="memdesc:a96b13619ad3567ac5d7048b9227bd298"><td class="mdescLeft">&#160;</td><td class="mdescRight">从原生句柄构造  <br /></td></tr>
+<tr class="memitem:a4ed507bf6b8ee968c9eed440901fd9d9" id="r_a4ed507bf6b8ee968c9eed440901fd9d9"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4ed507bf6b8ee968c9eed440901fd9d9">native_handle</a> () const noexcept</td></tr>
+<tr class="memdesc:a4ed507bf6b8ee968c9eed440901fd9d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取原生句柄  <br /></td></tr>
 <tr class="memitem:a688c59e456551b33a230cb139dbd685a" id="r_a688c59e456551b33a230cb139dbd685a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a688c59e456551b33a230cb139dbd685a">is_open</a> () const noexcept</td></tr>
-<tr class="memdesc:a688c59e456551b33a230cb139dbd685a"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查socket是否已打开  <br /></td></tr>
+<tr class="memdesc:a688c59e456551b33a230cb139dbd685a"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查 socket 是否已打开  <br /></td></tr>
 <tr class="memitem:ac4c5240cbfd92f1b31e3f8dc7093987a" id="r_ac4c5240cbfd92f1b31e3f8dc7093987a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac4c5240cbfd92f1b31e3f8dc7093987a">operator bool</a> () const noexcept</td></tr>
 <tr class="memdesc:ac4c5240cbfd92f1b31e3f8dc7093987a"><td class="mdescLeft">&#160;</td><td class="mdescRight">布尔转换运算符  <br /></td></tr>
-<tr class="memitem:aa25cb567f6980041f5dc74b91913eb6d" id="r_aa25cb567f6980041f5dc74b91913eb6d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa25cb567f6980041f5dc74b91913eb6d">open</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a> f, <a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256">type</a> t=<a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256a2f05998d2a71cdc19b7109549bbe2646">type::STREAM</a>, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> p=<a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ae1f2d5134ed2543d38a0de9751cf75d9">protocol::AUTO</a>)</td></tr>
-<tr class="memdesc:aa25cb567f6980041f5dc74b91913eb6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">打开socket  <br /></td></tr>
+<tr class="memitem:a31410a8014df25c0c3d4d3a22d12eb38" id="r_a31410a8014df25c0c3d4d3a22d12eb38"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a31410a8014df25c0c3d4d3a22d12eb38">open</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a> f, <a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256">type</a> t=<a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256af7b44cfafd5c52223d5498196c8a2e7b">type::stream</a>, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> p=<a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ae271e2d9f011df547b9b98db5a3f287a">protocol::auto_</a>)</td></tr>
+<tr class="memdesc:a31410a8014df25c0c3d4d3a22d12eb38"><td class="mdescLeft">&#160;</td><td class="mdescRight">打开 socket  <br /></td></tr>
 <tr class="memitem:a8de8f78559fccaf6b9ed6da6b89f27c3" id="r_a8de8f78559fccaf6b9ed6da6b89f27c3"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a8de8f78559fccaf6b9ed6da6b89f27c3">close</a> () noexcept</td></tr>
-<tr class="memdesc:a8de8f78559fccaf6b9ed6da6b89f27c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭socket  <br /></td></tr>
-<tr class="memitem:a6b1c0921703871f28d6903be8f02690e" id="r_a6b1c0921703871f28d6903be8f02690e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6b1c0921703871f28d6903be8f02690e">try_open</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a> f, <a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256">type</a> t=<a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256a2f05998d2a71cdc19b7109549bbe2646">type::STREAM</a>, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> p=<a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ae1f2d5134ed2543d38a0de9751cf75d9">protocol::AUTO</a>) noexcept</td></tr>
-<tr class="memdesc:a6b1c0921703871f28d6903be8f02690e"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试打开socket  <br /></td></tr>
+<tr class="memdesc:a8de8f78559fccaf6b9ed6da6b89f27c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭 socket  <br /></td></tr>
+<tr class="memitem:a97f81e976fc2c7ee3022d05b48924a12" id="r_a97f81e976fc2c7ee3022d05b48924a12"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a97f81e976fc2c7ee3022d05b48924a12">try_open</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a> f, <a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256">type</a> t=<a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256af7b44cfafd5c52223d5498196c8a2e7b">type::stream</a>, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> p=<a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ae271e2d9f011df547b9b98db5a3f287a">protocol::auto_</a>) noexcept</td></tr>
+<tr class="memdesc:a97f81e976fc2c7ee3022d05b48924a12"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试打开 socket  <br /></td></tr>
 <tr class="memitem:acf76f07c4bb9652e701eb39247850f76" id="r_acf76f07c4bb9652e701eb39247850f76"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#acf76f07c4bb9652e701eb39247850f76">is_nonblocking</a> () const noexcept</td></tr>
 <tr class="memdesc:acf76f07c4bb9652e701eb39247850f76"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询是否为非阻塞模式  <br /></td></tr>
 <tr class="memitem:a9b75e2f51a01febdd29f2fd6941fd2ab" id="r_a9b75e2f51a01febdd29f2fd6941fd2ab"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9b75e2f51a01febdd29f2fd6941fd2ab">set_nonblocking</a> (bool enable) noexcept</td></tr>
@@ -184,10 +186,10 @@ virtual&#160;</td><td class="memItemRight"><b>~socket_base</b> ()</td></tr>
 <tr class="memdesc:a852458c313e65acc1e74bc16130e0502"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭接收方向  <br /></td></tr>
 <tr class="memitem:a53d78f352e1c34a1d54f475d6eaf7922" id="r_a53d78f352e1c34a1d54f475d6eaf7922"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a53d78f352e1c34a1d54f475d6eaf7922">shutdown_both</a> () noexcept</td></tr>
 <tr class="memdesc:a53d78f352e1c34a1d54f475d6eaf7922"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭双向通信  <br /></td></tr>
-<tr class="memitem:aebf9cdaaa399bcbdff7e7a47345d039a" id="r_aebf9cdaaa399bcbdff7e7a47345d039a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aebf9cdaaa399bcbdff7e7a47345d039a">set_option</a> (int level, int optname, const void *value, ::socklen_t len) noexcept</td></tr>
-<tr class="memdesc:aebf9cdaaa399bcbdff7e7a47345d039a"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置socket选项  <br /></td></tr>
-<tr class="memitem:a17ec17b8a17e3bee456b0048596320a8" id="r_a17ec17b8a17e3bee456b0048596320a8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a17ec17b8a17e3bee456b0048596320a8">get_option</a> (int level, int optname, void *optval, ::socklen_t *optlen) const noexcept</td></tr>
-<tr class="memdesc:a17ec17b8a17e3bee456b0048596320a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取socket选项  <br /></td></tr>
+<tr class="memitem:a84923cbb37709d8b0c1fc4aa86e3cc93" id="r_a84923cbb37709d8b0c1fc4aa86e3cc93"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a84923cbb37709d8b0c1fc4aa86e3cc93">set_option</a> (level<a class="el" href="#aec889920df86e2f5d303ba0dadc0f6f9">level</a> level<a class="el" href="#aec889920df86e2f5d303ba0dadc0f6f9">level</a>, int optname, const void *value, ::socklen_t len) noexcept</td></tr>
+<tr class="memdesc:a84923cbb37709d8b0c1fc4aa86e3cc93"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置socket选项  <br /></td></tr>
+<tr class="memitem:a132e95790a93dcbe26bf152bc36dfa50" id="r_a132e95790a93dcbe26bf152bc36dfa50"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a132e95790a93dcbe26bf152bc36dfa50">get_option</a> (level<a class="el" href="#aec889920df86e2f5d303ba0dadc0f6f9">level</a> level<a class="el" href="#aec889920df86e2f5d303ba0dadc0f6f9">level</a>, int optname, void *optval, ::socklen_t *optlen) const noexcept</td></tr>
+<tr class="memdesc:a132e95790a93dcbe26bf152bc36dfa50"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取socket选项  <br /></td></tr>
 <tr class="memitem:a3fe176f51955f4696822063fb30d726a" id="r_a3fe176f51955f4696822063fb30d726a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3fe176f51955f4696822063fb30d726a">get_reuse_address</a> () const noexcept</td></tr>
 <tr class="memdesc:a3fe176f51955f4696822063fb30d726a"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询地址重用  <br /></td></tr>
 <tr class="memitem:af311eb5e4b8693da9b1d1e16d0b10d13" id="r_af311eb5e4b8693da9b1d1e16d0b10d13"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af311eb5e4b8693da9b1d1e16d0b10d13">set_reuse_address</a> (bool enable=true) noexcept</td></tr>
@@ -197,20 +199,20 @@ virtual&#160;</td><td class="memItemRight"><b>~socket_base</b> ()</td></tr>
 <tr class="memitem:ad2cd6c991e1b7689ecffadc57ec44df5" id="r_ad2cd6c991e1b7689ecffadc57ec44df5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad2cd6c991e1b7689ecffadc57ec44df5">set_reuse_port</a> (bool enable=true) noexcept</td></tr>
 <tr class="memdesc:ad2cd6c991e1b7689ecffadc57ec44df5"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置端口重用  <br /></td></tr>
 <tr class="memitem:af49df530dda2a79b2c71300f8288bba7" id="r_af49df530dda2a79b2c71300f8288bba7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af49df530dda2a79b2c71300f8288bba7">get_keep_alive</a> () const noexcept</td></tr>
-<tr class="memdesc:af49df530dda2a79b2c71300f8288bba7"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询TCP KeepAlive  <br /></td></tr>
+<tr class="memdesc:af49df530dda2a79b2c71300f8288bba7"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询 TCP KeepAlive  <br /></td></tr>
 <tr class="memitem:ab55494ddb7435ace44483bf2a13d1b19" id="r_ab55494ddb7435ace44483bf2a13d1b19"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab55494ddb7435ace44483bf2a13d1b19">set_keep_alive</a> (bool enable=true) noexcept</td></tr>
-<tr class="memdesc:ab55494ddb7435ace44483bf2a13d1b19"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置TCP KeepAlive  <br /></td></tr>
+<tr class="memdesc:ab55494ddb7435ace44483bf2a13d1b19"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 TCP KeepAlive  <br /></td></tr>
 <tr class="memitem:a21579daf2fbc2531ab85713ed529e487" id="r_a21579daf2fbc2531ab85713ed529e487"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a21579daf2fbc2531ab85713ed529e487">get_tcp_nodelay</a> () const noexcept</td></tr>
-<tr class="memdesc:a21579daf2fbc2531ab85713ed529e487"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询Nagle算法  <br /></td></tr>
+<tr class="memdesc:a21579daf2fbc2531ab85713ed529e487"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询 Nagle 算法  <br /></td></tr>
 <tr class="memitem:a82ea11bfa98bbbd2ad2d9feeffd44782" id="r_a82ea11bfa98bbbd2ad2d9feeffd44782"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a82ea11bfa98bbbd2ad2d9feeffd44782">set_tcp_nodelay</a> (bool enable=true) noexcept</td></tr>
-<tr class="memdesc:a82ea11bfa98bbbd2ad2d9feeffd44782"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置禁用Nagle算法  <br /></td></tr>
+<tr class="memdesc:a82ea11bfa98bbbd2ad2d9feeffd44782"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置禁用 Nagle 算法  <br /></td></tr>
 <tr class="memitem:a520522c4fdfcdc32ab604032228b959f" id="r_a520522c4fdfcdc32ab604032228b959f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a520522c4fdfcdc32ab604032228b959f">get_receive_buffer_size</a> () const noexcept</td></tr>
 <tr class="memdesc:a520522c4fdfcdc32ab604032228b959f"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询接收缓冲区大小  <br /></td></tr>
-<tr class="memitem:a2b3e9bc783b3e3469bb213604220deed" id="r_a2b3e9bc783b3e3469bb213604220deed"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2b3e9bc783b3e3469bb213604220deed">set_receive_buffer_size</a> (int <a class="el" href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">size</a>) noexcept</td></tr>
+<tr class="memitem:a2b3e9bc783b3e3469bb213604220deed" id="r_a2b3e9bc783b3e3469bb213604220deed"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2b3e9bc783b3e3469bb213604220deed">set_receive_buffer_size</a> (int size) noexcept</td></tr>
 <tr class="memdesc:a2b3e9bc783b3e3469bb213604220deed"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置接收缓冲区大小  <br /></td></tr>
 <tr class="memitem:a91af69f055fd07c06ce5e03f7714dfcc" id="r_a91af69f055fd07c06ce5e03f7714dfcc"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a91af69f055fd07c06ce5e03f7714dfcc">get_send_buffer_size</a> () const noexcept</td></tr>
 <tr class="memdesc:a91af69f055fd07c06ce5e03f7714dfcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询发送缓冲区大小  <br /></td></tr>
-<tr class="memitem:a5b90babf7b270d141fdeeab138550374" id="r_a5b90babf7b270d141fdeeab138550374"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5b90babf7b270d141fdeeab138550374">set_send_buffer_size</a> (int <a class="el" href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">size</a>) noexcept</td></tr>
+<tr class="memitem:a5b90babf7b270d141fdeeab138550374" id="r_a5b90babf7b270d141fdeeab138550374"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5b90babf7b270d141fdeeab138550374">set_send_buffer_size</a> (int size) noexcept</td></tr>
 <tr class="memdesc:a5b90babf7b270d141fdeeab138550374"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置发送缓冲区大小  <br /></td></tr>
 <tr class="memitem:a67995540ea809991a0b57c04be823fc6" id="r_a67995540ea809991a0b57c04be823fc6"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a67995540ea809991a0b57c04be823fc6">get_send_timeout</a> () const noexcept</td></tr>
 <tr class="memdesc:a67995540ea809991a0b57c04be823fc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取发送超时时间  <br /></td></tr>
@@ -225,41 +227,51 @@ virtual&#160;</td><td class="memItemRight"><b>~socket_base</b> ()</td></tr>
 <tr class="memitem:ae1a4b45ff284ba83fac92aa5dc4a9adb" id="r_ae1a4b45ff284ba83fac92aa5dc4a9adb"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae1a4b45ff284ba83fac92aa5dc4a9adb">remote_endpoint</a> () const</td></tr>
 <tr class="memdesc:ae1a4b45ff284ba83fac92aa5dc4a9adb"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取远程端点地址  <br /></td></tr>
 <tr class="memitem:ae7a4566c2df82eb0ba3fff8b5fc7df46" id="r_ae7a4566c2df82eb0ba3fff8b5fc7df46"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae7a4566c2df82eb0ba3fff8b5fc7df46">bind</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;endpoint)</td></tr>
-<tr class="memdesc:ae7a4566c2df82eb0ba3fff8b5fc7df46"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定socket到本地地址  <br /></td></tr>
+<tr class="memdesc:ae7a4566c2df82eb0ba3fff8b5fc7df46"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定 socket 到本地地址  <br /></td></tr>
 <tr class="memitem:aada611fdaa46fb9f055ef566be7fbd05" id="r_aada611fdaa46fb9f055ef566be7fbd05"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aada611fdaa46fb9f055ef566be7fbd05">listen</a> (int backlog)</td></tr>
-<tr class="memdesc:aada611fdaa46fb9f055ef566be7fbd05"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始监听连接（TCP）  <br /></td></tr>
-<tr class="memitem:a32f1e147a349925c32839fa1ce3b8fdc" id="r_a32f1e147a349925c32839fa1ce3b8fdc"><td class="memItemLeft"><a class="el" href="#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a32f1e147a349925c32839fa1ce3b8fdc">release</a> () noexcept</td></tr>
-<tr class="memdesc:a32f1e147a349925c32839fa1ce3b8fdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放socket所有权  <br /></td></tr>
+<tr class="memdesc:aada611fdaa46fb9f055ef566be7fbd05"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始监听连接  <br /></td></tr>
+<tr class="memitem:ad2ed90398249a4c85783df561aa53e83" id="r_ad2ed90398249a4c85783df561aa53e83"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad2ed90398249a4c85783df561aa53e83">release</a> () noexcept</td></tr>
+<tr class="memdesc:ad2ed90398249a4c85783df561aa53e83"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放 socket 所有权  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a93213518244a4ced639f11db2b16a5d6" id="r_a93213518244a4ced639f11db2b16a5d6"><td class="memItemLeft">static <a class="el" href="#a4b09afc94111cd02a8979962e3ceec0f">state</a>&#160;</td><td class="memItemRight"><a class="el" href="#a93213518244a4ced639f11db2b16a5d6">to_state</a> (<a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> raw, bool udp=false) noexcept</td></tr>
+<tr class="memdesc:a93213518244a4ced639f11db2b16a5d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">将平台相关的原始状态码归一化为统一枚举  <br /></td></tr>
+<tr class="memitem:a60e36639f89ee4aef7c9c0b4146052cd" id="r_a60e36639f89ee4aef7c9c0b4146052cd"><td class="memItemLeft">static <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a60e36639f89ee4aef7c9c0b4146052cd">state_name</a> (<a class="el" href="#a4b09afc94111cd02a8979962e3ceec0f">state</a> st) noexcept</td></tr>
+<tr class="memdesc:a60e36639f89ee4aef7c9c0b4146052cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">将统一状态枚举转换为名称字符串  <br /></td></tr>
+<tr class="memitem:a9ecd15aca397ace821e12abd6e951a1a" id="r_a9ecd15aca397ace821e12abd6e951a1a"><td class="memItemLeft">static <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9ecd15aca397ace821e12abd6e951a1a">state_name</a> (<a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> raw, bool udp) noexcept</td></tr>
+<tr class="memdesc:a9ecd15aca397ace821e12abd6e951a1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">将平台原始状态码直接转换为名称  <br /></td></tr>
+<tr class="memitem:a3451466fa1a95f6fbda4cd39b2f8cdf5" id="r_a3451466fa1a95f6fbda4cd39b2f8cdf5"><td class="memItemLeft">static <a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1socket__base_1_1diag__entry.html">diag_entry</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3451466fa1a95f6fbda4cd39b2f8cdf5">enumerate_sockets</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a> family, <a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> proto)</td></tr>
+<tr class="memdesc:a3451466fa1a95f6fbda4cd39b2f8cdf5"><td class="mdescLeft">&#160;</td><td class="mdescRight">枚举指定地址族与协议的套接字表  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 静态 Public 属性</h2></td></tr>
-<tr class="memitem:af49691de702dac3413c30d84bb64f734" id="r_af49691de702dac3413c30d84bb64f734"><td class="memItemLeft">static constexpr <a class="el" href="#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#af49691de702dac3413c30d84bb64f734">invalid_handle</a></td></tr>
-<tr class="memdesc:af49691de702dac3413c30d84bb64f734"><td class="mdescLeft">&#160;</td><td class="mdescRight">无效句柄常量  <br /></td></tr>
+<tr class="memitem:aac239511f1efda7c70753fa254b391ea" id="r_aac239511f1efda7c70753fa254b391ea"><td class="memItemLeft"><a id="aac239511f1efda7c70753fa254b391ea" name="aac239511f1efda7c70753fa254b391ea"></a>
+static constexpr int&#160;</td><td class="memItemRight"><b>max_backlog</b></td></tr>
+<tr class="memdesc:aac239511f1efda7c70753fa254b391ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大连接队列数常量 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected 属性</h2></td></tr>
-<tr class="memitem:a0d91356affbee30bd1e6f7cc483e508d" id="r_a0d91356affbee30bd1e6f7cc483e508d"><td class="memItemLeft"><a id="a0d91356affbee30bd1e6f7cc483e508d" name="a0d91356affbee30bd1e6f7cc483e508d"></a>
-<a class="el" href="#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a>&#160;</td><td class="memItemRight"><b>fd_</b> = <a class="el" href="#af49691de702dac3413c30d84bb64f734">invalid_handle</a></td></tr>
-<tr class="memdesc:a0d91356affbee30bd1e6f7cc483e508d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Socket句柄 <br /></td></tr>
+<tr class="memitem:a03cd7eb62ba553b016a8742768b75050" id="r_a03cd7eb62ba553b016a8742768b75050"><td class="memItemLeft"><a id="a03cd7eb62ba553b016a8742768b75050" name="a03cd7eb62ba553b016a8742768b75050"></a>
+<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a>&#160;</td><td class="memItemRight"><b>fd_</b></td></tr>
+<tr class="memdesc:a03cd7eb62ba553b016a8742768b75050"><td class="mdescLeft">&#160;</td><td class="mdescRight">Socket 句柄 <br /></td></tr>
 <tr class="memitem:ad636c7b9448f24dcea9ae92e3b27c263" id="r_ad636c7b9448f24dcea9ae92e3b27c263"><td class="memItemLeft"><a id="ad636c7b9448f24dcea9ae92e3b27c263" name="ad636c7b9448f24dcea9ae92e3b27c263"></a>
-bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
+bool&#160;</td><td class="memItemRight"><b>nonblocking_</b></td></tr>
 <tr class="memdesc:ad636c7b9448f24dcea9ae92e3b27c263"><td class="mdescLeft">&#160;</td><td class="mdescRight">非阻塞模式状态跟踪 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>Socket基础类 </p>
-<p>提供跨平台的socket基础操作，是所有socket类的基类。 支持移动语义，不支持拷贝。</p>
+<div class="textblock"><p>Socket 基础类 </p>
 <p>主要功能：</p><ul>
-<li>Socket创建和关闭</li>
+<li>Socket 创建和关闭</li>
 <li>阻塞/非阻塞模式设置</li>
-<li>Socket选项配置（地址重用、端口重用、TCP_NODELAY、KeepAlive等）</li>
+<li>地址重用、端口重用、TCP_NODELAY、KeepAlive</li>
 <li>收发缓冲区大小设置</li>
 <li>超时设置</li>
 <li>本地/远程端点查询</li>
-<li>绑定和监听</li>
-<li>移动语义支持 </li>
+<li>绑定和监听 </li>
 </ul>
 
-<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00081">81</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00082">82</a> 行定义.</p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">成员枚举类型说明</h2>
 <a id="a8cbdda2bb8a0e190c258eb25bb445992" name="a8cbdda2bb8a0e190c258eb25bb445992"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8cbdda2bb8a0e190c258eb25bb445992">&#9670;&#160;</a></span>protocol</h2>
@@ -282,43 +294,68 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </div><div class="memdoc">
 
 <p>socket 协议枚举 </p>
-<p>封装了底层协议标识常量，用于指定套接字使用的网络协议类型。 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992ae1f2d5134ed2543d38a0de9751cf75d9" name="a8cbdda2bb8a0e190c258eb25bb445992ae1f2d5134ed2543d38a0de9751cf75d9"></a>AUTO&#160;</td><td class="fielddoc"><p>自动选择协议 </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992ae271e2d9f011df547b9b98db5a3f287a" name="a8cbdda2bb8a0e190c258eb25bb445992ae271e2d9f011df547b9b98db5a3f287a"></a>auto_&#160;</td><td class="fielddoc"><p>自动选择协议 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992a7d6fe0dd606232f7155fdeae2ea620a9" name="a8cbdda2bb8a0e190c258eb25bb445992a7d6fe0dd606232f7155fdeae2ea620a9"></a>ICMP&#160;</td><td class="fielddoc"><p>Internet 控制报文协议 </p>
+<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992a1249ce19ef6180e143506b5287be8a7a" name="a8cbdda2bb8a0e190c258eb25bb445992a1249ce19ef6180e143506b5287be8a7a"></a>icmp&#160;</td><td class="fielddoc"><p>Internet 控制报文协议 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992ab136ef5f6a01d816991fe3cf7a6ac763" name="a8cbdda2bb8a0e190c258eb25bb445992ab136ef5f6a01d816991fe3cf7a6ac763"></a>TCP&#160;</td><td class="fielddoc"><p>传输控制协议 </p>
+<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992ae20bb202b1d5537b1415e3263a37ed78" name="a8cbdda2bb8a0e190c258eb25bb445992ae20bb202b1d5537b1415e3263a37ed78"></a>tcp&#160;</td><td class="fielddoc"><p>传输控制协议 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992af5ef036b4d8b630721e51fe23489fbc9" name="a8cbdda2bb8a0e190c258eb25bb445992af5ef036b4d8b630721e51fe23489fbc9"></a>UDP&#160;</td><td class="fielddoc"><p>用户数据报协议 </p>
+<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992a84864c1fe095359bc9c5ac068e24e781" name="a8cbdda2bb8a0e190c258eb25bb445992a84864c1fe095359bc9c5ac068e24e781"></a>udp&#160;</td><td class="fielddoc"><p>用户数据报协议 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992a74096394e1dbe6f5b2ac4d54d4e88c97" name="a8cbdda2bb8a0e190c258eb25bb445992a74096394e1dbe6f5b2ac4d54d4e88c97"></a>SCTP&#160;</td><td class="fielddoc"><p>流控制传输协议 </p>
+<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992aae57ccdabf12f8d8b4e7daceab17510c" name="a8cbdda2bb8a0e190c258eb25bb445992aae57ccdabf12f8d8b4e7daceab17510c"></a>sctp&#160;</td><td class="fielddoc"><p>流控制传输协议 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992a633d6abff0a3fc22404347728d195059" name="a8cbdda2bb8a0e190c258eb25bb445992a633d6abff0a3fc22404347728d195059"></a>RAW&#160;</td><td class="fielddoc"><p>原始 IP 数据包 </p>
+<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992abdd166af3a63f7be696dd17a218a6ffb" name="a8cbdda2bb8a0e190c258eb25bb445992abdd166af3a63f7be696dd17a218a6ffb"></a>raw&#160;</td><td class="fielddoc"><p>原始 IP 数据包 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992a3e30ce90c5b1d89ae09b7d4c73d8e172" name="a8cbdda2bb8a0e190c258eb25bb445992a3e30ce90c5b1d89ae09b7d4c73d8e172"></a>ESP&#160;</td><td class="fielddoc"><p>IPsec 封装安全载荷 </p>
+<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992a4878a0c647b31c5074ae45586fefd018" name="a8cbdda2bb8a0e190c258eb25bb445992a4878a0c647b31c5074ae45586fefd018"></a>esp&#160;</td><td class="fielddoc"><p>IPsec 封装安全载荷 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992ae99c19dec2b574bc5d4990504f6cf550" name="a8cbdda2bb8a0e190c258eb25bb445992ae99c19dec2b574bc5d4990504f6cf550"></a>AH&#160;</td><td class="fielddoc"><p>IPsec 认证头 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992abf522445105e2f387f205558aadad537" name="a8cbdda2bb8a0e190c258eb25bb445992abf522445105e2f387f205558aadad537"></a>DCCP&#160;</td><td class="fielddoc"><p>数据报拥塞控制协议 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992aa12a3079e14ced46e69ba52b8a90b21a" name="a8cbdda2bb8a0e190c258eb25bb445992aa12a3079e14ced46e69ba52b8a90b21a"></a>IP&#160;</td><td class="fielddoc"><p>IPv4 以太网帧类型 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992ae18712a7bcb07021704b7d53577c8501" name="a8cbdda2bb8a0e190c258eb25bb445992ae18712a7bcb07021704b7d53577c8501"></a>ARP&#160;</td><td class="fielddoc"><p>地址解析协议帧类型 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992a3fbcd320695e3a01273994471d09cc36" name="a8cbdda2bb8a0e190c258eb25bb445992a3fbcd320695e3a01273994471d09cc36"></a>IPV6&#160;</td><td class="fielddoc"><p>IPv6 以太网帧类型 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992ac4a8afa234be2060691c81928eb1b701" name="a8cbdda2bb8a0e190c258eb25bb445992ac4a8afa234be2060691c81928eb1b701"></a>LAT&#160;</td><td class="fielddoc"><p>局域传输协议 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992a9881f82f0dd89588831f9d1682bd5492" name="a8cbdda2bb8a0e190c258eb25bb445992a9881f82f0dd89588831f9d1682bd5492"></a>VLAN&#160;</td><td class="fielddoc"><p>IEEE 802.1Q VLAN 标签帧 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992a2bad208e9a1343317d536d15106834ef" name="a8cbdda2bb8a0e190c258eb25bb445992a2bad208e9a1343317d536d15106834ef"></a>LLDP&#160;</td><td class="fielddoc"><p>链路层发现协议 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992a32ea4687a585ba359fefb81028f20adb" name="a8cbdda2bb8a0e190c258eb25bb445992a32ea4687a585ba359fefb81028f20adb"></a>MPLS&#160;</td><td class="fielddoc"><p>多协议标签交换单播 </p>
+<tr><td class="fieldname"><a id="a8cbdda2bb8a0e190c258eb25bb445992a3cf4046014cbdfaa7ea8e6904ab04608" name="a8cbdda2bb8a0e190c258eb25bb445992a3cf4046014cbdfaa7ea8e6904ab04608"></a>ah&#160;</td><td class="fielddoc"><p>IPsec 认证头 </p>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00123">123</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00132">132</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a4b09afc94111cd02a8979962e3ceec0f" name="a4b09afc94111cd02a8979962e3ceec0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b09afc94111cd02a8979962e3ceec0f">&#9670;&#160;</a></span>state</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a4b09afc94111cd02a8979962e3ceec0f">neforce::socket_base::state</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>套接字状态 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a4b09afc94111cd02a8979962e3ceec0faa533b26cba9a7c8d891c962473f49ec0" name="a4b09afc94111cd02a8979962e3ceec0faa533b26cba9a7c8d891c962473f49ec0"></a>established&#160;</td><td class="fielddoc"><p>连接已建立 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a4b09afc94111cd02a8979962e3ceec0faeb0c7dfccb40b1a832c35030f80cb6de" name="a4b09afc94111cd02a8979962e3ceec0faeb0c7dfccb40b1a832c35030f80cb6de"></a>syn_sent&#160;</td><td class="fielddoc"><p>已发送 SYN </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a4b09afc94111cd02a8979962e3ceec0fa995ee282289d64446175a0f9783c081a" name="a4b09afc94111cd02a8979962e3ceec0fa995ee282289d64446175a0f9783c081a"></a>syn_recv&#160;</td><td class="fielddoc"><p>已收到 SYN </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a4b09afc94111cd02a8979962e3ceec0fa349e686330723975502e9ef4f939a5ac" name="a4b09afc94111cd02a8979962e3ceec0fa349e686330723975502e9ef4f939a5ac"></a>closed&#160;</td><td class="fielddoc"><p>连接关闭 / (Linux CLOSE) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a4b09afc94111cd02a8979962e3ceec0facd26e8948fa70856f5ac54f5684cf33f" name="a4b09afc94111cd02a8979962e3ceec0facd26e8948fa70856f5ac54f5684cf33f"></a>new_syn_recv&#160;</td><td class="fielddoc"><p>(Linux) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a4b09afc94111cd02a8979962e3ceec0fa3fc13f7df0706a3c5d096838f3b216b0" name="a4b09afc94111cd02a8979962e3ceec0fa3fc13f7df0706a3c5d096838f3b216b0"></a>delete_tcb&#160;</td><td class="fielddoc"><p>(Windows) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a4b09afc94111cd02a8979962e3ceec0fa65a7cabf1f7d830f5ffca28ad80cfa45" name="a4b09afc94111cd02a8979962e3ceec0fa65a7cabf1f7d830f5ffca28ad80cfa45"></a>unconnected&#160;</td><td class="fielddoc"><p>UDP 未连接状态 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00087">87</a> 行定义.</p>
 
 </div>
 </div>
@@ -344,31 +381,25 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 
 <p>socket 类型枚举 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a322e65239feb4f0d2fa3bf3763f31256a2f05998d2a71cdc19b7109549bbe2646" name="a322e65239feb4f0d2fa3bf3763f31256a2f05998d2a71cdc19b7109549bbe2646"></a>STREAM&#160;</td><td class="fielddoc"><p>流式套接字（TCP） </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a322e65239feb4f0d2fa3bf3763f31256af7b44cfafd5c52223d5498196c8a2e7b" name="a322e65239feb4f0d2fa3bf3763f31256af7b44cfafd5c52223d5498196c8a2e7b"></a>stream&#160;</td><td class="fielddoc"><p>流式套接字 TCP </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a322e65239feb4f0d2fa3bf3763f31256a6a8389c72b69aa95f82e3ba835c8e207" name="a322e65239feb4f0d2fa3bf3763f31256a6a8389c72b69aa95f82e3ba835c8e207"></a>DGRAM&#160;</td><td class="fielddoc"><p>数据报套接字（UDP） </p>
+<tr><td class="fieldname"><a id="a322e65239feb4f0d2fa3bf3763f31256afbf7c787e5a1bb8634a7639a596aa786" name="a322e65239feb4f0d2fa3bf3763f31256afbf7c787e5a1bb8634a7639a596aa786"></a>dgram&#160;</td><td class="fielddoc"><p>数据报套接字 UDP </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a322e65239feb4f0d2fa3bf3763f31256a633d6abff0a3fc22404347728d195059" name="a322e65239feb4f0d2fa3bf3763f31256a633d6abff0a3fc22404347728d195059"></a>RAW&#160;</td><td class="fielddoc"><p>原始套接字 </p>
+<tr><td class="fieldname"><a id="a322e65239feb4f0d2fa3bf3763f31256abdd166af3a63f7be696dd17a218a6ffb" name="a322e65239feb4f0d2fa3bf3763f31256abdd166af3a63f7be696dd17a218a6ffb"></a>raw&#160;</td><td class="fielddoc"><p>原始套接字 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a322e65239feb4f0d2fa3bf3763f31256a006795aeeab570e4ca336932c33932f2" name="a322e65239feb4f0d2fa3bf3763f31256a006795aeeab570e4ca336932c33932f2"></a>RDM&#160;</td><td class="fielddoc"><p>可靠数据报套接字 </p>
+<tr><td class="fieldname"><a id="a322e65239feb4f0d2fa3bf3763f31256a4625809eb2690f70abd21c4a9aa6b2c7" name="a322e65239feb4f0d2fa3bf3763f31256a4625809eb2690f70abd21c4a9aa6b2c7"></a>rdm&#160;</td><td class="fielddoc"><p>可靠数据报套接字 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a322e65239feb4f0d2fa3bf3763f31256ab2b74031ec7ab401a06dc71d87906ed2" name="a322e65239feb4f0d2fa3bf3763f31256ab2b74031ec7ab401a06dc71d87906ed2"></a>SEQPACKET&#160;</td><td class="fielddoc"><p>有序分组套接字（SCTP） </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a322e65239feb4f0d2fa3bf3763f31256a009eaa7119fb4c83c5e487874d7e2218" name="a322e65239feb4f0d2fa3bf3763f31256a009eaa7119fb4c83c5e487874d7e2218"></a>CLOEXEC&#160;</td><td class="fielddoc"><p>执行时关闭标志 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a322e65239feb4f0d2fa3bf3763f31256aafc3203b70037086fb9aa7f2ced7a9f0" name="a322e65239feb4f0d2fa3bf3763f31256aafc3203b70037086fb9aa7f2ced7a9f0"></a>NONBLOCK&#160;</td><td class="fielddoc"><p>非阻塞标志 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a322e65239feb4f0d2fa3bf3763f31256abf522445105e2f387f205558aadad537" name="a322e65239feb4f0d2fa3bf3763f31256abf522445105e2f387f205558aadad537"></a>DCCP&#160;</td><td class="fielddoc"><p>数据报拥塞控制协议（DCCP） </p>
+<tr><td class="fieldname"><a id="a322e65239feb4f0d2fa3bf3763f31256abce1aac2877561e29912f89b78354ae3" name="a322e65239feb4f0d2fa3bf3763f31256abce1aac2877561e29912f89b78354ae3"></a>seqpacket&#160;</td><td class="fielddoc"><p>有序分组套接字 SCTP </p>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00105">105</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00113">113</a> 行定义.</p>
 
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
-<a id="accb5b278a3bc2792f893357f1e7e9812" name="accb5b278a3bc2792f893357f1e7e9812"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#accb5b278a3bc2792f893357f1e7e9812">&#9670;&#160;</a></span>socket_base() <span class="overload">[1/2]</span></h2>
+<a id="a96b13619ad3567ac5d7048b9227bd298" name="a96b13619ad3567ac5d7048b9227bd298"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96b13619ad3567ac5d7048b9227bd298">&#9670;&#160;</a></span>socket_base()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -379,13 +410,13 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
         <tr>
           <td class="memname">neforce::socket_base::socket_base </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a></td>          <td class="paramname"><span class="paramname"><em>fd</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a></td>          <td class="paramname"><span class="paramname"><em>fd</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -393,51 +424,10 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 <p>从原生句柄构造 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fd</td><td>原生socket句柄 </td></tr>
+    <tr><td class="paramname">fd</td><td>原生 socket 句柄 </td></tr>
   </table>
   </dd>
 </dl>
-
-<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00159">159</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="socket__base_8hpp_source.html#l00146">fd_</a>.</p>
-
-</div>
-</div>
-<a id="a08db6bdff24ac7930d2010da313fe5f8" name="a08db6bdff24ac7930d2010da313fe5f8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a08db6bdff24ac7930d2010da313fe5f8">&#9670;&#160;</a></span>socket_base() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">neforce::socket_base::socket_base </td>
-          <td>(</td>
-          <td class="paramtype">socket_base &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>移动构造函数 </p>
-<dl class="params"><dt>参数</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">other</td><td>源对象 </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00169">169</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="socket__base_8hpp_source.html#l00146">fd_</a>, <a class="el" href="socket__base_8hpp_source.html#l00093">invalid_handle</a>, <a class="el" href="socket__base_8hpp_source.html#l00147">nonblocking_</a> , 以及 <a class="el" href="#a9b8731a4cb059cf60c43ca97aa688162">socket_base()</a>.</p>
 
 </div>
 </div>
@@ -457,17 +447,17 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>绑定socket到本地地址 </p>
+<p>绑定 socket 到本地地址 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">endpoint</td><td>要绑定的IP地址和端口 </td></tr>
+    <tr><td class="paramname">endpoint</td><td>要绑定的 IP 地址和端口 </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket操作异常类">socket_exception</a></td><td>绑定失败时抛出 </td></tr>
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>socket未打开或端点无效时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>绑定失败时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>socket 未打开或端点无效时抛出 </td></tr>
   </table>
   </dd>
 </dl>
@@ -501,12 +491,57 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>关闭socket </p>
-<dl class="section return"><dt>返回</dt><dd>关闭成功返回true </dd></dl>
+<p>关闭 socket </p>
+<dl class="section return"><dt>返回</dt><dd>关闭成功返回 true </dd></dl>
 
 <p>被 <a class="el" href="classneforce_1_1ip__socket.html#ac28c4d988187869d423dd9c881b6c1ad">neforce::ip_socket</a> , 以及 <a class="el" href="classneforce_1_1ssl__socket.html#a0fc857de4ea2f2c4c36f3f78f8e3c4c0">neforce::ssl_socket</a> 重载.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="ip__socket_8hpp_source.html#l00137">neforce::ip_socket::close()</a> , 以及 <a class="el" href="socket__base_8hpp_source.html#l00183">~socket_base()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a8de8f78559fccaf6b9ed6da6b89f27c3">close()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a8de8f78559fccaf6b9ed6da6b89f27c3">close()</a>.</p>
+
+</div>
+</div>
+<a id="a3451466fa1a95f6fbda4cd39b2f8cdf5" name="a3451466fa1a95f6fbda4cd39b2f8cdf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3451466fa1a95f6fbda4cd39b2f8cdf5">&#9670;&#160;</a></span>enumerate_sockets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1socket__base_1_1diag__entry.html">diag_entry</a> &gt; &gt; neforce::socket_base::enumerate_sockets </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a></td>          <td class="paramname"><span class="paramname"><em>family</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a></td>          <td class="paramname"><span class="paramname"><em>proto</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>枚举指定地址族与协议的套接字表 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">family</td><td>地址族 </td></tr>
+    <tr><td class="paramname">proto</td><td>协议 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回条目列表，平台不支持或系统调用失败返回 none </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a3451466fa1a95f6fbda4cd39b2f8cdf5">enumerate_sockets()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a3451466fa1a95f6fbda4cd39b2f8cdf5">enumerate_sockets()</a>.</p>
 
 </div>
 </div>
@@ -533,8 +568,8 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>查询TCP KeepAlive </p>
-<dl class="section return"><dt>返回</dt><dd>已启用返回true，失败返回false </dd></dl>
+<p>查询 TCP KeepAlive </p>
+<dl class="section return"><dt>返回</dt><dd>已启用返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#af49df530dda2a79b2c71300f8288bba7">get_keep_alive()</a>.</p>
 
@@ -542,8 +577,8 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 
 </div>
 </div>
-<a id="a17ec17b8a17e3bee456b0048596320a8" name="a17ec17b8a17e3bee456b0048596320a8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a17ec17b8a17e3bee456b0048596320a8">&#9670;&#160;</a></span>get_option()</h2>
+<a id="a132e95790a93dcbe26bf152bc36dfa50" name="a132e95790a93dcbe26bf152bc36dfa50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a132e95790a93dcbe26bf152bc36dfa50">&#9670;&#160;</a></span>get_option()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -554,7 +589,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
         <tr>
           <td class="memname">bool neforce::socket_base::get_option </td>
           <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>level</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#aec889920df86e2f5d303ba0dadc0f6f9">level</a></td>          <td class="paramname"><span class="paramname"><em>level</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -589,11 +624,11 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>获取成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>获取成功返回 true </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="#a17ec17b8a17e3bee456b0048596320a8">get_option()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a132e95790a93dcbe26bf152bc36dfa50">get_option()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#a17ec17b8a17e3bee456b0048596320a8">get_option()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a132e95790a93dcbe26bf152bc36dfa50">get_option()</a>.</p>
 
 </div>
 </div>
@@ -621,7 +656,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </div><div class="memdoc">
 
 <p>查询接收缓冲区大小 </p>
-<dl class="section return"><dt>返回</dt><dd>缓冲区大小（字节），失败返回-1 </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>缓冲区字节，失败返回 -1 </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#a520522c4fdfcdc32ab604032228b959f">get_receive_buffer_size()</a>.</p>
 
@@ -653,7 +688,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </div><div class="memdoc">
 
 <p>获取接收超时时间 </p>
-<dl class="section return"><dt>返回</dt><dd>超时时间，失败返回none </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>超时时间，失败返回 none </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#acbd2aa324a89474bde619a624e3c9844">get_receive_timeout()</a>.</p>
 
@@ -685,7 +720,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </div><div class="memdoc">
 
 <p>查询地址重用 </p>
-<dl class="section return"><dt>返回</dt><dd>已启用返回true，失败返回false </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>已启用返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#a3fe176f51955f4696822063fb30d726a">get_reuse_address()</a>.</p>
 
@@ -717,7 +752,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </div><div class="memdoc">
 
 <p>查询端口重用 </p>
-<dl class="section return"><dt>返回</dt><dd>已启用返回true，失败或平台不支持返回false </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>已启用返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#aa5bb48b1079264d9664fe804212faa37">get_reuse_port()</a>.</p>
 
@@ -749,7 +784,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </div><div class="memdoc">
 
 <p>查询发送缓冲区大小 </p>
-<dl class="section return"><dt>返回</dt><dd>缓冲区大小（字节），失败返回-1 </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>缓冲区字节，失败返回 -1 </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#a91af69f055fd07c06ce5e03f7714dfcc">get_send_buffer_size()</a>.</p>
 
@@ -781,7 +816,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </div><div class="memdoc">
 
 <p>获取发送超时时间 </p>
-<dl class="section return"><dt>返回</dt><dd>超时时间，失败返回none </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>超时时间，失败返回 none </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#a67995540ea809991a0b57c04be823fc6">get_send_timeout()</a>.</p>
 
@@ -812,8 +847,8 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>查询Nagle算法 </p>
-<dl class="section return"><dt>返回</dt><dd>已禁用Nagle返回true，失败返回false </dd></dl>
+<p>查询 Nagle 算法 </p>
+<dl class="section return"><dt>返回</dt><dd>已禁用 Nagle 返回true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#a21579daf2fbc2531ab85713ed529e487">get_tcp_nodelay()</a>.</p>
 
@@ -845,7 +880,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </div><div class="memdoc">
 
 <p>查询是否为非阻塞模式 </p>
-<dl class="section return"><dt>返回</dt><dd>非阻塞返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>非阻塞返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#acf76f07c4bb9652e701eb39247850f76">is_nonblocking()</a>.</p>
 
@@ -871,19 +906,17 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>检查socket是否已打开 </p>
-<dl class="section return"><dt>返回</dt><dd>已打开返回true </dd></dl>
+<p>检查 socket 是否已打开 </p>
+<dl class="section return"><dt>返回</dt><dd>已打开返回 true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00195">195</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a688c59e456551b33a230cb139dbd685a">is_open()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="socket__base_8hpp_source.html#l00146">fd_</a> , 以及 <a class="el" href="socket__base_8hpp_source.html#l00093">invalid_handle</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="smtp__socket_8hpp_source.html#l00388">neforce::smtp_socket::is_connected()</a> , 以及 <a class="el" href="socket__base_8hpp_source.html#l00201">operator bool()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a688c59e456551b33a230cb139dbd685a">is_open()</a>.</p>
 
 </div>
 </div>
@@ -902,7 +935,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>开始监听连接（TCP） </p>
+<p>开始监听连接 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">backlog</td><td>连接队列大小 </td></tr>
@@ -911,8 +944,8 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket操作异常类">socket_exception</a></td><td>监听失败时抛出 </td></tr>
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>socket未打开时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>监听失败时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>socket 未打开时抛出 </td></tr>
   </table>
   </dd>
 </dl>
@@ -947,7 +980,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </div><div class="memdoc">
 
 <p>获取本地端点地址 </p>
-<dl class="section return"><dt>返回</dt><dd>本地IP地址和端口，失败返回none </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>本地 IP 地址和端口，失败返回 none </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#abaa18d7f634b115ad1989ec023c0bf32">local_endpoint()</a>.</p>
 
@@ -955,8 +988,8 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 
 </div>
 </div>
-<a id="a55e7e77823236aaf022990256793783d" name="a55e7e77823236aaf022990256793783d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a55e7e77823236aaf022990256793783d">&#9670;&#160;</a></span>native_handle()</h2>
+<a id="a4ed507bf6b8ee968c9eed440901fd9d9" name="a4ed507bf6b8ee968c9eed440901fd9d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ed507bf6b8ee968c9eed440901fd9d9">&#9670;&#160;</a></span>native_handle()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -965,7 +998,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a> neforce::socket_base::native_handle </td>
+          <td class="memname"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> neforce::socket_base::native_handle </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -973,22 +1006,18 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>获取原生句柄 </p>
-<dl class="section return"><dt>返回</dt><dd>原生socket句柄 </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00189">189</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="socket__base_8hpp_source.html#l00146">fd_</a>.</p>
+<dl class="section return"><dt>返回</dt><dd>原生 socket 句柄 </dd></dl>
 
 </div>
 </div>
-<a id="aa25cb567f6980041f5dc74b91913eb6d" name="aa25cb567f6980041f5dc74b91913eb6d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa25cb567f6980041f5dc74b91913eb6d">&#9670;&#160;</a></span>open()</h2>
+<a id="a31410a8014df25c0c3d4d3a22d12eb38" name="a31410a8014df25c0c3d4d3a22d12eb38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31410a8014df25c0c3d4d3a22d12eb38">&#9670;&#160;</a></span>open()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -996,39 +1025,41 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
         <tr>
           <td class="memname">void neforce::socket_base::open </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a></td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a></td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256">type</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256a2f05998d2a71cdc19b7109549bbe2646">type::STREAM</a></span>, </td>
+          <td class="paramtype"><a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256">type</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256af7b44cfafd5c52223d5498196c8a2e7b">type::stream</a></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ae1f2d5134ed2543d38a0de9751cf75d9">protocol::AUTO</a></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ae271e2d9f011df547b9b98db5a3f287a">protocol::auto_</a></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>打开socket </p>
+<p>打开 socket </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">f</td><td>地址族 </td></tr>
-    <tr><td class="paramname">t</td><td>socket类型 </td></tr>
+    <tr><td class="paramname">t</td><td>socket 类型 </td></tr>
     <tr><td class="paramname">p</td><td>协议 </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket操作异常类">socket_exception</a></td><td>创建失败时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>创建失败时抛出 </td></tr>
     <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>地址族无效时抛出 </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="socket__base_8hpp_source.html#l00124">AUTO</a> , 以及 <a class="el" href="socket__base_8hpp_source.html#l00106">STREAM</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a31410a8014df25c0c3d4d3a22d12eb38">open()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a31410a8014df25c0c3d4d3a22d12eb38">open()</a>.</p>
 
 </div>
 </div>
@@ -1050,22 +1081,18 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>布尔转换运算符 </p>
-<dl class="section return"><dt>返回</dt><dd>已打开返回true </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00201">201</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="socket__base_8hpp_source.html#l00195">is_open()</a>.</p>
+<dl class="section return"><dt>返回</dt><dd>已打开返回 true </dd></dl>
 
 </div>
 </div>
-<a id="a9e86d2bd403dbba7ba100a163ea130d0" name="a9e86d2bd403dbba7ba100a163ea130d0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9e86d2bd403dbba7ba100a163ea130d0">&#9670;&#160;</a></span>operator=()</h2>
+<a id="ad2ed90398249a4c85783df561aa53e83" name="ad2ed90398249a4c85783df561aa53e83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2ed90398249a4c85783df561aa53e83">&#9670;&#160;</a></span>release()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1074,43 +1101,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a9b8731a4cb059cf60c43ca97aa688162">socket_base</a> &amp; neforce::socket_base::operator= </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#a9b8731a4cb059cf60c43ca97aa688162">socket_base</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>移动赋值运算符 </p>
-<dl class="params"><dt>参数</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">other</td><td>源对象 </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
-
-<p class="reference">引用了 <a class="el" href="#a9b8731a4cb059cf60c43ca97aa688162">socket_base()</a>.</p>
-
-</div>
-</div>
-<a id="a32f1e147a349925c32839fa1ce3b8fdc" name="a32f1e147a349925c32839fa1ce3b8fdc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32f1e147a349925c32839fa1ce3b8fdc">&#9670;&#160;</a></span>release()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a> neforce::socket_base::release </td>
+          <td class="memname"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> neforce::socket_base::release </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -1118,20 +1109,17 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>释放socket所有权 </p>
-<dl class="section return"><dt>返回</dt><dd>原生socket句柄</dd></dl>
-<p>释放后当前对象不再管理该socket，调用者负责关闭。 </p>
+<p>释放 socket 所有权 </p>
+<dl class="section return"><dt>返回</dt><dd>原生 socket 句柄 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00417">417</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#ad2ed90398249a4c85783df561aa53e83">release()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="group___swap_utility.html#ga547bf8c038c69a1c8d0d83a5c7c3410c">neforce::exchange()</a>, <a class="el" href="socket__base_8hpp_source.html#l00146">fd_</a>, <a class="el" href="socket__base_8hpp_source.html#l00093">invalid_handle</a> , 以及 <a class="el" href="socket__base_8hpp_source.html#l00417">release()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="socket__base_8hpp_source.html#l00417">release()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#ad2ed90398249a4c85783df561aa53e83">release()</a>.</p>
 
 </div>
 </div>
@@ -1159,7 +1147,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </div><div class="memdoc">
 
 <p>获取远程端点地址 </p>
-<dl class="section return"><dt>返回</dt><dd>远程IP地址和端口，失败返回none </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>远程 IP 地址和端口，失败返回 none </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#ae1a4b45ff284ba83fac92aa5dc4a9adb">remote_endpoint()</a>.</p>
 
@@ -1190,14 +1178,14 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>设置TCP KeepAlive </p>
+<p>设置 TCP KeepAlive </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">enable</td><td>是否启用 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>设置成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>设置成功返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#ab55494ddb7435ace44483bf2a13d1b19">set_keep_alive()</a>.</p>
 
@@ -1235,7 +1223,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>设置成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>设置成功返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#a9b75e2f51a01febdd29f2fd6941fd2ab">set_nonblocking()</a>.</p>
 
@@ -1243,8 +1231,8 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 
 </div>
 </div>
-<a id="aebf9cdaaa399bcbdff7e7a47345d039a" name="aebf9cdaaa399bcbdff7e7a47345d039a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aebf9cdaaa399bcbdff7e7a47345d039a">&#9670;&#160;</a></span>set_option()</h2>
+<a id="a84923cbb37709d8b0c1fc4aa86e3cc93" name="a84923cbb37709d8b0c1fc4aa86e3cc93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84923cbb37709d8b0c1fc4aa86e3cc93">&#9670;&#160;</a></span>set_option()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1255,7 +1243,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
         <tr>
           <td class="memname">bool neforce::socket_base::set_option </td>
           <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>level</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#aec889920df86e2f5d303ba0dadc0f6f9">level</a></td>          <td class="paramname"><span class="paramname"><em>level</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1283,18 +1271,18 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 <p>设置socket选项 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">level</td><td>协议层（SOL_SOCKET、IPPROTO_TCP等） </td></tr>
+    <tr><td class="paramname">level</td><td>协议层 </td></tr>
     <tr><td class="paramname">optname</td><td>选项名 </td></tr>
     <tr><td class="paramname">value</td><td>选项值指针 </td></tr>
     <tr><td class="paramname">len</td><td>值长度 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>设置成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>设置成功返回 true </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="#aebf9cdaaa399bcbdff7e7a47345d039a">set_option()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a84923cbb37709d8b0c1fc4aa86e3cc93">set_option()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#aebf9cdaaa399bcbdff7e7a47345d039a">set_option()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a84923cbb37709d8b0c1fc4aa86e3cc93">set_option()</a>.</p>
 
 </div>
 </div>
@@ -1324,11 +1312,11 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 <p>设置接收缓冲区大小 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">size</td><td>缓冲区大小（字节） </td></tr>
+    <tr><td class="paramname">size</td><td>缓冲区字节 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>设置成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>设置成功返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#a2b3e9bc783b3e3469bb213604220deed">set_receive_buffer_size()</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a>.</p>
 
@@ -1366,9 +1354,9 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>设置成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>设置成功返回 true </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="#a3e028a27cad5bca645c4d8f645751dfa">set_receive_timeout()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a3e028a27cad5bca645c4d8f645751dfa">set_receive_timeout()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="#a3e028a27cad5bca645c4d8f645751dfa">set_receive_timeout()</a>.</p>
 
@@ -1404,7 +1392,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>设置成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>设置成功返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#af311eb5e4b8693da9b1d1e16d0b10d13">set_reuse_address()</a>.</p>
 
@@ -1442,7 +1430,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>设置成功返回true（Windows不支持） </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>设置成功返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#ad2cd6c991e1b7689ecffadc57ec44df5">set_reuse_port()</a>.</p>
 
@@ -1476,11 +1464,11 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 <p>设置发送缓冲区大小 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">size</td><td>缓冲区大小（字节） </td></tr>
+    <tr><td class="paramname">size</td><td>缓冲区字节 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>设置成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>设置成功返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#a5b90babf7b270d141fdeeab138550374">set_send_buffer_size()</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a>.</p>
 
@@ -1518,9 +1506,9 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>设置成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>设置成功返回 true </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="#a21e4ba35840c0cc904beaaf005a846b1">set_send_timeout()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a21e4ba35840c0cc904beaaf005a846b1">set_send_timeout()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="#a21e4ba35840c0cc904beaaf005a846b1">set_send_timeout()</a>.</p>
 
@@ -1549,14 +1537,14 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>设置禁用Nagle算法 </p>
+<p>设置禁用 Nagle 算法 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">enable</td><td>是否启用 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>设置成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>设置成功返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#a82ea11bfa98bbbd2ad2d9feeffd44782">set_tcp_nodelay()</a>.</p>
 
@@ -1588,7 +1576,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </div><div class="memdoc">
 
 <p>关闭双向通信 </p>
-<dl class="section return"><dt>返回</dt><dd>成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#a53d78f352e1c34a1d54f475d6eaf7922">shutdown_both()</a>.</p>
 
@@ -1620,7 +1608,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </div><div class="memdoc">
 
 <p>关闭接收方向 </p>
-<dl class="section return"><dt>返回</dt><dd>成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#a852458c313e65acc1e74bc16130e0502">shutdown_receive()</a>.</p>
 
@@ -1652,7 +1640,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </div><div class="memdoc">
 
 <p>关闭发送方向 </p>
-<dl class="section return"><dt>返回</dt><dd>成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#ac0d78cde8681391cedca79f28e89119e">shutdown_send()</a>.</p>
 
@@ -1660,8 +1648,130 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 
 </div>
 </div>
-<a id="a6b1c0921703871f28d6903be8f02690e" name="a6b1c0921703871f28d6903be8f02690e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6b1c0921703871f28d6903be8f02690e">&#9670;&#160;</a></span>try_open()</h2>
+<a id="a60e36639f89ee4aef7c9c0b4146052cd" name="a60e36639f89ee4aef7c9c0b4146052cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60e36639f89ee4aef7c9c0b4146052cd">&#9670;&#160;</a></span>state_name() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> neforce::socket_base::state_name </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a4b09afc94111cd02a8979962e3ceec0f">state</a></td>          <td class="paramname"><span class="paramname"><em>st</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>将统一状态枚举转换为名称字符串 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">st</td><td>统一状态枚举 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>状态名称 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a60e36639f89ee4aef7c9c0b4146052cd">state_name()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a60e36639f89ee4aef7c9c0b4146052cd">state_name()</a> , 以及 <a class="el" href="#a9ecd15aca397ace821e12abd6e951a1a">state_name()</a>.</p>
+
+</div>
+</div>
+<a id="a9ecd15aca397ace821e12abd6e951a1a" name="a9ecd15aca397ace821e12abd6e951a1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ecd15aca397ace821e12abd6e951a1a">&#9670;&#160;</a></span>state_name() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> neforce::socket_base::state_name </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>raw</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>udp</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>将平台原始状态码直接转换为名称 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">raw</td><td>原始状态码 </td></tr>
+    <tr><td class="paramname">udp</td><td>是否为 UDP </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>状态名称 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a60e36639f89ee4aef7c9c0b4146052cd">state_name()</a>.</p>
+
+</div>
+</div>
+<a id="a93213518244a4ced639f11db2b16a5d6" name="a93213518244a4ced639f11db2b16a5d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93213518244a4ced639f11db2b16a5d6">&#9670;&#160;</a></span>to_state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a4b09afc94111cd02a8979962e3ceec0f">state</a> neforce::socket_base::to_state </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>raw</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>udp</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>将平台相关的原始状态码归一化为统一枚举 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">raw</td><td>原始状态码 </td></tr>
+    <tr><td class="paramname">udp</td><td>是否为 UDP </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>统一状态枚举 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a93213518244a4ced639f11db2b16a5d6">to_state()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a93213518244a4ced639f11db2b16a5d6">to_state()</a>.</p>
+
+</div>
+</div>
+<a id="a97f81e976fc2c7ee3022d05b48924a12" name="a97f81e976fc2c7ee3022d05b48924a12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97f81e976fc2c7ee3022d05b48924a12">&#9670;&#160;</a></span>try_open()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1672,17 +1782,17 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
         <tr>
           <td class="memname">bool neforce::socket_base::try_open </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a></td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a></td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256">type</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256a2f05998d2a71cdc19b7109549bbe2646">type::STREAM</a></span>, </td>
+          <td class="paramtype"><a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256">type</a></td>          <td class="paramname"><span class="paramname"><em>t</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a322e65239feb4f0d2fa3bf3763f31256af7b44cfafd5c52223d5498196c8a2e7b">type::stream</a></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ae1f2d5134ed2543d38a0de9751cf75d9">protocol::AUTO</a></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a8cbdda2bb8a0e190c258eb25bb445992ae271e2d9f011df547b9b98db5a3f287a">protocol::auto_</a></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -1692,54 +1802,20 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>尝试打开socket </p>
+<p>尝试打开 socket </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">f</td><td>地址族 </td></tr>
-    <tr><td class="paramname">t</td><td>socket类型 </td></tr>
+    <tr><td class="paramname">t</td><td>socket 类型 </td></tr>
     <tr><td class="paramname">p</td><td>协议 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>打开成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>打开成功返回 true </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="#a6b1c0921703871f28d6903be8f02690e">try_open()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a97f81e976fc2c7ee3022d05b48924a12">try_open()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#a6b1c0921703871f28d6903be8f02690e">try_open()</a>.</p>
-
-</div>
-</div>
-<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">类成员变量说明</h2>
-<a id="af49691de702dac3413c30d84bb64f734" name="af49691de702dac3413c30d84bb64f734"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af49691de702dac3413c30d84bb64f734">&#9670;&#160;</a></span>invalid_handle</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a> neforce::socket_base::invalid_handle</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<b>初始值:</b><div class="fragment"><div class="line">                                           =</div>
-<div class="line"> </div>
-<div class="line"><a class="code hl_function" href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">numeric_traits&lt;native_handle_type&gt;::max</a>()</div>
-<div class="ttc" id="aclassneforce_1_1numeric__traits_html_a3a4cc2bdbf7e98a487d29367781db135"><div class="ttname"><a href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">neforce::numeric_traits::max</a></div><div class="ttdeci">static constexpr T max() noexcept</div><div class="ttdoc">获取类型的最大值</div><div class="ttdef"><b>定义</b> <a href="numeric__traits_8hpp_source.html#l00153">numeric_traits.hpp:153</a></div></div>
-</div><!-- fragment -->
-<p>无效句柄常量 </p>
-<p>无效句柄 </p>
-
-<p class="definition">在文件 <a class="el" href="socket__base_8hpp_source.html">socket_base.hpp</a> 第 <a class="el" href="socket__base_8hpp_source.html#l00093">93</a> 行定义.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="socket__base_8hpp_source.html#l00195">is_open()</a>, <a class="el" href="socket__base_8hpp_source.html#l00417">release()</a> , 以及 <a class="el" href="socket__base_8hpp_source.html#l00169">socket_base()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a97f81e976fc2c7ee3022d05b48924a12">try_open()</a>.</p>
 
 </div>
 </div>
@@ -1760,7 +1836,7 @@ bool&#160;</td><td class="memItemRight"><b>nonblocking_</b> {false}</td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1socket__base.html">socket_base</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

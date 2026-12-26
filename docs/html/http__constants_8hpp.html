@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: http_constants.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('http__constants_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('http__constants_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,12 +116,13 @@ $(function(){initNavTree('http__constants_8hpp.html','',''); });
 
 <p>HTTP协议常量定义  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;NeForce/core/exception/system_exception.hpp&quot;</code><br />
-<code>#include &quot;<a class="el" href="istringify_8hpp_source.html">NeForce/core/interface/istringify.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="istringify_8hpp_source.html">NeForce/core/interface/istringify.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="datetime_8hpp_source.html">NeForce/core/time/datetime.hpp</a>&quot;</code><br />
+<code>#include &quot;NeForce/network/util/network_exception.hpp&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 http_constants.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="http__constants_8hpp__incl.svg" width="1790" height="1760"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="http__constants_8hpp__incl.svg" width="3575" height="2107"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="http__constants_8hpp_source.html">浏览该文件的源代码.</a></p>
@@ -113,64 +135,96 @@ http_constants.hpp 的引用(Include)关系图:</div>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP方法定义  <a href="structneforce_1_1http_1_1http__method.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fcookie_5Fname" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fcookie_5Fname"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__cookie__name.html">neforce::http::http_cookie_name</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP Cookie名称定义  <a href="structneforce_1_1http_1_1http__cookie__name.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_5Ferror_5Fcategory" id="r_neforce_3A_3Ahttp_5Ferror_5Fcategory"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http__error__category.html">neforce::http_error_category</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP错误类别  <a href="classneforce_1_1http__error__category.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_5Fexception" id="r_neforce_3A_3Ahttp_5Fexception"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http__exception.html">neforce::http_exception</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP操作异常  <a href="structneforce_1_1http__exception.html#details">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
 <tr class="memitem:a29061e70490dc2afa6bbf6304e14d56e" id="r_a29061e70490dc2afa6bbf6304e14d56e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a29061e70490dc2afa6bbf6304e14d56e">neforce::http::http_status</a> : uint16_t { <br />
-&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea3c266ecde8a7bb86ba08a9f6f363b92d">S1_CONTINUE</a> = 100
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea257cce4a273a6fb4c13bfa843588fd7f">S1_SWITCHING_PROTOCOLS</a> = 101
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eaa83896e2df473a400c23e956ffc554f6">S2_OK</a> = 200
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea6193bd6cc646c7cf4bfdc1f05279877c">S2_CREATED</a> = 201
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea334c4a4c42fdb79d7ebc3e73b517e6f8">none</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea5b4404524e842940120cc65b3214d40b">continue_</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eab6f5da5e7e683947b6f2669c799a5d3b">switching_protocols</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea4374990dedc873c6a9417a355a2ac4cf">processing</a>
 , <br />
-&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eabc86a97590ca34b7ab190b16b9d09e7e">S2_ACCEPTED</a> = 202
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea8d42f2965c28afe10d1b05b33db0a416">S2_NO_CONTENT</a> = 204
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea696ce3f29058109bb04f848bf1b1d1a2">S2_PARTIAL_CONTENT</a> = 206
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea6ad07ea94d4b2ecf04eddb103449b051">S3_MOVED_PERMANENT</a> = 301
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea9d585c72fb231a8dcf276b92f14096c0">early_hints</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea444bcb3a3fcf8389296c49467f27e1d6">ok</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eae2fa538867c3830a859a5b17ab24644b">created</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea3e4d891a5df3d6d0d7dd9432a1bc6470">accepted</a>
 , <br />
-&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eaab919dcc929ab53a898db9669fcf1e5e">S3_FOUND</a> = 302
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eaff97c356ef9341dbe1a23b0f78a9a91f">S3_SEE_OTHER</a> = 303
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea5ad13c19147ebbbd88ac377a5492ccee">S3_NOT_MODIFIED</a> = 304
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eada2aa008b3b166c842b0b401441626a0">S3_TEMPORARY_REDIRECT</a> = 307
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea3ee5ea25dd55a4f94a234b12d7bb95de">non_authoritative_information</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea7d1e27253ac06e307e599edb2b0558bd">no_content</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea0584f56c55619f196a5db485f2681890">reset_content</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eae5e1e80aaecf3acf426c699f9e298164">partial_content</a>
 , <br />
-&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eadaf17fc8235b23fc1e6dc42729bdefe0">S3_PERMANENT_REDIRECT</a> = 308
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eacc8baea14488f6d94b0425c8f4927bbe">S4_BAD_REQUEST</a> = 400
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea25a638b42981b1cd34824c4041da53fa">S4_UNAUTHORIZED</a> = 401
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea335c1bcef2020f298cd6c113d2a60e15">S4_FORBIDDEN</a> = 403
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eae004ef0dc4e09b3cae61d4312463a720">multi_status</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea1333660f2e1bcb4bb3a1fb7a80a1c8c4">already_reported</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea9aeba7eb915334acd922761566c2ac86">multiple_choices</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea50405426b18bbb6266006956d761786e">moved_permanent</a>
 , <br />
-&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eab4a27499c9d97b7e5bb4825ae00040aa">S4_NOT_FOUND</a> = 404
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea2d527ba076940f69996a2dfd75bccd1d">S4_METHOD_NOT_ALLOWED</a> = 405
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eadee1fea15ea13fe956c1aee931699263">S4_NOT_ACCEPTABLE</a> = 406
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eada647e0a22d32d8a603f81b5c1cdacac">S4_PROXY_AUTH_REQUIRED</a> = 407
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea6cfe61694ee1bb13ae719d47c2f80b7a">found</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea5b45014f69eed6fb5420e03fdcde5c4d">see_other</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea72d9cf8a74038672b394991359756c35">not_modified</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea02ca453ae53baad186be51f3442cc27f">temporary_redirect</a>
 , <br />
-&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eae8e7f3def061fba55cfcd97e1b02d7d5">S4_REQUEST_TIMEOUT</a> = 408
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea73b1029c99b96c06d84d8acb424a6a6e">S4_CONFLICT</a> = 409
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eae0c8d3a7b88e93f5e7cc577a0fba950a">S4_GONE</a> = 410
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea7f7aaf345526658f5b59d43bea4fb436">S4_LENGTH_REQUIRED</a> = 411
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eac14ddb8b3a010c0f324eae7b1ba2dc68">permanent_redirect</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea373d9e6e1aaf30e691dadb57eb22d7b1">bad_request</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea36fd540552b3b1b34e8f0bd8897cbf1e">unauthorized</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eae12f3c601bfd82e63264efe70f8b0c1f">payment_required</a>
 , <br />
-&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea8502c05ccda769b77635e0f517904876">S4_PRECONDITION_FAILED</a> = 412
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea673f3cac9b31b1e8412bc77c1b6c57c3">S4_UNSUPPORTED_MEDIA_TYPE</a> = 415
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eac26956ba9fd851a107c3c5b42a159b01">S4_RANGE_NOT_SATISFIABLE</a> = 416
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea3ee02b657a3d2840734b77268a15e9eb">S4_EXPECTATION_FAILED</a> = 417
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea350f9d68221a0db19024ee40cfc3c7f8">forbidden</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea7500611bf7030bc99d25c354e7b64714">not_found</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eadd115df9e077388e1b70b344325094f3">method_not_allowed</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea5537536f902d3acf25821aded362cdc9">not_acceptable</a>
 , <br />
-&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea8da9ee13e1822f738718f3f8bfd2ed6e">S4_UNPROCESSABLE_CONTENT</a> = 422
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea9c51d02045be6610805dc4542cea8e3b">S4_UPGRADE_REQUIRED</a> = 426
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eac31c497c821792015879c93a3abfc805">S4_PAYLOAD_TOO_LARGE</a> = 413
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea6646df4828f4bb98cbddd5d7c382f6e7">S4_URI_TOO_LONG</a> = 414
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea87248a71b337dacdc1fe8f4172377ac7">proxy_auth_required</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ead3e570068c1caf02414be8c33ed0870f">request_timeout</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea981f1875779561e79585a2ae43a196fb">conflict</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea50c1f58be7f5e47e0f53d64c094783c2">gone</a>
 , <br />
-&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea7852aa3234e5d5ad8152f2e897cea25e">S4_TOO_MANY_REQUESTS</a> = 429
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eaa5fd6ad8f9f9463632b596b723c94d7c">S4_HEADER_FIELDS_TOO_LARGE</a> = 431
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea3a17fa83a40ae8c4acc814cc4e396525">S4_UNAVAILABLE_FOR_LEGAL_REASONS</a> = 451
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea1bebfb76ff25605feaf072cf7c4cddd6">S5_INTERNAL_SERVER_ERROR</a> = 500
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eac4aa8246cb30b35b6f4e8a199c972d27">length_required</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ead5e2d03b04c477f5160c02ce10fba258">precondition_failed</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea9e6b71a081dee9f212c7d7cdffb8be13">unsupported_media_type</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea672ac3857b81d5d7e929b603ed1e1bc5">range_not_satisfiable</a>
 , <br />
-&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea1b2fcd21f1c6b22773696e08ff8bed76">S5_BAD_GATEWAY</a> = 502
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea8c71cd08789b108bc683683d44c0acbe">S5_SERVICE_UNAVAILABLE</a> = 503
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea0f68fb990eb482eb482d2ff145a1283f">S5_GATEWAY_TIMEOUT</a> = 504
-, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea68e6edb46bc09b4bb1b5e501ec4ac767">S5_NOT_IMPLEMENTED</a> = 501
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea9367b0c5f17fb21bb2758cfd6607d98e">expectation_failed</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea975e77ee5ce08eb9f8f8e9662aa501cf">im_a_teapot</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eaf63849fee40ee09719aa3f2810bf85ed">misdirected_request</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eaf15ed8ffa47d3a6e28aaf465a3ca9417">unprocessable_content</a>
 , <br />
-&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea03e19cfa2ee1933aa9ce3b8e25c87fd1">S5_HTTP_VERSION_NOT_SUPPORTED</a> = 505
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eab66468dccd2529547969ae707f7b0a1c">failed_dependency</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea5d203566b82250f4113257b6db12e488">too_early</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea3505cc0bb37b1764487d12fd4873807e">upgrade_required</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea370b53768a15b77b3e5dd07af3cbcc34">precondition_required</a>
+, <br />
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea7488f008e41cae5d833edb135b1c9cbc">payload_too_large</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea8729becd956c3e9352dd9dbc4f69fb21">uri_too_long</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea9e293097c9191e05b40df09813aac988">too_many_requests</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea571e0adb78cb4bd3282f5dfa06b61741">header_fields_too_large</a>
+, <br />
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea41767b430eccac4d5bb324b3eb2ba052">unavailable_for_legal_reasons</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eace0ad649797c3b15fbed0b35850fa92a">internal_server_error</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea34b1f5a8577eed2180e10076d1aad14c">bad_gateway</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea512d23352b911a1e9be84b5119e39095">service_unavailable</a>
+, <br />
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eaa96a18d998411ddbef3e3734de136504">gateway_timeout</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea63877363c706f5095d05a54f8b57b0ae">not_implemented</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eafd476d25163868fcc2d5a6800b844ee2">http_version_not_supported</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea8c1fdafcbc7439ef430905166ee70a6d">variant_also_negotiates</a>
+, <br />
+&#160;&#160;<a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ea869ba42fda9fabbbc350b57fcf22e81f">insufficient_storage</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eac6fc17bf4a838f938598571ee079f883">loop_detected</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56ead5293c8bcd2b94da536ac47df891e214">not_extended</a>
+, <a class="el" href="#a29061e70490dc2afa6bbf6304e14d56eadeb431cd6c1dd7d12d695125209c6231">network_authentication_required</a>
 <br />
  }</td></tr>
 <tr class="memdesc:a29061e70490dc2afa6bbf6304e14d56e"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP状态码枚举  <a href="#a29061e70490dc2afa6bbf6304e14d56e">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga440c781a128fa1731075659d06e9a79c" id="r_ga440c781a128fa1731075659d06e9a79c"><td class="memItemLeft">const <a class="el" href="classneforce_1_1error__category.html">error_category</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="group___error_code.html#ga440c781a128fa1731075659d06e9a79c">neforce::http_category</a> () noexcept</td></tr>
+<tr class="memdesc:ga440c781a128fa1731075659d06e9a79c"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取HTTP错误类别单例  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>HTTP协议常量定义 </p>
@@ -213,91 +267,131 @@ http_constants.hpp 的引用(Include)关系图:</div>
 <li>5xx：服务器错误状态码 </li>
 </ul>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea3c266ecde8a7bb86ba08a9f6f363b92d" name="a29061e70490dc2afa6bbf6304e14d56ea3c266ecde8a7bb86ba08a9f6f363b92d"></a>S1_CONTINUE&#160;</td><td class="fielddoc"><p>100 Continue 服务器收到请求头，客户端可以继续发送请求体 </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea334c4a4c42fdb79d7ebc3e73b517e6f8" name="a29061e70490dc2afa6bbf6304e14d56ea334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>0 None 无状态 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea257cce4a273a6fb4c13bfa843588fd7f" name="a29061e70490dc2afa6bbf6304e14d56ea257cce4a273a6fb4c13bfa843588fd7f"></a>S1_SWITCHING_PROTOCOLS&#160;</td><td class="fielddoc"><p>101 Switching Protocols 同意切换协议 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea5b4404524e842940120cc65b3214d40b" name="a29061e70490dc2afa6bbf6304e14d56ea5b4404524e842940120cc65b3214d40b"></a>continue_&#160;</td><td class="fielddoc"><p>100 Continue 服务器收到请求头，客户端可以继续发送请求体 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eaa83896e2df473a400c23e956ffc554f6" name="a29061e70490dc2afa6bbf6304e14d56eaa83896e2df473a400c23e956ffc554f6"></a>S2_OK&#160;</td><td class="fielddoc"><p>200 OK 请求成功 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eab6f5da5e7e683947b6f2669c799a5d3b" name="a29061e70490dc2afa6bbf6304e14d56eab6f5da5e7e683947b6f2669c799a5d3b"></a>switching_protocols&#160;</td><td class="fielddoc"><p>101 Switching Protocols 同意切换协议 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea6193bd6cc646c7cf4bfdc1f05279877c" name="a29061e70490dc2afa6bbf6304e14d56ea6193bd6cc646c7cf4bfdc1f05279877c"></a>S2_CREATED&#160;</td><td class="fielddoc"><p>201 Created 请求成功并创建了新资源 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea4374990dedc873c6a9417a355a2ac4cf" name="a29061e70490dc2afa6bbf6304e14d56ea4374990dedc873c6a9417a355a2ac4cf"></a>processing&#160;</td><td class="fielddoc"><p>102 Processing WebDAV 请求已收到，正在处理（RFC 2518 §10.1） </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eabc86a97590ca34b7ab190b16b9d09e7e" name="a29061e70490dc2afa6bbf6304e14d56eabc86a97590ca34b7ab190b16b9d09e7e"></a>S2_ACCEPTED&#160;</td><td class="fielddoc"><p>202 Accepted 请求已接受但尚未处理 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea9d585c72fb231a8dcf276b92f14096c0" name="a29061e70490dc2afa6bbf6304e14d56ea9d585c72fb231a8dcf276b92f14096c0"></a>early_hints&#160;</td><td class="fielddoc"><p>103 Early Hints 在最终响应前提供提示头（RFC 8297 §2） </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea8d42f2965c28afe10d1b05b33db0a416" name="a29061e70490dc2afa6bbf6304e14d56ea8d42f2965c28afe10d1b05b33db0a416"></a>S2_NO_CONTENT&#160;</td><td class="fielddoc"><p>204 No Content 请求成功但无内容返回 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea444bcb3a3fcf8389296c49467f27e1d6" name="a29061e70490dc2afa6bbf6304e14d56ea444bcb3a3fcf8389296c49467f27e1d6"></a>ok&#160;</td><td class="fielddoc"><p>200 OK 请求成功 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea696ce3f29058109bb04f848bf1b1d1a2" name="a29061e70490dc2afa6bbf6304e14d56ea696ce3f29058109bb04f848bf1b1d1a2"></a>S2_PARTIAL_CONTENT&#160;</td><td class="fielddoc"><p>206 Partial Content 部分请求成功（范围请求） </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eae2fa538867c3830a859a5b17ab24644b" name="a29061e70490dc2afa6bbf6304e14d56eae2fa538867c3830a859a5b17ab24644b"></a>created&#160;</td><td class="fielddoc"><p>201 Created 请求成功并创建了新资源 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea6ad07ea94d4b2ecf04eddb103449b051" name="a29061e70490dc2afa6bbf6304e14d56ea6ad07ea94d4b2ecf04eddb103449b051"></a>S3_MOVED_PERMANENT&#160;</td><td class="fielddoc"><p>301 Moved Permanently 资源已永久迁移到新URL </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea3e4d891a5df3d6d0d7dd9432a1bc6470" name="a29061e70490dc2afa6bbf6304e14d56ea3e4d891a5df3d6d0d7dd9432a1bc6470"></a>accepted&#160;</td><td class="fielddoc"><p>202 Accepted 请求已接受但尚未处理 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eaab919dcc929ab53a898db9669fcf1e5e" name="a29061e70490dc2afa6bbf6304e14d56eaab919dcc929ab53a898db9669fcf1e5e"></a>S3_FOUND&#160;</td><td class="fielddoc"><p>302 Found 资源临时迁移到新URL </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea3ee5ea25dd55a4f94a234b12d7bb95de" name="a29061e70490dc2afa6bbf6304e14d56ea3ee5ea25dd55a4f94a234b12d7bb95de"></a>non_authoritative_information&#160;</td><td class="fielddoc"><p>203 Non-Authoritative Information 响应头来自第三方副本，而非源服务器 </p>
+<p>RFC 9110 §15.3.4。 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eaff97c356ef9341dbe1a23b0f78a9a91f" name="a29061e70490dc2afa6bbf6304e14d56eaff97c356ef9341dbe1a23b0f78a9a91f"></a>S3_SEE_OTHER&#160;</td><td class="fielddoc"><p>303 See Other 重定向到另一个URI获取响应 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea7d1e27253ac06e307e599edb2b0558bd" name="a29061e70490dc2afa6bbf6304e14d56ea7d1e27253ac06e307e599edb2b0558bd"></a>no_content&#160;</td><td class="fielddoc"><p>204 No Content 请求成功但无内容返回 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea5ad13c19147ebbbd88ac377a5492ccee" name="a29061e70490dc2afa6bbf6304e14d56ea5ad13c19147ebbbd88ac377a5492ccee"></a>S3_NOT_MODIFIED&#160;</td><td class="fielddoc"><p>304 Not Modified 资源未修改，可使用本地缓存 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea0584f56c55619f196a5db485f2681890" name="a29061e70490dc2afa6bbf6304e14d56ea0584f56c55619f196a5db485f2681890"></a>reset_content&#160;</td><td class="fielddoc"><p>205 Reset Content 请求成功，客户端应重置文档视图 </p>
+<p>RFC 9110 §15.3.6：不得携带响应正文。 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eada2aa008b3b166c842b0b401441626a0" name="a29061e70490dc2afa6bbf6304e14d56eada2aa008b3b166c842b0b401441626a0"></a>S3_TEMPORARY_REDIRECT&#160;</td><td class="fielddoc"><p>307 Temporary Redirect 临时重定向 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eae5e1e80aaecf3acf426c699f9e298164" name="a29061e70490dc2afa6bbf6304e14d56eae5e1e80aaecf3acf426c699f9e298164"></a>partial_content&#160;</td><td class="fielddoc"><p>206 Partial Content 部分请求成功（范围请求） </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eadaf17fc8235b23fc1e6dc42729bdefe0" name="a29061e70490dc2afa6bbf6304e14d56eadaf17fc8235b23fc1e6dc42729bdefe0"></a>S3_PERMANENT_REDIRECT&#160;</td><td class="fielddoc"><p>308 Permanent Redirect 永久重定向 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eae004ef0dc4e09b3cae61d4312463a720" name="a29061e70490dc2afa6bbf6304e14d56eae004ef0dc4e09b3cae61d4312463a720"></a>multi_status&#160;</td><td class="fielddoc"><p>207 Multi-Status WebDAV 多状态响应（RFC 4918 §11.1） </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eacc8baea14488f6d94b0425c8f4927bbe" name="a29061e70490dc2afa6bbf6304e14d56eacc8baea14488f6d94b0425c8f4927bbe"></a>S4_BAD_REQUEST&#160;</td><td class="fielddoc"><p>400 Bad Request 请求格式错误 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea1333660f2e1bcb4bb3a1fb7a80a1c8c4" name="a29061e70490dc2afa6bbf6304e14d56ea1333660f2e1bcb4bb3a1fb7a80a1c8c4"></a>already_reported&#160;</td><td class="fielddoc"><p>208 Already Reported WebDAV 绑定成员已在前序响应中报告（RFC 5842 §7.1） </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea25a638b42981b1cd34824c4041da53fa" name="a29061e70490dc2afa6bbf6304e14d56ea25a638b42981b1cd34824c4041da53fa"></a>S4_UNAUTHORIZED&#160;</td><td class="fielddoc"><p>401 Unauthorized 需要身份验证 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea9aeba7eb915334acd922761566c2ac86" name="a29061e70490dc2afa6bbf6304e14d56ea9aeba7eb915334acd922761566c2ac86"></a>multiple_choices&#160;</td><td class="fielddoc"><p>300 Multiple Choices 资源有多个可选择表示 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea335c1bcef2020f298cd6c113d2a60e15" name="a29061e70490dc2afa6bbf6304e14d56ea335c1bcef2020f298cd6c113d2a60e15"></a>S4_FORBIDDEN&#160;</td><td class="fielddoc"><p>403 Forbidden 服务器拒绝请求 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea50405426b18bbb6266006956d761786e" name="a29061e70490dc2afa6bbf6304e14d56ea50405426b18bbb6266006956d761786e"></a>moved_permanent&#160;</td><td class="fielddoc"><p>301 Moved Permanently 资源已永久迁移到新URL </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eab4a27499c9d97b7e5bb4825ae00040aa" name="a29061e70490dc2afa6bbf6304e14d56eab4a27499c9d97b7e5bb4825ae00040aa"></a>S4_NOT_FOUND&#160;</td><td class="fielddoc"><p>404 Not Found 请求的资源不存在 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea6cfe61694ee1bb13ae719d47c2f80b7a" name="a29061e70490dc2afa6bbf6304e14d56ea6cfe61694ee1bb13ae719d47c2f80b7a"></a>found&#160;</td><td class="fielddoc"><p>302 Found 资源临时迁移到新URL </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea2d527ba076940f69996a2dfd75bccd1d" name="a29061e70490dc2afa6bbf6304e14d56ea2d527ba076940f69996a2dfd75bccd1d"></a>S4_METHOD_NOT_ALLOWED&#160;</td><td class="fielddoc"><p>405 Method Not Allowed 请求方法不允许 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea5b45014f69eed6fb5420e03fdcde5c4d" name="a29061e70490dc2afa6bbf6304e14d56ea5b45014f69eed6fb5420e03fdcde5c4d"></a>see_other&#160;</td><td class="fielddoc"><p>303 See Other 重定向到另一个URI获取响应 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eadee1fea15ea13fe956c1aee931699263" name="a29061e70490dc2afa6bbf6304e14d56eadee1fea15ea13fe956c1aee931699263"></a>S4_NOT_ACCEPTABLE&#160;</td><td class="fielddoc"><p>406 Not Acceptable 无法生成匹配Accept头的内容 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea72d9cf8a74038672b394991359756c35" name="a29061e70490dc2afa6bbf6304e14d56ea72d9cf8a74038672b394991359756c35"></a>not_modified&#160;</td><td class="fielddoc"><p>304 Not Modified 资源未修改，可使用本地缓存 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eada647e0a22d32d8a603f81b5c1cdacac" name="a29061e70490dc2afa6bbf6304e14d56eada647e0a22d32d8a603f81b5c1cdacac"></a>S4_PROXY_AUTH_REQUIRED&#160;</td><td class="fielddoc"><p>407 Proxy Authentication Required 需要通过代理认证 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea02ca453ae53baad186be51f3442cc27f" name="a29061e70490dc2afa6bbf6304e14d56ea02ca453ae53baad186be51f3442cc27f"></a>temporary_redirect&#160;</td><td class="fielddoc"><p>307 Temporary Redirect 临时重定向 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eae8e7f3def061fba55cfcd97e1b02d7d5" name="a29061e70490dc2afa6bbf6304e14d56eae8e7f3def061fba55cfcd97e1b02d7d5"></a>S4_REQUEST_TIMEOUT&#160;</td><td class="fielddoc"><p>408 Request Timeout 客户端请求超时 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eac14ddb8b3a010c0f324eae7b1ba2dc68" name="a29061e70490dc2afa6bbf6304e14d56eac14ddb8b3a010c0f324eae7b1ba2dc68"></a>permanent_redirect&#160;</td><td class="fielddoc"><p>308 Permanent Redirect 永久重定向 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea73b1029c99b96c06d84d8acb424a6a6e" name="a29061e70490dc2afa6bbf6304e14d56ea73b1029c99b96c06d84d8acb424a6a6e"></a>S4_CONFLICT&#160;</td><td class="fielddoc"><p>409 Conflict 请求与资源当前状态冲突 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea373d9e6e1aaf30e691dadb57eb22d7b1" name="a29061e70490dc2afa6bbf6304e14d56ea373d9e6e1aaf30e691dadb57eb22d7b1"></a>bad_request&#160;</td><td class="fielddoc"><p>400 Bad Request 请求格式错误 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eae0c8d3a7b88e93f5e7cc577a0fba950a" name="a29061e70490dc2afa6bbf6304e14d56eae0c8d3a7b88e93f5e7cc577a0fba950a"></a>S4_GONE&#160;</td><td class="fielddoc"><p>410 Gone 资源已永久删除 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea36fd540552b3b1b34e8f0bd8897cbf1e" name="a29061e70490dc2afa6bbf6304e14d56ea36fd540552b3b1b34e8f0bd8897cbf1e"></a>unauthorized&#160;</td><td class="fielddoc"><p>401 Unauthorized 需要身份验证 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea7f7aaf345526658f5b59d43bea4fb436" name="a29061e70490dc2afa6bbf6304e14d56ea7f7aaf345526658f5b59d43bea4fb436"></a>S4_LENGTH_REQUIRED&#160;</td><td class="fielddoc"><p>411 Length Required 请求未指定Content-Length </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eae12f3c601bfd82e63264efe70f8b0c1f" name="a29061e70490dc2afa6bbf6304e14d56eae12f3c601bfd82e63264efe70f8b0c1f"></a>payment_required&#160;</td><td class="fielddoc"><p>402 Payment Required 保留状态码，供支付/配额场景使用（RFC 9110 §15.5.3） </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea8502c05ccda769b77635e0f517904876" name="a29061e70490dc2afa6bbf6304e14d56ea8502c05ccda769b77635e0f517904876"></a>S4_PRECONDITION_FAILED&#160;</td><td class="fielddoc"><p>412 Precondition Failed 请求先决条件未满足 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea350f9d68221a0db19024ee40cfc3c7f8" name="a29061e70490dc2afa6bbf6304e14d56ea350f9d68221a0db19024ee40cfc3c7f8"></a>forbidden&#160;</td><td class="fielddoc"><p>403 Forbidden 服务器拒绝请求 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea673f3cac9b31b1e8412bc77c1b6c57c3" name="a29061e70490dc2afa6bbf6304e14d56ea673f3cac9b31b1e8412bc77c1b6c57c3"></a>S4_UNSUPPORTED_MEDIA_TYPE&#160;</td><td class="fielddoc"><p>415 Unsupported Media Type 不支持的媒体格式 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea7500611bf7030bc99d25c354e7b64714" name="a29061e70490dc2afa6bbf6304e14d56ea7500611bf7030bc99d25c354e7b64714"></a>not_found&#160;</td><td class="fielddoc"><p>404 Not Found 请求的资源不存在 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eac26956ba9fd851a107c3c5b42a159b01" name="a29061e70490dc2afa6bbf6304e14d56eac26956ba9fd851a107c3c5b42a159b01"></a>S4_RANGE_NOT_SATISFIABLE&#160;</td><td class="fielddoc"><p>416 Range Not Satisfiable 无法满足Range请求 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eadd115df9e077388e1b70b344325094f3" name="a29061e70490dc2afa6bbf6304e14d56eadd115df9e077388e1b70b344325094f3"></a>method_not_allowed&#160;</td><td class="fielddoc"><p>405 Method Not Allowed 请求方法不允许 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea3ee02b657a3d2840734b77268a15e9eb" name="a29061e70490dc2afa6bbf6304e14d56ea3ee02b657a3d2840734b77268a15e9eb"></a>S4_EXPECTATION_FAILED&#160;</td><td class="fielddoc"><p>417 Expectation Failed 无法满足Expect请求头 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea5537536f902d3acf25821aded362cdc9" name="a29061e70490dc2afa6bbf6304e14d56ea5537536f902d3acf25821aded362cdc9"></a>not_acceptable&#160;</td><td class="fielddoc"><p>406 Not Acceptable 无法生成匹配Accept头的内容 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea8da9ee13e1822f738718f3f8bfd2ed6e" name="a29061e70490dc2afa6bbf6304e14d56ea8da9ee13e1822f738718f3f8bfd2ed6e"></a>S4_UNPROCESSABLE_CONTENT&#160;</td><td class="fielddoc"><p>422 Unprocessable Content 请求格式正确但语义有误 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea87248a71b337dacdc1fe8f4172377ac7" name="a29061e70490dc2afa6bbf6304e14d56ea87248a71b337dacdc1fe8f4172377ac7"></a>proxy_auth_required&#160;</td><td class="fielddoc"><p>407 Proxy Authentication Required 需要通过代理认证 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea9c51d02045be6610805dc4542cea8e3b" name="a29061e70490dc2afa6bbf6304e14d56ea9c51d02045be6610805dc4542cea8e3b"></a>S4_UPGRADE_REQUIRED&#160;</td><td class="fielddoc"><p>426 Upgrade Required 需要升级协议 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ead3e570068c1caf02414be8c33ed0870f" name="a29061e70490dc2afa6bbf6304e14d56ead3e570068c1caf02414be8c33ed0870f"></a>request_timeout&#160;</td><td class="fielddoc"><p>408 Request Timeout 客户端请求超时 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eac31c497c821792015879c93a3abfc805" name="a29061e70490dc2afa6bbf6304e14d56eac31c497c821792015879c93a3abfc805"></a>S4_PAYLOAD_TOO_LARGE&#160;</td><td class="fielddoc"><p>413 Payload Too Large 请求体过大 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea981f1875779561e79585a2ae43a196fb" name="a29061e70490dc2afa6bbf6304e14d56ea981f1875779561e79585a2ae43a196fb"></a>conflict&#160;</td><td class="fielddoc"><p>409 Conflict 请求与资源当前状态冲突 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea6646df4828f4bb98cbddd5d7c382f6e7" name="a29061e70490dc2afa6bbf6304e14d56ea6646df4828f4bb98cbddd5d7c382f6e7"></a>S4_URI_TOO_LONG&#160;</td><td class="fielddoc"><p>414 URI Too Long 请求URL过长 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea50c1f58be7f5e47e0f53d64c094783c2" name="a29061e70490dc2afa6bbf6304e14d56ea50c1f58be7f5e47e0f53d64c094783c2"></a>gone&#160;</td><td class="fielddoc"><p>410 Gone 资源已永久删除 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea7852aa3234e5d5ad8152f2e897cea25e" name="a29061e70490dc2afa6bbf6304e14d56ea7852aa3234e5d5ad8152f2e897cea25e"></a>S4_TOO_MANY_REQUESTS&#160;</td><td class="fielddoc"><p>429 Too Many Requests 请求次数过多 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eac4aa8246cb30b35b6f4e8a199c972d27" name="a29061e70490dc2afa6bbf6304e14d56eac4aa8246cb30b35b6f4e8a199c972d27"></a>length_required&#160;</td><td class="fielddoc"><p>411 Length Required 请求未指定Content-Length </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eaa5fd6ad8f9f9463632b596b723c94d7c" name="a29061e70490dc2afa6bbf6304e14d56eaa5fd6ad8f9f9463632b596b723c94d7c"></a>S4_HEADER_FIELDS_TOO_LARGE&#160;</td><td class="fielddoc"><p>431 Request Header Fields Too Large 请求头字段过大 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ead5e2d03b04c477f5160c02ce10fba258" name="a29061e70490dc2afa6bbf6304e14d56ead5e2d03b04c477f5160c02ce10fba258"></a>precondition_failed&#160;</td><td class="fielddoc"><p>412 Precondition Failed 请求先决条件未满足 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea3a17fa83a40ae8c4acc814cc4e396525" name="a29061e70490dc2afa6bbf6304e14d56ea3a17fa83a40ae8c4acc814cc4e396525"></a>S4_UNAVAILABLE_FOR_LEGAL_REASONS&#160;</td><td class="fielddoc"><p>451 Unavailable For Legal Reasons 因法律原因不可用 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea9e6b71a081dee9f212c7d7cdffb8be13" name="a29061e70490dc2afa6bbf6304e14d56ea9e6b71a081dee9f212c7d7cdffb8be13"></a>unsupported_media_type&#160;</td><td class="fielddoc"><p>415 Unsupported Media Type 不支持的媒体格式 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea1bebfb76ff25605feaf072cf7c4cddd6" name="a29061e70490dc2afa6bbf6304e14d56ea1bebfb76ff25605feaf072cf7c4cddd6"></a>S5_INTERNAL_SERVER_ERROR&#160;</td><td class="fielddoc"><p>500 Internal Server Error 服务器内部错误 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea672ac3857b81d5d7e929b603ed1e1bc5" name="a29061e70490dc2afa6bbf6304e14d56ea672ac3857b81d5d7e929b603ed1e1bc5"></a>range_not_satisfiable&#160;</td><td class="fielddoc"><p>416 Range Not Satisfiable 无法满足Range请求 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea1b2fcd21f1c6b22773696e08ff8bed76" name="a29061e70490dc2afa6bbf6304e14d56ea1b2fcd21f1c6b22773696e08ff8bed76"></a>S5_BAD_GATEWAY&#160;</td><td class="fielddoc"><p>502 Bad Gateway 上游服务器响应无效 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea9367b0c5f17fb21bb2758cfd6607d98e" name="a29061e70490dc2afa6bbf6304e14d56ea9367b0c5f17fb21bb2758cfd6607d98e"></a>expectation_failed&#160;</td><td class="fielddoc"><p>417 Expectation Failed 无法满足Expect请求头 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea8c71cd08789b108bc683683d44c0acbe" name="a29061e70490dc2afa6bbf6304e14d56ea8c71cd08789b108bc683683d44c0acbe"></a>S5_SERVICE_UNAVAILABLE&#160;</td><td class="fielddoc"><p>503 Service Unavailable 服务暂时不可用 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea975e77ee5ce08eb9f8f8e9662aa501cf" name="a29061e70490dc2afa6bbf6304e14d56ea975e77ee5ce08eb9f8f8e9662aa501cf"></a>im_a_teapot&#160;</td><td class="fielddoc"><p>418 I'm a teapot 愚人节 RFC 2324 状态码；IANA 注册表保留 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea0f68fb990eb482eb482d2ff145a1283f" name="a29061e70490dc2afa6bbf6304e14d56ea0f68fb990eb482eb482d2ff145a1283f"></a>S5_GATEWAY_TIMEOUT&#160;</td><td class="fielddoc"><p>504 Gateway Timeout 上游服务器响应超时 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eaf63849fee40ee09719aa3f2810bf85ed" name="a29061e70490dc2afa6bbf6304e14d56eaf63849fee40ee09719aa3f2810bf85ed"></a>misdirected_request&#160;</td><td class="fielddoc"><p>421 Misdirected Request 请求被发送到无法处理该请求的服务器（RFC 9110 §15.5.20） </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea68e6edb46bc09b4bb1b5e501ec4ac767" name="a29061e70490dc2afa6bbf6304e14d56ea68e6edb46bc09b4bb1b5e501ec4ac767"></a>S5_NOT_IMPLEMENTED&#160;</td><td class="fielddoc"><p>501 Not Implemented 服务器不支持该请求功能 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eaf15ed8ffa47d3a6e28aaf465a3ca9417" name="a29061e70490dc2afa6bbf6304e14d56eaf15ed8ffa47d3a6e28aaf465a3ca9417"></a>unprocessable_content&#160;</td><td class="fielddoc"><p>422 Unprocessable Content 请求格式正确但语义有误 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea03e19cfa2ee1933aa9ce3b8e25c87fd1" name="a29061e70490dc2afa6bbf6304e14d56ea03e19cfa2ee1933aa9ce3b8e25c87fd1"></a>S5_HTTP_VERSION_NOT_SUPPORTED&#160;</td><td class="fielddoc"><p>505 HTTP Version Not Supported 不支持的HTTP版本 </p>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eab66468dccd2529547969ae707f7b0a1c" name="a29061e70490dc2afa6bbf6304e14d56eab66468dccd2529547969ae707f7b0a1c"></a>failed_dependency&#160;</td><td class="fielddoc"><p>424 Failed Dependency 因前序请求失败而无法处理（RFC 4918 §11.4） </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea5d203566b82250f4113257b6db12e488" name="a29061e70490dc2afa6bbf6304e14d56ea5d203566b82250f4113257b6db12e488"></a>too_early&#160;</td><td class="fielddoc"><p>425 Too Early 服务器不愿处理可能被重放的过早请求（RFC 8470 §5.2） </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea3505cc0bb37b1764487d12fd4873807e" name="a29061e70490dc2afa6bbf6304e14d56ea3505cc0bb37b1764487d12fd4873807e"></a>upgrade_required&#160;</td><td class="fielddoc"><p>426 Upgrade Required 需要升级协议 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea370b53768a15b77b3e5dd07af3cbcc34" name="a29061e70490dc2afa6bbf6304e14d56ea370b53768a15b77b3e5dd07af3cbcc34"></a>precondition_required&#160;</td><td class="fielddoc"><p>428 Precondition Required 要求请求携带条件头（RFC 6585 §3） </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea7488f008e41cae5d833edb135b1c9cbc" name="a29061e70490dc2afa6bbf6304e14d56ea7488f008e41cae5d833edb135b1c9cbc"></a>payload_too_large&#160;</td><td class="fielddoc"><p>413 Payload Too Large 请求体过大 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea8729becd956c3e9352dd9dbc4f69fb21" name="a29061e70490dc2afa6bbf6304e14d56ea8729becd956c3e9352dd9dbc4f69fb21"></a>uri_too_long&#160;</td><td class="fielddoc"><p>414 URI Too Long 请求URI过长 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea9e293097c9191e05b40df09813aac988" name="a29061e70490dc2afa6bbf6304e14d56ea9e293097c9191e05b40df09813aac988"></a>too_many_requests&#160;</td><td class="fielddoc"><p>429 Too Many Requests 请求次数过多 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea571e0adb78cb4bd3282f5dfa06b61741" name="a29061e70490dc2afa6bbf6304e14d56ea571e0adb78cb4bd3282f5dfa06b61741"></a>header_fields_too_large&#160;</td><td class="fielddoc"><p>431 Request Header Fields Too Large 请求头字段过大 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea41767b430eccac4d5bb324b3eb2ba052" name="a29061e70490dc2afa6bbf6304e14d56ea41767b430eccac4d5bb324b3eb2ba052"></a>unavailable_for_legal_reasons&#160;</td><td class="fielddoc"><p>451 Unavailable For Legal Reasons 因法律原因不可用 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eace0ad649797c3b15fbed0b35850fa92a" name="a29061e70490dc2afa6bbf6304e14d56eace0ad649797c3b15fbed0b35850fa92a"></a>internal_server_error&#160;</td><td class="fielddoc"><p>500 Internal Server Error 服务器内部错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea34b1f5a8577eed2180e10076d1aad14c" name="a29061e70490dc2afa6bbf6304e14d56ea34b1f5a8577eed2180e10076d1aad14c"></a>bad_gateway&#160;</td><td class="fielddoc"><p>502 Bad Gateway 上游服务器响应无效 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea512d23352b911a1e9be84b5119e39095" name="a29061e70490dc2afa6bbf6304e14d56ea512d23352b911a1e9be84b5119e39095"></a>service_unavailable&#160;</td><td class="fielddoc"><p>503 Service Unavailable 服务暂时不可用 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eaa96a18d998411ddbef3e3734de136504" name="a29061e70490dc2afa6bbf6304e14d56eaa96a18d998411ddbef3e3734de136504"></a>gateway_timeout&#160;</td><td class="fielddoc"><p>504 Gateway Timeout 上游服务器响应超时 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea63877363c706f5095d05a54f8b57b0ae" name="a29061e70490dc2afa6bbf6304e14d56ea63877363c706f5095d05a54f8b57b0ae"></a>not_implemented&#160;</td><td class="fielddoc"><p>501 Not Implemented 服务器不支持该请求功能 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eafd476d25163868fcc2d5a6800b844ee2" name="a29061e70490dc2afa6bbf6304e14d56eafd476d25163868fcc2d5a6800b844ee2"></a>http_version_not_supported&#160;</td><td class="fielddoc"><p>505 HTTP Version Not Supported 不支持的HTTP版本 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea8c1fdafcbc7439ef430905166ee70a6d" name="a29061e70490dc2afa6bbf6304e14d56ea8c1fdafcbc7439ef430905166ee70a6d"></a>variant_also_negotiates&#160;</td><td class="fielddoc"><p>506 Variant Also Negotiates 内容协商配置错误（RFC 2295 §8.1） </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ea869ba42fda9fabbbc350b57fcf22e81f" name="a29061e70490dc2afa6bbf6304e14d56ea869ba42fda9fabbbc350b57fcf22e81f"></a>insufficient_storage&#160;</td><td class="fielddoc"><p>507 Insufficient Storage WebDAV 服务器存储不足（RFC 4918 §11.5） </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eac6fc17bf4a838f938598571ee079f883" name="a29061e70490dc2afa6bbf6304e14d56eac6fc17bf4a838f938598571ee079f883"></a>loop_detected&#160;</td><td class="fielddoc"><p>508 Loop Detected WebDAV 处理请求时检测到循环（RFC 5842 §7.2） </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56ead5293c8bcd2b94da536ac47df891e214" name="a29061e70490dc2afa6bbf6304e14d56ead5293c8bcd2b94da536ac47df891e214"></a>not_extended&#160;</td><td class="fielddoc"><p>510 Not Extended 需要扩展才能满足请求（RFC 2774 §7） </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a29061e70490dc2afa6bbf6304e14d56eadeb431cd6c1dd7d12d695125209c6231" name="a29061e70490dc2afa6bbf6304e14d56eadeb431cd6c1dd7d12d695125209c6231"></a>network_authentication_required&#160;</td><td class="fielddoc"><p>511 Network Authentication Required 网络接入认证要求（RFC 6585 §6） </p>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="http__constants_8hpp_source.html">http_constants.hpp</a> 第 <a class="el" href="http__constants_8hpp_source.html#l00238">238</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="http__constants_8hpp_source.html">http_constants.hpp</a> 第 <a class="el" href="http__constants_8hpp_source.html#l00254">254</a> 行定义.</p>
 
 </div>
 </div>
@@ -315,7 +409,7 @@ http_constants.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="http__constants_8hpp.html">http_constants.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -130,7 +130,7 @@ var group___s_q_l =
       [ "operator=", "classneforce_1_1sql__builder.html#a77b876554c9e0aa0ef53b8be42fa2d63", null ],
       [ "operator=", "classneforce_1_1sql__builder.html#a1660dd4ded2683bbf326e0953cc5fff2", null ],
       [ "or_where", "classneforce_1_1sql__builder.html#ab37893d9ab045d4816d140898ad1d5d0", null ],
-      [ "order_by", "classneforce_1_1sql__builder.html#a8e6dc1568b5b6c76b4c7f77d2b48564a", null ],
+      [ "order_by", "classneforce_1_1sql__builder.html#a4b4c535a7b7863b4027fca784f19b0cc", null ],
       [ "order_by_asc", "classneforce_1_1sql__builder.html#a202f15a26121de6967f568468eb677e9", null ],
       [ "order_by_desc", "classneforce_1_1sql__builder.html#a3033a0130a25ed3405a125953502d4ce", null ],
       [ "page", "classneforce_1_1sql__builder.html#a3ff35e70de1a1f1743135062a6741c02", null ],
@@ -206,43 +206,43 @@ var group___s_q_l =
       [ "with_recursive", "classneforce_1_1sql__builder.html#ae24936ebdec2e6a55f7ddd29a62f1870", null ]
     ] ],
     [ "neforce::sql_dialect", "group___s_q_l.html#gabf0d47e12afb120420fa3924bbbe2ff8", [
-      [ "neforce::sql_dialect::GENERIC", "group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8ac942dc2a9f958acddc67e11472d3ca0b", null ],
-      [ "neforce::sql_dialect::MYSQL", "group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a14498b83dd1667a0c78f4fdaf5afbf4b", null ],
-      [ "neforce::sql_dialect::POSTGRESQL", "group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a3efccad6e4b6b2044be88d6b86505a5b", null ],
-      [ "neforce::sql_dialect::SQLITE", "group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a624f0d1fb84ced47f6b4d05e8ab82c7b", null ],
-      [ "neforce::sql_dialect::MSSQL", "group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a1d37e2cfa8532be01d3f89c76ccfe4a9", null ],
-      [ "neforce::sql_dialect::ORACLE", "group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8ac3e3f219b6b8cad735598568fe19ca71", null ]
+      [ "neforce::sql_dialect::generic", "group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a3d517f8924ac7fd03699a29d97dc52d9", null ],
+      [ "neforce::sql_dialect::mysql", "group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a81c3b080dad537de7e10e0987a4bf52e", null ],
+      [ "neforce::sql_dialect::postgresql", "group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8ae4728f444b24839e3f80adf3829bcba9", null ],
+      [ "neforce::sql_dialect::sqlite", "group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a786d348e95448121dc5b7387e22e4fff", null ],
+      [ "neforce::sql_dialect::mssql", "group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8aa0589ddd20d56ac0fd4c8f1c83177672", null ],
+      [ "neforce::sql_dialect::oracle", "group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8aa189c633d9995e11bf8607170ec9a4b8", null ]
     ] ],
     [ "neforce::sql_join", "group___s_q_l.html#gaea180310aa085a4e7c383e9e1f7afdc6", [
-      [ "neforce::sql_join::INNER", "group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6ac4540d3222d43c398e55b47cb3846a40", null ],
-      [ "neforce::sql_join::LEFT", "group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6a684d325a7303f52e64011467ff5c5758", null ],
-      [ "neforce::sql_join::RIGHT", "group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6a21507b40c80068eda19865706fdc2403", null ],
-      [ "neforce::sql_join::FULL", "group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6aba7de5bc6888294e5884b024a4c894f1", null ]
+      [ "neforce::sql_join::inner", "group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6aea97586b4aa0c141e4456912f3325f7f", null ],
+      [ "neforce::sql_join::left", "group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6a811882fecd5c7618d7099ebbd39ea254", null ],
+      [ "neforce::sql_join::right", "group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6a7c4f29407893c334a6cb7a87bf045c0d", null ],
+      [ "neforce::sql_join::full", "group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6ae9dc924f238fa6cc29465942875fe8f0", null ]
     ] ],
     [ "neforce::sql_operate", "group___s_q_l.html#ga9d5bf7a57d6624484d10d6145e3e9bc1", [
-      [ "neforce::sql_operate::SELECT", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a63225f19fccb18e7c709f1fa11bc738e", null ],
-      [ "neforce::sql_operate::INSERT", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a61ee777e7f71dc466c3b2c685d8d313b", null ],
-      [ "neforce::sql_operate::UPDATE", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a15a8022d0ed9cd9c2a2e756822703eb4", null ],
-      [ "neforce::sql_operate::DELETE", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a32f68a60cef40faedbc6af20298c1a1e", null ],
-      [ "neforce::sql_operate::DROP_TABLE", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a9be122a94f599cc4262ad4a613abbb74", null ],
-      [ "neforce::sql_operate::CREATE_TABLE", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1aa262b4a928241dd92c1757d259f4a15d", null ],
-      [ "neforce::sql_operate::CREATE_VIEW", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a558384c2c0b6c0b6ae0cc816be03685d", null ],
-      [ "neforce::sql_operate::DROP_VIEW", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1aac403d102594d904560d836cb6568613", null ],
-      [ "neforce::sql_operate::ALTER_TABLE", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1adbb8fe69ef4e064475d836f5ceaf23ba", null ],
-      [ "neforce::sql_operate::CREATE_INDEX", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1af832bfae3e1bbb1e150ab1c33a9206ea", null ],
-      [ "neforce::sql_operate::DROP_INDEX", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a6a8a4ad5c06b4e464d6b2aef4af7afce", null ],
-      [ "neforce::sql_operate::TRUNCATE", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a0a83d15fde12983f199bdeb76667660f", null ]
+      [ "neforce::sql_operate::select", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a99938282f04071859941e18f16efcf42", null ],
+      [ "neforce::sql_operate::insert", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1ae0df5f3dfd2650ae5be9993434e2b2c0", null ],
+      [ "neforce::sql_operate::update", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a3ac340832f29c11538fbe2d6f75e8bcc", null ],
+      [ "neforce::sql_operate::delete_", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a02aaa1f70ced421d7834d2b4581bb296", null ],
+      [ "neforce::sql_operate::drop_table", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1ab386e5db8c2208a1084a9404149d19e2", null ],
+      [ "neforce::sql_operate::create_table", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a23702fbfd6d36f16a4b2cfeee506afc3", null ],
+      [ "neforce::sql_operate::create_view", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1ab9bded2b4ee20c91e55d60cb81eb8b4c", null ],
+      [ "neforce::sql_operate::drop_view", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a1c932885f2309ac4b1e68eaeebd43fed", null ],
+      [ "neforce::sql_operate::alter_table", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1ae05febac970104b40af7effda25bc81b", null ],
+      [ "neforce::sql_operate::create_index", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a944a6b8f733c536067d486b03c781d66", null ],
+      [ "neforce::sql_operate::drop_index", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a9b32459f749ac97881a842549542fcac", null ],
+      [ "neforce::sql_operate::truncate", "group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a244f58cf07c35fd48d7524b289551e5c", null ]
     ] ],
     [ "neforce::sql_order", "group___s_q_l.html#gaf4bbfe9260c8dcb76b126ef779f8bd6f", [
-      [ "neforce::sql_order::ASC", "group___s_q_l.html#ggaf4bbfe9260c8dcb76b126ef779f8bd6fac6e421eaad140c1bc1a39980502df80c", null ],
-      [ "neforce::sql_order::DESC", "group___s_q_l.html#ggaf4bbfe9260c8dcb76b126ef779f8bd6fa65a6d757dbb571ccc3af9706e9a5f607", null ]
+      [ "neforce::sql_order::asc", "group___s_q_l.html#ggaf4bbfe9260c8dcb76b126ef779f8bd6fa375a52cb87b22005816fe7a418ec6660", null ],
+      [ "neforce::sql_order::desc", "group___s_q_l.html#ggaf4bbfe9260c8dcb76b126ef779f8bd6fa1dee80c7d5ab2c1c90aa8d2f7dd47256", null ]
     ] ],
     [ "neforce::sql_set_op", "group___s_q_l.html#ga323f146238596dbe7575eba83329f2d2", [
-      [ "neforce::sql_set_op::UNION", "group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2aea931da33de8ba05c3635a51c2b25d75", null ],
-      [ "neforce::sql_set_op::UNION_ALL", "group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2ad26655ba2f0d4c9948014d37b9e3a0e7", null ],
-      [ "neforce::sql_set_op::INTERSECT", "group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2a24bdbe2bcaf533b7b3f0bd58bfa7f291", null ],
-      [ "neforce::sql_set_op::INTERSECT_ALL", "group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2a10a18cf6670e41b64f27694357caa528", null ],
-      [ "neforce::sql_set_op::EXCEPT_", "group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2ab551ec5ea8c2d00004c85f7da65582a5", null ],
-      [ "neforce::sql_set_op::EXCEPT_ALL", "group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2ac74342226063113d37ee5f751877ab3c", null ]
+      [ "neforce::sql_set_op::union_", "group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2afb9e7cefddbae033cd2eba90c8cba087", null ],
+      [ "neforce::sql_set_op::union_all", "group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2aaf76d4566e338282596697b7f21ac0db", null ],
+      [ "neforce::sql_set_op::intersect", "group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2aea228c391b72961cc1370e2d66442d86", null ],
+      [ "neforce::sql_set_op::intersect_all", "group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2a04a3c4107ff0c32553d1b3457aa92de9", null ],
+      [ "neforce::sql_set_op::except", "group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2ad1cc652b86b9858fe78058511716e92f", null ],
+      [ "neforce::sql_set_op::except_all", "group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2aba35fa5a55fddcbd8bf8eec49d646871", null ]
     ] ]
 ];

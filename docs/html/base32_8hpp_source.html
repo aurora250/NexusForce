@@ -1,0 +1,191 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: base32.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('base32_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">base32.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="base32_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ENCODING_BASE32_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ENCODING_BASE32_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="string_8hpp.html">NeForce/core/string/string.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
+<div class="foldopen" id="foldopen00060" data-start="{" data-end="};">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="structneforce_1_1base32.html">   60</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1base32.html">base32</a> {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structneforce_1_1base32.html#aaed77261e129a551088ef114cd0fde3e">   66</a></span>    <span class="keyword">static</span> <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1base32.html#aaed77261e129a551088ef114cd0fde3e">encode</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structneforce_1_1base32.html#a0f322e2e8e4e820241ca33d4d97d86ee">   74</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="structneforce_1_1base32.html#a0f322e2e8e4e820241ca33d4d97d86ee">decode</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="structneforce_1_1base32.html#aa9021423b21a4c70a448180bd6fb1516">   81</a></span>    <span class="keyword">static</span> <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1base32.html#aa9021423b21a4c70a448180bd6fb1516">encode_hex</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="structneforce_1_1base32.html#a7d5df3f5df33bd6bbc031be74a21fc06">   89</a></span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="structneforce_1_1base32.html#a7d5df3f5df33bd6bbc031be74a21fc06">decode_hex</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>};</div>
+</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="group___base32.html#gae6522aee0bf6869ea05018b586d7f0bf">   97</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <span class="keywordtype">string</span> <a class="code hl_function" href="group___base32.html#gae6522aee0bf6869ea05018b586d7f0bf">base32_encode</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>) { <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1base32.html#aaed77261e129a551088ef114cd0fde3e">base32::encode</a>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>); }</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="group___base32.html#ga573df22ed8a260ba298918d01a653c65">  104</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <span class="keywordtype">string</span> <a class="code hl_function" href="group___base32.html#gae6522aee0bf6869ea05018b586d7f0bf">base32_encode</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&amp; <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>) { <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1base32.html#aaed77261e129a551088ef114cd0fde3e">base32::encode</a>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>.view()); }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="foldopen" id="foldopen00111" data-start="{" data-end="}">
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="group___base32.html#gaa66ff2cd15e9b9065e4ddf8f171f8954">  111</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <span class="keywordtype">string</span> <a class="code hl_function" href="group___base32.html#gae6522aee0bf6869ea05018b586d7f0bf">base32_encode</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>) {</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1base32.html#aaed77261e129a551088ef114cd0fde3e">base32::encode</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a>{<span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span><a class="code hl_typedef" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>*<span class="keyword">&gt;</span>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>.data()), <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>.size()});</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>}</div>
+</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="foldopen" id="foldopen00121" data-start="{" data-end="}">
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="group___base32.html#gad11969331ff002ddad38e729b6c39c2c">  121</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <span class="keywordtype">string</span> <a class="code hl_function" href="group___base32.html#gad11969331ff002ddad38e729b6c39c2c">base32_decode</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>) {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> decoded = <a class="code hl_function" href="structneforce_1_1base32.html#a0f322e2e8e4e820241ca33d4d97d86ee">base32::decode</a>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordflow">return</span> <span class="keywordtype">string</span>{<span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span><span class="keywordtype">char</span>*<span class="keyword">&gt;</span>(decoded.<a class="code hl_function" href="classneforce_1_1vector.html#a4592e5d1e7d162d109a1682b209fb62f">data</a>()), decoded.<a class="code hl_function" href="classneforce_1_1vector.html#a3b6ecc9f87fa5acf62afbfa70b2d0365">size</a>()};</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>}</div>
+</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="group___base32.html#ga690d6484e55b3149a95a04c73cf9c29a">  131</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <span class="keywordtype">string</span> <a class="code hl_function" href="group___base32.html#ga690d6484e55b3149a95a04c73cf9c29a">base32_hex_encode</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>) { <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1base32.html#aa9021423b21a4c70a448180bd6fb1516">base32::encode_hex</a>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>); }</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span></div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="group___base32.html#ga37f0c2f09ea241d9065e734d484ad4f7">  139</a></span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="group___base32.html#ga37f0c2f09ea241d9065e734d484ad4f7">base32_hex_decode</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>) { <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1base32.html#a7d5df3f5df33bd6bbc031be74a21fc06">base32::decode_hex</a>(<a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>); }</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> <span class="comment">// Base32</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> <span class="comment">// Encoding</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ENCODING_BASE32_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1vector_html_a3b6ecc9f87fa5acf62afbfa70b2d0365"><div class="ttname"><a href="classneforce_1_1vector.html#a3b6ecc9f87fa5acf62afbfa70b2d0365">neforce::vector::size</a></div><div class="ttdeci">constexpr size_type size() const noexcept</div><div class="ttdoc">获取当前元素数量</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00942">vector.hpp:942</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html_a4592e5d1e7d162d109a1682b209fb62f"><div class="ttname"><a href="classneforce_1_1vector.html#a4592e5d1e7d162d109a1682b209fb62f">neforce::vector::data</a></div><div class="ttdeci">constexpr pointer data() noexcept</div><div class="ttdoc">获取底层数据指针</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00975">vector.hpp:975</a></div></div>
+<div class="ttc" id="agroup___base32_html_ga37f0c2f09ea241d9065e734d484ad4f7"><div class="ttname"><a href="group___base32.html#ga37f0c2f09ea241d9065e734d484ad4f7">neforce::base32_hex_decode</a></div><div class="ttdeci">byte_vector base32_hex_decode(const string_view data)</div><div class="ttdoc">base32hex 解码便捷函数</div><div class="ttdef"><b>定义</b> <a href="#l00139">base32.hpp:139</a></div></div>
+<div class="ttc" id="agroup___base32_html_ga690d6484e55b3149a95a04c73cf9c29a"><div class="ttname"><a href="group___base32.html#ga690d6484e55b3149a95a04c73cf9c29a">neforce::base32_hex_encode</a></div><div class="ttdeci">string base32_hex_encode(const const_byte_view data)</div><div class="ttdoc">base32hex 编码便捷函数</div><div class="ttdef"><b>定义</b> <a href="#l00131">base32.hpp:131</a></div></div>
+<div class="ttc" id="agroup___base32_html_gad11969331ff002ddad38e729b6c39c2c"><div class="ttname"><a href="group___base32.html#gad11969331ff002ddad38e729b6c39c2c">neforce::base32_decode</a></div><div class="ttdeci">string base32_decode(const string_view data)</div><div class="ttdoc">标准 Base32 解码便捷函数</div><div class="ttdef"><b>定义</b> <a href="#l00121">base32.hpp:121</a></div></div>
+<div class="ttc" id="agroup___base32_html_gae6522aee0bf6869ea05018b586d7f0bf"><div class="ttname"><a href="group___base32.html#gae6522aee0bf6869ea05018b586d7f0bf">neforce::base32_encode</a></div><div class="ttdeci">string base32_encode(const const_byte_view data)</div><div class="ttdoc">标准 Base32 编码便捷函数（字节视图版本）</div><div class="ttdef"><b>定义</b> <a href="#l00097">base32.hpp:97</a></div></div>
+<div class="ttc" id="agroup___container_html_ga334b1ea628395ee46f944d7eacc50543"><div class="ttname"><a href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">neforce::byte_vector</a></div><div class="ttdeci">vector&lt; byte_t &gt; byte_vector</div><div class="ttdoc">字节向量类型别名</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l01599">vector.hpp:1599</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga146242c39a2b187142d7b3ca35872740"><div class="ttname"><a href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">neforce::byte_t</a></div><div class="ttdeci">unsigned char byte_t</div><div class="ttdoc">字节类型，定义为无符号字符</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00039">typeinfo/types.hpp:39</a></div></div>
+<div class="ttc" id="agroup___memory_view_html_gacb67d3d4fb8c72b8b3ab8fc0583206b2"><div class="ttname"><a href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">neforce::const_byte_view</a></div><div class="ttdeci">memory_view&lt; const byte_t &gt; const_byte_view</div><div class="ttdoc">常量字节视图类型别名</div><div class="ttdef"><b>定义</b> <a href="memory__view_8hpp_source.html#l00473">memory_view.hpp:473</a></div></div>
+<div class="ttc" id="agroup___performance_hints_html_ga844fe12cff03022a86002ef10fdc86b2"><div class="ttname"><a href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a></div><div class="ttdeci">#define NEFORCE_ALWAYS_INLINE_INLINE</div><div class="ttdoc">强制内联并显式添加 inline 关键字</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00809">c++config.hpp:809</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="agroup___type_erasure_functions_html_ga897be37123f1690ffa096c58a510dbbe"><div class="ttname"><a href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">neforce::data</a></div><div class="ttdeci">constexpr decltype(auto) data(Container &amp;cont) noexcept(noexcept(cont.data()))</div><div class="ttdoc">获取容器的底层数据指针</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00395">type_erase.hpp:395</a></div></div>
+<div class="ttc" id="astring_8hpp_html"><div class="ttname"><a href="string_8hpp.html">string.hpp</a></div><div class="ttdoc">字符串类型别名和实用函数</div></div>
+<div class="ttc" id="astructneforce_1_1base32_html"><div class="ttname"><a href="structneforce_1_1base32.html">neforce::base32</a></div><div class="ttdoc">Base32编解码结构体</div><div class="ttdef"><b>定义</b> <a href="#l00060">base32.hpp:60</a></div></div>
+<div class="ttc" id="astructneforce_1_1base32_html_a0f322e2e8e4e820241ca33d4d97d86ee"><div class="ttname"><a href="structneforce_1_1base32.html#a0f322e2e8e4e820241ca33d4d97d86ee">neforce::base32::decode</a></div><div class="ttdeci">static byte_vector decode(string_view data)</div><div class="ttdoc">标准 Base32 解码（RFC 4648 §6）</div></div>
+<div class="ttc" id="astructneforce_1_1base32_html_a7d5df3f5df33bd6bbc031be74a21fc06"><div class="ttname"><a href="structneforce_1_1base32.html#a7d5df3f5df33bd6bbc031be74a21fc06">neforce::base32::decode_hex</a></div><div class="ttdeci">static byte_vector decode_hex(string_view data)</div><div class="ttdoc">扩展十六进制 Base32 解码（RFC 4648 §7）</div></div>
+<div class="ttc" id="astructneforce_1_1base32_html_aa9021423b21a4c70a448180bd6fb1516"><div class="ttname"><a href="structneforce_1_1base32.html#aa9021423b21a4c70a448180bd6fb1516">neforce::base32::encode_hex</a></div><div class="ttdeci">static string encode_hex(const_byte_view data)</div><div class="ttdoc">扩展十六进制 Base32 编码（RFC 4648 §7）</div></div>
+<div class="ttc" id="astructneforce_1_1base32_html_aaed77261e129a551088ef114cd0fde3e"><div class="ttname"><a href="structneforce_1_1base32.html#aaed77261e129a551088ef114cd0fde3e">neforce::base32::encode</a></div><div class="ttdeci">static string encode(const_byte_view data)</div><div class="ttdoc">标准 Base32 编码（RFC 4648 §6）</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>encoding</b></li><li class="navelem"><a href="base32_8hpp.html">base32.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

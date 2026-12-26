@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1byte__sink" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>neforce::byte_sink</compoundname>
+    <includes refid="byte__stream_8hpp" local="no">byte_stream.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1byte__sink_1aaa04ea2b685aaf8145358d9c7134c7bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual neforce::byte_sink::~byte_sink</definition>
+        <argsstring>()=default</argsstring>
+        <name>~byte_sink</name>
+        <qualifiedname>neforce::byte_sink::~byte_sink</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="44" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__sink_1a4c8e4b66b29f72d45003842319a24d7b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="group___i_o_error_1gae223f0ccfce79e9877893e847b85430a" kindref="member">io_result</ref>&lt; size_t &gt;</type>
+        <definition>virtual io_result&lt; size_t &gt; neforce::byte_sink::write_some</definition>
+        <argsstring>(const_byte_view buffer, io_deadline deadline={})=0</argsstring>
+        <name>write_some</name>
+        <qualifiedname>neforce::byte_sink::write_some</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type><ref refid="group___i_o_error_1ga938dc9f611b18bafdd3581af9103542f" kindref="member">io_deadline</ref></type>
+          <declname>deadline</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>写入一次 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>deadline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>截止时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>写入字节数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="52" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__sink_1a05817746da4f4096742175530c25de51" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="group___i_o_error_1gae223f0ccfce79e9877893e847b85430a" kindref="member">io_result</ref>&lt; void &gt;</type>
+        <definition>virtual io_result&lt; void &gt; neforce::byte_sink::flush_pending</definition>
+        <argsstring>()</argsstring>
+        <name>flush_pending</name>
+        <qualifiedname>neforce::byte_sink::flush_pending</qualifiedname>
+        <briefdescription>
+<para>刷新待写缓冲 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="58" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" bodystart="58" bodyend="58"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>同步字节写入目标 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="42" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" bodystart="42" bodyend="59"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1byte__sink_1a05817746da4f4096742175530c25de51" prot="public" virt="virtual"><scope>neforce::byte_sink</scope><name>flush_pending</name></member>
+      <member refid="classneforce_1_1byte__sink_1a4c8e4b66b29f72d45003842319a24d7b" prot="public" virt="pure-virtual"><scope>neforce::byte_sink</scope><name>write_some</name></member>
+      <member refid="classneforce_1_1byte__sink_1aaa04ea2b685aaf8145358d9c7134c7bf" prot="public" virt="virtual"><scope>neforce::byte_sink</scope><name>~byte_sink</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

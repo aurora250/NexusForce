@@ -1,0 +1,230 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: io_queue.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('io__queue_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">io_queue.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="io__queue_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_SYSTEM_IO_QUEUE_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_SYSTEM_IO_QUEUE_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="error__code_8hpp.html">NeForce/core/exception/error_code.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="functional_2function_8hpp.html">NeForce/core/functional/function.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="unique__ptr_8hpp.html">NeForce/core/memory/unique_ptr.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#ifdef NEFORCE_PLATFORM_LINUX</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="};">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html">   36</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1io__queue.html#a3f420509d4888ca8219133970ea9b154">io_queue</a> {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#a0379913200ac44777537415b46542e4e">   39</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1io__queue.html#a0379913200ac44777537415b46542e4e">token</a> = <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#aea954f907e37466f3abae65245ad0b8c">   42</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1io__queue.html#aea954f907e37466f3abae65245ad0b8c">completion_handler</a> = function&lt;void(<a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a>, <span class="keywordtype">size_t</span>)&gt;;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#aecabf3afff3fcacc15c5b85ade280162">   45</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> <a class="code hl_variable" href="classneforce_1_1io__queue.html#aecabf3afff3fcacc15c5b85ade280162">default_entries</a> = 512;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">struct </span>impl;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;impl&gt;</a> impl_; </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#a3f420509d4888ca8219133970ea9b154">   56</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1io__queue.html#a3f420509d4888ca8219133970ea9b154">io_queue</a>(<span class="keywordtype">size_t</span> entries = <a class="code hl_variable" href="classneforce_1_1io__queue.html#aecabf3afff3fcacc15c5b85ade280162">default_entries</a>);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#a3e7ac6fbe2c0ac97b847ad6ca2b535a8">   63</a></span>    <a class="code hl_function" href="classneforce_1_1io__queue.html#a3e7ac6fbe2c0ac97b847ad6ca2b535a8">~io_queue</a>();</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <a class="code hl_function" href="classneforce_1_1io__queue.html#a3f420509d4888ca8219133970ea9b154">io_queue</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1io__queue.html#a3f420509d4888ca8219133970ea9b154">io_queue</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <a class="code hl_function" href="classneforce_1_1io__queue.html#a3f420509d4888ca8219133970ea9b154">io_queue</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1io__queue.html#a3f420509d4888ca8219133970ea9b154">io_queue</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#a9803a71bbe0d75e6a7264870a9d28988">   72</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1io__queue.html#a9803a71bbe0d75e6a7264870a9d28988">available</a>() noexcept;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#aaed3c04437a2ba43d9a0385526f9abd6">   78</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1io__queue.html#aaed3c04437a2ba43d9a0385526f9abd6">is_open</a>() const noexcept;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#aa2c73e93ed07b83100b88995d5727019">   84</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> <a class="code hl_function" href="classneforce_1_1io__queue.html#aa2c73e93ed07b83100b88995d5727019">native_handle</a>() const noexcept;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#a721fcfba8a1d0e6e71778db255090e28">   90</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1io__queue.html#a721fcfba8a1d0e6e71778db255090e28">pending</a>() const noexcept;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#a62df58ba6d6d384ac7beace2bc4cc27d">  101</a></span>    <a class="code hl_typedef" href="classneforce_1_1io__queue.html#a0379913200ac44777537415b46542e4e">token</a> <a class="code hl_function" href="classneforce_1_1io__queue.html#a62df58ba6d6d384ac7beace2bc4cc27d">submit_read</a>(<a class="code hl_typedef" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> fd, <span class="keywordtype">void</span>* buffer, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">size</a>, <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> offset, <a class="code hl_typedef" href="classneforce_1_1io__queue.html#aea954f907e37466f3abae65245ad0b8c">completion_handler</a> handler);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#a5f2121a710472ad5cb736e66d8c39ee1">  112</a></span>    <a class="code hl_typedef" href="classneforce_1_1io__queue.html#a0379913200ac44777537415b46542e4e">token</a> <a class="code hl_function" href="classneforce_1_1io__queue.html#a5f2121a710472ad5cb736e66d8c39ee1">submit_write</a>(<a class="code hl_typedef" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> fd, const <span class="keywordtype">void</span>* buffer, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">size</a>, <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> offset,</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>                       <a class="code hl_typedef" href="classneforce_1_1io__queue.html#aea954f907e37466f3abae65245ad0b8c">completion_handler</a> handler);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#ae2fec3805bc9d6756cdfe8c24fedeef7">  121</a></span>    <a class="code hl_typedef" href="classneforce_1_1io__queue.html#a0379913200ac44777537415b46542e4e">token</a> <a class="code hl_function" href="classneforce_1_1io__queue.html#ae2fec3805bc9d6756cdfe8c24fedeef7">submit_accept</a>(<a class="code hl_typedef" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> fd, <a class="code hl_typedef" href="classneforce_1_1io__queue.html#aea954f907e37466f3abae65245ad0b8c">completion_handler</a> handler);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#a27b5a1a6382da3660f71ca2f266bb263">  131</a></span>    <a class="code hl_typedef" href="classneforce_1_1io__queue.html#a0379913200ac44777537415b46542e4e">token</a> <a class="code hl_function" href="classneforce_1_1io__queue.html#a27b5a1a6382da3660f71ca2f266bb263">submit_connect</a>(<a class="code hl_typedef" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> fd, const <span class="keywordtype">void</span>* address, <span class="keywordtype">size_t</span> address_length, <a class="code hl_typedef" href="classneforce_1_1io__queue.html#aea954f907e37466f3abae65245ad0b8c">completion_handler</a> handler);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#af044b0e5b5e2d3e1abee242ae1fa7de2">  143</a></span>    <a class="code hl_typedef" href="classneforce_1_1io__queue.html#a0379913200ac44777537415b46542e4e">token</a> <a class="code hl_function" href="classneforce_1_1io__queue.html#af044b0e5b5e2d3e1abee242ae1fa7de2">submit_read_fixed</a>(<a class="code hl_typedef" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> fd, <span class="keywordtype">void</span>* buffer, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">size</a>, <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> offset, <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> buffer_index,</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>                            <a class="code hl_typedef" href="classneforce_1_1io__queue.html#aea954f907e37466f3abae65245ad0b8c">completion_handler</a> handler);</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#a057500491da20cb239dabecc77a8dd60">  156</a></span>    <a class="code hl_typedef" href="classneforce_1_1io__queue.html#a0379913200ac44777537415b46542e4e">token</a> <a class="code hl_function" href="classneforce_1_1io__queue.html#a057500491da20cb239dabecc77a8dd60">submit_write_fixed</a>(<a class="code hl_typedef" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> fd, const <span class="keywordtype">void</span>* buffer, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">size</a>, <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> offset,</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>                             <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> buffer_index, <a class="code hl_typedef" href="classneforce_1_1io__queue.html#aea954f907e37466f3abae65245ad0b8c">completion_handler</a> handler);</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#a5522c373b639ea7d34146d9bf18e4feb">  166</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1io__queue.html#a5522c373b639ea7d34146d9bf18e4feb">register_buffers</a>(const <span class="keywordtype">void</span>* const* buffers, const <span class="keywordtype">size_t</span>* sizes, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>);</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#a89dc2a0690007fac2934efd1d17e37fa">  172</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1io__queue.html#a89dc2a0690007fac2934efd1d17e37fa">ready</a>() const noexcept;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#a8ab3edd25add2b142ef509f1d06f7dec">  179</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1io__queue.html#a8ab3edd25add2b142ef509f1d06f7dec">drain</a>(<span class="keywordtype">size_t</span> max_count);</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#a0a0fe8c2df697d38e8cbc2e0d72d4ab4">  186</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1io__queue.html#a0a0fe8c2df697d38e8cbc2e0d72d4ab4">cancel</a>(<a class="code hl_typedef" href="classneforce_1_1io__queue.html#a0379913200ac44777537415b46542e4e">token</a> <span class="keywordtype">id</span>) noexcept;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span></div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#af52abee5a0bcfd453caeacb1b6a1f8e2">  192</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1io__queue.html#a8ab3edd25add2b142ef509f1d06f7dec">drain</a>();</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="classneforce_1_1io__queue.html#ad17e21c8f3122577601162b98e96977b">  197</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1io__queue.html#ad17e21c8f3122577601162b98e96977b">close</a>() noexcept;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>};</div>
+</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> <span class="comment">// IOQueue</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_PLATFORM_LINUX</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_SYSTEM_IO_QUEUE_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1error__code_html"><div class="ttname"><a href="classneforce_1_1error__code.html">neforce::error_code</a></div><div class="ttdoc">错误码</div><div class="ttdef"><b>定义</b> <a href="error__code_8hpp_source.html#l00026">error_code.hpp:26</a></div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a0379913200ac44777537415b46542e4e"><div class="ttname"><a href="classneforce_1_1io__queue.html#a0379913200ac44777537415b46542e4e">neforce::io_queue::token</a></div><div class="ttdeci">uint64_t token</div><div class="ttdoc">提交令牌，0 表示无效</div><div class="ttdef"><b>定义</b> <a href="#l00039">io_queue.hpp:39</a></div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a057500491da20cb239dabecc77a8dd60"><div class="ttname"><a href="classneforce_1_1io__queue.html#a057500491da20cb239dabecc77a8dd60">neforce::io_queue::submit_write_fixed</a></div><div class="ttdeci">token submit_write_fixed(native_handle_type fd, const void *buffer, size_t size, uint64_t offset, uint16_t buffer_index, completion_handler handler)</div><div class="ttdoc">提交一次使用注册缓冲槽的定长写入</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a0a0fe8c2df697d38e8cbc2e0d72d4ab4"><div class="ttname"><a href="classneforce_1_1io__queue.html#a0a0fe8c2df697d38e8cbc2e0d72d4ab4">neforce::io_queue::cancel</a></div><div class="ttdeci">bool cancel(token id) noexcept</div><div class="ttdoc">取消一次尚未完成的提交</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a27b5a1a6382da3660f71ca2f266bb263"><div class="ttname"><a href="classneforce_1_1io__queue.html#a27b5a1a6382da3660f71ca2f266bb263">neforce::io_queue::submit_connect</a></div><div class="ttdeci">token submit_connect(native_handle_type fd, const void *address, size_t address_length, completion_handler handler)</div><div class="ttdoc">提交一次 connect</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a3e7ac6fbe2c0ac97b847ad6ca2b535a8"><div class="ttname"><a href="classneforce_1_1io__queue.html#a3e7ac6fbe2c0ac97b847ad6ca2b535a8">neforce::io_queue::~io_queue</a></div><div class="ttdeci">~io_queue()</div><div class="ttdoc">析构队列</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a3f420509d4888ca8219133970ea9b154"><div class="ttname"><a href="classneforce_1_1io__queue.html#a3f420509d4888ca8219133970ea9b154">neforce::io_queue::io_queue</a></div><div class="ttdeci">io_queue(size_t entries=default_entries)</div><div class="ttdoc">构造队列并创建内核环</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a5522c373b639ea7d34146d9bf18e4feb"><div class="ttname"><a href="classneforce_1_1io__queue.html#a5522c373b639ea7d34146d9bf18e4feb">neforce::io_queue::register_buffers</a></div><div class="ttdeci">bool register_buffers(const void *const *buffers, const size_t *sizes, size_t count)</div><div class="ttdoc">注册固定缓冲</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a5f2121a710472ad5cb736e66d8c39ee1"><div class="ttname"><a href="classneforce_1_1io__queue.html#a5f2121a710472ad5cb736e66d8c39ee1">neforce::io_queue::submit_write</a></div><div class="ttdeci">token submit_write(native_handle_type fd, const void *buffer, size_t size, uint64_t offset, completion_handler handler)</div><div class="ttdoc">提交一次定长写入</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a62df58ba6d6d384ac7beace2bc4cc27d"><div class="ttname"><a href="classneforce_1_1io__queue.html#a62df58ba6d6d384ac7beace2bc4cc27d">neforce::io_queue::submit_read</a></div><div class="ttdeci">token submit_read(native_handle_type fd, void *buffer, size_t size, uint64_t offset, completion_handler handler)</div><div class="ttdoc">提交一次定长读取</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a721fcfba8a1d0e6e71778db255090e28"><div class="ttname"><a href="classneforce_1_1io__queue.html#a721fcfba8a1d0e6e71778db255090e28">neforce::io_queue::pending</a></div><div class="ttdeci">size_t pending() const noexcept</div><div class="ttdoc">查询未完成的提交数量</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a89dc2a0690007fac2934efd1d17e37fa"><div class="ttname"><a href="classneforce_1_1io__queue.html#a89dc2a0690007fac2934efd1d17e37fa">neforce::io_queue::ready</a></div><div class="ttdeci">size_t ready() const noexcept</div><div class="ttdoc">查询完成队列中待回收项的数量</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a8ab3edd25add2b142ef509f1d06f7dec"><div class="ttname"><a href="classneforce_1_1io__queue.html#a8ab3edd25add2b142ef509f1d06f7dec">neforce::io_queue::drain</a></div><div class="ttdeci">size_t drain(size_t max_count)</div><div class="ttdoc">回收完成队列中的完成项</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a9803a71bbe0d75e6a7264870a9d28988"><div class="ttname"><a href="classneforce_1_1io__queue.html#a9803a71bbe0d75e6a7264870a9d28988">neforce::io_queue::available</a></div><div class="ttdeci">static bool available() noexcept</div><div class="ttdoc">探测当前内核是否支持异步 I/O 环</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_aa2c73e93ed07b83100b88995d5727019"><div class="ttname"><a href="classneforce_1_1io__queue.html#aa2c73e93ed07b83100b88995d5727019">neforce::io_queue::native_handle</a></div><div class="ttdeci">native_handle_type native_handle() const noexcept</div><div class="ttdoc">获取环的文件描述符</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_aaed3c04437a2ba43d9a0385526f9abd6"><div class="ttname"><a href="classneforce_1_1io__queue.html#aaed3c04437a2ba43d9a0385526f9abd6">neforce::io_queue::is_open</a></div><div class="ttdeci">bool is_open() const noexcept</div><div class="ttdoc">查询队列是否可用</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_ad17e21c8f3122577601162b98e96977b"><div class="ttname"><a href="classneforce_1_1io__queue.html#ad17e21c8f3122577601162b98e96977b">neforce::io_queue::close</a></div><div class="ttdeci">void close() noexcept</div><div class="ttdoc">关闭内核环并释放映射</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_ae2fec3805bc9d6756cdfe8c24fedeef7"><div class="ttname"><a href="classneforce_1_1io__queue.html#ae2fec3805bc9d6756cdfe8c24fedeef7">neforce::io_queue::submit_accept</a></div><div class="ttdeci">token submit_accept(native_handle_type fd, completion_handler handler)</div><div class="ttdoc">提交一次 accept</div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_aea954f907e37466f3abae65245ad0b8c"><div class="ttname"><a href="classneforce_1_1io__queue.html#aea954f907e37466f3abae65245ad0b8c">neforce::io_queue::completion_handler</a></div><div class="ttdeci">function&lt; void(error_code, size_t)&gt; completion_handler</div><div class="ttdoc">完成回调类型</div><div class="ttdef"><b>定义</b> <a href="#l00042">io_queue.hpp:42</a></div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_aecabf3afff3fcacc15c5b85ade280162"><div class="ttname"><a href="classneforce_1_1io__queue.html#aecabf3afff3fcacc15c5b85ade280162">neforce::io_queue::default_entries</a></div><div class="ttdeci">static constexpr size_t default_entries</div><div class="ttdoc">默认环容量</div><div class="ttdef"><b>定义</b> <a href="#l00045">io_queue.hpp:45</a></div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_af044b0e5b5e2d3e1abee242ae1fa7de2"><div class="ttname"><a href="classneforce_1_1io__queue.html#af044b0e5b5e2d3e1abee242ae1fa7de2">neforce::io_queue::submit_read_fixed</a></div><div class="ttdeci">token submit_read_fixed(native_handle_type fd, void *buffer, size_t size, uint64_t offset, uint16_t buffer_index, completion_handler handler)</div><div class="ttdoc">提交一次使用注册缓冲槽的定长读取</div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="aerror__code_8hpp_html"><div class="ttname"><a href="error__code_8hpp.html">error_code.hpp</a></div><div class="ttdoc">错误码</div></div>
+<div class="ttc" id="afunctional_2function_8hpp_html"><div class="ttname"><a href="functional_2function_8hpp.html">function.hpp</a></div><div class="ttdoc">通用函数包装器</div></div>
+<div class="ttc" id="agroup___core_types_html_ga33de6a1cba865b86a4bc63036a465c0f"><div class="ttname"><a href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">neforce::uint64_t</a></div><div class="ttdeci">unsigned long long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00150">typeinfo/types.hpp:150</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gaae6b483f5dbd1f5318336f6349ff6a6a"><div class="ttname"><a href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">neforce::native_handle_type</a></div><div class="ttdeci">void * native_handle_type</div><div class="ttdoc">系统句柄类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00057">typeinfo/types.hpp:57</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gabca631c03e4d34e2e77587fc66d05f52"><div class="ttname"><a href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">neforce::uint16_t</a></div><div class="ttdeci">unsigned short uint16_t</div><div class="ttdoc">16位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00135">typeinfo/types.hpp:135</a></div></div>
+<div class="ttc" id="agroup___counting_algorithms_html_ga74557c5cb91a609183df695efc54ba60"><div class="ttname"><a href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">neforce::count</a></div><div class="ttdeci">constexpr iter_difference_t&lt; Iterator &gt; count(Iterator first, Iterator last, const T &amp;value)</div><div class="ttdoc">统计范围内等于指定值的元素数量</div><div class="ttdef"><b>定义</b> <a href="search_8hpp_source.html#l00391">search.hpp:391</a></div></div>
+<div class="ttc" id="agroup___type_erasure_functions_html_ga69955a26617401117eaf53fa82162e2b"><div class="ttname"><a href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">neforce::size</a></div><div class="ttdeci">constexpr decltype(auto) size(const Container &amp;cont) noexcept(noexcept(cont.size()))</div><div class="ttdoc">获取容器的大小</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00292">type_erase.hpp:292</a></div></div>
+<div class="ttc" id="aunique__ptr_8hpp_html"><div class="ttname"><a href="unique__ptr_8hpp.html">unique_ptr.hpp</a></div><div class="ttdoc">独占智能指针</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>system</b></li><li class="navelem"><a href="io__queue_8hpp.html">io_queue.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

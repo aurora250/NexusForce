@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="atomic__timed__wait_8hpp" kind="file" language="C++">
     <compoundname>atomic_timed_wait.hpp</compoundname>
-    <includes refid="atomic__wait_8hpp" local="yes">NeForce/core/async/atomic_wait.hpp</includes>
+    <includes refid="atomic__wait_8hpp" local="yes">NeForce/core/atomic/atomic_wait.hpp</includes>
     <includes refid="clocks_8hpp" local="yes">NeForce/core/time/clocks.hpp</includes>
     <includedby refid="semaphore_8hpp" local="yes">semaphore.hpp</includedby>
     <incdepgraph>
@@ -11,363 +11,341 @@
         <link refid="atomic__timed__wait_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="16" relation="include">
+        <childnode refid="39" relation="include">
         </childnode>
       </node>
       <node id="2">
-        <label>NeForce/core/async/atomic_wait.hpp</label>
+        <label>NeForce/core/atomic/atomic_wait.hpp</label>
         <link refid="atomic__wait_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
+        <childnode refid="34" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>NeForce/core/async/futex.hpp</label>
-        <link refid="futex_8hpp"/>
-        <childnode refid="4" relation="include">
+        <childnode refid="35" relation="include">
         </childnode>
       </node>
-      <node id="9">
-        <label>NeForce/core/async/this_thread.hpp</label>
-        <link refid="this__thread_8hpp"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-      </node>
-      <node id="6">
+      <node id="5">
         <label>NeForce/core/config/c++config.hpp</label>
         <link refid="c_09_09config_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
       </node>
-      <node id="8">
+      <node id="7">
         <label>NeForce/core/config/version.hpp</label>
         <link refid="version_8hpp_source"/>
       </node>
-      <node id="10">
+      <node id="36">
         <label>NeForce/core/config/windef.hpp</label>
         <link refid="windef_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-      </node>
-      <node id="20">
-        <label>NeForce/core/exception/exception.hpp</label>
-        <link refid="exception_8hpp"/>
-        <childnode refid="15" relation="include">
-        </childnode>
-      </node>
-      <node id="25">
-        <label>NeForce/core/memory/bit.hpp</label>
-        <link refid="bit_8hpp"/>
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="15">
+      <node id="4">
+        <label>NeForce/core/exception/debug.hpp</label>
+        <link refid="debug_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>NeForce/core/exception/exception.hpp</label>
+        <link refid="exception_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>NeForce/core/memory/bit.hpp</label>
+        <link refid="bit_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
         <label>NeForce/core/memory/memory.hpp</label>
         <link refid="memory_2memory_8hpp"/>
         <childnode refid="4" relation="include">
         </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
       </node>
-      <node id="19">
+      <node id="44">
+        <label>NeForce/core/numeric/constants.hpp</label>
+        <link refid="constants_8hpp_source"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
         <label>NeForce/core/numeric/math.hpp</label>
         <link refid="math_8hpp"/>
-        <childnode refid="20" relation="include">
+        <childnode refid="43" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+      </node>
+      <node id="45">
+        <label>NeForce/core/numeric/numeric_traits.hpp</label>
+        <link refid="numeric__traits_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="46">
+        <label>NeForce/core/numeric/numeric_types.hpp</label>
+        <link refid="numeric__types_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+      </node>
+      <node id="47">
+        <label>NeForce/core/numeric/ratio.hpp</label>
+        <link refid="ratio_8hpp"/>
+        <childnode refid="48" relation="include">
+        </childnode>
+      </node>
+      <node id="48">
+        <label>NeForce/core/numeric/static_numeric.hpp</label>
+        <link refid="static__numeric_8hpp"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>NeForce/core/simd/arch/arm/bytes.hpp</label>
+        <link refid="arch_2arm_2bytes_8hpp_source"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>NeForce/core/simd/arch/arm/compare.hpp</label>
+        <link refid="simd_2arch_2arm_2compare_8hpp_source"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>NeForce/core/simd/arch/arm/memory.hpp</label>
+        <link refid="simd_2arch_2arm_2memory_8hpp_source"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>NeForce/core/simd/arch/arm/sve_memory.hpp</label>
+        <link refid="sve__memory_8hpp"/>
+        <childnode refid="10" relation="include">
         </childnode>
       </node>
       <node id="22">
-        <label>NeForce/core/numeric/numeric_traits.hpp</label>
-        <link refid="numeric__traits_8hpp"/>
-        <childnode refid="5" relation="include">
+        <label>NeForce/core/simd/arch/loongarch/bytes.hpp</label>
+        <link refid="arch_2loongarch_2bytes_8hpp_source"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>NeForce/core/simd/arch/loongarch/compare.hpp</label>
+        <link refid="simd_2arch_2loongarch_2compare_8hpp_source"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>NeForce/core/simd/arch/loongarch/memory.hpp</label>
+        <link refid="simd_2arch_2loongarch_2memory_8hpp_source"/>
+        <childnode refid="10" relation="include">
         </childnode>
       </node>
       <node id="21">
-        <label>NeForce/core/numeric/numeric_types.hpp</label>
-        <link refid="numeric__types_8hpp"/>
+        <label>NeForce/core/simd/arch/riscv/bytes.hpp</label>
+        <link refid="arch_2riscv_2bytes_8hpp_source"/>
         <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>NeForce/core/simd/arch/riscv/compare.hpp</label>
+        <link refid="simd_2arch_2riscv_2compare_8hpp"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>NeForce/core/simd/arch/riscv/memory.hpp</label>
+        <link refid="simd_2arch_2riscv_2memory_8hpp_source"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>NeForce/core/simd/arch/x86/bytes.hpp</label>
+        <link refid="arch_2x86_2bytes_8hpp_source"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>NeForce/core/simd/arch/x86/compare.hpp</label>
+        <link refid="simd_2arch_2x86_2compare_8hpp_source"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>NeForce/core/simd/arch/x86/memory.hpp</label>
+        <link refid="simd_2arch_2x86_2memory_8hpp_source"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>NeForce/core/simd/bytes.hpp</label>
+        <link refid="bytes_8hpp"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
       </node>
       <node id="23">
-        <label>NeForce/core/numeric/ratio.hpp</label>
-        <link refid="ratio_8hpp"/>
+        <label>NeForce/core/simd/compare.hpp</label>
+        <link refid="simd_2compare_8hpp"/>
         <childnode refid="24" relation="include">
         </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
       </node>
-      <node id="24">
-        <label>NeForce/core/numeric/static_numeric.hpp</label>
-        <link refid="static__numeric_8hpp"/>
-        <childnode refid="25" relation="include">
+      <node id="8">
+        <label>NeForce/core/simd/memory.hpp</label>
+        <link refid="simd_2memory_8hpp"/>
+        <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="29" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>NeForce/core/simd/scalar/bytes.hpp</label>
+        <link refid="scalar_2bytes_8hpp_source"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>NeForce/core/simd/scalar/compare.hpp</label>
+        <link refid="simd_2scalar_2compare_8hpp_source"/>
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="16">
-        <label>NeForce/core/time/clocks.hpp</label>
-        <link refid="clocks_8hpp"/>
+        <label>NeForce/core/simd/scalar/lane.hpp</label>
+        <link refid="lane_8hpp"/>
         <childnode refid="17" relation="include">
         </childnode>
       </node>
-      <node id="18">
-        <label>NeForce/core/time/duration.hpp</label>
-        <link refid="duration_8hpp"/>
-        <childnode refid="19" relation="include">
+      <node id="10">
+        <label>NeForce/core/simd/scalar/memory.hpp</label>
+        <link refid="simd_2scalar_2memory_8hpp_source"/>
+        <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
         </childnode>
       </node>
       <node id="17">
-        <label>NeForce/core/time/time_point.hpp</label>
-        <link refid="time__point_8hpp"/>
+        <label>NeForce/core/simd/types.hpp</label>
+        <link refid="simd_2types_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
         <childnode refid="18" relation="include">
         </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
       </node>
-      <node id="4">
+      <node id="34">
+        <label>NeForce/core/sync/futex.hpp</label>
+        <link refid="futex_8hpp"/>
+        <childnode refid="33" relation="include">
+        </childnode>
+      </node>
+      <node id="35">
+        <label>NeForce/core/thread/this_thread.hpp</label>
+        <link refid="this__thread_8hpp"/>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+      </node>
+      <node id="39">
+        <label>NeForce/core/time/clocks.hpp</label>
+        <link refid="clocks_8hpp"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="41">
+        <label>NeForce/core/time/duration.hpp</label>
+        <link refid="duration_8hpp"/>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>NeForce/core/time/time_point.hpp</label>
+        <link refid="time__point_8hpp"/>
+        <childnode refid="41" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
         <label>NeForce/core/typeinfo/type_traits.hpp</label>
         <link refid="type__traits_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>NeForce/core/typeinfo/types.hpp</label>
+        <link refid="typeinfo_2types_8hpp"/>
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="5">
-        <label>NeForce/core/typeinfo/types.hpp</label>
-        <link refid="typeinfo_2types_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-      </node>
-      <node id="7">
+      <node id="6">
         <label>cassert</label>
       </node>
-      <node id="14">
-        <label>ctime</label>
+      <node id="18">
+        <label>immintrin.h</label>
       </node>
-      <node id="11">
+      <node id="19">
+        <label>intrin.h</label>
+      </node>
+      <node id="37">
         <label>processthreadsapi.h</label>
       </node>
-      <node id="13">
-        <label>sched.h</label>
-      </node>
-      <node id="12">
+      <node id="38">
         <label>synchapi.h</label>
       </node>
     </incdepgraph>
     <invincdepgraph>
-      <node id="6">
-        <label>async_compose.hpp</label>
-        <link refid="async__compose_8hpp"/>
-      </node>
-      <node id="5">
-        <label>async_stream.hpp</label>
-        <link refid="async__stream_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-      </node>
       <node id="1">
         <label>atomic_timed_wait.hpp</label>
         <link refid="atomic__timed__wait_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
       </node>
-      <node id="4">
-        <label>cancellation_slot.hpp</label>
-        <link refid="cancellation__slot_8hpp"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="29" relation="include">
-        </childnode>
-      </node>
-      <node id="30">
-        <label>scope_thread.hpp</label>
-        <link refid="scope__thread_8hpp"/>
-      </node>
       <node id="2">
         <label>semaphore.hpp</label>
         <link refid="semaphore_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>stop_token.hpp</label>
-        <link refid="stop__token_8hpp"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="26">
-        <label>file.hpp</label>
-        <link refid="file_8hpp"/>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
-      </node>
-      <node id="25">
-        <label>file_async.hpp</label>
-        <link refid="file__async_8hpp"/>
-        <childnode refid="26" relation="include">
-        </childnode>
-      </node>
-      <node id="28">
-        <label>temp_file.hpp</label>
-        <link refid="temp__file_8hpp"/>
-      </node>
-      <node id="27">
-        <label>file_sink.hpp</label>
-        <link refid="file__sink_8hpp"/>
-      </node>
-      <node id="24">
-        <label>dns_client.hpp</label>
-        <link refid="dns__client_8hpp"/>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
-        </childnode>
-      </node>
-      <node id="9">
-        <label>ftp_client.hpp</label>
-        <link refid="ftp__client_8hpp_source"/>
-      </node>
-      <node id="8">
-        <label>ftp_protocol.hpp</label>
-        <link refid="ftp__protocol_8hpp_source"/>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="10">
-        <label>ftp_server.hpp</label>
-        <link refid="ftp__server_8hpp_source"/>
-      </node>
-      <node id="21">
-        <label>chunked_reader.hpp</label>
-        <link refid="chunked__reader_8hpp"/>
-      </node>
-      <node id="22">
-        <label>http2_connection.hpp</label>
-        <link refid="http2__connection_8hpp"/>
-      </node>
-      <node id="17">
-        <label>http_client.hpp</label>
-        <link refid="http__client_8hpp"/>
-        <childnode refid="18" relation="include">
-        </childnode>
-      </node>
-      <node id="15">
-        <label>http_server.hpp</label>
-        <link refid="http__server_8hpp"/>
-      </node>
-      <node id="18">
-        <label>reverse_proxy.hpp</label>
-        <link refid="reverse__proxy_8hpp"/>
-      </node>
-      <node id="19">
-        <label>websocket.hpp</label>
-        <link refid="websocket_8hpp"/>
-        <childnode refid="15" relation="include">
-        </childnode>
-      </node>
-      <node id="11">
-        <label>smtp_socket.hpp</label>
-        <link refid="smtp__socket_8hpp"/>
-      </node>
-      <node id="13">
-        <label>ssl_acceptor.hpp</label>
-        <link refid="ssl__acceptor_8hpp"/>
-        <childnode refid="14" relation="include">
-        </childnode>
-      </node>
-      <node id="12">
-        <label>ssl_socket.hpp</label>
-        <link refid="ssl__socket_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-      </node>
-      <node id="7">
-        <label>ssl_stream.hpp</label>
-        <link refid="ssl__stream_8hpp"/>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-      </node>
-      <node id="23">
-        <label>tcp_acceptor.hpp</label>
-        <link refid="tcp__acceptor_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-      </node>
-      <node id="16">
-        <label>tcp_client.hpp</label>
-        <link refid="tcp__client_8hpp"/>
-        <childnode refid="17" relation="include">
-        </childnode>
-      </node>
-      <node id="14">
-        <label>tcp_server.hpp</label>
-        <link refid="tcp__server_8hpp"/>
-        <childnode refid="15" relation="include">
-        </childnode>
-      </node>
-      <node id="20">
-        <label>tcp_socket.hpp</label>
-        <link refid="tcp__socket_8hpp"/>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-      </node>
-      <node id="29">
-        <label>udp_socket.hpp</label>
-        <link refid="udp__socket_8hpp"/>
-        <childnode refid="24" relation="include">
-        </childnode>
       </node>
     </invincdepgraph>
     <innerclass refid="structneforce_1_1timed__backoff__spin__policy" prot="public">neforce::timed_backoff_spin_policy</innerclass>
@@ -379,11 +357,11 @@
 <para>此文件扩展了原子等待功能，支持带超时的等待操作。 </para>
     </detaileddescription>
     <programlisting>
-<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>NEFORCE_CORE_ASYNC_ATOMIC_TIMED_WAIT_HPP__</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_CORE_ASYNC_ATOMIC_TIMED_WAIT_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>NEFORCE_CORE_ATOMIC_ATOMIC_TIMED_WAIT_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_CORE_ATOMIC_ATOMIC_TIMED_WAIT_HPP__</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
 <codeline lineno="10"><highlight class="normal"></highlight></codeline>
-<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="atomic__wait_8hpp" kindref="compound">NeForce/core/async/atomic_wait.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="atomic__wait_8hpp" kindref="compound">NeForce/core/atomic/atomic_wait.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="clocks_8hpp" kindref="compound">NeForce/core/time/clocks.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="13"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
 <codeline lineno="14"><highlight class="normal"></highlight></codeline>
@@ -402,13 +380,13 @@
 <codeline lineno="42"><highlight class="normal"></highlight></codeline>
 <codeline lineno="51"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Dur&gt;</highlight></codeline>
 <codeline lineno="52"><highlight class="normal">wait_clock_t::time_point<sp/>to_wait_clock(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>time_point&lt;wait_clock_t,<sp/>Dur&gt;&amp;<sp/>time_point)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ceil&lt;wait_clock_t::duration&gt;(time_point);</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>wait_clock_t::time_point(_NEFORCE<sp/>ceil&lt;wait_clock_t::duration&gt;(time_point.since_epoch()));</highlight></codeline>
 <codeline lineno="54"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="55"><highlight class="normal"></highlight></codeline>
 <codeline lineno="66"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Dur&gt;</highlight></codeline>
 <codeline lineno="67"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>__platform_wait_until_impl(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>platform_wait_t*<sp/>addr,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>platform_wait_t<sp/>old,</highlight></codeline>
 <codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>time_point&lt;wait_clock_t,<sp/>Dur&gt;&amp;<sp/>timeout)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>has_timeout<sp/>=<sp/>(<ref refid="group___condition_variables_1gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc" kindref="member">timeout</ref><sp/>!=<sp/>wait_clock_t::time_point::max());</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>has_timeout<sp/>=<sp/>(<ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref><sp/>!=<sp/>wait_clock_t::time_point::max());</highlight></codeline>
 <codeline lineno="70"><highlight class="normal"></highlight></codeline>
 <codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!has_timeout)<sp/>{</highlight></codeline>
 <codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___futex_1gac3becd0474f931575fafc2ebca61adc6" kindref="member">futex_wait</ref>(</highlight><highlight class="keyword">const_cast&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(addr)),<sp/>old);</highlight></codeline>
@@ -420,7 +398,7 @@
 <codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="80"><highlight class="normal"></highlight></codeline>
-<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>dur<sp/>=<sp/><ref refid="group___condition_variables_1gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc" kindref="member">timeout</ref><sp/>-<sp/>now;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>dur<sp/>=<sp/><ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref><sp/>-<sp/>now;</highlight></codeline>
 <codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>sec<sp/>=<sp/>_NEFORCE<sp/>time_cast&lt;seconds&gt;(dur);</highlight></codeline>
 <codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>ns<sp/>=<sp/>_NEFORCE<sp/>time_cast&lt;nanoseconds&gt;(dur<sp/>-<sp/>sec);</highlight></codeline>
 <codeline lineno="84"><highlight class="normal"></highlight></codeline>
@@ -451,8 +429,8 @@
 <codeline lineno="110"><highlight class="normal"></highlight></codeline>
 <codeline lineno="116"><highlight class="normal"></highlight></codeline>
 <codeline lineno="128"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Clock,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Dur&gt;</highlight></codeline>
-<codeline lineno="129" refid="group___futex_1ga808568f40e3fc3cb6d3a13512fc51393" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___futex_1ga808568f40e3fc3cb6d3a13512fc51393" kindref="member">futex_wait_until</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref>*<sp/>addr,<sp/><ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref><sp/>old,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1time__point" kindref="compound">time_point&lt;Clock, Dur&gt;</ref>&amp;<sp/>timeout)<sp/>{</highlight></codeline>
-<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>inner::__platform_wait_until_dispatch(addr,<sp/>old,<sp/><ref refid="group___condition_variables_1gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc" kindref="member">timeout</ref>);</highlight></codeline>
+<codeline lineno="129" refid="group___futex_1ga808568f40e3fc3cb6d3a13512fc51393" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___futex_1ga808568f40e3fc3cb6d3a13512fc51393" kindref="member">futex_wait_until</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref>*<sp/>addr,<sp/><ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref><sp/>old,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1time__point" kindref="compound">time_point&lt;Clock, Dur&gt;</ref>&amp;<sp/><ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>inner::__platform_wait_until_dispatch(addr,<sp/>old,<sp/><ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref>);</highlight></codeline>
 <codeline lineno="131"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="132"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>Futex</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="134"><highlight class="normal"></highlight></codeline>
@@ -475,9 +453,9 @@
 <codeline lineno="165"><highlight class="normal"></highlight></codeline>
 <codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>elapsed<sp/>=<sp/>now<sp/>-<sp/>start_time;</highlight></codeline>
 <codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(elapsed<sp/>&gt;<sp/>128_ms)<sp/>{</highlight></codeline>
-<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___thread_1ga6766cb5de385633df0df100446f3c544" kindref="member">this_thread::sleep_for</ref>(64_ms);</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___thread_1ga1aa58440b70656320de94e93172e6bfb" kindref="member">this_thread::sleep_for</ref>(64_ms);</highlight></codeline>
 <codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(elapsed<sp/>&gt;<sp/>64_us)<sp/>{</highlight></codeline>
-<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___thread_1ga6766cb5de385633df0df100446f3c544" kindref="member">this_thread::sleep_for</ref>(elapsed<sp/>/<sp/>2);</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___thread_1ga1aa58440b70656320de94e93172e6bfb" kindref="member">this_thread::sleep_for</ref>(elapsed<sp/>/<sp/>2);</highlight></codeline>
 <codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(elapsed<sp/>&gt;<sp/>4_us)<sp/>{</highlight></codeline>
 <codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___thread_1ga51c16e91210951d30fc268938d47b353" kindref="member">this_thread::yield</ref>();</highlight></codeline>
 <codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
@@ -491,8 +469,8 @@
 <codeline lineno="182"><highlight class="normal"></highlight></codeline>
 <codeline lineno="189"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">timed_waiter_pool<sp/>:<sp/>waiter_pool_base<sp/>{</highlight></codeline>
 <codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Clock,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Dur&gt;</highlight></codeline>
-<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>do_wait_until(<ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref>*<sp/>addr,<sp/><ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref><sp/>old,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1time__point" kindref="compound">time_point&lt;Clock, Dur&gt;</ref>&amp;<sp/>timeout)<sp/>{</highlight></codeline>
-<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_NEFORCE<sp/><ref refid="group___futex_1ga808568f40e3fc3cb6d3a13512fc51393" kindref="member">futex_wait_until</ref>(addr,<sp/>old,<sp/>timeout);</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>do_wait_until(<ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref>*<sp/>addr,<sp/><ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref><sp/>old,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1time__point" kindref="compound">time_point&lt;Clock, Dur&gt;</ref>&amp;<sp/><ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_NEFORCE<sp/><ref refid="group___futex_1ga808568f40e3fc3cb6d3a13512fc51393" kindref="member">futex_wait_until</ref>(addr,<sp/>old,<sp/><ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref>);</highlight></codeline>
 <codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="203"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="204"><highlight class="normal"></highlight></codeline>
@@ -502,18 +480,18 @@
 <codeline lineno="215"><highlight class="normal"></highlight></codeline>
 <codeline lineno="216"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>Wait<sp/>=<sp/>EntersWait::value,<sp/>enable_if_t&lt;Wait,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">&gt;<sp/>=<sp/>0&gt;</highlight></codeline>
-<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_ALWAYS_INLINE<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>enter()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" kindref="member">NEFORCE_ALWAYS_INLINE</ref><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>enter()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
 <codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>waiter_.waiter_enter_wait();</highlight></codeline>
 <codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>Wait<sp/>=<sp/>EntersWait::value,<sp/>enable_if_t&lt;!Wait,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">&gt;<sp/>=<sp/>0&gt;</highlight></codeline>
-<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_ALWAYS_INLINE<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>enter()<sp/>const<sp/>noexcept<sp/>{}</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" kindref="member">NEFORCE_ALWAYS_INLINE</ref><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>enter()<sp/>const<sp/>noexcept<sp/>{}</highlight></codeline>
 <codeline lineno="223"><highlight class="normal"></highlight></codeline>
 <codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>Wait<sp/>=<sp/>EntersWait::value,<sp/>enable_if_t&lt;Wait,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">&gt;<sp/>=<sp/>0&gt;</highlight></codeline>
-<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_ALWAYS_INLINE<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>leave()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" kindref="member">NEFORCE_ALWAYS_INLINE</ref><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>leave()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
 <codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>waiter_.waiter_leave_wait();</highlight></codeline>
 <codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>Wait<sp/>=<sp/>EntersWait::value,<sp/>enable_if_t&lt;!Wait,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">&gt;<sp/>=<sp/>0&gt;</highlight></codeline>
-<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_ALWAYS_INLINE<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>leave()<sp/>const<sp/>noexcept<sp/>{}</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" kindref="member">NEFORCE_ALWAYS_INLINE</ref><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>leave()<sp/>const<sp/>noexcept<sp/>{}</highlight></codeline>
 <codeline lineno="230"><highlight class="normal"></highlight></codeline>
 <codeline lineno="231"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
@@ -535,7 +513,7 @@
 <codeline lineno="267"><highlight class="normal"></highlight></codeline>
 <codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Pred,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Clock,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Dur&gt;</highlight></codeline>
 <codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>waiter_do_wait_until(Pred<sp/>pred,<sp/>platform_wait_t<sp/>value,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>time_point&lt;Clock,<sp/>Dur&gt;&amp;<sp/>timeout)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>now<sp/>=<sp/>Clock::now();<sp/>now<sp/>&lt;<sp/><ref refid="group___condition_variables_1gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc" kindref="member">timeout</ref>;<sp/>now<sp/>=<sp/>Clock::now())<sp/>{</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>now<sp/>=<sp/>Clock::now();<sp/>now<sp/>&lt;<sp/><ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref>;<sp/>now<sp/>=<sp/>Clock::now())<sp/>{</highlight></codeline>
 <codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(base_type::waiter_.do_wait_until(base_type::addr_,<sp/>value,<sp/>timeout)<sp/>&amp;&amp;<sp/>pred())<sp/>{</highlight></codeline>
 <codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
@@ -589,27 +567,27 @@
 <codeline lineno="362"><highlight class="normal">NEFORCE_END_INNER__</highlight></codeline>
 <codeline lineno="364"><highlight class="normal"></highlight></codeline>
 <codeline lineno="379"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Func,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Clock,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Dur&gt;</highlight></codeline>
-<codeline lineno="380" refid="group___atomic_operations_1gab3bf77ee5c59d6197641d6f7837cfc64" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___atomic_operations_1gab3bf77ee5c59d6197641d6f7837cfc64" kindref="member">atomic_wait_address_until_v</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T*<sp/>addr,<sp/>T&amp;&amp;<sp/>old,<sp/>Func&amp;&amp;<sp/>func,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1time__point" kindref="compound">time_point&lt;Clock, Dur&gt;</ref>&amp;<sp/>timeout)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="380" refid="group___atomic_operations_1gab3bf77ee5c59d6197641d6f7837cfc64" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___atomic_operations_1gab3bf77ee5c59d6197641d6f7837cfc64" kindref="member">atomic_wait_address_until_v</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T*<sp/>addr,<sp/>T&amp;&amp;<sp/>old,<sp/>Func&amp;&amp;<sp/>func,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1time__point" kindref="compound">time_point&lt;Clock, Dur&gt;</ref>&amp;<sp/><ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref>)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
 <codeline lineno="381"><highlight class="normal"><sp/><sp/><sp/><sp/>inner::enters_timed_wait<sp/>waiter{addr};</highlight></codeline>
-<codeline lineno="382"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>waiter.waiter_do_wait_until_v(old,<sp/>func,<sp/><ref refid="group___condition_variables_1gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc" kindref="member">timeout</ref>);</highlight></codeline>
+<codeline lineno="382"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>waiter.waiter_do_wait_until_v(old,<sp/><ref refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" kindref="member">func</ref>,<sp/><ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref>);</highlight></codeline>
 <codeline lineno="383"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="384"><highlight class="normal"></highlight></codeline>
 <codeline lineno="398"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Pred,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Clock,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Dur&gt;</highlight></codeline>
-<codeline lineno="399" refid="group___atomic_operations_1ga21d583622ad036d2c733519f26c4b45d" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___atomic_operations_1ga21d583622ad036d2c733519f26c4b45d" kindref="member">atomic_wait_address_until</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T*<sp/>addr,<sp/>Pred<sp/>pred,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1time__point" kindref="compound">time_point&lt;Clock, Dur&gt;</ref>&amp;<sp/>timeout)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="399" refid="group___atomic_operations_1ga21d583622ad036d2c733519f26c4b45d" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___atomic_operations_1ga21d583622ad036d2c733519f26c4b45d" kindref="member">atomic_wait_address_until</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T*<sp/>addr,<sp/>Pred<sp/>pred,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1time__point" kindref="compound">time_point&lt;Clock, Dur&gt;</ref>&amp;<sp/><ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref>)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
 <codeline lineno="400"><highlight class="normal"><sp/><sp/><sp/><sp/>inner::enters_timed_wait<sp/>waiter{addr};</highlight></codeline>
-<codeline lineno="401"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>waiter.waiter_do_wait_until(pred,<sp/><ref refid="group___condition_variables_1gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc" kindref="member">timeout</ref>);</highlight></codeline>
+<codeline lineno="401"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>waiter.waiter_do_wait_until(pred,<sp/><ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref>);</highlight></codeline>
 <codeline lineno="402"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="403"><highlight class="normal"></highlight></codeline>
 <codeline lineno="416"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Pred,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Clock,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Dur&gt;</highlight></codeline>
-<codeline lineno="417" refid="group___atomic_operations_1ga1639e70079fe19d6c45f1c60c7622967" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___atomic_operations_1ga21d583622ad036d2c733519f26c4b45d" kindref="member">atomic_wait_address_until</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref>*<sp/>addr,<sp/>Pred<sp/>pred,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1time__point" kindref="compound">time_point&lt;Clock, Dur&gt;</ref>&amp;<sp/>timeout)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="417" refid="group___atomic_operations_1ga1639e70079fe19d6c45f1c60c7622967" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___atomic_operations_1ga21d583622ad036d2c733519f26c4b45d" kindref="member">atomic_wait_address_until</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref>*<sp/>addr,<sp/>Pred<sp/>pred,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1time__point" kindref="compound">time_point&lt;Clock, Dur&gt;</ref>&amp;<sp/><ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref>)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
 <codeline lineno="418"><highlight class="normal"><sp/><sp/><sp/><sp/>inner::bare_timed_wait<sp/>waiter{addr};</highlight></codeline>
-<codeline lineno="419"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>waiter.waiter_do_wait_until(pred,<sp/><ref refid="group___condition_variables_1gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc" kindref="member">timeout</ref>);</highlight></codeline>
+<codeline lineno="419"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>waiter.waiter_do_wait_until(pred,<sp/><ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref>);</highlight></codeline>
 <codeline lineno="420"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="421"><highlight class="normal"></highlight></codeline>
 <codeline lineno="436"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Func,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Rep,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Period&gt;</highlight></codeline>
 <codeline lineno="437" refid="group___atomic_operations_1gab202446704f6c4c3c5e92e5ec10f6ec9" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___atomic_operations_1gab202446704f6c4c3c5e92e5ec10f6ec9" kindref="member">atomic_wait_address_for_v</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T*<sp/>addr,<sp/>T&amp;&amp;<sp/>old,<sp/>Func&amp;&amp;<sp/>func,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1duration" kindref="compound">duration&lt;Rep, Period&gt;</ref>&amp;<sp/>rt)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
 <codeline lineno="438"><highlight class="normal"><sp/><sp/><sp/><sp/>inner::enters_timed_wait<sp/>waiter{addr};</highlight></codeline>
-<codeline lineno="439"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>waiter.waiter_do_wait_for_v(old,<sp/>func,<sp/>rt);</highlight></codeline>
+<codeline lineno="439"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>waiter.waiter_do_wait_for_v(old,<sp/><ref refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" kindref="member">func</ref>,<sp/>rt);</highlight></codeline>
 <codeline lineno="440"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="441"><highlight class="normal"></highlight></codeline>
 <codeline lineno="455"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Pred,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Rep,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Period&gt;</highlight></codeline>
@@ -627,8 +605,8 @@
 <codeline lineno="480"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>AsyncComponents</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="482"><highlight class="normal"></highlight></codeline>
 <codeline lineno="483"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
-<codeline lineno="484"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_ASYNC_ATOMIC_TIMED_WAIT_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="484"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_ATOMIC_ATOMIC_TIMED_WAIT_HPP__</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_timed_wait.hpp"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_timed_wait.hpp"/>
   </compounddef>
 </doxygen>

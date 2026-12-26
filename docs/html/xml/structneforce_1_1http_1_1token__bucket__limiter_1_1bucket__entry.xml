@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1http_1_1token__bucket__limiter_1_1bucket__entry" kind="struct" language="C++" prot="private">
     <compoundname>neforce::http::token_bucket_limiter::bucket_entry</compoundname>
     <sectiondef kind="public-attrib">
@@ -15,21 +15,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="89" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" bodystart="89" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="86" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" bodystart="86" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1http_1_1token__bucket__limiter_1_1bucket__entry_1afb0d1c6ce761e6bb76634d4ee08eaa6e" prot="public" static="no" mutable="no">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
-        <definition>uint64_t neforce::http::token_bucket_limiter::bucket_entry::last_access_ms</definition>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1token__bucket__limiter_1_1bucket__entry_1aedff70b7f27b1cd98c53c2392157efba" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::http::token_bucket_limiter::bucket_entry::last_access</definition>
         <argsstring></argsstring>
-        <name>last_access_ms</name>
-        <qualifiedname>neforce::http::token_bucket_limiter::bucket_entry::last_access_ms</qualifiedname>
+        <name>last_access</name>
+        <qualifiedname>neforce::http::token_bucket_limiter::bucket_entry::last_access</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="90" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" bodystart="90" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="87" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" bodystart="87" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -37,10 +37,17 @@
     <detaileddescription>
     </detaileddescription>
     <collaborationgraph>
+      <node id="3">
+        <label>neforce::duration&lt; int64_t, milli &gt;</label>
+        <link refid="structneforce_1_1duration"/>
+      </node>
       <node id="2">
         <label>neforce::http::token_bucket</label>
         <link refid="structneforce_1_1http_1_1token__bucket"/>
         <childnode refid="3" relation="usage">
+          <edgelabel>last_refill</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
           <edgelabel>mutex_</edgelabel>
         </childnode>
       </node>
@@ -49,16 +56,19 @@
         <childnode refid="2" relation="usage">
           <edgelabel>bucket</edgelabel>
         </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>last_access</edgelabel>
+        </childnode>
       </node>
-      <node id="3">
+      <node id="4">
         <label>neforce::mutex</label>
         <link refid="classneforce_1_1mutex"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="88" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" bodystart="88" bodyend="91"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="85" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" bodystart="85" bodyend="88"/>
     <listofallmembers>
       <member refid="structneforce_1_1http_1_1token__bucket__limiter_1_1bucket__entry_1a0d9e79d8fba9578ed5030612a4c48ac1" prot="public" virt="non-virtual"><scope>neforce::http::token_bucket_limiter::bucket_entry</scope><name>bucket</name></member>
-      <member refid="structneforce_1_1http_1_1token__bucket__limiter_1_1bucket__entry_1afb0d1c6ce761e6bb76634d4ee08eaa6e" prot="public" virt="non-virtual"><scope>neforce::http::token_bucket_limiter::bucket_entry</scope><name>last_access_ms</name></member>
+      <member refid="structneforce_1_1http_1_1token__bucket__limiter_1_1bucket__entry_1aedff70b7f27b1cd98c53c2392157efba" prot="public" virt="non-virtual"><scope>neforce::http::token_bucket_limiter::bucket_entry</scope><name>last_access</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

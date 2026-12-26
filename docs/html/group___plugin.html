@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 插件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___plugin.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___plugin.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -109,22 +130,17 @@ $(function(){initNavTree('group___plugin.html','',''); });
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 宏定义</h2></td></tr>
-<tr class="memitem:gaf25d3a0e4b54927bc59ad58466f31dcc" id="r_gaf25d3a0e4b54927bc59ad58466f31dcc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gaf25d3a0e4b54927bc59ad58466f31dcc">NEFORCE_PLUGIN_CREATE_FUNC</a>&#160;&#160;&#160;&quot;create_plugin&quot;</td></tr>
+<tr class="memitem:gaf25d3a0e4b54927bc59ad58466f31dcc" id="r_gaf25d3a0e4b54927bc59ad58466f31dcc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gaf25d3a0e4b54927bc59ad58466f31dcc">NEFORCE_PLUGIN_CREATE_FUNC</a></td></tr>
 <tr class="memdesc:gaf25d3a0e4b54927bc59ad58466f31dcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">插件创建函数名称  <br /></td></tr>
-<tr class="memitem:gad609af93bddb00f7c05edb56b9dc08bf" id="r_gad609af93bddb00f7c05edb56b9dc08bf"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gad609af93bddb00f7c05edb56b9dc08bf">NEFORCE_PLUGIN_DESTROY_FUNC</a>&#160;&#160;&#160;&quot;destroy_plugin&quot;</td></tr>
+<tr class="memitem:gad609af93bddb00f7c05edb56b9dc08bf" id="r_gad609af93bddb00f7c05edb56b9dc08bf"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gad609af93bddb00f7c05edb56b9dc08bf">NEFORCE_PLUGIN_DESTROY_FUNC</a></td></tr>
 <tr class="memdesc:gad609af93bddb00f7c05edb56b9dc08bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">插件销毁函数名称  <br /></td></tr>
+<tr class="memitem:ga20bd79dc9d88527673c06ee08867383a" id="r_ga20bd79dc9d88527673c06ee08867383a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga20bd79dc9d88527673c06ee08867383a">NEFORCE_PLUGIN_EXPORT</a></td></tr>
+<tr class="memdesc:ga20bd79dc9d88527673c06ee08867383a"><td class="mdescLeft">&#160;</td><td class="mdescRight">插件入口点导出属性  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 类型定义</h2></td></tr>
-<tr class="memitem:gabd8ce662d9b26e04d67499473f021442" id="r_gabd8ce662d9b26e04d67499473f021442"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gabd8ce662d9b26e04d67499473f021442">neforce::plugin_ptr</a> = <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt;<a class="el" href="structneforce_1_1iplugin.html">iplugin</a>, <a class="el" href="structneforce_1_1plugin__deleter.html">plugin_deleter</a>&gt;</td></tr>
+<tr class="memitem:gabd8ce662d9b26e04d67499473f021442" id="r_gabd8ce662d9b26e04d67499473f021442"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gabd8ce662d9b26e04d67499473f021442">neforce::plugin_ptr</a></td></tr>
 <tr class="memdesc:gabd8ce662d9b26e04d67499473f021442"><td class="mdescLeft">&#160;</td><td class="mdescRight">插件唯一指针类型  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
-函数</h2></td></tr>
-<tr class="memitem:gacc30f46adda4b5fce81a8ed81ca292e6" id="r_gacc30f46adda4b5fce81a8ed81ca292e6"><td class="memItemLeft"><a class="el" href="structneforce_1_1iplugin.html">iplugin</a> *&#160;</td><td class="memItemRight"><a class="el" href="#gacc30f46adda4b5fce81a8ed81ca292e6">neforce::create_plugin</a> ()</td></tr>
-<tr class="memdesc:gacc30f46adda4b5fce81a8ed81ca292e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建插件实例  <br /></td></tr>
-<tr class="memitem:gad7adaf72e0a7e6ae7dfd0eba89279952" id="r_gad7adaf72e0a7e6ae7dfd0eba89279952"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gad7adaf72e0a7e6ae7dfd0eba89279952">neforce::destroy_plugin</a> (<a class="el" href="structneforce_1_1iplugin.html">iplugin</a> *p)</td></tr>
-<tr class="memdesc:gad7adaf72e0a7e6ae7dfd0eba89279952"><td class="mdescLeft">&#160;</td><td class="mdescRight">销毁插件实例  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>动态加载插件管理 </p>
@@ -136,13 +152,13 @@ $(function(){initNavTree('group___plugin.html','',''); });
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define NEFORCE_PLUGIN_CREATE_FUNC&#160;&#160;&#160;&quot;create_plugin&quot;</td>
+          <td class="memname">#define NEFORCE_PLUGIN_CREATE_FUNC</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>插件创建函数名称 </p>
-<p>插件必须导出的创建函数名，用于实例化插件对象。 </p>
+<p>插件必须导出的创建函数名，用于实例化插件对象。 该函数无参数，返回新创建的插件对象指针，指针所有权移交插件管理器。 </p>
 
 <p class="definition">在文件 <a class="el" href="plugin__entry_8hpp_source.html">plugin_entry.hpp</a> 第 <a class="el" href="plugin__entry_8hpp_source.html#l00028">28</a> 行定义.</p>
 
@@ -155,15 +171,35 @@ $(function(){initNavTree('group___plugin.html','',''); });
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define NEFORCE_PLUGIN_DESTROY_FUNC&#160;&#160;&#160;&quot;destroy_plugin&quot;</td>
+          <td class="memname">#define NEFORCE_PLUGIN_DESTROY_FUNC</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>插件销毁函数名称 </p>
-<p>插件必须导出的销毁函数名，用于释放插件对象。 </p>
+<p>插件必须导出的销毁函数名，用于释放插件对象。 该函数接收创建函数返回的指针并释放其全部资源。 </p>
 
-<p class="definition">在文件 <a class="el" href="plugin__entry_8hpp_source.html">plugin_entry.hpp</a> 第 <a class="el" href="plugin__entry_8hpp_source.html#l00036">36</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="plugin__entry_8hpp_source.html">plugin_entry.hpp</a> 第 <a class="el" href="plugin__entry_8hpp_source.html#l00037">37</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga20bd79dc9d88527673c06ee08867383a" name="ga20bd79dc9d88527673c06ee08867383a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga20bd79dc9d88527673c06ee08867383a">&#9670;&#160;</a></span>NEFORCE_PLUGIN_EXPORT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NEFORCE_PLUGIN_EXPORT</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>插件入口点导出属性 </p>
+<p>同时给出 C 链接与动态库导出属性，插件定义入口函数时必须使用。</p>
+<dl class="section note"><dt>注解</dt><dd>缺少该属性时符号名会被修饰或对外不可见，插件管理器将无法解析入口点。 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="plugin__entry_8hpp_source.html">plugin_entry.hpp</a> 第 <a class="el" href="plugin__entry_8hpp_source.html#l00048">48</a> 行定义.</p>
 
 </div>
 </div>
@@ -175,7 +211,7 @@ $(function(){initNavTree('group___plugin.html','',''); });
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#gabd8ce662d9b26e04d67499473f021442">neforce::plugin_ptr</a> = <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt;<a class="el" href="structneforce_1_1iplugin.html">iplugin</a>, <a class="el" href="structneforce_1_1plugin__deleter.html">plugin_deleter</a>&gt;</td>
+          <td class="memname">using <a class="el" href="#gabd8ce662d9b26e04d67499473f021442">neforce::plugin_ptr</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -184,62 +220,6 @@ $(function(){initNavTree('group___plugin.html','',''); });
 <p>使用自定义删除器管理插件对象生命周期， 确保插件从正确的动态库中卸载。 </p>
 
 <p class="definition">在文件 <a class="el" href="iplugin_8hpp_source.html">iplugin.hpp</a> 第 <a class="el" href="iplugin_8hpp_source.html#l00155">155</a> 行定义.</p>
-
-</div>
-</div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
-<a id="gacc30f46adda4b5fce81a8ed81ca292e6" name="gacc30f46adda4b5fce81a8ed81ca292e6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gacc30f46adda4b5fce81a8ed81ca292e6">&#9670;&#160;</a></span>create_plugin()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structneforce_1_1iplugin.html">iplugin</a> * neforce::create_plugin </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>创建插件实例 </p>
-<dl class="section return"><dt>返回</dt><dd>指向新创建的插件对象的指针</dd></dl>
-<p>此函数必须由插件实现并导出，用于创建插件实例。 返回的指针将由 destroy_plugin 函数销毁。 </p>
-
-<p class="reference">引用了 <a class="el" href="#gacc30f46adda4b5fce81a8ed81ca292e6">create_plugin()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="#gacc30f46adda4b5fce81a8ed81ca292e6">create_plugin()</a>.</p>
-
-</div>
-</div>
-<a id="gad7adaf72e0a7e6ae7dfd0eba89279952" name="gad7adaf72e0a7e6ae7dfd0eba89279952"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gad7adaf72e0a7e6ae7dfd0eba89279952">&#9670;&#160;</a></span>destroy_plugin()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void neforce::destroy_plugin </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structneforce_1_1iplugin.html">iplugin</a> *</td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>销毁插件实例 </p>
-<dl class="params"><dt>参数</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">p</td><td>要销毁的插件对象指针</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>此函数必须由插件实现并导出，用于销毁通过 create_plugin 创建的插件对象。释放所有相关资源。 </p>
-
-<p class="reference">引用了 <a class="el" href="#gad7adaf72e0a7e6ae7dfd0eba89279952">destroy_plugin()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="#gad7adaf72e0a7e6ae7dfd0eba89279952">destroy_plugin()</a>.</p>
 
 </div>
 </div>
@@ -256,7 +236,7 @@ $(function(){initNavTree('group___plugin.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

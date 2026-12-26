@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1console__sink" kind="class" language="C++" prot="public" final="yes">
     <compoundname>neforce::console_sink</compoundname>
     <basecompoundref refid="classneforce_1_1log__sink" prot="public" virt="non-virtual">neforce::log_sink</basecompoundref>
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="99" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="136" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1console__sink_1a081522f092c5429036faa4b72dadd711" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -49,7 +49,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="102" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="141" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1console__sink_1af50891890192e6adf45b9977f4627333" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool neforce::console_sink::is_thread_safe</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>is_thread_safe</name>
+        <qualifiedname>neforce::console_sink::is_thread_safe</qualifiedname>
+        <reimplements refid="classneforce_1_1log__sink_1a696d164f81c15c8fcf84355338737b2a">is_thread_safe</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>true，控制台输出内部已同步 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="146" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="146" bodyend="146"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -71,86 +89,73 @@
       </node>
     </inheritancegraph>
     <collaborationgraph>
+      <node id="5">
+        <label>neforce::atomic&lt; const neforce::log_formatter * &gt;</label>
+        <link refid="structneforce_1_1atomic"/>
+      </node>
+      <node id="7">
+        <label>neforce::atomic&lt; int64_t &gt;</label>
+        <link refid="structneforce_1_1atomic"/>
+      </node>
       <node id="1">
         <label>neforce::console_sink</label>
         <link refid="classneforce_1_1console__sink"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="11">
-        <label>neforce::iarithmetic&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1iarithmetic"/>
-      </node>
-      <node id="12">
-        <label>neforce::ibinary&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1ibinary"/>
-      </node>
-      <node id="8">
-        <label>neforce::icommon&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1icommon"/>
-        <childnode refid="9" relation="public-inheritance">
-        </childnode>
-        <childnode refid="10" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="9">
-        <label>neforce::icomparable&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1icomparable"/>
-      </node>
-      <node id="10">
-        <label>neforce::ihashable&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1ihashable"/>
-      </node>
-      <node id="5">
-        <label>neforce::iobject&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1iobject"/>
-        <childnode refid="6" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="7">
-        <label>neforce::ipackage&lt; timestamp, int64_t &gt;</label>
-        <link refid="structneforce_1_1ipackage"/>
-        <childnode refid="8" relation="public-inheritance">
-        </childnode>
-        <childnode refid="11" relation="public-inheritance">
-        </childnode>
-        <childnode refid="12" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="6">
-        <label>neforce::istringify&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1istringify"/>
-      </node>
       <node id="2">
         <label>neforce::log_sink</label>
         <link refid="classneforce_1_1log__sink"/>
         <childnode refid="3" relation="usage">
-          <edgelabel>formatter_</edgelabel>
+          <edgelabel>current_formatter_</edgelabel>
         </childnode>
         <childnode refid="4" relation="usage">
+          <edgelabel>retired_formatters_</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>formatter_</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>formatter_mutex_</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>flush_interval_ms_</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
           <edgelabel>last_flush_</edgelabel>
         </childnode>
       </node>
-      <node id="4">
-        <label>neforce::timestamp</label>
-        <link refid="classneforce_1_1timestamp"/>
-        <childnode refid="5" relation="public-inheritance">
-        </childnode>
-        <childnode refid="7" relation="public-inheritance">
-        </childnode>
+      <node id="6">
+        <label>neforce::mutex</label>
+        <link refid="classneforce_1_1mutex"/>
       </node>
       <node id="3">
-        <label>neforce::unique_ptr&lt; neforce::log_formatter &gt;</label>
-        <link refid="classneforce_1_1unique__ptr"/>
+        <label>neforce::shared_ptr&lt; neforce::log_formatter &gt;</label>
+        <link refid="classneforce_1_1shared__ptr"/>
+      </node>
+      <node id="8">
+        <label>neforce::time_point&lt; steady_clock &gt;</label>
+        <link refid="structneforce_1_1time__point"/>
+      </node>
+      <node id="4">
+        <label>neforce::vector&lt; neforce::shared_ptr&lt; neforce::log_formatter &gt; &gt;</label>
+        <link refid="classneforce_1_1vector"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="93" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="93" bodyend="103"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="130" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="130" bodyend="147"/>
     <listofallmembers>
+      <member refid="classneforce_1_1log__sink_1a4029a1729896a32ef031f998fabd744a" prot="protected" virt="non-virtual"><scope>neforce::console_sink</scope><name>current_formatter_</name></member>
       <member refid="classneforce_1_1console__sink_1a081522f092c5429036faa4b72dadd711" prot="public" virt="virtual"><scope>neforce::console_sink</scope><name>flush</name></member>
-      <member refid="classneforce_1_1log__sink_1a20202837f41ea67c95a482da70dcdf24" prot="protected" virt="non-virtual"><scope>neforce::console_sink</scope><name>flush_interval_ms_</name></member>
-      <member refid="classneforce_1_1log__sink_1aa87bf6d5f55e3913491eb4f90ef54645" prot="protected" virt="non-virtual"><scope>neforce::console_sink</scope><name>formatter_</name></member>
-      <member refid="classneforce_1_1log__sink_1a19e8a905a3619df08d8c0d4f447c3ddb" prot="protected" virt="non-virtual"><scope>neforce::console_sink</scope><name>last_flush_</name></member>
+      <member refid="classneforce_1_1log__sink_1a3eb771187d87ede4eacc863eba08ff9f" prot="protected" virt="non-virtual"><scope>neforce::console_sink</scope><name>flush_interval_ms_</name></member>
+      <member refid="classneforce_1_1log__sink_1ab9a99f287458840ca482d5f5ad7c3fdd" prot="protected" virt="non-virtual"><scope>neforce::console_sink</scope><name>format_event</name></member>
+      <member refid="classneforce_1_1log__sink_1a267702fbb2fe1300d025ec60aa89306e" prot="protected" virt="non-virtual"><scope>neforce::console_sink</scope><name>format_event_into</name></member>
+      <member refid="classneforce_1_1log__sink_1aa736837de7da620540378877dfeb0022" prot="protected" virt="non-virtual"><scope>neforce::console_sink</scope><name>formatter_</name></member>
+      <member refid="classneforce_1_1log__sink_1a58656c8a45ef3b121dbb73e25e5a80a2" prot="protected" virt="non-virtual"><scope>neforce::console_sink</scope><name>formatter_mutex_</name></member>
+      <member refid="classneforce_1_1log__sink_1a7e6dca536fdf016c5893b3125fbe79f2" prot="public" virt="virtual"><scope>neforce::console_sink</scope><name>is_fork_safe</name></member>
+      <member refid="classneforce_1_1console__sink_1af50891890192e6adf45b9977f4627333" prot="public" virt="virtual"><scope>neforce::console_sink</scope><name>is_thread_safe</name></member>
+      <member refid="classneforce_1_1log__sink_1aa7b3dae3a7d90cbb4954865f538133b6" prot="protected" virt="non-virtual"><scope>neforce::console_sink</scope><name>last_flush_</name></member>
       <member refid="classneforce_1_1console__sink_1aef5c912eb4fe0b0f07323685b8934dfc" prot="public" virt="virtual"><scope>neforce::console_sink</scope><name>log</name></member>
+      <member refid="classneforce_1_1log__sink_1a8f88e8c969751f552cb333f3574fdab7" prot="protected" virt="non-virtual"><scope>neforce::console_sink</scope><name>retired_formatters_</name></member>
       <member refid="classneforce_1_1log__sink_1a38e0cb3009f5cb19d39dffb1d318ba04" prot="public" virt="non-virtual"><scope>neforce::console_sink</scope><name>set_flush_interval</name></member>
       <member refid="classneforce_1_1log__sink_1af0b4935ff56015fe69ceb1a8fa5e95b3" prot="public" virt="non-virtual"><scope>neforce::console_sink</scope><name>set_formatter</name></member>
       <member refid="classneforce_1_1log__sink_1a40f707cb6305b81f8bc526b3ab02513a" prot="public" virt="non-virtual"><scope>neforce::console_sink</scope><name>should_auto_flush</name></member>

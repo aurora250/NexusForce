@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 原子操作</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___atomic_operations.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___atomic_operations.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -177,7 +198,7 @@ $(function(){initNavTree('group___atomic_operations.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 类型定义</h2></td></tr>
 <tr class="memitem:ga5f6c45665d13cf79cb4ec9ee9cea7c32" id="r_ga5f6c45665d13cf79cb4ec9ee9cea7c32"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga5f6c45665d13cf79cb4ec9ee9cea7c32 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga5f6c45665d13cf79cb4ec9ee9cea7c32">neforce::atomic_diff_t</a> = <a class="el" href="group___type_traits_utilities.html#gaa9ea3c80d957cac4f923264b29fddb54">conditional_t</a>&lt;<a class="el" href="group___base_type_qualifier_check.html#gaa86104a58ef8a3d169d5561f25d42c36">is_pointer_v</a>&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a>, <a class="el" href="group___remove_qualifiers.html#ga96e09ef56664e8a317f6f1bef5f555c2">remove_volatile_t</a>&lt;T&gt;&gt;</td></tr>
+<tr class="memitem:ga5f6c45665d13cf79cb4ec9ee9cea7c32 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga5f6c45665d13cf79cb4ec9ee9cea7c32">neforce::atomic_diff_t</a></td></tr>
 <tr class="memdesc:ga5f6c45665d13cf79cb4ec9ee9cea7c32"><td class="mdescLeft">&#160;</td><td class="mdescRight">原子操作的差值类型  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
@@ -258,7 +279,7 @@ $(function(){initNavTree('group___atomic_operations.html','',''); });
 <tr class="memitem:ga9c2e4eb7edd02e7ddc8aace43d21ac5c" id="r_ga9c2e4eb7edd02e7ddc8aace43d21ac5c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga9c2e4eb7edd02e7ddc8aace43d21ac5c template"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#ga9c2e4eb7edd02e7ddc8aace43d21ac5c">neforce::atomic_sub_fetch_any</a> (T *ptr, <a class="el" href="group___remove_qualifiers.html#ga96e09ef56664e8a317f6f1bef5f555c2">remove_volatile_t</a>&lt; T &gt; value, <a class="el" href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">memory_order</a> mo) noexcept</td></tr>
 <tr class="memdesc:ga9c2e4eb7edd02e7ddc8aace43d21ac5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">通用原子减去并获取操作  <br /></td></tr>
-<tr class="memitem:gaa99ffbf4b9d6de26e0e6de3003f2bb28" id="r_gaa99ffbf4b9d6de26e0e6de3003f2bb28"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Align&gt; </td></tr>
+<tr class="memitem:gaa99ffbf4b9d6de26e0e6de3003f2bb28" id="r_gaa99ffbf4b9d6de26e0e6de3003f2bb28"><td class="memTemplParams" colspan="2">template&lt;size_t Size, size_t Align&gt; </td></tr>
 <tr class="memitem:gaa99ffbf4b9d6de26e0e6de3003f2bb28 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#gaa99ffbf4b9d6de26e0e6de3003f2bb28">neforce::is_always_lock_free</a> () noexcept</td></tr>
 <tr class="memdesc:gaa99ffbf4b9d6de26e0e6de3003f2bb28"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否支持无锁操作  <br /></td></tr>
 <tr class="memitem:gab3bf77ee5c59d6197641d6f7837cfc64" id="r_gab3bf77ee5c59d6197641d6f7837cfc64"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Func, typename Clock, typename Dur&gt; </td></tr>
@@ -304,7 +325,7 @@ $(function(){initNavTree('group___atomic_operations.html','',''); });
 template&lt;typename T&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#ga5f6c45665d13cf79cb4ec9ee9cea7c32">neforce::atomic_diff_t</a> = <a class="el" href="group___type_traits_utilities.html#gaa9ea3c80d957cac4f923264b29fddb54">conditional_t</a>&lt;<a class="el" href="group___base_type_qualifier_check.html#gaa86104a58ef8a3d169d5561f25d42c36">is_pointer_v</a>&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a>, <a class="el" href="group___remove_qualifiers.html#ga96e09ef56664e8a317f6f1bef5f555c2">remove_volatile_t</a>&lt;T&gt;&gt;</td>
+          <td class="memname">using <a class="el" href="#ga5f6c45665d13cf79cb4ec9ee9cea7c32">neforce::atomic_diff_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -317,7 +338,7 @@ template&lt;typename T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00473">473</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00484">484</a> 行定义.</p>
 
 </div>
 </div>
@@ -374,11 +395,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>添加后的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00849">849</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00871">871</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00849">atomic_add_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00733">atomic_fetch_add()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00871">atomic_add_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00755">atomic_fetch_add()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00849">atomic_add_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01533">neforce::atomic_base&lt; char &gt;::operator++()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01538">neforce::atomic_base&lt; char &gt;::operator++()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03018">neforce::atomic_ref_base&lt; T, true, false &gt;::operator++()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01556">neforce::atomic_base&lt; char &gt;::operator+=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01563">neforce::atomic_base&lt; char &gt;::operator+=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03031">neforce::atomic_ref_base&lt; T, true, false &gt;::operator+=()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00871">atomic_add_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01555">neforce::atomic_base&lt; char &gt;::operator++()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01560">neforce::atomic_base&lt; char &gt;::operator++()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03019">neforce::atomic_ref_base&lt; T, true, false &gt;::operator++()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01578">neforce::atomic_base&lt; char &gt;::operator+=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01585">neforce::atomic_base&lt; char &gt;::operator+=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03032">neforce::atomic_ref_base&lt; T, true, false &gt;::operator+=()</a>.</p>
 
 </div>
 </div>
@@ -433,11 +454,11 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>添加后的值 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01219">1219</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01241">1241</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l01219">atomic_add_fetch_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00952">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01130">atomic_load_any()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00173">memory_order_relaxed</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l01241">atomic_add_fetch_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00974">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01152">atomic_load_any()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00172">memory_order_relaxed</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01219">atomic_add_fetch_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02615">neforce::atomic_float_base&lt; Float &gt;::operator+=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02622">neforce::atomic_float_base&lt; Float &gt;::operator+=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03237">neforce::atomic_ref_base&lt; Float, false, true &gt;::operator+=()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01241">atomic_add_fetch_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02616">neforce::atomic_float_base&lt; Float &gt;::operator+=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02623">neforce::atomic_float_base&lt; Float &gt;::operator+=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03238">neforce::atomic_ref_base&lt; Float, false, true &gt;::operator+=()</a>.</p>
 
 </div>
 </div>
@@ -493,11 +514,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>操作后的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00889">889</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00911">911</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00889">atomic_and_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00777">atomic_fetch_and()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00911">atomic_and_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00799">atomic_fetch_and()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00889">atomic_and_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01588">neforce::atomic_base&lt; char &gt;::operator&amp;=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01595">neforce::atomic_base&lt; char &gt;::operator&amp;=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03045">neforce::atomic_ref_base&lt; T, true, false &gt;::operator&amp;=()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00911">atomic_and_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01610">neforce::atomic_base&lt; char &gt;::operator&amp;=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01617">neforce::atomic_base&lt; char &gt;::operator&amp;=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03046">neforce::atomic_ref_base&lt; T, true, false &gt;::operator&amp;=()</a>.</p>
 
 </div>
 </div>
@@ -567,11 +588,11 @@ template&lt;typename T&gt; </div>
 <dd>
 要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00698">698</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00720">720</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00698">atomic_cmpexch_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00557">atomic_cmpexch_weak()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="memory__order_8hpp_source.html#l00297">is_valid_cmpexch_failure_order()</a>, <a class="el" href="debug_8hpp_source.html#l00047">NEFORCE_CONSTEXPR_ASSERT</a> , 以及 <a class="el" href="condition__variable_8hpp_source.html#l00034">success</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00720">atomic_cmpexch_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00579">atomic_cmpexch_weak()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="memory__order_8hpp_source.html#l00292">is_valid_cmpexch_failure_order()</a>, <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>, <a class="el" href="debug_8hpp_source.html#l00049">NEFORCE_CONSTEXPR_ASSERT</a> , 以及 <a class="el" href="errc_8hpp_source.html#l00030">success</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00698">atomic_cmpexch_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02929">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_strong()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02906">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_strong()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00720">atomic_cmpexch_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02930">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_strong()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02907">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_strong()</a>.</p>
 
 </div>
 </div>
@@ -639,11 +660,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>是否交换成功 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>强比较交换保证不伪失败 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01073">1073</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01095">1095</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l01073">atomic_cmpexch_strong_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00952">atomic_cmpexch_weak_any()</a>, <a class="el" href="memory__order_8hpp_source.html#l00297">is_valid_cmpexch_failure_order()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00125">memory_compare()</a>, <a class="el" href="memory__order_8hpp_source.html#l00183">memory_order_seq_cst</a>, <a class="el" href="debug_8hpp_source.html#l00047">NEFORCE_CONSTEXPR_ASSERT</a> , 以及 <a class="el" href="condition__variable_8hpp_source.html#l00034">success</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l01095">atomic_cmpexch_strong_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00974">atomic_cmpexch_weak_any()</a>, <a class="el" href="memory__order_8hpp_source.html#l00292">is_valid_cmpexch_failure_order()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00177">memory_compare()</a>, <a class="el" href="memory__order_8hpp_source.html#l00182">memory_order_seq_cst</a>, <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>, <a class="el" href="debug_8hpp_source.html#l00049">NEFORCE_CONSTEXPR_ASSERT</a> , 以及 <a class="el" href="errc_8hpp_source.html#l00030">success</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01073">atomic_cmpexch_strong_any()</a>, <a class="el" href="atomic_8hpp_source.html#l00208">neforce::atomic&lt; T &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic_8hpp_source.html#l00218">neforce::atomic&lt; T &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01782">neforce::atomic_base&lt; char &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01791">neforce::atomic_base&lt; char &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02271">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02282">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02545">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02552">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02514">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02522">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03189">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03166">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03386">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03363">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02781">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_strong()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02758">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_strong()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01095">atomic_cmpexch_strong_any()</a>, <a class="el" href="atomic_8hpp_source.html#l00201">neforce::atomic&lt; T &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic_8hpp_source.html#l00211">neforce::atomic&lt; T &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01797">neforce::atomic_base&lt; char &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01806">neforce::atomic_base&lt; char &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02279">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02290">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02546">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02553">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02515">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02523">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03190">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03167">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03387">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03364">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02782">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_strong()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02759">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_strong()</a>.</p>
 
 </div>
 </div>
@@ -713,11 +734,11 @@ template&lt;typename T&gt; </div>
 <dd>
 要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00557">557</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00579">579</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00557">atomic_cmpexch_weak()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="memory__order_8hpp_source.html#l00297">is_valid_cmpexch_failure_order()</a>, <a class="el" href="memory__order_8hpp_source.html#l00183">memory_order_seq_cst</a>, <a class="el" href="debug_8hpp_source.html#l00047">NEFORCE_CONSTEXPR_ASSERT</a> , 以及 <a class="el" href="condition__variable_8hpp_source.html#l00034">success</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00579">atomic_cmpexch_weak()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="memory__order_8hpp_source.html#l00292">is_valid_cmpexch_failure_order()</a>, <a class="el" href="memory__order_8hpp_source.html#l00182">memory_order_seq_cst</a>, <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>, <a class="el" href="debug_8hpp_source.html#l00049">NEFORCE_CONSTEXPR_ASSERT</a> , 以及 <a class="el" href="errc_8hpp_source.html#l00030">success</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00698">atomic_cmpexch_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00557">atomic_cmpexch_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02918">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_weak()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02894">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_weak()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00720">atomic_cmpexch_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00579">atomic_cmpexch_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02919">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_weak()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02895">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_weak()</a>.</p>
 
 </div>
 </div>
@@ -785,11 +806,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>是否交换成功 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>弱比较交换可能伪失败，需要循环重试 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00952">952</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00974">974</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00952">atomic_cmpexch_weak_any()</a>, <a class="el" href="memory__order_8hpp_source.html#l00297">is_valid_cmpexch_failure_order()</a>, <a class="el" href="memory__order_8hpp_source.html#l00183">memory_order_seq_cst</a>, <a class="el" href="debug_8hpp_source.html#l00047">NEFORCE_CONSTEXPR_ASSERT</a> , 以及 <a class="el" href="condition__variable_8hpp_source.html#l00034">success</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00974">atomic_cmpexch_weak_any()</a>, <a class="el" href="memory__order_8hpp_source.html#l00292">is_valid_cmpexch_failure_order()</a>, <a class="el" href="memory__order_8hpp_source.html#l00182">memory_order_seq_cst</a>, <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>, <a class="el" href="debug_8hpp_source.html#l00049">NEFORCE_CONSTEXPR_ASSERT</a> , 以及 <a class="el" href="errc_8hpp_source.html#l00030">success</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01219">atomic_add_fetch_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01073">atomic_cmpexch_strong_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00952">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01158">atomic_exchange_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01183">atomic_fetch_add_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01201">atomic_fetch_sub_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01110">atomic_store_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01237">atomic_sub_fetch_any()</a>, <a class="el" href="atomic_8hpp_source.html#l00167">neforce::atomic&lt; T &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic_8hpp_source.html#l00176">neforce::atomic&lt; T &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01740">neforce::atomic_base&lt; char &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01748">neforce::atomic_base&lt; char &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02225">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02235">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02530">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02537">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02498">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02506">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03178">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03153">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03375">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03350">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02770">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_weak()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02746">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_weak()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01241">atomic_add_fetch_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01095">atomic_cmpexch_strong_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00974">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01180">atomic_exchange_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01205">atomic_fetch_add_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01223">atomic_fetch_sub_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01132">atomic_store_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01259">atomic_sub_fetch_any()</a>, <a class="el" href="atomic_8hpp_source.html#l00160">neforce::atomic&lt; T &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic_8hpp_source.html#l00169">neforce::atomic&lt; T &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01755">neforce::atomic_base&lt; char &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01763">neforce::atomic_base&lt; char &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02233">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02243">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02531">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02538">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02499">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02507">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03179">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03154">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03376">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03351">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02771">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_weak()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02747">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_weak()</a>.</p>
 
 </div>
 </div>
@@ -845,11 +866,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>交换前的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00530">530</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00552">552</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00530">atomic_exchange()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00183">memory_order_seq_cst</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00552">atomic_exchange()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="memory__order_8hpp_source.html#l00182">memory_order_seq_cst</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00530">atomic_exchange()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01720">neforce::atomic_base&lt; char &gt;::exchange()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01727">neforce::atomic_base&lt; char &gt;::exchange()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02882">neforce::atomic_ref_base&lt; T, true, false &gt;::exchange()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00552">atomic_exchange()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01735">neforce::atomic_base&lt; char &gt;::exchange()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01742">neforce::atomic_base&lt; char &gt;::exchange()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02883">neforce::atomic_ref_base&lt; T, true, false &gt;::exchange()</a>.</p>
 
 </div>
 </div>
@@ -905,11 +926,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>交换前的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>用于非整数类型的原子交换 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01158">1158</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01180">1180</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">addressof()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00952">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01158">atomic_exchange_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01130">atomic_load_any()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00173">memory_order_relaxed</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">addressof()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00974">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01180">atomic_exchange_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01152">atomic_load_any()</a>, <a class="el" href="memory__order_8hpp_source.html#l00172">memory_order_relaxed</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01158">atomic_exchange_any()</a>, <a class="el" href="atomic_8hpp_source.html#l00148">neforce::atomic&lt; T &gt;::exchange()</a>, <a class="el" href="atomic_8hpp_source.html#l00155">neforce::atomic&lt; T &gt;::exchange()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02484">neforce::atomic_float_base&lt; Float &gt;::exchange()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02491">neforce::atomic_float_base&lt; Float &gt;::exchange()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03141">neforce::atomic_ref_base&lt; Float, false, true &gt;::exchange()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03338">neforce::atomic_ref_base&lt; T *, false, false &gt;::exchange()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02734">neforce::atomic_ref_base&lt; T, false, false &gt;::exchange()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01180">atomic_exchange_any()</a>, <a class="el" href="atomic_8hpp_source.html#l00141">neforce::atomic&lt; T &gt;::exchange()</a>, <a class="el" href="atomic_8hpp_source.html#l00148">neforce::atomic&lt; T &gt;::exchange()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02485">neforce::atomic_float_base&lt; Float &gt;::exchange()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02492">neforce::atomic_float_base&lt; Float &gt;::exchange()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03142">neforce::atomic_ref_base&lt; Float, false, true &gt;::exchange()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03339">neforce::atomic_ref_base&lt; T *, false, false &gt;::exchange()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02735">neforce::atomic_ref_base&lt; T, false, false &gt;::exchange()</a>.</p>
 
 </div>
 </div>
@@ -965,11 +986,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>添加前的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00733">733</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00755">755</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00733">atomic_fetch_add()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00183">memory_order_seq_cst</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00755">atomic_fetch_add()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="memory__order_8hpp_source.html#l00182">memory_order_seq_cst</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00849">atomic_add_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00733">atomic_fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00757">atomic_fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01842">neforce::atomic_base&lt; char &gt;::fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01850">neforce::atomic_base&lt; char &gt;::fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02958">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_add()</a> , 以及 <a class="el" href="semaphore_8hpp_source.html#l00099">neforce::atomic_semaphore&lt; 1 &gt;::release()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00871">atomic_add_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00755">atomic_fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00779">atomic_fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01857">neforce::atomic_base&lt; char &gt;::fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01865">neforce::atomic_base&lt; char &gt;::fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02959">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_add()</a> , 以及 <a class="el" href="semaphore_8hpp_source.html#l00101">neforce::atomic_semaphore&lt; 1 &gt;::release()</a>.</p>
 
 </div>
 </div>
@@ -1024,11 +1045,11 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>添加前的值 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01183">1183</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01205">1205</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00952">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01183">atomic_fetch_add_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01130">atomic_load_any()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00173">memory_order_relaxed</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00974">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01205">atomic_fetch_add_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01152">atomic_load_any()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00172">memory_order_relaxed</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01183">atomic_fetch_add_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02335">neforce::atomic_base&lt; T * &gt;::fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02346">neforce::atomic_base&lt; T * &gt;::fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02582">neforce::atomic_float_base&lt; Float &gt;::fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02589">neforce::atomic_float_base&lt; Float &gt;::fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03218">neforce::atomic_ref_base&lt; Float, false, true &gt;::fetch_add()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03415">neforce::atomic_ref_base&lt; T *, false, false &gt;::fetch_add()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01205">atomic_fetch_add_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02343">neforce::atomic_base&lt; T * &gt;::fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02354">neforce::atomic_base&lt; T * &gt;::fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02583">neforce::atomic_float_base&lt; Float &gt;::fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02590">neforce::atomic_float_base&lt; Float &gt;::fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03219">neforce::atomic_ref_base&lt; Float, false, true &gt;::fetch_add()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03416">neforce::atomic_ref_base&lt; T *, false, false &gt;::fetch_add()</a>.</p>
 
 </div>
 </div>
@@ -1084,11 +1105,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>操作前的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00777">777</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00799">799</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00777">atomic_fetch_and()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00183">memory_order_seq_cst</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00799">atomic_fetch_and()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="memory__order_8hpp_source.html#l00182">memory_order_seq_cst</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00889">atomic_and_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00777">atomic_fetch_and()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01880">neforce::atomic_base&lt; char &gt;::fetch_and()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01888">neforce::atomic_base&lt; char &gt;::fetch_and()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02978">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_and()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00911">atomic_and_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00799">atomic_fetch_and()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01895">neforce::atomic_base&lt; char &gt;::fetch_and()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01903">neforce::atomic_base&lt; char &gt;::fetch_and()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02979">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_and()</a>.</p>
 
 </div>
 </div>
@@ -1144,11 +1165,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>操作前的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00801">801</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00823">823</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00801">atomic_fetch_or()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00183">memory_order_seq_cst</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00823">atomic_fetch_or()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="memory__order_8hpp_source.html#l00182">memory_order_seq_cst</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00801">atomic_fetch_or()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00909">atomic_or_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01899">neforce::atomic_base&lt; char &gt;::fetch_or()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01906">neforce::atomic_base&lt; char &gt;::fetch_or()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02988">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_or()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00823">atomic_fetch_or()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00931">atomic_or_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01914">neforce::atomic_base&lt; char &gt;::fetch_or()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01921">neforce::atomic_base&lt; char &gt;::fetch_or()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02989">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_or()</a>.</p>
 
 </div>
 </div>
@@ -1204,11 +1225,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>减去前的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00757">757</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00779">779</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00733">atomic_fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00757">atomic_fetch_sub()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00755">atomic_fetch_add()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00779">atomic_fetch_sub()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00757">atomic_fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00869">atomic_sub_fetch()</a>, <a class="el" href="latch_8hpp_source.html#l00070">neforce::latch::count_down()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01861">neforce::atomic_base&lt; char &gt;::fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01869">neforce::atomic_base&lt; char &gt;::fetch_sub()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02968">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_sub()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00779">atomic_fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00891">atomic_sub_fetch()</a>, <a class="el" href="latch_8hpp_source.html#l00070">neforce::latch::count_down()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01876">neforce::atomic_base&lt; char &gt;::fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01884">neforce::atomic_base&lt; char &gt;::fetch_sub()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02969">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_sub()</a>.</p>
 
 </div>
 </div>
@@ -1263,11 +1284,11 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>减去前的值 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01201">1201</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01223">1223</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00952">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01201">atomic_fetch_sub_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01130">atomic_load_any()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00173">memory_order_relaxed</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00974">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01223">atomic_fetch_sub_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01152">atomic_load_any()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00172">memory_order_relaxed</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01201">atomic_fetch_sub_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02360">neforce::atomic_base&lt; T * &gt;::fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02371">neforce::atomic_base&lt; T * &gt;::fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02599">neforce::atomic_float_base&lt; Float &gt;::fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02606">neforce::atomic_float_base&lt; Float &gt;::fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03228">neforce::atomic_ref_base&lt; Float, false, true &gt;::fetch_sub()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03428">neforce::atomic_ref_base&lt; T *, false, false &gt;::fetch_sub()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01223">atomic_fetch_sub_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02368">neforce::atomic_base&lt; T * &gt;::fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02379">neforce::atomic_base&lt; T * &gt;::fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02600">neforce::atomic_float_base&lt; Float &gt;::fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02607">neforce::atomic_float_base&lt; Float &gt;::fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03229">neforce::atomic_ref_base&lt; Float, false, true &gt;::fetch_sub()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03429">neforce::atomic_ref_base&lt; T *, false, false &gt;::fetch_sub()</a>.</p>
 
 </div>
 </div>
@@ -1323,11 +1344,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>操作前的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00825">825</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00847">847</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00825">atomic_fetch_xor()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00183">memory_order_seq_cst</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00847">atomic_fetch_xor()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="memory__order_8hpp_source.html#l00182">memory_order_seq_cst</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00825">atomic_fetch_xor()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00929">atomic_xor_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01917">neforce::atomic_base&lt; char &gt;::fetch_xor()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01925">neforce::atomic_base&lt; char &gt;::fetch_xor()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02998">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_xor()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00847">atomic_fetch_xor()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00951">atomic_xor_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01932">neforce::atomic_base&lt; char &gt;::fetch_xor()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01940">neforce::atomic_base&lt; char &gt;::fetch_xor()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02999">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_xor()</a>.</p>
 
 </div>
 </div>
@@ -1377,11 +1398,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>加载的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00507">507</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00524">524</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00507">atomic_load()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="memory__order_8hpp_source.html#l00177">memory_order_acquire</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00183">memory_order_seq_cst</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00524">atomic_load()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="memory__order_8hpp_source.html#l00176">memory_order_acquire</a>, <a class="el" href="memory__order_8hpp_source.html#l00182">memory_order_seq_cst</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00507">atomic_load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01687">neforce::atomic_base&lt; char &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01702">neforce::atomic_base&lt; char &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02874">neforce::atomic_ref_base&lt; T, true, false &gt;::load()</a> , 以及 <a class="el" href="latch_8hpp_source.html#l00083">neforce::latch::try_wait()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00524">atomic_load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01702">neforce::atomic_base&lt; char &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01717">neforce::atomic_base&lt; char &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02875">neforce::atomic_ref_base&lt; T, true, false &gt;::load()</a> , 以及 <a class="el" href="latch_8hpp_source.html#l00083">neforce::latch::try_wait()</a>.</p>
 
 </div>
 </div>
@@ -1431,11 +1452,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>加载的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>用于非整数类型的原子加载 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01130">1130</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01152">1152</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l01130">atomic_load_any()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00029">memory_copy()</a>, <a class="el" href="memory__order_8hpp_source.html#l00177">memory_order_acquire</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00183">memory_order_seq_cst</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l01152">atomic_load_any()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00031">memory_copy()</a>, <a class="el" href="memory__order_8hpp_source.html#l00176">memory_order_acquire</a>, <a class="el" href="memory__order_8hpp_source.html#l00182">memory_order_seq_cst</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01219">atomic_add_fetch_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01158">atomic_exchange_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01183">atomic_fetch_add_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01201">atomic_fetch_sub_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01130">atomic_load_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01237">atomic_sub_fetch_any()</a>, <a class="el" href="atomic_8hpp_source.html#l00131">neforce::atomic&lt; T &gt;::load()</a>, <a class="el" href="atomic_8hpp_source.html#l00138">neforce::atomic&lt; T &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02460">neforce::atomic_float_base&lt; Float &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02467">neforce::atomic_float_base&lt; Float &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03131">neforce::atomic_ref_base&lt; Float, false, true &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03330">neforce::atomic_ref_base&lt; T *, false, false &gt;::load()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02726">neforce::atomic_ref_base&lt; T, false, false &gt;::load()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01241">atomic_add_fetch_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01180">atomic_exchange_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01205">atomic_fetch_add_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01223">atomic_fetch_sub_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01152">atomic_load_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01259">atomic_sub_fetch_any()</a>, <a class="el" href="atomic_8hpp_source.html#l00124">neforce::atomic&lt; T &gt;::load()</a>, <a class="el" href="atomic_8hpp_source.html#l00131">neforce::atomic&lt; T &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02461">neforce::atomic_float_base&lt; Float &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02468">neforce::atomic_float_base&lt; Float &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03132">neforce::atomic_ref_base&lt; Float, false, true &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03331">neforce::atomic_ref_base&lt; T *, false, false &gt;::load()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02727">neforce::atomic_ref_base&lt; T, false, false &gt;::load()</a>.</p>
 
 </div>
 </div>
@@ -1488,7 +1509,7 @@ template&lt;typename T&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="atomic__wait_8hpp_source.html#l00448">atomic_notify_address()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__wait_8hpp_source.html#l00448">atomic_notify_address()</a>, <a class="el" href="latch_8hpp_source.html#l00070">neforce::latch::count_down()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01834">neforce::atomic_base&lt; char &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02327">neforce::atomic_base&lt; T * &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01395">neforce::atomic_flag::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02574">neforce::atomic_float_base&lt; Float &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03210">neforce::atomic_ref_base&lt; Float, false, true &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03407">neforce::atomic_ref_base&lt; T *, false, false &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02802">neforce::atomic_ref_base&lt; T, false, false &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02950">neforce::atomic_ref_base&lt; T, true, false &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01829">neforce::atomic_base&lt; char &gt;::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02322">neforce::atomic_base&lt; T * &gt;::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01390">neforce::atomic_flag::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02569">neforce::atomic_float_base&lt; Float &gt;::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03205">neforce::atomic_ref_base&lt; Float, false, true &gt;::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03402">neforce::atomic_ref_base&lt; T *, false, false &gt;::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02797">neforce::atomic_ref_base&lt; T, false, false &gt;::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02945">neforce::atomic_ref_base&lt; T, true, false &gt;::notify_one()</a> , 以及 <a class="el" href="semaphore_8hpp_source.html#l00099">neforce::atomic_semaphore&lt; 1 &gt;::release()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__wait_8hpp_source.html#l00448">atomic_notify_address()</a>, <a class="el" href="latch_8hpp_source.html#l00070">neforce::latch::count_down()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01849">neforce::atomic_base&lt; char &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02335">neforce::atomic_base&lt; T * &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01417">neforce::atomic_flag::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02575">neforce::atomic_float_base&lt; Float &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03211">neforce::atomic_ref_base&lt; Float, false, true &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03408">neforce::atomic_ref_base&lt; T *, false, false &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02803">neforce::atomic_ref_base&lt; T, false, false &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02951">neforce::atomic_ref_base&lt; T, true, false &gt;::notify_all()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01844">neforce::atomic_base&lt; char &gt;::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02330">neforce::atomic_base&lt; T * &gt;::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01412">neforce::atomic_flag::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02570">neforce::atomic_float_base&lt; Float &gt;::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03206">neforce::atomic_ref_base&lt; Float, false, true &gt;::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03403">neforce::atomic_ref_base&lt; T *, false, false &gt;::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02798">neforce::atomic_ref_base&lt; T, false, false &gt;::notify_one()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02946">neforce::atomic_ref_base&lt; T, true, false &gt;::notify_one()</a> , 以及 <a class="el" href="semaphore_8hpp_source.html#l00101">neforce::atomic_semaphore&lt; 1 &gt;::release()</a>.</p>
 
 </div>
 </div>
@@ -1544,11 +1565,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>操作后的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00909">909</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00931">931</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00801">atomic_fetch_or()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00909">atomic_or_fetch()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00823">atomic_fetch_or()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00931">atomic_or_fetch()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00909">atomic_or_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01604">neforce::atomic_base&lt; char &gt;::operator|=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01611">neforce::atomic_base&lt; char &gt;::operator|=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03052">neforce::atomic_ref_base&lt; T, true, false &gt;::operator|=()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00931">atomic_or_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01626">neforce::atomic_base&lt; char &gt;::operator|=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01633">neforce::atomic_base&lt; char &gt;::operator|=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03053">neforce::atomic_ref_base&lt; T, true, false &gt;::operator|=()</a>.</p>
 
 </div>
 </div>
@@ -1586,7 +1607,7 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00083">83</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00083">atomic_signal_fence()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00173">memory_order_relaxed</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00083">atomic_signal_fence()</a>, <a class="el" href="memory__order_8hpp_source.html#l00172">memory_order_relaxed</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00083">atomic_signal_fence()</a>.</p>
 
@@ -1648,7 +1669,7 @@ template&lt;typename Pred, typename Spin = default_spin_policy&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="atomic__wait_8hpp_source.html#l00053">atomic_spin()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__wait_8hpp_source.html#l00053">atomic_spin()</a> , 以及 <a class="el" href="semaphore_8hpp_source.html#l00122">neforce::atomic_semaphore&lt; 1 &gt;::try_acquire()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__wait_8hpp_source.html#l00053">atomic_spin()</a> , 以及 <a class="el" href="semaphore_8hpp_source.html#l00124">neforce::atomic_semaphore&lt; 1 &gt;::try_acquire()</a>.</p>
 
 </div>
 </div>
@@ -1703,11 +1724,11 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section note"><dt>注解</dt><dd>要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00485">485</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00496">496</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00485">atomic_store()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="memory__order_8hpp_source.html#l00179">memory_order_release</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00183">memory_order_seq_cst</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00496">atomic_store()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="memory__order_8hpp_source.html#l00178">memory_order_release</a>, <a class="el" href="memory__order_8hpp_source.html#l00182">memory_order_seq_cst</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00485">atomic_store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01401">neforce::atomic_flag::clear()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01423">neforce::atomic_flag::clear()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01651">neforce::atomic_base&lt; char &gt;::store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01668">neforce::atomic_base&lt; char &gt;::store()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02865">neforce::atomic_ref_base&lt; T, true, false &gt;::store()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00496">atomic_store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01423">neforce::atomic_flag::clear()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01445">neforce::atomic_flag::clear()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01666">neforce::atomic_base&lt; char &gt;::store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01683">neforce::atomic_base&lt; char &gt;::store()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02866">neforce::atomic_ref_base&lt; T, true, false &gt;::store()</a>.</p>
 
 </div>
 </div>
@@ -1762,11 +1783,11 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section note"><dt>注解</dt><dd>用于非整数类型的原子存储 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01110">1110</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01132">1132</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">addressof()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00952">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01110">atomic_store_any()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00173">memory_order_relaxed</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">addressof()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00974">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01132">atomic_store_any()</a>, <a class="el" href="memory__order_8hpp_source.html#l00172">memory_order_relaxed</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01110">atomic_store_any()</a>, <a class="el" href="atomic_8hpp_source.html#l00115">neforce::atomic&lt; T &gt;::store()</a>, <a class="el" href="atomic_8hpp_source.html#l00122">neforce::atomic&lt; T &gt;::store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02446">neforce::atomic_float_base&lt; Float &gt;::store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02453">neforce::atomic_float_base&lt; Float &gt;::store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03122">neforce::atomic_ref_base&lt; Float, false, true &gt;::store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03321">neforce::atomic_ref_base&lt; T *, false, false &gt;::store()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02717">neforce::atomic_ref_base&lt; T, false, false &gt;::store()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01132">atomic_store_any()</a>, <a class="el" href="atomic_8hpp_source.html#l00108">neforce::atomic&lt; T &gt;::store()</a>, <a class="el" href="atomic_8hpp_source.html#l00115">neforce::atomic&lt; T &gt;::store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02447">neforce::atomic_float_base&lt; Float &gt;::store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02454">neforce::atomic_float_base&lt; Float &gt;::store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03123">neforce::atomic_ref_base&lt; Float, false, true &gt;::store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03322">neforce::atomic_ref_base&lt; T *, false, false &gt;::store()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02718">neforce::atomic_ref_base&lt; T, false, false &gt;::store()</a>.</p>
 
 </div>
 </div>
@@ -1822,11 +1843,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>减去后的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00869">869</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00891">891</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00757">atomic_fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00869">atomic_sub_fetch()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00779">atomic_fetch_sub()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00891">atomic_sub_fetch()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00869">atomic_sub_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01544">neforce::atomic_base&lt; char &gt;::operator--()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01549">neforce::atomic_base&lt; char &gt;::operator--()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03024">neforce::atomic_ref_base&lt; T, true, false &gt;::operator--()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01572">neforce::atomic_base&lt; char &gt;::operator-=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01579">neforce::atomic_base&lt; char &gt;::operator-=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03038">neforce::atomic_ref_base&lt; T, true, false &gt;::operator-=()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00891">atomic_sub_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01566">neforce::atomic_base&lt; char &gt;::operator--()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01571">neforce::atomic_base&lt; char &gt;::operator--()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03025">neforce::atomic_ref_base&lt; T, true, false &gt;::operator--()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01594">neforce::atomic_base&lt; char &gt;::operator-=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01601">neforce::atomic_base&lt; char &gt;::operator-=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03039">neforce::atomic_ref_base&lt; T, true, false &gt;::operator-=()</a>.</p>
 
 </div>
 </div>
@@ -1881,11 +1902,11 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>减去后的值 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01237">1237</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01259">1259</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00952">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01130">atomic_load_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01237">atomic_sub_fetch_any()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00173">memory_order_relaxed</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00974">atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01152">atomic_load_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01259">atomic_sub_fetch_any()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00172">memory_order_relaxed</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01237">atomic_sub_fetch_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02631">neforce::atomic_float_base&lt; Float &gt;::operator-=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02638">neforce::atomic_float_base&lt; Float &gt;::operator-=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03246">neforce::atomic_ref_base&lt; Float, false, true &gt;::operator-=()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01259">atomic_sub_fetch_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02632">neforce::atomic_float_base&lt; Float &gt;::operator-=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02639">neforce::atomic_float_base&lt; Float &gt;::operator-=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03247">neforce::atomic_ref_base&lt; Float, false, true &gt;::operator-=()</a>.</p>
 
 </div>
 </div>
@@ -1923,7 +1944,7 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00045">45</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00045">atomic_thread_fence()</a>, <a class="el" href="memory__order_8hpp_source.html#l00177">memory_order_acquire</a>, <a class="el" href="memory__order_8hpp_source.html#l00175">memory_order_consume</a>, <a class="el" href="memory__order_8hpp_source.html#l00173">memory_order_relaxed</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00183">memory_order_seq_cst</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00045">atomic_thread_fence()</a>, <a class="el" href="memory__order_8hpp_source.html#l00176">memory_order_acquire</a>, <a class="el" href="memory__order_8hpp_source.html#l00174">memory_order_consume</a>, <a class="el" href="memory__order_8hpp_source.html#l00172">memory_order_relaxed</a>, <a class="el" href="memory__order_8hpp_source.html#l00182">memory_order_seq_cst</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00045">atomic_thread_fence()</a>.</p>
 
@@ -1979,7 +2000,7 @@ template&lt;typename T, typename Pred&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="atomic__wait_8hpp_source.html#l00433">atomic_wait_address()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="semaphore_8hpp_source.html#l00111">neforce::atomic_semaphore&lt; 1 &gt;::acquire()</a>, <a class="el" href="atomic__wait_8hpp_source.html#l00433">atomic_wait_address()</a>, <a class="el" href="latch_8hpp_source.html#l00094">neforce::latch::wait()</a> , 以及 <a class="el" href="barrier_8hpp_source.html#l00176">neforce::tree_barrier&lt; CmplFunc &gt;::wait()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="semaphore_8hpp_source.html#l00113">neforce::atomic_semaphore&lt; 1 &gt;::acquire()</a>, <a class="el" href="atomic__wait_8hpp_source.html#l00433">atomic_wait_address()</a>, <a class="el" href="latch_8hpp_source.html#l00094">neforce::latch::wait()</a> , 以及 <a class="el" href="barrier_8hpp_source.html#l00176">neforce::tree_barrier&lt; CmplFunc &gt;::wait()</a>.</p>
 
 </div>
 </div>
@@ -2102,7 +2123,7 @@ template&lt;typename T, typename Pred, typename Rep, typename Period&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00456">atomic_wait_address_for()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00474">atomic_wait_address_for()</a>, <a class="el" href="atomic__timed__wait_8hpp_source.html#l00456">atomic_wait_address_for()</a> , 以及 <a class="el" href="semaphore_8hpp_source.html#l00138">neforce::atomic_semaphore&lt; 1 &gt;::try_acquire_for()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00474">atomic_wait_address_for()</a>, <a class="el" href="atomic__timed__wait_8hpp_source.html#l00456">atomic_wait_address_for()</a> , 以及 <a class="el" href="semaphore_8hpp_source.html#l00140">neforce::atomic_semaphore&lt; 1 &gt;::try_acquire_for()</a>.</p>
 
 </div>
 </div>
@@ -2169,7 +2190,7 @@ template&lt;typename T, typename Func, typename Rep, typename Period&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="atomic__timed__wait_8hpp_source.html">atomic_timed_wait.hpp</a> 第 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00437">437</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00437">atomic_wait_address_for_v()</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00437">atomic_wait_address_for_v()</a> , 以及 <a class="el" href="log__formatter_8hpp_source.html#l00033">func</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00437">atomic_wait_address_for_v()</a>.</p>
 
@@ -2231,7 +2252,7 @@ template&lt;typename Pred, typename Clock, typename Dur&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="atomic__timed__wait_8hpp_source.html">atomic_timed_wait.hpp</a> 第 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00417">417</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00399">atomic_wait_address_until()</a> , 以及 <a class="el" href="condition__variable_8hpp_source.html#l00035">timeout</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00399">atomic_wait_address_until()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">timeout()</a>.</p>
 
 </div>
 </div>
@@ -2292,9 +2313,9 @@ template&lt;typename T, typename Pred, typename Clock, typename Dur&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="atomic__timed__wait_8hpp_source.html">atomic_timed_wait.hpp</a> 第 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00399">399</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00399">atomic_wait_address_until()</a> , 以及 <a class="el" href="condition__variable_8hpp_source.html#l00035">timeout</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00399">atomic_wait_address_until()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">timeout()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00417">atomic_wait_address_until()</a>, <a class="el" href="atomic__timed__wait_8hpp_source.html#l00399">atomic_wait_address_until()</a> , 以及 <a class="el" href="semaphore_8hpp_source.html#l00153">neforce::atomic_semaphore&lt; 1 &gt;::try_acquire_until()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00417">atomic_wait_address_until()</a>, <a class="el" href="atomic__timed__wait_8hpp_source.html#l00399">atomic_wait_address_until()</a> , 以及 <a class="el" href="semaphore_8hpp_source.html#l00155">neforce::atomic_semaphore&lt; 1 &gt;::try_acquire_until()</a>.</p>
 
 </div>
 </div>
@@ -2361,7 +2382,7 @@ template&lt;typename T, typename Func, typename Clock, typename Dur&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="atomic__timed__wait_8hpp_source.html">atomic_timed_wait.hpp</a> 第 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00380">380</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00380">atomic_wait_address_until_v()</a> , 以及 <a class="el" href="condition__variable_8hpp_source.html#l00035">timeout</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00380">atomic_wait_address_until_v()</a>, <a class="el" href="log__formatter_8hpp_source.html#l00033">func</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">timeout()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="atomic__timed__wait_8hpp_source.html#l00380">atomic_wait_address_until_v()</a>.</p>
 
@@ -2423,7 +2444,7 @@ template&lt;typename T, typename Func&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="atomic__wait_8hpp_source.html#l00418">atomic_wait_address_v()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__wait_8hpp_source.html#l00418">atomic_wait_address_v()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01822">neforce::atomic_base&lt; char &gt;::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02315">neforce::atomic_base&lt; T * &gt;::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01371">neforce::atomic_flag::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01380">neforce::atomic_flag::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02562">neforce::atomic_float_base&lt; Float &gt;::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03198">neforce::atomic_ref_base&lt; Float, false, true &gt;::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03395">neforce::atomic_ref_base&lt; T *, false, false &gt;::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02790">neforce::atomic_ref_base&lt; T, false, false &gt;::wait()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02938">neforce::atomic_ref_base&lt; T, true, false &gt;::wait()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__wait_8hpp_source.html#l00418">atomic_wait_address_v()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01837">neforce::atomic_base&lt; char &gt;::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02323">neforce::atomic_base&lt; T * &gt;::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01393">neforce::atomic_flag::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01402">neforce::atomic_flag::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02563">neforce::atomic_float_base&lt; Float &gt;::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03199">neforce::atomic_ref_base&lt; Float, false, true &gt;::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03396">neforce::atomic_ref_base&lt; T *, false, false &gt;::wait()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02791">neforce::atomic_ref_base&lt; T, false, false &gt;::wait()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02939">neforce::atomic_ref_base&lt; T, true, false &gt;::wait()</a>.</p>
 
 </div>
 </div>
@@ -2479,11 +2500,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>操作后的值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>要求操作类型为整形 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00929">929</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l00951">951</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00825">atomic_fetch_xor()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00929">atomic_xor_fetch()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l00847">atomic_fetch_xor()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00951">atomic_xor_fetch()</a>, <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00929">atomic_xor_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01620">neforce::atomic_base&lt; char &gt;::operator^=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01627">neforce::atomic_base&lt; char &gt;::operator^=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03059">neforce::atomic_ref_base&lt; T, true, false &gt;::operator^=()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00951">atomic_xor_fetch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01642">neforce::atomic_base&lt; char &gt;::operator^=()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01649">neforce::atomic_base&lt; char &gt;::operator^=()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l03060">neforce::atomic_ref_base&lt; T, true, false &gt;::operator^=()</a>.</p>
 
 </div>
 </div>
@@ -2493,7 +2514,7 @@ template&lt;typename T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Align&gt; </div>
+template&lt;size_t Size, size_t Align&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2522,11 +2543,11 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 </dl>
 <dl class="section return"><dt>返回</dt><dd>是否支持无锁操作 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01254">1254</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="atomic__base_8hpp_source.html">atomic_base.hpp</a> 第 <a class="el" href="atomic__base_8hpp_source.html#l01276">1276</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l01254">is_always_lock_free()</a>.</p>
+<p class="reference">引用了 <a class="el" href="atomic__base_8hpp_source.html#l01276">is_always_lock_free()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01254">is_always_lock_free()</a>, <a class="el" href="atomic_8hpp_source.html#l00099">neforce::atomic&lt; T &gt;::is_lock_free()</a>, <a class="el" href="atomic_8hpp_source.html#l00106">neforce::atomic&lt; T &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01635">neforce::atomic_base&lt; char &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01642">neforce::atomic_base&lt; char &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02066">neforce::atomic_base&lt; T * &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02073">neforce::atomic_base&lt; T * &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02432">neforce::atomic_float_base&lt; Float &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02439">neforce::atomic_float_base&lt; Float &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03113">neforce::atomic_ref_base&lt; Float, false, true &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03312">neforce::atomic_ref_base&lt; T *, false, false &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02708">neforce::atomic_ref_base&lt; T, false, false &gt;::is_lock_free()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02856">neforce::atomic_ref_base&lt; T, true, false &gt;::is_lock_free()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01276">is_always_lock_free()</a>, <a class="el" href="atomic_8hpp_source.html#l00099">neforce::atomic&lt; T &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01657">neforce::atomic_base&lt; char &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02081">neforce::atomic_base&lt; T * &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02440">neforce::atomic_float_base&lt; Float &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03114">neforce::atomic_ref_base&lt; Float, false, true &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03313">neforce::atomic_ref_base&lt; T *, false, false &gt;::is_lock_free()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02709">neforce::atomic_ref_base&lt; T, false, false &gt;::is_lock_free()</a> , 以及 <a class="el" href="atomic__base_8hpp_source.html#l02857">neforce::atomic_ref_base&lt; T, true, false &gt;::is_lock_free()</a>.</p>
 
 </div>
 </div>
@@ -2543,7 +2564,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1tcp__server.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1tcp__server.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -96,34 +117,41 @@ $(function(){initNavTree('classneforce_1_1tcp__server.html','',''); });
 <p>成员的完整列表，这些成员属于 <a class="el" href="classneforce_1_1tcp__server.html">neforce::tcp_server</a>,包括所有继承而来的类成员</p>
 <table class="directory">
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a211fdf9694b267014a39c510b544f237">accept_loop</a>()</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#ac0f3ea69f0f8e798f03c58f3df5a29cd">acceptor_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#ae4fd26d9aad681afaa6f840b454783e3">acceptor_mutex_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a0a1b5a8e8e6c38e15b69048561bd0bee">client_handler_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a10bc603a641b4a938eaca92c935e9738">client_handler_t</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a3cf6cdce8da726945b22c97962a78d88">ctx_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a746efd7fb63a04e63c7a74867ae6f657">ctx_work_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a537f7efc2740b8160f887a8ce5453a7c">exception_handler_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a078aa172df59799167a6ef20994e8e65">exception_handler_t</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#af2e4ed0e72115606ebea395f5808b36e">handle_client</a>(unique_ptr&lt; tcp_socket &gt; client)</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">protected</span><span class="mlabel">virtual</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a4fb5ce5c8746e7bd2ab80f2fc53fdf50">is_running</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a7abdf6b40285f61f8d4e83e26dc25a66">port</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a47267e12bff4bafd32124499e1f94d71">port_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a749458c80b499bf795ea0abb687326a9">accepting_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#ac0f3ea69f0f8e798f03c58f3df5a29cd">acceptor_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#ae4fd26d9aad681afaa6f840b454783e3">acceptor_mutex_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#af06f67944751fb9abdc6c36a932c95d4">active_connection_count</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a9c688c9ea7f471a9207792ba64566024">active_connections_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a154abd3be19fff1cef454eb6b6828f37">begin_shutdown</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#af1c2d3e6ac272eb2c0782fcccaf94cc6">client_handler</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a78af17af8295ef82b92405923b9c95e8">client_handler_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a11d7e45eca9c688e33c92ef82e2dbf18">ctx_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a3acefc2f8180a646e280f0a8372be739">ctx_work_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a6708fe803e058b3e2b4b63ac4a37ce4f">exception_handler</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a5f5c73a461a0d48214207d23241ef3d5">exception_handler_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#af2e4ed0e72115606ebea395f5808b36e">handle_client</a>(unique_ptr&lt; tcp_socket &gt; client)</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a4fb5ce5c8746e7bd2ab80f2fc53fdf50">is_running</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a716138a02ca20942675b1ebcfbd6b492">max_connections_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a7abdf6b40285f61f8d4e83e26dc25a66">port</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a47267e12bff4bafd32124499e1f94d71">port_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a158d7d0015700e0f7904267cf62884bd">prepare_client</a>(tcp_socket &amp;client)</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span><span class="mlabel">virtual</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a15b95a7e58d0477e6cea925173f18e5e">running_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a9022e7a54a73d2c325fb35fda5c0406e">set_client_handler</a>(client_handler_t handler)</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a28c05522921c5e044c33cb08840d89aa">set_exception_handler</a>(exception_handler_t handler)</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a11f1f18ed71e77da01bd2f42adba94e4">start</a>(int backlog=SOMAXCONN) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#aa40255225817e61f03cfc45236dab2cd">stop</a>()</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server.html#ae0f869456fc1bbba111fbe19e11c3568">tcp_server_base</a>(ports port, io_context &amp;ctx, size_t worker_count=0)</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server.html">neforce::tcp_server</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a7d71f14af552da9a95b620669861a662">worker_count_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#ab096165cb0d343f1bcddab07e94a393e">worker_threads_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#aabd99c9fa61ecdb62c23e38e7745bffd">~tcp_server_base</a>()</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#aa2158d14d29919ff5cc2e440cd23e311">set_client_handler</a>(client_handler handler)</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a1e016fe932c2cbecb32f6400d13460b0">set_exception_handler</a>(exception_handler handler)</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a995be1bd04b5ee837563bf8294318de0">set_max_connections</a>(size_t limit) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a85418f5e52ee8c8783378835266b1307">start</a>(int backlog=socket_base::max_backlog) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#aa40255225817e61f03cfc45236dab2cd">stop</a>()</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server.html#a46d9ff88327b4f002ecbe9ea562cdabe">tcp_server_base</a>(ports port, reactor &amp;ctx, size_t worker_count=0)</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server.html">neforce::tcp_server</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#a7d71f14af552da9a95b620669861a662">worker_count_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#ab096165cb0d343f1bcddab07e94a393e">worker_threads_</a></td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html#aabd99c9fa61ecdb62c23e38e7745bffd">~tcp_server_base</a>()</td><td class="entry"><a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

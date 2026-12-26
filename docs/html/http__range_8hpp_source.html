@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: http_range.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('http__range_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('http__range_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -104,31 +125,43 @@ $(function(){initNavTree('http__range_8hpp_source.html','',''); });
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
 <div class="foldopen" id="foldopen00022" data-start="{" data-end="};">
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1byte__range.html">   22</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1http_1_1byte__range.html">byte_range</a> {</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1byte__range.html#a5d086748d9010d75b95937f8d1833dc3">   23</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> <a class="code hl_variable" href="structneforce_1_1http_1_1byte__range.html#a5d086748d9010d75b95937f8d1833dc3">start</a>; </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1byte__range.html#a092a9df1d454b45f04d7771a2f24cc36">   24</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> <a class="code hl_variable" href="structneforce_1_1http_1_1byte__range.html#a092a9df1d454b45f04d7771a2f24cc36">end</a>;   </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1byte__range.html#a5d086748d9010d75b95937f8d1833dc3">   23</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_variable" href="structneforce_1_1http_1_1byte__range.html#a5d086748d9010d75b95937f8d1833dc3">start</a>; </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1byte__range.html#a092a9df1d454b45f04d7771a2f24cc36">   24</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_variable" href="structneforce_1_1http_1_1byte__range.html#a092a9df1d454b45f04d7771a2f24cc36">end</a>;   </div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>};</div>
 </div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ga55ac6b4a45b33e8b7c93b980dd505ac8">   34</a></span><a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;byte_range&gt;</a> NEFORCE_API <a class="code hl_function" href="group___h_t_t_p.html#ga55ac6b4a45b33e8b7c93b980dd505ac8">parse_ranges</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> range_header, <a class="code hl_typedef" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> file_size, <span class="keywordtype">size_t</span> max_ranges = 100);</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gab27deecbac2ba18fcfaacf4c2240f23c">   42</a></span><span class="keywordtype">string</span> NEFORCE_API <a class="code hl_function" href="group___h_t_t_p.html#gab27deecbac2ba18fcfaacf4c2240f23c">build_content_range</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1byte__range.html">byte_range</a>&amp; range, <a class="code hl_typedef" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> total_size);</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ga75944b5e7ea41c362843a9e4b4539358">   53</a></span><span class="keywordtype">string</span> NEFORCE_API <a class="code hl_function" href="group___h_t_t_p.html#ga75944b5e7ea41c362843a9e4b4539358">build_multipart_ranges</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;byte_range&gt;</a>&amp; <a class="code hl_namespace" href="namespaceranges.html">ranges</a>, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content_type,</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                                          <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> boundary, <a class="code hl_class" href="classneforce_1_1function.html">function</a>&lt;<span class="keywordtype">string</span>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1byte__range.html">byte_range</a>&amp;)&gt; get_range_body,</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                                          <a class="code hl_typedef" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> total_size = 0);</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> <span class="comment">// HTTP</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>NEFORCE_END_HTTP__</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_HTTP_HTTP_RANGE_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1function_html"><div class="ttname"><a href="classneforce_1_1function.html">neforce::function</a></div><div class="ttdoc">函数包装器主模板声明</div><div class="ttdef"><b>定义</b> <a href="functional_2function_8hpp_source.html#l00030">functional/function.hpp:30</a></div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00167">vector.hpp:167</a></div></div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="};">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ga5f338c16fc6daaf2070004e05bec8cce">   33</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___h_t_t_p.html#ga5f338c16fc6daaf2070004e05bec8cce">range_parse_result</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga5f338c16fc6daaf2070004e05bec8ccea444bcb3a3fcf8389296c49467f27e1d6">   34</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggae5520291aee653959611f50addcc1fc0a444bcb3a3fcf8389296c49467f27e1d6">ok</a>,            </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga5f338c16fc6daaf2070004e05bec8cceac96c3b9644f1609709c073a02cce0f7c">   35</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#gga5f338c16fc6daaf2070004e05bec8cceac96c3b9644f1609709c073a02cce0f7c">unsatisfiable</a>, </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga5f338c16fc6daaf2070004e05bec8ccea567bc1d268f135496de3d5b946b691f3">   36</a></span>    ignore         </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>};</div>
+</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ga2dea58c06a26796b11b38de65067b456">   47</a></span><a class="code hl_enumeration" href="group___h_t_t_p.html#ga5f338c16fc6daaf2070004e05bec8cce">range_parse_result</a> NEFORCE_API <a class="code hl_function" href="group___h_t_t_p.html#ga2dea58c06a26796b11b38de65067b456">parse_ranges_ex</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> range_header, <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> file_size, <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;byte_range&gt;</a>&amp; <a class="code hl_namespace" href="namespaceranges.html">ranges</a>,</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>                                               <span class="keywordtype">size_t</span> max_ranges = 100);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gab27deecbac2ba18fcfaacf4c2240f23c">   56</a></span><span class="keywordtype">string</span> NEFORCE_API <a class="code hl_function" href="group___h_t_t_p.html#gab27deecbac2ba18fcfaacf4c2240f23c">build_content_range</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1byte__range.html">byte_range</a>&amp; range, <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> total_size);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ga75944b5e7ea41c362843a9e4b4539358">   67</a></span><span class="keywordtype">string</span> NEFORCE_API <a class="code hl_function" href="group___h_t_t_p.html#ga75944b5e7ea41c362843a9e4b4539358">build_multipart_ranges</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;byte_range&gt;</a>&amp; <a class="code hl_namespace" href="namespaceranges.html">ranges</a>, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content_type,</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                                          <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> boundary, function&lt;<span class="keywordtype">string</span>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1byte__range.html">byte_range</a>&amp;)&gt; get_range_body,</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                                          <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> total_size = 0);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> <span class="comment">// HTTP</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>NEFORCE_END_HTTP__</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_HTTP_HTTP_RANGE_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
 <div class="ttc" id="afunctional_2function_8hpp_html"><div class="ttname"><a href="functional_2function_8hpp.html">function.hpp</a></div><div class="ttdoc">通用函数包装器</div></div>
-<div class="ttc" id="agroup___core_types_html_ga5405672bf9962081e6fcd1448d4bce4a"><div class="ttname"><a href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">neforce::uint64_t</a></div><div class="ttdeci">unsigned long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00117">typeinfo/types.hpp:117</a></div></div>
-<div class="ttc" id="agroup___h_t_t_p_html_ga55ac6b4a45b33e8b7c93b980dd505ac8"><div class="ttname"><a href="group___h_t_t_p.html#ga55ac6b4a45b33e8b7c93b980dd505ac8">neforce::http::parse_ranges</a></div><div class="ttdeci">vector&lt; byte_range &gt; parse_ranges(string_view range_header, uint64_t file_size, size_t max_ranges=100)</div><div class="ttdoc">解析HTTP Range头部值</div></div>
+<div class="ttc" id="agroup___core_types_html_ga33de6a1cba865b86a4bc63036a465c0f"><div class="ttname"><a href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">neforce::uint64_t</a></div><div class="ttdeci">unsigned long long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00150">typeinfo/types.hpp:150</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggae5520291aee653959611f50addcc1fc0a444bcb3a3fcf8389296c49467f27e1d6"><div class="ttname"><a href="group___crypto.html#ggae5520291aee653959611f50addcc1fc0a444bcb3a3fcf8389296c49467f27e1d6">neforce::ocsp_verify_error::ok</a></div><div class="ttdeci">@ ok</div><div class="ttdoc">验证通过</div><div class="ttdef"><b>定义</b> <a href="ocsp_8hpp_source.html#l00071">ocsp.hpp:71</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_ga2dea58c06a26796b11b38de65067b456"><div class="ttname"><a href="group___h_t_t_p.html#ga2dea58c06a26796b11b38de65067b456">neforce::http::parse_ranges_ex</a></div><div class="ttdeci">range_parse_result parse_ranges_ex(string_view range_header, uint64_t file_size, vector&lt; byte_range &gt; &amp;ranges, size_t max_ranges=100)</div><div class="ttdoc">解析 Range 头并区分可满足性</div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_ga5f338c16fc6daaf2070004e05bec8cce"><div class="ttname"><a href="group___h_t_t_p.html#ga5f338c16fc6daaf2070004e05bec8cce">neforce::http::range_parse_result</a></div><div class="ttdeci">range_parse_result</div><div class="ttdoc">Range 头解析结果</div><div class="ttdef"><b>定义</b> <a href="#l00033">http_range.hpp:33</a></div></div>
 <div class="ttc" id="agroup___h_t_t_p_html_ga75944b5e7ea41c362843a9e4b4539358"><div class="ttname"><a href="group___h_t_t_p.html#ga75944b5e7ea41c362843a9e4b4539358">neforce::http::build_multipart_ranges</a></div><div class="ttdeci">string build_multipart_ranges(const vector&lt; byte_range &gt; &amp;ranges, string_view content_type, string_view boundary, function&lt; string(const byte_range &amp;)&gt; get_range_body, uint64_t total_size=0)</div><div class="ttdoc">构建multipart/byteranges响应体</div></div>
-<div class="ttc" id="agroup___h_t_t_p_html_gab27deecbac2ba18fcfaacf4c2240f23c"><div class="ttname"><a href="group___h_t_t_p.html#gab27deecbac2ba18fcfaacf4c2240f23c">neforce::http::build_content_range</a></div><div class="ttdeci">string build_content_range(const byte_range &amp;range, uint64_t total_size)</div><div class="ttdoc">构建Content-Range头部值</div></div>
-<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00022">string_view.hpp:22</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gab27deecbac2ba18fcfaacf4c2240f23c"><div class="ttname"><a href="group___h_t_t_p.html#gab27deecbac2ba18fcfaacf4c2240f23c">neforce::http::build_content_range</a></div><div class="ttdeci">string build_content_range(const byte_range &amp;range, uint64_t total_size)</div><div class="ttdoc">构建 Content-Range 头部值</div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gga5f338c16fc6daaf2070004e05bec8cceac96c3b9644f1609709c073a02cce0f7c"><div class="ttname"><a href="group___h_t_t_p.html#gga5f338c16fc6daaf2070004e05bec8cceac96c3b9644f1609709c073a02cce0f7c">neforce::http::range_parse_result::unsatisfiable</a></div><div class="ttdeci">@ unsatisfiable</div><div class="ttdoc">语法合法但没有任何可满足范围</div><div class="ttdef"><b>定义</b> <a href="#l00035">http_range.hpp:35</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
 <div class="ttc" id="ahttp__server__message_8hpp_html"><div class="ttname"><a href="http__server__message_8hpp.html">http_server_message.hpp</a></div><div class="ttdoc">HTTP服务器消息结构</div></div>
 <div class="ttc" id="anamespaceranges_html"><div class="ttname"><a href="namespaceranges.html">ranges</a></div><div class="ttdoc">范围操作命名空间</div></div>
 <div class="ttc" id="astructneforce_1_1http_1_1byte__range_html"><div class="ttname"><a href="structneforce_1_1http_1_1byte__range.html">neforce::http::byte_range</a></div><div class="ttdoc">字节范围结构体</div><div class="ttdef"><b>定义</b> <a href="#l00022">http_range.hpp:22</a></div></div>
@@ -141,7 +174,7 @@ $(function(){initNavTree('http__range_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="http__range_8hpp.html">http_range.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

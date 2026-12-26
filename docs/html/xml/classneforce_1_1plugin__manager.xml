@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1plugin__manager" kind="class" language="C++" prot="public">
     <compoundname>neforce::plugin_manager</compoundname>
     <includes refid="plugin__manager_8hpp" local="no">plugin_manager.hpp</includes>
     <sectiondef kind="public-type">
       <memberdef kind="typedef" id="classneforce_1_1plugin__manager_1a92d54616f33daceb2fce2606ed42c93a" prot="public" static="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1dynamic__library" kindref="compound">dynamic_library</ref> &gt;</type>
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classdynamic__library" kindref="compound">dynamic_library</ref> &gt;</type>
         <definition>using neforce::plugin_manager::library_ptr = unique_ptr&lt;dynamic_library&gt;</definition>
         <argsstring></argsstring>
         <name>library_ptr</name>
@@ -36,9 +36,9 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" line="36" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" bodystart="36" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1plugin__manager_1a1d33e6da3f2a4d92a6341711a6e47b14" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___plugin_1gabd8ce662d9b26e04d67499473f021442" kindref="member">plugin_ptr</ref> &gt;</type>
-        <definition>unordered_map&lt;string, plugin_ptr&gt; neforce::plugin_manager::plugins_</definition>
+      <memberdef kind="variable" id="classneforce_1_1plugin__manager_1a11490be63319bc76d565a5c2548d18c7" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___plugin_1gabd8ce662d9b26e04d67499473f021442" kindref="member">plugin_ptr</ref> &gt;</type>
+        <definition>flat_unordered_map&lt;string, plugin_ptr&gt; neforce::plugin_manager::plugins_</definition>
         <argsstring></argsstring>
         <name>plugins_</name>
         <qualifiedname>neforce::plugin_manager::plugins_</qualifiedname>
@@ -49,11 +49,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" line="37" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" bodystart="37" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" line="37" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" bodystart="37" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1plugin__manager_1ad77dddd3da84b7658362acaf696c5657" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="classneforce_1_1plugin__manager_1a92d54616f33daceb2fce2606ed42c93a" kindref="member">library_ptr</ref> &gt;</type>
-        <definition>unordered_map&lt;string, library_ptr&gt; neforce::plugin_manager::libraries_</definition>
+      <memberdef kind="variable" id="classneforce_1_1plugin__manager_1ab19cf51ad31e536249b67d20dda779ac" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="classneforce_1_1plugin__manager_1a92d54616f33daceb2fce2606ed42c93a" kindref="member">library_ptr</ref> &gt;</type>
+        <definition>flat_unordered_map&lt;string, library_ptr&gt; neforce::plugin_manager::libraries_</definition>
         <argsstring></argsstring>
         <name>libraries_</name>
         <qualifiedname>neforce::plugin_manager::libraries_</qualifiedname>
@@ -64,11 +64,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" line="38" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" bodystart="38" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" line="38" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" bodystart="38" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1plugin__manager_1aeb02a04b4cc957921beb19f84d22bc8f" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
-        <definition>unordered_map&lt;string, string&gt; neforce::plugin_manager::plugin_to_library_</definition>
+      <memberdef kind="variable" id="classneforce_1_1plugin__manager_1a2e689ecc280515d76ee1bc0e1536878d" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>flat_unordered_map&lt;string, string&gt; neforce::plugin_manager::plugin_to_library_</definition>
         <argsstring></argsstring>
         <name>plugin_to_library_</name>
         <qualifiedname>neforce::plugin_manager::plugin_to_library_</qualifiedname>
@@ -79,7 +79,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" line="39" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" bodystart="39" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" line="39" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" bodystart="39" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -184,7 +184,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_manager.hpp" line="55" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1plugin__manager_1a82d13a894d76d17c040a49a1ece28b81" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::plugin_manager::load_plugins</definition>
         <argsstring>(const string &amp;pth)</argsstring>
         <name>load_plugins</name>
@@ -413,7 +413,7 @@
       <member refid="classneforce_1_1plugin__manager_1a65ada228e8b4c3d9e289f4f48885b8ae" prot="public" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>get_plugin</name></member>
       <member refid="classneforce_1_1plugin__manager_1aff734fd5ede68e4e2c876152b3944646" prot="public" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>initialize_all</name></member>
       <member refid="classneforce_1_1plugin__manager_1a0ea377045aeb2da648381ecaf459269b" prot="public" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>instance</name></member>
-      <member refid="classneforce_1_1plugin__manager_1ad77dddd3da84b7658362acaf696c5657" prot="private" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>libraries_</name></member>
+      <member refid="classneforce_1_1plugin__manager_1ab19cf51ad31e536249b67d20dda779ac" prot="private" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>libraries_</name></member>
       <member refid="classneforce_1_1plugin__manager_1a92d54616f33daceb2fce2606ed42c93a" prot="public" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>library_ptr</name></member>
       <member refid="classneforce_1_1plugin__manager_1a35c7381dcf1a26b8741e3c48a93f9d49" prot="public" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>list_plugins</name></member>
       <member refid="classneforce_1_1plugin__manager_1a3c3c05b184fdf5f3be6ec1703f879a2e" prot="public" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>load_plugin</name></member>
@@ -424,8 +424,8 @@
       <member refid="classneforce_1_1plugin__manager_1af5e54143c34f7d26c199a3b94cd882c2" prot="private" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>plugin_manager</name></member>
       <member refid="classneforce_1_1plugin__manager_1aed9edb340da22d758523ecda1bf5305a" prot="public" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>plugin_manager</name></member>
       <member refid="classneforce_1_1plugin__manager_1ad7eac220aaafbc85bf99343ab2966de4" prot="public" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>plugin_manager</name></member>
-      <member refid="classneforce_1_1plugin__manager_1aeb02a04b4cc957921beb19f84d22bc8f" prot="private" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>plugin_to_library_</name></member>
-      <member refid="classneforce_1_1plugin__manager_1a1d33e6da3f2a4d92a6341711a6e47b14" prot="private" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>plugins_</name></member>
+      <member refid="classneforce_1_1plugin__manager_1a2e689ecc280515d76ee1bc0e1536878d" prot="private" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>plugin_to_library_</name></member>
+      <member refid="classneforce_1_1plugin__manager_1a11490be63319bc76d565a5c2548d18c7" prot="private" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>plugins_</name></member>
       <member refid="classneforce_1_1plugin__manager_1a324e8ba0dbc3be2af3a89a66e4edf879" prot="public" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>shutdown_all</name></member>
       <member refid="classneforce_1_1plugin__manager_1a8243cfcd7bc9aabf76e3d6d9287dc6c1" prot="public" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>unload_plugin</name></member>
       <member refid="classneforce_1_1plugin__manager_1a5e3beba62d73e7d58973766fa295cc3e" prot="public" virt="non-virtual"><scope>neforce::plugin_manager</scope><name>~plugin_manager</name></member>

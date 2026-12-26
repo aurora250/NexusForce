@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['👥_20贡献者_0',['👥 贡献者',['../index.html#autotoc_md45',1,'']]]
+  ['集合算法_0',['集合算法',['../group___set_algorithms.html',1,'']]]
 ];

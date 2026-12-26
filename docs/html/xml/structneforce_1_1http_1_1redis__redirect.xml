@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1http_1_1redis__redirect" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::http::redis_redirect</compoundname>
+    <includes refid="session__store__redis_8hpp" local="no">session_store_redis.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__redirect_1ae0ee2afa6868ee93a094ac4b4f24ae8b" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::redis_redirect::ask</definition>
+        <argsstring></argsstring>
+        <name>ask</name>
+        <qualifiedname>neforce::http::redis_redirect::ask</qualifiedname>
+        <briefdescription>
+<para>true 表示 ASK，false 表示 MOVED </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="212" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" bodystart="212" bodyend="212"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__redirect_1ab9f7c2d58ce272d3e80a7929ece7e0ae" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+        <definition>uint16_t neforce::http::redis_redirect::slot</definition>
+        <argsstring></argsstring>
+        <name>slot</name>
+        <qualifiedname>neforce::http::redis_redirect::slot</qualifiedname>
+        <briefdescription>
+<para>槽位 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="213" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" bodystart="213" bodyend="213"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1redis__redirect_1a58a7bcab9e13663fe71bee729350e88a" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1http_1_1redis__endpoint" kindref="compound">redis_endpoint</ref></type>
+        <definition>redis_endpoint neforce::http::redis_redirect::endpoint</definition>
+        <argsstring></argsstring>
+        <name>endpoint</name>
+        <qualifiedname>neforce::http::redis_redirect::endpoint</qualifiedname>
+        <briefdescription>
+<para>目标节点 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="214" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" bodystart="214" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>MOVED/ASK 重定向解析结果 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::http::redis_endpoint</label>
+        <link refid="structneforce_1_1http_1_1redis__endpoint"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>host</edgelabel>
+          <edgelabel>password</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>port</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::http::redis_redirect</label>
+        <link refid="structneforce_1_1http_1_1redis__redirect"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>endpoint</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="6">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="8">
+        <label>neforce::iobject&lt; ports &gt;</label>
+        <link refid="structneforce_1_1iobject"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>neforce::istringify&lt; ports &gt;</label>
+        <link refid="structneforce_1_1istringify"/>
+      </node>
+      <node id="7">
+        <label>neforce::ports</label>
+        <link refid="structneforce_1_1ports"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="211" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" bodystart="211" bodyend="215"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1http_1_1redis__redirect_1ae0ee2afa6868ee93a094ac4b4f24ae8b" prot="public" virt="non-virtual"><scope>neforce::http::redis_redirect</scope><name>ask</name></member>
+      <member refid="structneforce_1_1http_1_1redis__redirect_1a58a7bcab9e13663fe71bee729350e88a" prot="public" virt="non-virtual"><scope>neforce::http::redis_redirect</scope><name>endpoint</name></member>
+      <member refid="structneforce_1_1http_1_1redis__redirect_1ab9f7c2d58ce272d3e80a7929ece7e0ae" prot="public" virt="non-virtual"><scope>neforce::http::redis_redirect</scope><name>slot</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

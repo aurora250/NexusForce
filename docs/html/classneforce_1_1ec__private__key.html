@@ -1,0 +1,476 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::ec_private_key类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1ec__private__key.html','','classneforce_1_1ec__private__key-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::ec_private_key类 参考<div class="ingroups"><a class="el" href="group___crypto.html">密码学</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>椭圆曲线私钥  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="ecc_8hpp_source.html">ecc.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ab749090f3239698766797fb6e25dc03f" id="r_ab749090f3239698766797fb6e25dc03f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab749090f3239698766797fb6e25dc03f">is_valid</a> () const noexcept</td></tr>
+<tr class="memdesc:ab749090f3239698766797fb6e25dc03f"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断私钥是否有效  <br /></td></tr>
+<tr class="memitem:a151e030e79fe91b1b86d99a3fb673155" id="r_a151e030e79fe91b1b86d99a3fb673155"><td class="memItemLeft"><a id="a151e030e79fe91b1b86d99a3fb673155" name="a151e030e79fe91b1b86d99a3fb673155"></a>
+<a class="el" href="group___crypto.html#gaaf4a105e9d877c9dd0c6433b1129092b">ec_curve</a>&#160;</td><td class="memItemRight"><b>curve</b> () const noexcept</td></tr>
+<tr class="memdesc:a151e030e79fe91b1b86d99a3fb673155"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取 NIST 素数曲线 <br /></td></tr>
+<tr class="memitem:aeda31c08ec398717fda67724fae6c8b1" id="r_aeda31c08ec398717fda67724fae6c8b1"><td class="memItemLeft"><a class="el" href="classneforce_1_1ec__public__key.html">ec_public_key</a>&#160;</td><td class="memItemRight"><a class="el" href="#aeda31c08ec398717fda67724fae6c8b1">public_key</a> () const</td></tr>
+<tr class="memdesc:aeda31c08ec398717fda67724fae6c8b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算对应公钥  <br /></td></tr>
+<tr class="memitem:a1b7842aea8bc4ba281eeae0b788b9b62" id="r_a1b7842aea8bc4ba281eeae0b788b9b62"><td class="memItemLeft"><a class="el" href="structneforce_1_1ecdsa__signature.html">ecdsa_signature</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1b7842aea8bc4ba281eeae0b788b9b62">sign</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> digest) const</td></tr>
+<tr class="memdesc:a1b7842aea8bc4ba281eeae0b788b9b62"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算 ECDSA 签名  <br /></td></tr>
+<tr class="memitem:a7da8322b0ff3a151390f69145732728e" id="r_a7da8322b0ff3a151390f69145732728e"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7da8322b0ff3a151390f69145732728e">sign_der</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> digest) const</td></tr>
+<tr class="memdesc:a7da8322b0ff3a151390f69145732728e"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算 DER 编码的 ECDSA 签名  <br /></td></tr>
+<tr class="memitem:aa3662809f4e6662d62c00a303a307049" id="r_aa3662809f4e6662d62c00a303a307049"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa3662809f4e6662d62c00a303a307049">exchange</a> (const <a class="el" href="classneforce_1_1ec__public__key.html">ec_public_key</a> &amp;peer) const</td></tr>
+<tr class="memdesc:aa3662809f4e6662d62c00a303a307049"><td class="mdescLeft">&#160;</td><td class="mdescRight">ECDH 共享密钥  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:af032302ee97f13cdbbda31970cd3c45d" id="r_af032302ee97f13cdbbda31970cd3c45d"><td class="memItemLeft">static <a class="el" href="classneforce_1_1optional.html">optional</a>&lt; ec_private_key &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af032302ee97f13cdbbda31970cd3c45d">parse</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> der)</td></tr>
+<tr class="memdesc:af032302ee97f13cdbbda31970cd3c45d"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 SEC1 ECPrivateKey 或 PKCS#8 PrivateKeyInfo  <br /></td></tr>
+<tr class="memitem:af61964cd958613b7ae2e245203471604" id="r_af61964cd958613b7ae2e245203471604"><td class="memItemLeft">static <a class="el" href="classneforce_1_1optional.html">optional</a>&lt; ec_private_key &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af61964cd958613b7ae2e245203471604">parse</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> der, <a class="el" href="group___crypto.html#gaaf4a105e9d877c9dd0c6433b1129092b">ec_curve</a> curve)</td></tr>
+<tr class="memdesc:af61964cd958613b7ae2e245203471604"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 SEC1 ECPrivateKey，并指定曲线  <br /></td></tr>
+<tr class="memitem:a27df67d954ef023944719f9d97076fb1" id="r_a27df67d954ef023944719f9d97076fb1"><td class="memItemLeft">static ec_private_key&#160;</td><td class="memItemRight"><a class="el" href="#a27df67d954ef023944719f9d97076fb1">generate</a> (<a class="el" href="group___crypto.html#gaaf4a105e9d877c9dd0c6433b1129092b">ec_curve</a> curve)</td></tr>
+<tr class="memdesc:a27df67d954ef023944719f9d97076fb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成随机私钥  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>椭圆曲线私钥 </p>
+
+<p class="definition">在文件 <a class="el" href="ecc_8hpp_source.html">ecc.hpp</a> 第 <a class="el" href="ecc_8hpp_source.html#l00081">81</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="aa3662809f4e6662d62c00a303a307049" name="aa3662809f4e6662d62c00a303a307049"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3662809f4e6662d62c00a303a307049">&#9670;&#160;</a></span>exchange()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::ec_private_key::exchange </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1ec__public__key.html">ec_public_key</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>peer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>ECDH 共享密钥 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">peer</td><td>对端公钥 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>x 坐标的定长大端字节 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>曲线不一致或共享密钥为无穷远点时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#aa3662809f4e6662d62c00a303a307049">exchange()</a> , 以及 <a class="el" href="ecc_8hpp_source.html#l00022">secp256r1</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa3662809f4e6662d62c00a303a307049">exchange()</a>.</p>
+
+</div>
+</div>
+<a id="a27df67d954ef023944719f9d97076fb1" name="a27df67d954ef023944719f9d97076fb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27df67d954ef023944719f9d97076fb1">&#9670;&#160;</a></span>generate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ec_private_key neforce::ec_private_key::generate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___crypto.html#gaaf4a105e9d877c9dd0c6433b1129092b">ec_curve</a></td>          <td class="paramname"><span class="paramname"><em>curve</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成随机私钥 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">curve</td><td>曲线 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>私钥 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a151e030e79fe91b1b86d99a3fb673155">curve()</a>.</p>
+
+</div>
+</div>
+<a id="ab749090f3239698766797fb6e25dc03f" name="ab749090f3239698766797fb6e25dc03f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab749090f3239698766797fb6e25dc03f">&#9670;&#160;</a></span>is_valid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::ec_private_key::is_valid </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断私钥是否有效 </p>
+<dl class="section return"><dt>返回</dt><dd>标量位于 [1, n-1] 且对象由解析或生成得到时返回 true </dd></dl>
+
+</div>
+</div>
+<a id="af032302ee97f13cdbbda31970cd3c45d" name="af032302ee97f13cdbbda31970cd3c45d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af032302ee97f13cdbbda31970cd3c45d">&#9670;&#160;</a></span>parse() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; ec_private_key &gt; neforce::ec_private_key::parse </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>der</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解析 SEC1 ECPrivateKey 或 PKCS#8 PrivateKeyInfo </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">der</td><td>DER 数据 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>私钥，输入非法时返回空 </dd></dl>
+
+</div>
+</div>
+<a id="af61964cd958613b7ae2e245203471604" name="af61964cd958613b7ae2e245203471604"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af61964cd958613b7ae2e245203471604">&#9670;&#160;</a></span>parse() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; ec_private_key &gt; neforce::ec_private_key::parse </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>der</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___crypto.html#gaaf4a105e9d877c9dd0c6433b1129092b">ec_curve</a></td>          <td class="paramname"><span class="paramname"><em>curve</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解析 SEC1 ECPrivateKey，并指定曲线 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">der</td><td>DER 数据 </td></tr>
+    <tr><td class="paramname">curve</td><td>私钥省略 [0] 参数时使用的曲线 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>私钥，输入非法时返回空 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a151e030e79fe91b1b86d99a3fb673155">curve()</a>.</p>
+
+</div>
+</div>
+<a id="aeda31c08ec398717fda67724fae6c8b1" name="aeda31c08ec398717fda67724fae6c8b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeda31c08ec398717fda67724fae6c8b1">&#9670;&#160;</a></span>public_key()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1ec__public__key.html">ec_public_key</a> neforce::ec_private_key::public_key </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>计算对应公钥 </p>
+<dl class="section return"><dt>返回</dt><dd>公钥 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>私钥无效或标量乘法得到无穷远点时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#aeda31c08ec398717fda67724fae6c8b1">public_key()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aeda31c08ec398717fda67724fae6c8b1">public_key()</a>.</p>
+
+</div>
+</div>
+<a id="a1b7842aea8bc4ba281eeae0b788b9b62" name="a1b7842aea8bc4ba281eeae0b788b9b62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b7842aea8bc4ba281eeae0b788b9b62">&#9670;&#160;</a></span>sign()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1ecdsa__signature.html">ecdsa_signature</a> neforce::ec_private_key::sign </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>digest</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>计算 ECDSA 签名 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">digest</td><td>摘要值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>签名分量 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>私钥无效时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a1b7842aea8bc4ba281eeae0b788b9b62">sign()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a1b7842aea8bc4ba281eeae0b788b9b62">sign()</a>.</p>
+
+</div>
+</div>
+<a id="a7da8322b0ff3a151390f69145732728e" name="a7da8322b0ff3a151390f69145732728e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7da8322b0ff3a151390f69145732728e">&#9670;&#160;</a></span>sign_der()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::ec_private_key::sign_der </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>digest</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>计算 DER 编码的 ECDSA 签名 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">digest</td><td>摘要值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>SEQUENCE { INTEGER r, INTEGER s } </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a7da8322b0ff3a151390f69145732728e">sign_der()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a7da8322b0ff3a151390f69145732728e">sign_der()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="ecc_8hpp_source.html">ecc.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1ec__private__key.html">ec_private_key</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

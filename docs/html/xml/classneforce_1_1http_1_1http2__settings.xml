@@ -1,23 +1,23 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1http_1_1http2__settings" kind="class" language="C++" prot="public">
     <compoundname>neforce::http::http2_settings</compoundname>
     <includes refid="http2__protocol_8hpp" local="no">http2_protocol.hpp</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1http_1_1http2__settings_1a75bdf07c509f3dda4196accb36130904" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref>, <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
-        <definition>unordered_map&lt;uint16_t, uint32_t&gt; neforce::http::http2_settings::params_</definition>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http2__settings_1ae565aa8dddd2acec98d23c0293d994de" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref>, <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>flat_unordered_map&lt;uint16_t, uint32_t&gt; neforce::http::http2_settings::params_</definition>
         <argsstring></argsstring>
         <name>params_</name>
         <qualifiedname>neforce::http::http2_settings::params_</qualifiedname>
         <briefdescription>
-<para>SETTINGS 参数映射（id → value） </para>
+<para>SETTINGS 参数映射 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="484" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" bodystart="484" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="841" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="841" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="466" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="824" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1aa7815ff5cd266a43ec4b2974ace58248" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -42,7 +42,7 @@
         <name>set</name>
         <qualifiedname>neforce::http::http2_settings::set</qualifiedname>
         <param>
-          <type><ref refid="group___h_t_t_p_1ga732e3de637bb479a0c79de4242f47de8" kindref="member">http2_settings_id</ref></type>
+          <type><ref refid="group___h_t_t_p2_1ga732e3de637bb479a0c79de4242f47de8" kindref="member">http2_settings_id</ref></type>
           <declname>id</declname>
         </param>
         <param>
@@ -55,7 +55,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="468" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="826" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1a626ae6515bc78c971211bc904b1b03b2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -64,7 +64,7 @@
         <name>get</name>
         <qualifiedname>neforce::http::http2_settings::get</qualifiedname>
         <param>
-          <type><ref refid="group___h_t_t_p_1ga732e3de637bb479a0c79de4242f47de8" kindref="member">http2_settings_id</ref></type>
+          <type><ref refid="group___h_t_t_p2_1ga732e3de637bb479a0c79de4242f47de8" kindref="member">http2_settings_id</ref></type>
           <declname>id</declname>
         </param>
         <briefdescription>
@@ -73,11 +73,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="469" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="827" column="15"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1a873f1c5a7897a2fc664a4299d35b0bd9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
-        <definition>uint32_t neforce::http::http2_settings::header_table_size</definition>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1aab9f8913cd92f3337950d9e841007ce0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
+        <definition>byte_size neforce::http::http2_settings::header_table_size</definition>
         <argsstring>() const</argsstring>
         <name>header_table_size</name>
         <qualifiedname>neforce::http::http2_settings::header_table_size</qualifiedname>
@@ -87,7 +87,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="471" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="829" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1ae9085ed0d4d9da4c85cfda88f5df88fc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -101,7 +101,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="472" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="830" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1a959d54d9b5bd2a1566f82b237aa97aa5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -115,11 +115,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="473" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="831" column="15"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1a4bb5aa29cdad75decc956731278f1574" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
-        <definition>uint32_t neforce::http::http2_settings::initial_window_size</definition>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1ad73bc90e3c821212d8e7060f177c6086" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
+        <definition>byte_size neforce::http::http2_settings::initial_window_size</definition>
         <argsstring>() const</argsstring>
         <name>initial_window_size</name>
         <qualifiedname>neforce::http::http2_settings::initial_window_size</qualifiedname>
@@ -129,11 +129,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="474" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="832" column="16"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1a333d94806f6ed81b7c0ab51672677296" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
-        <definition>uint32_t neforce::http::http2_settings::max_frame_size</definition>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1a8ead31a565362355e5d07c224b1b35ad" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
+        <definition>byte_size neforce::http::http2_settings::max_frame_size</definition>
         <argsstring>() const</argsstring>
         <name>max_frame_size</name>
         <qualifiedname>neforce::http::http2_settings::max_frame_size</qualifiedname>
@@ -143,7 +143,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="475" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="833" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1a7827d365ee7b51510bf54d734fd0f9d8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -157,7 +157,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="476" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="834" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1a67ffaece89befbb447f3123f3e937c72" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -175,11 +175,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="478" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="836" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1a538880099709763f33e47917afb35d62" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__settings_1a538880099709763f33e47917afb35d62" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>http2_settings</type>
         <definition>static http2_settings neforce::http::http2_settings::defaults</definition>
         <argsstring>()</argsstring>
@@ -191,28 +191,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="480" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" bodystart="480" bodyend="480"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="838" column="27"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>HTTP/2 连接设置管理器 </para>
     </briefdescription>
     <detaileddescription>
-<para>维护本地和远端 SETTINGS 参数值。 支持默认值和远端参数应用时的范围校验。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="464" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" bodystart="464" bodyend="485"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="822" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="822" bodyend="842"/>
     <listofallmembers>
       <member refid="classneforce_1_1http_1_1http2__settings_1a67ffaece89befbb447f3123f3e937c72" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>apply_remote_settings</name></member>
       <member refid="classneforce_1_1http_1_1http2__settings_1a538880099709763f33e47917afb35d62" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>defaults</name></member>
       <member refid="classneforce_1_1http_1_1http2__settings_1ae9085ed0d4d9da4c85cfda88f5df88fc" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>enable_push</name></member>
       <member refid="classneforce_1_1http_1_1http2__settings_1a626ae6515bc78c971211bc904b1b03b2" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>get</name></member>
-      <member refid="classneforce_1_1http_1_1http2__settings_1a873f1c5a7897a2fc664a4299d35b0bd9" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>header_table_size</name></member>
+      <member refid="classneforce_1_1http_1_1http2__settings_1aab9f8913cd92f3337950d9e841007ce0" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>header_table_size</name></member>
       <member refid="classneforce_1_1http_1_1http2__settings_1a707cb815464454784ffc730b8cee23a9" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>http2_settings</name></member>
-      <member refid="classneforce_1_1http_1_1http2__settings_1a4bb5aa29cdad75decc956731278f1574" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>initial_window_size</name></member>
+      <member refid="classneforce_1_1http_1_1http2__settings_1ad73bc90e3c821212d8e7060f177c6086" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>initial_window_size</name></member>
       <member refid="classneforce_1_1http_1_1http2__settings_1a959d54d9b5bd2a1566f82b237aa97aa5" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>max_concurrent_streams</name></member>
-      <member refid="classneforce_1_1http_1_1http2__settings_1a333d94806f6ed81b7c0ab51672677296" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>max_frame_size</name></member>
+      <member refid="classneforce_1_1http_1_1http2__settings_1a8ead31a565362355e5d07c224b1b35ad" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>max_frame_size</name></member>
       <member refid="classneforce_1_1http_1_1http2__settings_1a7827d365ee7b51510bf54d734fd0f9d8" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>max_header_list_size</name></member>
-      <member refid="classneforce_1_1http_1_1http2__settings_1a75bdf07c509f3dda4196accb36130904" prot="private" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>params_</name></member>
+      <member refid="classneforce_1_1http_1_1http2__settings_1ae565aa8dddd2acec98d23c0293d994de" prot="private" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>params_</name></member>
       <member refid="classneforce_1_1http_1_1http2__settings_1aa7815ff5cd266a43ec4b2974ace58248" prot="public" virt="non-virtual"><scope>neforce::http::http2_settings</scope><name>set</name></member>
     </listofallmembers>
   </compounddef>

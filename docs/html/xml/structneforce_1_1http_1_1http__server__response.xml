@@ -1,9 +1,41 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1http_1_1http__server__response" kind="struct" language="C++" prot="public">
     <compoundname>neforce::http::http_server_response</compoundname>
     <basecompoundref refid="structneforce_1_1istringify" prot="public" virt="non-virtual">neforce::istringify&lt; http_server_response &gt;</basecompoundref>
     <includes refid="http__server__message_8hpp" local="no">http_server_message.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structneforce_1_1http_1_1http__server__response_1a994735303c1891805bb588830b95562c" prot="public" static="no">
+        <type>function&lt; bool(<ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref>)&gt;</type>
+        <definition>using neforce::http::http_server_response::body_writer = function&lt;bool(string_view)&gt;</definition>
+        <argsstring></argsstring>
+        <name>body_writer</name>
+        <qualifiedname>neforce::http::http_server_response::body_writer</qualifiedname>
+        <briefdescription>
+<para>流式正文写入器，返回 false 表示停止生成 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="433" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="433" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structneforce_1_1http_1_1http__server__response_1a2e0ce163c4edb50759b7a7e6ee5df775" prot="public" static="no">
+        <type>function&lt; void(<ref refid="structneforce_1_1http_1_1http__server__response_1a994735303c1891805bb588830b95562c" kindref="member">body_writer</ref>)&gt;</type>
+        <definition>using neforce::http::http_server_response::body_producer = function&lt;void(body_writer)&gt;</definition>
+        <argsstring></argsstring>
+        <name>body_producer</name>
+        <qualifiedname>neforce::http::http_server_response::body_producer</qualifiedname>
+        <briefdescription>
+<para>流式正文生成器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="434" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="434" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-attrib">
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1a27d23bf4969b012499d3817215e7c6a9" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -11,7 +43,6 @@
         <argsstring></argsstring>
         <name>version</name>
         <qualifiedname>neforce::http::http_server_response::version</qualifiedname>
-        <initializer>{&quot;HTTP/1.1&quot;}</initializer>
         <briefdescription>
 <para>HTTP版本 </para>
         </briefdescription>
@@ -19,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="285" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="285" bodyend="285"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="436" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="436" bodyend="436"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1ab984922003a7004a9a0fed37413127e4" prot="public" static="no" mutable="no">
         <type><ref refid="http__constants_8hpp_1a29061e70490dc2afa6bbf6304e14d56e" kindref="member">http_status</ref></type>
@@ -27,7 +58,6 @@
         <argsstring></argsstring>
         <name>status</name>
         <qualifiedname>neforce::http::http_server_response::status</qualifiedname>
-        <initializer>{<ref refid="http__constants_8hpp_1a29061e70490dc2afa6bbf6304e14d56eab4a27499c9d97b7e5bb4825ae00040aa" kindref="member">http_status::S4_NOT_FOUND</ref>}</initializer>
         <briefdescription>
 <para>HTTP状态码 </para>
         </briefdescription>
@@ -35,7 +65,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="286" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="286" bodyend="286"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="437" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="437" bodyend="437"/>
+        <referencedby refid="structneforce_1_1http_1_1http__server__response_1afb6a3e591e2b08ae3930f826064b1aec">set_problem_detail</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1a1725c4a08f4568ae5a4195d643a7332f" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -50,11 +81,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="287" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="287" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="438" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="438" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1a1cb255afb73d9916078ca657e053a7c3" prot="public" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
-        <definition>unordered_map&lt;string, string&gt; neforce::http::http_server_response::headers</definition>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1a40d63fa722e06bb3ff6a1bbd36e9cbcb" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>flat_unordered_map&lt;string, string&gt; neforce::http::http_server_response::headers</definition>
         <argsstring></argsstring>
         <name>headers</name>
         <qualifiedname>neforce::http::http_server_response::headers</qualifiedname>
@@ -65,13 +96,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="288" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="288" bodyend="-1"/>
-        <referencedby refid="structneforce_1_1http_1_1http__server__response_1a4c6f8650e2fc228f7539bc7f5e04e564" compoundref="http__server__message_8hpp" startline="327" endline="327">has_header</referencedby>
-        <referencedby refid="structneforce_1_1http_1_1http__server__response_1aac9f14492b37cbefc9454fbdc73e827a" compoundref="http__server__message_8hpp" startline="310" endline="313">header</referencedby>
-        <referencedby refid="structneforce_1_1http_1_1http__server__response_1a23f89077bd6370a079640add5d49c334" compoundref="http__server__message_8hpp" startline="301" endline="303">http_server_response</referencedby>
-        <referencedby refid="structneforce_1_1http_1_1http__server__response_1a665ed6631a5451af11c5616471b6ac8f" compoundref="http__server__message_8hpp" startline="333" endline="333">set_content_type</referencedby>
-        <referencedby refid="structneforce_1_1http_1_1http__server__response_1af834d19315f28c9127a452fe8f9cba30" compoundref="http__server__message_8hpp" startline="339" endline="339">set_content_type</referencedby>
-        <referencedby refid="structneforce_1_1http_1_1http__server__response_1ab3199f30e7f664ad4cb4779e041fc27b" compoundref="http__server__message_8hpp" startline="320" endline="320">set_header</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="439" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="439" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1http_1_1http__server__response_1ab7678987ba82f735b827430cb990b257">push</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1a994ac92fbecaae00e0051952f19e9594" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1http_1_1http__cookie" kindref="compound">http_cookie</ref> &gt;</type>
@@ -86,7 +112,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="289" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="289" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="440" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="440" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1a7bbb67af3a10e70b5f15104ab27ec1c3" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -101,7 +127,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="290" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="290" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="441" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="441" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1af60da4c6a0a3ed498b4e34d4222d891b" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const char &gt;</type>
+        <definition>memory_view&lt;const char&gt; neforce::http::http_server_response::body_ref</definition>
+        <argsstring></argsstring>
+        <name>body_ref</name>
+        <qualifiedname>neforce::http::http_server_response::body_ref</qualifiedname>
+        <briefdescription>
+<para>外部正文视图 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="442" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="442" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1a4e5285744c5c3837ca4bd04fcf30f2ed" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -116,7 +157,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="291" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="291" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="443" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="443" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1a93b4c4cc0b68a5bfdf90e30ec2fc5a30" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -131,11 +172,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="292" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="292" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="444" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="444" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1ab36f0e68ba23fd45f01d9949822c5b2c" prot="public" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
-        <definition>unordered_map&lt;string, string&gt; neforce::http::http_server_response::trailers</definition>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1a97fb799d7a5f4ecba0243b452b70e4dd" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>flat_unordered_map&lt;string, string&gt; neforce::http::http_server_response::trailers</definition>
         <argsstring></argsstring>
         <name>trailers</name>
         <qualifiedname>neforce::http::http_server_response::trailers</qualifiedname>
@@ -146,7 +187,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="293" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="293" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="445" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="445" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1adb2ad6890ff17849bfd51fa82f3a9f32" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -154,7 +195,6 @@
         <argsstring></argsstring>
         <name>chunked_encoding</name>
         <qualifiedname>neforce::http::http_server_response::chunked_encoding</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
 <para>是否使用chunked传输编码 </para>
         </briefdescription>
@@ -162,11 +202,87 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="294" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="294" bodyend="294"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="446" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="446" bodyend="446"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1a0ab4e1a132d6b5734015a0a0ef26f93b" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::http_server_response::suppress_content_length</definition>
+        <argsstring></argsstring>
+        <name>suppress_content_length</name>
+        <qualifiedname>neforce::http::http_server_response::suppress_content_length</qualifiedname>
+        <briefdescription>
+<para>是否禁止输出Content-Length </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="447" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="447" bodyend="447"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1ac6f59369ccdb42e6926a505d1d4b7f98" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::http_server_response::raw_response</definition>
+        <argsstring></argsstring>
+        <name>raw_response</name>
+        <qualifiedname>neforce::http::http_server_response::raw_response</qualifiedname>
+        <briefdescription>
+<para>原始 HTTP 响应 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="448" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="448" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1a6abc912ab926a14a7fdeaa40838d6280" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::http_server_response::close_after_send</definition>
+        <argsstring></argsstring>
+        <name>close_after_send</name>
+        <qualifiedname>neforce::http::http_server_response::close_after_send</qualifiedname>
+        <briefdescription>
+<para>发送后是否关闭前端连接 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="449" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="449" bodyend="449"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1a09a71632ed0489a886bd8e071b59b453" prot="public" static="no" mutable="no">
+        <type><ref refid="group___h_t_t_p_1ga8c06e758c1163bf1e53f16dd8fe52272" kindref="member">http_push_handler</ref></type>
+        <definition>http_push_handler neforce::http::http_server_response::push_callback</definition>
+        <argsstring></argsstring>
+        <name>push_callback</name>
+        <qualifiedname>neforce::http::http_server_response::push_callback</qualifiedname>
+        <briefdescription>
+<para>服务端推送回调，由 HTTP/2 连接注入 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="450" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="450" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server__response_1ac537353321aecb1f6e3290f45801aa6a" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1http_1_1http__server__response_1a2e0ce163c4edb50759b7a7e6ee5df775" kindref="member">body_producer</ref></type>
+        <definition>body_producer neforce::http::http_server_response::stream_body</definition>
+        <argsstring></argsstring>
+        <name>stream_body</name>
+        <qualifiedname>neforce::http::http_server_response::stream_body</qualifiedname>
+        <briefdescription>
+<para>流式正文回调，忽略响应正文数据 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="451" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="451" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1http_1_1http__server__response_1ae693eae977758eedc0650861344433a6" compoundref="http__server__message_8hpp" startline="550" endline="550">is_streaming</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1a23f89077bd6370a079640add5d49c334" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1a23f89077bd6370a079640add5d49c334" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::http::http_server_response::http_server_response</definition>
         <argsstring>()</argsstring>
@@ -176,22 +292,20 @@
 <para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
-<para>设置默认Content-Type为text/plain，Connection为close。 </para>
+<para>设置默认 Content-Type 为 text/plain，Connection 为 close。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="301" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="301" bodyend="303"/>
-        <references refid="structneforce_1_1http_1_1http__server__response_1a1cb255afb73d9916078ca657e053a7c3" compoundref="http__server__message_8hpp" startline="288">headers</references>
-        <references refid="structneforce_1_1http_1_1http__content_1af8cc1daa6be4547beb0bbdb2a29d3b2b">neforce::http::http_content::PLAIN_TEXT</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="458" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1aac9f14492b37cbefc9454fbdc73e827a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1a4ab8d2368c0db009d8cd3667b7359d15" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
         <definition>string_view neforce::http::http_server_response::header</definition>
-        <argsstring>(const string &amp;name) const</argsstring>
+        <argsstring>(string_view name) const</argsstring>
         <name>header</name>
         <qualifiedname>neforce::http::http_server_response::header</qualifiedname>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>name</declname>
         </param>
         <briefdescription>
@@ -213,17 +327,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="310" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="310" bodyend="313"/>
-        <references refid="structneforce_1_1http_1_1http__server__response_1a1cb255afb73d9916078ca657e053a7c3" compoundref="http__server__message_8hpp" startline="288">headers</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="465" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1ab3199f30e7f664ad4cb4779e041fc27b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1ab636492478ed747d38a519dab5fb13cb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::http::http_server_response::set_header</definition>
-        <argsstring>(const string &amp;name, string value)</argsstring>
+        <argsstring>(string_view name, string value)</argsstring>
         <name>set_header</name>
         <qualifiedname>neforce::http::http_server_response::set_header</qualifiedname>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>name</declname>
         </param>
         <param>
@@ -255,18 +368,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="320" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="320" bodyend="320"/>
-        <references refid="structneforce_1_1http_1_1http__server__response_1a1cb255afb73d9916078ca657e053a7c3" compoundref="http__server__message_8hpp" startline="288">headers</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="472" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1a4c6f8650e2fc228f7539bc7f5e04e564" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1a482bf9dcac7929fa6d721dfd53df565e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::http::http_server_response::has_header</definition>
-        <argsstring>(const string &amp;name) const</argsstring>
+        <argsstring>(string_view name) const</argsstring>
         <name>has_header</name>
         <qualifiedname>neforce::http::http_server_response::has_header</qualifiedname>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>name</declname>
         </param>
         <briefdescription>
@@ -282,16 +393,33 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>存在返回true </para>
+<simplesect kind="return"><para>存在返回 true </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="327" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="327" bodyend="327"/>
-        <references refid="structneforce_1_1http_1_1http__server__response_1a1cb255afb73d9916078ca657e053a7c3" compoundref="http__server__message_8hpp" startline="288">headers</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="479" column="11"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1a665ed6631a5451af11c5616471b6ac8f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1a924341bc37d2f62d17ec5bd95ca04046" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_server_response::allows_body</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>allows_body</name>
+        <qualifiedname>neforce::http::http_server_response::allows_body</qualifiedname>
+        <briefdescription>
+<para>检查当前状态码是否允许携带响应正文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>允许携带正文返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="485" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1a665ed6631a5451af11c5616471b6ac8f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::http::http_server_response::set_content_type</definition>
         <argsstring>(http_content value)</argsstring>
@@ -302,7 +430,7 @@
           <declname>value</declname>
         </param>
         <briefdescription>
-<para>设置Content-Type </para>
+<para>设置 Content-Type </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -310,7 +438,7 @@
 <parametername>value</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>HTTP内容类型对象 </para>
+<para>HTTP 内容类型对象 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -318,11 +446,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="333" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="333" bodyend="333"/>
-        <references refid="structneforce_1_1http_1_1http__server__response_1a1cb255afb73d9916078ca657e053a7c3" compoundref="http__server__message_8hpp" startline="288">headers</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="491" column="10"/>
+        <references refid="structneforce_1_1http_1_1http__server__response_1a665ed6631a5451af11c5616471b6ac8f">set_content_type</references>
+        <referencedby refid="structneforce_1_1http_1_1http__server__response_1a665ed6631a5451af11c5616471b6ac8f">set_content_type</referencedby>
+        <referencedby refid="structneforce_1_1http_1_1http__server__response_1af834d19315f28c9127a452fe8f9cba30">set_content_type</referencedby>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1af834d19315f28c9127a452fe8f9cba30" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1af834d19315f28c9127a452fe8f9cba30" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::http::http_server_response::set_content_type</definition>
         <argsstring>(string value)</argsstring>
@@ -333,7 +462,7 @@
           <declname>value</declname>
         </param>
         <briefdescription>
-<para>设置Content-Type </para>
+<para>设置 Content-Type </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -349,9 +478,210 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="339" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="339" bodyend="339"/>
-        <references refid="structneforce_1_1http_1_1http__server__response_1a1cb255afb73d9916078ca657e053a7c3" compoundref="http__server__message_8hpp" startline="288">headers</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="497" column="10"/>
+        <references refid="structneforce_1_1http_1_1http__server__response_1a665ed6631a5451af11c5616471b6ac8f">set_content_type</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1a3efa394c5f5796fa602e4a13cdc2909d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_server_response::set_problem_detail</definition>
+        <argsstring>(const string &amp;type, const string &amp;title, const string &amp;detail={}, const string &amp;instance={}, http_status status=http_status::bad_request, const http_problem_extensions &amp;extensions={})</argsstring>
+        <name>set_problem_detail</name>
+        <qualifiedname>neforce::http::http_server_response::set_problem_detail</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>title</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>detail</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>instance</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type><ref refid="http__constants_8hpp_1a29061e70490dc2afa6bbf6304e14d56e" kindref="member">http_status</ref></type>
+          <declname>status</declname>
+          <defval><ref refid="http__constants_8hpp_1a29061e70490dc2afa6bbf6304e14d56ea373d9e6e1aaf30e691dadb57eb22d7b1" kindref="member">http_status::bad_request</ref></defval>
+        </param>
+        <param>
+          <type>const <ref refid="group___h_t_t_p_1ga4636483672f60b6c07f3772b20654bf0" kindref="member">http_problem_extensions</ref> &amp;</type>
+          <declname>extensions</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>将响应设置为 RFC 9457 Problem Details </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>问题类型 URI，空字符串按 &quot;about:blank&quot; 输出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>title</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>简短标题，空字符串按状态码原因短语输出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>detail</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>详细说明，空字符串时不输出 detail 成员 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>instance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>问题实例 URI，通常传入请求路径，空字符串时不输出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>status</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP 状态码，同时写入响应的状态行 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>extensions</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>扩展成员集合，与标准成员同名的键会被忽略 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>设置 Content-Type 为 application/problem+json，并清空已有正文与流式配置 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="509" column="10"/>
+        <references refid="structneforce_1_1http_1_1http__server__response_1a3efa394c5f5796fa602e4a13cdc2909d">set_problem_detail</references>
+        <referencedby refid="structneforce_1_1http_1_1http__server__response_1a3efa394c5f5796fa602e4a13cdc2909d">set_problem_detail</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1afb6a3e591e2b08ae3930f826064b1aec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_server_response::set_problem_detail</definition>
+        <argsstring>(const string &amp;type, const string &amp;title, const string &amp;detail, const string &amp;instance, http_status status, const vector&lt; http_problem_field_error &gt; &amp;errors, const http_problem_extensions &amp;extensions={})</argsstring>
+        <name>set_problem_detail</name>
+        <qualifiedname>neforce::http::http_server_response::set_problem_detail</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>title</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>detail</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>instance</declname>
+        </param>
+        <param>
+          <type><ref refid="http__constants_8hpp_1a29061e70490dc2afa6bbf6304e14d56e" kindref="member">http_status</ref></type>
+          <declname>status</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1http_1_1http__problem__field__error" kindref="compound">http_problem_field_error</ref> &gt; &amp;</type>
+          <declname>errors</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___h_t_t_p_1ga4636483672f60b6c07f3772b20654bf0" kindref="member">http_problem_extensions</ref> &amp;</type>
+          <declname>extensions</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>将响应设置为带字段错误数组的 RFC 9457 Problem Details </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>问题类型 URI，空字符串按 &quot;about:blank&quot; 输出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>title</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>简短标题，空字符串按状态码原因短语输出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>detail</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>详细说明，空字符串时不输出 detail 成员 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>instance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>问题实例 URI，通常传入请求路径 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>status</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP 状态码，同时写入响应的状态行 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>errors</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字段错误列表，序列化为 errors 扩展数组 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>extensions</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>其他扩展成员集合 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>每个错误对象输出 field 与 reason 成员，code 非空时追加 code 成员 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="524" column="10"/>
+        <references refid="structneforce_1_1http_1_1http__server__response_1ab984922003a7004a9a0fed37413127e4" compoundref="http__server__message_8hpp" startline="437" endline="437">status</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1abc94e9f217b83f5551792bb98783333f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -360,16 +690,128 @@
         <name>to_string</name>
         <qualifiedname>neforce::http::http_server_response::to_string</qualifiedname>
         <briefdescription>
-<para>序列化为HTTP响应字符串 </para>
+<para>序列化为 HTTP 响应字符串 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>HTTP响应字符串</para>
+<para><simplesect kind="return"><para>HTTP 响应字符串 </para>
 </simplesect>
-支持正常响应和重定向响应。 自动添加Content-Length头。 </para>
+<simplesect kind="note"><para>流式正文不会在此处执行，只输出响应头与 chunked 结束块 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="348" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="533" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1aaa1831b46d1eb21eac0386ddc565a090" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>string_view neforce::http::http_server_response::body_view</definition>
+        <argsstring>() const</argsstring>
+        <name>body_view</name>
+        <qualifiedname>neforce::http::http_server_response::body_view</qualifiedname>
+        <briefdescription>
+<para>获取实际响应正文视图 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="538" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1a97a0252f54517aeb6c0f76dc2d8afa48" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_server_response::set_body_view</definition>
+        <argsstring>(string_view view)</argsstring>
+        <name>set_body_view</name>
+        <qualifiedname>neforce::http::http_server_response::set_body_view</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+<para>直接引用外部正文，避免拷贝 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>view</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>正文视图，生命周期必须覆盖响应发送 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="544" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1ae693eae977758eedc0650861344433a6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_server_response::is_streaming</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_streaming</name>
+        <qualifiedname>neforce::http::http_server_response::is_streaming</qualifiedname>
+        <briefdescription>
+<para>检查是否设置了流式正文回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>设置了流式正文回调返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="550" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="550" bodyend="550"/>
+        <references refid="structneforce_1_1http_1_1http__server__response_1ac537353321aecb1f6e3290f45801aa6a" compoundref="http__server__message_8hpp" startline="451">stream_body</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1a8640f56843b54768db30547e9cabfc5d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_server_response::set_sse</definition>
+        <argsstring>()</argsstring>
+        <name>set_sse</name>
+        <qualifiedname>neforce::http::http_server_response::set_sse</qualifiedname>
+        <briefdescription>
+<para>将响应配置为 Server-Sent Events 流 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>需设置 <computeroutput><ref refid="structneforce_1_1http_1_1http__server__response_1ac537353321aecb1f6e3290f45801aa6a" kindref="member">stream_body</ref></computeroutput> 才会真正产生流式正文 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="556" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1a927f0a4bf043f4ab6ff0f2fd8472c272" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_server_response::set_sse_stream</definition>
+        <argsstring>(body_producer producer)</argsstring>
+        <name>set_sse_stream</name>
+        <qualifiedname>neforce::http::http_server_response::set_sse_stream</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http__server__response_1a2e0ce163c4edb50759b7a7e6ee5df775" kindref="member">body_producer</ref></type>
+          <declname>producer</declname>
+        </param>
+        <briefdescription>
+<para>配置 SSE 流并设置正文生成器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>producer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流式正文生成器，可为空以仅配置响应头 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="562" column="10"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1a813b774762f821de261c87987b161b9c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -384,30 +826,74 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="353" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="567" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server__response_1ab7678987ba82f735b827430cb990b257" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_server_response::push</definition>
+        <argsstring>(string_view path, const flat_unordered_map&lt; string, string &gt; &amp;headers={})</argsstring>
+        <name>push</name>
+        <qualifiedname>neforce::http::http_server_response::push</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>path</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &amp;</type>
+          <declname>headers</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>发起 HTTP/2 服务端推送 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>推送资源路径，必须以 &apos;/&apos; 开头 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>headers</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>附加请求头 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>已发起推送返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="575" column="10"/>
+        <references refid="structneforce_1_1http_1_1http__server__response_1a40d63fa722e06bb3ff6a1bbd36e9cbcb" compoundref="http__server__message_8hpp" startline="439">headers</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>HTTP服务器响应结构 </para>
     </briefdescription>
     <detaileddescription>
-<para>表示一个HTTP响应，包含状态行、头部和正文。 支持重定向、Cookie设置、内容类型设置等。</para>
 <para>使用示例： <programlisting><codeline><highlight class="normal"><ref refid="structneforce_1_1http_1_1http__server__response_1a23f89077bd6370a079640add5d49c334" kindref="member">http_server_response</ref><sp/>response;</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>设置状态</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal">response.status<sp/>=<sp/>http_status::S2_OK;</highlight></codeline>
+<codeline><highlight class="normal">response.status<sp/>=<sp/>http_status::ok;</highlight></codeline>
 <codeline><highlight class="normal">response.status_message<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;OK&quot;</highlight><highlight class="normal">;</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>设置内容</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal">response.body<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&lt;html&gt;&lt;body&gt;Hello<sp/>World&lt;/body&gt;&lt;/html&gt;&quot;</highlight><highlight class="normal">;</highlight></codeline>
-<codeline><highlight class="normal">response.set_content_type(http_content::HTML());</highlight></codeline>
+<codeline><highlight class="normal">response.set_content_type(<ref refid="structneforce_1_1http_1_1http__content_1af8ebd0e1df8f4d5ee074526aef1024f8" kindref="member">http_content::HTML_TEXT</ref>());</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>设置Cookie</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal">http_cookie<sp/>cookie;</highlight></codeline>
-<codeline><highlight class="normal">cookie.name<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;session&quot;</highlight><highlight class="normal">;</highlight></codeline>
-<codeline><highlight class="normal">cookie.value<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;abc123&quot;</highlight><highlight class="normal">;</highlight></codeline>
-<codeline><highlight class="normal">cookie.path<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;/&quot;</highlight><highlight class="normal">;</highlight></codeline>
-<codeline><highlight class="normal">cookie.http_only<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal">http_cookie<sp/><ref refid="dns__message_8hpp_1a05560f94f5e45d653569534b7c2d715e" kindref="member">cookie</ref>;</highlight></codeline>
+<codeline><highlight class="normal"><ref refid="dns__message_8hpp_1a05560f94f5e45d653569534b7c2d715e" kindref="member">cookie</ref>.name<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;session&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><ref refid="dns__message_8hpp_1a05560f94f5e45d653569534b7c2d715e" kindref="member">cookie</ref>.value<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;abc123&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><ref refid="dns__message_8hpp_1a05560f94f5e45d653569534b7c2d715e" kindref="member">cookie</ref>.path<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;/&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><ref refid="dns__message_8hpp_1a05560f94f5e45d653569534b7c2d715e" kindref="member">cookie</ref>.http_only<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
 <codeline><highlight class="normal">response.cookies.push_back(cookie);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>重定向</highlight><highlight class="normal"></highlight></codeline>
@@ -436,6 +922,10 @@
         <childnode refid="4" relation="public-inheritance">
         </childnode>
       </node>
+      <node id="7">
+        <label>neforce::flat_unordered_map&lt; neforce::basic_string&lt; char &gt;, neforce::basic_string&lt; char &gt; &gt;</label>
+        <link refid="classneforce_1_1flat__unordered__map"/>
+      </node>
       <node id="1">
         <label>neforce::http::http_server_response</label>
         <link refid="structneforce_1_1http_1_1http__server__response"/>
@@ -444,6 +934,7 @@
         <childnode refid="3" relation="usage">
           <edgelabel>body</edgelabel>
           <edgelabel>forward_path</edgelabel>
+          <edgelabel>raw_response</edgelabel>
           <edgelabel>redirect_url</edgelabel>
           <edgelabel>status_message</edgelabel>
           <edgelabel>version</edgelabel>
@@ -454,6 +945,9 @@
         </childnode>
         <childnode refid="8" relation="usage">
           <edgelabel>cookies</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>body_ref</edgelabel>
         </childnode>
       </node>
       <node id="9">
@@ -482,9 +976,9 @@
         <label>neforce::istringify&lt; http_server_response &gt;</label>
         <link refid="structneforce_1_1istringify"/>
       </node>
-      <node id="7">
-        <label>neforce::unordered_map&lt; neforce::basic_string&lt; char &gt;, neforce::basic_string&lt; char &gt; &gt;</label>
-        <link refid="classneforce_1_1unordered__map"/>
+      <node id="10">
+        <label>neforce::memory_view&lt; const char &gt;</label>
+        <link refid="classneforce_1_1memory__view"/>
       </node>
       <node id="8">
         <label>neforce::vector&lt; neforce::http::http_cookie &gt;</label>
@@ -493,25 +987,42 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="284" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="284" bodyend="357"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="432" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="432" bodyend="576"/>
     <listofallmembers>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a924341bc37d2f62d17ec5bd95ca04046" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>allows_body</name></member>
       <member refid="structneforce_1_1http_1_1http__server__response_1a7bbb67af3a10e70b5f15104ab27ec1c3" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>body</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a2e0ce163c4edb50759b7a7e6ee5df775" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>body_producer</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1af60da4c6a0a3ed498b4e34d4222d891b" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>body_ref</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1aaa1831b46d1eb21eac0386ddc565a090" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>body_view</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a994735303c1891805bb588830b95562c" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>body_writer</name></member>
       <member refid="structneforce_1_1http_1_1http__server__response_1a813b774762f821de261c87987b161b9c" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>build_header_string</name></member>
       <member refid="structneforce_1_1http_1_1http__server__response_1adb2ad6890ff17849bfd51fa82f3a9f32" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>chunked_encoding</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a6abc912ab926a14a7fdeaa40838d6280" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>close_after_send</name></member>
       <member refid="structneforce_1_1http_1_1http__server__response_1a994ac92fbecaae00e0051952f19e9594" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>cookies</name></member>
       <member refid="structneforce_1_1http_1_1http__server__response_1a93b4c4cc0b68a5bfdf90e30ec2fc5a30" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>forward_path</name></member>
-      <member refid="structneforce_1_1http_1_1http__server__response_1a4c6f8650e2fc228f7539bc7f5e04e564" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>has_header</name></member>
-      <member refid="structneforce_1_1http_1_1http__server__response_1aac9f14492b37cbefc9454fbdc73e827a" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>header</name></member>
-      <member refid="structneforce_1_1http_1_1http__server__response_1a1cb255afb73d9916078ca657e053a7c3" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>headers</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a482bf9dcac7929fa6d721dfd53df565e" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>has_header</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a4ab8d2368c0db009d8cd3667b7359d15" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>header</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a40d63fa722e06bb3ff6a1bbd36e9cbcb" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>headers</name></member>
       <member refid="structneforce_1_1http_1_1http__server__response_1a23f89077bd6370a079640add5d49c334" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>http_server_response</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1ae693eae977758eedc0650861344433a6" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>is_streaming</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1ab7678987ba82f735b827430cb990b257" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>push</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a09a71632ed0489a886bd8e071b59b453" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>push_callback</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1ac6f59369ccdb42e6926a505d1d4b7f98" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>raw_response</name></member>
       <member refid="structneforce_1_1http_1_1http__server__response_1a4e5285744c5c3837ca4bd04fcf30f2ed" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>redirect_url</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a97a0252f54517aeb6c0f76dc2d8afa48" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>set_body_view</name></member>
       <member refid="structneforce_1_1http_1_1http__server__response_1a665ed6631a5451af11c5616471b6ac8f" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>set_content_type</name></member>
       <member refid="structneforce_1_1http_1_1http__server__response_1af834d19315f28c9127a452fe8f9cba30" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>set_content_type</name></member>
-      <member refid="structneforce_1_1http_1_1http__server__response_1ab3199f30e7f664ad4cb4779e041fc27b" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>set_header</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1ab636492478ed747d38a519dab5fb13cb" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>set_header</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a3efa394c5f5796fa602e4a13cdc2909d" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>set_problem_detail</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1afb6a3e591e2b08ae3930f826064b1aec" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>set_problem_detail</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a8640f56843b54768db30547e9cabfc5d" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>set_sse</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a927f0a4bf043f4ab6ff0f2fd8472c272" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>set_sse_stream</name></member>
       <member refid="structneforce_1_1http_1_1http__server__response_1ab984922003a7004a9a0fed37413127e4" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>status</name></member>
       <member refid="structneforce_1_1http_1_1http__server__response_1a1725c4a08f4568ae5a4195d643a7332f" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>status_message</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1ac537353321aecb1f6e3290f45801aa6a" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>stream_body</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a0ab4e1a132d6b5734015a0a0ef26f93b" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>suppress_content_length</name></member>
       <member refid="structneforce_1_1http_1_1http__server__response_1abc94e9f217b83f5551792bb98783333f" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>to_string</name></member>
-      <member refid="structneforce_1_1http_1_1http__server__response_1ab36f0e68ba23fd45f01d9949822c5b2c" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>trailers</name></member>
+      <member refid="structneforce_1_1http_1_1http__server__response_1a97fb799d7a5f4ecba0243b452b70e4dd" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>trailers</name></member>
       <member refid="structneforce_1_1http_1_1http__server__response_1a27d23bf4969b012499d3817215e7c6a9" prot="public" virt="non-virtual"><scope>neforce::http::http_server_response</scope><name>version</name></member>
     </listofallmembers>
   </compounddef>

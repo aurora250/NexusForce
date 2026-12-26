@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: scope.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('scope_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('scope_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -115,9 +136,9 @@ $(function(){initNavTree('scope_8hpp_source.html','',''); });
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                                      <span class="keywordtype">int</span>&gt; = 0&gt;</div>
 <div class="foldopen" id="foldopen00061" data-start="{" data-end="}">
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classneforce_1_1scope__exit.html#a2708e5fb7f6d7ac8e6800129adc576b7">   61</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1scope__exit.html#a2708e5fb7f6d7ac8e6800129adc576b7">scope_exit</a>(F&amp;&amp; func) <span class="keyword">try</span> :</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    func_pair_(<a class="code hl_struct" href="structneforce_1_1exact__arg__construct__tag.html">exact_arg_construct_tag</a>{}, _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;F&gt;(func), true) {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    func_pair_(<a class="code hl_struct" href="structneforce_1_1exact__arg__construct__tag.html">exact_arg_construct_tag</a>{}, _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;F&gt;(<a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>), true) {</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        func();</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>();</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    }</div>
 </div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
@@ -148,8 +169,8 @@ $(function(){initNavTree('scope_8hpp_source.html','',''); });
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>                func_pair_.get_base()();</div>
 <div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            }</div>
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            <span class="comment">// NOLINTNEXTLINE(bugprone-empty-catch)</span></div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            <span class="comment">// ignore</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        } <span class="keywordflow">catch</span> (<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1exception.html">exception</a>&amp; e) {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            NEFORCE_REPORT_EXCEPTION(e);</div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        }</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    }</div>
 </div>
@@ -176,9 +197,9 @@ $(function(){initNavTree('scope_8hpp_source.html','',''); });
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>                                      <span class="keywordtype">int</span>&gt; = 0&gt;</div>
 <div class="foldopen" id="foldopen00151" data-start="{" data-end="}">
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="classneforce_1_1scope__fail.html#a56b3aa082ff0903f29640a2d3000c629">  151</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1scope__fail.html#a56b3aa082ff0903f29640a2d3000c629">scope_fail</a>(F&amp;&amp; func) <span class="keyword">try</span> :</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    func_pair_(<a class="code hl_struct" href="structneforce_1_1exact__arg__construct__tag.html">exact_arg_construct_tag</a>{}, _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;F&gt;(func), <a class="code hl_function" href="group___exception_handling.html#ga5cc7001b98ddceb9b2dfa92adb683d21">uncaught_exceptions</a>()) {</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    func_pair_(<a class="code hl_struct" href="structneforce_1_1exact__arg__construct__tag.html">exact_arg_construct_tag</a>{}, _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;F&gt;(<a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>), <a class="code hl_function" href="group___exception_handling.html#ga5cc7001b98ddceb9b2dfa92adb683d21">uncaught_exceptions</a>()) {</div>
 <div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        func();</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>();</div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    }</div>
 </div>
 <div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span></div>
@@ -209,8 +230,8 @@ $(function(){initNavTree('scope_8hpp_source.html','',''); });
 <div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                func_pair_.get_base()();</div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>            }</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>            <span class="comment">// NOLINTNEXTLINE(bugprone-empty-catch)</span></div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>            <span class="comment">// ignore</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        } <span class="keywordflow">catch</span> (<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1exception.html">exception</a>&amp; e) {</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>            NEFORCE_REPORT_EXCEPTION(e);</div>
 <div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        }</div>
 <div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    }</div>
 </div>
@@ -237,9 +258,9 @@ $(function(){initNavTree('scope_8hpp_source.html','',''); });
 <div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>                                      <span class="keywordtype">int</span>&gt; = 0&gt;</div>
 <div class="foldopen" id="foldopen00237" data-start="{" data-end="}">
 <div class="line"><a id="l00237" name="l00237"></a><span class="lineno"><a class="line" href="classneforce_1_1scope__success.html#ad94dcc052454cd8a53901ae651320e07">  237</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1scope__success.html#ad94dcc052454cd8a53901ae651320e07">scope_success</a>(F&amp;&amp; func) <span class="keyword">try</span> :</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    func_pair_(<a class="code hl_struct" href="structneforce_1_1exact__arg__construct__tag.html">exact_arg_construct_tag</a>{}, _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;F&gt;(func), <a class="code hl_function" href="group___exception_handling.html#ga5cc7001b98ddceb9b2dfa92adb683d21">uncaught_exceptions</a>()) {</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    func_pair_(<a class="code hl_struct" href="structneforce_1_1exact__arg__construct__tag.html">exact_arg_construct_tag</a>{}, _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;F&gt;(<a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>), <a class="code hl_function" href="group___exception_handling.html#ga5cc7001b98ddceb9b2dfa92adb683d21">uncaught_exceptions</a>()) {</div>
 <div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        func();</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>();</div>
 <div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    }</div>
 </div>
 <div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span></div>
@@ -270,8 +291,8 @@ $(function(){initNavTree('scope_8hpp_source.html','',''); });
 <div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>                func_pair_.get_base()();</div>
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>            }</div>
 <div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>            <span class="comment">// NOLINTNEXTLINE(bugprone-empty-catch)</span></div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>            <span class="comment">// ignore</span></div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        } <span class="keywordflow">catch</span> (<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1exception.html">exception</a>&amp; e) {</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>            NEFORCE_REPORT_EXCEPTION(e);</div>
 <div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        }</div>
 <div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    }</div>
 </div>
@@ -288,7 +309,7 @@ $(function(){initNavTree('scope_8hpp_source.html','',''); });
 <div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span> </div>
 <div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>NEFORCE_END_NAMESPACE__</div>
 <div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_UTILITY_SCOPE_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1numeric__traits_html_a3a4cc2bdbf7e98a487d29367781db135"><div class="ttname"><a href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">neforce::numeric_traits::max</a></div><div class="ttdeci">static constexpr T max() noexcept</div><div class="ttdoc">获取类型的最大值</div><div class="ttdef"><b>定义</b> <a href="numeric__traits_8hpp_source.html#l00153">numeric_traits.hpp:153</a></div></div>
+<div class="ttc" id="aclassneforce_1_1numeric__traits_html_a3a4cc2bdbf7e98a487d29367781db135"><div class="ttname"><a href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">neforce::numeric_traits::max</a></div><div class="ttdeci">static constexpr T max() noexcept</div><div class="ttdoc">获取类型的最大值</div><div class="ttdef"><b>定义</b> <a href="numeric__traits_8hpp_source.html#l00155">numeric_traits.hpp:155</a></div></div>
 <div class="ttc" id="aclassneforce_1_1scope__exit_html"><div class="ttname"><a href="classneforce_1_1scope__exit.html">neforce::scope_exit</a></div><div class="ttdoc">作用域退出守卫</div><div class="ttdef"><b>定义</b> <a href="#l00046">scope.hpp:46</a></div></div>
 <div class="ttc" id="aclassneforce_1_1scope__exit_html_a17b1b833aef8c235f5d9f666ba89e9ee"><div class="ttname"><a href="classneforce_1_1scope__exit.html#a17b1b833aef8c235f5d9f666ba89e9ee">neforce::scope_exit::~scope_exit</a></div><div class="ttdeci">~scope_exit() noexcept</div><div class="ttdoc">析构函数</div><div class="ttdef"><b>定义</b> <a href="#l00102">scope.hpp:102</a></div></div>
 <div class="ttc" id="aclassneforce_1_1scope__exit_html_a2708e5fb7f6d7ac8e6800129adc576b7"><div class="ttname"><a href="classneforce_1_1scope__exit.html#a2708e5fb7f6d7ac8e6800129adc576b7">neforce::scope_exit::scope_exit</a></div><div class="ttdeci">scope_exit(F &amp;&amp;func)</div><div class="ttdoc">构造函数（异常不安全）</div><div class="ttdef"><b>定义</b> <a href="#l00061">scope.hpp:61</a></div></div>
@@ -311,13 +332,15 @@ $(function(){initNavTree('scope_8hpp_source.html','',''); });
 <div class="ttc" id="aexception_8hpp_html"><div class="ttname"><a href="exception_8hpp.html">exception.hpp</a></div><div class="ttdoc">异常处理框架</div></div>
 <div class="ttc" id="agroup___args_forward_functions_html_gaae3d0159afe42df987e129188261b635"><div class="ttname"><a href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">neforce::forward</a></div><div class="ttdeci">constexpr T &amp;&amp; forward(remove_reference_t&lt; T &gt; &amp;x) noexcept</div><div class="ttdoc">完美转发左值</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03028">type_traits.hpp:3028</a></div></div>
 <div class="ttc" id="agroup___exception_handling_html_ga5cc7001b98ddceb9b2dfa92adb683d21"><div class="ttname"><a href="group___exception_handling.html#ga5cc7001b98ddceb9b2dfa92adb683d21">neforce::uncaught_exceptions</a></div><div class="ttdeci">int uncaught_exceptions() noexcept</div><div class="ttdoc">未捕获的异常数量</div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">neforce::log_placeholder_kind::func</a></div><div class="ttdeci">@ func</div><div class="ttdoc">函数名</div><div class="ttdef"><b>定义</b> <a href="log__formatter_8hpp_source.html#l00033">log_formatter.hpp:33</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
 <div class="ttc" id="agroup___type_special_member_function_checks_html_ga4e478e886bb3f1dba6b5b2033f6b4702"><div class="ttname"><a href="group___type_special_member_function_checks.html#ga4e478e886bb3f1dba6b5b2033f6b4702">neforce::is_nothrow_move_assignable_v</a></div><div class="ttdeci">constexpr bool is_nothrow_move_assignable_v</div><div class="ttdoc">is_nothrow_move_assignable的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l02923">type_traits.hpp:2923</a></div></div>
 <div class="ttc" id="agroup___type_special_member_function_checks_html_gae20ac6ad74f8179d6959c23cbda15965"><div class="ttname"><a href="group___type_special_member_function_checks.html#gae20ac6ad74f8179d6959c23cbda15965">neforce::is_nothrow_move_constructible_v</a></div><div class="ttdeci">constexpr bool is_nothrow_move_constructible_v</div><div class="ttdoc">is_nothrow_move_constructible的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l02862">type_traits.hpp:2862</a></div></div>
 <div class="ttc" id="ainvoke_8hpp_html"><div class="ttname"><a href="invoke_8hpp.html">invoke.hpp</a></div><div class="ttdoc">统一调用接口</div></div>
 <div class="ttc" id="anumeric__traits_8hpp_html"><div class="ttname"><a href="numeric__traits_8hpp.html">numeric_traits.hpp</a></div><div class="ttdoc">数值特征</div></div>
 <div class="ttc" id="astructneforce_1_1compressed__pair_html"><div class="ttname"><a href="structneforce_1_1compressed__pair.html">neforce::compressed_pair</a></div><div class="ttdoc">压缩对主模板，使用EBCO优化</div><div class="ttdef"><b>定义</b> <a href="compressed__pair_8hpp_source.html#l00031">compressed_pair.hpp:31</a></div></div>
-<div class="ttc" id="astructneforce_1_1exact__arg__construct__tag_html"><div class="ttname"><a href="structneforce_1_1exact__arg__construct__tag.html">neforce::exact_arg_construct_tag</a></div><div class="ttdoc">精确参数构造标签</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00483">typeinfo/types.hpp:483</a></div></div>
+<div class="ttc" id="astructneforce_1_1exact__arg__construct__tag_html"><div class="ttname"><a href="structneforce_1_1exact__arg__construct__tag.html">neforce::exact_arg_construct_tag</a></div><div class="ttdoc">精确参数构造标签</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00497">typeinfo/types.hpp:497</a></div></div>
+<div class="ttc" id="astructneforce_1_1exception_html"><div class="ttname"><a href="structneforce_1_1exception.html">neforce::exception</a></div><div class="ttdoc">异常基类</div><div class="ttdef"><b>定义</b> <a href="exception_8hpp_source.html#l00078">exception.hpp:78</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -325,7 +348,7 @@ $(function(){initNavTree('scope_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>utility</b></li><li class="navelem"><a href="scope_8hpp.html">scope.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

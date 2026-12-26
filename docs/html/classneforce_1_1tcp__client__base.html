@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::tcp_client_base类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1tcp__client__base.html','','classneforce_1_1tcp__client__base-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1tcp__client__base.html','','classneforce_1_1tcp__client__base-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,7 +114,7 @@ $(function(){initNavTree('classneforce_1_1tcp__client__base.html','','classnefor
 </div><!--header-->
 <div class="contents">
 
-<p>TCP客户端基类  
+<p>TCP 客户端基类  
  <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a>&gt;</code></p>
@@ -105,22 +126,22 @@ $(function(){initNavTree('classneforce_1_1tcp__client__base.html','','classnefor
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
-<tr class="memitem:a4dcf0a09712af0889185c53fff40ce1d" id="r_a4dcf0a09712af0889185c53fff40ce1d"><td class="memItemLeft"><a id="a4dcf0a09712af0889185c53fff40ce1d" name="a4dcf0a09712af0889185c53fff40ce1d"></a>
-using&#160;</td><td class="memItemRight"><b>exception_handler_t</b> = <a class="el" href="classneforce_1_1function.html">function</a>&lt;void(const <a class="el" href="structneforce_1_1exception.html">exception</a>&amp;)&gt;</td></tr>
-<tr class="memdesc:a4dcf0a09712af0889185c53fff40ce1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">异常处理器类型 <br /></td></tr>
-<tr class="memitem:a521af49e621b6f552e53c46734cd0306" id="r_a521af49e621b6f552e53c46734cd0306"><td class="memItemLeft"><a id="a521af49e621b6f552e53c46734cd0306" name="a521af49e621b6f552e53c46734cd0306"></a>
-using&#160;</td><td class="memItemRight"><b>connect_callback_t</b> = <a class="el" href="classneforce_1_1function.html">function</a>&lt;void(const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&amp;, <a class="el" href="structneforce_1_1ports.html">ports</a>)&gt;</td></tr>
-<tr class="memdesc:a521af49e621b6f552e53c46734cd0306"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接回调类型 <br /></td></tr>
-<tr class="memitem:a01e0f7db07c1fdd1726dea6c7fdec9d1" id="r_a01e0f7db07c1fdd1726dea6c7fdec9d1"><td class="memItemLeft"><a id="a01e0f7db07c1fdd1726dea6c7fdec9d1" name="a01e0f7db07c1fdd1726dea6c7fdec9d1"></a>
-using&#160;</td><td class="memItemRight"><b>disconnect_callback_t</b> = <a class="el" href="classneforce_1_1function.html">function</a>&lt;void()&gt;</td></tr>
-<tr class="memdesc:a01e0f7db07c1fdd1726dea6c7fdec9d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">断开回调类型 <br /></td></tr>
+<tr class="memitem:a8200087b03068449f9dc0d0dfaef6d83" id="r_a8200087b03068449f9dc0d0dfaef6d83"><td class="memItemLeft"><a id="a8200087b03068449f9dc0d0dfaef6d83" name="a8200087b03068449f9dc0d0dfaef6d83"></a>
+using&#160;</td><td class="memItemRight"><b>exception_handler</b></td></tr>
+<tr class="memdesc:a8200087b03068449f9dc0d0dfaef6d83"><td class="mdescLeft">&#160;</td><td class="mdescRight">异常处理器类型 <br /></td></tr>
+<tr class="memitem:af8148107dc93e182f152fa2188429858" id="r_af8148107dc93e182f152fa2188429858"><td class="memItemLeft"><a id="af8148107dc93e182f152fa2188429858" name="af8148107dc93e182f152fa2188429858"></a>
+using&#160;</td><td class="memItemRight"><b>connect_callback</b></td></tr>
+<tr class="memdesc:af8148107dc93e182f152fa2188429858"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接回调类型 <br /></td></tr>
+<tr class="memitem:a55bb53df00fdeb21509a0d53c9589789" id="r_a55bb53df00fdeb21509a0d53c9589789"><td class="memItemLeft"><a id="a55bb53df00fdeb21509a0d53c9589789" name="a55bb53df00fdeb21509a0d53c9589789"></a>
+using&#160;</td><td class="memItemRight"><b>disconnect_callback</b></td></tr>
+<tr class="memdesc:a55bb53df00fdeb21509a0d53c9589789"><td class="mdescLeft">&#160;</td><td class="mdescRight">断开回调类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:ab750b86150ad6ed4fe5ee4033cc4036c" id="r_ab750b86150ad6ed4fe5ee4033cc4036c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab750b86150ad6ed4fe5ee4033cc4036c">tcp_client_base</a> (<a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;ctx)</td></tr>
-<tr class="memdesc:ab750b86150ad6ed4fe5ee4033cc4036c"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
-<tr class="memitem:a32693c56dfc073c32cea2d16ef904b18" id="r_a32693c56dfc073c32cea2d16ef904b18"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a32693c56dfc073c32cea2d16ef904b18">tcp_client_base</a> (<a class="el" href="structneforce_1_1dns__client_1_1config.html">dns_client::config</a> cfg, <a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;ctx, bool use_tcp=false)</td></tr>
-<tr class="memdesc:a32693c56dfc073c32cea2d16ef904b18"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数（带DNS客户端）  <br /></td></tr>
+<tr class="memitem:a813ad910348a90c753f6813e179416b8" id="r_a813ad910348a90c753f6813e179416b8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a813ad910348a90c753f6813e179416b8">tcp_client_base</a> (<a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ctx)</td></tr>
+<tr class="memdesc:a813ad910348a90c753f6813e179416b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:a56f65c21fa5a856bbdc885adcb7f6e75" id="r_a56f65c21fa5a856bbdc885adcb7f6e75"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a56f65c21fa5a856bbdc885adcb7f6e75">tcp_client_base</a> (dns::dns_resolver::config cfg, <a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ctx, bool use_tcp=false)</td></tr>
+<tr class="memdesc:a56f65c21fa5a856bbdc885adcb7f6e75"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数（带DNS客户端）  <br /></td></tr>
 <tr class="memitem:a884ccad47b5ec946204323e674286584" id="r_a884ccad47b5ec946204323e674286584"><td class="memItemLeft"><a id="a884ccad47b5ec946204323e674286584" name="a884ccad47b5ec946204323e674286584"></a>
 virtual&#160;</td><td class="memItemRight"><b>~tcp_client_base</b> ()</td></tr>
 <tr class="memdesc:a884ccad47b5ec946204323e674286584"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数 <br /></td></tr>
@@ -152,37 +173,41 @@ virtual&#160;</td><td class="memItemRight"><b>~tcp_client_base</b> ()</td></tr>
 <tr class="memdesc:ae7d8a8fc48f18e13bd4adb0474eb7c61"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置是否优先使用IPv6  <br /></td></tr>
 <tr class="memitem:a44dd866810454e4f69110537d60eab09" id="r_a44dd866810454e4f69110537d60eab09"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a44dd866810454e4f69110537d60eab09">prefer_ipv6</a> () const noexcept</td></tr>
 <tr class="memdesc:a44dd866810454e4f69110537d60eab09"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否优先使用IPv6  <br /></td></tr>
-<tr class="memitem:a46b0d606520a57808a3ab02cca88bd75" id="r_a46b0d606520a57808a3ab02cca88bd75"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a46b0d606520a57808a3ab02cca88bd75">set_dns_server</a> (<a class="el" href="structneforce_1_1dns__client_1_1config.html">dns_client::config</a> cfg)</td></tr>
-<tr class="memdesc:a46b0d606520a57808a3ab02cca88bd75"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置DNS服务器配置  <br /></td></tr>
-<tr class="memitem:ab9f2cca90147aa9dc12ed64313fd2585" id="r_ab9f2cca90147aa9dc12ed64313fd2585"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab9f2cca90147aa9dc12ed64313fd2585">set_exception_handler</a> (<a class="el" href="#a4dcf0a09712af0889185c53fff40ce1d">exception_handler_t</a> handler)</td></tr>
-<tr class="memdesc:ab9f2cca90147aa9dc12ed64313fd2585"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置异常处理器  <br /></td></tr>
-<tr class="memitem:abd6ab11ca80f5276812f0fe46b943d5e" id="r_abd6ab11ca80f5276812f0fe46b943d5e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abd6ab11ca80f5276812f0fe46b943d5e">set_connect_callback</a> (<a class="el" href="#a521af49e621b6f552e53c46734cd0306">connect_callback_t</a> callback)</td></tr>
-<tr class="memdesc:abd6ab11ca80f5276812f0fe46b943d5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置连接成功回调  <br /></td></tr>
-<tr class="memitem:adfcf3a792b458c3ac14cbb7bd97f7ff0" id="r_adfcf3a792b458c3ac14cbb7bd97f7ff0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adfcf3a792b458c3ac14cbb7bd97f7ff0">set_disconnect_callback</a> (<a class="el" href="#a01e0f7db07c1fdd1726dea6c7fdec9d1">disconnect_callback_t</a> callback)</td></tr>
-<tr class="memdesc:adfcf3a792b458c3ac14cbb7bd97f7ff0"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置断开连接回调  <br /></td></tr>
+<tr class="memitem:a20a8bf0d3baa094c27ef99a94471696a" id="r_a20a8bf0d3baa094c27ef99a94471696a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a20a8bf0d3baa094c27ef99a94471696a">set_dns_server</a> (dns::dns_resolver::config cfg)</td></tr>
+<tr class="memdesc:a20a8bf0d3baa094c27ef99a94471696a"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置DNS服务器配置  <br /></td></tr>
+<tr class="memitem:af878be4c7fb739ab2e72d6ddb4cfc49f" id="r_af878be4c7fb739ab2e72d6ddb4cfc49f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af878be4c7fb739ab2e72d6ddb4cfc49f">set_exception_handler</a> (<a class="el" href="#a8200087b03068449f9dc0d0dfaef6d83">exception_handler</a> handler)</td></tr>
+<tr class="memdesc:af878be4c7fb739ab2e72d6ddb4cfc49f"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置异常处理器  <br /></td></tr>
+<tr class="memitem:a38d32bdcbd9bd14fd19354885c53c144" id="r_a38d32bdcbd9bd14fd19354885c53c144"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a38d32bdcbd9bd14fd19354885c53c144">set_connect_callback</a> (<a class="el" href="#af8148107dc93e182f152fa2188429858">connect_callback</a> callback)</td></tr>
+<tr class="memdesc:a38d32bdcbd9bd14fd19354885c53c144"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置连接成功回调  <br /></td></tr>
+<tr class="memitem:a675d6cc89659b60f3eb269eb37a63736" id="r_a675d6cc89659b60f3eb269eb37a63736"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a675d6cc89659b60f3eb269eb37a63736">set_disconnect_callback</a> (<a class="el" href="#a55bb53df00fdeb21509a0d53c9589789">disconnect_callback</a> callback)</td></tr>
+<tr class="memdesc:a675d6cc89659b60f3eb269eb37a63736"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置断开连接回调  <br /></td></tr>
 <tr class="memitem:abcf95b33e62c6ced7b8bd7693ea876f2" id="r_abcf95b33e62c6ced7b8bd7693ea876f2"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#abcf95b33e62c6ced7b8bd7693ea876f2">connect</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;host, <a class="el" href="structneforce_1_1ports.html">ports</a> port)</td></tr>
 <tr class="memdesc:abcf95b33e62c6ced7b8bd7693ea876f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到服务器  <br /></td></tr>
 <tr class="memitem:a17cfeb9afe4481cde52917f1ef5752f8" id="r_a17cfeb9afe4481cde52917f1ef5752f8"><td class="memItemLeft"><a id="a17cfeb9afe4481cde52917f1ef5752f8" name="a17cfeb9afe4481cde52917f1ef5752f8"></a>
 void&#160;</td><td class="memItemRight"><b>disconnect</b> () noexcept</td></tr>
 <tr class="memdesc:a17cfeb9afe4481cde52917f1ef5752f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">断开连接 <br /></td></tr>
-<tr class="memitem:a0ac0eacb5edc90ccd388ede37d05a171" id="r_a0ac0eacb5edc90ccd388ede37d05a171"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#gaee9aeee261c91caa424e5eb0ec5bb749">ssize_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0ac0eacb5edc90ccd388ede37d05a171">send</a> (const void *<a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> length)</td></tr>
+<tr class="memitem:a0ac0eacb5edc90ccd388ede37d05a171" id="r_a0ac0eacb5edc90ccd388ede37d05a171"><td class="memItemLeft">ssize_t&#160;</td><td class="memItemRight"><a class="el" href="#a0ac0eacb5edc90ccd388ede37d05a171">send</a> (const void *data, size_t length)</td></tr>
 <tr class="memdesc:a0ac0eacb5edc90ccd388ede37d05a171"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送数据  <br /></td></tr>
-<tr class="memitem:ade18d0ddeb901a94a8f5433f3599998e" id="r_ade18d0ddeb901a94a8f5433f3599998e"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#gaee9aeee261c91caa424e5eb0ec5bb749">ssize_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ade18d0ddeb901a94a8f5433f3599998e">send</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>)</td></tr>
+<tr class="memitem:ade18d0ddeb901a94a8f5433f3599998e" id="r_ade18d0ddeb901a94a8f5433f3599998e"><td class="memItemLeft">ssize_t&#160;</td><td class="memItemRight"><a class="el" href="#ade18d0ddeb901a94a8f5433f3599998e">send</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> data)</td></tr>
 <tr class="memdesc:ade18d0ddeb901a94a8f5433f3599998e"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送字符串数据  <br /></td></tr>
-<tr class="memitem:ad71526b0ca994a7442ed3de928ef6a79" id="r_ad71526b0ca994a7442ed3de928ef6a79"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad71526b0ca994a7442ed3de928ef6a79">send_all</a> (const void *<a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> length)</td></tr>
-<tr class="memdesc:ad71526b0ca994a7442ed3de928ef6a79"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送所有数据（保证全部发送）  <br /></td></tr>
-<tr class="memitem:a55c796bf66339de5f1ccd134d885f24c" id="r_a55c796bf66339de5f1ccd134d885f24c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a55c796bf66339de5f1ccd134d885f24c">send_all</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>)</td></tr>
+<tr class="memitem:ad71526b0ca994a7442ed3de928ef6a79" id="r_ad71526b0ca994a7442ed3de928ef6a79"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad71526b0ca994a7442ed3de928ef6a79">send_all</a> (const void *data, size_t length)</td></tr>
+<tr class="memdesc:ad71526b0ca994a7442ed3de928ef6a79"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送所有数据  <br /></td></tr>
+<tr class="memitem:a55c796bf66339de5f1ccd134d885f24c" id="r_a55c796bf66339de5f1ccd134d885f24c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a55c796bf66339de5f1ccd134d885f24c">send_all</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> data)</td></tr>
 <tr class="memdesc:a55c796bf66339de5f1ccd134d885f24c"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送所有字符串数据  <br /></td></tr>
-<tr class="memitem:ab3cd277142803e88703303cbeffbd2e3" id="r_ab3cd277142803e88703303cbeffbd2e3"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#gaee9aeee261c91caa424e5eb0ec5bb749">ssize_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab3cd277142803e88703303cbeffbd2e3">receive</a> (void *buffer, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> length)</td></tr>
+<tr class="memitem:ab3cd277142803e88703303cbeffbd2e3" id="r_ab3cd277142803e88703303cbeffbd2e3"><td class="memItemLeft">ssize_t&#160;</td><td class="memItemRight"><a class="el" href="#ab3cd277142803e88703303cbeffbd2e3">receive</a> (void *buffer, size_t length)</td></tr>
 <tr class="memdesc:ab3cd277142803e88703303cbeffbd2e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收数据  <br /></td></tr>
-<tr class="memitem:a38a5784b38b182fe123dcd98627e7d72" id="r_a38a5784b38b182fe123dcd98627e7d72"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; char &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a38a5784b38b182fe123dcd98627e7d72">receive_all</a> (<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> max_size=0)</td></tr>
+<tr class="memitem:a38a5784b38b182fe123dcd98627e7d72" id="r_a38a5784b38b182fe123dcd98627e7d72"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; char &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a38a5784b38b182fe123dcd98627e7d72">receive_all</a> (size_t max_size=0)</td></tr>
 <tr class="memdesc:a38a5784b38b182fe123dcd98627e7d72"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收所有可用数据  <br /></td></tr>
 <tr class="memitem:ade7b1206f2e7fdb21b569d566d6c5788" id="r_ade7b1206f2e7fdb21b569d566d6c5788"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ade7b1206f2e7fdb21b569d566d6c5788">receive_exact</a> (<a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; char &gt; buffer)</td></tr>
 <tr class="memdesc:ade7b1206f2e7fdb21b569d566d6c5788"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收指定大小的数据  <br /></td></tr>
-<tr class="memitem:aef1f36975f6bdbea7b217c0e261ce264" id="r_aef1f36975f6bdbea7b217c0e261ce264"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aef1f36975f6bdbea7b217c0e261ce264">receive_line</a> (<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> max_length=8192)</td></tr>
-<tr class="memdesc:aef1f36975f6bdbea7b217c0e261ce264"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收一行数据（以\n结尾）  <br /></td></tr>
+<tr class="memitem:aef1f36975f6bdbea7b217c0e261ce264" id="r_aef1f36975f6bdbea7b217c0e261ce264"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aef1f36975f6bdbea7b217c0e261ce264">receive_line</a> (size_t max_length=8192)</td></tr>
+<tr class="memdesc:aef1f36975f6bdbea7b217c0e261ce264"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收一行数据  <br /></td></tr>
 <tr class="memitem:a1d7f24145cd406d3ebf37bc327b68ba0" id="r_a1d7f24145cd406d3ebf37bc327b68ba0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1d7f24145cd406d3ebf37bc327b68ba0">is_connected</a> () const noexcept</td></tr>
 <tr class="memdesc:a1d7f24145cd406d3ebf37bc327b68ba0"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否已连接  <br /></td></tr>
+<tr class="memitem:ad39c39cc3831de9e7c7ae95fc1b387f0" id="r_ad39c39cc3831de9e7c7ae95fc1b387f0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad39c39cc3831de9e7c7ae95fc1b387f0">upgrade_to_ssl</a> (<a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> ctx, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;hostname, bool verify_peer=true)</td></tr>
+<tr class="memdesc:ad39c39cc3831de9e7c7ae95fc1b387f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">将已连接的普通 TCP socket 升级为 TLS  <br /></td></tr>
+<tr class="memitem:a9ea2d2cac3c41d8674f01acb317e3ee8" id="r_a9ea2d2cac3c41d8674f01acb317e3ee8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9ea2d2cac3c41d8674f01acb317e3ee8">upgrade_to_ssl_for_origin</a> (<a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> ctx, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;origin_host)</td></tr>
+<tr class="memdesc:a9ea2d2cac3c41d8674f01acb317e3ee8"><td class="mdescLeft">&#160;</td><td class="mdescRight">在已建立的明文隧道中对目标源站发起 TLS 握手。  <br /></td></tr>
 <tr class="memitem:a846d0bcf17e7f11c5af96c280d6eac9a" id="r_a846d0bcf17e7f11c5af96c280d6eac9a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a846d0bcf17e7f11c5af96c280d6eac9a">is_reconnecting</a> () const noexcept</td></tr>
 <tr class="memdesc:a846d0bcf17e7f11c5af96c280d6eac9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否正在重连  <br /></td></tr>
 <tr class="memitem:ab159d7ce96cfb0adf84ed085cf782f81" id="r_ab159d7ce96cfb0adf84ed085cf782f81"><td class="memItemLeft">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab159d7ce96cfb0adf84ed085cf782f81">connected_host</a> () const noexcept</td></tr>
@@ -190,13 +215,19 @@ void&#160;</td><td class="memItemRight"><b>disconnect</b> () noexcept</td></tr>
 <tr class="memitem:a6413960083d5b72e19b7af20c6a1fbb7" id="r_a6413960083d5b72e19b7af20c6a1fbb7"><td class="memItemLeft"><a class="el" href="structneforce_1_1ports.html">ports</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6413960083d5b72e19b7af20c6a1fbb7">connected_port</a> () const noexcept</td></tr>
 <tr class="memdesc:a6413960083d5b72e19b7af20c6a1fbb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前连接的端口  <br /></td></tr>
 <tr class="memitem:a0a96d4284f29fd27bec06b5f16ac9971" id="r_a0a96d4284f29fd27bec06b5f16ac9971"><td class="memItemLeft"><a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a0a96d4284f29fd27bec06b5f16ac9971">socket</a> ()</td></tr>
-<tr class="memdesc:a0a96d4284f29fd27bec06b5f16ac9971"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取底层socket引用  <br /></td></tr>
+<tr class="memdesc:a0a96d4284f29fd27bec06b5f16ac9971"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取底层 socket 引用  <br /></td></tr>
 <tr class="memitem:a4d6b5b89b9584f1c3b2a5236121c0663" id="r_a4d6b5b89b9584f1c3b2a5236121c0663"><td class="memItemLeft">const <a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4d6b5b89b9584f1c3b2a5236121c0663">socket</a> () const</td></tr>
-<tr class="memdesc:a4d6b5b89b9584f1c3b2a5236121c0663"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取底层socket常量引用  <br /></td></tr>
-<tr class="memitem:acc577dc20020398eac5bf4dd38b85b62" id="r_acc577dc20020398eac5bf4dd38b85b62"><td class="memItemLeft"><a class="el" href="classneforce_1_1dns__client.html">dns_client</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#acc577dc20020398eac5bf4dd38b85b62">get_dns_client</a> () noexcept</td></tr>
-<tr class="memdesc:acc577dc20020398eac5bf4dd38b85b62"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取DNS客户端  <br /></td></tr>
-<tr class="memitem:a0abf25a3d5da68eea4698761b7857bff" id="r_a0abf25a3d5da68eea4698761b7857bff"><td class="memItemLeft">const <a class="el" href="classneforce_1_1dns__client.html">dns_client</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a0abf25a3d5da68eea4698761b7857bff">get_dns_client</a> () const noexcept</td></tr>
-<tr class="memdesc:a0abf25a3d5da68eea4698761b7857bff"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取DNS客户端常量引用  <br /></td></tr>
+<tr class="memdesc:a4d6b5b89b9584f1c3b2a5236121c0663"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取底层 socket 常量引用  <br /></td></tr>
+<tr class="memitem:a56a0a095c82730768affa3d9da4d91b3" id="r_a56a0a095c82730768affa3d9da4d91b3"><td class="memItemLeft">dns::dns_resolver &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a56a0a095c82730768affa3d9da4d91b3">get_dns_resolver</a> ()</td></tr>
+<tr class="memdesc:a56a0a095c82730768affa3d9da4d91b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取 DNS 客户端  <br /></td></tr>
+<tr class="memitem:a3560b15deb854353a2d5f10b84417d7c" id="r_a3560b15deb854353a2d5f10b84417d7c"><td class="memItemLeft">const dns::dns_resolver &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a3560b15deb854353a2d5f10b84417d7c">get_dns_resolver</a> () const</td></tr>
+<tr class="memdesc:a3560b15deb854353a2d5f10b84417d7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取 DNS 客户端常量引用  <br /></td></tr>
+<tr class="memitem:a00f50cf2f640bb64a1267c603d8440f3" id="r_a00f50cf2f640bb64a1267c603d8440f3"><td class="memItemLeft">virtual <a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; void &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a00f50cf2f640bb64a1267c603d8440f3">async_connect</a> (<a class="el" href="classneforce_1_1ip__address.html">ip_address</a> endpoint, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:a00f50cf2f640bb64a1267c603d8440f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步连接  <br /></td></tr>
+<tr class="memitem:a7f2636270bccf9d1de03f1d3c324a12d" id="r_a7f2636270bccf9d1de03f1d3c324a12d"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7f2636270bccf9d1de03f1d3c324a12d">async_read_some</a> (<a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; char &gt; buffer, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:a7f2636270bccf9d1de03f1d3c324a12d"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步读取一次  <br /></td></tr>
+<tr class="memitem:a493c88b8304a936dbba6bc55c1b1d9db" id="r_a493c88b8304a936dbba6bc55c1b1d9db"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a493c88b8304a936dbba6bc55c1b1d9db">async_write_some</a> (<a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; const char &gt; buffer, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:a493c88b8304a936dbba6bc55c1b1d9db"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步写入一次  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected 成员函数</h2></td></tr>
@@ -207,18 +238,35 @@ Protected 成员函数</h2></td></tr>
 <tr class="memitem:a8416c37d8ee99191e1fcb1c617cb9dfd" id="r_a8416c37d8ee99191e1fcb1c617cb9dfd"><td class="memItemLeft"><a id="a8416c37d8ee99191e1fcb1c617cb9dfd" name="a8416c37d8ee99191e1fcb1c617cb9dfd"></a>
 virtual void&#160;</td><td class="memItemRight"><b>pre_disconnect</b> ()</td></tr>
 <tr class="memdesc:a8416c37d8ee99191e1fcb1c617cb9dfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接断开前的清理工作 <br /></td></tr>
+<tr class="memitem:a1ad600501c960488be356448514b544c" id="r_a1ad600501c960488be356448514b544c"><td class="memItemLeft">virtual <a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; void &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1ad600501c960488be356448514b544c">async_post_connect</a> (<a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> *sock)</td></tr>
+<tr class="memdesc:a1ad600501c960488be356448514b544c"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步连接建立后的额外处理  <br /></td></tr>
 <tr class="memitem:a48b17aa87ef4cb65019bf679014a5d8f" id="r_a48b17aa87ef4cb65019bf679014a5d8f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a48b17aa87ef4cb65019bf679014a5d8f">try_connect_to_ip</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;ip, <a class="el" href="structneforce_1_1ports.html">ports</a> port)</td></tr>
 <tr class="memdesc:a48b17aa87ef4cb65019bf679014a5d8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试连接到指定IP  <br /></td></tr>
+<tr class="memitem:ad9de83b62b7232bd03b8ed1602407dd1" id="r_ad9de83b62b7232bd03b8ed1602407dd1"><td class="memItemLeft"><a id="ad9de83b62b7232bd03b8ed1602407dd1" name="ad9de83b62b7232bd03b8ed1602407dd1"></a>
+void&#160;</td><td class="memItemRight"><b>ensure_dns</b> () const</td></tr>
+<tr class="memdesc:ad9de83b62b7232bd03b8ed1602407dd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">按需创建 DNS 客户端 <br /></td></tr>
 <tr class="memitem:a525ca4ecdacfde1baff3c1fc0b521329" id="r_a525ca4ecdacfde1baff3c1fc0b521329"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a525ca4ecdacfde1baff3c1fc0b521329">reconnect_if_needed</a> ()</td></tr>
 <tr class="memdesc:a525ca4ecdacfde1baff3c1fc0b521329"><td class="mdescLeft">&#160;</td><td class="mdescRight">需要时执行重连  <br /></td></tr>
 <tr class="memitem:ac37692a6440a11513564c7a5a0332bf5" id="r_ac37692a6440a11513564c7a5a0332bf5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac37692a6440a11513564c7a5a0332bf5">handle_exception</a> (const <a class="el" href="structneforce_1_1exception.html">exception</a> &amp;e) const</td></tr>
 <tr class="memdesc:ac37692a6440a11513564c7a5a0332bf5"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理异常  <br /></td></tr>
+<tr class="memitem:ad7b12d93dfc96cbdc54730be4918b913" id="r_ad7b12d93dfc96cbdc54730be4918b913"><td class="memItemLeft"><a id="ad7b12d93dfc96cbdc54730be4918b913" name="ad7b12d93dfc96cbdc54730be4918b913"></a>
+void&#160;</td><td class="memItemRight"><b>close_connection</b> () noexcept</td></tr>
+<tr class="memdesc:ad7b12d93dfc96cbdc54730be4918b913"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭 socket 并清理连接状态 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected 属性</h2></td></tr>
-<tr class="memitem:aae346f674d29689010e9cd6dcb1bd697" id="r_aae346f674d29689010e9cd6dcb1bd697"><td class="memItemLeft"><a id="aae346f674d29689010e9cd6dcb1bd697" name="aae346f674d29689010e9cd6dcb1bd697"></a>
-<a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1dns__client.html">dns_client</a> &gt;&#160;</td><td class="memItemRight"><b>dns_</b></td></tr>
-<tr class="memdesc:aae346f674d29689010e9cd6dcb1bd697"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS解析客户端 <br /></td></tr>
+<tr class="memitem:ac998996fad1b06017402761a6d15c1b2" id="r_ac998996fad1b06017402761a6d15c1b2"><td class="memItemLeft"><a id="ac998996fad1b06017402761a6d15c1b2" name="ac998996fad1b06017402761a6d15c1b2"></a>
+<a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; dns::dns_resolver &gt;&#160;</td><td class="memItemRight"><b>dns_</b></td></tr>
+<tr class="memdesc:ac998996fad1b06017402761a6d15c1b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 解析客户端 <br /></td></tr>
+<tr class="memitem:a4f19edd151b2529e9bf672e4f0c3254a" id="r_a4f19edd151b2529e9bf672e4f0c3254a"><td class="memItemLeft"><a id="a4f19edd151b2529e9bf672e4f0c3254a" name="a4f19edd151b2529e9bf672e4f0c3254a"></a>
+<a class="el" href="classneforce_1_1reactor.html">reactor</a> *&#160;</td><td class="memItemRight"><b>dns_ctx_</b></td></tr>
+<tr class="memdesc:a4f19edd151b2529e9bf672e4f0c3254a"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 客户端使用的执行上下文 <br /></td></tr>
+<tr class="memitem:a1d68dc6cddd2af730e0bb71c44ce8aa0" id="r_a1d68dc6cddd2af730e0bb71c44ce8aa0"><td class="memItemLeft"><a id="a1d68dc6cddd2af730e0bb71c44ce8aa0" name="a1d68dc6cddd2af730e0bb71c44ce8aa0"></a>
+dns::dns_resolver::config&#160;</td><td class="memItemRight"><b>dns_config_</b></td></tr>
+<tr class="memdesc:a1d68dc6cddd2af730e0bb71c44ce8aa0"><td class="mdescLeft">&#160;</td><td class="mdescRight">自定义 DNS 配置 <br /></td></tr>
+<tr class="memitem:a5fe6d2c0f1e8d6e19c6bc0decd7a46f0" id="r_a5fe6d2c0f1e8d6e19c6bc0decd7a46f0"><td class="memItemLeft"><a id="a5fe6d2c0f1e8d6e19c6bc0decd7a46f0" name="a5fe6d2c0f1e8d6e19c6bc0decd7a46f0"></a>
+bool&#160;</td><td class="memItemRight"><b>dns_use_tcp_</b></td></tr>
+<tr class="memdesc:a5fe6d2c0f1e8d6e19c6bc0decd7a46f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 是否使用 TCP <br /></td></tr>
 <tr class="memitem:a28eb6c45ebf43753f75de4a7f0952f2f" id="r_a28eb6c45ebf43753f75de4a7f0952f2f"><td class="memItemLeft"><a id="a28eb6c45ebf43753f75de4a7f0952f2f" name="a28eb6c45ebf43753f75de4a7f0952f2f"></a>
 <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> &gt;&#160;</td><td class="memItemRight"><b>socket_</b></td></tr>
 <tr class="memdesc:a28eb6c45ebf43753f75de4a7f0952f2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">TCP socket <br /></td></tr>
@@ -229,50 +277,50 @@ Protected 属性</h2></td></tr>
 <a class="el" href="structneforce_1_1ports.html">ports</a>&#160;</td><td class="memItemRight"><b>connected_port_</b></td></tr>
 <tr class="memdesc:af913c7115778ed21faf1b804ba9f8aef"><td class="mdescLeft">&#160;</td><td class="mdescRight">已连接的端口 <br /></td></tr>
 <tr class="memitem:aaece1c39304d9a1af608eee455ff97ba" id="r_aaece1c39304d9a1af608eee455ff97ba"><td class="memItemLeft"><a id="aaece1c39304d9a1af608eee455ff97ba" name="aaece1c39304d9a1af608eee455ff97ba"></a>
-int&#160;</td><td class="memItemRight"><b>reconnect_attempts_</b> = 3</td></tr>
+int&#160;</td><td class="memItemRight"><b>reconnect_attempts_</b></td></tr>
 <tr class="memdesc:aaece1c39304d9a1af608eee455ff97ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大重连次数 <br /></td></tr>
 <tr class="memitem:a3146424aa8153db5ccf30a3fea5c14fb" id="r_a3146424aa8153db5ccf30a3fea5c14fb"><td class="memItemLeft"><a id="a3146424aa8153db5ccf30a3fea5c14fb" name="a3146424aa8153db5ccf30a3fea5c14fb"></a>
-<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; int &gt;&#160;</td><td class="memItemRight"><b>current_reconnect_attempt_</b> {0}</td></tr>
+<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; int &gt;&#160;</td><td class="memItemRight"><b>current_reconnect_attempt_</b></td></tr>
 <tr class="memdesc:a3146424aa8153db5ccf30a3fea5c14fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前重连次数 <br /></td></tr>
 <tr class="memitem:a66b43b23cab0763fda26bca1821ae7ed" id="r_a66b43b23cab0763fda26bca1821ae7ed"><td class="memItemLeft"><a id="a66b43b23cab0763fda26bca1821ae7ed" name="a66b43b23cab0763fda26bca1821ae7ed"></a>
-<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>connect_timeout_</b> {5000}</td></tr>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>connect_timeout_</b></td></tr>
 <tr class="memdesc:a66b43b23cab0763fda26bca1821ae7ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接超时 <br /></td></tr>
 <tr class="memitem:a845634f0924b701445fee51ce3833789" id="r_a845634f0924b701445fee51ce3833789"><td class="memItemLeft"><a id="a845634f0924b701445fee51ce3833789" name="a845634f0924b701445fee51ce3833789"></a>
-<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>send_timeout_</b> {5000}</td></tr>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>send_timeout_</b></td></tr>
 <tr class="memdesc:a845634f0924b701445fee51ce3833789"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送超时 <br /></td></tr>
 <tr class="memitem:a22e27aba915f2c9ab0558172757f2a4d" id="r_a22e27aba915f2c9ab0558172757f2a4d"><td class="memItemLeft"><a id="a22e27aba915f2c9ab0558172757f2a4d" name="a22e27aba915f2c9ab0558172757f2a4d"></a>
-<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>recv_timeout_</b> {5000}</td></tr>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>recv_timeout_</b></td></tr>
 <tr class="memdesc:a22e27aba915f2c9ab0558172757f2a4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收超时 <br /></td></tr>
 <tr class="memitem:a313fc902fd1ab846765bf4f84e4717a2" id="r_a313fc902fd1ab846765bf4f84e4717a2"><td class="memItemLeft"><a id="a313fc902fd1ab846765bf4f84e4717a2" name="a313fc902fd1ab846765bf4f84e4717a2"></a>
-<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>reconnect_delay_</b> {1000}</td></tr>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>reconnect_delay_</b></td></tr>
 <tr class="memdesc:a313fc902fd1ab846765bf4f84e4717a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">重连延迟 <br /></td></tr>
 <tr class="memitem:a6229d9a2ca0c4b264716c5bf18e25483" id="r_a6229d9a2ca0c4b264716c5bf18e25483"><td class="memItemLeft"><a id="a6229d9a2ca0c4b264716c5bf18e25483" name="a6229d9a2ca0c4b264716c5bf18e25483"></a>
-bool&#160;</td><td class="memItemRight"><b>auto_reconnect_</b> = false</td></tr>
+bool&#160;</td><td class="memItemRight"><b>auto_reconnect_</b></td></tr>
 <tr class="memdesc:a6229d9a2ca0c4b264716c5bf18e25483"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否自动重连 <br /></td></tr>
 <tr class="memitem:aabd56078c64c45c689823fdb0643498d" id="r_aabd56078c64c45c689823fdb0643498d"><td class="memItemLeft"><a id="aabd56078c64c45c689823fdb0643498d" name="aabd56078c64c45c689823fdb0643498d"></a>
-bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
+bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b></td></tr>
 <tr class="memdesc:aabd56078c64c45c689823fdb0643498d"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否优先IPv6 <br /></td></tr>
 <tr class="memitem:a332133c56cc529f00bef39f30fe24a4d" id="r_a332133c56cc529f00bef39f30fe24a4d"><td class="memItemLeft"><a id="a332133c56cc529f00bef39f30fe24a4d" name="a332133c56cc529f00bef39f30fe24a4d"></a>
-<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; bool &gt;&#160;</td><td class="memItemRight"><b>is_reconnecting_</b> {false}</td></tr>
+<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; bool &gt;&#160;</td><td class="memItemRight"><b>is_reconnecting_</b></td></tr>
 <tr class="memdesc:a332133c56cc529f00bef39f30fe24a4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否正在重连 <br /></td></tr>
-<tr class="memitem:a82a21e0685d096d4d89f5c68ad721de4" id="r_a82a21e0685d096d4d89f5c68ad721de4"><td class="memItemLeft"><a id="a82a21e0685d096d4d89f5c68ad721de4" name="a82a21e0685d096d4d89f5c68ad721de4"></a>
-<a class="el" href="#a521af49e621b6f552e53c46734cd0306">connect_callback_t</a>&#160;</td><td class="memItemRight"><b>connect_callback_</b></td></tr>
-<tr class="memdesc:a82a21e0685d096d4d89f5c68ad721de4"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接成功回调 <br /></td></tr>
-<tr class="memitem:a723b4d04722b7a44ff8ce9c92667bbcc" id="r_a723b4d04722b7a44ff8ce9c92667bbcc"><td class="memItemLeft"><a id="a723b4d04722b7a44ff8ce9c92667bbcc" name="a723b4d04722b7a44ff8ce9c92667bbcc"></a>
-<a class="el" href="#a01e0f7db07c1fdd1726dea6c7fdec9d1">disconnect_callback_t</a>&#160;</td><td class="memItemRight"><b>disconnect_callback_</b></td></tr>
-<tr class="memdesc:a723b4d04722b7a44ff8ce9c92667bbcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">断开连接回调 <br /></td></tr>
-<tr class="memitem:a33e8256adcfe43a497b0d30fb1b7114d" id="r_a33e8256adcfe43a497b0d30fb1b7114d"><td class="memItemLeft"><a id="a33e8256adcfe43a497b0d30fb1b7114d" name="a33e8256adcfe43a497b0d30fb1b7114d"></a>
-<a class="el" href="#a4dcf0a09712af0889185c53fff40ce1d">exception_handler_t</a>&#160;</td><td class="memItemRight"><b>exception_handler_</b></td></tr>
-<tr class="memdesc:a33e8256adcfe43a497b0d30fb1b7114d"><td class="mdescLeft">&#160;</td><td class="mdescRight">异常处理器 <br /></td></tr>
+<tr class="memitem:a130ce3351380c8c5d47ec53d022ad929" id="r_a130ce3351380c8c5d47ec53d022ad929"><td class="memItemLeft"><a id="a130ce3351380c8c5d47ec53d022ad929" name="a130ce3351380c8c5d47ec53d022ad929"></a>
+<a class="el" href="#af8148107dc93e182f152fa2188429858">connect_callback</a>&#160;</td><td class="memItemRight"><b>connect_callback_</b></td></tr>
+<tr class="memdesc:a130ce3351380c8c5d47ec53d022ad929"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接成功回调 <br /></td></tr>
+<tr class="memitem:a5b77d64c6fe6ef2510b9fbae173b4ed3" id="r_a5b77d64c6fe6ef2510b9fbae173b4ed3"><td class="memItemLeft"><a id="a5b77d64c6fe6ef2510b9fbae173b4ed3" name="a5b77d64c6fe6ef2510b9fbae173b4ed3"></a>
+<a class="el" href="#a55bb53df00fdeb21509a0d53c9589789">disconnect_callback</a>&#160;</td><td class="memItemRight"><b>disconnect_callback_</b></td></tr>
+<tr class="memdesc:a5b77d64c6fe6ef2510b9fbae173b4ed3"><td class="mdescLeft">&#160;</td><td class="mdescRight">断开连接回调 <br /></td></tr>
+<tr class="memitem:a2ff2e41d5a174e030954e21c1a96bb6d" id="r_a2ff2e41d5a174e030954e21c1a96bb6d"><td class="memItemLeft"><a id="a2ff2e41d5a174e030954e21c1a96bb6d" name="a2ff2e41d5a174e030954e21c1a96bb6d"></a>
+<a class="el" href="#a8200087b03068449f9dc0d0dfaef6d83">exception_handler</a>&#160;</td><td class="memItemRight"><b>exception_handler_</b></td></tr>
+<tr class="memdesc:a2ff2e41d5a174e030954e21c1a96bb6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">异常处理器 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>TCP客户端基类 </p>
-<p>提供TCP客户端的核心功能，包括连接管理、DNS解析、 数据收发和自动重连。派生类实现具体的socket创建。 </p>
+<div class="textblock"><p>TCP 客户端基类 </p>
+<p>提供 TCP 客户端的核心功能， 包括连接管理、DNS解析、数据收发和自动重连。派生类实现具体的 socket 创建。 </p>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00037">37</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00038">38</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
-<a id="ab750b86150ad6ed4fe5ee4033cc4036c" name="ab750b86150ad6ed4fe5ee4033cc4036c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab750b86150ad6ed4fe5ee4033cc4036c">&#9670;&#160;</a></span>tcp_client_base() <span class="overload">[1/2]</span></h2>
+<a id="a813ad910348a90c753f6813e179416b8" name="a813ad910348a90c753f6813e179416b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a813ad910348a90c753f6813e179416b8">&#9670;&#160;</a></span>tcp_client_base() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -283,13 +331,13 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
         <tr>
           <td class="memname">neforce::tcp_client_base::tcp_client_base </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -302,16 +350,14 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00111">111</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a813ad910348a90c753f6813e179416b8">tcp_client_base()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00044">dns_</a> , 以及 <a class="el" href="unique__ptr_8hpp_source.html#l00973">neforce::make_unique()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="tcp__client_8hpp_source.html#l00453">neforce::ssl_client::ssl_client()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="tcp__client_8hpp_source.html#l00506">neforce::ssl_client::ssl_client()</a>, <a class="el" href="#a56f65c21fa5a856bbdc885adcb7f6e75">tcp_client_base()</a>, <a class="el" href="#a813ad910348a90c753f6813e179416b8">tcp_client_base()</a> , 以及 <a class="el" href="#a884ccad47b5ec946204323e674286584">~tcp_client_base()</a>.</p>
 
 </div>
 </div>
-<a id="a32693c56dfc073c32cea2d16ef904b18" name="a32693c56dfc073c32cea2d16ef904b18"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32693c56dfc073c32cea2d16ef904b18">&#9670;&#160;</a></span>tcp_client_base() <span class="overload">[2/2]</span></h2>
+<a id="a56f65c21fa5a856bbdc885adcb7f6e75" name="a56f65c21fa5a856bbdc885adcb7f6e75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56f65c21fa5a856bbdc885adcb7f6e75">&#9670;&#160;</a></span>tcp_client_base() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -322,12 +368,12 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
         <tr>
           <td class="memname">neforce::tcp_client_base::tcp_client_base </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structneforce_1_1dns__client_1_1config.html">dns_client::config</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span>, </td>
+          <td class="paramtype">dns::dns_resolver::config</td>          <td class="paramname"><span class="paramname"><em>cfg</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>, </td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -337,7 +383,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -352,13 +398,150 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00120">120</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00044">dns_</a>, <a class="el" href="unique__ptr_8hpp_source.html#l00973">neforce::make_unique()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a813ad910348a90c753f6813e179416b8">tcp_client_base()</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a00f50cf2f640bb64a1267c603d8440f3" name="a00f50cf2f640bb64a1267c603d8440f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00f50cf2f640bb64a1267c603d8440f3">&#9670;&#160;</a></span>async_connect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; void &gt; &gt; neforce::tcp_client_base::async_connect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ip__address.html">ip_address</a></td>          <td class="paramname"><span class="paramname"><em>endpoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>异步连接 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">endpoint</td><td>远程端点地址 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>连接成功返回空，失败返回错误码 </dd></dl>
+
+</div>
+</div>
+<a id="a1ad600501c960488be356448514b544c" name="a1ad600501c960488be356448514b544c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ad600501c960488be356448514b544c">&#9670;&#160;</a></span>async_post_connect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; void &gt; &gt; neforce::tcp_client_base::async_post_connect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> *</td>          <td class="paramname"><span class="paramname"><em>sock</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>异步连接建立后的额外处理 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sock</td><td>已建立 TCP 连接的 socket 指针 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>处理成功返回空，失败返回错误码 </dd></dl>
+
+<p>被 <a class="el" href="classneforce_1_1ssl__client.html#a0d74c8bf2a4ca84b83bff756da24706d">neforce::ssl_client</a> 重载.</p>
+
+<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00092">92</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a7f2636270bccf9d1de03f1d3c324a12d" name="a7f2636270bccf9d1de03f1d3c324a12d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f2636270bccf9d1de03f1d3c324a12d">&#9670;&#160;</a></span>async_read_some()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt; neforce::tcp_client_base::async_read_some </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; char &gt;</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>异步读取一次 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">buffer</td><td>接收缓冲区 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>读取字节数或错误码 </dd></dl>
+
+</div>
+</div>
+<a id="a493c88b8304a936dbba6bc55c1b1d9db" name="a493c88b8304a936dbba6bc55c1b1d9db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a493c88b8304a936dbba6bc55c1b1d9db">&#9670;&#160;</a></span>async_write_some()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt; neforce::tcp_client_base::async_write_some </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; const char &gt;</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>异步写入一次 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">buffer</td><td>发送缓冲区 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>写入字节数或错误码 </dd></dl>
+
+</div>
+</div>
 <a id="abcf95b33e62c6ced7b8bd7693ea876f2" name="abcf95b33e62c6ced7b8bd7693ea876f2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abcf95b33e62c6ced7b8bd7693ea876f2">&#9670;&#160;</a></span>connect()</h2>
 
@@ -389,13 +572,17 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>连接到服务器 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">host</td><td>主机名或IP地址 </td></tr>
+    <tr><td class="paramname">host</td><td>主机名或 IP 地址 </td></tr>
     <tr><td class="paramname">port</td><td>端口 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>连接成功返回true</dd></dl>
-<p>支持域名解析，自动尝试所有解析到的IP地址。 根据prefer_ipv6_设置决定IPv4/IPv6优先级。 </p>
+<dl class="section return"><dt>返回</dt><dd>连接成功返回 true </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>支持域名解析，自动尝试所有解析到的 IP 地址 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#abcf95b33e62c6ced7b8bd7693ea876f2">connect()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#abcf95b33e62c6ced7b8bd7693ea876f2">connect()</a>.</p>
 
 </div>
 </div>
@@ -417,7 +604,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -425,11 +612,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>获取连接超时时间 </p>
 <dl class="section return"><dt>返回</dt><dd>超时时间 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00144">144</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#ac4b41c1de8fd796456f308a3d29f36da">connect_timeout()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00144">connect_timeout()</a> , 以及 <a class="el" href="tcp__client_8hpp_source.html#l00052">connect_timeout_</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="tcp__client_8hpp_source.html#l00144">connect_timeout()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#ac4b41c1de8fd796456f308a3d29f36da">connect_timeout()</a>.</p>
 
 </div>
 </div>
@@ -451,7 +636,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -459,9 +644,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>获取当前连接的主机名 </p>
 <dl class="section return"><dt>返回</dt><dd>主机名 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00348">348</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#ab159d7ce96cfb0adf84ed085cf782f81">connected_host()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00047">connected_host_</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#ab159d7ce96cfb0adf84ed085cf782f81">connected_host()</a>.</p>
 
 </div>
 </div>
@@ -483,7 +668,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -491,9 +676,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>获取当前连接的端口 </p>
 <dl class="section return"><dt>返回</dt><dd>端口 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00354">354</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a6413960083d5b72e19b7af20c6a1fbb7">connected_port()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00048">connected_port_</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a6413960083d5b72e19b7af20c6a1fbb7">connected_port()</a>.</p>
 
 </div>
 </div>
@@ -545,7 +730,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -553,14 +738,14 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>获取当前重连尝试次数 </p>
 <dl class="section return"><dt>返回</dt><dd>当前次数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00196">196</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a1ed7824ffa3864bf0993ee6e6342d988">current_reconnect_attempt()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00050">current_reconnect_attempt_</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a1ed7824ffa3864bf0993ee6e6342d988">current_reconnect_attempt()</a>.</p>
 
 </div>
 </div>
-<a id="a0abf25a3d5da68eea4698761b7857bff" name="a0abf25a3d5da68eea4698761b7857bff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0abf25a3d5da68eea4698761b7857bff">&#9670;&#160;</a></span>get_dns_client() <span class="overload">[1/2]</span></h2>
+<a id="a56a0a095c82730768affa3d9da4d91b3" name="a56a0a095c82730768affa3d9da4d91b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56a0a095c82730768affa3d9da4d91b3">&#9670;&#160;</a></span>get_dns_resolver() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -569,39 +754,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="classneforce_1_1dns__client.html">dns_client</a> &amp; neforce::tcp_client_base::get_dns_client </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>获取DNS客户端常量引用 </p>
-<dl class="section return"><dt>返回</dt><dd>DNS客户端常量引用 </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00380">380</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00044">dns_</a>.</p>
-
-</div>
-</div>
-<a id="acc577dc20020398eac5bf4dd38b85b62" name="acc577dc20020398eac5bf4dd38b85b62"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc577dc20020398eac5bf4dd38b85b62">&#9670;&#160;</a></span>get_dns_client() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1dns__client.html">dns_client</a> &amp; neforce::tcp_client_base::get_dns_client </td>
+          <td class="memname">dns::dns_resolver &amp; neforce::tcp_client_base::get_dns_resolver </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -609,17 +762,47 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>获取DNS客户端 </p>
-<dl class="section return"><dt>返回</dt><dd>DNS客户端引用 </dd></dl>
+<p>获取 DNS 客户端 </p>
+<dl class="section return"><dt>返回</dt><dd>DNS 客户端引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00374">374</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a56a0a095c82730768affa3d9da4d91b3">get_dns_resolver()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00044">dns_</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a56a0a095c82730768affa3d9da4d91b3">get_dns_resolver()</a> , 以及 <a class="el" href="#a3560b15deb854353a2d5f10b84417d7c">get_dns_resolver()</a>.</p>
+
+</div>
+</div>
+<a id="a3560b15deb854353a2d5f10b84417d7c" name="a3560b15deb854353a2d5f10b84417d7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3560b15deb854353a2d5f10b84417d7c">&#9670;&#160;</a></span>get_dns_resolver() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const dns::dns_resolver &amp; neforce::tcp_client_base::get_dns_resolver </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取 DNS 客户端常量引用 </p>
+<dl class="section return"><dt>返回</dt><dd>DNS 客户端常量引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a56a0a095c82730768affa3d9da4d91b3">get_dns_resolver()</a>.</p>
 
 </div>
 </div>
@@ -641,7 +824,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -653,10 +836,6 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </table>
   </dd>
 </dl>
-
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00100">100</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00063">exception_handler_</a>.</p>
 
 </div>
 </div>
@@ -678,7 +857,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -686,9 +865,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>检查是否启用自动重连 </p>
 <dl class="section return"><dt>返回</dt><dd>启用返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00184">184</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#ac6aafb6c7fe5567c27bd38fc60bd3c4b">is_auto_reconnect()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00057">auto_reconnect_</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#ac6aafb6c7fe5567c27bd38fc60bd3c4b">is_auto_reconnect()</a>.</p>
 
 </div>
 </div>
@@ -710,17 +889,13 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>检查是否已连接 </p>
-<dl class="section return"><dt>返回</dt><dd>已连接返回true </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00336">336</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00045">socket_</a>.</p>
+<dl class="section return"><dt>返回</dt><dd>已连接返回 true </dd></dl>
 
 </div>
 </div>
@@ -742,7 +917,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -750,9 +925,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>检查是否正在重连 </p>
 <dl class="section return"><dt>返回</dt><dd>正在重连返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00342">342</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a846d0bcf17e7f11c5af96c280d6eac9a">is_reconnecting()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00059">is_reconnecting_</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a846d0bcf17e7f11c5af96c280d6eac9a">is_reconnecting()</a>.</p>
 
 </div>
 </div>
@@ -784,7 +959,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 
 <p>被 <a class="el" href="classneforce_1_1ssl__client.html#a640a74ee233ff6be48e6fef0d9a60a0a">neforce::ssl_client</a> 重载.</p>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00075">75</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00079">79</a> 行定义.</p>
 
 </div>
 </div>
@@ -806,7 +981,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -814,9 +989,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>检查是否优先使用IPv6 </p>
 <dl class="section return"><dt>返回</dt><dd>优先返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00221">221</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a44dd866810454e4f69110537d60eab09">prefer_ipv6()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00058">prefer_ipv6_</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a44dd866810454e4f69110537d60eab09">prefer_ipv6()</a>.</p>
 
 </div>
 </div>
@@ -827,14 +1002,14 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#gaee9aeee261c91caa424e5eb0ec5bb749">ssize_t</a> neforce::tcp_client_base::receive </td>
+          <td class="memname">ssize_t neforce::tcp_client_base::receive </td>
           <td>(</td>
           <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>length</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>length</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -847,7 +1022,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>实际接收字节数，0表示连接关闭，-1表示错误 </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>实际接收字节数，0 表示连接关闭，-1 表示错误 </dd></dl>
 
 </div>
 </div>
@@ -860,7 +1035,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
         <tr>
           <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; char &gt; neforce::tcp_client_base::receive_all </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>max_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>max_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -869,12 +1044,11 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>接收所有可用数据 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">max_size</td><td>最大接收字节数（0表示无限制） </td></tr>
+    <tr><td class="paramname">max_size</td><td>最大接收字节，0 表示无限制 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>接收到的数据</dd></dl>
-<p>持续接收直到连接关闭或达到最大大小。 </p>
+<dl class="section return"><dt>返回</dt><dd>接收到的数据 </dd></dl>
 
 </div>
 </div>
@@ -896,12 +1070,11 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>接收指定大小的数据 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">buffer</td><td>接收缓冲区（指定大小） </td></tr>
+    <tr><td class="paramname">buffer</td><td>接收缓冲区 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>接收成功返回true</dd></dl>
-<p>循环接收直到缓冲区填满或连接关闭。 </p>
+<dl class="section return"><dt>返回</dt><dd>接收成功返回 true </dd></dl>
 
 </div>
 </div>
@@ -914,21 +1087,20 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
         <tr>
           <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; neforce::tcp_client_base::receive_line </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>max_length</em></span><span class="paramdefsep"> = </span><span class="paramdefval">8192</span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>max_length</em></span><span class="paramdefsep"> = </span><span class="paramdefval">8192</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>接收一行数据（以\n结尾） </p>
+<p>接收一行数据 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">max_length</td><td>最大行长度 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>行字符串（不含\n），失败返回none</dd></dl>
-<p>支持\r\n和\n换行符。 </p>
+<dl class="section return"><dt>返回</dt><dd>行字符串，失败返回 none </dd></dl>
 
 </div>
 </div>
@@ -950,7 +1122,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -958,9 +1130,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>获取最大重连次数 </p>
 <dl class="section return"><dt>返回</dt><dd>重连次数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00190">190</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a01af9b0187ec7de45e58c710ff745448">reconnect_attempts()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00049">reconnect_attempts_</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a01af9b0187ec7de45e58c710ff745448">reconnect_attempts()</a>.</p>
 
 </div>
 </div>
@@ -982,7 +1154,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -990,9 +1162,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>获取重连延迟时间 </p>
 <dl class="section return"><dt>返回</dt><dd>延迟时间 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00209">209</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a0930f320ec6be818ad3e4ff603ce87be">reconnect_delay()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00055">reconnect_delay_</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a0930f320ec6be818ad3e4ff603ce87be">reconnect_delay()</a>.</p>
 
 </div>
 </div>
@@ -1020,7 +1192,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 </div><div class="memdoc">
 
 <p>需要时执行重连 </p>
-<dl class="section return"><dt>返回</dt><dd>重连成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>是否重连成功 </dd></dl>
 
 </div>
 </div>
@@ -1042,7 +1214,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1050,9 +1222,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>获取接收超时时间 </p>
 <dl class="section return"><dt>返回</dt><dd>超时时间 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00170">170</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#aa1abf2e2da4252cf72455f07bff7bd1d">recv_timeout()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00054">recv_timeout_</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#aa1abf2e2da4252cf72455f07bff7bd1d">recv_timeout()</a>.</p>
 
 </div>
 </div>
@@ -1063,14 +1235,14 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#gaee9aeee261c91caa424e5eb0ec5bb749">ssize_t</a> neforce::tcp_client_base::send </td>
+          <td class="memname">ssize_t neforce::tcp_client_base::send </td>
           <td>(</td>
           <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>length</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>length</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1083,12 +1255,11 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>实际发送字节数，失败返回-1</dd></dl>
-<p>自动重连机制生效时，连接断开会尝试重连后发送。 </p>
+<dl class="section return"><dt>返回</dt><dd>实际发送字节数，失败返回 -1 </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a> , 以及 <a class="el" href="#a0ac0eacb5edc90ccd388ede37d05a171">send()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#a0ac0eacb5edc90ccd388ede37d05a171">send()</a> , 以及 <a class="el" href="tcp__client_8hpp_source.html#l00278">send()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a0ac0eacb5edc90ccd388ede37d05a171">send()</a> , 以及 <a class="el" href="tcp__client_8hpp_source.html#l00291">send()</a>.</p>
 
 </div>
 </div>
@@ -1102,7 +1273,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#gaee9aeee261c91caa424e5eb0ec5bb749">ssize_t</a> neforce::tcp_client_base::send </td>
+          <td class="memname">ssize_t neforce::tcp_client_base::send </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
           <td></td>
@@ -1122,13 +1293,13 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>实际发送字节数，失败返回-1 </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>实际发送字节数，失败返回 -1 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00278">278</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00291">291</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>, <a class="el" href="#a0ac0eacb5edc90ccd388ede37d05a171">send()</a> , 以及 <a class="el" href="tcp__client_8hpp_source.html#l00278">send()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>, <a class="el" href="#a0ac0eacb5edc90ccd388ede37d05a171">send()</a> , 以及 <a class="el" href="tcp__client_8hpp_source.html#l00291">send()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="tcp__client_8hpp_source.html#l00278">send()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="tcp__client_8hpp_source.html#l00291">send()</a>.</p>
 
 </div>
 </div>
@@ -1146,12 +1317,12 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>length</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>length</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>发送所有数据（保证全部发送） </p>
+<p>发送所有数据 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">data</td><td>数据指针 </td></tr>
@@ -1159,8 +1330,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>发送成功返回true</dd></dl>
-<p>循环调用send()直到所有数据发送完毕。 </p>
+<dl class="section return"><dt>返回</dt><dd>发送成功返回 true </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
 
@@ -1171,9 +1341,6 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool neforce::tcp_client_base::send_all </td>
@@ -1182,11 +1349,6 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>发送所有字符串数据 </p>
@@ -1196,13 +1358,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>发送成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>发送成功返回 true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00295">295</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a> , 以及 <a class="el" href="tcp__client_8hpp_source.html#l00295">send_all()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="tcp__client_8hpp_source.html#l00295">send_all()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
 
 </div>
 </div>
@@ -1224,7 +1382,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1232,9 +1390,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>获取发送超时时间 </p>
 <dl class="section return"><dt>返回</dt><dd>超时时间 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00157">157</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#afc5f9c6c30c823f5841680672e9224d9">send_timeout()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00053">send_timeout_</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#afc5f9c6c30c823f5841680672e9224d9">send_timeout()</a>.</p>
 
 </div>
 </div>
@@ -1261,40 +1419,36 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">enable</td><td>是否启用 </td></tr>
-    <tr><td class="paramname">max_attempts</td><td>最大重连次数（默认3） </td></tr>
+    <tr><td class="paramname">max_attempts</td><td>最大重连次数 </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>max_attempts为0或负数时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>max_attempts 为 0 或负数时抛出 </td></tr>
   </table>
   </dd>
 </dl>
 
+<p class="reference">引用了 <a class="el" href="#a68d2e07787a8638b6f0c5805ae2e57b0">set_auto_reconnect()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a68d2e07787a8638b6f0c5805ae2e57b0">set_auto_reconnect()</a>.</p>
+
 </div>
 </div>
-<a id="abd6ab11ca80f5276812f0fe46b943d5e" name="abd6ab11ca80f5276812f0fe46b943d5e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abd6ab11ca80f5276812f0fe46b943d5e">&#9670;&#160;</a></span>set_connect_callback()</h2>
+<a id="a38d32bdcbd9bd14fd19354885c53c144" name="a38d32bdcbd9bd14fd19354885c53c144"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38d32bdcbd9bd14fd19354885c53c144">&#9670;&#160;</a></span>set_connect_callback()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void neforce::tcp_client_base::set_connect_callback </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a521af49e621b6f552e53c46734cd0306">connect_callback_t</a></td>          <td class="paramname"><span class="paramname"><em>callback</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#af8148107dc93e182f152fa2188429858">connect_callback</a></td>          <td class="paramname"><span class="paramname"><em>callback</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>设置连接成功回调 </p>
@@ -1305,9 +1459,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00239">239</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a38d32bdcbd9bd14fd19354885c53c144">set_connect_callback()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00061">connect_callback_</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a38d32bdcbd9bd14fd19354885c53c144">set_connect_callback()</a>.</p>
 
 </div>
 </div>
@@ -1329,44 +1483,36 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>设置连接超时时间 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">timeout</td><td>超时时间（毫秒） </td></tr>
+    <tr><td class="paramname">timeout</td><td>超时时间 </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>timeout为0或负数时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>timeout 为 0 或负数时抛出 </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="#a8ede921b11641f6ccc6b6e7b27eb1632">set_connect_timeout()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a8ede921b11641f6ccc6b6e7b27eb1632">set_connect_timeout()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="#a8ede921b11641f6ccc6b6e7b27eb1632">set_connect_timeout()</a>.</p>
 
 </div>
 </div>
-<a id="adfcf3a792b458c3ac14cbb7bd97f7ff0" name="adfcf3a792b458c3ac14cbb7bd97f7ff0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adfcf3a792b458c3ac14cbb7bd97f7ff0">&#9670;&#160;</a></span>set_disconnect_callback()</h2>
+<a id="a675d6cc89659b60f3eb269eb37a63736" name="a675d6cc89659b60f3eb269eb37a63736"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a675d6cc89659b60f3eb269eb37a63736">&#9670;&#160;</a></span>set_disconnect_callback()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void neforce::tcp_client_base::set_disconnect_callback </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a01e0f7db07c1fdd1726dea6c7fdec9d1">disconnect_callback_t</a></td>          <td class="paramname"><span class="paramname"><em>callback</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a55bb53df00fdeb21509a0d53c9589789">disconnect_callback</a></td>          <td class="paramname"><span class="paramname"><em>callback</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>设置断开连接回调 </p>
@@ -1377,33 +1523,25 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00245">245</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a675d6cc89659b60f3eb269eb37a63736">set_disconnect_callback()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00062">disconnect_callback_</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a675d6cc89659b60f3eb269eb37a63736">set_disconnect_callback()</a>.</p>
 
 </div>
 </div>
-<a id="a46b0d606520a57808a3ab02cca88bd75" name="a46b0d606520a57808a3ab02cca88bd75"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a46b0d606520a57808a3ab02cca88bd75">&#9670;&#160;</a></span>set_dns_server()</h2>
+<a id="a20a8bf0d3baa094c27ef99a94471696a" name="a20a8bf0d3baa094c27ef99a94471696a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20a8bf0d3baa094c27ef99a94471696a">&#9670;&#160;</a></span>set_dns_server()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void neforce::tcp_client_base::set_dns_server </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structneforce_1_1dns__client_1_1config.html">dns_client::config</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span></td><td>)</td>
+          <td class="paramtype">dns::dns_resolver::config</td>          <td class="paramname"><span class="paramname"><em>cfg</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>设置DNS服务器配置 </p>
@@ -1414,33 +1552,25 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00227">227</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a20a8bf0d3baa094c27ef99a94471696a">set_dns_server()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00044">dns_</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a20a8bf0d3baa094c27ef99a94471696a">set_dns_server()</a>.</p>
 
 </div>
 </div>
-<a id="ab9f2cca90147aa9dc12ed64313fd2585" name="ab9f2cca90147aa9dc12ed64313fd2585"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab9f2cca90147aa9dc12ed64313fd2585">&#9670;&#160;</a></span>set_exception_handler()</h2>
+<a id="af878be4c7fb739ab2e72d6ddb4cfc49f" name="af878be4c7fb739ab2e72d6ddb4cfc49f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af878be4c7fb739ab2e72d6ddb4cfc49f">&#9670;&#160;</a></span>set_exception_handler()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void neforce::tcp_client_base::set_exception_handler </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a4dcf0a09712af0889185c53fff40ce1d">exception_handler_t</a></td>          <td class="paramname"><span class="paramname"><em>handler</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a8200087b03068449f9dc0d0dfaef6d83">exception_handler</a></td>          <td class="paramname"><span class="paramname"><em>handler</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>设置异常处理器 </p>
@@ -1451,9 +1581,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00233">233</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#af878be4c7fb739ab2e72d6ddb4cfc49f">set_exception_handler()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00063">exception_handler_</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#af878be4c7fb739ab2e72d6ddb4cfc49f">set_exception_handler()</a>.</p>
 
 </div>
 </div>
@@ -1475,7 +1605,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1488,9 +1618,9 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="tcp__client_8hpp_source.html">tcp_client.hpp</a> 第 <a class="el" href="tcp__client_8hpp_source.html#l00215">215</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#ae7d8a8fc48f18e13bd4adb0474eb7c61">set_prefer_ipv6()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="tcp__client_8hpp_source.html#l00058">prefer_ipv6_</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#ae7d8a8fc48f18e13bd4adb0474eb7c61">set_prefer_ipv6()</a>.</p>
 
 </div>
 </div>
@@ -1523,6 +1653,10 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </dd>
 </dl>
 
+<p class="reference">引用了 <a class="el" href="#a659847f6ecd6dfc3fbaaf20343a9d5dd">set_reconnect_delay()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a659847f6ecd6dfc3fbaaf20343a9d5dd">set_reconnect_delay()</a>.</p>
+
 </div>
 </div>
 <a id="a99dc9e75900c06cdcb99016fee70c7cc" name="a99dc9e75900c06cdcb99016fee70c7cc"></a>
@@ -1543,16 +1677,20 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>设置接收超时时间 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">timeout</td><td>超时时间（毫秒） </td></tr>
+    <tr><td class="paramname">timeout</td><td>超时时间 </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>timeout为0或负数时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>timeout 为 0 或负数时抛出 </td></tr>
   </table>
   </dd>
 </dl>
+
+<p class="reference">引用了 <a class="el" href="#a99dc9e75900c06cdcb99016fee70c7cc">set_recv_timeout()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a99dc9e75900c06cdcb99016fee70c7cc">set_recv_timeout()</a>.</p>
 
 </div>
 </div>
@@ -1574,16 +1712,20 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <p>设置发送超时时间 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">timeout</td><td>超时时间（毫秒） </td></tr>
+    <tr><td class="paramname">timeout</td><td>超时时间 </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>timeout为0或负数时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>timeout 为 0 或负数时抛出 </td></tr>
   </table>
   </dd>
 </dl>
+
+<p class="reference">引用了 <a class="el" href="#ab831d2c9f2241b4834661a639d6b0c58">set_send_timeout()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ab831d2c9f2241b4834661a639d6b0c58">set_send_timeout()</a>.</p>
 
 </div>
 </div>
@@ -1610,14 +1752,18 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>获取底层socket引用 </p>
-<dl class="section return"><dt>返回</dt><dd>socket引用 </dd></dl>
+<p>获取底层 socket 引用 </p>
+<dl class="section return"><dt>返回</dt><dd>socket 引用 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>未连接时抛出 </td></tr>
   </table>
   </dd>
 </dl>
+
+<p class="reference">引用了 <a class="el" href="#a0a96d4284f29fd27bec06b5f16ac9971">socket()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a0a96d4284f29fd27bec06b5f16ac9971">socket()</a> , 以及 <a class="el" href="#a4d6b5b89b9584f1c3b2a5236121c0663">socket()</a>.</p>
 
 </div>
 </div>
@@ -1644,14 +1790,16 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>获取底层socket常量引用 </p>
-<dl class="section return"><dt>返回</dt><dd>socket常量引用 </dd></dl>
+<p>获取底层 socket 常量引用 </p>
+<dl class="section return"><dt>返回</dt><dd>socket 常量引用 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>未连接时抛出 </td></tr>
   </table>
   </dd>
 </dl>
+
+<p class="reference">引用了 <a class="el" href="#a0a96d4284f29fd27bec06b5f16ac9971">socket()</a>.</p>
 
 </div>
 </div>
@@ -1690,7 +1838,84 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>连接成功返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>是否连接成功 </dd></dl>
+
+</div>
+</div>
+<a id="ad39c39cc3831de9e7c7ae95fc1b387f0" name="ad39c39cc3831de9e7c7ae95fc1b387f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad39c39cc3831de9e7c7ae95fc1b387f0">&#9670;&#160;</a></span>upgrade_to_ssl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tcp_client_base::upgrade_to_ssl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a></td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>hostname</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>verify_peer</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>将已连接的普通 TCP socket 升级为 TLS </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ctx</td><td>客户端 SSL 上下文 </td></tr>
+    <tr><td class="paramname">hostname</td><td>目标主机名 </td></tr>
+    <tr><td class="paramname">verify_peer</td><td>是否校验证书 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>升级并握手成功返回 true </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>失败时连接已不可用，调用方应断开并重建 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ad39c39cc3831de9e7c7ae95fc1b387f0">upgrade_to_ssl()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ad39c39cc3831de9e7c7ae95fc1b387f0">upgrade_to_ssl()</a>.</p>
+
+</div>
+</div>
+<a id="a9ea2d2cac3c41d8674f01acb317e3ee8" name="a9ea2d2cac3c41d8674f01acb317e3ee8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ea2d2cac3c41d8674f01acb317e3ee8">&#9670;&#160;</a></span>upgrade_to_ssl_for_origin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tcp_client_base::upgrade_to_ssl_for_origin </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a></td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>origin_host</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>在已建立的明文隧道中对目标源站发起 TLS 握手。 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ctx</td><td>源站 TLS 上下文，保留其校验策略、信任库和客户端凭据 </td></tr>
+    <tr><td class="paramname">origin_host</td><td>源站的 DNS 名称或 IP 地址，不得使用代理地址 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>握手成功返回 true；失败关闭隧道 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a9ea2d2cac3c41d8674f01acb317e3ee8">upgrade_to_ssl_for_origin()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a9ea2d2cac3c41d8674f01acb317e3ee8">upgrade_to_ssl_for_origin()</a>.</p>
 
 </div>
 </div>
@@ -1711,7 +1936,7 @@ bool&#160;</td><td class="memItemRight"><b>prefer_ipv6_</b> = false</td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1tcp__client__base.html">tcp_client_base</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

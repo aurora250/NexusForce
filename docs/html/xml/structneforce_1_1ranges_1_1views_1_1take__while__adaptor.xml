@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1views_1_1take__while__adaptor" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::views::take_while_adaptor</compoundname>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1take__while__adaptor_1ae9c3e73271e4780641df9f8c763047af" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -19,12 +20,35 @@
           <declname>pred</declname>
         </param>
         <briefdescription>
+<para>绑定谓词，得到可管道闭包 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>一元谓词类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="structneforce_1_1ranges_1_1views_1_1take__while__adaptor__closure" kindref="compound">take_while_adaptor_closure&lt;Pred&gt;</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1961" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1961" bodyend="1963"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="296" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="296" bodyend="298"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1take__while__adaptor_1a8519fe38e56d1e6eae25bd82035b2a87" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -51,19 +75,60 @@
           <declname>pred</declname>
         </param>
         <briefdescription>
+<para>直接取范围中满足谓词的最长前缀 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>范围类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>一元谓词类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源 <ref refid="conceptneforce_1_1ranges_1_1_range" kindref="compound">Range</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>前缀构成的 <ref refid="classneforce_1_1ranges_1_1take__while__view" kindref="compound">take_while_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1966" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1966" bodyend="1968"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="309" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="309" bodyend="311"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>take_while 适配器，绑定谓词得到闭包或直接截取前缀 </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1959" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1959" bodyend="1969"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="288" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="288" bodyend="312"/>
     <listofallmembers>
       <member refid="structneforce_1_1ranges_1_1views_1_1take__while__adaptor_1ae9c3e73271e4780641df9f8c763047af" prot="public" virt="non-virtual"><scope>neforce::ranges::views::take_while_adaptor</scope><name>operator()</name></member>
       <member refid="structneforce_1_1ranges_1_1views_1_1take__while__adaptor_1a8519fe38e56d1e6eae25bd82035b2a87" prot="public" virt="non-virtual"><scope>neforce::ranges::views::take_while_adaptor</scope><name>operator()</name></member>

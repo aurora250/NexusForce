@@ -1,21 +1,30 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="layout__types_8hpp" kind="file" language="C++">
     <compoundname>layout_types.hpp</compoundname>
-    <includes refid="c_09_09config_8hpp" local="yes">NeForce/core/config/c++config.hpp</includes>
+    <includes refid="typeinfo_2types_8hpp" local="yes">NeForce/core/typeinfo/types.hpp</includes>
     <includedby refid="element_8hpp" local="yes">element.hpp</includedby>
+    <includedby refid="output__block_8hpp" local="yes">output_block.hpp</includedby>
+    <includedby refid="text__area_8hpp" local="yes">text_area.hpp</includedby>
+    <includedby refid="virtual__list_8hpp" local="yes">virtual_list.hpp</includedby>
     <incdepgraph>
-      <node id="2">
+      <node id="3">
         <label>NeForce/core/config/c++config.hpp</label>
         <link refid="c_09_09config_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
         <childnode refid="4" relation="include">
         </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
       </node>
-      <node id="4">
+      <node id="5">
         <label>NeForce/core/config/version.hpp</label>
         <link refid="version_8hpp_source"/>
+      </node>
+      <node id="2">
+        <label>NeForce/core/typeinfo/types.hpp</label>
+        <link refid="typeinfo_2types_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
       </node>
       <node id="1">
         <label>layout_types.hpp</label>
@@ -23,25 +32,39 @@
         <childnode refid="2" relation="include">
         </childnode>
       </node>
-      <node id="3">
+      <node id="4">
         <label>cassert</label>
       </node>
     </incdepgraph>
     <invincdepgraph>
+      <node id="5">
+        <label>canvas_chart.hpp</label>
+        <link refid="canvas__chart_8hpp"/>
+      </node>
       <node id="4">
+        <label>chart.hpp</label>
+        <link refid="chart_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>approve_prompt.hpp</label>
+        <link refid="approve__prompt_8hpp"/>
+      </node>
+      <node id="8">
         <label>collapsible.hpp</label>
         <link refid="collapsible_8hpp"/>
       </node>
-      <node id="3">
+      <node id="7">
         <label>component.hpp</label>
         <link refid="component_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="5" relation="include">
+        <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
+        <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
@@ -49,15 +72,7 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
         <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
@@ -67,71 +82,11 @@
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-      </node>
-      <node id="5">
-        <label>containers.hpp</label>
-        <link refid="containers_8hpp"/>
-      </node>
-      <node id="6">
-        <label>dropdown.hpp</label>
-        <link refid="dropdown_8hpp"/>
-      </node>
-      <node id="10">
-        <label>hoverable.hpp</label>
-        <link refid="hoverable_8hpp"/>
-      </node>
-      <node id="11">
-        <label>menu.hpp</label>
-        <link refid="menu_8hpp"/>
-      </node>
-      <node id="12">
-        <label>modal.hpp</label>
-        <link refid="modal_8hpp"/>
-      </node>
-      <node id="13">
-        <label>radiobox.hpp</label>
-        <link refid="radiobox_8hpp"/>
-      </node>
-      <node id="14">
-        <label>renderer.hpp</label>
-        <link refid="component_2renderer_8hpp"/>
-      </node>
-      <node id="15">
-        <label>resizable_split.hpp</label>
-        <link refid="resizable__split_8hpp"/>
-      </node>
-      <node id="16">
-        <label>scroll_view.hpp</label>
-        <link refid="scroll__view_8hpp"/>
-      </node>
-      <node id="17">
-        <label>slider.hpp</label>
-        <link refid="slider_8hpp"/>
-      </node>
-      <node id="18">
-        <label>text_input.hpp</label>
-        <link refid="text__input_8hpp"/>
-      </node>
-      <node id="19">
-        <label>toggle.hpp</label>
-        <link refid="toggle_8hpp"/>
-      </node>
-      <node id="20">
-        <label>window.hpp</label>
-        <link refid="window_8hpp"/>
-      </node>
-      <node id="2">
-        <label>element.hpp</label>
-        <link refid="element_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
         <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
         <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
         </childnode>
         <childnode refid="25" relation="include">
         </childnode>
@@ -141,19 +96,199 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>composer.hpp</label>
+        <link refid="composer_8hpp"/>
+      </node>
+      <node id="10">
+        <label>containers.hpp</label>
+        <link refid="containers_8hpp"/>
+      </node>
+      <node id="11">
+        <label>dropdown.hpp</label>
+        <link refid="dropdown_8hpp"/>
+      </node>
+      <node id="17">
+        <label>hoverable.hpp</label>
+        <link refid="hoverable_8hpp"/>
+      </node>
+      <node id="18">
+        <label>log_view.hpp</label>
+        <link refid="log__view_8hpp"/>
+      </node>
+      <node id="19">
+        <label>menu.hpp</label>
+        <link refid="menu_8hpp"/>
+      </node>
+      <node id="20">
+        <label>modal.hpp</label>
+        <link refid="modal_8hpp"/>
       </node>
       <node id="21">
+        <label>output_block.hpp</label>
+        <link refid="output__block_8hpp"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>radiobox.hpp</label>
+        <link refid="radiobox_8hpp"/>
+      </node>
+      <node id="25">
+        <label>renderer.hpp</label>
+        <link refid="component_2renderer_8hpp"/>
+      </node>
+      <node id="26">
+        <label>resizable_split.hpp</label>
+        <link refid="resizable__split_8hpp"/>
+      </node>
+      <node id="27">
+        <label>scroll_view.hpp</label>
+        <link refid="scroll__view_8hpp"/>
+      </node>
+      <node id="28">
+        <label>select_list.hpp</label>
+        <link refid="select__list_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>slider.hpp</label>
+        <link refid="slider_8hpp"/>
+      </node>
+      <node id="30">
+        <label>status_indicator.hpp</label>
+        <link refid="status__indicator_8hpp"/>
+      </node>
+      <node id="31">
+        <label>streaming_text.hpp</label>
+        <link refid="streaming__text_8hpp"/>
+      </node>
+      <node id="32">
+        <label>text_area.hpp</label>
+        <link refid="text__area_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>text_input.hpp</label>
+        <link refid="text__input_8hpp"/>
+      </node>
+      <node id="34">
+        <label>toggle.hpp</label>
+        <link refid="toggle_8hpp"/>
+      </node>
+      <node id="22">
+        <label>tool_card.hpp</label>
+        <link refid="tool__card_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>tool_runner.hpp</label>
+        <link refid="tool__runner_8hpp"/>
+      </node>
+      <node id="35">
+        <label>virtual_list.hpp</label>
+        <link refid="virtual__list_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>window.hpp</label>
+        <link refid="window_8hpp"/>
+      </node>
+      <node id="6">
+        <label>code_block.hpp</label>
+        <link refid="code__block_8hpp"/>
+      </node>
+      <node id="37">
+        <label>diff.hpp</label>
+        <link refid="diff_8hpp"/>
+      </node>
+      <node id="2">
+        <label>element.hpp</label>
+        <link refid="element_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="38">
         <label>gauge.hpp</label>
         <link refid="gauge_8hpp"/>
       </node>
-      <node id="22">
+      <node id="39">
         <label>graph.hpp</label>
         <link refid="graph_8hpp"/>
       </node>
-      <node id="23">
+      <node id="40">
         <label>layout.hpp</label>
         <link refid="layout_8hpp"/>
-        <childnode refid="9" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -161,51 +296,76 @@
         <link refid="layout__types_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
       </node>
-      <node id="24">
+      <node id="41">
+        <label>markdown.hpp</label>
+        <link refid="markdown_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
         <label>paragraph.hpp</label>
         <link refid="paragraph_8hpp"/>
       </node>
-      <node id="26">
+      <node id="44">
         <label>scroll_indicator.hpp</label>
         <link refid="scroll__indicator_8hpp"/>
       </node>
-      <node id="27">
+      <node id="45">
         <label>spinner.hpp</label>
         <link refid="spinner_8hpp"/>
       </node>
-      <node id="28">
+      <node id="46">
         <label>table.hpp</label>
         <link refid="table_8hpp"/>
       </node>
-      <node id="8">
+      <node id="13">
         <label>event_dispatcher.hpp</label>
         <link refid="event__dispatcher_8hpp"/>
-        <childnode refid="9" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
       </node>
-      <node id="7">
+      <node id="12">
         <label>focus_manager.hpp</label>
         <link refid="focus__manager_8hpp"/>
-        <childnode refid="8" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
       </node>
-      <node id="9">
+      <node id="15">
+        <label>headless.hpp</label>
+        <link refid="headless_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
         <label>reconciler.hpp</label>
         <link refid="reconciler_8hpp"/>
+        <childnode refid="15" relation="include">
+        </childnode>
       </node>
-      <node id="25">
+      <node id="16">
+        <label>recorder.hpp</label>
+        <link refid="recorder_8hpp"/>
+      </node>
+      <node id="43">
         <label>renderer.hpp</label>
         <link refid="renderer_8hpp"/>
-        <childnode refid="8" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
       </node>
     </invincdepgraph>
     <innerclass refid="structneforce_1_1tui_1_1layout__rect" prot="public">neforce::tui::layout_rect</innerclass>
+    <innerclass refid="structneforce_1_1tui_1_1measure__cache" prot="public">neforce::tui::measure_cache</innerclass>
     <innernamespace refid="namespaceneforce">neforce</innernamespace>
     <innernamespace refid="namespaceneforce_1_1tui">neforce::tui</innernamespace>
     <briefdescription>
@@ -219,7 +379,7 @@
 <codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_TUI_DOM_LAYOUT_TYPES_HPP__</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
 <codeline lineno="10"><highlight class="normal"></highlight></codeline>
-<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="c_09_09config_8hpp" kindref="compound">NeForce/core/config/c++config.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="typeinfo_2types_8hpp" kindref="compound">NeForce/core/typeinfo/types.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="12"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
 <codeline lineno="13"><highlight class="normal">NEFORCE_BEGIN_TUI__</highlight></codeline>
 <codeline lineno="14"><highlight class="normal"></highlight></codeline>
@@ -230,11 +390,18 @@
 <codeline lineno="28" refid="structneforce_1_1tui_1_1layout__rect_1ab6100b7573df2e840d70d956c1a15beb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1tui_1_1layout__rect_1ab6100b7573df2e840d70d956c1a15beb" kindref="member">w</ref><sp/>=<sp/>0;<sp/></highlight></codeline>
 <codeline lineno="29" refid="structneforce_1_1tui_1_1layout__rect_1affa90a8ee5888e8f0ae35b043abbc0e7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1tui_1_1layout__rect_1affa90a8ee5888e8f0ae35b043abbc0e7" kindref="member">h</ref><sp/>=<sp/>0;<sp/></highlight></codeline>
 <codeline lineno="30"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="31"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>TUI</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="33"><highlight class="normal"></highlight></codeline>
-<codeline lineno="34"><highlight class="normal">NEFORCE_END_TUI__</highlight></codeline>
-<codeline lineno="35"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
-<codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_TUI_DOM_LAYOUT_TYPES_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35" refid="structneforce_1_1tui_1_1measure__cache" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structneforce_1_1tui_1_1measure__cache" kindref="compound">measure_cache</ref><sp/>{</highlight></codeline>
+<codeline lineno="36" refid="structneforce_1_1tui_1_1measure__cache_1acac2608551d6f9b193fa4c50d13d2b2b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref><sp/><ref refid="structneforce_1_1tui_1_1measure__cache_1acac2608551d6f9b193fa4c50d13d2b2b" kindref="member">stamp</ref><sp/>=<sp/>0;<sp/></highlight></codeline>
+<codeline lineno="37" refid="structneforce_1_1tui_1_1measure__cache_1a1e15424e06d477c415775d186f43fb06" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1tui_1_1measure__cache_1a1e15424e06d477c415775d186f43fb06" kindref="member">width</ref><sp/>=<sp/>-1;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="38" refid="structneforce_1_1tui_1_1measure__cache_1a06e84c29d3a7824e8ab5670dd1900c9f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1tui_1_1measure__cache_1a06e84c29d3a7824e8ab5670dd1900c9f" kindref="member">height</ref><sp/>=<sp/>-1;<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="39" refid="structneforce_1_1tui_1_1measure__cache_1a15d8798270c0f05f289ff1c5891a0e24" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1tui_1_1measure__cache_1a15d8798270c0f05f289ff1c5891a0e24" kindref="member">height_at</ref><sp/>=<sp/>-1;<sp/></highlight></codeline>
+<codeline lineno="40"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>TUI</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal">NEFORCE_END_TUI__</highlight></codeline>
+<codeline lineno="45"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_TUI_DOM_LAYOUT_TYPES_HPP__</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/layout_types.hpp"/>
   </compounddef>

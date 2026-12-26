@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['🛠️_20工具库_20utility_0',['🛠️ 工具库 (Utility)',['../index.html#autotoc_md28',1,'']]]
+  ['📦_20压缩_20compress_0',['📦 压缩 (Compress)',['../index.html#autotoc_md39',1,'']]],
+  ['📦_20容器_20container_1',['📦 容器 (Container)',['../index.html#autotoc_md21',1,'']]]
 ];

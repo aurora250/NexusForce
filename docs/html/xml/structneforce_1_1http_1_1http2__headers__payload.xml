@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1http_1_1http2__headers__payload" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::http::http2_headers_payload</compoundname>
+    <includes refid="http2__protocol_8hpp" local="no">http2_protocol.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http2__headers__payload_1a620a5e00c0e5797e0333bdc0be7a5557" prot="public" static="no" mutable="no">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::http::http2_headers_payload::header_block</definition>
+        <argsstring></argsstring>
+        <name>header_block</name>
+        <qualifiedname>neforce::http::http2_headers_payload::header_block</qualifiedname>
+        <briefdescription>
+<para>头部块片段 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="343" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="343" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http2__headers__payload_1a3c8cb6e6bcd0fc8763265313c23e966a" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::http::http2_headers_payload::pad_length</definition>
+        <argsstring></argsstring>
+        <name>pad_length</name>
+        <qualifiedname>neforce::http::http2_headers_payload::pad_length</qualifiedname>
+        <briefdescription>
+<para>填充长度 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="344" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="344" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http2__headers__payload_1a8153e00b98e1f58c9658437c9d21c623" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::http2_headers_payload::has_priority</definition>
+        <argsstring></argsstring>
+        <name>has_priority</name>
+        <qualifiedname>neforce::http::http2_headers_payload::has_priority</qualifiedname>
+        <briefdescription>
+<para>是否携带优先级字段 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="345" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="345" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http2__headers__payload_1a98705cf8ee072c8fe251133687d3a499" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1http_1_1http2__priority" kindref="compound">http2_priority</ref></type>
+        <definition>http2_priority neforce::http::http2_headers_payload::priority</definition>
+        <argsstring></argsstring>
+        <name>priority</name>
+        <qualifiedname>neforce::http::http2_headers_payload::priority</qualifiedname>
+        <briefdescription>
+<para>解析出的优先级信息 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="346" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="346" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>剥离 PADDED 与 PRIORITY 字段后的 HEADERS 负载 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>neforce::http::http2_headers_payload</label>
+        <link refid="structneforce_1_1http_1_1http2__headers__payload"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>header_block</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>priority</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>neforce::http::http2_priority</label>
+        <link refid="structneforce_1_1http_1_1http2__priority"/>
+      </node>
+      <node id="3">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="2">
+        <label>neforce::vector&lt; byte_t &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="342" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="342" bodyend="347"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1http_1_1http2__headers__payload_1a8153e00b98e1f58c9658437c9d21c623" prot="public" virt="non-virtual"><scope>neforce::http::http2_headers_payload</scope><name>has_priority</name></member>
+      <member refid="structneforce_1_1http_1_1http2__headers__payload_1a620a5e00c0e5797e0333bdc0be7a5557" prot="public" virt="non-virtual"><scope>neforce::http::http2_headers_payload</scope><name>header_block</name></member>
+      <member refid="structneforce_1_1http_1_1http2__headers__payload_1a3c8cb6e6bcd0fc8763265313c23e966a" prot="public" virt="non-virtual"><scope>neforce::http::http2_headers_payload</scope><name>pad_length</name></member>
+      <member refid="structneforce_1_1http_1_1http2__headers__payload_1a98705cf8ee072c8fe251133687d3a499" prot="public" virt="non-virtual"><scope>neforce::http::http2_headers_payload</scope><name>priority</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

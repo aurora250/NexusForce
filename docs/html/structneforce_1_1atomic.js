@@ -12,8 +12,6 @@ var structneforce_1_1atomic =
     [ "compare_exchange_weak", "structneforce_1_1atomic.html#ad5d0f6700002e0ba64d104d74b86edcd", null ],
     [ "exchange", "structneforce_1_1atomic.html#ac6c4bc3849c88bd2892668df810e38aa", null ],
     [ "exchange", "structneforce_1_1atomic.html#a9a7e4e8428bb601a53f18691d81706b6", null ],
-    [ "is_lock_free", "structneforce_1_1atomic.html#af48ededc559044581cff519cde4cc90b", null ],
-    [ "is_lock_free", "structneforce_1_1atomic.html#ac414cff2d09f8643286c58b286923326", null ],
     [ "load", "structneforce_1_1atomic.html#a42ff4a30975e48ba29fbef4889101ce0", null ],
     [ "load", "structneforce_1_1atomic.html#a0b59839feeb971695459354ccacff4f8", null ],
     [ "operator T", "structneforce_1_1atomic.html#a3b77e22701256f01b33238781b8e62ef", null ],

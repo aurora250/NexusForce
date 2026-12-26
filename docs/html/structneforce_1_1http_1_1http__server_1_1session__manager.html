@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::http::http_server::session_manager结构体 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1http_1_1http__server_1_1session__manager.html','','structneforce_1_1http_1_1http__server_1_1session__manager-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1http_1_1http__server_1_1session__manager.html','','structneforce_1_1http_1_1http__server_1_1session__manager-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -98,14 +119,29 @@ $(function(){initNavTree('structneforce_1_1http_1_1http__server_1_1session__mana
 
 <p><code>#include &lt;<a class="el" href="http__server_8hpp_source.html">http_server.hpp</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a7c668ac8e1bc484c67b54c943945cdfe" id="r_a7c668ac8e1bc484c67b54c943945cdfe"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7c668ac8e1bc484c67b54c943945cdfe">set_default_max_lifetime</a> (<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> lifetime) noexcept</td></tr>
+<tr class="memdesc:a7c668ac8e1bc484c67b54c943945cdfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置新建会话的默认绝对生命周期  <br /></td></tr>
+<tr class="memitem:a101cc30263d6847e4e48e433b3f1c45f" id="r_a101cc30263d6847e4e48e433b3f1c45f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a101cc30263d6847e4e48e433b3f1c45f">set_event_handler</a> (session_event_handler handler)</td></tr>
+<tr class="memdesc:a101cc30263d6847e4e48e433b3f1c45f"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置会话事件回调  <br /></td></tr>
+<tr class="memitem:a344bd1a02436bd84bac0c2775d75db09" id="r_a344bd1a02436bd84bac0c2775d75db09"><td class="memItemLeft">session_event_handler&#160;</td><td class="memItemRight"><a class="el" href="#a344bd1a02436bd84bac0c2775d75db09">event_handler</a> () const</td></tr>
+<tr class="memdesc:a344bd1a02436bd84bac0c2775d75db09"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前会话事件回调的副本  <br /></td></tr>
+<tr class="memitem:a856826ea8418f73169c369614cb9f8ea" id="r_a856826ea8418f73169c369614cb9f8ea"><td class="memItemLeft"><a id="a856826ea8418f73169c369614cb9f8ea" name="a856826ea8418f73169c369614cb9f8ea"></a>
+void&#160;</td><td class="memItemRight"><b>cleanup_expired_sessions_now</b> ()</td></tr>
+<tr class="memdesc:a856826ea8418f73169c369614cb9f8ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">立即清理一次过期会话 <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
-<tr class="memitem:a70178892e575617f339b08e0e3569c36" id="r_a70178892e575617f339b08e0e3569c36"><td class="memItemLeft"><a id="a70178892e575617f339b08e0e3569c36" name="a70178892e575617f339b08e0e3569c36"></a>
-<a class="el" href="classneforce_1_1unordered__map.html">unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="structneforce_1_1http_1_1http__session.html">http_session</a> &gt;&#160;</td><td class="memItemRight"><b>sessions_</b></td></tr>
-<tr class="memdesc:a70178892e575617f339b08e0e3569c36"><td class="mdescLeft">&#160;</td><td class="mdescRight">会话存储 <br /></td></tr>
-<tr class="memitem:a3cf48125e1b8eef995160a8bc3c15dc0" id="r_a3cf48125e1b8eef995160a8bc3c15dc0"><td class="memItemLeft"><a id="a3cf48125e1b8eef995160a8bc3c15dc0" name="a3cf48125e1b8eef995160a8bc3c15dc0"></a>
-<a class="el" href="classneforce_1_1mutex.html">mutex</a>&#160;</td><td class="memItemRight"><b>mutex_</b></td></tr>
-<tr class="memdesc:a3cf48125e1b8eef995160a8bc3c15dc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">会话互斥锁 <br /></td></tr>
+<tr class="memitem:a7b9c27795208554aa55c95d70996255b" id="r_a7b9c27795208554aa55c95d70996255b"><td class="memItemLeft"><a id="a7b9c27795208554aa55c95d70996255b" name="a7b9c27795208554aa55c95d70996255b"></a>
+<a class="el" href="classneforce_1_1unordered__map.html">unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, session_ptr &gt;&#160;</td><td class="memItemRight"><b>sessions_</b></td></tr>
+<tr class="memdesc:a7b9c27795208554aa55c95d70996255b"><td class="mdescLeft">&#160;</td><td class="mdescRight">会话存储 <br /></td></tr>
+<tr class="memitem:a394b6b97adf5882d1824be51f4670511" id="r_a394b6b97adf5882d1824be51f4670511"><td class="memItemLeft"><a id="a394b6b97adf5882d1824be51f4670511" name="a394b6b97adf5882d1824be51f4670511"></a>
+<a class="el" href="classneforce_1_1shared__mutex.html">shared_mutex</a>&#160;</td><td class="memItemRight"><b>mutex_</b></td></tr>
+<tr class="memdesc:a394b6b97adf5882d1824be51f4670511"><td class="mdescLeft">&#160;</td><td class="mdescRight">会话表锁 <br /></td></tr>
+<tr class="memitem:a38abccdcee350101a67e45320b1cc1c8" id="r_a38abccdcee350101a67e45320b1cc1c8"><td class="memItemLeft"><a id="a38abccdcee350101a67e45320b1cc1c8" name="a38abccdcee350101a67e45320b1cc1c8"></a>
+<a class="el" href="classneforce_1_1mutex.html">mutex</a>&#160;</td><td class="memItemRight"><b>cleanup_mutex_</b></td></tr>
+<tr class="memdesc:a38abccdcee350101a67e45320b1cc1c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">清理线程锁 <br /></td></tr>
 <tr class="memitem:a52a04777d12b29a49f49774dca35f995" id="r_a52a04777d12b29a49f49774dca35f995"><td class="memItemLeft"><a id="a52a04777d12b29a49f49774dca35f995" name="a52a04777d12b29a49f49774dca35f995"></a>
 <a class="el" href="classneforce_1_1condition__variable.html">condition_variable</a>&#160;</td><td class="memItemRight"><b>cv_</b></td></tr>
 <tr class="memdesc:a52a04777d12b29a49f49774dca35f995"><td class="mdescLeft">&#160;</td><td class="mdescRight">条件变量 <br /></td></tr>
@@ -116,18 +152,120 @@ Public 属性</h2></td></tr>
 <a class="el" href="classneforce_1_1thread.html">thread</a>&#160;</td><td class="memItemRight"><b>cleanup_thread_</b></td></tr>
 <tr class="memdesc:ae97d216581262908a51b35884d5a6063"><td class="mdescLeft">&#160;</td><td class="mdescRight">清理线程 <br /></td></tr>
 <tr class="memitem:ada92643fe88b1b527e72d5d9f0f0785c" id="r_ada92643fe88b1b527e72d5d9f0f0785c"><td class="memItemLeft"><a id="ada92643fe88b1b527e72d5d9f0f0785c" name="ada92643fe88b1b527e72d5d9f0f0785c"></a>
-<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>&#160;</td><td class="memItemRight"><b>cleanup_interval_</b> {300}</td></tr>
+<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>&#160;</td><td class="memItemRight"><b>cleanup_interval_</b></td></tr>
 <tr class="memdesc:ada92643fe88b1b527e72d5d9f0f0785c"><td class="mdescLeft">&#160;</td><td class="mdescRight">清理间隔 <br /></td></tr>
 <tr class="memitem:a06ad8975a3583154634435b9f6b94455" id="r_a06ad8975a3583154634435b9f6b94455"><td class="memItemLeft"><a id="a06ad8975a3583154634435b9f6b94455" name="a06ad8975a3583154634435b9f6b94455"></a>
-<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>max_sessions_</b> {10000}</td></tr>
+size_t&#160;</td><td class="memItemRight"><b>max_sessions_</b></td></tr>
 <tr class="memdesc:a06ad8975a3583154634435b9f6b94455"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大会话数 <br /></td></tr>
+<tr class="memitem:a89d9ebfa1ec003d3a2dbd7cd16696ef0" id="r_a89d9ebfa1ec003d3a2dbd7cd16696ef0"><td class="memItemLeft"><a id="a89d9ebfa1ec003d3a2dbd7cd16696ef0" name="a89d9ebfa1ec003d3a2dbd7cd16696ef0"></a>
+<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>&#160;</td><td class="memItemRight"><b>max_lifetime_</b></td></tr>
+<tr class="memdesc:a89d9ebfa1ec003d3a2dbd7cd16696ef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">新建会话的默认绝对生命周期 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>会话管理器 </p>
 <p>管理所有HTTP会话，包括创建、查找、删除和过期清理。 </p>
 
-<p class="definition">在文件 <a class="el" href="http__server_8hpp_source.html">http_server.hpp</a> 第 <a class="el" href="http__server_8hpp_source.html#l00081">81</a> 行定义.</p>
-</div><hr/>该结构体的文档由以下文件生成:<ul>
+<p class="definition">在文件 <a class="el" href="http__server_8hpp_source.html">http_server.hpp</a> 第 <a class="el" href="http__server_8hpp_source.html#l00125">125</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a344bd1a02436bd84bac0c2775d75db09" name="a344bd1a02436bd84bac0c2775d75db09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a344bd1a02436bd84bac0c2775d75db09">&#9670;&#160;</a></span>event_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">session_event_handler neforce::http::http_server::session_manager::event_handler </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前会话事件回调的副本 </p>
+<dl class="section return"><dt>返回</dt><dd>回调副本 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a344bd1a02436bd84bac0c2775d75db09">event_handler()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a344bd1a02436bd84bac0c2775d75db09">event_handler()</a>.</p>
+
+</div>
+</div>
+<a id="a7c668ac8e1bc484c67b54c943945cdfe" name="a7c668ac8e1bc484c67b54c943945cdfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c668ac8e1bc484c67b54c943945cdfe">&#9670;&#160;</a></span>set_default_max_lifetime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::http_server::session_manager::set_default_max_lifetime </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a></td>          <td class="paramname"><span class="paramname"><em>lifetime</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置新建会话的默认绝对生命周期 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lifetime</td><td>生命周期，0 表示不限制 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a7c668ac8e1bc484c67b54c943945cdfe">set_default_max_lifetime()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a7c668ac8e1bc484c67b54c943945cdfe">set_default_max_lifetime()</a>.</p>
+
+</div>
+</div>
+<a id="a101cc30263d6847e4e48e433b3f1c45f" name="a101cc30263d6847e4e48e433b3f1c45f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a101cc30263d6847e4e48e433b3f1c45f">&#9670;&#160;</a></span>set_event_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::http_server::session_manager::set_event_handler </td>
+          <td>(</td>
+          <td class="paramtype">session_event_handler</td>          <td class="paramname"><span class="paramname"><em>handler</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置会话事件回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handler</td><td>回调，为空表示关闭事件通知 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a101cc30263d6847e4e48e433b3f1c45f">set_event_handler()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a101cc30263d6847e4e48e433b3f1c45f">set_event_handler()</a>.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
 <li><a class="el" href="http__server_8hpp_source.html">http_server.hpp</a></li>
 </ul>
 </div><!-- contents -->
@@ -144,7 +282,7 @@ Public 属性</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1http__server.html">http_server</a></li><li class="navelem"><a href="structneforce_1_1http_1_1http__server_1_1session__manager.html">session_manager</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

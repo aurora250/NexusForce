@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: mysql_prepared_result.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('mysql__prepared__result_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('mysql__prepared__result_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -97,39 +118,39 @@ $(function(){initNavTree('mysql__prepared__result_8hpp_source.html','',''); });
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#ifdef NEFORCE_SUPPORT_MYSQL</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#    include &lt;mysql/mysql.h&gt;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#    include &quot;<a class="code" href="db__interface_8hpp.html">NeForce/db/db_interface.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#    include &quot;<a class="code" href="db__interface_8hpp.html">NeForce/db/db_interface.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#    include &quot;NeForce/db/mysql/mysql_util.hpp&quot;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
 <div class="foldopen" id="foldopen00040" data-start="{" data-end="};">
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html">   40</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#ae503a2c560fdb649594861279d7afa67">mysql_prepared_result</a> final : <span class="keyword">public</span> <a class="code hl_struct" href="structneforce_1_1idb__tb__result.html">idb_tb_result</a> {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html">   40</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#aa7982f76f7f5dccc113b0f192adc4903">mysql_prepared_result</a> final : <span class="keyword">public</span> <a class="code hl_struct" href="structneforce_1_1idb__tb__result.html">idb_tb_result</a> {</div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    ::MYSQL_STMT* stmt_ = <span class="keyword">nullptr</span>;    </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    ::MYSQL_RES* metadata_ = <span class="keyword">nullptr</span>; </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> column_count_ = 0;       </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_typedef" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> row_count_ = 0;          </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">bool</span> has_current_row_ = <span class="keyword">false</span>;    </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordtype">void</span>* stmt_ = <span class="keyword">nullptr</span>;         </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordtype">void</span>* metadata_ = <span class="keyword">nullptr</span>;     </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> column_count_ = 0;    </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> row_count_ = 0;       </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">bool</span> has_current_row_ = <span class="keyword">false</span>; </div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;string_view&gt;</a>&gt; column_names_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;string_view&gt;</a>&gt;();               </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;::enum_field_types&gt;</a>&gt; column_types_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;::enum_field_types&gt;</a>&gt;(); </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;string_view&gt;</a>&gt; column_names_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;string_view&gt;</a>&gt;();             </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;mysql_column_type&gt;</a>&gt; column_types_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;mysql_column_type&gt;</a>&gt;(); </div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;::MYSQL_BIND&gt;</a>&gt; bind_results_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;::MYSQL_BIND&gt;</a>&gt;(); </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;vector&lt;char&gt;</a>&gt;&gt; buffers_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;vector&lt;char&gt;</a>&gt;&gt;();      </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;unsigned long&gt;</a>&gt; lengths_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;unsigned long&gt;</a>&gt;();    </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;bool&gt;</a>&gt; is_null_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;bool&gt;</a>&gt;();                      </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;bool&gt;</a>&gt; is_error_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;bool&gt;</a>&gt;();                     </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;void*&gt;</a>&gt; bind_results_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;void*&gt;</a>&gt;();            </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;vector&lt;char&gt;</a>&gt;&gt; buffers_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;vector&lt;char&gt;</a>&gt;&gt;();   </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;unsigned long&gt;</a>&gt; lengths_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;unsigned long&gt;</a>&gt;(); </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;bool&gt;</a>&gt; is_null_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;bool&gt;</a>&gt;();                   </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;vector&lt;bool&gt;</a>&gt; is_error_ = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;vector&lt;bool&gt;</a>&gt;();                  </div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordtype">void</span> initialize_bindings() <span class="keyword">const</span>;</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#ae503a2c560fdb649594861279d7afa67">   67</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#ae503a2c560fdb649594861279d7afa67">mysql_prepared_result</a>(::MYSQL_STMT* stmt);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#aa7982f76f7f5dccc113b0f192adc4903">   67</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#aa7982f76f7f5dccc113b0f192adc4903">mysql_prepared_result</a>(<span class="keywordtype">void</span>* stmt);</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#abf2526d9a2d7bf03bf5420810b17e841">   74</a></span>    <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#abf2526d9a2d7bf03bf5420810b17e841">~mysql_prepared_result</a>() <span class="keyword">override</span>;</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#ae503a2c560fdb649594861279d7afa67">mysql_prepared_result</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#ae503a2c560fdb649594861279d7afa67">mysql_prepared_result</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#ae503a2c560fdb649594861279d7afa67">mysql_prepared_result</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#ae503a2c560fdb649594861279d7afa67">mysql_prepared_result</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#aa7982f76f7f5dccc113b0f192adc4903">mysql_prepared_result</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#aa7982f76f7f5dccc113b0f192adc4903">mysql_prepared_result</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#aa7982f76f7f5dccc113b0f192adc4903">mysql_prepared_result</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#aa7982f76f7f5dccc113b0f192adc4903">mysql_prepared_result</a>&amp;) = <span class="keyword">delete</span>;</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#a548d5b684ac93050c0c9b39cc10a9b56">   83</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#a548d5b684ac93050c0c9b39cc10a9b56">empty</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> row_count_ == 0; }</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
@@ -143,7 +164,7 @@ $(function(){initNavTree('mysql__prepared__result_8hpp_source.html','',''); });
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#a5d60dbaa78a488ddc4687faa31ee4d9c">  111</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1column__meta.html">column_meta</a> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#a5d60dbaa78a488ddc4687faa31ee4d9c">column_metadata</a>(<a class="code hl_typedef" href="structneforce_1_1idb__result.html#a23ed87a91a6b3170822618ec0c82199c">size_type</a> n) <span class="keyword">const override</span>;</div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span></div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#a06199703f4ea2bf211e437471862d3f2">  117</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;::enum_field_types&gt;</a>&amp; <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#a06199703f4ea2bf211e437471862d3f2">column_types</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *column_types_; }</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#aadd18a076d997198f336e999ee907c42">  117</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;mysql_column_type&gt;</a>&amp; <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#aadd18a076d997198f336e999ee907c42">column_types</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> *column_types_; }</div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
 <div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#aecfa2eb09be106197415bfe640507c16">  125</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#aecfa2eb09be106197415bfe640507c16">get</a>(<a class="code hl_typedef" href="structneforce_1_1idb__result.html#a23ed87a91a6b3170822618ec0c82199c">size_type</a> n) <span class="keyword">const override</span>;</div>
 <div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span></div>
@@ -153,7 +174,7 @@ $(function(){initNavTree('mysql__prepared__result_8hpp_source.html','',''); });
 <div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span></div>
 <div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#a8d9f3c71dd99853ee6bc9a25cf30e0f3">  149</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#a8d9f3c71dd99853ee6bc9a25cf30e0f3">get_int32</a>(<a class="code hl_typedef" href="structneforce_1_1idb__result.html#a23ed87a91a6b3170822618ec0c82199c">size_type</a> n) <span class="keyword">const override</span>;</div>
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span></div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#a88b1008e4ffadda0fe56aabee9395a14">  157</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#a88b1008e4ffadda0fe56aabee9395a14">get_int64</a>(<a class="code hl_typedef" href="structneforce_1_1idb__result.html#a23ed87a91a6b3170822618ec0c82199c">size_type</a> n) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#a88b1008e4ffadda0fe56aabee9395a14">  157</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#a88b1008e4ffadda0fe56aabee9395a14">get_int64</a>(<a class="code hl_typedef" href="structneforce_1_1idb__result.html#a23ed87a91a6b3170822618ec0c82199c">size_type</a> n) <span class="keyword">const override</span>;</div>
 <div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span></div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#a472784ae1d6d22a2c299dcce68422448">  165</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga1b74ac5b55adeb973d712d64e95c9a88">float32_t</a> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#a472784ae1d6d22a2c299dcce68422448">get_float32</a>(<a class="code hl_typedef" href="structneforce_1_1idb__result.html#a23ed87a91a6b3170822618ec0c82199c">size_type</a> n) <span class="keyword">const override</span>;</div>
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
@@ -163,7 +184,7 @@ $(function(){initNavTree('mysql__prepared__result_8hpp_source.html','',''); });
 <div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span></div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#ac76904d414f86d47ffd1026833dc7357">  189</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;char&gt;</a> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#ac76904d414f86d47ffd1026833dc7357">get_blob</a>(<a class="code hl_typedef" href="structneforce_1_1idb__result.html#a23ed87a91a6b3170822618ec0c82199c">size_type</a> n) <span class="keyword">const override</span>;</div>
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span></div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#a4eb3b0bbcefcc63e1a2fc634c0751a7b">  197</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#a4eb3b0bbcefcc63e1a2fc634c0751a7b">get_bit</a>(<a class="code hl_typedef" href="structneforce_1_1idb__result.html#a23ed87a91a6b3170822618ec0c82199c">size_type</a> n) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#a4eb3b0bbcefcc63e1a2fc634c0751a7b">  197</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#a4eb3b0bbcefcc63e1a2fc634c0751a7b">get_bit</a>(<a class="code hl_typedef" href="structneforce_1_1idb__result.html#a23ed87a91a6b3170822618ec0c82199c">size_type</a> n) <span class="keyword">const override</span>;</div>
 <div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span></div>
 <div class="line"><a id="l00205" name="l00205"></a><span class="lineno"><a class="line" href="classneforce_1_1mysql__prepared__result.html#a8dd7a4a8f516bf474ade81ddca19e4ab">  205</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1date.html">date</a> <a class="code hl_function" href="classneforce_1_1mysql__prepared__result.html#a8dd7a4a8f516bf474ade81ddca19e4ab">get_date</a>(<a class="code hl_typedef" href="structneforce_1_1idb__result.html#a23ed87a91a6b3170822618ec0c82199c">size_type</a> n) <span class="keyword">const override</span>;</div>
 <div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span></div>
@@ -182,7 +203,6 @@ $(function(){initNavTree('mysql__prepared__result_8hpp_source.html','',''); });
 <div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_DATABASE_MYSQL_PREPARED_RESULT_HPP__</span></div>
 <div class="ttc" id="aclassneforce_1_1date_html"><div class="ttname"><a href="classneforce_1_1date.html">neforce::date</a></div><div class="ttdoc">日期类</div><div class="ttdef"><b>定义</b> <a href="datetime_8hpp_source.html#l00091">datetime.hpp:91</a></div></div>
 <div class="ttc" id="aclassneforce_1_1datetime_html"><div class="ttname"><a href="classneforce_1_1datetime.html">neforce::datetime</a></div><div class="ttdoc">日期时间类</div><div class="ttdef"><b>定义</b> <a href="datetime_8hpp_source.html#l00734">datetime.hpp:734</a></div></div>
-<div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_a06199703f4ea2bf211e437471862d3f2"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#a06199703f4ea2bf211e437471862d3f2">neforce::mysql_prepared_result::column_types</a></div><div class="ttdeci">const vector&lt;::enum_field_types &gt; &amp; column_types() const</div><div class="ttdoc">获取列类型列表</div><div class="ttdef"><b>定义</b> <a href="#l00117">mysql_prepared_result.hpp:117</a></div></div>
 <div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_a155b1e5f463919df89f4853b1845def9"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#a155b1e5f463919df89f4853b1845def9">neforce::mysql_prepared_result::get_datetime</a></div><div class="ttdeci">datetime get_datetime(size_type n) const override</div><div class="ttdoc">获取日期时间值</div></div>
 <div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_a1d070066b5f9d79cef0451d29a3fca5a"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#a1d070066b5f9d79cef0451d29a3fca5a">neforce::mysql_prepared_result::get_decimal</a></div><div class="ttdeci">decimal_t get_decimal(size_type n) const override</div><div class="ttdoc">获取十进制值</div></div>
 <div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_a293088d77f0b3d6976d47f52322242d6"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#a293088d77f0b3d6976d47f52322242d6">neforce::mysql_prepared_result::get_timestamp</a></div><div class="ttdeci">timestamp get_timestamp(size_type n) const override</div><div class="ttdoc">获取时间戳值</div></div>
@@ -197,29 +217,30 @@ $(function(){initNavTree('mysql__prepared__result_8hpp_source.html','',''); });
 <div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_a8b863c294b68c56489d584c1ecd1ab4c"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#a8b863c294b68c56489d584c1ecd1ab4c">neforce::mysql_prepared_result::row_count</a></div><div class="ttdeci">size_type row_count() const override</div><div class="ttdoc">获取结果集行数</div><div class="ttdef"><b>定义</b> <a href="#l00097">mysql_prepared_result.hpp:97</a></div></div>
 <div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_a8d9f3c71dd99853ee6bc9a25cf30e0f3"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#a8d9f3c71dd99853ee6bc9a25cf30e0f3">neforce::mysql_prepared_result::get_int32</a></div><div class="ttdeci">int32_t get_int32(size_type n) const override</div><div class="ttdoc">获取32位整数值</div></div>
 <div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_a8dd7a4a8f516bf474ade81ddca19e4ab"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#a8dd7a4a8f516bf474ade81ddca19e4ab">neforce::mysql_prepared_result::get_date</a></div><div class="ttdeci">date get_date(size_type n) const override</div><div class="ttdoc">获取日期值</div></div>
+<div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_aa7982f76f7f5dccc113b0f192adc4903"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#aa7982f76f7f5dccc113b0f192adc4903">neforce::mysql_prepared_result::mysql_prepared_result</a></div><div class="ttdeci">mysql_prepared_result(void *stmt)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_aadd18a076d997198f336e999ee907c42"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#aadd18a076d997198f336e999ee907c42">neforce::mysql_prepared_result::column_types</a></div><div class="ttdeci">const vector&lt; mysql_column_type &gt; &amp; column_types() const</div><div class="ttdoc">获取列类型列表</div><div class="ttdef"><b>定义</b> <a href="#l00117">mysql_prepared_result.hpp:117</a></div></div>
 <div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_aae6b23a464167df100ad068d7333a0a7"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#aae6b23a464167df100ad068d7333a0a7">neforce::mysql_prepared_result::get_float64</a></div><div class="ttdeci">float64_t get_float64(size_type n) const override</div><div class="ttdoc">获取64位浮点值</div></div>
 <div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_abf2526d9a2d7bf03bf5420810b17e841"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#abf2526d9a2d7bf03bf5420810b17e841">neforce::mysql_prepared_result::~mysql_prepared_result</a></div><div class="ttdeci">~mysql_prepared_result() override</div><div class="ttdoc">析构函数</div></div>
 <div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_ac76904d414f86d47ffd1026833dc7357"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#ac76904d414f86d47ffd1026833dc7357">neforce::mysql_prepared_result::get_blob</a></div><div class="ttdeci">vector&lt; char &gt; get_blob(size_type n) const override</div><div class="ttdoc">获取BLOB二进制数据</div></div>
-<div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_ae503a2c560fdb649594861279d7afa67"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#ae503a2c560fdb649594861279d7afa67">neforce::mysql_prepared_result::mysql_prepared_result</a></div><div class="ttdeci">mysql_prepared_result(::MYSQL_STMT *stmt)</div><div class="ttdoc">构造函数</div></div>
 <div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_ae7fe0087b09d73921f9986e9459984c9"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#ae7fe0087b09d73921f9986e9459984c9">neforce::mysql_prepared_result::get_time</a></div><div class="ttdeci">time get_time(size_type n) const override</div><div class="ttdoc">获取时间值</div></div>
 <div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_aecfa2eb09be106197415bfe640507c16"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#aecfa2eb09be106197415bfe640507c16">neforce::mysql_prepared_result::get</a></div><div class="ttdeci">string_view get(size_type n) const override</div><div class="ttdoc">获取字符串值</div></div>
 <div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_af5f30df36fd9f20d8ce75f0ed7d20aec"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#af5f30df36fd9f20d8ce75f0ed7d20aec">neforce::mysql_prepared_result::column_count</a></div><div class="ttdeci">size_type column_count() const override</div><div class="ttdoc">获取结果集列数</div><div class="ttdef"><b>定义</b> <a href="#l00103">mysql_prepared_result.hpp:103</a></div></div>
 <div class="ttc" id="aclassneforce_1_1mysql__prepared__result_html_afe95365986c93b5f388194bc86822df1"><div class="ttname"><a href="classneforce_1_1mysql__prepared__result.html#afe95365986c93b5f388194bc86822df1">neforce::mysql_prepared_result::column_names</a></div><div class="ttdeci">const vector&lt; string_view &gt; &amp; column_names() const override</div><div class="ttdoc">获取列名列表</div><div class="ttdef"><b>定义</b> <a href="#l00109">mysql_prepared_result.hpp:109</a></div></div>
 <div class="ttc" id="aclassneforce_1_1time_html"><div class="ttname"><a href="classneforce_1_1time.html">neforce::time</a></div><div class="ttdoc">时间类</div><div class="ttdef"><b>定义</b> <a href="datetime_8hpp_source.html#l00454">datetime.hpp:454</a></div></div>
-<div class="ttc" id="aclassneforce_1_1timestamp_html"><div class="ttname"><a href="classneforce_1_1timestamp.html">neforce::timestamp</a></div><div class="ttdoc">时间戳类</div><div class="ttdef"><b>定义</b> <a href="datetime_8hpp_source.html#l01463">datetime.hpp:1463</a></div></div>
-<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00206">unique_ptr.hpp:206</a></div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00167">vector.hpp:167</a></div></div>
+<div class="ttc" id="aclassneforce_1_1timestamp_html"><div class="ttname"><a href="classneforce_1_1timestamp.html">neforce::timestamp</a></div><div class="ttdoc">时间戳类</div><div class="ttdef"><b>定义</b> <a href="datetime_8hpp_source.html#l01479">datetime.hpp:1479</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
 <div class="ttc" id="adb__interface_8hpp_html"><div class="ttname"><a href="db__interface_8hpp.html">db_interface.hpp</a></div><div class="ttdoc">数据库抽象接口层</div></div>
-<div class="ttc" id="agroup___core_types_html_ga0b098d32ebd9cc922390914e765ca674"><div class="ttname"><a href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">neforce::int64_t</a></div><div class="ttdeci">long int64_t</div><div class="ttdoc">64位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00086">typeinfo/types.hpp:86</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga1b74ac5b55adeb973d712d64e95c9a88"><div class="ttname"><a href="group___core_types.html#ga1b74ac5b55adeb973d712d64e95c9a88">neforce::float32_t</a></div><div class="ttdeci">float float32_t</div><div class="ttdoc">32位单精度浮点数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00109">typeinfo/types.hpp:109</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga5405672bf9962081e6fcd1448d4bce4a"><div class="ttname"><a href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">neforce::uint64_t</a></div><div class="ttdeci">unsigned long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00117">typeinfo/types.hpp:117</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga9826f42a5c348e197df1f2395f4471b1"><div class="ttname"><a href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">neforce::decimal_t</a></div><div class="ttdeci">long double decimal_t</div><div class="ttdoc">扩展精度浮点数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00143">typeinfo/types.hpp:143</a></div></div>
-<div class="ttc" id="agroup___core_types_html_gaa0af497ed9ed410d4c911b409653515a"><div class="ttname"><a href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">neforce::int32_t</a></div><div class="ttdeci">int int32_t</div><div class="ttdoc">32位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00078">typeinfo/types.hpp:78</a></div></div>
-<div class="ttc" id="agroup___core_types_html_gaaa239a2e1903add7d22b684a72e71c9a"><div class="ttname"><a href="group___core_types.html#gaaa239a2e1903add7d22b684a72e71c9a">neforce::float64_t</a></div><div class="ttdeci">double float64_t</div><div class="ttdoc">64位双精度浮点数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00135">typeinfo/types.hpp:135</a></div></div>
-<div class="ttc" id="agroup___core_types_html_gac6f134e56c47f0f3a9e09fe035862ce1"><div class="ttname"><a href="group___core_types.html#gac6f134e56c47f0f3a9e09fe035862ce1">neforce::int16_t</a></div><div class="ttdeci">short int16_t</div><div class="ttdoc">16位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00072">typeinfo/types.hpp:72</a></div></div>
-<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00022">string_view.hpp:22</a></div></div>
-<div class="ttc" id="agroup___unique_pointer_html_ga86ab9db93326b3badc11a15d1c0e3007"><div class="ttname"><a href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">neforce::make_unique</a></div><div class="ttdeci">constexpr unique_ptr&lt; T &gt; make_unique(Args &amp;&amp;... args)</div><div class="ttdoc">创建unique_ptr</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00973">unique_ptr.hpp:973</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga1b74ac5b55adeb973d712d64e95c9a88"><div class="ttname"><a href="group___core_types.html#ga1b74ac5b55adeb973d712d64e95c9a88">neforce::float32_t</a></div><div class="ttdeci">float float32_t</div><div class="ttdoc">32位单精度浮点数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00162">typeinfo/types.hpp:162</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga33de6a1cba865b86a4bc63036a465c0f"><div class="ttname"><a href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">neforce::uint64_t</a></div><div class="ttdeci">unsigned long long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00150">typeinfo/types.hpp:150</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga9826f42a5c348e197df1f2395f4471b1"><div class="ttname"><a href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">neforce::decimal_t</a></div><div class="ttdeci">long double decimal_t</div><div class="ttdoc">扩展精度浮点数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00176">typeinfo/types.hpp:176</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gaa0af497ed9ed410d4c911b409653515a"><div class="ttname"><a href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">neforce::int32_t</a></div><div class="ttdeci">int int32_t</div><div class="ttdoc">32位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00109">typeinfo/types.hpp:109</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gaaa239a2e1903add7d22b684a72e71c9a"><div class="ttname"><a href="group___core_types.html#gaaa239a2e1903add7d22b684a72e71c9a">neforce::float64_t</a></div><div class="ttdeci">double float64_t</div><div class="ttdoc">64位双精度浮点数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00168">typeinfo/types.hpp:168</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gac6f134e56c47f0f3a9e09fe035862ce1"><div class="ttname"><a href="group___core_types.html#gac6f134e56c47f0f3a9e09fe035862ce1">neforce::int16_t</a></div><div class="ttdeci">short int16_t</div><div class="ttdoc">16位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00103">typeinfo/types.hpp:103</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gaeb2e937665218c4098c40d49b13533af"><div class="ttname"><a href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">neforce::int64_t</a></div><div class="ttdeci">long long int64_t</div><div class="ttdoc">64位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00118">typeinfo/types.hpp:118</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="agroup___unique_pointer_html_ga86ab9db93326b3badc11a15d1c0e3007"><div class="ttname"><a href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">neforce::make_unique</a></div><div class="ttdeci">constexpr unique_ptr&lt; T &gt; make_unique(Args &amp;&amp;... args)</div><div class="ttdoc">创建unique_ptr</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00976">unique_ptr.hpp:976</a></div></div>
 <div class="ttc" id="astructneforce_1_1column__meta_html"><div class="ttname"><a href="structneforce_1_1column__meta.html">neforce::column_meta</a></div><div class="ttdoc">列元数据</div><div class="ttdef"><b>定义</b> <a href="db__interface_8hpp_source.html#l00069">db_interface.hpp:69</a></div></div>
 <div class="ttc" id="astructneforce_1_1idb__result_html_a23ed87a91a6b3170822618ec0c82199c"><div class="ttname"><a href="structneforce_1_1idb__result.html#a23ed87a91a6b3170822618ec0c82199c">neforce::idb_result::size_type</a></div><div class="ttdeci">size_t size_type</div><div class="ttdoc">大小类型</div><div class="ttdef"><b>定义</b> <a href="db__interface_8hpp_source.html#l00045">db_interface.hpp:45</a></div></div>
 <div class="ttc" id="astructneforce_1_1idb__tb__result_html"><div class="ttname"><a href="structneforce_1_1idb__tb__result.html">neforce::idb_tb_result</a></div><div class="ttdoc">关系型数据库结果集抽象基类</div><div class="ttdef"><b>定义</b> <a href="db__interface_8hpp_source.html#l00082">db_interface.hpp:82</a></div></div>
@@ -230,7 +251,7 @@ $(function(){initNavTree('mysql__prepared__result_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>db</b></li><li class="navelem"><b>mysql</b></li><li class="navelem"><a href="mysql__prepared__result_8hpp.html">mysql_prepared_result.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

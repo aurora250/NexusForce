@@ -1,0 +1,271 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: arithmetic.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('arch_2loongarch_2arithmetic_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">arch/loongarch/arithmetic.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_SIMD_ARITHMETIC_LOONGARCH_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_SIMD_ARITHMETIC_LOONGARCH_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;NeForce/core/simd/scalar/arithmetic.hpp&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#ifdef NEFORCE_SIMD_BRANCH_LOONGARCH</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>NEFORCE_BEGIN_SIMD__</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga89cfcc2456ed349aee390bb7d31c5780">add_i8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vadd_b(a, b); }</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga3c0a5bf84f38f155b2b850cc56261206">add_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vadd_h(a, b); }</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga6180d860bc858f6aa60b9bade00ba426">add_i32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vadd_w(a, b); }</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga6993d141e2225f4543629221279635eb">add_i64</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vadd_d(a, b); }</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga4cec9f71f41e74c2a3844a0fe9b7e71f">sub_i8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vsub_b(a, b); }</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gaa7ae5ff46d89c64cd9fb185fadd6707e">sub_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vsub_h(a, b); }</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga2f15941c4c56c55549a0bf0b59cd049a">sub_i32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vsub_w(a, b); }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga713e9a71d1dd6b8cc72cb6c297e5c361">sub_i64</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vsub_d(a, b); }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gacd8ce308070c5b537b2a9168955cccf2">mullo_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmul_h(a, b); }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga52ac80076b5ece58b0f69065e2dce387">mullo_i32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmul_w(a, b); }</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gad6ad5407e312ccb38a614ebc22c61525">saturated_add_i8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    return ::__lsx_vsadd_b(a, b);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>}</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga17068866f5287612d03c059b66b54318">saturated_add_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    return ::__lsx_vsadd_h(a, b);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>}</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga88ae859c176e6d331f7c0e44b1ac0e96">saturated_add_u8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    return ::__lsx_vsadd_bu(a, b);</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>}</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gaf59aabcf67d0bc83c8d806c02bc97d90">saturated_add_u16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    return ::__lsx_vsadd_hu(a, b);</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>}</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga31a6ff50c74a245a42bcb499a5c60e07">saturated_sub_i8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    return ::__lsx_vssub_b(a, b);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>}</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga9d933373a985705eff8f19e636670558">saturated_sub_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    return ::__lsx_vssub_h(a, b);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>}</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga80eea13b35cfaa1de3c261925fe50c2a">saturated_sub_u8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    return ::__lsx_vssub_bu(a, b);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>}</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga1f916c9e59a3c7654f408df593e59c82">saturated_sub_u16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    return ::__lsx_vssub_hu(a, b);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>}</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga3e870070c653541bce9811f211fa0747">abs_i8</a>(vec128_t v) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    return ::__lsx_vabsd_b(v, ::__lsx_vreplgr2vr_b(0));</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>}</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga1fe17fbdc722c3dff990048b620a3708">abs_i16</a>(vec128_t v) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    return ::__lsx_vabsd_h(v, ::__lsx_vreplgr2vr_h(0));</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>}</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga970714cc52be05ccf4af48ea827d17c5">abs_i32</a>(vec128_t v) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    return ::__lsx_vabsd_w(v, ::__lsx_vreplgr2vr_w(0));</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>}</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga332ea79acd6d9b88d51f6cb8c5e3e9f4">min_i8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmin_b(a, b); }</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span></div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gaabe83b3f932924004f9f7ec4f6f9de18">min_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmin_h(a, b); }</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga57ee3bc77180d6715b15fcb286a9cf80">min_i32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmin_w(a, b); }</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span></div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gadab1659d902a097d55a116d0109e050d">min_u8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmin_bu(a, b); }</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga6d0222f41c3b909735b568a6030e3244">min_u16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmin_hu(a, b); }</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span></div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga0160ace1049fe46f09765ea367301151">min_u32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmin_wu(a, b); }</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span></div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gafec1eb0ad094d87c84740c60f07dd8a6">max_i8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmax_b(a, b); }</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span></div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga8ba90725353f92453f514640b7764106">max_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmax_h(a, b); }</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span></div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga5f3780daec4cd689df66cc4cc1b99dd5">max_i32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmax_w(a, b); }</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span></div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gaece1b503aec979ea5a0586dd2d2b51d7">max_u8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmax_bu(a, b); }</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span></div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gabb8dccd24223ef7afe2d6e2accc5be1a">max_u16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmax_hu(a, b); }</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span></div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga1bcc180f5f38c767bd8490c647d6cb52">max_u32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vmax_wu(a, b); }</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span></div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gac40f349a044e30cab62a63b9915a2dae">avg_u8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vavgr_bu(a, b); }</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span></div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gae08218f6db72b4ab824079f02a6b1f35">avg_u16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vavgr_hu(a, b); }</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span> </div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span> </div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span><span class="keyword">using </span>scalar::madds_i8x16;</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span><span class="keyword">using </span>scalar::mulhi_i16;</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span> </div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>NEFORCE_END_SIMD__</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_SIMD_BRANCH_LOONGARCH</span></div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_SIMD_ARITHMETIC_LOONGARCH_HPP__</span></div>
+<div class="ttc" id="agroup___performance_hints_html_ga844fe12cff03022a86002ef10fdc86b2"><div class="ttname"><a href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a></div><div class="ttdeci">#define NEFORCE_ALWAYS_INLINE_INLINE</div><div class="ttdoc">强制内联并显式添加 inline 关键字</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00809">c++config.hpp:809</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga0160ace1049fe46f09765ea367301151"><div class="ttname"><a href="group___s_i_m_d.html#ga0160ace1049fe46f09765ea367301151">neforce::simd::min_u32</a></div><div class="ttdeci">vec128_t min_u32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 无符号整数最小值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00470">scalar/arithmetic.hpp:470</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga0ebf766978a7e2e91cd299bad0fd8c18"><div class="ttname"><a href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">neforce::simd::vec128_t</a></div><div class="ttdeci">::__m128i vec128_t</div><div class="ttdoc">128-bit 整型向量（16×i8 / 8×i16 / 4×i32 / 2×i64）</div><div class="ttdef"><b>定义</b> <a href="simd_2types_8hpp_source.html#l00059">simd/types.hpp:59</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga17068866f5287612d03c059b66b54318"><div class="ttname"><a href="group___s_i_m_d.html#ga17068866f5287612d03c059b66b54318">neforce::simd::saturated_add_i16</a></div><div class="ttdeci">vec128_t saturated_add_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 有符号饱和加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00219">scalar/arithmetic.hpp:219</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga1bcc180f5f38c767bd8490c647d6cb52"><div class="ttname"><a href="group___s_i_m_d.html#ga1bcc180f5f38c767bd8490c647d6cb52">neforce::simd::max_u32</a></div><div class="ttdeci">vec128_t max_u32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 无符号整数最大值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00564">scalar/arithmetic.hpp:564</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga1f916c9e59a3c7654f408df593e59c82"><div class="ttname"><a href="group___s_i_m_d.html#ga1f916c9e59a3c7654f408df593e59c82">neforce::simd::saturated_sub_u16</a></div><div class="ttdeci">vec128_t saturated_sub_u16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 无符号饱和减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00327">scalar/arithmetic.hpp:327</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga1fe17fbdc722c3dff990048b620a3708"><div class="ttname"><a href="group___s_i_m_d.html#ga1fe17fbdc722c3dff990048b620a3708">neforce::simd::abs_i16</a></div><div class="ttdeci">vec128_t abs_i16(vec128_t v) noexcept</div><div class="ttdoc">8 路 16-bit 有符号整数绝对值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00360">scalar/arithmetic.hpp:360</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga2f15941c4c56c55549a0bf0b59cd049a"><div class="ttname"><a href="group___s_i_m_d.html#ga2f15941c4c56c55549a0bf0b59cd049a">neforce::simd::sub_i32</a></div><div class="ttdeci">vec128_t sub_i32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 有符号整数减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00105">scalar/arithmetic.hpp:105</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga31a6ff50c74a245a42bcb499a5c60e07"><div class="ttname"><a href="group___s_i_m_d.html#ga31a6ff50c74a245a42bcb499a5c60e07">neforce::simd::saturated_sub_i8</a></div><div class="ttdeci">vec128_t saturated_sub_i8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 有符号饱和减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00270">scalar/arithmetic.hpp:270</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga332ea79acd6d9b88d51f6cb8c5e3e9f4"><div class="ttname"><a href="group___s_i_m_d.html#ga332ea79acd6d9b88d51f6cb8c5e3e9f4">neforce::simd::min_i8</a></div><div class="ttdeci">vec128_t min_i8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 有符号整数最小值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00392">scalar/arithmetic.hpp:392</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga3c0a5bf84f38f155b2b850cc56261206"><div class="ttname"><a href="group___s_i_m_d.html#ga3c0a5bf84f38f155b2b850cc56261206">neforce::simd::add_i16</a></div><div class="ttdeci">vec128_t add_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 有符号整数加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00034">scalar/arithmetic.hpp:34</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga3e870070c653541bce9811f211fa0747"><div class="ttname"><a href="group___s_i_m_d.html#ga3e870070c653541bce9811f211fa0747">neforce::simd::abs_i8</a></div><div class="ttdeci">vec128_t abs_i8(vec128_t v) noexcept</div><div class="ttdoc">16 路 8-bit 有符号整数绝对值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00342">scalar/arithmetic.hpp:342</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga4cec9f71f41e74c2a3844a0fe9b7e71f"><div class="ttname"><a href="group___s_i_m_d.html#ga4cec9f71f41e74c2a3844a0fe9b7e71f">neforce::simd::sub_i8</a></div><div class="ttdeci">vec128_t sub_i8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 有符号整数减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00076">scalar/arithmetic.hpp:76</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga52ac80076b5ece58b0f69065e2dce387"><div class="ttname"><a href="group___s_i_m_d.html#ga52ac80076b5ece58b0f69065e2dce387">neforce::simd::mullo_i32</a></div><div class="ttdeci">vec128_t mullo_i32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 整数乘法（取低半部分）</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00147">scalar/arithmetic.hpp:147</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga57ee3bc77180d6715b15fcb286a9cf80"><div class="ttname"><a href="group___s_i_m_d.html#ga57ee3bc77180d6715b15fcb286a9cf80">neforce::simd::min_i32</a></div><div class="ttdeci">vec128_t min_i32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 有符号整数最小值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00424">scalar/arithmetic.hpp:424</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga5f3780daec4cd689df66cc4cc1b99dd5"><div class="ttname"><a href="group___s_i_m_d.html#ga5f3780daec4cd689df66cc4cc1b99dd5">neforce::simd::max_i32</a></div><div class="ttdeci">vec128_t max_i32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 有符号整数最大值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00518">scalar/arithmetic.hpp:518</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga6180d860bc858f6aa60b9bade00ba426"><div class="ttname"><a href="group___s_i_m_d.html#ga6180d860bc858f6aa60b9bade00ba426">neforce::simd::add_i32</a></div><div class="ttdeci">vec128_t add_i32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 有符号整数加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00048">scalar/arithmetic.hpp:48</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga6993d141e2225f4543629221279635eb"><div class="ttname"><a href="group___s_i_m_d.html#ga6993d141e2225f4543629221279635eb">neforce::simd::add_i64</a></div><div class="ttdeci">vec128_t add_i64(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">2 路 64-bit 有符号整数加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00062">scalar/arithmetic.hpp:62</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga6d0222f41c3b909735b568a6030e3244"><div class="ttname"><a href="group___s_i_m_d.html#ga6d0222f41c3b909735b568a6030e3244">neforce::simd::min_u16</a></div><div class="ttdeci">vec128_t min_u16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 无符号整数最小值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00454">scalar/arithmetic.hpp:454</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga713e9a71d1dd6b8cc72cb6c297e5c361"><div class="ttname"><a href="group___s_i_m_d.html#ga713e9a71d1dd6b8cc72cb6c297e5c361">neforce::simd::sub_i64</a></div><div class="ttdeci">vec128_t sub_i64(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">2 路 64-bit 有符号整数减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00119">scalar/arithmetic.hpp:119</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga80eea13b35cfaa1de3c261925fe50c2a"><div class="ttname"><a href="group___s_i_m_d.html#ga80eea13b35cfaa1de3c261925fe50c2a">neforce::simd::saturated_sub_u8</a></div><div class="ttdeci">vec128_t saturated_sub_u8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 无符号饱和减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00312">scalar/arithmetic.hpp:312</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga88ae859c176e6d331f7c0e44b1ac0e96"><div class="ttname"><a href="group___s_i_m_d.html#ga88ae859c176e6d331f7c0e44b1ac0e96">neforce::simd::saturated_add_u8</a></div><div class="ttdeci">vec128_t saturated_add_u8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 无符号饱和加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00240">scalar/arithmetic.hpp:240</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga89cfcc2456ed349aee390bb7d31c5780"><div class="ttname"><a href="group___s_i_m_d.html#ga89cfcc2456ed349aee390bb7d31c5780">neforce::simd::add_i8</a></div><div class="ttdeci">vec128_t add_i8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 有符号整数加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00019">scalar/arithmetic.hpp:19</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga8ba90725353f92453f514640b7764106"><div class="ttname"><a href="group___s_i_m_d.html#ga8ba90725353f92453f514640b7764106">neforce::simd::max_i16</a></div><div class="ttdeci">vec128_t max_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 有符号整数最大值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00502">scalar/arithmetic.hpp:502</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga970714cc52be05ccf4af48ea827d17c5"><div class="ttname"><a href="group___s_i_m_d.html#ga970714cc52be05ccf4af48ea827d17c5">neforce::simd::abs_i32</a></div><div class="ttdeci">vec128_t abs_i32(vec128_t v) noexcept</div><div class="ttdoc">4 路 32-bit 有符号整数绝对值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00376">scalar/arithmetic.hpp:376</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga9d933373a985705eff8f19e636670558"><div class="ttname"><a href="group___s_i_m_d.html#ga9d933373a985705eff8f19e636670558">neforce::simd::saturated_sub_i16</a></div><div class="ttdeci">vec128_t saturated_sub_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 有符号饱和减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00291">scalar/arithmetic.hpp:291</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gaa7ae5ff46d89c64cd9fb185fadd6707e"><div class="ttname"><a href="group___s_i_m_d.html#gaa7ae5ff46d89c64cd9fb185fadd6707e">neforce::simd::sub_i16</a></div><div class="ttdeci">vec128_t sub_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 有符号整数减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00091">scalar/arithmetic.hpp:91</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gaabe83b3f932924004f9f7ec4f6f9de18"><div class="ttname"><a href="group___s_i_m_d.html#gaabe83b3f932924004f9f7ec4f6f9de18">neforce::simd::min_i16</a></div><div class="ttdeci">vec128_t min_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 有符号整数最小值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00408">scalar/arithmetic.hpp:408</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gabb8dccd24223ef7afe2d6e2accc5be1a"><div class="ttname"><a href="group___s_i_m_d.html#gabb8dccd24223ef7afe2d6e2accc5be1a">neforce::simd::max_u16</a></div><div class="ttdeci">vec128_t max_u16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 无符号整数最大值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00548">scalar/arithmetic.hpp:548</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gac40f349a044e30cab62a63b9915a2dae"><div class="ttname"><a href="group___s_i_m_d.html#gac40f349a044e30cab62a63b9915a2dae">neforce::simd::avg_u8</a></div><div class="ttdeci">vec128_t avg_u8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 无符号整数平均值（向偶数舍入）</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00580">scalar/arithmetic.hpp:580</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gacd8ce308070c5b537b2a9168955cccf2"><div class="ttname"><a href="group___s_i_m_d.html#gacd8ce308070c5b537b2a9168955cccf2">neforce::simd::mullo_i16</a></div><div class="ttdeci">vec128_t mullo_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 整数乘法（取低半部分）</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00133">scalar/arithmetic.hpp:133</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gad6ad5407e312ccb38a614ebc22c61525"><div class="ttname"><a href="group___s_i_m_d.html#gad6ad5407e312ccb38a614ebc22c61525">neforce::simd::saturated_add_i8</a></div><div class="ttdeci">vec128_t saturated_add_i8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 有符号饱和加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00198">scalar/arithmetic.hpp:198</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gadab1659d902a097d55a116d0109e050d"><div class="ttname"><a href="group___s_i_m_d.html#gadab1659d902a097d55a116d0109e050d">neforce::simd::min_u8</a></div><div class="ttdeci">vec128_t min_u8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 无符号整数最小值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00440">scalar/arithmetic.hpp:440</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gae08218f6db72b4ab824079f02a6b1f35"><div class="ttname"><a href="group___s_i_m_d.html#gae08218f6db72b4ab824079f02a6b1f35">neforce::simd::avg_u16</a></div><div class="ttdeci">vec128_t avg_u16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 无符号整数平均值（向偶数舍入）</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00595">scalar/arithmetic.hpp:595</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gaece1b503aec979ea5a0586dd2d2b51d7"><div class="ttname"><a href="group___s_i_m_d.html#gaece1b503aec979ea5a0586dd2d2b51d7">neforce::simd::max_u8</a></div><div class="ttdeci">vec128_t max_u8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 无符号整数最大值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00534">scalar/arithmetic.hpp:534</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gaf59aabcf67d0bc83c8d806c02bc97d90"><div class="ttname"><a href="group___s_i_m_d.html#gaf59aabcf67d0bc83c8d806c02bc97d90">neforce::simd::saturated_add_u16</a></div><div class="ttdeci">vec128_t saturated_add_u16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 无符号饱和加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00255">scalar/arithmetic.hpp:255</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gafec1eb0ad094d87c84740c60f07dd8a6"><div class="ttname"><a href="group___s_i_m_d.html#gafec1eb0ad094d87c84740c60f07dd8a6">neforce::simd::max_i8</a></div><div class="ttdeci">vec128_t max_i8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 有符号整数最大值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00486">scalar/arithmetic.hpp:486</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>simd</b></li><li class="navelem"><b>arch</b></li><li class="navelem"><b>loongarch</b></li><li class="navelem"><b>arithmetic.hpp</b></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

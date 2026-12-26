@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: exception.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('exception_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('exception_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -98,159 +119,152 @@ $(function(){initNavTree('exception_8hpp_source.html','',''); });
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="memory_2memory_8hpp.html">NeForce/core/memory/memory.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#define __NEFORCE_ERROR_CONSTRUCTOR(THIS, BASE, INFO) \</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">    explicit THIS(const char* info = INFO) noexcept : \</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">    BASE(info) {}                                     \</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">                                                      \</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">    explicit THIS(const exception&amp; e) :               \</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">    BASE(e) {}</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#define __NEFORCE_ERROR_DERIVED_DESTRUCTOR(CLASS) ~CLASS() override = default;</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#define __NEFORCE_ERROR_FINAL_DESTRUCTOR(CLASS) ~CLASS() override = default;</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#define __NEFORCE_ERROR_TYPE(CLASS) \</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">    NEFORCE_NODISCARD const char* type() const noexcept override { return #CLASS; }</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
-<div class="foldopen" id="foldopen00044" data-start="" data-end="">
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">   44</a></span><span class="preprocessor">#define NEFORCE_ERROR_BUILD_DERIVED_CLASS(THIS, BASE, INFO) \</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">    struct THIS : BASE {                                    \</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="preprocessor">        __NEFORCE_ERROR_CONSTRUCTOR(THIS, BASE, INFO)       \</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="preprocessor">        __NEFORCE_ERROR_DERIVED_DESTRUCTOR(THIS)            \</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">        __NEFORCE_ERROR_TYPE(THIS)                          \</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="preprocessor">    };</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">class </span>stacktrace;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#define __NEFORCE_ERROR_CONSTRUCTOR(THIS, BASE, INFO) \</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">    explicit THIS(const char* info = INFO) noexcept : \</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">    BASE(info) {}                                     \</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">                                                      \</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">    explicit THIS(const exception&amp; e) :               \</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">    BASE(e) {}                                        \</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">                                                      \</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">    ~THIS() override = default;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#define __NEFORCE_ERROR_TYPE(CLASS)                                                  \</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">    NEFORCE_NODISCARD const char* type() const noexcept override { return #CLASS; }  \</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">    NEFORCE_NODISCARD exception* clone() const override { return new CLASS(*this); } \</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">    NEFORCE_NORETURN void rethrow() const override { throw *this; }</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="foldopen" id="foldopen00047" data-start="" data-end="">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">   47</a></span><span class="preprocessor">#define NEFORCE_ERROR_BUILD_DERIVED_CLASS(THIS, BASE, INFO) \</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">    struct NEFORCE_API THIS : BASE {                        \</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="preprocessor">        __NEFORCE_ERROR_CONSTRUCTOR(THIS, BASE, INFO)       \</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">        __NEFORCE_ERROR_TYPE(THIS)                          \</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="preprocessor">    };</span></div>
 </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
-<div class="foldopen" id="foldopen00060" data-start="" data-end="">
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="group___exception_handling.html#ga438313508830676344f6ccbfad172758">   60</a></span><span class="preprocessor">#define NEFORCE_ERROR_BUILD_FINAL_CLASS(THIS, BASE, INFO) \</span></div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="preprocessor">    struct THIS final : BASE {                            \</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="preprocessor">        __NEFORCE_ERROR_CONSTRUCTOR(THIS, BASE, INFO)     \</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="preprocessor">        __NEFORCE_ERROR_FINAL_DESTRUCTOR(THIS)            \</span></div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="preprocessor">        __NEFORCE_ERROR_TYPE(THIS)                        \</span></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="preprocessor">    };</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="foldopen" id="foldopen00062" data-start="" data-end="">
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="group___exception_handling.html#ga438313508830676344f6ccbfad172758">   62</a></span><span class="preprocessor">#define NEFORCE_ERROR_BUILD_FINAL_CLASS(THIS, BASE, INFO) \</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="preprocessor">    struct NEFORCE_API THIS final : BASE {                \</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="preprocessor">        __NEFORCE_ERROR_CONSTRUCTOR(THIS, BASE, INFO)     \</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="preprocessor">        __NEFORCE_ERROR_TYPE(THIS)                        \</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="preprocessor">    };</span></div>
 </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
-<div class="foldopen" id="foldopen00077" data-start="{" data-end="};">
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html">   77</a></span><span class="keyword">struct </span><a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a> {</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> INFO_SIZE = 256; <span class="comment">// 异常信息长度</span></div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordtype">char</span> info_[INFO_SIZE]; <span class="comment">// 异常信息</span></div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="keyword">public</span>:</div>
-<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">   88</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* info = <span class="stringliteral">&quot;&quot;</span>) {</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <a class="code hl_function" href="group___string_operations.html#gab1870ce94fc88b6a4c9ef4f177e8998d">string_copy</a>(info_, info, INFO_SIZE - 1);</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="comment">// NOLINTNEXTLINE(clang-analyzer-core.NullDereference)</span></div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        info_[INFO_SIZE - 1] = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    }</div>
-</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
+<div class="foldopen" id="foldopen00078" data-start="{" data-end="};">
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html">   78</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a> {</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> info_size = 256; <span class="comment">// 异常信息长度</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordtype">char</span> info_[info_size];       <span class="comment">// 异常信息</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <a class="code hl_class" href="classneforce_1_1stacktrace.html">stacktrace</a>* trace_{<span class="keyword">nullptr</span>}; <span class="comment">// 可选的抛出点堆栈</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordtype">void</span> copy_trace_from(<span class="keyword">const</span> <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp; other) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">   92</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* info = <span class="stringliteral">&quot;&quot;</span>);</div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#a9ae6ab2dc5699adfc63ec7571e87ec94">   97</a></span>    <a class="code hl_function" href="structneforce_1_1exception.html#a9ae6ab2dc5699adfc63ec7571e87ec94">exception</a>(<span class="keyword">const</span> <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp; other) <span class="keyword">noexcept</span> { <a class="code hl_function" href="group___memory_functions.html#ga5e08d60da165a1ac99e892d9efa6626f">memory_copy</a>(info_, other.info_, INFO_SIZE); }</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#a9ae6ab2dc5699adfc63ec7571e87ec94">   97</a></span>    <a class="code hl_function" href="structneforce_1_1exception.html#a9ae6ab2dc5699adfc63ec7571e87ec94">exception</a>(<span class="keyword">const</span> <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp; other) <span class="keyword">noexcept</span>;</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
-<div class="foldopen" id="foldopen00102" data-start="{" data-end="}">
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#a159169892770b6020d5ab0bcbf6066e5">  102</a></span>    <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp; <a class="code hl_function" href="structneforce_1_1exception.html#a159169892770b6020d5ab0bcbf6066e5">operator=</a>(<span class="keyword">const</span> <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp; other) <span class="keyword">noexcept</span> {</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <span class="keywordflow">if</span> (_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#ga57a2cf85645286e20c82caae70cd13dc">addressof</a>(other) == <span class="keyword">this</span>) {</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>            <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        }</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <a class="code hl_function" href="group___memory_functions.html#ga5e08d60da165a1ac99e892d9efa6626f">memory_copy</a>(info_, other.info_, INFO_SIZE);</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#a159169892770b6020d5ab0bcbf6066e5">  102</a></span>    <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp; <a class="code hl_function" href="structneforce_1_1exception.html#a159169892770b6020d5ab0bcbf6066e5">operator=</a>(<span class="keyword">const</span> <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp; other) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#a295286b9d2ce7d9338815964b564e289">  107</a></span>    <a class="code hl_function" href="structneforce_1_1exception.html#a295286b9d2ce7d9338815964b564e289">exception</a>(<a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp;&amp; other) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#a9e4ddd8f9b01a26777cff21e282511a5">  112</a></span>    <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp; <a class="code hl_function" href="structneforce_1_1exception.html#a9e4ddd8f9b01a26777cff21e282511a5">operator=</a>(<a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp;&amp; other) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Error, enable_if_t&lt;is_base_of_v&lt;exception, Error&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
+<div class="foldopen" id="foldopen00122" data-start="{" data-end="}">
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#ae2992fe5862a76e5fae94c9290aca38e">  122</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="structneforce_1_1exception.html#ae2992fe5862a76e5fae94c9290aca38e">exception</a>(<span class="keyword">const</span> Error&amp; error) :</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>(error.<a class="code hl_function" href="structneforce_1_1exception.html#a4c6dcdeed9716bc2d4eed8d28a9a6d14">what</a>()) {</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        copy_trace_from(<span class="keyword">static_cast&lt;</span><span class="keyword">const </span><a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp;<span class="keyword">&gt;</span>(error));</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    }</div>
 </div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
-<div class="foldopen" id="foldopen00115" data-start="{" data-end="}">
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#a295286b9d2ce7d9338815964b564e289">  115</a></span>    <a class="code hl_function" href="structneforce_1_1exception.html#a295286b9d2ce7d9338815964b564e289">exception</a>(<a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp;&amp; other) <span class="keyword">noexcept</span> {</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <a class="code hl_function" href="group___memory_functions.html#ga5e08d60da165a1ac99e892d9efa6626f">memory_copy</a>(info_, other.info_, INFO_SIZE);</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        other.info_[0] = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    }</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#ad1fd1013c2e005defa9393e23287371d">  130</a></span>    <span class="keyword">virtual</span> <a class="code hl_function" href="structneforce_1_1exception.html#ad1fd1013c2e005defa9393e23287371d">~exception</a>();</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#a4c6dcdeed9716bc2d4eed8d28a9a6d14">  136</a></span>    NEFORCE_NODISCARD <span class="keyword">virtual</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_function" href="structneforce_1_1exception.html#a4c6dcdeed9716bc2d4eed8d28a9a6d14">what</a>() const noexcept { <span class="keywordflow">return</span> info_; }</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#a894b80a406db269fa18cde6422101197">  142</a></span>    NEFORCE_NODISCARD <span class="keyword">virtual</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_function" href="structneforce_1_1exception.html#a894b80a406db269fa18cde6422101197">type</a>() const noexcept { <span class="keywordflow">return</span> <span class="stringliteral">&quot;exception&quot;</span>; }</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#ae10e5ff34d88c32a79cd8fe7069d3598">  148</a></span>    NEFORCE_NODISCARD <span class="keyword">virtual</span> <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>* <a class="code hl_function" href="structneforce_1_1exception.html#ae10e5ff34d88c32a79cd8fe7069d3598">clone</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <span class="keyword">new</span> <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>(*<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#a8f1dff9df0b622c026b9bf3042027f62">  153</a></span>    <a class="code hl_define" href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">NEFORCE_NORETURN</a> <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1exception.html#a8f1dff9df0b622c026b9bf3042027f62">rethrow</a>()<span class="keyword"> const </span>{ <span class="keywordflow">throw</span> *<span class="keyword">this</span>; }</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#ad79c5ef6eac39f5871dff7972f720b5b">  159</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1exception.html#ad79c5ef6eac39f5871dff7972f720b5b">set_trace</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1stacktrace.html">stacktrace</a>&amp; <a class="code hl_function" href="structneforce_1_1exception.html#aa4f44907d7541de080b45c0721aca0a2">trace</a>);</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#aa4f44907d7541de080b45c0721aca0a2">  165</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1stacktrace.html">stacktrace</a>* <a class="code hl_function" href="structneforce_1_1exception.html#aa4f44907d7541de080b45c0721aca0a2">trace</a>() const noexcept { <span class="keywordflow">return</span> trace_; }</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#accd1509db3d1a656e018082c8a69b3fb">  170</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1exception.html#accd1509db3d1a656e018082c8a69b3fb">clear_trace</a>() noexcept;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>};</div>
 </div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span></div>
-<div class="foldopen" id="foldopen00123" data-start="{" data-end="}">
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#a9e4ddd8f9b01a26777cff21e282511a5">  123</a></span>    <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp; <a class="code hl_function" href="structneforce_1_1exception.html#a9e4ddd8f9b01a26777cff21e282511a5">operator=</a>(<a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>&amp;&amp; other) <span class="keyword">noexcept</span> {</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <span class="keywordflow">if</span> (_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#ga57a2cf85645286e20c82caae70cd13dc">addressof</a>(other) == <span class="keyword">this</span>) {</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>            <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        }</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <a class="code hl_function" href="group___memory_functions.html#ga5e08d60da165a1ac99e892d9efa6626f">memory_copy</a>(info_, other.info_, INFO_SIZE);</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        other.info_[0] = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    }</div>
-</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span></div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Error, enable_if_t&lt;is_base_of_v&lt;exception, Error&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
-<div class="foldopen" id="foldopen00143" data-start="{" data-end="}">
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#ae2992fe5862a76e5fae94c9290aca38e">  143</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="structneforce_1_1exception.html#ae2992fe5862a76e5fae94c9290aca38e">exception</a>(<span class="keyword">const</span> Error&amp; error) :</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>(error.<a class="code hl_function" href="structneforce_1_1exception.html#a4c6dcdeed9716bc2d4eed8d28a9a6d14">what</a>(), error.<a class="code hl_function" href="structneforce_1_1exception.html#a894b80a406db269fa18cde6422101197">type</a>(), error.code()) {}</div>
-</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span></div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#aaa0545c19e5f71dd3da3ef74e19c190e">  149</a></span>    <span class="keyword">virtual</span> <a class="code hl_function" href="structneforce_1_1exception.html#aaa0545c19e5f71dd3da3ef74e19c190e">~exception</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span></div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#a4c6dcdeed9716bc2d4eed8d28a9a6d14">  155</a></span>    NEFORCE_NODISCARD <span class="keyword">virtual</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_function" href="structneforce_1_1exception.html#a4c6dcdeed9716bc2d4eed8d28a9a6d14">what</a>() const noexcept { <span class="keywordflow">return</span> info_; }</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span></div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno"><a class="line" href="structneforce_1_1exception.html#a894b80a406db269fa18cde6422101197">  161</a></span>    NEFORCE_NODISCARD <span class="keyword">virtual</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_function" href="structneforce_1_1exception.html#a894b80a406db269fa18cde6422101197">type</a>() const noexcept { <span class="keywordflow">return</span> <span class="stringliteral">&quot;exception&quot;</span>; }</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>};</div>
-</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span></div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="structneforce_1_1memory__exception.html#a25860b523f855d2724822fae3a2afe21">  168</a></span><a class="code hl_define" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a>(memory_exception, <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>, <span class="stringliteral">&quot;Memory Operation Failed.&quot;</span>)</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span> </div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span></div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="structneforce_1_1allocate__exception.html#ad3c1d8d296b78a9d482f3fd923574586">  174</a></span><a class="code hl_define" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a>(allocate_exception, memory_exception, <span class="stringliteral">&quot;Memory Allocation Failed.&quot;</span>)</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span></div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="structneforce_1_1iterator__exception.html#a8a174dd0d330d632aab8708cec309d0e">  180</a></span>NEFORCE_ERROR_BUILD_FINAL_CLASS(iterator_exception, memory_exception, <span class="stringliteral">&quot;Iterator or Pointer Access Invalid.&quot;</span>)</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span></div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="structneforce_1_1typecast__exception.html#ac53629ea675e9e7ed9b1cbb196dc758d">  186</a></span><a class="code hl_define" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a>(typecast_exception, memory_exception, <span class="stringliteral">&quot;Type Cast Mismatch.&quot;</span>)</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span></div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno"><a class="line" href="structneforce_1_1value__exception.html#ad807907886f323a3ec2156959be81722">  192</a></span><a class="code hl_define" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a>(value_exception, <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>, <span class="stringliteral">&quot;Variable Operation Invalid.&quot;</span>)</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span></div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno"><a class="line" href="structneforce_1_1math__exception.html#acd3aa39bf86d680c23c6fc40e11d45ae">  198</a></span>NEFORCE_ERROR_BUILD_FINAL_CLASS(math_exception, value_exception, <span class="stringliteral">&quot;Math Calculation Invalid.&quot;</span>)</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span></div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno"><a class="line" href="structneforce_1_1thirdparty__exception.html#a3f4a3406fd59ea1df1217158ed4c7ef1">  204</a></span><a class="code hl_define" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a>(thirdparty_exception, <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>, <span class="stringliteral">&quot;ThirdParty Operation Invalid.&quot;</span>)</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span></div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="structneforce_1_1database__exception.html#a2d320f969ac8eeaa71ea4acac9b3cd28">  210</a></span><a class="code hl_define" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a>(database_exception, thirdparty_exception, <span class="stringliteral">&quot;Database Operation Failed.&quot;</span>)</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> <span class="comment">// Exceptions</span></div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span></div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno"><a class="line" href="group___exception_handling.html#ga5cc7001b98ddceb9b2dfa92adb683d21">  220</a></span><span class="keywordtype">int</span> NEFORCE_API <a class="code hl_function" href="group___exception_handling.html#ga5cc7001b98ddceb9b2dfa92adb683d21">uncaught_exceptions</a>() noexcept;</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span></div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno"><a class="line" href="group___exception_handling.html#gaac49cfce086124c4f4833fd5ecf06da9">  226</a></span>NEFORCE_NORETURN <span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___exception_handling.html#gaac49cfce086124c4f4833fd5ecf06da9">throw_with_stack</a>(const <a class="code hl_struct" href="structneforce_1_1exception.html">exception</a>&amp; err);</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span> </div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span><span class="preprocessor">#if (defined(NEFORCE_STATE_DEBUG) || !defined(NDEBUG)) &amp;&amp; 0 </span><span class="comment">// 0 switch</span></div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span><span class="preprocessor">#    define NEFORCE_THROW_EXCEPTION(err) throw_with_stack(err)</span></div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span><span class="preprocessor">#    define NEFORCE_THROW_EXCEPTION(err) throw err</span></div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span> </div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span><span class="preprocessor">#define NEFORCE_ASSERTION(COND) \</span></div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span><span class="preprocessor">    if (!(COND)) {              \</span></div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span><span class="preprocessor">        _NEFORCE terminate();   \</span></div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span><span class="preprocessor">    }</span></div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span> <span class="comment">// ExceptionHandling</span></div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span> </div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_CONFIG_EXCEPTION_HPP__</span></div>
-<div class="ttc" id="agroup___args_forward_functions_html_ga57a2cf85645286e20c82caae70cd13dc"><div class="ttname"><a href="group___args_forward_functions.html#ga57a2cf85645286e20c82caae70cd13dc">neforce::addressof</a></div><div class="ttdeci">constexpr T * addressof(T &amp;x) noexcept</div><div class="ttdoc">获取对象的地址</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03084">type_traits.hpp:3084</a></div></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="structneforce_1_1memory__exception.html#a5660de293cced713759c43984a8da8ee">  177</a></span><a class="code hl_define" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a>(memory_exception, <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>, <span class="stringliteral">&quot;Memory Operation Failed.&quot;</span>)</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="structneforce_1_1thread__exception.html#aeb1c27e1c1263c5cca40b66e673339cd">  183</a></span>NEFORCE_ERROR_BUILD_FINAL_CLASS(thread_exception, <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>, <span class="stringliteral">&quot;Thread Operation Failed.&quot;</span>)</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="structneforce_1_1allocate__exception.html#a897fa7a78adbade950e08530183940e9">  189</a></span><a class="code hl_define" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a>(allocate_exception, memory_exception, <span class="stringliteral">&quot;Memory Allocation Failed.&quot;</span>)</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="structneforce_1_1iterator__exception.html#a52e3143cd7b22c35f78c8a28fcd4cf17">  195</a></span>NEFORCE_ERROR_BUILD_FINAL_CLASS(iterator_exception, memory_exception, <span class="stringliteral">&quot;Iterator or Pointer Access Invalid.&quot;</span>)</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno"><a class="line" href="structneforce_1_1typecast__exception.html#ad3e4b41095cda27039451e16510c0120">  201</a></span><a class="code hl_define" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a>(typecast_exception, memory_exception, <span class="stringliteral">&quot;Type Cast Mismatch.&quot;</span>)</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span></div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno"><a class="line" href="structneforce_1_1value__exception.html#aa0e7f3e50014d8594dd9d2e2e32d992c">  207</a></span><a class="code hl_define" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a>(value_exception, <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>, <span class="stringliteral">&quot;Variable Operation Invalid.&quot;</span>)</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span></div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno"><a class="line" href="structneforce_1_1math__exception.html#a049cb5af2c8e98baa43f732ad93195a0">  213</a></span>NEFORCE_ERROR_BUILD_FINAL_CLASS(math_exception, value_exception, <span class="stringliteral">&quot;Math Calculation Invalid.&quot;</span>)</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno"><a class="line" href="structneforce_1_1thirdparty__exception.html#a966b8ae710dbebb80b369e81e4a7194c">  219</a></span><a class="code hl_define" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a>(thirdparty_exception, <a class="code hl_function" href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">exception</a>, <span class="stringliteral">&quot;ThirdParty Operation Invalid.&quot;</span>)</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span></div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno"><a class="line" href="structneforce_1_1database__exception.html#a1378b368ab758e9b3818509281c1c52f">  225</a></span><a class="code hl_define" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a>(database_exception, thirdparty_exception, <span class="stringliteral">&quot;Database Operation Failed.&quot;</span>)</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span> <span class="comment">// Exceptions</span></div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span></div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno"><a class="line" href="group___exception_handling.html#ga5cc7001b98ddceb9b2dfa92adb683d21">  235</a></span><a class="code hl_define" href="group___performance_hints.html#ga57f5b8bc73dede46895fd107b82475d3">NEFORCE_PURE_FUNCTION</a> <span class="keywordtype">int</span> NEFORCE_API <a class="code hl_function" href="group___exception_handling.html#ga5cc7001b98ddceb9b2dfa92adb683d21">uncaught_exceptions</a>() noexcept;</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span></div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno"><a class="line" href="group___exception_handling.html#ga421eb961ffc96eac4b7eafb22e4c9073">  242</a></span><span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___exception_handling.html#ga421eb961ffc96eac4b7eafb22e4c9073">report_with_stack</a>(const <a class="code hl_struct" href="structneforce_1_1exception.html">exception</a>&amp; err) noexcept;</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span></div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno"><a class="line" href="group___exception_handling.html#gaac49cfce086124c4f4833fd5ecf06da9">  248</a></span><a class="code hl_define" href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">NEFORCE_NORETURN</a> <span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___exception_handling.html#gaac49cfce086124c4f4833fd5ecf06da9">throw_with_stack</a>(const <a class="code hl_struct" href="structneforce_1_1exception.html">exception</a>&amp; err);</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span> </div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span><span class="preprocessor">#if (defined(NEFORCE_STATE_DEBUG) || !defined(NDEBUG)) &amp;&amp; 0 </span><span class="comment">// 0 switch</span></div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span><span class="preprocessor">#    define NEFORCE_THROW_EXCEPTION(err) throw_with_stack(err)</span></div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span><span class="preprocessor">#    define NEFORCE_THROW_EXCEPTION(err) throw err</span></div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span> </div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span><span class="preprocessor">#if (defined(NEFORCE_STATE_DEBUG) || !defined(NDEBUG))</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span><span class="preprocessor">#    define NEFORCE_REPORT_EXCEPTION(err) report_with_stack(err)</span></div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span><span class="preprocessor">#    define NEFORCE_REPORT_EXCEPTION(err) (static_cast&lt;void&gt;(0))</span></div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span> <span class="comment">// ExceptionHandling</span></div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span> </div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_CONFIG_EXCEPTION_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1stacktrace_html"><div class="ttname"><a href="classneforce_1_1stacktrace.html">neforce::stacktrace</a></div><div class="ttdoc">堆栈跟踪类</div><div class="ttdef"><b>定义</b> <a href="stacktrace_8hpp_source.html#l00029">stacktrace.hpp:29</a></div></div>
+<div class="ttc" id="agroup___exception_handling_html_ga421eb961ffc96eac4b7eafb22e4c9073"><div class="ttname"><a href="group___exception_handling.html#ga421eb961ffc96eac4b7eafb22e4c9073">neforce::report_with_stack</a></div><div class="ttdeci">void report_with_stack(const exception &amp;err) noexcept</div><div class="ttdoc">输出异常并打印堆栈信息</div></div>
 <div class="ttc" id="agroup___exception_handling_html_ga5cc7001b98ddceb9b2dfa92adb683d21"><div class="ttname"><a href="group___exception_handling.html#ga5cc7001b98ddceb9b2dfa92adb683d21">neforce::uncaught_exceptions</a></div><div class="ttdeci">int uncaught_exceptions() noexcept</div><div class="ttdoc">未捕获的异常数量</div></div>
 <div class="ttc" id="agroup___exception_handling_html_gaac49cfce086124c4f4833fd5ecf06da9"><div class="ttname"><a href="group___exception_handling.html#gaac49cfce086124c4f4833fd5ecf06da9">neforce::throw_with_stack</a></div><div class="ttdeci">void throw_with_stack(const exception &amp;err)</div><div class="ttdoc">抛出异常并打印堆栈信息</div></div>
-<div class="ttc" id="agroup___exception_handling_html_gae678474841c27ba5f9d8215c812fefae"><div class="ttname"><a href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a></div><div class="ttdeci">#define NEFORCE_ERROR_BUILD_DERIVED_CLASS(THIS, BASE, INFO)</div><div class="ttdoc">构建可派生的异常类宏</div><div class="ttdef"><b>定义</b> <a href="#l00044">exception.hpp:44</a></div></div>
-<div class="ttc" id="agroup___memory_functions_html_ga5e08d60da165a1ac99e892d9efa6626f"><div class="ttname"><a href="group___memory_functions.html#ga5e08d60da165a1ac99e892d9efa6626f">neforce::memory_copy</a></div><div class="ttdeci">constexpr void * memory_copy(void *__restrict dest, const void *__restrict src, size_t count) noexcept</div><div class="ttdoc">从源内存复制到目标内存</div><div class="ttdef"><b>定义</b> <a href="memory_2memory_8hpp_source.html#l00029">memory/memory.hpp:29</a></div></div>
-<div class="ttc" id="agroup___string_operations_html_gab1870ce94fc88b6a4c9ef4f177e8998d"><div class="ttname"><a href="group___string_operations.html#gab1870ce94fc88b6a4c9ef4f177e8998d">neforce::string_copy</a></div><div class="ttdeci">constexpr CharT * string_copy(CharT *__restrict dest, const CharT *__restrict src) noexcept</div><div class="ttdoc">复制字符串</div><div class="ttdef"><b>定义</b> <a href="memory_2memory_8hpp_source.html#l00392">memory/memory.hpp:392</a></div></div>
+<div class="ttc" id="agroup___exception_handling_html_gae678474841c27ba5f9d8215c812fefae"><div class="ttname"><a href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">NEFORCE_ERROR_BUILD_DERIVED_CLASS</a></div><div class="ttdeci">#define NEFORCE_ERROR_BUILD_DERIVED_CLASS(THIS, BASE, INFO)</div><div class="ttdoc">构建可派生的异常类宏</div><div class="ttdef"><b>定义</b> <a href="#l00047">exception.hpp:47</a></div></div>
+<div class="ttc" id="agroup___performance_hints_html_ga57f5b8bc73dede46895fd107b82475d3"><div class="ttname"><a href="group___performance_hints.html#ga57f5b8bc73dede46895fd107b82475d3">NEFORCE_PURE_FUNCTION</a></div><div class="ttdeci">#define NEFORCE_PURE_FUNCTION</div><div class="ttdoc">标记函数为纯函数（仅依赖参数）</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00855">c++config.hpp:855</a></div></div>
+<div class="ttc" id="agroup___performance_hints_html_gab99eaaeea0b03af7fb2b2eac5333eb61"><div class="ttname"><a href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">NEFORCE_NORETURN</a></div><div class="ttdeci">#define NEFORCE_NORETURN</div><div class="ttdoc">标记函数不会返回</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00840">c++config.hpp:840</a></div></div>
 <div class="ttc" id="amemory_2memory_8hpp_html"><div class="ttname"><a href="memory_2memory_8hpp.html">memory.hpp</a></div><div class="ttdoc">内存操作函数</div></div>
-<div class="ttc" id="astructneforce_1_1exception_html"><div class="ttname"><a href="structneforce_1_1exception.html">neforce::exception</a></div><div class="ttdoc">异常基类</div><div class="ttdef"><b>定义</b> <a href="#l00077">exception.hpp:77</a></div></div>
-<div class="ttc" id="astructneforce_1_1exception_html_a159169892770b6020d5ab0bcbf6066e5"><div class="ttname"><a href="structneforce_1_1exception.html#a159169892770b6020d5ab0bcbf6066e5">neforce::exception::operator=</a></div><div class="ttdeci">exception &amp; operator=(const exception &amp;other) noexcept</div><div class="ttdoc">复制赋值运算符</div><div class="ttdef"><b>定义</b> <a href="#l00102">exception.hpp:102</a></div></div>
-<div class="ttc" id="astructneforce_1_1exception_html_a295286b9d2ce7d9338815964b564e289"><div class="ttname"><a href="structneforce_1_1exception.html#a295286b9d2ce7d9338815964b564e289">neforce::exception::exception</a></div><div class="ttdeci">exception(exception &amp;&amp;other) noexcept</div><div class="ttdoc">移动构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00115">exception.hpp:115</a></div></div>
-<div class="ttc" id="astructneforce_1_1exception_html_a4c6dcdeed9716bc2d4eed8d28a9a6d14"><div class="ttname"><a href="structneforce_1_1exception.html#a4c6dcdeed9716bc2d4eed8d28a9a6d14">neforce::exception::what</a></div><div class="ttdeci">virtual const char * what() const noexcept</div><div class="ttdoc">获取错误信息</div><div class="ttdef"><b>定义</b> <a href="#l00155">exception.hpp:155</a></div></div>
-<div class="ttc" id="astructneforce_1_1exception_html_a894b80a406db269fa18cde6422101197"><div class="ttname"><a href="structneforce_1_1exception.html#a894b80a406db269fa18cde6422101197">neforce::exception::type</a></div><div class="ttdeci">virtual const char * type() const noexcept</div><div class="ttdoc">获取异常类型</div><div class="ttdef"><b>定义</b> <a href="#l00161">exception.hpp:161</a></div></div>
-<div class="ttc" id="astructneforce_1_1exception_html_a9ae6ab2dc5699adfc63ec7571e87ec94"><div class="ttname"><a href="structneforce_1_1exception.html#a9ae6ab2dc5699adfc63ec7571e87ec94">neforce::exception::exception</a></div><div class="ttdeci">exception(const exception &amp;other) noexcept</div><div class="ttdoc">复制构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00097">exception.hpp:97</a></div></div>
-<div class="ttc" id="astructneforce_1_1exception_html_a9e4ddd8f9b01a26777cff21e282511a5"><div class="ttname"><a href="structneforce_1_1exception.html#a9e4ddd8f9b01a26777cff21e282511a5">neforce::exception::operator=</a></div><div class="ttdeci">exception &amp; operator=(exception &amp;&amp;other) noexcept</div><div class="ttdoc">移动赋值运算符</div><div class="ttdef"><b>定义</b> <a href="#l00123">exception.hpp:123</a></div></div>
-<div class="ttc" id="astructneforce_1_1exception_html_aaa0545c19e5f71dd3da3ef74e19c190e"><div class="ttname"><a href="structneforce_1_1exception.html#aaa0545c19e5f71dd3da3ef74e19c190e">neforce::exception::~exception</a></div><div class="ttdeci">virtual ~exception()=default</div><div class="ttdoc">虚析构函数</div></div>
-<div class="ttc" id="astructneforce_1_1exception_html_ae2992fe5862a76e5fae94c9290aca38e"><div class="ttname"><a href="structneforce_1_1exception.html#ae2992fe5862a76e5fae94c9290aca38e">neforce::exception::exception</a></div><div class="ttdeci">exception(const Error &amp;error)</div><div class="ttdoc">模板构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00143">exception.hpp:143</a></div></div>
-<div class="ttc" id="astructneforce_1_1exception_html_ae64bcc0873cb85a3b913e43b523ac45c"><div class="ttname"><a href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">neforce::exception::exception</a></div><div class="ttdeci">exception(const char *info=&quot;&quot;)</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00088">exception.hpp:88</a></div></div>
+<div class="ttc" id="astructneforce_1_1exception_html"><div class="ttname"><a href="structneforce_1_1exception.html">neforce::exception</a></div><div class="ttdoc">异常基类</div><div class="ttdef"><b>定义</b> <a href="#l00078">exception.hpp:78</a></div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_a159169892770b6020d5ab0bcbf6066e5"><div class="ttname"><a href="structneforce_1_1exception.html#a159169892770b6020d5ab0bcbf6066e5">neforce::exception::operator=</a></div><div class="ttdeci">exception &amp; operator=(const exception &amp;other) noexcept</div><div class="ttdoc">复制赋值运算符</div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_a295286b9d2ce7d9338815964b564e289"><div class="ttname"><a href="structneforce_1_1exception.html#a295286b9d2ce7d9338815964b564e289">neforce::exception::exception</a></div><div class="ttdeci">exception(exception &amp;&amp;other) noexcept</div><div class="ttdoc">移动构造函数</div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_a4c6dcdeed9716bc2d4eed8d28a9a6d14"><div class="ttname"><a href="structneforce_1_1exception.html#a4c6dcdeed9716bc2d4eed8d28a9a6d14">neforce::exception::what</a></div><div class="ttdeci">virtual const char * what() const noexcept</div><div class="ttdoc">获取错误信息</div><div class="ttdef"><b>定义</b> <a href="#l00136">exception.hpp:136</a></div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_a894b80a406db269fa18cde6422101197"><div class="ttname"><a href="structneforce_1_1exception.html#a894b80a406db269fa18cde6422101197">neforce::exception::type</a></div><div class="ttdeci">virtual const char * type() const noexcept</div><div class="ttdoc">获取异常类型</div><div class="ttdef"><b>定义</b> <a href="#l00142">exception.hpp:142</a></div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_a8f1dff9df0b622c026b9bf3042027f62"><div class="ttname"><a href="structneforce_1_1exception.html#a8f1dff9df0b622c026b9bf3042027f62">neforce::exception::rethrow</a></div><div class="ttdeci">virtual void rethrow() const</div><div class="ttdoc">按当前动态类型重新抛出异常</div><div class="ttdef"><b>定义</b> <a href="#l00153">exception.hpp:153</a></div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_a9ae6ab2dc5699adfc63ec7571e87ec94"><div class="ttname"><a href="structneforce_1_1exception.html#a9ae6ab2dc5699adfc63ec7571e87ec94">neforce::exception::exception</a></div><div class="ttdeci">exception(const exception &amp;other) noexcept</div><div class="ttdoc">复制构造函数</div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_a9e4ddd8f9b01a26777cff21e282511a5"><div class="ttname"><a href="structneforce_1_1exception.html#a9e4ddd8f9b01a26777cff21e282511a5">neforce::exception::operator=</a></div><div class="ttdeci">exception &amp; operator=(exception &amp;&amp;other) noexcept</div><div class="ttdoc">移动赋值运算符</div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_aa4f44907d7541de080b45c0721aca0a2"><div class="ttname"><a href="structneforce_1_1exception.html#aa4f44907d7541de080b45c0721aca0a2">neforce::exception::trace</a></div><div class="ttdeci">const stacktrace * trace() const noexcept</div><div class="ttdoc">获取已保存的抛出点堆栈</div><div class="ttdef"><b>定义</b> <a href="#l00165">exception.hpp:165</a></div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_accd1509db3d1a656e018082c8a69b3fb"><div class="ttname"><a href="structneforce_1_1exception.html#accd1509db3d1a656e018082c8a69b3fb">neforce::exception::clear_trace</a></div><div class="ttdeci">void clear_trace() noexcept</div><div class="ttdoc">清除已保存的抛出点堆栈</div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_ad1fd1013c2e005defa9393e23287371d"><div class="ttname"><a href="structneforce_1_1exception.html#ad1fd1013c2e005defa9393e23287371d">neforce::exception::~exception</a></div><div class="ttdeci">virtual ~exception()</div><div class="ttdoc">虚析构函数</div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_ad79c5ef6eac39f5871dff7972f720b5b"><div class="ttname"><a href="structneforce_1_1exception.html#ad79c5ef6eac39f5871dff7972f720b5b">neforce::exception::set_trace</a></div><div class="ttdeci">void set_trace(const stacktrace &amp;trace)</div><div class="ttdoc">设置可选的抛出点堆栈</div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_ae10e5ff34d88c32a79cd8fe7069d3598"><div class="ttname"><a href="structneforce_1_1exception.html#ae10e5ff34d88c32a79cd8fe7069d3598">neforce::exception::clone</a></div><div class="ttdeci">virtual exception * clone() const</div><div class="ttdoc">克隆当前动态类型的异常</div><div class="ttdef"><b>定义</b> <a href="#l00148">exception.hpp:148</a></div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_ae2992fe5862a76e5fae94c9290aca38e"><div class="ttname"><a href="structneforce_1_1exception.html#ae2992fe5862a76e5fae94c9290aca38e">neforce::exception::exception</a></div><div class="ttdeci">exception(const Error &amp;error)</div><div class="ttdoc">模板构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00122">exception.hpp:122</a></div></div>
+<div class="ttc" id="astructneforce_1_1exception_html_ae64bcc0873cb85a3b913e43b523ac45c"><div class="ttname"><a href="structneforce_1_1exception.html#ae64bcc0873cb85a3b913e43b523ac45c">neforce::exception::exception</a></div><div class="ttdeci">exception(const char *info=&quot;&quot;)</div><div class="ttdoc">构造函数</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -258,7 +272,7 @@ $(function(){initNavTree('exception_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>exception</b></li><li class="navelem"><a href="exception_8hpp.html">exception.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

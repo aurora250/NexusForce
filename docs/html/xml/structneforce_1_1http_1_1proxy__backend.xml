@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1http_1_1proxy__backend" kind="struct" language="C++" prot="public">
     <compoundname>neforce::http::proxy_backend</compoundname>
     <includes refid="reverse__proxy_8hpp" local="no">reverse_proxy.hpp</includes>
@@ -11,12 +11,13 @@
         <name>host</name>
         <qualifiedname>neforce::http::proxy_backend::host</qualifiedname>
         <briefdescription>
+<para>后端主机名或 IP 字面量 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="26" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="26" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="63" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="63" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__backend_1a14a5655b2efd8cb1c177f15e05d6be05" prot="public" static="no" mutable="no">
         <type><ref refid="structneforce_1_1ports" kindref="compound">ports</ref></type>
@@ -25,12 +26,13 @@
         <name>port</name>
         <qualifiedname>neforce::http::proxy_backend::port</qualifiedname>
         <briefdescription>
+<para>后端端口 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="27" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="27" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="64" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="64" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__backend_1a9a63fd4003f6fe7ba708e88da4f1e55c" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -38,7 +40,6 @@
         <argsstring></argsstring>
         <name>scheme</name>
         <qualifiedname>neforce::http::proxy_backend::scheme</qualifiedname>
-        <initializer>{&quot;http&quot;}</initializer>
         <briefdescription>
 <para>&quot;http&quot; 或 &quot;https&quot; </para>
         </briefdescription>
@@ -46,23 +47,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="28" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="28" bodyend="28"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="65" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="65" bodyend="65"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__backend_1a0e819b54f05243cf75e85e629f893ea0" prot="public" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::http::proxy_backend::weight</definition>
         <argsstring></argsstring>
         <name>weight</name>
         <qualifiedname>neforce::http::proxy_backend::weight</qualifiedname>
-        <initializer>{1}</initializer>
         <briefdescription>
-<para>权重（用于加权负载均衡） </para>
+<para>权重 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="29" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="29" bodyend="29"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="66" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="66" bodyend="66"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__backend_1aff542f53e49f3b8bbc17763472e94be8" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -70,7 +70,6 @@
         <argsstring></argsstring>
         <name>enabled</name>
         <qualifiedname>neforce::http::proxy_backend::enabled</qualifiedname>
-        <initializer>{true}</initializer>
         <briefdescription>
 <para>是否启用 </para>
         </briefdescription>
@@ -78,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="30" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="30" bodyend="30"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="67" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="67" bodyend="67"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -98,7 +97,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="32" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="32" bodyend="34"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="69" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="69" bodyend="71"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -157,7 +156,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="25" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="25" bodyend="35"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="62" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="62" bodyend="72"/>
     <listofallmembers>
       <member refid="structneforce_1_1http_1_1proxy__backend_1aff542f53e49f3b8bbc17763472e94be8" prot="public" virt="non-virtual"><scope>neforce::http::proxy_backend</scope><name>enabled</name></member>
       <member refid="structneforce_1_1http_1_1proxy__backend_1a85738a3ee0ac13a06d5b95c7b67305d5" prot="public" virt="non-virtual"><scope>neforce::http::proxy_backend</scope><name>host</name></member>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1shared__lock" kind="class" language="C++" prot="public">
     <compoundname>neforce::shared_lock</compoundname>
     <includes refid="shared__mutex_8hpp" local="no">shared_mutex.hpp</includes>
@@ -22,7 +22,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="140" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="140" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="140" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="140" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -32,7 +32,6 @@
         <argsstring></argsstring>
         <name>mutex_</name>
         <qualifiedname>neforce::shared_lock::mutex_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>指向共享互斥锁的指针 </para>
         </briefdescription>
@@ -40,7 +39,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="143" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="143" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="143" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="143" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1shared__lock_1aa07384ee9790d93404ac4825ea81a77a" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -48,7 +47,6 @@
         <argsstring></argsstring>
         <name>owns_lock_</name>
         <qualifiedname>neforce::shared_lock::owns_lock_</qualifiedname>
-        <initializer>= false</initializer>
         <briefdescription>
 <para>是否拥有共享锁的所有权 </para>
         </briefdescription>
@@ -56,14 +54,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="144" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="144" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="144" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="144" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::shared_lock&lt; SharedMutex &gt;::shared_lock</definition>
-        <argsstring>()=default</argsstring>
+        <argsstring>() noexcept=default</argsstring>
         <name>shared_lock</name>
         <qualifiedname>neforce::shared_lock::shared_lock</qualifiedname>
         <briefdescription>
@@ -74,14 +72,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="152" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="152" column="5"/>
         <referencedby refid="classneforce_1_1shared__lock_1a070a8e5c8922743c2fc666dbabacd99f" compoundref="shared__mutex_8hpp" startline="210" endline="222">neforce::shared_lock&lt; SharedMutex &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1shared__lock_1aadf3597182efdc41a4eb2b6b4ae40254" compoundref="shared__mutex_8hpp" startline="160" endline="164">neforce::shared_lock&lt; SharedMutex &gt;::shared_lock</referencedby>
         <referencedby refid="classneforce_1_1shared__lock_1ab66e15006905d62af4246a8d926272eb" compoundref="shared__mutex_8hpp" startline="196" endline="201">neforce::shared_lock&lt; SharedMutex &gt;::shared_lock</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1shared__lock_1a68ee36dd7a8a24114e87233221203d10" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1shared__lock_1aadf3597182efdc41a4eb2b6b4ae40254" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::shared_lock&lt; SharedMutex &gt;::shared_lock</definition>
-        <argsstring>(mutex_type &amp;m)</argsstring>
+        <argsstring>(mutex_type &amp;m) noexcept</argsstring>
         <name>shared_lock</name>
         <qualifiedname>neforce::shared_lock::shared_lock</qualifiedname>
         <param>
@@ -105,7 +104,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="160" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="160" bodyend="164"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="160" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="160" bodyend="164"/>
+        <references refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f">neforce::shared_lock&lt; SharedMutex &gt;::shared_lock</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1shared__lock_1a17c691a965c804d1efb5192d4193720e" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -146,7 +146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="173" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="173" bodyend="174"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="173" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="173" bodyend="174"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1shared__lock_1af6e674245c1e8ddd4301ac23c9c0dba5" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -187,7 +187,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="183" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="183" bodyend="185"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="183" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="183" bodyend="185"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1shared__lock_1a113b4626b00ae260e4cb841024f1297c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -204,16 +204,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="187" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="187" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1shared__lock_1aea343d59a7e9611ee6b9f95d376633f1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e" kindref="member">shared_lock</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" kindref="member">shared_lock</ref> &amp;</type>
         <definition>shared_lock &amp; neforce::shared_lock&lt; SharedMutex &gt;::operator=</definition>
         <argsstring>(const shared_lock &amp;)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::shared_lock::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e" kindref="member">shared_lock</ref> &amp;</type>
+          <type>const <ref refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" kindref="member">shared_lock</ref> &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -221,7 +221,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="188" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="188" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1shared__lock_1ab66e15006905d62af4246a8d926272eb" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -250,17 +250,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="196" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="196" bodyend="201"/>
-        <references refid="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e">neforce::shared_lock&lt; SharedMutex &gt;::shared_lock</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="196" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="196" bodyend="201"/>
+        <references refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f">neforce::shared_lock&lt; SharedMutex &gt;::shared_lock</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1shared__lock_1a070a8e5c8922743c2fc666dbabacd99f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e" kindref="member">shared_lock</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" kindref="member">shared_lock</ref> &amp;</type>
         <definition>shared_lock &amp; neforce::shared_lock&lt; SharedMutex &gt;::operator=</definition>
         <argsstring>(shared_lock &amp;&amp;other) noexcept</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::shared_lock::operator=</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e" kindref="member">shared_lock</ref> &amp;&amp;</type>
+          <type><ref refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" kindref="member">shared_lock</ref> &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -282,9 +282,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="210" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="210" bodyend="222"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="210" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="210" bodyend="222"/>
         <references refid="group___args_forward_functions_1ga57a2cf85645286e20c82caae70cd13dc" compoundref="type__traits_8hpp" startline="3084" endline="3086">neforce::addressof</references>
-        <references refid="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e">neforce::shared_lock&lt; SharedMutex &gt;::shared_lock</references>
+        <references refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f">neforce::shared_lock&lt; SharedMutex &gt;::shared_lock</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1shared__lock_1afadac54eb89bf604bc9f98f70ec9dbdd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -300,7 +300,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="229" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="229" bodyend="233"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="229" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="229" bodyend="233"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1shared__lock_1a25309cdf7006fa91eb8d8f6b8c7771d0" prot="public" static="no" nodiscard="yes" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -318,7 +318,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="239" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="239" bodyend="239"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="239" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="239" bodyend="239"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1shared__lock_1ae3c421bfa427c25922d505aac58df7dd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -336,7 +336,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="245" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="245" bodyend="245"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="245" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="245" bodyend="245"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1shared__lock_1adb775bace444e793b42498f8f7ea622c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1shared__lock_1a94b2f0f31d246dbc3be3234900a711d7" kindref="member">mutex_type</ref> *</type>
@@ -354,12 +354,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="251" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="251" bodyend="251"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="251" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="251" bodyend="251"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1shared__lock_1ae014cb0d199ce72c02d3194cade74fad" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1shared__lock_1a0956e835078ed7c5e2affaf6b6d9e0a2" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::shared_lock&lt; SharedMutex &gt;::lock</definition>
-        <argsstring>()</argsstring>
+        <argsstring>() noexcept</argsstring>
         <name>lock</name>
         <qualifiedname>neforce::shared_lock::lock</qualifiedname>
         <briefdescription>
@@ -370,12 +370,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="258" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="258" bodyend="267"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="258" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="258" bodyend="267"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1shared__lock_1a90ce4308e79c84c0545e895a044d0f2a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1shared__lock_1a5ff14f53e8f7a4fed9582ea6db06df92" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::shared_lock&lt; SharedMutex &gt;::unlock</definition>
-        <argsstring>()</argsstring>
+        <argsstring>() noexcept</argsstring>
         <name>unlock</name>
         <qualifiedname>neforce::shared_lock::unlock</qualifiedname>
         <briefdescription>
@@ -386,7 +386,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="274" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="274" bodyend="283"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="274" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="274" bodyend="283"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1shared__lock_1a8441c4e0aac7d35ca4c82b7893762fca" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -404,7 +404,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="291" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="291" bodyend="300"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="291" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="291" bodyend="300"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1shared__lock_1a77536d6c55c461c106b8de570e2f7613" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1shared__lock_1a94b2f0f31d246dbc3be3234900a711d7" kindref="member">mutex_type</ref> *</type>
@@ -422,7 +422,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="308" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="308" bodyend="313"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="308" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="308" bodyend="313"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -440,9 +440,9 @@
 </parameterlist>
 RAII共享锁管理器，专门用于管理共享互斥锁的读锁。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" line="135" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp" bodystart="135" bodyend="314"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" line="135" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp" bodystart="135" bodyend="314"/>
     <listofallmembers>
-      <member refid="classneforce_1_1shared__lock_1ae014cb0d199ce72c02d3194cade74fad" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>lock</name></member>
+      <member refid="classneforce_1_1shared__lock_1a0956e835078ed7c5e2affaf6b6d9e0a2" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>lock</name></member>
       <member refid="classneforce_1_1shared__lock_1adb775bace444e793b42498f8f7ea622c" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>mutex</name></member>
       <member refid="classneforce_1_1shared__lock_1a9c7116d301f2097ccdd215762395ffea" prot="private" virt="non-virtual"><scope>neforce::shared_lock</scope><name>mutex_</name></member>
       <member refid="classneforce_1_1shared__lock_1a94b2f0f31d246dbc3be3234900a711d7" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>mutex_type</name></member>
@@ -452,14 +452,14 @@ RAII共享锁管理器，专门用于管理共享互斥锁的读锁。 </para>
       <member refid="classneforce_1_1shared__lock_1ae3c421bfa427c25922d505aac58df7dd" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>owns_lock</name></member>
       <member refid="classneforce_1_1shared__lock_1aa07384ee9790d93404ac4825ea81a77a" prot="private" virt="non-virtual"><scope>neforce::shared_lock</scope><name>owns_lock_</name></member>
       <member refid="classneforce_1_1shared__lock_1a77536d6c55c461c106b8de570e2f7613" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>release</name></member>
-      <member refid="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>shared_lock</name></member>
-      <member refid="classneforce_1_1shared__lock_1a68ee36dd7a8a24114e87233221203d10" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>shared_lock</name></member>
+      <member refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>shared_lock</name></member>
+      <member refid="classneforce_1_1shared__lock_1aadf3597182efdc41a4eb2b6b4ae40254" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>shared_lock</name></member>
       <member refid="classneforce_1_1shared__lock_1a17c691a965c804d1efb5192d4193720e" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>shared_lock</name></member>
       <member refid="classneforce_1_1shared__lock_1af6e674245c1e8ddd4301ac23c9c0dba5" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>shared_lock</name></member>
       <member refid="classneforce_1_1shared__lock_1a113b4626b00ae260e4cb841024f1297c" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>shared_lock</name></member>
       <member refid="classneforce_1_1shared__lock_1ab66e15006905d62af4246a8d926272eb" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>shared_lock</name></member>
       <member refid="classneforce_1_1shared__lock_1a8441c4e0aac7d35ca4c82b7893762fca" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>try_lock</name></member>
-      <member refid="classneforce_1_1shared__lock_1a90ce4308e79c84c0545e895a044d0f2a" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>unlock</name></member>
+      <member refid="classneforce_1_1shared__lock_1a5ff14f53e8f7a4fed9582ea6db06df92" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>unlock</name></member>
       <member refid="classneforce_1_1shared__lock_1afadac54eb89bf604bc9f98f70ec9dbdd" prot="public" virt="non-virtual"><scope>neforce::shared_lock</scope><name>~shared_lock</name></member>
     </listofallmembers>
   </compounddef>

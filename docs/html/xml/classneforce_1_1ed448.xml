@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1ed448" kind="class" language="C++" prot="public">
+    <compoundname>neforce::ed448</compoundname>
+    <includes refid="ed448_8hpp" local="no">ed448.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <member refid="group___crypto_1ga11d40f299d5db652f60f70dcc5c5af73" kind="function"><name>generate_private</name></member>
+      <member refid="group___crypto_1ga6e204348405c21934b93a44e69c87c1e" kind="function"><name>public_from_private</name></member>
+      <member refid="group___crypto_1gaafa1633be7e3f02c2020e1bef8715aa9" kind="function"><name>sign</name></member>
+      <member refid="group___crypto_1ga315d4ac4dba1fa1d5829a5502e33b812" kind="function"><name>verify</name></member>
+    </sectiondef>
+    <briefdescription>
+<para>RFC 8032 Ed448 签名 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Ed448 是 EdDSA 在 edwards448 曲线上的实例，安全强度约 224 位， 使用 <ref refid="structneforce_1_1_s_h_a_k_e256" kindref="compound">SHAKE256</ref> 作为哈希函数，签名长度 114 字节。</para>
+<sect1 id="group___a_e_s128_1standards">
+<title>遵循的国际标准</title><para><itemizedlist>
+<listitem><para>**IETF RFC 8032**：Edwards-Curve Digital Signature Algorithm (EdDSA) <ulink url="https://www.rfc-editor.org/rfc/rfc8032.html">https://www.rfc-editor.org/rfc/rfc8032.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 7748**：Elliptic Curves for Security（edwards448 参数） <ulink url="https://www.rfc-editor.org/rfc/rfc7748.html">https://www.rfc-editor.org/rfc/rfc7748.html</ulink></para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="classneforce_1_1ed448_1parameters">
+<title>曲线参数</title><para><table rows="6" cols="2"><row>
+<entry thead="yes"><para>参数  </para>
+</entry><entry thead="yes"><para>取值  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>p  </para>
+</entry><entry thead="no"><para>2^448 - 2^224 - 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>d  </para>
+</entry><entry thead="no"><para>-39081 mod p  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>a  </para>
+</entry><entry thead="no"><para>1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>L  </para>
+</entry><entry thead="no"><para>2^446 - 13818066809895115352007386748515426880336692474882178609894547503885  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>编码  </para>
+</entry><entry thead="no"><para>57 字节小端，低 448 位为 y，bit 455 为 x 符号位  </para>
+</entry></row>
+</table>
+| 哈希 | <ref refid="structneforce_1_1_s_h_a_k_e256" kindref="compound">SHAKE256</ref>(dom4 || ... , 114) | </para>
+</sect1>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ed448.hpp" line="59" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/ed448.hpp" bodystart="59" bodyend="91"/>
+    <listofallmembers>
+      <member refid="group___crypto_1ga11d40f299d5db652f60f70dcc5c5af73" prot="public" virt="non-virtual"><scope>neforce::ed448</scope><name>generate_private</name></member>
+      <member refid="group___crypto_1ga6e204348405c21934b93a44e69c87c1e" prot="public" virt="non-virtual"><scope>neforce::ed448</scope><name>public_from_private</name></member>
+      <member refid="group___crypto_1gaafa1633be7e3f02c2020e1bef8715aa9" prot="public" virt="non-virtual"><scope>neforce::ed448</scope><name>sign</name></member>
+      <member refid="group___crypto_1ga315d4ac4dba1fa1d5829a5502e33b812" prot="public" virt="non-virtual"><scope>neforce::ed448</scope><name>verify</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: futex.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('futex_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('futex_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -112,28 +133,28 @@ futex.hpp 的引用(Include)关系图:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
 <tr class="memitem:ga46c7c798c7a2372b1fc794f41e040bcc" id="r_ga46c7c798c7a2372b1fc794f41e040bcc"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___futex.html#ga46c7c798c7a2372b1fc794f41e040bcc">neforce::futex_wait_flags</a> : platform_wait_t { <br />
-&#160;&#160;<a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca1a2fe3bfe4c2f8ec2f7118ceff8dab75">futex_wait_flags::private_flag</a> = 0x80
-, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca49256b9819abacbb8e6e031a03abe81b">futex_wait_flags::wait</a> = 0
-, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca37b90b7e32ba137d26fd61f2ebaa8cae">futex_wait_flags::wake</a> = 1
-, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccaba62e015262aac8b508140444f3ac63a">futex_wait_flags::requeue</a> = 3
+&#160;&#160;<a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca1a2fe3bfe4c2f8ec2f7118ceff8dab75">futex_wait_flags::private_flag</a>
+, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca49256b9819abacbb8e6e031a03abe81b">futex_wait_flags::wait</a>
+, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca37b90b7e32ba137d26fd61f2ebaa8cae">futex_wait_flags::wake</a>
+, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccaba62e015262aac8b508140444f3ac63a">futex_wait_flags::requeue</a>
 , <br />
-&#160;&#160;<a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccaac34d3706b83e5a5b876777ae191ed05">futex_wait_flags::cmp_requeue</a> = 4
-, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca0f74829cda07f2751c17564ecfb39a41">futex_wait_flags::wake_op</a> = 5
-, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca7f5377fce9aa415d46efbd06ceca0e07">futex_wait_flags::lock_pi</a> = 6
-, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccaaa891c420b8323aa9003519e265d1533">futex_wait_flags::unlock_pi</a> = 7
+&#160;&#160;<a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccaac34d3706b83e5a5b876777ae191ed05">futex_wait_flags::cmp_requeue</a>
+, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca0f74829cda07f2751c17564ecfb39a41">futex_wait_flags::wake_op</a>
+, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca7f5377fce9aa415d46efbd06ceca0e07">futex_wait_flags::lock_pi</a>
+, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccaaa891c420b8323aa9003519e265d1533">futex_wait_flags::unlock_pi</a>
 , <br />
-&#160;&#160;<a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccafcf2a7517345ac467b45eda1c297f736">futex_wait_flags::trylock_pi</a> = 8
-, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccad28ae7946917a61756d30abcdd4dcc6d">futex_wait_flags::wait_bitset</a> = 9
-, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccac43179e11291c51aed29d76c682c5ddc">futex_wait_flags::wake_bitset</a> = 10
-, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca9cdb886c12fde5237565800cedbf0cc1">futex_wait_flags::wait_requeue_pi</a> = 11
+&#160;&#160;<a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccafcf2a7517345ac467b45eda1c297f736">futex_wait_flags::trylock_pi</a>
+, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccad28ae7946917a61756d30abcdd4dcc6d">futex_wait_flags::wait_bitset</a>
+, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccac43179e11291c51aed29d76c682c5ddc">futex_wait_flags::wake_bitset</a>
+, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca9cdb886c12fde5237565800cedbf0cc1">futex_wait_flags::wait_requeue_pi</a>
 , <br />
-&#160;&#160;<a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccaf9cbd5a03c57406d4e6bb2527b816240">futex_wait_flags::cmp_requeue_pi</a> = 12
-, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccafac08f1435194cbda68ea4cd29f5cfef">futex_wait_flags::wait_private</a> = wait | private_flag
-, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccaafd70d970ca714dc5ad2ebab8f059c95">futex_wait_flags::wake_private</a> = wake | private_flag
-, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca6b5efe44031b6db509c1e76da2f7c945">futex_wait_flags::wait_bitset_private</a> = wait_bitset | private_flag
+&#160;&#160;<a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccaf9cbd5a03c57406d4e6bb2527b816240">futex_wait_flags::cmp_requeue_pi</a>
+, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccafac08f1435194cbda68ea4cd29f5cfef">futex_wait_flags::wait_private</a>
+, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bccaafd70d970ca714dc5ad2ebab8f059c95">futex_wait_flags::wake_private</a>
+, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca6b5efe44031b6db509c1e76da2f7c945">futex_wait_flags::wait_bitset_private</a>
 , <br />
-&#160;&#160;<a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca4744eac77e3eaa5a8c7d4d9cd30f2c49">futex_wait_flags::wake_bitset_private</a> = wake_bitset | private_flag
-, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca28fb4c528a4d49af012e73bc2807c4a8">futex_wait_flags::bitset_match_any</a> = -1
+&#160;&#160;<a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca4744eac77e3eaa5a8c7d4d9cd30f2c49">futex_wait_flags::wake_bitset_private</a>
+, <a class="el" href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca28fb4c528a4d49af012e73bc2807c4a8">futex_wait_flags::bitset_match_any</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ga46c7c798c7a2372b1fc794f41e040bcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">FUTEX操作标志枚举  <a href="group___futex.html#ga46c7c798c7a2372b1fc794f41e040bcc">更多...</a><br /></td></tr>
@@ -142,14 +163,22 @@ futex.hpp 的引用(Include)关系图:</div>
 函数</h2></td></tr>
 <tr class="memitem:gac3becd0474f931575fafc2ebca61adc6" id="r_gac3becd0474f931575fafc2ebca61adc6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___futex.html#gac3becd0474f931575fafc2ebca61adc6">neforce::futex_wait</a> (void *addr, <a class="el" href="group___futex.html#ga6f85f98f5266663425a7c56be8ecda52">platform_wait_t</a> value) noexcept</td></tr>
 <tr class="memdesc:gac3becd0474f931575fafc2ebca61adc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">无限期等待FUTEX  <br /></td></tr>
-<tr class="memitem:gad27c58b6aac59713973f8bbeb153b196" id="r_gad27c58b6aac59713973f8bbeb153b196"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group___futex.html#gad27c58b6aac59713973f8bbeb153b196">neforce::futex_wait_until</a> (void *addr, <a class="el" href="group___futex.html#ga6f85f98f5266663425a7c56be8ecda52">platform_wait_t</a> value, bool has_timeout, <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> sec, <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> ns, bool is_monotonic=false)</td></tr>
+<tr class="memitem:gad27c58b6aac59713973f8bbeb153b196" id="r_gad27c58b6aac59713973f8bbeb153b196"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group___futex.html#gad27c58b6aac59713973f8bbeb153b196">neforce::futex_wait_until</a> (void *addr, <a class="el" href="group___futex.html#ga6f85f98f5266663425a7c56be8ecda52">platform_wait_t</a> value, bool has_timeout, <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> sec, <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> ns, bool is_monotonic=false)</td></tr>
 <tr class="memdesc:gad27c58b6aac59713973f8bbeb153b196"><td class="mdescLeft">&#160;</td><td class="mdescRight">等待FUTEX直到指定时间点或条件满足  <br /></td></tr>
 <tr class="memitem:ga47d00f8c3f69b3d4df4922a9f602aaaa" id="r_ga47d00f8c3f69b3d4df4922a9f602aaaa"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___futex.html#ga47d00f8c3f69b3d4df4922a9f602aaaa">neforce::futex_notify</a> (void *addr, bool all) noexcept</td></tr>
 <tr class="memdesc:ga47d00f8c3f69b3d4df4922a9f602aaaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">通知等待的线程  <br /></td></tr>
+<tr class="memitem:gad51fb535c6c6ceb40208d974dcf89ed9" id="r_gad51fb535c6c6ceb40208d974dcf89ed9"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="group___futex.html#gad51fb535c6c6ceb40208d974dcf89ed9">neforce::futex</a> (void *wait_addr, <a class="el" href="group___futex.html#ga46c7c798c7a2372b1fc794f41e040bcc">futex_wait_flags</a> flags, int wake_count, void *requeue_addr, int requeue_count, int cmp_value) noexcept</td></tr>
+<tr class="memdesc:gad51fb535c6c6ceb40208d974dcf89ed9"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行原始 Linux futex 系统调用  <br /></td></tr>
 <tr class="memitem:ga55e2fabfc78bf4e8486de1242bd4274d" id="r_ga55e2fabfc78bf4e8486de1242bd4274d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="group___futex.html#ga55e2fabfc78bf4e8486de1242bd4274d">neforce::futex_requeue</a> (void *wait_addr, int wake_count, void *requeue_addr, int requeue_count) noexcept</td></tr>
 <tr class="memdesc:ga55e2fabfc78bf4e8486de1242bd4274d"><td class="mdescLeft">&#160;</td><td class="mdescRight">将部分等待线程转移到另一个 futex  <br /></td></tr>
 <tr class="memitem:ga71d223b049046bfcedd1d5cc7d5b6e4e" id="r_ga71d223b049046bfcedd1d5cc7d5b6e4e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="group___futex.html#ga71d223b049046bfcedd1d5cc7d5b6e4e">neforce::futex_wake_op</a> (void *addr, int wake_count, void *op_addr, int op_arg, int op, int cmp, int cmp_arg) noexcept</td></tr>
 <tr class="memdesc:ga71d223b049046bfcedd1d5cc7d5b6e4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">唤醒线程的同时原子修改另一个 futex 的值  <br /></td></tr>
+<tr class="memitem:ga2beeb551e5f69a40745dfd6490d6cfff" id="r_ga2beeb551e5f69a40745dfd6490d6cfff"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="group___futex.html#ga2beeb551e5f69a40745dfd6490d6cfff">neforce::futex_lock_pi</a> (void *addr) noexcept</td></tr>
+<tr class="memdesc:ga2beeb551e5f69a40745dfd6490d6cfff"><td class="mdescLeft">&#160;</td><td class="mdescRight">以优先级继承方式加锁 futex  <br /></td></tr>
+<tr class="memitem:ga0f17c605dc7ff710e6d0d887fe93044f" id="r_ga0f17c605dc7ff710e6d0d887fe93044f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="group___futex.html#ga0f17c605dc7ff710e6d0d887fe93044f">neforce::futex_trylock_pi</a> (void *addr) noexcept</td></tr>
+<tr class="memdesc:ga0f17c605dc7ff710e6d0d887fe93044f"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试以优先级继承方式加锁 futex  <br /></td></tr>
+<tr class="memitem:ga026a6882c38710f313967e460e37f703" id="r_ga026a6882c38710f313967e460e37f703"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="group___futex.html#ga026a6882c38710f313967e460e37f703">neforce::futex_unlock_pi</a> (void *addr) noexcept</td></tr>
+<tr class="memdesc:ga026a6882c38710f313967e460e37f703"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放以优先级继承方式持有的 futex  <br /></td></tr>
 <tr class="memitem:ga7090e2b68be56689056f22249c4e4fe8" id="r_ga7090e2b68be56689056f22249c4e4fe8"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="group___futex.html#ga7090e2b68be56689056f22249c4e4fe8">neforce::futex_wait_requeue_pi</a> (void *wait_addr, int value, void *requeue_addr) noexcept</td></tr>
 <tr class="memdesc:ga7090e2b68be56689056f22249c4e4fe8"><td class="mdescLeft">&#160;</td><td class="mdescRight">等待并转移到 PI futex（用于条件变量与 PI 锁配合）  <br /></td></tr>
 </table>
@@ -171,8 +200,8 @@ futex.hpp 的引用(Include)关系图:</div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><a href="futex_8hpp.html">futex.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>sync</b></li><li class="navelem"><a href="futex_8hpp.html">futex.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

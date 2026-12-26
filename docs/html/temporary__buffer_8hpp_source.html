@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: temporary_buffer.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('temporary__buffer_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('temporary__buffer_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -114,8 +135,8 @@ $(function(){initNavTree('temporary__buffer_8hpp_source.html','',''); });
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a59c4d108c4cb1ab7b87c86e2ee1d3589">   39</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a59c4d108c4cb1ab7b87c86e2ee1d3589">const_pointer</a> = <span class="keyword">const</span> <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a3d3f16a156370e15490de212aba4bbc8">value_type</a>*;               </div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a578186434581aa5c67c672439ed9a6b1">   40</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a578186434581aa5c67c672439ed9a6b1">reference</a> = <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a3d3f16a156370e15490de212aba4bbc8">value_type</a>&amp;;                         </div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#ae471ebcf9d2200b55eabe83a4f2262e5">   41</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#ae471ebcf9d2200b55eabe83a4f2262e5">const_reference</a> = <span class="keyword">const</span> <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a3d3f16a156370e15490de212aba4bbc8">value_type</a>&amp;;             </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a283a566bae62b33959e51c391c950ef1">   42</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a283a566bae62b33959e51c391c950ef1">size_type</a> = <a class="code hl_typedef" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>;                              </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a3b53a9c86e812c076a96f9c457ebe8f2">   43</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a3b53a9c86e812c076a96f9c457ebe8f2">difference_type</a> = <a class="code hl_typedef" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a>;                     </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a283a566bae62b33959e51c391c950ef1">   42</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a283a566bae62b33959e51c391c950ef1">size_type</a> = size_t;                              </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a3b53a9c86e812c076a96f9c457ebe8f2">   43</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a3b53a9c86e812c076a96f9c457ebe8f2">difference_type</a> = ptrdiff_t;                     </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a51f99cfe758c6eced0efa28e4b4b3efb">   44</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a51f99cfe758c6eced0efa28e4b4b3efb">allocator_type</a> = <a class="code hl_class" href="classneforce_1_1standard__allocator.html">standard_allocator&lt;value_type&gt;</a>; </div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">private</span>:</div>
@@ -131,7 +152,7 @@ $(function(){initNavTree('temporary__buffer_8hpp_source.html','',''); });
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        len_ = _NEFORCE <a class="code hl_function" href="group___compare_algorithms.html#ga7bddcf59f3f004edc5551486bdbf5595">min</a>(len_, <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>);</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="keywordflow">while</span> (len_ &gt; 0) {</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            buffer_ = <a class="code hl_function" href="classneforce_1_1standard__allocator.html#a3459190c2a3dc9b76b49fbf420ecc5c0">allocator_type::allocate</a>(len_);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            buffer_ = <a class="code hl_function" href="classneforce_1_1standard__allocator.html#afa26666636787d17ccaeb7348cc61140">allocator_type::allocate</a>(len_);</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            <span class="keywordflow">if</span> (buffer_) {</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                <span class="keywordflow">break</span>;</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            }</div>
@@ -139,10 +160,10 @@ $(function(){initNavTree('temporary__buffer_8hpp_source.html','',''); });
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        }</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    }</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U = value_type, enable_if_t&lt;is_trivially_copy_assignable_v&lt;U&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U = value_type, enable_if_t&lt;is_trivially_copyable_v&lt;U&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    NEFORCE_CONSTEXPR20 <span class="keywordtype">void</span> initialize_buffer(<span class="keyword">const</span> U&amp; <span class="comment">/*unused*/</span>) <span class="keyword">noexcept</span> {}</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U = value_type, enable_if_t&lt;!is_trivially_copy_assignable_v&lt;U&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U = value_type, enable_if_t&lt;!is_trivially_copyable_v&lt;U&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    NEFORCE_CONSTEXPR20 <span class="keywordtype">void</span> initialize_buffer(<span class="keyword">const</span> U&amp; value) {</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        _NEFORCE uninitialized_fill_n(buffer_, len_, value);</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    }</div>
@@ -165,96 +186,98 @@ $(function(){initNavTree('temporary__buffer_8hpp_source.html','',''); });
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="group___args_forward_functions.html#ga57a2cf85645286e20c82caae70cd13dc">addressof</a>(other) == <span class="keyword">this</span>) {</div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        }</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        original_len_ = other.original_len_;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        len_ = other.len_;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        buffer_ = other.buffer_;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        other.original_len_ = 0;</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        other.len_ = 0;</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        other.buffer_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    }</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span></div>
-<div class="foldopen" id="foldopen00113" data-start="{" data-end="}">
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a8fa9153c1ad36cfc6472bae0334e97d9">  113</a></span>    NEFORCE_CONSTEXPR20 <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#a8fa9153c1ad36cfc6472bae0334e97d9">temporary_buffer</a>(Iterator first, Iterator last) {</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keywordflow">try</span> {</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            len_ = _NEFORCE <a class="code hl_function" href="group___iterator_operation.html#ga81cd39ae0fbc7198eef37acc9ff10950">distance</a>(first, last);</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>            this-&gt;allocate_buffer();</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            <span class="keywordflow">if</span> (len_ &gt; 0) {</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>                this-&gt;initialize_buffer(*first);</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>            }</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            <span class="keywordflow">if</span> (buffer_ != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>                <a class="code hl_function" href="classneforce_1_1standard__allocator.html#a24ca6de0e11900866b4302e08cedaa05">allocator_type::deallocate</a>(buffer_);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">if</span> (buffer_ != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            _NEFORCE destroy(buffer_, buffer_ + len_);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            allocator_type::deallocate(buffer_);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        }</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        original_len_ = other.original_len_;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        len_ = other.len_;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        buffer_ = other.buffer_;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        other.original_len_ = 0;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        other.len_ = 0;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        other.buffer_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="foldopen" id="foldopen00117" data-start="{" data-end="}">
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a8fa9153c1ad36cfc6472bae0334e97d9">  117</a></span>    NEFORCE_CONSTEXPR20 <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#a8fa9153c1ad36cfc6472bae0334e97d9">temporary_buffer</a>(Iterator first, Iterator last) {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>            len_ = _NEFORCE <a class="code hl_function" href="group___iterator_operation.html#ga81cd39ae0fbc7198eef37acc9ff10950">distance</a>(first, last);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>            this-&gt;allocate_buffer();</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            <span class="keywordflow">if</span> (len_ &gt; 0) {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>                this-&gt;initialize_buffer(*first);</div>
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>            }</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>            buffer_ = 0;</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>            len_ = 0;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>            <span class="keywordflow">throw</span>;</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        }</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    }</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        } <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>            <span class="keywordflow">if</span> (buffer_ != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>                <a class="code hl_function" href="classneforce_1_1standard__allocator.html#a24ca6de0e11900866b4302e08cedaa05">allocator_type::deallocate</a>(buffer_);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>            }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>            buffer_ = 0;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>            len_ = 0;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>            <span class="keywordflow">throw</span>;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        }</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    }</div>
 </div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
-<div class="foldopen" id="foldopen00135" data-start="{" data-end="}">
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a1b6ab27596b9a357991bc3c43da0bd73">  135</a></span>    NEFORCE_CONSTEXPR20 <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#a1b6ab27596b9a357991bc3c43da0bd73">~temporary_buffer</a>() {</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        <span class="keywordflow">if</span> (buffer_ != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>            _NEFORCE <a class="code hl_function" href="group___inplace_memory_function.html#ga331a75759198aa8083265b23c0b3b913">destroy</a>(buffer_, buffer_ + len_);</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>            <a class="code hl_function" href="classneforce_1_1standard__allocator.html#a24ca6de0e11900866b4302e08cedaa05">allocator_type::deallocate</a>(buffer_);</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        }</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    }</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span></div>
+<div class="foldopen" id="foldopen00139" data-start="{" data-end="}">
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a1b6ab27596b9a357991bc3c43da0bd73">  139</a></span>    NEFORCE_CONSTEXPR20 <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#a1b6ab27596b9a357991bc3c43da0bd73">~temporary_buffer</a>() {</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        <span class="keywordflow">if</span> (buffer_ != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>            _NEFORCE <a class="code hl_function" href="group___inplace_memory_function.html#ga331a75759198aa8083265b23c0b3b913">destroy</a>(buffer_, buffer_ + len_);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>            <a class="code hl_function" href="classneforce_1_1standard__allocator.html#a24ca6de0e11900866b4302e08cedaa05">allocator_type::deallocate</a>(buffer_);</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        }</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    }</div>
 </div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span></div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a0dffbb64caf0a8e3c43d7863b9436661">  146</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a283a566bae62b33959e51c391c950ef1">size_type</a> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#a0dffbb64caf0a8e3c43d7863b9436661">size</a>() const noexcept { <span class="keywordflow">return</span> len_; }</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a10df59d54b5e7a66083bc0dd8739cf1c">  152</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a283a566bae62b33959e51c391c950ef1">size_type</a> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#a10df59d54b5e7a66083bc0dd8739cf1c">requested_size</a>() const noexcept { <span class="keywordflow">return</span> original_len_; }</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span></div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#aacf6ae82aa82b80ebd0778aea271ec54">  158</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#aba2a79ba110166dafa4935efbd22293c">pointer</a> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#aacf6ae82aa82b80ebd0778aea271ec54">begin</a>() noexcept { <span class="keywordflow">return</span> buffer_; }</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span></div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#aca17608d26a66e6e7c857dd97dd41e2a">  164</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#aba2a79ba110166dafa4935efbd22293c">pointer</a> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#aca17608d26a66e6e7c857dd97dd41e2a">end</a>() noexcept { <span class="keywordflow">return</span> buffer_ + len_; }</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a63869f94da6158938de376d71fd7fe65">  170</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a59c4d108c4cb1ab7b87c86e2ee1d3589">const_pointer</a> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#a63869f94da6158938de376d71fd7fe65">cbegin</a>() const noexcept { <span class="keywordflow">return</span> buffer_; }</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span></div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#ad90681391a560f9ea77b7967209325aa">  176</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a59c4d108c4cb1ab7b87c86e2ee1d3589">const_pointer</a> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#ad90681391a560f9ea77b7967209325aa">cend</a>() const noexcept { <span class="keywordflow">return</span> buffer_ + len_; }</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span></div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#ae92498c10f1e14abf4d2148e7fecb227">  182</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#ae92498c10f1e14abf4d2148e7fecb227">empty</a>() const noexcept { <span class="keywordflow">return</span> len_ == 0; }</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>};</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a0dffbb64caf0a8e3c43d7863b9436661">  150</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a283a566bae62b33959e51c391c950ef1">size_type</a> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#a0dffbb64caf0a8e3c43d7863b9436661">size</a>() const noexcept { <span class="keywordflow">return</span> len_; }</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a10df59d54b5e7a66083bc0dd8739cf1c">  156</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a283a566bae62b33959e51c391c950ef1">size_type</a> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#a10df59d54b5e7a66083bc0dd8739cf1c">requested_size</a>() const noexcept { <span class="keywordflow">return</span> original_len_; }</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#aacf6ae82aa82b80ebd0778aea271ec54">  162</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#aba2a79ba110166dafa4935efbd22293c">pointer</a> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#aacf6ae82aa82b80ebd0778aea271ec54">begin</a>() noexcept { <span class="keywordflow">return</span> buffer_; }</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#aca17608d26a66e6e7c857dd97dd41e2a">  168</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#aba2a79ba110166dafa4935efbd22293c">pointer</a> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#aca17608d26a66e6e7c857dd97dd41e2a">end</a>() noexcept { <span class="keywordflow">return</span> buffer_ + len_; }</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#a63869f94da6158938de376d71fd7fe65">  174</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a59c4d108c4cb1ab7b87c86e2ee1d3589">const_pointer</a> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#a63869f94da6158938de376d71fd7fe65">cbegin</a>() const noexcept { <span class="keywordflow">return</span> buffer_; }</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#ad90681391a560f9ea77b7967209325aa">  180</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <a class="code hl_typedef" href="structneforce_1_1temporary__buffer.html#a59c4d108c4cb1ab7b87c86e2ee1d3589">const_pointer</a> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#ad90681391a560f9ea77b7967209325aa">cend</a>() const noexcept { <span class="keywordflow">return</span> buffer_ + len_; }</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="structneforce_1_1temporary__buffer.html#ae92498c10f1e14abf4d2148e7fecb227">  186</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1temporary__buffer.html#ae92498c10f1e14abf4d2148e7fecb227">empty</a>() const noexcept { <span class="keywordflow">return</span> len_ == 0; }</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>};</div>
 </div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> <span class="comment">// TemporaryBuffer</span></div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span> </div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_MEMORY_TEMPORARY_BUFFER_HPP__</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span> <span class="comment">// TemporaryBuffer</span></div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span> </div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_MEMORY_TEMPORARY_BUFFER_HPP__</span></div>
 <div class="ttc" id="aalgorithm_2compare_8hpp_html"><div class="ttname"><a href="algorithm_2compare_8hpp.html">compare.hpp</a></div><div class="ttdoc">比较算法</div></div>
-<div class="ttc" id="aclassneforce_1_1numeric__traits_html_a3a4cc2bdbf7e98a487d29367781db135"><div class="ttname"><a href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">neforce::numeric_traits::max</a></div><div class="ttdeci">static constexpr T max() noexcept</div><div class="ttdoc">获取类型的最大值</div><div class="ttdef"><b>定义</b> <a href="numeric__traits_8hpp_source.html#l00153">numeric_traits.hpp:153</a></div></div>
-<div class="ttc" id="aclassneforce_1_1standard__allocator_html"><div class="ttname"><a href="classneforce_1_1standard__allocator.html">neforce::standard_allocator</a></div><div class="ttdoc">标准分配器类</div><div class="ttdef"><b>定义</b> <a href="standard__allocator_8hpp_source.html#l00305">standard_allocator.hpp:305</a></div></div>
-<div class="ttc" id="aclassneforce_1_1standard__allocator_html_a24ca6de0e11900866b4302e08cedaa05"><div class="ttname"><a href="classneforce_1_1standard__allocator.html#a24ca6de0e11900866b4302e08cedaa05">neforce::standard_allocator&lt; value_type &gt;::deallocate</a></div><div class="ttdeci">static constexpr void deallocate(pointer p, const size_type n) noexcept</div><div class="ttdef"><b>定义</b> <a href="standard__allocator_8hpp_source.html#l00378">standard_allocator.hpp:378</a></div></div>
-<div class="ttc" id="aclassneforce_1_1standard__allocator_html_a3459190c2a3dc9b76b49fbf420ecc5c0"><div class="ttname"><a href="classneforce_1_1standard__allocator.html#a3459190c2a3dc9b76b49fbf420ecc5c0">neforce::standard_allocator&lt; value_type &gt;::allocate</a></div><div class="ttdeci">static constexpr pointer allocate(const size_type n)</div><div class="ttdef"><b>定义</b> <a href="standard__allocator_8hpp_source.html#l00352">standard_allocator.hpp:352</a></div></div>
+<div class="ttc" id="aclassneforce_1_1numeric__traits_html_a3a4cc2bdbf7e98a487d29367781db135"><div class="ttname"><a href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">neforce::numeric_traits::max</a></div><div class="ttdeci">static constexpr T max() noexcept</div><div class="ttdoc">获取类型的最大值</div><div class="ttdef"><b>定义</b> <a href="numeric__traits_8hpp_source.html#l00155">numeric_traits.hpp:155</a></div></div>
+<div class="ttc" id="aclassneforce_1_1standard__allocator_html"><div class="ttname"><a href="classneforce_1_1standard__allocator.html">neforce::standard_allocator</a></div><div class="ttdoc">标准分配器类</div><div class="ttdef"><b>定义</b> <a href="standard__allocator_8hpp_source.html#l00302">standard_allocator.hpp:302</a></div></div>
+<div class="ttc" id="aclassneforce_1_1standard__allocator_html_a24ca6de0e11900866b4302e08cedaa05"><div class="ttname"><a href="classneforce_1_1standard__allocator.html#a24ca6de0e11900866b4302e08cedaa05">neforce::standard_allocator&lt; value_type &gt;::deallocate</a></div><div class="ttdeci">static constexpr void deallocate(pointer p, const size_type n) noexcept</div><div class="ttdef"><b>定义</b> <a href="standard__allocator_8hpp_source.html#l00373">standard_allocator.hpp:373</a></div></div>
+<div class="ttc" id="aclassneforce_1_1standard__allocator_html_afa26666636787d17ccaeb7348cc61140"><div class="ttname"><a href="classneforce_1_1standard__allocator.html#afa26666636787d17ccaeb7348cc61140">neforce::standard_allocator&lt; value_type &gt;::allocate</a></div><div class="ttdeci">NEFORCE_LEAK_NODISCARD static constexpr pointer allocate(const size_type n)</div><div class="ttdef"><b>定义</b> <a href="standard__allocator_8hpp_source.html#l00344">standard_allocator.hpp:344</a></div></div>
 <div class="ttc" id="agroup___args_forward_functions_html_ga57a2cf85645286e20c82caae70cd13dc"><div class="ttname"><a href="group___args_forward_functions.html#ga57a2cf85645286e20c82caae70cd13dc">neforce::addressof</a></div><div class="ttdeci">constexpr T * addressof(T &amp;x) noexcept</div><div class="ttdoc">获取对象的地址</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03084">type_traits.hpp:3084</a></div></div>
 <div class="ttc" id="agroup___compare_algorithms_html_ga7bddcf59f3f004edc5551486bdbf5595"><div class="ttname"><a href="group___compare_algorithms.html#ga7bddcf59f3f004edc5551486bdbf5595">neforce::min</a></div><div class="ttdeci">constexpr const T &amp; min(const T &amp;a, const T &amp;b, Compare comp) noexcept(noexcept(comp(b, a)))</div><div class="ttdoc">返回两个值中的较小者</div><div class="ttdef"><b>定义</b> <a href="algorithm_2compare_8hpp_source.html#l00163">algorithm/compare.hpp:163</a></div></div>
 <div class="ttc" id="agroup___compare_algorithms_html_gacc7ec6cd2134fb437b992f481b7e5057"><div class="ttname"><a href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">neforce::max</a></div><div class="ttdeci">constexpr const T &amp; max(const T &amp;a, const T &amp;b, Compare comp) noexcept(noexcept(comp(a, b)))</div><div class="ttdoc">返回两个值中的较大者</div><div class="ttdef"><b>定义</b> <a href="algorithm_2compare_8hpp_source.html#l00133">algorithm/compare.hpp:133</a></div></div>
-<div class="ttc" id="agroup___inplace_memory_function_html_ga331a75759198aa8083265b23c0b3b913"><div class="ttname"><a href="group___inplace_memory_function.html#ga331a75759198aa8083265b23c0b3b913">neforce::destroy</a></div><div class="ttdeci">constexpr void destroy(T *pointer) noexcept(is_nothrow_destructible_v&lt; T &gt;)</div><div class="ttdoc">销毁单个对象</div><div class="ttdef"><b>定义</b> <a href="construct_8hpp_source.html#l00046">construct.hpp:46</a></div></div>
-<div class="ttc" id="agroup___iterator_category_checks_html_gace1b5811f58b26e736680d8234eb5627"><div class="ttname"><a href="group___iterator_category_checks.html#gace1b5811f58b26e736680d8234eb5627">neforce::is_ranges_fwd_iter_v</a></div><div class="ttdeci">constexpr bool is_ranges_fwd_iter_v</div><div class="ttdoc">检查是否为范围前向迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00561">concepts.hpp:561</a></div></div>
+<div class="ttc" id="agroup___inplace_memory_function_html_ga331a75759198aa8083265b23c0b3b913"><div class="ttname"><a href="group___inplace_memory_function.html#ga331a75759198aa8083265b23c0b3b913">neforce::destroy</a></div><div class="ttdeci">constexpr void destroy(T *pointer) noexcept(is_nothrow_destructible_v&lt; T &gt;)</div><div class="ttdoc">销毁单个对象</div><div class="ttdef"><b>定义</b> <a href="construct_8hpp_source.html#l00057">construct.hpp:57</a></div></div>
+<div class="ttc" id="agroup___iterator_category_checks_html_gace1b5811f58b26e736680d8234eb5627"><div class="ttname"><a href="group___iterator_category_checks.html#gace1b5811f58b26e736680d8234eb5627">neforce::is_ranges_fwd_iter_v</a></div><div class="ttdeci">constexpr bool is_ranges_fwd_iter_v</div><div class="ttdoc">检查是否为范围前向迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00573">concepts.hpp:573</a></div></div>
 <div class="ttc" id="agroup___iterator_operation_html_ga81cd39ae0fbc7198eef37acc9ff10950"><div class="ttname"><a href="group___iterator_operation.html#ga81cd39ae0fbc7198eef37acc9ff10950">neforce::distance</a></div><div class="ttdeci">constexpr iter_difference_t&lt; Iterator &gt; distance(Iterator first, Iterator last)</div><div class="ttdoc">计算两个迭代器之间的距离</div><div class="ttdef"><b>定义</b> <a href="iterator_8hpp_source.html#l00201">iterator.hpp:201</a></div></div>
 <div class="ttc" id="agroup___iterator_traits_html_gadebbdd6357946ad5a66768c738e48cd2"><div class="ttname"><a href="group___iterator_traits.html#gadebbdd6357946ad5a66768c738e48cd2">neforce::iter_value_t</a></div><div class="ttdeci">typename iterator_traits&lt; Iterator &gt;::value_type iter_value_t</div><div class="ttdoc">获取迭代器的值类型</div><div class="ttdef"><b>定义</b> <a href="iterator__traits_8hpp_source.html#l00092">iterator_traits.hpp:92</a></div></div>
-<div class="ttc" id="agroup___platform_dependent_types_html_ga31f116430081a5b50d607a7dc714b717"><div class="ttname"><a href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">neforce::size_t</a></div><div class="ttdeci">uint64_t size_t</div><div class="ttdoc">无符号大小类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00161">typeinfo/types.hpp:161</a></div></div>
-<div class="ttc" id="agroup___platform_dependent_types_html_gab2c4bc5144496796ce8a7feed7b8ad58"><div class="ttname"><a href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">neforce::ptrdiff_t</a></div><div class="ttdeci">int64_t ptrdiff_t</div><div class="ttdoc">指针差类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00177">typeinfo/types.hpp:177</a></div></div>
 <div class="ttc" id="anumeric__traits_8hpp_html"><div class="ttname"><a href="numeric__traits_8hpp.html">numeric_traits.hpp</a></div><div class="ttdoc">数值特征</div></div>
 <div class="ttc" id="astandard__allocator_8hpp_html"><div class="ttname"><a href="standard__allocator_8hpp.html">standard_allocator.hpp</a></div><div class="ttdoc">标准分配器</div></div>
 <div class="ttc" id="astructneforce_1_1temporary__buffer_html"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html">neforce::temporary_buffer</a></div><div class="ttdoc">临时缓冲区类</div><div class="ttdef"><b>定义</b> <a href="#l00033">temporary_buffer.hpp:33</a></div></div>
-<div class="ttc" id="astructneforce_1_1temporary__buffer_html_a0dffbb64caf0a8e3c43d7863b9436661"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a0dffbb64caf0a8e3c43d7863b9436661">neforce::temporary_buffer::size</a></div><div class="ttdeci">constexpr size_type size() const noexcept</div><div class="ttdoc">获取缓冲区实际大小</div><div class="ttdef"><b>定义</b> <a href="#l00146">temporary_buffer.hpp:146</a></div></div>
-<div class="ttc" id="astructneforce_1_1temporary__buffer_html_a10df59d54b5e7a66083bc0dd8739cf1c"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a10df59d54b5e7a66083bc0dd8739cf1c">neforce::temporary_buffer::requested_size</a></div><div class="ttdeci">constexpr size_type requested_size() const noexcept</div><div class="ttdoc">获取请求的缓冲区大小</div><div class="ttdef"><b>定义</b> <a href="#l00152">temporary_buffer.hpp:152</a></div></div>
-<div class="ttc" id="astructneforce_1_1temporary__buffer_html_a1b6ab27596b9a357991bc3c43da0bd73"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a1b6ab27596b9a357991bc3c43da0bd73">neforce::temporary_buffer::~temporary_buffer</a></div><div class="ttdeci">constexpr ~temporary_buffer()</div><div class="ttdoc">析构函数</div><div class="ttdef"><b>定义</b> <a href="#l00135">temporary_buffer.hpp:135</a></div></div>
+<div class="ttc" id="astructneforce_1_1temporary__buffer_html_a0dffbb64caf0a8e3c43d7863b9436661"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a0dffbb64caf0a8e3c43d7863b9436661">neforce::temporary_buffer::size</a></div><div class="ttdeci">constexpr size_type size() const noexcept</div><div class="ttdoc">获取缓冲区实际大小</div><div class="ttdef"><b>定义</b> <a href="#l00150">temporary_buffer.hpp:150</a></div></div>
+<div class="ttc" id="astructneforce_1_1temporary__buffer_html_a10df59d54b5e7a66083bc0dd8739cf1c"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a10df59d54b5e7a66083bc0dd8739cf1c">neforce::temporary_buffer::requested_size</a></div><div class="ttdeci">constexpr size_type requested_size() const noexcept</div><div class="ttdoc">获取请求的缓冲区大小</div><div class="ttdef"><b>定义</b> <a href="#l00156">temporary_buffer.hpp:156</a></div></div>
+<div class="ttc" id="astructneforce_1_1temporary__buffer_html_a1b6ab27596b9a357991bc3c43da0bd73"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a1b6ab27596b9a357991bc3c43da0bd73">neforce::temporary_buffer::~temporary_buffer</a></div><div class="ttdeci">constexpr ~temporary_buffer()</div><div class="ttdoc">析构函数</div><div class="ttdef"><b>定义</b> <a href="#l00139">temporary_buffer.hpp:139</a></div></div>
 <div class="ttc" id="astructneforce_1_1temporary__buffer_html_a283a566bae62b33959e51c391c950ef1"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a283a566bae62b33959e51c391c950ef1">neforce::temporary_buffer::size_type</a></div><div class="ttdeci">size_t size_type</div><div class="ttdoc">大小类型</div><div class="ttdef"><b>定义</b> <a href="#l00042">temporary_buffer.hpp:42</a></div></div>
 <div class="ttc" id="astructneforce_1_1temporary__buffer_html_a3b53a9c86e812c076a96f9c457ebe8f2"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a3b53a9c86e812c076a96f9c457ebe8f2">neforce::temporary_buffer::difference_type</a></div><div class="ttdeci">ptrdiff_t difference_type</div><div class="ttdoc">差异类型</div><div class="ttdef"><b>定义</b> <a href="#l00043">temporary_buffer.hpp:43</a></div></div>
 <div class="ttc" id="astructneforce_1_1temporary__buffer_html_a3d3f16a156370e15490de212aba4bbc8"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a3d3f16a156370e15490de212aba4bbc8">neforce::temporary_buffer::value_type</a></div><div class="ttdeci">iter_value_t&lt; Iterator &gt; value_type</div><div class="ttdoc">元素类型</div><div class="ttdef"><b>定义</b> <a href="#l00037">temporary_buffer.hpp:37</a></div></div>
 <div class="ttc" id="astructneforce_1_1temporary__buffer_html_a51f99cfe758c6eced0efa28e4b4b3efb"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a51f99cfe758c6eced0efa28e4b4b3efb">neforce::temporary_buffer::allocator_type</a></div><div class="ttdeci">standard_allocator&lt; value_type &gt; allocator_type</div><div class="ttdoc">分配器类型</div><div class="ttdef"><b>定义</b> <a href="#l00044">temporary_buffer.hpp:44</a></div></div>
 <div class="ttc" id="astructneforce_1_1temporary__buffer_html_a578186434581aa5c67c672439ed9a6b1"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a578186434581aa5c67c672439ed9a6b1">neforce::temporary_buffer::reference</a></div><div class="ttdeci">value_type &amp; reference</div><div class="ttdoc">引用类型</div><div class="ttdef"><b>定义</b> <a href="#l00040">temporary_buffer.hpp:40</a></div></div>
 <div class="ttc" id="astructneforce_1_1temporary__buffer_html_a59c4d108c4cb1ab7b87c86e2ee1d3589"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a59c4d108c4cb1ab7b87c86e2ee1d3589">neforce::temporary_buffer::const_pointer</a></div><div class="ttdeci">const value_type * const_pointer</div><div class="ttdoc">常量指针类型</div><div class="ttdef"><b>定义</b> <a href="#l00039">temporary_buffer.hpp:39</a></div></div>
-<div class="ttc" id="astructneforce_1_1temporary__buffer_html_a63869f94da6158938de376d71fd7fe65"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a63869f94da6158938de376d71fd7fe65">neforce::temporary_buffer::cbegin</a></div><div class="ttdeci">constexpr const_pointer cbegin() const noexcept</div><div class="ttdoc">获取常量缓冲区起始迭代器</div><div class="ttdef"><b>定义</b> <a href="#l00170">temporary_buffer.hpp:170</a></div></div>
-<div class="ttc" id="astructneforce_1_1temporary__buffer_html_a8fa9153c1ad36cfc6472bae0334e97d9"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a8fa9153c1ad36cfc6472bae0334e97d9">neforce::temporary_buffer::temporary_buffer</a></div><div class="ttdeci">constexpr temporary_buffer(Iterator first, Iterator last)</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00113">temporary_buffer.hpp:113</a></div></div>
-<div class="ttc" id="astructneforce_1_1temporary__buffer_html_aacf6ae82aa82b80ebd0778aea271ec54"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#aacf6ae82aa82b80ebd0778aea271ec54">neforce::temporary_buffer::begin</a></div><div class="ttdeci">constexpr pointer begin() noexcept</div><div class="ttdoc">获取缓冲区起始迭代器</div><div class="ttdef"><b>定义</b> <a href="#l00158">temporary_buffer.hpp:158</a></div></div>
+<div class="ttc" id="astructneforce_1_1temporary__buffer_html_a63869f94da6158938de376d71fd7fe65"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a63869f94da6158938de376d71fd7fe65">neforce::temporary_buffer::cbegin</a></div><div class="ttdeci">constexpr const_pointer cbegin() const noexcept</div><div class="ttdoc">获取常量缓冲区起始迭代器</div><div class="ttdef"><b>定义</b> <a href="#l00174">temporary_buffer.hpp:174</a></div></div>
+<div class="ttc" id="astructneforce_1_1temporary__buffer_html_a8fa9153c1ad36cfc6472bae0334e97d9"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#a8fa9153c1ad36cfc6472bae0334e97d9">neforce::temporary_buffer::temporary_buffer</a></div><div class="ttdeci">constexpr temporary_buffer(Iterator first, Iterator last)</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00117">temporary_buffer.hpp:117</a></div></div>
+<div class="ttc" id="astructneforce_1_1temporary__buffer_html_aacf6ae82aa82b80ebd0778aea271ec54"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#aacf6ae82aa82b80ebd0778aea271ec54">neforce::temporary_buffer::begin</a></div><div class="ttdeci">constexpr pointer begin() noexcept</div><div class="ttdoc">获取缓冲区起始迭代器</div><div class="ttdef"><b>定义</b> <a href="#l00162">temporary_buffer.hpp:162</a></div></div>
 <div class="ttc" id="astructneforce_1_1temporary__buffer_html_aba2a79ba110166dafa4935efbd22293c"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#aba2a79ba110166dafa4935efbd22293c">neforce::temporary_buffer::pointer</a></div><div class="ttdeci">value_type * pointer</div><div class="ttdoc">指针类型</div><div class="ttdef"><b>定义</b> <a href="#l00038">temporary_buffer.hpp:38</a></div></div>
-<div class="ttc" id="astructneforce_1_1temporary__buffer_html_aca17608d26a66e6e7c857dd97dd41e2a"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#aca17608d26a66e6e7c857dd97dd41e2a">neforce::temporary_buffer::end</a></div><div class="ttdeci">constexpr pointer end() noexcept</div><div class="ttdoc">获取缓冲区结束迭代器</div><div class="ttdef"><b>定义</b> <a href="#l00164">temporary_buffer.hpp:164</a></div></div>
-<div class="ttc" id="astructneforce_1_1temporary__buffer_html_ad90681391a560f9ea77b7967209325aa"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#ad90681391a560f9ea77b7967209325aa">neforce::temporary_buffer::cend</a></div><div class="ttdeci">constexpr const_pointer cend() const noexcept</div><div class="ttdoc">获取常量缓冲区结束迭代器</div><div class="ttdef"><b>定义</b> <a href="#l00176">temporary_buffer.hpp:176</a></div></div>
+<div class="ttc" id="astructneforce_1_1temporary__buffer_html_aca17608d26a66e6e7c857dd97dd41e2a"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#aca17608d26a66e6e7c857dd97dd41e2a">neforce::temporary_buffer::end</a></div><div class="ttdeci">constexpr pointer end() noexcept</div><div class="ttdoc">获取缓冲区结束迭代器</div><div class="ttdef"><b>定义</b> <a href="#l00168">temporary_buffer.hpp:168</a></div></div>
+<div class="ttc" id="astructneforce_1_1temporary__buffer_html_ad90681391a560f9ea77b7967209325aa"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#ad90681391a560f9ea77b7967209325aa">neforce::temporary_buffer::cend</a></div><div class="ttdeci">constexpr const_pointer cend() const noexcept</div><div class="ttdoc">获取常量缓冲区结束迭代器</div><div class="ttdef"><b>定义</b> <a href="#l00180">temporary_buffer.hpp:180</a></div></div>
 <div class="ttc" id="astructneforce_1_1temporary__buffer_html_ae471ebcf9d2200b55eabe83a4f2262e5"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#ae471ebcf9d2200b55eabe83a4f2262e5">neforce::temporary_buffer::const_reference</a></div><div class="ttdeci">const value_type &amp; const_reference</div><div class="ttdoc">常量引用类型</div><div class="ttdef"><b>定义</b> <a href="#l00041">temporary_buffer.hpp:41</a></div></div>
-<div class="ttc" id="astructneforce_1_1temporary__buffer_html_ae92498c10f1e14abf4d2148e7fecb227"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#ae92498c10f1e14abf4d2148e7fecb227">neforce::temporary_buffer::empty</a></div><div class="ttdeci">constexpr bool empty() const noexcept</div><div class="ttdoc">检查缓冲区是否为空</div><div class="ttdef"><b>定义</b> <a href="#l00182">temporary_buffer.hpp:182</a></div></div>
+<div class="ttc" id="astructneforce_1_1temporary__buffer_html_ae92498c10f1e14abf4d2148e7fecb227"><div class="ttname"><a href="structneforce_1_1temporary__buffer.html#ae92498c10f1e14abf4d2148e7fecb227">neforce::temporary_buffer::empty</a></div><div class="ttdeci">constexpr bool empty() const noexcept</div><div class="ttdoc">检查缓冲区是否为空</div><div class="ttdef"><b>定义</b> <a href="#l00186">temporary_buffer.hpp:186</a></div></div>
 <div class="ttc" id="auninitialized_8hpp_html"><div class="ttname"><a href="uninitialized_8hpp.html">uninitialized.hpp</a></div><div class="ttdoc">未初始化内存操作</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
@@ -263,7 +286,7 @@ $(function(){initNavTree('temporary__buffer_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>memory</b></li><li class="navelem"><a href="temporary__buffer_8hpp.html">temporary_buffer.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

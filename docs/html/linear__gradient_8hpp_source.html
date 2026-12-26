@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: linear_gradient.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('linear__gradient_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('linear__gradient_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -142,57 +163,68 @@ $(function(){initNavTree('linear__gradient_8hpp_source.html','',''); });
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
 <div class="foldopen" id="foldopen00085" data-start="{" data-end="}">
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1linear__gradient.html#a2fda38009b435b0b7377427e4cf90dca">   85</a></span>    <a class="code hl_function" href="structneforce_1_1tui_1_1linear__gradient.html#a820858ddee37bab8131c9b6557b7d25e">linear_gradient</a>&amp; <a class="code hl_function" href="structneforce_1_1tui_1_1linear__gradient.html#a2fda38009b435b0b7377427e4cf90dca">add_stop</a>(<span class="keyword">const</span> <span class="keyword">struct</span> <a class="code hl_function" href="group___t_u_i.html#ga5a6710b179fd24c551c9b1c8c1719f0d">color</a>&amp; c, <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;float&gt;</a> pos = <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>) {</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        stops_.push_back(color_stop(c, pos));</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    }</div>
-</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
-<div class="foldopen" id="foldopen00095" data-start="{" data-end="}">
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1linear__gradient.html#aab109a2d388d1783c58ac061985ccace">   95</a></span>    NEFORCE_NODISCARD _NEFORCE <a class="code hl_function" href="group___t_u_i.html#ga5a6710b179fd24c551c9b1c8c1719f0d">color</a> <a class="code hl_function" href="structneforce_1_1tui_1_1linear__gradient.html#aab109a2d388d1783c58ac061985ccace">sample</a>(<span class="keywordtype">float</span> t)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">if</span> (stops_.empty()) {</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___t_u_i.html#ga5a6710b179fd24c551c9b1c8c1719f0d">color</a>{};</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">if</span> (!pos.has_value()) {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            stops_.push_back(color_stop(c, <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>));</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        }</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keyword">auto</span> where = stops_.begin();</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordflow">while</span> (where != stops_.end()) {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;float&gt;</a>&amp; existing = where-&gt;position;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            <span class="keywordflow">if</span> (existing.<a class="code hl_function" href="classneforce_1_1optional.html#a96e209c242abe7ed27535b794261fd25">has_value</a>() &amp;&amp; existing.<a class="code hl_function" href="classneforce_1_1optional.html#a0aec6d3cfc90fbe9f5066b11002c215f">value</a>() &gt; pos.value()) {</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            }</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            ++where;</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        }</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordflow">if</span> (stops_.size() == 1) {</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            <span class="keywordflow">return</span> stops_[0].color;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        }</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <span class="keywordtype">size_t</span> idx = 0;</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; stops_.size() - 1; ++i) {</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> p1 = stops_[i].position.value_or(0.0F);</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> p2 = stops_[i + 1].position.value_or(1.0F);</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            <span class="keywordflow">if</span> (t &gt;= p1 &amp;&amp; t &lt;= p2) {</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>                idx = i;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>            }</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        stops_.emplace(where, c, _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(pos));</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    }</div>
+</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="foldopen" id="foldopen00108" data-start="{" data-end="}">
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1linear__gradient.html#aab109a2d388d1783c58ac061985ccace">  108</a></span>    NEFORCE_NODISCARD _NEFORCE <a class="code hl_function" href="group___t_u_i.html#ga5a6710b179fd24c551c9b1c8c1719f0d">color</a> <a class="code hl_function" href="structneforce_1_1tui_1_1linear__gradient.html#aab109a2d388d1783c58ac061985ccace">sample</a>(<span class="keywordtype">float</span> t)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keywordflow">if</span> (stops_.empty()) {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>            <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___t_u_i.html#ga5a6710b179fd24c551c9b1c8c1719f0d">color</a>{};</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        }</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="keyword">const</span> color_stop&amp; s1 = stops_[idx];</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keyword">const</span> color_stop&amp; s2 = stops_[idx + 1];</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> p1 = s1.position.<a class="code hl_function" href="classneforce_1_1optional.html#acd91dfb42420087a4370f1147b3181e6">value_or</a>(0.0F);</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> p2 = s2.position.<a class="code hl_function" href="classneforce_1_1optional.html#acd91dfb42420087a4370f1147b3181e6">value_or</a>(1.0F);</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> range = p2 - p1;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> factor = (range &gt; 0.0F) ? (t - p1) / range : 0.0F;</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classneforce_1_1color.html#a4c94ffc1b08aaad2bac493606e803671">color::lerp</a>(s1.color, s2.color, factor);</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    }</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="keywordflow">if</span> (stops_.size() == 1) {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>            <span class="keywordflow">return</span> stops_[0].color;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keyword">const</span> <span class="keywordtype">float</span> position = (t &lt; 0.0F) ? 0.0F : ((t &gt; 1.0F) ? 1.0F : t);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="keywordtype">float</span> p1 = stops_[0].position.value_or(0.0F);</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i + 1 &lt; stops_.size(); ++i) {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> p2 = stops_[i + 1].position.value_or(p1);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            <span class="keywordflow">if</span> (position &lt; p2) {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>                <span class="keywordflow">if</span> (p2 &lt;= p1) {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>                    <span class="keywordflow">return</span> stops_[i + 1].color;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>                }</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>                <span class="keywordflow">return</span> <a class="code hl_function" href="classneforce_1_1color.html#a4c94ffc1b08aaad2bac493606e803671">color::lerp</a>(stops_[i].<a class="code hl_function" href="group___t_u_i.html#ga5a6710b179fd24c551c9b1c8c1719f0d">color</a>, stops_[i + 1].<a class="code hl_function" href="group___t_u_i.html#ga5a6710b179fd24c551c9b1c8c1719f0d">color</a>, (position - p1) / (p2 - p1));</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>            }</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>            p1 = p2;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        }</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="keywordflow">return</span> stops_[stops_.size() - 1].color;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    }</div>
 </div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>};</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>};</div>
 </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> <span class="comment">// TUI</span></div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>NEFORCE_END_TUI__</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_DOM_LINEAR_GRADIENT_HPP__</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> <span class="comment">// TUI</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_DOM_LINEAR_GRADIENT_HPP__</span></div>
 <div class="ttc" id="aclassneforce_1_1color_html_a4c94ffc1b08aaad2bac493606e803671"><div class="ttname"><a href="classneforce_1_1color.html#a4c94ffc1b08aaad2bac493606e803671">neforce::color::lerp</a></div><div class="ttdeci">static constexpr color lerp(const color &amp;from, const color &amp;to, double t) noexcept</div><div class="ttdoc">线性插值两个颜色</div><div class="ttdef"><b>定义</b> <a href="color_8hpp_source.html#l00463">color.hpp:463</a></div></div>
-<div class="ttc" id="aclassneforce_1_1color_html_a90e7aa75e880ac2f28b725be10f6b953"><div class="ttname"><a href="classneforce_1_1color.html#a90e7aa75e880ac2f28b725be10f6b953">neforce::color::black</a></div><div class="ttdeci">static constexpr color black() noexcept</div><div class="ttdoc">黑色</div><div class="ttdef"><b>定义</b> <a href="color_8hpp_source.html#l00810">color.hpp:810</a></div></div>
-<div class="ttc" id="aclassneforce_1_1color_html_ab98aa3d36e8f19116cfd70448252f42b"><div class="ttname"><a href="classneforce_1_1color.html#ab98aa3d36e8f19116cfd70448252f42b">neforce::color::transparent</a></div><div class="ttdeci">static constexpr color transparent() noexcept</div><div class="ttdoc">完全透明</div><div class="ttdef"><b>定义</b> <a href="color_8hpp_source.html#l00840">color.hpp:840</a></div></div>
-<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00071">optional.hpp:71</a></div></div>
-<div class="ttc" id="aclassneforce_1_1optional_html_acd91dfb42420087a4370f1147b3181e6"><div class="ttname"><a href="classneforce_1_1optional.html#acd91dfb42420087a4370f1147b3181e6">neforce::optional::value_or</a></div><div class="ttdeci">constexpr value_type value_or(value_type value) const &amp;noexcept(is_nothrow_copy_constructible_v&lt; value_type &gt;)</div><div class="ttdoc">取出存储的值的拷贝值</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00545">optional.hpp:545</a></div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00167">vector.hpp:167</a></div></div>
+<div class="ttc" id="aclassneforce_1_1color_html_a90e7aa75e880ac2f28b725be10f6b953"><div class="ttname"><a href="classneforce_1_1color.html#a90e7aa75e880ac2f28b725be10f6b953">neforce::color::black</a></div><div class="ttdeci">static constexpr color black() noexcept</div><div class="ttdoc">黑色</div><div class="ttdef"><b>定义</b> <a href="color_8hpp_source.html#l00811">color.hpp:811</a></div></div>
+<div class="ttc" id="aclassneforce_1_1color_html_ab98aa3d36e8f19116cfd70448252f42b"><div class="ttname"><a href="classneforce_1_1color.html#ab98aa3d36e8f19116cfd70448252f42b">neforce::color::transparent</a></div><div class="ttdeci">static constexpr color transparent() noexcept</div><div class="ttdoc">完全透明</div><div class="ttdef"><b>定义</b> <a href="color_8hpp_source.html#l00841">color.hpp:841</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html_a0aec6d3cfc90fbe9f5066b11002c215f"><div class="ttname"><a href="classneforce_1_1optional.html#a0aec6d3cfc90fbe9f5066b11002c215f">neforce::optional::value</a></div><div class="ttdeci">constexpr const_reference value() const &amp;</div><div class="ttdoc">取出存储的值</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00496">optional.hpp:496</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html_a96e209c242abe7ed27535b794261fd25"><div class="ttname"><a href="classneforce_1_1optional.html#a96e209c242abe7ed27535b794261fd25">neforce::optional::has_value</a></div><div class="ttdeci">constexpr bool has_value() const noexcept</div><div class="ttdoc">检查是否包含值</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00483">optional.hpp:483</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
 <div class="ttc" id="acolor_8hpp_html"><div class="ttname"><a href="color_8hpp.html">color.hpp</a></div><div class="ttdoc">颜色类</div></div>
-<div class="ttc" id="agroup___none_html_gae83f5d6b9256e35bb2781ebb286996d3"><div class="ttname"><a href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">neforce::none</a></div><div class="ttdeci">constexpr none_t none</div><div class="ttdoc">默认空表示</div><div class="ttdef"><b>定义</b> <a href="none_8hpp_source.html#l00073">none.hpp:73</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
-<div class="ttc" id="agroup___t_u_i_html_ga5a6710b179fd24c551c9b1c8c1719f0d"><div class="ttname"><a href="group___t_u_i.html#ga5a6710b179fd24c551c9b1c8c1719f0d">neforce::tui::color</a></div><div class="ttdeci">decorator color(color c)</div><div class="ttdoc">前景色装饰器</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00329">element.hpp:329</a></div></div>
+<div class="ttc" id="agroup___none_html_gae83f5d6b9256e35bb2781ebb286996d3"><div class="ttname"><a href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">neforce::none</a></div><div class="ttdeci">constexpr none_t none</div><div class="ttdoc">默认空表示</div><div class="ttdef"><b>定义</b> <a href="none_8hpp_source.html#l00074">none.hpp:74</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga5a6710b179fd24c551c9b1c8c1719f0d"><div class="ttname"><a href="group___t_u_i.html#ga5a6710b179fd24c551c9b1c8c1719f0d">neforce::tui::color</a></div><div class="ttdeci">decorator color(color c)</div><div class="ttdoc">前景色装饰器</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00658">element.hpp:658</a></div></div>
 <div class="ttc" id="agroup___type_erasure_functions_html_ga79793088dcb7b92aa900ebaef2c77aad"><div class="ttname"><a href="group___type_erasure_functions.html#ga79793088dcb7b92aa900ebaef2c77aad">neforce::end</a></div><div class="ttdeci">constexpr decltype(auto) end(Container &amp;cont) noexcept(noexcept(cont.end()))</div><div class="ttdoc">获取容器的结束迭代器</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00041">type_erase.hpp:41</a></div></div>
 <div class="ttc" id="agroup___type_erasure_functions_html_ga95ec604cbbeaea30e64f01a8790b5a92"><div class="ttname"><a href="group___type_erasure_functions.html#ga95ec604cbbeaea30e64f01a8790b5a92">neforce::begin</a></div><div class="ttdeci">constexpr decltype(auto) begin(Container &amp;cont) noexcept(noexcept(cont.begin()))</div><div class="ttdoc">获取容器的起始迭代器</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00030">type_erase.hpp:30</a></div></div>
 <div class="ttc" id="aoptional_8hpp_html"><div class="ttname"><a href="optional_8hpp.html">optional.hpp</a></div><div class="ttdoc">可选值类型</div></div>
@@ -200,7 +232,7 @@ $(function(){initNavTree('linear__gradient_8hpp_source.html','',''); });
 <div class="ttc" id="astructneforce_1_1tui_1_1linear__gradient_html_a5e4fc68a47cbe9113ceb0b0b29a4ab39"><div class="ttname"><a href="structneforce_1_1tui_1_1linear__gradient.html#a5e4fc68a47cbe9113ceb0b0b29a4ab39">neforce::tui::linear_gradient::linear_gradient</a></div><div class="ttdeci">linear_gradient(_NEFORCE color begin, struct color end)</div><div class="ttdoc">从起止颜色构造</div><div class="ttdef"><b>定义</b> <a href="#l00064">linear_gradient.hpp:64</a></div></div>
 <div class="ttc" id="astructneforce_1_1tui_1_1linear__gradient_html_a8074b6856a65e56085f463a321fb357d"><div class="ttname"><a href="structneforce_1_1tui_1_1linear__gradient.html#a8074b6856a65e56085f463a321fb357d">neforce::tui::linear_gradient::angle</a></div><div class="ttdeci">linear_gradient &amp; angle(const float a)</div><div class="ttdoc">设置渐变角度</div><div class="ttdef"><b>定义</b> <a href="#l00074">linear_gradient.hpp:74</a></div></div>
 <div class="ttc" id="astructneforce_1_1tui_1_1linear__gradient_html_a820858ddee37bab8131c9b6557b7d25e"><div class="ttname"><a href="structneforce_1_1tui_1_1linear__gradient.html#a820858ddee37bab8131c9b6557b7d25e">neforce::tui::linear_gradient::linear_gradient</a></div><div class="ttdeci">linear_gradient()</div><div class="ttdoc">默认构造</div><div class="ttdef"><b>定义</b> <a href="#l00054">linear_gradient.hpp:54</a></div></div>
-<div class="ttc" id="astructneforce_1_1tui_1_1linear__gradient_html_aab109a2d388d1783c58ac061985ccace"><div class="ttname"><a href="structneforce_1_1tui_1_1linear__gradient.html#aab109a2d388d1783c58ac061985ccace">neforce::tui::linear_gradient::sample</a></div><div class="ttdeci">_NEFORCE color sample(float t) const</div><div class="ttdoc">在指定位置采样颜色</div><div class="ttdef"><b>定义</b> <a href="#l00095">linear_gradient.hpp:95</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1linear__gradient_html_aab109a2d388d1783c58ac061985ccace"><div class="ttname"><a href="structneforce_1_1tui_1_1linear__gradient.html#aab109a2d388d1783c58ac061985ccace">neforce::tui::linear_gradient::sample</a></div><div class="ttdeci">_NEFORCE color sample(float t) const</div><div class="ttdoc">在指定位置采样颜色</div><div class="ttdef"><b>定义</b> <a href="#l00108">linear_gradient.hpp:108</a></div></div>
 <div class="ttc" id="avector_8hpp_html"><div class="ttname"><a href="vector_8hpp.html">vector.hpp</a></div><div class="ttdoc">动态大小数组容器</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
@@ -209,7 +241,7 @@ $(function(){initNavTree('linear__gradient_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>dom</b></li><li class="navelem"><a href="linear__gradient_8hpp.html">linear_gradient.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

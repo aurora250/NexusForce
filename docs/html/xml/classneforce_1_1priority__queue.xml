@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1priority__queue" kind="class" language="C++" prot="public">
     <compoundname>neforce::priority_queue</compoundname>
     <basecompoundref refid="structneforce_1_1icollector" prot="public" virt="non-virtual">neforce::icollector&lt; priority_queue&lt; T, vector&lt; T &gt;, less&lt; typename vector&lt; T &gt;::value_type &gt; &gt; &gt;</basecompoundref>
@@ -101,7 +101,6 @@
         <argsstring></argsstring>
         <name>pair_</name>
         <qualifiedname>neforce::priority_queue::pair_</qualifiedname>
-        <initializer>{<ref refid="structneforce_1_1default__construct__tag" kindref="compound">default_construct_tag</ref>{}}</initializer>
         <briefdescription>
 <para>压缩存储比较函数和底层容器 </para>
         </briefdescription>
@@ -146,9 +145,92 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="65" column="5"/>
-        <referencedby refid="classneforce_1_1priority__queue_1adaf518cea3c96bd6591b824b2797947b" compoundref="priority__queue_8hpp" startline="250" endline="253">neforce::priority_queue&lt; T, Sequence, Compare &gt;::equal_to</referencedby>
-        <referencedby refid="classneforce_1_1priority__queue_1a11c1bcd6e136c19fc980e7ceff6b150d" compoundref="priority__queue_8hpp" startline="261" endline="264">neforce::priority_queue&lt; T, Sequence, Compare &gt;::less_than</referencedby>
-        <referencedby refid="classneforce_1_1priority__queue_1a1c9cdc2231829ad13cb08086141ec4d6" compoundref="priority__queue_8hpp" startline="240" endline="242">neforce::priority_queue&lt; T, Sequence, Compare &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1priority__queue_1adaf518cea3c96bd6591b824b2797947b" compoundref="priority__queue_8hpp" startline="279" endline="282">neforce::priority_queue&lt; T, Sequence, Compare &gt;::equal_to</referencedby>
+        <referencedby refid="classneforce_1_1priority__queue_1a11c1bcd6e136c19fc980e7ceff6b150d" compoundref="priority__queue_8hpp" startline="290" endline="293">neforce::priority_queue&lt; T, Sequence, Compare &gt;::less_than</referencedby>
+        <referencedby refid="classneforce_1_1priority__queue_1a5417c1c9c36cf2c3b1d850a83db02747">neforce::priority_queue&lt; T, Sequence, Compare &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1priority__queue_1a28a4f40b0c1e35398cab5846bef5409d">neforce::priority_queue&lt; T, Sequence, Compare &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1priority__queue_1a9dca50d02317d0447bcb48497eb38c75" compoundref="priority__queue_8hpp" startline="93" endline="95">neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</referencedby>
+        <referencedby refid="classneforce_1_1priority__queue_1ab5803ec787274a810883997899a70b9c">neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</referencedby>
+        <referencedby refid="classneforce_1_1priority__queue_1a2c9499cc3f1cb810f99b3841c675d2d0">neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</referencedby>
+        <referencedby refid="classneforce_1_1priority__queue_1af5358938f33b4babd492d78649cf2abf" compoundref="priority__queue_8hpp" startline="266" endline="271">neforce::priority_queue&lt; T, Sequence, Compare &gt;::swap</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1priority__queue_1ab5803ec787274a810883997899a70b9c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</definition>
+        <argsstring>(const priority_queue &amp;)=default</argsstring>
+        <name>priority_queue</name>
+        <qualifiedname>neforce::priority_queue::priority_queue</qualifiedname>
+        <param>
+          <type>const priority_queue &amp;</type>
+        </param>
+        <briefdescription>
+<para>拷贝构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="70" column="5"/>
+        <references refid="classneforce_1_1priority__queue_1aade14a21862641cd7348ee89f39e6599">neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1priority__queue_1a2c9499cc3f1cb810f99b3841c675d2d0" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" noexceptexpression="is_nothrow_move_constructible_v&lt; compressed_pair&lt; Compare, Sequence &gt; &gt;" virt="non-virtual">
+        <type></type>
+        <definition>neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</definition>
+        <argsstring>(priority_queue &amp;&amp;) =default</argsstring>
+        <name>priority_queue</name>
+        <qualifiedname>neforce::priority_queue::priority_queue</qualifiedname>
+        <param>
+          <type>priority_queue &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>移动构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="75" column="5"/>
+        <references refid="group___type_special_member_function_checks_1gae20ac6ad74f8179d6959c23cbda15965" compoundref="type__traits_8hpp" startline="2862">neforce::is_nothrow_move_constructible_v</references>
+        <references refid="classneforce_1_1priority__queue_1aade14a21862641cd7348ee89f39e6599">neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1priority__queue_1a5417c1c9c36cf2c3b1d850a83db02747" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1priority__queue_1aade14a21862641cd7348ee89f39e6599" kindref="member">priority_queue</ref> &amp;</type>
+        <definition>priority_queue &amp; neforce::priority_queue&lt; T, Sequence, Compare &gt;::operator=</definition>
+        <argsstring>(const priority_queue &amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::priority_queue::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1priority__queue_1aade14a21862641cd7348ee89f39e6599" kindref="member">priority_queue</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>拷贝赋值运算符 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="81" column="20"/>
+        <references refid="classneforce_1_1priority__queue_1aade14a21862641cd7348ee89f39e6599">neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1priority__queue_1a28a4f40b0c1e35398cab5846bef5409d" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" noexceptexpression="is_nothrow_move_assignable_v&lt; compressed_pair&lt; Compare, Sequence &gt; &gt;" virt="non-virtual">
+        <type><ref refid="classneforce_1_1priority__queue_1aade14a21862641cd7348ee89f39e6599" kindref="member">priority_queue</ref> &amp;</type>
+        <definition>priority_queue &amp; neforce::priority_queue&lt; T, Sequence, Compare &gt;::operator=</definition>
+        <argsstring>(priority_queue &amp;&amp;) =default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::priority_queue::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1priority__queue_1aade14a21862641cd7348ee89f39e6599" kindref="member">priority_queue</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>移动赋值运算符 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="87" column="5"/>
+        <references refid="group___type_special_member_function_checks_1ga4e478e886bb3f1dba6b5b2033f6b4702" compoundref="type__traits_8hpp" startline="2923">neforce::is_nothrow_move_assignable_v</references>
+        <references refid="classneforce_1_1priority__queue_1aade14a21862641cd7348ee89f39e6599">neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1a9dca50d02317d0447bcb48497eb38c75" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" noexceptexpression="is_nothrow_default_constructible_v&lt; Sequence &gt; &amp;&amp;is_nothrow_copy_constructible_v&lt; Compare &gt;" virt="non-virtual">
         <type></type>
@@ -177,9 +259,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="71" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="71" bodyend="73"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="93" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="93" bodyend="95"/>
         <references refid="group___type_special_member_function_checks_1gac2ccc147b2ba5ce7bccbbda00d6f9fda" compoundref="type__traits_8hpp" startline="2826">neforce::is_nothrow_copy_constructible_v</references>
         <references refid="group___type_special_member_function_checks_1gae51579626a71da72af5702f35389d703" compoundref="type__traits_8hpp" startline="2844">neforce::is_nothrow_default_constructible_v</references>
+        <references refid="classneforce_1_1priority__queue_1aade14a21862641cd7348ee89f39e6599">neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1af48d340252ead031caec6643f08d1c09" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -220,9 +303,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="80" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="80" bodyend="83"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="102" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="102" bodyend="105"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1priority__queue_1aa96978fec494421186759f649c6fb73e" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="is_nothrow_move_constructible_v&lt; Sequence &gt; &amp;&amp;is_nothrow_copy_constructible_v&lt; Compare &gt;" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1priority__queue_1a9d79fc4f5e7a912873bb2fdb31edb4d1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</definition>
         <argsstring>(const Compare &amp;comp, Sequence &amp;&amp;seq)</argsstring>
@@ -261,10 +344,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="90" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="90" bodyend="94"/>
-        <references refid="group___type_special_member_function_checks_1gac2ccc147b2ba5ce7bccbbda00d6f9fda" compoundref="type__traits_8hpp" startline="2826">neforce::is_nothrow_copy_constructible_v</references>
-        <references refid="group___type_special_member_function_checks_1gae20ac6ad74f8179d6959c23cbda15965" compoundref="type__traits_8hpp" startline="2862">neforce::is_nothrow_move_constructible_v</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="112" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="112" bodyend="115"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1a16c68e5c4f02d01a220ab5ba9bd36769" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -335,7 +416,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="104" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="104" bodyend="108"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="125" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="125" bodyend="129"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1ad7cccd68ffab3e59a4dad8bed61ec35f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -394,7 +475,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="117" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="117" bodyend="120"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="138" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="138" bodyend="141"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1aad3a0ef8ccbb03807d7f288d3b579b6e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -465,7 +546,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="130" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="130" bodyend="133"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="151" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="151" bodyend="154"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1a4a065f7e993c8a2bfe15634c3890655a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -548,7 +629,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="144" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="144" bodyend="148"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="165" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="165" bodyend="169"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1a26bd9bb6e697be5f2cb0dd4c448c6194" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -631,8 +712,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="159" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="159" bodyend="163"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="180" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="180" bodyend="184"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1priority__queue_1a687c28bb0785476f271dee86a0617fc1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::priority_queue&lt; T, Sequence, Compare &gt;::~priority_queue</definition>
+        <argsstring>()=default</argsstring>
+        <name>~priority_queue</name>
+        <qualifiedname>neforce::priority_queue::~priority_queue</qualifiedname>
+        <briefdescription>
+<para>析构函数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="189" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1a8c01fd1741d405ff7b99937ba667fce6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(_NEFORCE declval&lt; Sequence &gt;().empty())" virt="non-virtual">
         <type>bool</type>
@@ -650,10 +746,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="169" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="169" bodyend="171"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="195" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="195" bodyend="197"/>
         <references refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447">neforce::declval</references>
-        <references refid="classneforce_1_1priority__queue_1a8c01fd1741d405ff7b99937ba667fce6" compoundref="priority__queue_8hpp" startline="169" endline="171">neforce::priority_queue&lt; T, Sequence, Compare &gt;::empty</references>
-        <referencedby refid="classneforce_1_1priority__queue_1a8c01fd1741d405ff7b99937ba667fce6" compoundref="priority__queue_8hpp" startline="169" endline="171">neforce::priority_queue&lt; T, Sequence, Compare &gt;::empty</referencedby>
+        <references refid="classneforce_1_1priority__queue_1a8c01fd1741d405ff7b99937ba667fce6" compoundref="priority__queue_8hpp" startline="195" endline="197">neforce::priority_queue&lt; T, Sequence, Compare &gt;::empty</references>
+        <referencedby refid="classneforce_1_1priority__queue_1a8c01fd1741d405ff7b99937ba667fce6" compoundref="priority__queue_8hpp" startline="195" endline="197">neforce::priority_queue&lt; T, Sequence, Compare &gt;::empty</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1a8ced163d7f01438d1f9c444ea0848975" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(_NEFORCE declval&lt; Sequence &gt;().size())" virt="non-virtual">
         <type><ref refid="classneforce_1_1priority__queue_1a0fd6e2361eba3c982db5517cb9fcfda4" kindref="member">size_type</ref></type>
@@ -671,10 +767,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="177" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="177" bodyend="179"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="203" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="203" bodyend="205"/>
         <references refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447">neforce::declval</references>
-        <references refid="classneforce_1_1priority__queue_1a8ced163d7f01438d1f9c444ea0848975" compoundref="priority__queue_8hpp" startline="177" endline="179">neforce::priority_queue&lt; T, Sequence, Compare &gt;::size</references>
-        <referencedby refid="classneforce_1_1priority__queue_1a8ced163d7f01438d1f9c444ea0848975" compoundref="priority__queue_8hpp" startline="177" endline="179">neforce::priority_queue&lt; T, Sequence, Compare &gt;::size</referencedby>
+        <references refid="classneforce_1_1priority__queue_1a8ced163d7f01438d1f9c444ea0848975" compoundref="priority__queue_8hpp" startline="203" endline="205">neforce::priority_queue&lt; T, Sequence, Compare &gt;::size</references>
+        <referencedby refid="classneforce_1_1priority__queue_1a8ced163d7f01438d1f9c444ea0848975" compoundref="priority__queue_8hpp" startline="203" endline="205">neforce::priority_queue&lt; T, Sequence, Compare &gt;::size</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1a46f280addd90a6b8a8c49f7c36bfd239" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(_NEFORCE declval&lt; Sequence &gt;().front())" virt="non-virtual">
         <type><ref refid="classneforce_1_1priority__queue_1ac6224c6676028996527499e9841117a0" kindref="member">const_reference</ref></type>
@@ -692,7 +788,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="187" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="187" bodyend="189"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="213" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="213" bodyend="215"/>
         <references refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447">neforce::declval</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1a641c6724ba132b90be443f3183404ba7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -722,7 +818,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="197" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="197" bodyend="200"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="223" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="223" bodyend="226"/>
         <references refid="group___heap_algorithms_1gac3fc86aae4db55fc90d4c29daa444181" compoundref="heap_8hpp" startline="234" endline="239">neforce::push_heap</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1acf56127f017d1347d9bcabb752810026" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -752,8 +848,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="208" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="208" bodyend="211"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="234" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="234" bodyend="237"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
         <references refid="group___heap_algorithms_1gac3fc86aae4db55fc90d4c29daa444181" compoundref="heap_8hpp" startline="234" endline="239">neforce::push_heap</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1abbe64577ced77e3812ee2fc71c366030" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -770,7 +866,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="218" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="218" bodyend="221"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="244" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="244" bodyend="247"/>
         <references refid="group___heap_algorithms_1ga25a45efe5bce7856a094ac013e7ef568" compoundref="heap_8hpp" startline="338" endline="344">neforce::pop_heap</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1a18e6a6ecbb790b7b6f2e66321372bee8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -816,11 +912,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="231" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="231" bodyend="234"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="257" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="257" bodyend="260"/>
         <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
         <references refid="group___heap_algorithms_1gac3fc86aae4db55fc90d4c29daa444181" compoundref="heap_8hpp" startline="234" endline="239">neforce::push_heap</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1priority__queue_1a1c9cdc2231829ad13cb08086141ec4d6" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="is_nothrow_swappable_v&lt; Sequence &gt; &amp;&amp;is_nothrow_swappable_v&lt; Compare &gt;" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1priority__queue_1af5358938f33b4babd492d78649cf2abf" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="is_nothrow_swappable_v&lt; compressed_pair&lt; Compare, Sequence &gt; &gt;" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::priority_queue&lt; T, Sequence, Compare &gt;::swap</definition>
         <argsstring>(priority_queue &amp;other)</argsstring>
@@ -847,9 +943,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="240" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="240" bodyend="242"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="266" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="266" bodyend="271"/>
+        <references refid="group___args_forward_functions_1ga57a2cf85645286e20c82caae70cd13dc" compoundref="type__traits_8hpp" startline="3084" endline="3086">neforce::addressof</references>
         <references refid="group___swap_utility_1gafcc46bf052d9d5c47c99d6a20dadd5bc" compoundref="type__traits_8hpp" startline="3967">neforce::is_nothrow_swappable_v</references>
         <references refid="classneforce_1_1priority__queue_1aade14a21862641cd7348ee89f39e6599">neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</references>
+        <references refid="classneforce_1_1priority__queue_1af5358938f33b4babd492d78649cf2abf" compoundref="priority__queue_8hpp" startline="266" endline="271">neforce::priority_queue&lt; T, Sequence, Compare &gt;::swap</references>
+        <referencedby refid="classneforce_1_1priority__queue_1af5358938f33b4babd492d78649cf2abf" compoundref="priority__queue_8hpp" startline="266" endline="271">neforce::priority_queue&lt; T, Sequence, Compare &gt;::swap</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1adaf518cea3c96bd6591b824b2797947b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(pair_.value==rhs.pair_.value)" virt="non-virtual">
         <type>bool</type>
@@ -882,7 +981,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="250" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="250" bodyend="253"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="279" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="279" bodyend="282"/>
         <references refid="classneforce_1_1priority__queue_1aade14a21862641cd7348ee89f39e6599">neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1priority__queue_1a11c1bcd6e136c19fc980e7ceff6b150d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(pair_.value&lt; rhs.pair_.value)" virt="non-virtual">
@@ -916,7 +1015,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="261" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="261" bodyend="264"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="290" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="290" bodyend="293"/>
         <references refid="classneforce_1_1priority__queue_1aade14a21862641cd7348ee89f39e6599">neforce::priority_queue&lt; T, Sequence, Compare &gt;::priority_queue</references>
       </memberdef>
     </sectiondef>
@@ -987,7 +1086,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="36" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="36" bodyend="265"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" line="36" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/priority_queue.hpp" bodystart="36" bodyend="294"/>
     <listofallmembers>
       <member refid="classneforce_1_1priority__queue_1ac6224c6676028996527499e9841117a0" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>const_reference</name></member>
       <member refid="classneforce_1_1priority__queue_1ad24207b5030ccb5f29832d0ad6193f9a" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>difference_type</name></member>
@@ -999,15 +1098,19 @@
       <member refid="structneforce_1_1icomparable_1aa385e40eb8ac8bdae736966ad0cf568f" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>operator!=</name></member>
       <member refid="structneforce_1_1icomparable_1a0641b58de65d6a0d5b87c2bcb47496a4" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>operator&lt;</name></member>
       <member refid="structneforce_1_1icomparable_1a313fba4bce20aced1ff0e6173ad6aab2" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>operator&lt;=</name></member>
+      <member refid="classneforce_1_1priority__queue_1a5417c1c9c36cf2c3b1d850a83db02747" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1priority__queue_1a28a4f40b0c1e35398cab5846bef5409d" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>operator=</name></member>
       <member refid="structneforce_1_1icomparable_1ab9b06f7293eb15299f8c7d5341bfbc83" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>operator==</name></member>
       <member refid="structneforce_1_1icomparable_1ab8de930acec5c0261656b787f576f08d" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>operator&gt;</name></member>
       <member refid="structneforce_1_1icomparable_1a644c6002f703eb487427daadfec8fb16" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>operator&gt;=</name></member>
       <member refid="classneforce_1_1priority__queue_1ae941d883f4e1a41889b1425a1dea49ea" prot="private" virt="non-virtual"><scope>neforce::priority_queue</scope><name>pair_</name></member>
       <member refid="classneforce_1_1priority__queue_1abbe64577ced77e3812ee2fc71c366030" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>pop</name></member>
       <member refid="classneforce_1_1priority__queue_1aade14a21862641cd7348ee89f39e6599" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>priority_queue</name></member>
+      <member refid="classneforce_1_1priority__queue_1ab5803ec787274a810883997899a70b9c" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>priority_queue</name></member>
+      <member refid="classneforce_1_1priority__queue_1a2c9499cc3f1cb810f99b3841c675d2d0" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>priority_queue</name></member>
       <member refid="classneforce_1_1priority__queue_1a9dca50d02317d0447bcb48497eb38c75" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>priority_queue</name></member>
       <member refid="classneforce_1_1priority__queue_1af48d340252ead031caec6643f08d1c09" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>priority_queue</name></member>
-      <member refid="classneforce_1_1priority__queue_1aa96978fec494421186759f649c6fb73e" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>priority_queue</name></member>
+      <member refid="classneforce_1_1priority__queue_1a9d79fc4f5e7a912873bb2fdb31edb4d1" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>priority_queue</name></member>
       <member refid="classneforce_1_1priority__queue_1a16c68e5c4f02d01a220ab5ba9bd36769" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>priority_queue</name></member>
       <member refid="classneforce_1_1priority__queue_1ad7cccd68ffab3e59a4dad8bed61ec35f" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>priority_queue</name></member>
       <member refid="classneforce_1_1priority__queue_1aad3a0ef8ccbb03807d7f288d3b579b6e" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>priority_queue</name></member>
@@ -1018,9 +1121,10 @@
       <member refid="classneforce_1_1priority__queue_1aa4fa8d7c66b686e5ce408fb5643038f6" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>reference</name></member>
       <member refid="classneforce_1_1priority__queue_1a8ced163d7f01438d1f9c444ea0848975" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>size</name></member>
       <member refid="classneforce_1_1priority__queue_1a0fd6e2361eba3c982db5517cb9fcfda4" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>size_type</name></member>
-      <member refid="classneforce_1_1priority__queue_1a1c9cdc2231829ad13cb08086141ec4d6" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>swap</name></member>
+      <member refid="classneforce_1_1priority__queue_1af5358938f33b4babd492d78649cf2abf" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>swap</name></member>
       <member refid="classneforce_1_1priority__queue_1a46f280addd90a6b8a8c49f7c36bfd239" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>top</name></member>
       <member refid="classneforce_1_1priority__queue_1ab5d1a16a405c590b91c3b45de4e00d8d" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>value_type</name></member>
+      <member refid="classneforce_1_1priority__queue_1a687c28bb0785476f271dee86a0617fc1" prot="public" virt="non-virtual"><scope>neforce::priority_queue</scope><name>~priority_queue</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

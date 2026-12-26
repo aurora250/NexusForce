@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: ssl_context.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('ssl__context_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('ssl__context_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,16 +114,19 @@ $(function(){initNavTree('ssl__context_8hpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>SSL/TLS上下文管理  
+<p>SSL/TLS 上下文管理  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="string_8hpp_source.html">NeForce/core/string/string.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="path_8hpp_source.html">NeForce/core/file/path.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="shared__ptr_8hpp_source.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="duration_8hpp_source.html">NeForce/core/time/duration.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="byte__size_8hpp_source.html">NeForce/core/utility/byte_size.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="none_8hpp_source.html">NeForce/core/utility/none.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="ssl__exception_8hpp_source.html">NeForce/network/ssl/ssl_exception.hpp</a>&quot;</code><br />
-<code>#include &lt;openssl/ssl.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="tls__types_8hpp_source.html">NeForce/network/ssl/tls/tls_types.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 ssl_context.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="ssl__context_8hpp__incl.svg" width="2540" height="1760"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="ssl__context_8hpp__incl.svg" width="3938" height="1942"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="ssl__context_8hpp_source.html">浏览该文件的源代码.</a></p>
@@ -110,20 +134,39 @@ ssl_context.hpp 的引用(Include)关系图:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
 <tr class="memitem:neforce_3A_3Assl_5Fcontext" id="r_neforce_3A_3Assl_5Fcontext"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ssl__context.html">neforce::ssl_context</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS上下文管理类  <a href="classneforce_1_1ssl__context.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS 上下文管理类  <a href="classneforce_1_1ssl__context.html#details">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
-<tr class="memitem:ga8cd1056eb4f34705dee4f99bbaf1374a" id="r_ga8cd1056eb4f34705dee4f99bbaf1374a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_s_l.html#ga8cd1056eb4f34705dee4f99bbaf1374a">neforce::ssl_method</a> { <a class="el" href="group___s_s_l.html#gga8cd1056eb4f34705dee4f99bbaf1374aa14d312999c21d820b35f5990c4304387">ssl_method::TLS_SERVER</a>
-, <a class="el" href="group___s_s_l.html#gga8cd1056eb4f34705dee4f99bbaf1374aae30c722b632bcb61025edd98637bb510">ssl_method::TLS_CLIENT</a>
-, <a class="el" href="group___s_s_l.html#gga8cd1056eb4f34705dee4f99bbaf1374aae63bbbfff9c05482d04d15b9734b6426">ssl_method::TLS_SERVER_DTLS</a>
-, <a class="el" href="group___s_s_l.html#gga8cd1056eb4f34705dee4f99bbaf1374aa20661d21cf4a40f3d04fac7ca9b4ca3b">ssl_method::TLS_CLIENT_DTLS</a>
+<tr class="memitem:ga56b911252c88bddc985b9f41d3e78c52" id="r_ga56b911252c88bddc985b9f41d3e78c52"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_s_l.html#ga56b911252c88bddc985b9f41d3e78c52">neforce::ssl_verify</a> : byte_t { <br />
+&#160;&#160;<a class="el" href="group___s_s_l.html#gga56b911252c88bddc985b9f41d3e78c52a334c4a4c42fdb79d7ebc3e73b517e6f8">ssl_verify::none</a>
+, <a class="el" href="group___s_s_l.html#gga56b911252c88bddc985b9f41d3e78c52af8fe68b4c4cba197efa9c8bbd45f144e">ssl_verify::peer</a>
+, <a class="el" href="group___s_s_l.html#gga56b911252c88bddc985b9f41d3e78c52a8ca53f9e68a523250269bce6770d09e4">ssl_verify::fail_if_no_peer_cert</a>
+, <a class="el" href="group___s_s_l.html#gga56b911252c88bddc985b9f41d3e78c52a4db21c84ad90c8ddf052f587c47a5fe7">ssl_verify::client_once</a>
+, <br />
+&#160;&#160;<a class="el" href="group___s_s_l.html#gga56b911252c88bddc985b9f41d3e78c52ad4a4d2a22ea7c5e81d7772f3f44700e0">ssl_verify::post_handshake</a>
+<br />
  }</td></tr>
-<tr class="memdesc:ga8cd1056eb4f34705dee4f99bbaf1374a"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS方法类型  <a href="group___s_s_l.html#ga8cd1056eb4f34705dee4f99bbaf1374a">更多...</a><br /></td></tr>
+<tr class="memdesc:ga56b911252c88bddc985b9f41d3e78c52"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS 对等方证书验证标志  <a href="group___s_s_l.html#ga56b911252c88bddc985b9f41d3e78c52">更多...</a><br /></td></tr>
+<tr class="memitem:ga09f8842df04b46fe26e269daaecd8878" id="r_ga09f8842df04b46fe26e269daaecd8878"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_s_l.html#ga09f8842df04b46fe26e269daaecd8878">neforce::ssl_option</a> : uint64_t { <br />
+ }</td></tr>
+<tr class="memdesc:ga09f8842df04b46fe26e269daaecd8878"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS 选项  <a href="group___s_s_l.html#ga09f8842df04b46fe26e269daaecd8878">更多...</a><br /></td></tr>
+<tr class="memitem:ga8cd1056eb4f34705dee4f99bbaf1374a" id="r_ga8cd1056eb4f34705dee4f99bbaf1374a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_s_l.html#ga8cd1056eb4f34705dee4f99bbaf1374a">neforce::ssl_method</a> { <a class="el" href="group___s_s_l.html#gga8cd1056eb4f34705dee4f99bbaf1374aa47327ed7f3a4f5ec15592630195f9493">ssl_method::tls_server</a>
+, <a class="el" href="group___s_s_l.html#gga8cd1056eb4f34705dee4f99bbaf1374aa745d7d2908cf1250df44ff3c641fba41">ssl_method::tls_client</a>
+, <a class="el" href="group___s_s_l.html#gga8cd1056eb4f34705dee4f99bbaf1374aa4ae7de752974fe06743860ebee9330cb">ssl_method::dtls_server</a>
+, <a class="el" href="group___s_s_l.html#gga8cd1056eb4f34705dee4f99bbaf1374aae2b6ac79db386b989cf998ec02bda9f0">ssl_method::dtls_client</a>
+ }</td></tr>
+<tr class="memdesc:ga8cd1056eb4f34705dee4f99bbaf1374a"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL/TLS 方法类型  <a href="group___s_s_l.html#ga8cd1056eb4f34705dee4f99bbaf1374a">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:ga059d198a7f0881a858d333a01f614832" id="r_ga059d198a7f0881a858d333a01f614832"><td class="memItemLeft">
+constexpr <a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>&#160;</td><td class="memItemRight"><b>neforce::tls12_short_connection_session_lifetime_cap</b></td></tr>
+<tr class="memdesc:ga059d198a7f0881a858d333a01f614832"><td class="mdescLeft">&#160;</td><td class="mdescRight">TLS 1.2 短连接加速的会话寿命上限 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>SSL/TLS上下文管理 </p>
-<p>此文件提供了SSL/TLS上下文的封装类，用于管理SSL连接的配置和状态。 基于OpenSSL库实现，支持TLS服务器和客户端模式。 </p>
+<div class="textblock"><p>SSL/TLS 上下文管理 </p>
+<p>此文件提供了 SSL/TLS 上下文的封装类，用于管理 SSL 连接的配置和状态。 </p>
 
 <p class="definition">在文件 <a class="el" href="ssl__context_8hpp_source.html">ssl_context.hpp</a> 中定义.</p>
 </div></div><!-- contents -->
@@ -140,7 +183,7 @@ ssl_context.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>ssl</b></li><li class="navelem"><a href="ssl__context_8hpp.html">ssl_context.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

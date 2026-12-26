@@ -1,41 +1,60 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1lock__free__queue_1_1implicit__producer" kind="struct" language="C++" prot="private">
     <compoundname>neforce::lock_free_queue::implicit_producer</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">neforce::lock_free_queue&lt; T, Traits &gt;::producer_base</basecompoundref>
+    <innerclass refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1_1block__index__entry" prot="private">neforce::lock_free_queue::implicit_producer::block_index_entry</innerclass>
+    <innerclass refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1_1block__index__header" prot="private">neforce::lock_free_queue::implicit_producer::block_index_header</innerclass>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1ae1633b64d79db22058ef2e56779fff4e" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>index_t</type>
+        <definition>index_t neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::INVALID_BLOCK_BASE</definition>
+        <argsstring></argsstring>
+        <name>INVALID_BLOCK_BASE</name>
+        <qualifiedname>neforce::lock_free_queue::implicit_producer::INVALID_BLOCK_BASE</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="2259" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2259" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a2faaeac6dcfab65ca7791410b261f346" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::next_block_index_capacity_</definition>
+        <argsstring></argsstring>
+        <name>next_block_index_capacity_</name>
+        <qualifiedname>neforce::lock_free_queue::implicit_producer::next_block_index_capacity_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="2382" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2382" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1aed3796d5810b42fb6910c1a00e7ab8ff" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; block_index_header * &gt;</type>
+        <definition>atomic&lt;block_index_header*&gt; neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::block_index_</definition>
+        <argsstring></argsstring>
+        <name>block_index_</name>
+        <qualifiedname>neforce::lock_free_queue::implicit_producer::block_index_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="2383" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2383" bodyend="2383"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a5b0ddc2a5e04263a3f28a2bc66f109e6" prot="public" static="no" mutable="no">
-        <type>implicit_producer *</type>
-        <definition>implicit_producer* neforce::lock_free_queue&lt; T &gt;::implicit_producer::next_</definition>
-        <argsstring></argsstring>
-        <name>next_</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::next_</qualifiedname>
-        <initializer>{nullptr}</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="222" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="222" bodyend="222"/>
-      </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a8fe27302c08520a469fe51b86997fbdb" prot="public" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
-        <definition>atomic&lt;bool&gt; neforce::lock_free_queue&lt; T &gt;::implicit_producer::inactive_</definition>
-        <argsstring></argsstring>
-        <name>inactive_</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::inactive_</qualifiedname>
-        <initializer>{false}</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="223" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="223" bodyend="223"/>
-      </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1acee29a007a68ba3b00aacf439df90a5f" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a26c5cef469a3fd770b1f0f0ff55c75f6" prot="public" static="no" mutable="no">
         <type><ref refid="structneforce_1_1thread__exit__listener" kindref="compound">thread_exit_listener</ref></type>
-        <definition>thread_exit_listener neforce::lock_free_queue&lt; T &gt;::implicit_producer::thread_exit_listener_</definition>
+        <definition>thread_exit_listener neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::thread_exit_listener_</definition>
         <argsstring></argsstring>
         <name>thread_exit_listener_</name>
         <qualifiedname>neforce::lock_free_queue::implicit_producer::thread_exit_listener_</qualifiedname>
@@ -45,138 +64,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="224" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="224" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a13558c57250452fe7e0e2c459602d8c1" prot="public" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &gt;</type>
-        <definition>atomic&lt;size_t&gt; neforce::lock_free_queue&lt; T &gt;::implicit_producer::tail_index_</definition>
-        <argsstring></argsstring>
-        <name>tail_index_</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::tail_index_</qualifiedname>
-        <initializer>{0}</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="226" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="226" bodyend="226"/>
-      </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a7c1f1aaf7297e0f3cf963fe2ff5a6cf2" prot="public" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &gt;</type>
-        <definition>atomic&lt;size_t&gt; neforce::lock_free_queue&lt; T &gt;::implicit_producer::head_index_</definition>
-        <argsstring></argsstring>
-        <name>head_index_</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::head_index_</qualifiedname>
-        <initializer>{0}</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="227" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="227" bodyend="227"/>
-      </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a00a5c6b5887a2017f5f2d811ba49be21" prot="public" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &gt;</type>
-        <definition>atomic&lt;size_t&gt; neforce::lock_free_queue&lt; T &gt;::implicit_producer::dequeue_optimistic_count_</definition>
-        <argsstring></argsstring>
-        <name>dequeue_optimistic_count_</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::dequeue_optimistic_count_</qualifiedname>
-        <initializer>{0}</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="228" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="228" bodyend="228"/>
-      </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1aacc1a89ea1d980bfd5d00bde800b4b0b" prot="public" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &gt;</type>
-        <definition>atomic&lt;size_t&gt; neforce::lock_free_queue&lt; T &gt;::implicit_producer::dequeue_overcommit_</definition>
-        <argsstring></argsstring>
-        <name>dequeue_overcommit_</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::dequeue_overcommit_</qualifiedname>
-        <initializer>{0}</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="229" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="229" bodyend="229"/>
-      </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1aaca7f376b5703a4580e0b135df7d694d" prot="public" static="no" mutable="no">
-        <type>block *</type>
-        <definition>block* neforce::lock_free_queue&lt; T &gt;::implicit_producer::tail_block_</definition>
-        <argsstring></argsstring>
-        <name>tail_block_</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::tail_block_</qualifiedname>
-        <initializer>{nullptr}</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="230" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="230" bodyend="230"/>
-      </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a67bda6d1bd0a715aa628b3ab92dc6f6f" prot="public" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; block_index_header * &gt;</type>
-        <definition>atomic&lt;block_index_header*&gt; neforce::lock_free_queue&lt; T &gt;::implicit_producer::block_index_</definition>
-        <argsstring></argsstring>
-        <name>block_index_</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::block_index_</qualifiedname>
-        <initializer>{nullptr}</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="231" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="231" bodyend="231"/>
-      </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1ab27446a9313a036b289036af78f3e7f7" prot="public" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::lock_free_queue&lt; T &gt;::implicit_producer::next_block_index_capacity_</definition>
-        <argsstring></argsstring>
-        <name>next_block_index_capacity_</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::next_block_index_capacity_</qualifiedname>
-        <initializer>{<ref refid="classneforce_1_1lock__free__queue_1a1bd3c4a7c58aa003d5d07b84f91e10cb" kindref="member">IMPLICIT_INITIAL_INDEX_SIZE</ref>}</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="232" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="232" bodyend="232"/>
-      </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a07e63180a09db4669578c01c2ec22bc2" prot="public" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1lock__free__queue_1a1ad4fee33d192832a72c2298547238e2" kindref="member">lock_free_queue</ref> *</type>
-        <definition>lock_free_queue* neforce::lock_free_queue&lt; T &gt;::implicit_producer::parent_</definition>
-        <argsstring></argsstring>
-        <name>parent_</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::parent_</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="234" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="234" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="2386" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2386" bodyend="-1"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1aa2923687700e61f5c2c4561587d35716" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
-        <type></type>
-        <definition>neforce::lock_free_queue&lt; T &gt;::implicit_producer::implicit_producer</definition>
-        <argsstring>(lock_free_queue *parent)</argsstring>
-        <name>implicit_producer</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::implicit_producer</qualifiedname>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a1188352eb6651f917756c455a7a011ce" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>struct</type>
+        <definition>friend struct mem_stats</definition>
+        <argsstring></argsstring>
+        <name>mem_stats</name>
+        <qualifiedname>neforce::lock_free_queue::implicit_producer::mem_stats</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1lock__free__queue_1a1ad4fee33d192832a72c2298547238e2" kindref="member">lock_free_queue</ref> *</type>
-          <declname>parent</declname>
+          <type>mem_stats</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -184,12 +83,32 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="236" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="236" bodyend="239"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="2389" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2389" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a35df245cb1f3fce9b0aa4dbbf1444887" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1ac84547c27707633c05d7ae2695b896c6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
-        <definition>neforce::lock_free_queue&lt; T &gt;::implicit_producer::~implicit_producer</definition>
-        <argsstring>()</argsstring>
+        <definition>neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::implicit_producer</definition>
+        <argsstring>(lock_free_queue *parent_)</argsstring>
+        <name>implicit_producer</name>
+        <qualifiedname>neforce::lock_free_queue::implicit_producer::implicit_producer</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1lock__free__queue_1a2e9744125633a56153f59ab879cdda43" kindref="member">lock_free_queue</ref> *</type>
+          <declname>parent_</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1860" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1860" bodyend="1863"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a5575ff884ebda1a586f9b05bfed06347" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::~implicit_producer</definition>
+        <argsstring>() override</argsstring>
         <name>~implicit_producer</name>
         <qualifiedname>neforce::lock_free_queue::implicit_producer::~implicit_producer</qualifiedname>
         <briefdescription>
@@ -198,50 +117,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="241" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="241" bodyend="280"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1865" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1865" bodyend="1904"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a4365de35b4fc69fdb4327cca59e89295" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>neforce::lock_free_queue&lt; T &gt;::implicit_producer::implicit_producer</definition>
-        <argsstring>(const implicit_producer &amp;)=delete</argsstring>
-        <name>implicit_producer</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::implicit_producer</qualifiedname>
-        <param>
-          <type>const implicit_producer &amp;</type>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="282" column="9"/>
-      </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1af2d372ab8cdaeec301dc605d01f55640" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>implicit_producer &amp;</type>
-        <definition>implicit_producer &amp; neforce::lock_free_queue&lt; T &gt;::implicit_producer::operator=</definition>
-        <argsstring>(const implicit_producer &amp;)=delete</argsstring>
-        <name>operator=</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::operator=</qualifiedname>
-        <param>
-          <type>const implicit_producer &amp;</type>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="283" column="27"/>
-      </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a513dfcf1f3c6613884faf797f69feed1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>void</type>
-        <definition>void neforce::lock_free_queue&lt; T &gt;::implicit_producer::enqueue</definition>
-        <argsstring>(T &amp;&amp;element)</argsstring>
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a10b75a7b15a221a08af0031ced19d661" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>allocation_mode</type>
+            <declname>alloc_mode</declname>
+            <defname>alloc_mode</defname>
+          </param>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::enqueue</definition>
+        <argsstring>(U &amp;&amp;element)</argsstring>
         <name>enqueue</name>
         <qualifiedname>neforce::lock_free_queue::implicit_producer::enqueue</qualifiedname>
         <param>
-          <type>T &amp;&amp;</type>
+          <type>U &amp;&amp;</type>
           <declname>element</declname>
         </param>
         <briefdescription>
@@ -250,16 +145,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="285" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="285" bodyend="318"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1907" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1907" bodyend="1958"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1aaf1f5f0be0dba91413ae3cb463ae4cd8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a7f26948cacf809eac51332de62326529" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
         <type>bool</type>
-        <definition>bool neforce::lock_free_queue&lt; T &gt;::implicit_producer::dequeue</definition>
-        <argsstring>(T &amp;element)</argsstring>
+        <definition>bool neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::dequeue</definition>
+        <argsstring>(U &amp;element)</argsstring>
         <name>dequeue</name>
         <qualifiedname>neforce::lock_free_queue::implicit_producer::dequeue</qualifiedname>
         <param>
-          <type>T &amp;</type>
+          <type>U &amp;</type>
           <declname>element</declname>
         </param>
         <briefdescription>
@@ -268,42 +168,80 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="320" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="320" bodyend="356"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1961" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1961" bodyend="2013"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1ab5340af5038834202ca5be6746a1e7ac" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::lock_free_queue&lt; T &gt;::implicit_producer::size_approx</definition>
-        <argsstring>() const</argsstring>
-        <name>size_approx</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::size_approx</qualifiedname>
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a8463e0f20753de04e87db9359141c5e2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>allocation_mode</type>
+            <declname>alloc_mode</declname>
+            <defname>alloc_mode</defname>
+          </param>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::enqueue_bulk</definition>
+        <argsstring>(It item_first, const size_t count)</argsstring>
+        <name>enqueue_bulk</name>
+        <qualifiedname>neforce::lock_free_queue::implicit_producer::enqueue_bulk</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>item_first</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>count</declname>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="358" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="358" bodyend="362"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="2016" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2016" bodyend="2158"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a695bfd262f93f8fdf8c3961676f87fb1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type>size_t</type>
+        <definition>size_t neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::dequeue_bulk</definition>
+        <argsstring>(It &amp;item_first, const size_t max)</argsstring>
+        <name>dequeue_bulk</name>
+        <qualifiedname>neforce::lock_free_queue::implicit_producer::dequeue_bulk</qualifiedname>
+        <param>
+          <type>It &amp;</type>
+          <declname>item_first</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="2161" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2161" bodyend="2256"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a32cdb44ee8a7071ba2b1934bef7943ca" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1ac5743cbfdacb638b99385dd4624717c4" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>allocation_mode</type>
+            <declname>alloc_mode</declname>
+            <defname>alloc_mode</defname>
+          </param>
+        </templateparamlist>
         <type>bool</type>
-        <definition>bool neforce::lock_free_queue&lt; T &gt;::implicit_producer::new_block_index</definition>
-        <argsstring>()</argsstring>
-        <name>new_block_index</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::new_block_index</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="365" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="365" bodyend="408"/>
-      </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1aa95e789becfa5963d66d01ed9a1491d5" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool neforce::lock_free_queue&lt; T &gt;::implicit_producer::insert_block_index_entry</definition>
-        <argsstring>(block_index_entry *&amp;idx_entry, size_t block_start_index)</argsstring>
+        <definition>bool neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::insert_block_index_entry</definition>
+        <argsstring>(block_index_entry *&amp;idx_entry, const index_t block_start_index)</argsstring>
         <name>insert_block_index_entry</name>
         <qualifiedname>neforce::lock_free_queue::implicit_producer::insert_block_index_entry</qualifiedname>
         <param>
@@ -311,7 +249,7 @@
           <declname>idx_entry</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const index_t</type>
           <declname>block_start_index</declname>
         </param>
         <briefdescription>
@@ -320,29 +258,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="410" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="410" bodyend="436"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="2275" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2275" bodyend="2305"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a7a90222e115aa000edaf3302c55144f4" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>block_index_entry *</type>
-        <definition>block_index_entry * neforce::lock_free_queue&lt; T &gt;::implicit_producer::get_block_index_entry_for_index</definition>
-        <argsstring>(size_t index) const</argsstring>
-        <name>get_block_index_entry_for_index</name>
-        <qualifiedname>neforce::lock_free_queue::implicit_producer::get_block_index_entry_for_index</qualifiedname>
-        <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-          <declname>index</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="438" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="438" bodyend="449"/>
-      </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1aa3a9b940f174cac1fb12dfab5a377e45" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a7f80cd1117039ac5db2d53a9cf09b407" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
-        <definition>void neforce::lock_free_queue&lt; T &gt;::implicit_producer::rewind_block_index_tail</definition>
+        <definition>void neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::rewind_block_index_tail</definition>
         <argsstring>()</argsstring>
         <name>rewind_block_index_tail</name>
         <qualifiedname>neforce::lock_free_queue::implicit_producer::rewind_block_index_tail</qualifiedname>
@@ -352,7 +272,61 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="451" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="451" bodyend="455"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="2307" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2307" bodyend="2312"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a61e1d2f5354c329d34b91d79011efdd8" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>block_index_entry *</type>
+        <definition>block_index_entry * neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::get_block_index_entry_for_index</definition>
+        <argsstring>(const index_t index) const</argsstring>
+        <name>get_block_index_entry_for_index</name>
+        <qualifiedname>neforce::lock_free_queue::implicit_producer::get_block_index_entry_for_index</qualifiedname>
+        <param>
+          <type>const index_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="2314" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2314" bodyend="2318"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a25f06a7e2e56f1152e845204fda9da69" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::get_block_index_index_for_index</definition>
+        <argsstring>(const index_t index, block_index_header *&amp;local_block_index) const</argsstring>
+        <name>get_block_index_index_for_index</name>
+        <qualifiedname>neforce::lock_free_queue::implicit_producer::get_block_index_index_for_index</qualifiedname>
+        <param>
+          <type>const index_t</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>block_index_header *&amp;</type>
+          <declname>local_block_index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="2320" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2320" bodyend="2334"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1implicit__producer_1a7cc64722a3db01e782543bdc1c05ca9b" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer::new_block_index</definition>
+        <argsstring>()</argsstring>
+        <name>new_block_index</name>
+        <qualifiedname>neforce::lock_free_queue::implicit_producer::new_block_index</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="2336" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2336" bodyend="2379"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -360,75 +334,49 @@
     <detaileddescription>
     </detaileddescription>
     <collaborationgraph>
-      <node id="5">
-        <label>neforce::atomic&lt; block_index_header * &gt;</label>
-        <link refid="structneforce_1_1atomic"/>
-      </node>
-      <node id="2">
-        <label>neforce::atomic&lt; bool &gt;</label>
-        <link refid="structneforce_1_1atomic_3_01bool_01_4"/>
-      </node>
-      <node id="4">
-        <label>neforce::atomic&lt; size_t &gt;</label>
-        <link refid="structneforce_1_1atomic"/>
-      </node>
-      <node id="6">
-        <label>neforce::lock_free_queue&lt; T &gt;</label>
-        <link refid="classneforce_1_1lock__free__queue"/>
-      </node>
       <node id="1">
-        <label>neforce::lock_free_queue&lt; T &gt;::implicit_producer</label>
+        <label>neforce::lock_free_queue&lt; T, Traits &gt;::implicit_producer</label>
         <childnode refid="2" relation="usage">
-          <edgelabel>inactive_</edgelabel>
-        </childnode>
-        <childnode refid="3" relation="usage">
           <edgelabel>thread_exit_listener_</edgelabel>
         </childnode>
-        <childnode refid="4" relation="usage">
-          <edgelabel>dequeue_optimistic_count_</edgelabel>
-          <edgelabel>dequeue_overcommit_</edgelabel>
-          <edgelabel>head_index_</edgelabel>
-          <edgelabel>tail_index_</edgelabel>
-        </childnode>
-        <childnode refid="5" relation="usage">
-          <edgelabel>block_index_</edgelabel>
-        </childnode>
-        <childnode refid="6" relation="usage">
-          <edgelabel>parent_</edgelabel>
-        </childnode>
       </node>
-      <node id="3">
+      <node id="2">
         <label>neforce::thread_exit_listener</label>
         <link refid="structneforce_1_1thread__exit__listener"/>
-        <childnode refid="3" relation="usage">
+        <childnode refid="2" relation="usage">
           <edgelabel>next</edgelabel>
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="221" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="221" bodyend="456"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1859" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1859" bodyend="2390"/>
     <listofallmembers>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a67bda6d1bd0a715aa628b3ab92dc6f6f" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>block_index_</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1aaf1f5f0be0dba91413ae3cb463ae4cd8" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>dequeue</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a00a5c6b5887a2017f5f2d811ba49be21" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>dequeue_optimistic_count_</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1aacc1a89ea1d980bfd5d00bde800b4b0b" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>dequeue_overcommit_</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a513dfcf1f3c6613884faf797f69feed1" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>enqueue</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a7a90222e115aa000edaf3302c55144f4" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>get_block_index_entry_for_index</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a7c1f1aaf7297e0f3cf963fe2ff5a6cf2" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>head_index_</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1aa2923687700e61f5c2c4561587d35716" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>implicit_producer</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a4365de35b4fc69fdb4327cca59e89295" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>implicit_producer</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a8fe27302c08520a469fe51b86997fbdb" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>inactive_</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1aa95e789becfa5963d66d01ed9a1491d5" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>insert_block_index_entry</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a32cdb44ee8a7071ba2b1934bef7943ca" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>new_block_index</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a5b0ddc2a5e04263a3f28a2bc66f109e6" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>next_</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1ab27446a9313a036b289036af78f3e7f7" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>next_block_index_capacity_</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1af2d372ab8cdaeec301dc605d01f55640" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>operator=</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a07e63180a09db4669578c01c2ec22bc2" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>parent_</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1aa3a9b940f174cac1fb12dfab5a377e45" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>rewind_block_index_tail</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1ab5340af5038834202ca5be6746a1e7ac" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>size_approx</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1aaca7f376b5703a4580e0b135df7d694d" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>tail_block_</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a13558c57250452fe7e0e2c459602d8c1" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>tail_index_</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1acee29a007a68ba3b00aacf439df90a5f" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>thread_exit_listener_</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a35df245cb1f3fce9b0aa4dbbf1444887" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>~implicit_producer</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1aed3796d5810b42fb6910c1a00e7ab8ff" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>block_index_</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a7f26948cacf809eac51332de62326529" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>dequeue</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a695bfd262f93f8fdf8c3961676f87fb1" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>dequeue_bulk</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1producer__base_1a62b1e05a9e309067d47ebe8db71dea49" prot="protected" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>dequeue_optimistic_count_</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1producer__base_1a9deab0afeba64f065ee3d38bd646dcc2" prot="protected" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>dequeue_overcommit_</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a10b75a7b15a221a08af0031ced19d661" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>enqueue</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a8463e0f20753de04e87db9359141c5e2" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>enqueue_bulk</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a61e1d2f5354c329d34b91d79011efdd8" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>get_block_index_entry_for_index</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a25f06a7e2e56f1152e845204fda9da69" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>get_block_index_index_for_index</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1producer__base_1a6d575894051df2c33fe0b7f61dcf39fe" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>get_tail</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1producer__base_1ac69f8196b4fe3733f4aa7d1d28654eef" prot="protected" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>head_index_</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1ac84547c27707633c05d7ae2695b896c6" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>implicit_producer</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1ac5743cbfdacb638b99385dd4624717c4" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>insert_block_index_entry</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1ae1633b64d79db22058ef2e56779fff4e" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>INVALID_BLOCK_BASE</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1producer__base_1a30bf6b78a3c0fd825b378f4da1bb3cb1" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>is_explicit_</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a7cc64722a3db01e782543bdc1c05ca9b" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>new_block_index</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a2faaeac6dcfab65ca7791410b261f346" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>next_block_index_capacity_</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1producer__base_1a7c4ef14397ecae49769e2edb9570811b" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>next_producer</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1producer__base_1a3b1726e93dd1683c3ef374cc2bc9f19f" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>parent_</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1producer__base_1adb1398dd60c0effb0c263ccf327ecc13" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>producer_base</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a7f80cd1117039ac5db2d53a9cf09b407" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>rewind_block_index_tail</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1producer__base_1ae7b51907cf1f676d15792cc44fcce6dd" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>size_approx</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1producer__base_1ab1555f885b1be554cf1a05143f727563" prot="protected" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>tail_block_</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1producer__base_1ac3cbbc700d48180489c57115d740712d" prot="protected" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>tail_index_</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a26c5cef469a3fd770b1f0f0ff55c75f6" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>thread_exit_listener_</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1implicit__producer_1a5575ff884ebda1a586f9b05bfed06347" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>~implicit_producer</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1producer__base_1a0b0b43e58d98385a68286bcdef5c42ce" prot="public" virt="virtual"><scope>neforce::lock_free_queue::implicit_producer</scope><name>~producer_base</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

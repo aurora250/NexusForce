@@ -1,0 +1,224 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: network_exception.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('network__exception_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">network_exception.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_UTIL_NETWORK_EXCEPTION_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_UTIL_NETWORK_EXCEPTION_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;NeForce/core/exception/system_exception.hpp&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span></div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="};">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="group___error_code.html#ga32f2f9b9c9f383cfadd6afc23908fb44">   15</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___error_code.html#ga32f2f9b9c9f383cfadd6afc23908fb44">network_errc</a> {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44a90272dda245ae1fb3cf197e91a8689dc">   16</a></span>    <a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a> = 1,        </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44a294ea92b1494a8527fab4be63404daec">   17</a></span>    <a class="code hl_enumvalue" href="group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44a294ea92b1494a8527fab4be63404daec">network_error</a> = 2,  </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44a456e19aeafa334241c7ff3f589547f9d">   18</a></span>    <a class="code hl_enumvalue" href="group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44a456e19aeafa334241c7ff3f589547f9d">parse_error</a> = 3,    </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44a3a169f67a2b179c0dcdd889bfce54d5f">   19</a></span>    <a class="code hl_enumvalue" href="group___d_n_s.html#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa3a169f67a2b179c0dcdd889bfce54d5f">server_failure</a> = 4, </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44aac273a9aa2a7a6e63ef477fa7f6d1980">   20</a></span>    truncated = 5,      </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44ad127767c98ad4b2df5e1ced8f906ee09">   21</a></span>    <a class="code hl_enumvalue" href="group___s_m_t_p.html#gga5f8c4abdb5eb4e4015c081f817908630ad127767c98ad4b2df5e1ced8f906ee09">no_record</a> = 6       </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>};</div>
+</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="foldopen" id="foldopen00030" data-start="{" data-end="};">
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classneforce_1_1network__error__category.html">   30</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1network__error__category.html">network_error_category</a> final : <span class="keyword">public</span> error_category {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classneforce_1_1network__error__category.html#a88862140813fbfe69988d515060618f6">   35</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_function" href="classneforce_1_1network__error__category.html#a88862140813fbfe69988d515060618f6">name</a>() const noexcept<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;network&quot;</span>; }</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classneforce_1_1network__error__category.html#ad42bbd59af4aa8a8930a05feb51aefe7">   44</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1network__error__category.html#ad42bbd59af4aa8a8930a05feb51aefe7">message</a>(<a class="code hl_typedef" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> ev) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>};</div>
+</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="group___error_code.html#ga7dbe75036a7dcaef33353baf63f8c497">   51</a></span>NEFORCE_API <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1error__category.html">error_category</a>&amp; <a class="code hl_function" href="group___error_code.html#ga7dbe75036a7dcaef33353baf63f8c497">network_category</a>() noexcept;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> <span class="comment">// ErrorCode</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span></div>
+<div class="foldopen" id="foldopen00064" data-start="{" data-end="};">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structneforce_1_1network__exception.html">   64</a></span>struct NEFORCE_API network_exception : system_exception {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structneforce_1_1network__exception.html#af8b4f2a69ce830d482bd1ad485e4c5a3">   69</a></span>    <span class="keyword">static</span> <a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a> <a class="code hl_function" href="structneforce_1_1network__exception.html#af8b4f2a69ce830d482bd1ad485e4c5a3">last_error</a>() noexcept;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    explicit network_exception(const <span class="keywordtype">char</span>* info = <span class="stringliteral">&quot;Network Operation or Action Failed.&quot;</span>,</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                               const <a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a> code = network_exception::<a class="code hl_function" href="structneforce_1_1network__exception.html#af8b4f2a69ce830d482bd1ad485e4c5a3">last_error</a>()) noexcept :</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    system_exception(info, code) {}</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keyword">explicit</span> <a class="code hl_struct" href="structneforce_1_1network__exception.html">network_exception</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; info, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a> code = <a class="code hl_function" href="structneforce_1_1network__exception.html#af8b4f2a69ce830d482bd1ad485e4c5a3">network_exception::last_error</a>()) noexcept :</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <a class="code hl_struct" href="structneforce_1_1system__exception.html">system_exception</a>(info, code) {}</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keyword">explicit</span> network_exception(<span class="keyword">const</span> error_code err) :</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    system_exception(err) {}</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keyword">explicit</span> network_exception(<span class="keyword">const</span> exception&amp; e) :</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    system_exception(e) {}</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    ~network_exception() <span class="keyword">override</span> = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="structneforce_1_1network__exception.html#adaa452d850f60ddb05ac7ccaa779894c">   86</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_function" href="structneforce_1_1network__exception.html#adaa452d850f60ddb05ac7ccaa779894c">type</a>() const noexcept<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;network_exception&quot;</span>; }</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="structneforce_1_1network__exception.html#ae6bb323e6546eaec48c38fb115477353">   87</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1exception.html">exception</a>* <a class="code hl_function" href="structneforce_1_1network__exception.html#ae6bb323e6546eaec48c38fb115477353">clone</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <span class="keyword">new</span> network_exception(*<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="structneforce_1_1network__exception.html#ab26eb92b995cc79e26a6990a4205a04b">   88</a></span>    <a class="code hl_define" href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">NEFORCE_NORETURN</a> <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1network__exception.html#ab26eb92b995cc79e26a6990a4205a04b">rethrow</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">throw</span> *<span class="keyword">this</span>; }</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>};</div>
+</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="foldopen" id="foldopen00097" data-start="" data-end="">
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="group___exceptions.html#ga025e34538695138294ebb474bec0c526">   97</a></span><span class="preprocessor">#define NEFORCE_ERROR_BUILD_NETWORK_CLASS(THIS, INFO)                                                              \</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="preprocessor">    struct NEFORCE_API THIS final : network_exception {                                                            \</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="preprocessor">        explicit THIS(const char* info = INFO, const error_code code = network_exception::last_error()) noexcept : \</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="preprocessor">        network_exception(info, code) {}                                                                           \</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="preprocessor">        explicit THIS(const string&amp; info, const error_code code = network_exception::last_error()) noexcept :      \</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="preprocessor">        network_exception(info, code) {}                                                                           \</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="preprocessor">        explicit THIS(const error_code err) :                                                                      \</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="preprocessor">        network_exception(err) {}                                                                                  \</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="preprocessor">        explicit THIS(const exception&amp; e) :                                                                        \</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="preprocessor">        network_exception(e) {}                                                                                    \</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="preprocessor">        ~THIS() override = default;                                                                                \</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="preprocessor">        NEFORCE_NODISCARD const char* type() const noexcept override { return #THIS; }                             \</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="preprocessor">        NEFORCE_NODISCARD exception* clone() const override { return new THIS(*this); }                            \</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="preprocessor">        NEFORCE_NORETURN void rethrow() const override { throw *this; }                                            \</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="preprocessor">    };</span></div>
+</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> <span class="comment">// Exceptions</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_UTIL_NETWORK_EXCEPTION_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1error__category_html"><div class="ttname"><a href="classneforce_1_1error__category.html">neforce::error_category</a></div><div class="ttdoc">错误类别抽象基类</div><div class="ttdef"><b>定义</b> <a href="error__category_8hpp_source.html#l00037">error_category.hpp:37</a></div></div>
+<div class="ttc" id="aclassneforce_1_1error__code_html"><div class="ttname"><a href="classneforce_1_1error__code.html">neforce::error_code</a></div><div class="ttdoc">错误码</div><div class="ttdef"><b>定义</b> <a href="error__code_8hpp_source.html#l00026">error_code.hpp:26</a></div></div>
+<div class="ttc" id="aclassneforce_1_1network__error__category_html"><div class="ttname"><a href="classneforce_1_1network__error__category.html">neforce::network_error_category</a></div><div class="ttdoc">网络错误类别</div><div class="ttdef"><b>定义</b> <a href="#l00030">network_exception.hpp:30</a></div></div>
+<div class="ttc" id="aclassneforce_1_1network__error__category_html_a88862140813fbfe69988d515060618f6"><div class="ttname"><a href="classneforce_1_1network__error__category.html#a88862140813fbfe69988d515060618f6">neforce::network_error_category::name</a></div><div class="ttdeci">const char * name() const noexcept override</div><div class="ttdoc">获取错误类别名称</div><div class="ttdef"><b>定义</b> <a href="#l00035">network_exception.hpp:35</a></div></div>
+<div class="ttc" id="aclassneforce_1_1network__error__category_html_ad42bbd59af4aa8a8930a05feb51aefe7"><div class="ttname"><a href="classneforce_1_1network__error__category.html#ad42bbd59af4aa8a8930a05feb51aefe7">neforce::network_error_category::message</a></div><div class="ttdeci">string message(int32_t ev) const override</div><div class="ttdoc">获取错误码对应的描述信息</div></div>
+<div class="ttc" id="agroup___core_types_html_gaa0af497ed9ed410d4c911b409653515a"><div class="ttname"><a href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">neforce::int32_t</a></div><div class="ttdeci">int int32_t</div><div class="ttdoc">32位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00109">typeinfo/types.hpp:109</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga47e7537834b2416e95fd9d3777c30022"><div class="ttname"><a href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">neforce::timeout</a></div><div class="ttdeci">task&lt; result&lt; T &gt; &gt; timeout(task&lt; T &gt; t, const milliseconds duration)</div><div class="ttdoc">给任务加超时</div><div class="ttdef"><b>定义</b> <a href="compose_8hpp_source.html#l00355">compose.hpp:355</a></div></div>
+<div class="ttc" id="agroup___d_n_s_html_gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa3a169f67a2b179c0dcdd889bfce54d5f"><div class="ttname"><a href="group___d_n_s.html#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa3a169f67a2b179c0dcdd889bfce54d5f">neforce::dns_response::server_failure</a></div><div class="ttdeci">@ server_failure</div><div class="ttdoc">服务器失败，无法处理查询</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00306">dns_message.hpp:306</a></div></div>
+<div class="ttc" id="agroup___error_code_html_ga32f2f9b9c9f383cfadd6afc23908fb44"><div class="ttname"><a href="group___error_code.html#ga32f2f9b9c9f383cfadd6afc23908fb44">neforce::network_errc</a></div><div class="ttdeci">network_errc</div><div class="ttdoc">网络通用错误码</div><div class="ttdef"><b>定义</b> <a href="#l00015">network_exception.hpp:15</a></div></div>
+<div class="ttc" id="agroup___error_code_html_ga7dbe75036a7dcaef33353baf63f8c497"><div class="ttname"><a href="group___error_code.html#ga7dbe75036a7dcaef33353baf63f8c497">neforce::network_category</a></div><div class="ttdeci">const error_category &amp; network_category() noexcept</div><div class="ttdoc">获取网络错误类别单例</div></div>
+<div class="ttc" id="agroup___error_code_html_gga32f2f9b9c9f383cfadd6afc23908fb44a294ea92b1494a8527fab4be63404daec"><div class="ttname"><a href="group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44a294ea92b1494a8527fab4be63404daec">neforce::network_errc::network_error</a></div><div class="ttdeci">@ network_error</div><div class="ttdoc">网络错误</div><div class="ttdef"><b>定义</b> <a href="#l00017">network_exception.hpp:17</a></div></div>
+<div class="ttc" id="agroup___error_code_html_gga32f2f9b9c9f383cfadd6afc23908fb44a456e19aeafa334241c7ff3f589547f9d"><div class="ttname"><a href="group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44a456e19aeafa334241c7ff3f589547f9d">neforce::network_errc::parse_error</a></div><div class="ttdeci">@ parse_error</div><div class="ttdoc">解析错误</div><div class="ttdef"><b>定义</b> <a href="#l00018">network_exception.hpp:18</a></div></div>
+<div class="ttc" id="agroup___performance_hints_html_gab99eaaeea0b03af7fb2b2eac5333eb61"><div class="ttname"><a href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">NEFORCE_NORETURN</a></div><div class="ttdeci">#define NEFORCE_NORETURN</div><div class="ttdoc">标记函数不会返回</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00840">c++config.hpp:840</a></div></div>
+<div class="ttc" id="agroup___s_m_t_p_html_gga5f8c4abdb5eb4e4015c081f817908630ad127767c98ad4b2df5e1ced8f906ee09"><div class="ttname"><a href="group___s_m_t_p.html#gga5f8c4abdb5eb4e4015c081f817908630ad127767c98ad4b2df5e1ced8f906ee09">neforce::mta_sts_status::no_record</a></div><div class="ttdeci">@ no_record</div><div class="ttdoc">_mta-sts TXT 记录不存在</div><div class="ttdef"><b>定义</b> <a href="smtp__transport__policy_8hpp_source.html#l00092">smtp_transport_policy.hpp:92</a></div></div>
+<div class="ttc" id="astructneforce_1_1exception_html"><div class="ttname"><a href="structneforce_1_1exception.html">neforce::exception</a></div><div class="ttdoc">异常基类</div><div class="ttdef"><b>定义</b> <a href="exception_8hpp_source.html#l00078">exception.hpp:78</a></div></div>
+<div class="ttc" id="astructneforce_1_1network__exception_html"><div class="ttname"><a href="structneforce_1_1network__exception.html">neforce::network_exception</a></div><div class="ttdoc">网络操作或行为异常</div><div class="ttdef"><b>定义</b> <a href="#l00064">network_exception.hpp:64</a></div></div>
+<div class="ttc" id="astructneforce_1_1network__exception_html_ab26eb92b995cc79e26a6990a4205a04b"><div class="ttname"><a href="structneforce_1_1network__exception.html#ab26eb92b995cc79e26a6990a4205a04b">neforce::network_exception::rethrow</a></div><div class="ttdeci">void rethrow() const override</div><div class="ttdoc">按当前动态类型重新抛出异常</div><div class="ttdef"><b>定义</b> <a href="#l00088">network_exception.hpp:88</a></div></div>
+<div class="ttc" id="astructneforce_1_1network__exception_html_adaa452d850f60ddb05ac7ccaa779894c"><div class="ttname"><a href="structneforce_1_1network__exception.html#adaa452d850f60ddb05ac7ccaa779894c">neforce::network_exception::type</a></div><div class="ttdeci">const char * type() const noexcept override</div><div class="ttdoc">获取异常类型</div><div class="ttdef"><b>定义</b> <a href="#l00086">network_exception.hpp:86</a></div></div>
+<div class="ttc" id="astructneforce_1_1network__exception_html_ae6bb323e6546eaec48c38fb115477353"><div class="ttname"><a href="structneforce_1_1network__exception.html#ae6bb323e6546eaec48c38fb115477353">neforce::network_exception::clone</a></div><div class="ttdeci">exception * clone() const override</div><div class="ttdoc">克隆当前动态类型的异常</div><div class="ttdef"><b>定义</b> <a href="#l00087">network_exception.hpp:87</a></div></div>
+<div class="ttc" id="astructneforce_1_1network__exception_html_af8b4f2a69ce830d482bd1ad485e4c5a3"><div class="ttname"><a href="structneforce_1_1network__exception.html#af8b4f2a69ce830d482bd1ad485e4c5a3">neforce::network_exception::last_error</a></div><div class="ttdeci">static error_code last_error() noexcept</div><div class="ttdoc">获取当前线程最后一次网络调用的系统错误码</div></div>
+<div class="ttc" id="astructneforce_1_1system__exception_html"><div class="ttname"><a href="structneforce_1_1system__exception.html">neforce::system_exception</a></div><div class="ttdoc">系统访问异常</div><div class="ttdef"><b>定义</b> <a href="system__exception_8hpp_source.html#l00016">system_exception.hpp:16</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>util</b></li><li class="navelem"><b>network_exception.hpp</b></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

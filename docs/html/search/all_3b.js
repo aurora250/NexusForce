@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['典型应用场景_0',['典型应用场景',['../group___bloom_filter.html#applications',1,'']]]
+  ['全局分配器_0',['全局分配器',['../group___global_allocator.html',1,'']]]
 ];

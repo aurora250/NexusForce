@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::ini_parser类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1ini__parser.html','','classneforce_1_1ini__parser-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1ini__parser.html','','classneforce_1_1ini__parser-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,36 +114,73 @@ $(function(){initNavTree('classneforce_1_1ini__parser.html','','classneforce_1_1
 </div><!--header-->
 <div class="contents">
 
-<p>INI配置解析器  
+<p>INI 配置解析器  
  <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="ini__parser_8hpp_source.html">ini_parser.hpp</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
+<tr class="memitem:a00c1721181d995f24a71185da9e62d09" id="r_a00c1721181d995f24a71185da9e62d09"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a00c1721181d995f24a71185da9e62d09">ini_parser</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text) noexcept</td></tr>
+<tr class="memdesc:a00c1721181d995f24a71185da9e62d09"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造借用输入的解析器  <br /></td></tr>
 <tr class="memitem:abffd5f73503c57ff268b05793e7faa0f" id="r_abffd5f73503c57ff268b05793e7faa0f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abffd5f73503c57ff268b05793e7faa0f">ini_parser</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> text)</td></tr>
-<tr class="memdesc:abffd5f73503c57ff268b05793e7faa0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
-<tr class="memitem:ab0a0e3d00893940a4746a11c3d7773ab" id="r_ab0a0e3d00893940a4746a11c3d7773ab"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1ini__document.html">ini_document</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab0a0e3d00893940a4746a11c3d7773ab">parse</a> ()</td></tr>
-<tr class="memdesc:ab0a0e3d00893940a4746a11c3d7773ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行解析  <br /></td></tr>
-<tr class="memitem:a628c7af5acbd7157f4edc1e7d0448705" id="r_a628c7af5acbd7157f4edc1e7d0448705"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1ini__document.html">ini_document</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a628c7af5acbd7157f4edc1e7d0448705">try_parse</a> ()</td></tr>
-<tr class="memdesc:a628c7af5acbd7157f4edc1e7d0448705"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试执行解析  <br /></td></tr>
+<tr class="memdesc:abffd5f73503c57ff268b05793e7faa0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造拥有输入的解析器  <br /></td></tr>
+<tr class="memitem:a69f9fc7160cec863cc78411c761052f7" id="r_a69f9fc7160cec863cc78411c761052f7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a69f9fc7160cec863cc78411c761052f7">ini_parser</a> (const char *text)</td></tr>
+<tr class="memdesc:a69f9fc7160cec863cc78411c761052f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造拥有输入的解析器  <br /></td></tr>
+<tr class="memitem:a477ce24545d779e052cf3ad01fab2bb2" id="r_a477ce24545d779e052cf3ad01fab2bb2"><td class="memItemLeft"><a class="el" href="classneforce_1_1ini__document.html">ini_document</a>&#160;</td><td class="memItemRight"><a class="el" href="#a477ce24545d779e052cf3ad01fab2bb2">parse</a> ()</td></tr>
+<tr class="memdesc:a477ce24545d779e052cf3ad01fab2bb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行解析  <br /></td></tr>
+<tr class="memitem:afc3257684bae5ecdf5029e2d3557963e" id="r_afc3257684bae5ecdf5029e2d3557963e"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ini__document.html">ini_document</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#afc3257684bae5ecdf5029e2d3557963e">try_parse</a> () noexcept</td></tr>
+<tr class="memdesc:afc3257684bae5ecdf5029e2d3557963e"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试执行解析  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>INI配置解析器 </p>
-<p>解析INI格式，支持以下特性：</p><ul>
-<li>节定义（[section]格式）</li>
-<li>键值对（key=value格式）</li>
-<li>注释（支持;和#开头的行）</li>
-<li>空白行处理</li>
-<li>引号包裹的值</li>
-<li>值前后的空白字符修剪</li>
+<div class="textblock"><p>INI 配置解析器 </p>
+<p>支持以下特性：</p><ul>
+<li>节定义（[section]）</li>
+<li>键值对（key = value）</li>
+<li>注释行（; 或 #）</li>
+<li>空行与值两侧空白</li>
+<li>单引号或双引号包裹的值</li>
+<li>同一节的重复键由后者覆盖</li>
+<li>同名节重复出现时重置该节 </li>
 </ul>
-<p>解析过程会维护行号和列号信息，便于错误定位。 </p>
 
-<p class="definition">在文件 <a class="el" href="ini__parser_8hpp_source.html">ini_parser.hpp</a> 第 <a class="el" href="ini__parser_8hpp_source.html#l00041">41</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="ini__parser_8hpp_source.html">ini_parser.hpp</a> 第 <a class="el" href="ini__parser_8hpp_source.html#l00039">39</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a00c1721181d995f24a71185da9e62d09" name="a00c1721181d995f24a71185da9e62d09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00c1721181d995f24a71185da9e62d09">&#9670;&#160;</a></span>ini_parser() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::ini_parser::ini_parser </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造借用输入的解析器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>输入文本，调用方需保证其生命周期不短于解析结果 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="abffd5f73503c57ff268b05793e7faa0f" name="abffd5f73503c57ff268b05793e7faa0f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abffd5f73503c57ff268b05793e7faa0f">&#9670;&#160;</a></span>ini_parser()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#abffd5f73503c57ff268b05793e7faa0f">&#9670;&#160;</a></span>ini_parser() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -139,35 +197,63 @@ Public 成员函数</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>构造函数 </p>
+<p>构造拥有输入的解析器 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">text</td><td>待解析的文本内容</td></tr>
+    <tr><td class="paramname">text</td><td>输入文本，解析器持有其副本 </td></tr>
   </table>
   </dd>
 </dl>
-<p>初始化解析器，创建空的文档对象，并将当前节设置为全局节。 </p>
 
-<p class="definition">在文件 <a class="el" href="ini__parser_8hpp_source.html">ini_parser.hpp</a> 第 <a class="el" href="ini__parser_8hpp_source.html#l00141">141</a> 行定义.</p>
+</div>
+</div>
+<a id="a69f9fc7160cec863cc78411c761052f7" name="a69f9fc7160cec863cc78411c761052f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69f9fc7160cec863cc78411c761052f7">&#9670;&#160;</a></span>ini_parser() <span class="overload">[3/3]</span></h2>
 
-<p class="reference">引用了 <a class="el" href="unique__ptr_8hpp_source.html#l00973">neforce::make_unique()</a>, <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a>.</p>
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::ini_parser::ini_parser </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造拥有输入的解析器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>输入文本，解析器持有其副本 </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="ab0a0e3d00893940a4746a11c3d7773ab" name="ab0a0e3d00893940a4746a11c3d7773ab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab0a0e3d00893940a4746a11c3d7773ab">&#9670;&#160;</a></span>parse()</h2>
+<a id="a477ce24545d779e052cf3ad01fab2bb2" name="a477ce24545d779e052cf3ad01fab2bb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a477ce24545d779e052cf3ad01fab2bb2">&#9670;&#160;</a></span>parse()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1ini__document.html">ini_document</a> &gt; neforce::ini_parser::parse </td>
+          <td class="memname"><a class="el" href="classneforce_1_1ini__document.html">ini_document</a> neforce::ini_parser::parse </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -176,35 +262,41 @@ Public 成员函数</h2></td></tr>
 </div><div class="memdoc">
 
 <p>执行解析 </p>
-<dl class="section return"><dt>返回</dt><dd>解析完成的文档对象 </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>解析完成的文档 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1ini__exception.html" title="INI格式操作失败">ini_exception</a></td><td>当解析遇到语法错误时抛出</td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1allocate__exception.html" title="内存分配异常">allocate_exception</a></td><td>内存分配失败时抛出 </td></tr>
   </table>
   </dd>
 </dl>
-<p>逐行解析整个文本内容，构建INI文档结构。 解析过程中遇到错误会抛出异常。 </p>
 
 </div>
 </div>
-<a id="a628c7af5acbd7157f4edc1e7d0448705" name="a628c7af5acbd7157f4edc1e7d0448705"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a628c7af5acbd7157f4edc1e7d0448705">&#9670;&#160;</a></span>try_parse()</h2>
+<a id="afc3257684bae5ecdf5029e2d3557963e" name="afc3257684bae5ecdf5029e2d3557963e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc3257684bae5ecdf5029e2d3557963e">&#9670;&#160;</a></span>try_parse()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1ini__document.html">ini_document</a> &gt; &gt; neforce::ini_parser::try_parse </td>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ini__document.html">ini_document</a> &gt; neforce::ini_parser::try_parse </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>尝试执行解析 </p>
-<dl class="section return"><dt>返回</dt><dd>解析结果的可选对象</dd></dl>
-<p>如果解析成功返回包含文档对象的optional， 如果解析失败返回空的optional。 </p>
+<dl class="section return"><dt>返回</dt><dd>成功时返回文档，失败时返回空 optional </dd></dl>
 
 </div>
 </div>
@@ -225,7 +317,7 @@ Public 成员函数</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1ini__parser.html">ini_parser</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

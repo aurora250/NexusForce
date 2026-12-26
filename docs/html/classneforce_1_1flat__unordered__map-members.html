@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1flat__unordered__map.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1flat__unordered__map.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -138,40 +159,55 @@ $(function(){initNavTree('classneforce_1_1flat__unordered__map.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a1602c2a46946952adbceeda862bea47f">flat_unordered_map</a>(std::initializer_list&lt; value_type &gt; ilist, const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a124f1d6f9034d2c68c4dcf1e2ea665ae">flat_unordered_map</a>(std::initializer_list&lt; value_type &gt; ilist, const size_type n, const hasher &amp;hf)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#ac1f6ae66c28000b8e6e5a91eb8a7faa3">flat_unordered_map</a>(std::initializer_list&lt; value_type &gt; ilist, const size_type n, const hasher &amp;hf, const key_equal &amp;eql)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a3c9bdc7fc3e207c2992ee7def7a3e747">hash_function</a>() const noexcept(noexcept(ht_.hash_function()))</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a7c5f9cc28b4e52bba1650d1937b7852b">hasher</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a27bf7103a5f05e65b3a9f77328c7a938">insert</a>(const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a4e50ffa669d7ea414e8ecf38a5e94351">insert</a>(value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#aa9ef487af7f1f6f300fac7c02d42bfc4">insert</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a2e036d79b078701b57ed3335db23d433">insert</a>(std::initializer_list&lt; value_type &gt; ilist)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#aa20e72f9866c5292bbadccf7173094bf">iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#acc2425b6db93d66292188a534f63eb1e">key_eql</a>() const noexcept(noexcept(ht_.key_eql()))</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#ae7586901a289197c05177bbdd1f2ba57">key_equal</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#abbdee45ad50876c915af4e05d3e26cd5">key_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a228dde9485839425007a6c82b74a7859">less_than</a>(const flat_unordered_map &amp;rhs) const noexcept(noexcept(ht_&lt; rhs.ht_))</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#aa1b5a8bddd11438a61a95b5290035213">load_factor</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#ae1426ae2a5ff00ec53e2825f491d22bc">mapped_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a572d2c4fcb3416d160c8e3aa8492fd9b">max_load_factor</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#af66a17785bf41448c1ca2ac7770c742d">max_load_factor</a>(const float lf) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a53cbf8397de86b3f822b89d2746ef2b6">max_size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a60a95eeb0ccdbecf4b3d129593f4388c">operator=</a>(const flat_unordered_map &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a971ac261339c322967ca5aaa8ddde389">operator=</a>(flat_unordered_map &amp;&amp;other) noexcept(is_nothrow_move_assignable_v&lt; base_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a91724220a0e4a9b32dbd08f1ad1caf3b">operator[]</a>(const key_type &amp;key)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a4bd57dbeeb7343f06a23e3e213e46c3a">pointer</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a44299c5151a155f29559b4d8a5e2c3ae">reference</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a3e5f5881fbe19e561fea1261c952cd54">rehash</a>(const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a95674354dbf5fcf4e4d2643c61dd2696">reserve</a>(const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a36a3024d698b15a35317a77f3e70038b">size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#acbcd7af6c052eda540bb70c2649a64e4">size_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#aaef7a038284b7e5f922eb44d5dd6f38e">swap</a>(flat_unordered_map &amp;other) noexcept(is_nothrow_swappable_v&lt; base_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a0427d24cf93aa1d16e0d2730caa91b05">value_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a24a7afaa29009633a2b8226b0787e2ac">flat_unordered_map</a>(const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#aea9f30992c0be1067a6b632a1f22469c">flat_unordered_map</a>(const size_type n, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a401f65d1cd1bac53ef0ee9bea16f9794">flat_unordered_map</a>(const size_type n, const hasher &amp;hf, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a686c10af204282bc854e4e14c9a0021b">flat_unordered_map</a>(const size_type n, const hasher &amp;hf, const key_equal &amp;eql, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#ae352041b9524ae9fd5fe52d1b9772f79">flat_unordered_map</a>(const flat_unordered_map &amp;other, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a652a11a32c42dcff0c3f24f786f0ea38">flat_unordered_map</a>(flat_unordered_map &amp;&amp;other, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#ab019929c2762e07b9214dc56c9bf7956">flat_unordered_map</a>(Iterator first, Iterator last, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#ab6f88eea947733ee00e6f7e047ee9171">flat_unordered_map</a>(Iterator first, Iterator last, const size_type n, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a1f8d2a4a9a0e3346ff6c23a688838cce">flat_unordered_map</a>(Iterator first, Iterator last, const size_type n, const hasher &amp;hf, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#aee907c3cc82b0d8e9765d7b2af2fb0bb">flat_unordered_map</a>(Iterator first, Iterator last, const size_type n, const hasher &amp;hf, const key_equal &amp;eql, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a8e29794b1a1e98bf1f302f9dd2ff5235">flat_unordered_map</a>(std::initializer_list&lt; value_type &gt; ilist, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a7ef6671c1d01088c2b60cfdfe275d3b8">flat_unordered_map</a>(std::initializer_list&lt; value_type &gt; ilist, const size_type n, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a607165fa00bbbf488d3002155b541071">flat_unordered_map</a>(std::initializer_list&lt; value_type &gt; ilist, const size_type n, const hasher &amp;hf, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a10300fe83a3908fd3ec94bbf28f49332">flat_unordered_map</a>(std::initializer_list&lt; value_type &gt; ilist, const size_type n, const hasher &amp;hf, const key_equal &amp;eql, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a30d9421defc6d08a65ba0114563c756a">get_allocator</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a3c9bdc7fc3e207c2992ee7def7a3e747">hash_function</a>() const noexcept(noexcept(ht_.hash_function()))</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a7c5f9cc28b4e52bba1650d1937b7852b">hasher</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a27bf7103a5f05e65b3a9f77328c7a938">insert</a>(const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a4e50ffa669d7ea414e8ecf38a5e94351">insert</a>(value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#aa9ef487af7f1f6f300fac7c02d42bfc4">insert</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a2e036d79b078701b57ed3335db23d433">insert</a>(std::initializer_list&lt; value_type &gt; ilist)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#aa20e72f9866c5292bbadccf7173094bf">iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#acc2425b6db93d66292188a534f63eb1e">key_eql</a>() const noexcept(noexcept(ht_.key_eql()))</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#ae7586901a289197c05177bbdd1f2ba57">key_equal</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#abbdee45ad50876c915af4e05d3e26cd5">key_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a228dde9485839425007a6c82b74a7859">less_than</a>(const flat_unordered_map &amp;rhs) const noexcept(noexcept(ht_&lt; rhs.ht_))</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#aa1b5a8bddd11438a61a95b5290035213">load_factor</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#ae1426ae2a5ff00ec53e2825f491d22bc">mapped_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a572d2c4fcb3416d160c8e3aa8492fd9b">max_load_factor</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#af66a17785bf41448c1ca2ac7770c742d">max_load_factor</a>(const float lf) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a53cbf8397de86b3f822b89d2746ef2b6">max_size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a60a95eeb0ccdbecf4b3d129593f4388c">operator=</a>(const flat_unordered_map &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a971ac261339c322967ca5aaa8ddde389">operator=</a>(flat_unordered_map &amp;&amp;other) noexcept(is_nothrow_move_assignable_v&lt; base_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a91724220a0e4a9b32dbd08f1ad1caf3b">operator[]</a>(const key_type &amp;key)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a4bd57dbeeb7343f06a23e3e213e46c3a">pointer</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a44299c5151a155f29559b4d8a5e2c3ae">reference</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a3e5f5881fbe19e561fea1261c952cd54">rehash</a>(const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a95674354dbf5fcf4e4d2643c61dd2696">reserve</a>(const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a36a3024d698b15a35317a77f3e70038b">size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#acbcd7af6c052eda540bb70c2649a64e4">size_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#aaef7a038284b7e5f922eb44d5dd6f38e">swap</a>(flat_unordered_map &amp;other) noexcept(is_nothrow_swappable_v&lt; base_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html#a0427d24cf93aa1d16e0d2730caa91b05">value_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

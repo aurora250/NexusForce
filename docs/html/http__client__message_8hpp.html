@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: http_client_message.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('http__client__message_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('http__client__message_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,15 +116,13 @@ $(function(){initNavTree('http__client__message_8hpp.html','',''); });
 
 <p>HTTP客户端消息结构  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="unordered__map_8hpp_source.html">NeForce/core/container/unordered_map.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="vector_8hpp_source.html">NeForce/core/container/vector.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="duration_8hpp_source.html">NeForce/core/time/duration.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="functional_2function_8hpp_source.html">NeForce/core/functional/function.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="http__session_8hpp_source.html">NeForce/network/http/http_session.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="ports_8hpp_source.html">NeForce/network/util/ports.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 http_client_message.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="http__client__message_8hpp__incl.svg" width="2927" height="2214"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="http__client__message_8hpp__incl.svg" width="3412" height="2395"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="http__client__message_8hpp_source.html">浏览该文件的源代码.</a></p>
@@ -114,6 +133,31 @@ http_client_message.hpp 的引用(Include)关系图:</div>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP客户端响应结构  <a href="structneforce_1_1http_1_1http__client__response.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fclient_5Frequest" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fclient_5Frequest"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__client__request.html">neforce::http::http_client_request</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP客户端请求结构  <a href="structneforce_1_1http_1_1http__client__request.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:ga42efc0a69821d90b593633f04f6aa24a" id="r_ga42efc0a69821d90b593633f04f6aa24a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p.html#ga42efc0a69821d90b593633f04f6aa24a">neforce::http::http_stream_completion</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p.html#gga42efc0a69821d90b593633f04f6aa24aab46fcfc8570e99c4f30c788b35032504">http_stream_completion::not_streaming</a>
+, <a class="el" href="group___h_t_t_p.html#gga42efc0a69821d90b593633f04f6aa24aad9a22d7a8178d5b42a8750123cbfe5b1">http_stream_completion::complete</a>
+, <a class="el" href="group___h_t_t_p.html#gga42efc0a69821d90b593633f04f6aa24aa38881e0a24039dc2621e1d6f86cb71f7">http_stream_completion::cancelled</a>
+, <a class="el" href="group___h_t_t_p.html#gga42efc0a69821d90b593633f04f6aa24aa56c27b1ab1a5a5a0eae853cabb4dc0c1">http_stream_completion::timed_out</a>
+, <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p.html#gga42efc0a69821d90b593633f04f6aa24aa26934eb377001f66e37289a5c93fe284">http_stream_completion::failed</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga42efc0a69821d90b593633f04f6aa24a"><td class="mdescLeft">&#160;</td><td class="mdescRight">流式交换的完成状态  <a href="group___h_t_t_p.html#ga42efc0a69821d90b593633f04f6aa24a">更多...</a><br /></td></tr>
+<tr class="memitem:gaa29308531155abd7160bb1cb22031d97" id="r_gaa29308531155abd7160bb1cb22031d97"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p.html#gaa29308531155abd7160bb1cb22031d97">neforce::http::http_client_error</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p.html#ggaa29308531155abd7160bb1cb22031d97a334c4a4c42fdb79d7ebc3e73b517e6f8">http_client_error::none</a>
+, <a class="el" href="group___h_t_t_p.html#ggaa29308531155abd7160bb1cb22031d97ab640a0ce465fa2a4150c36b305c1c11b">http_client_error::connect</a>
+, <a class="el" href="group___h_t_t_p.html#ggaa29308531155abd7160bb1cb22031d97a2541d938b0a58946090d7abdde0d3890">http_client_error::send</a>
+, <a class="el" href="group___h_t_t_p.html#ggaa29308531155abd7160bb1cb22031d97acbd71f0d3114139d38a8d080d610e5fd">http_client_error::receive</a>
+, <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p.html#ggaa29308531155abd7160bb1cb22031d97a90272dda245ae1fb3cf197e91a8689dc">http_client_error::timeout</a>
+, <a class="el" href="group___h_t_t_p.html#ggaa29308531155abd7160bb1cb22031d97a81788ba0d7d02d81c063dbca621ba11b">http_client_error::protocol</a>
+, <a class="el" href="group___h_t_t_p.html#ggaa29308531155abd7160bb1cb22031d97a38881e0a24039dc2621e1d6f86cb71f7">http_client_error::cancelled</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:gaa29308531155abd7160bb1cb22031d97"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP 客户端结构化错误分类  <a href="group___h_t_t_p.html#gaa29308531155abd7160bb1cb22031d97">更多...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>HTTP客户端消息结构 </p>
@@ -142,7 +186,7 @@ http_client_message.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="http__client__message_8hpp.html">http_client_message.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

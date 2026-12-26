@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: sqlite_connect.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('sqlite__connect_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('sqlite__connect_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -97,157 +118,148 @@ $(function(){initNavTree('sqlite__connect_8hpp_source.html','',''); });
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#ifdef NEFORCE_SUPPORT_SQLITE3</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#    ifdef NEFORCE_SUPPORT_SQLCIPHER</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#        include &lt;sqlcipher/sqlite3.h&gt;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#        include &lt;utility&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#    else</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#        include &lt;sqlite3.h&gt;</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#    endif</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#    include &quot;<a class="code" href="sql__connect__base_8hpp.html">NeForce/db/sql_connect_base.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
-<div class="foldopen" id="foldopen00051" data-start="{" data-end="};">
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html">   51</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#aef0ec5104d854cb5203bf213d736ffe6">sqlite_connect</a> final : <a class="code hl_struct" href="structneforce_1_1sql__connect__base.html">sql_connect_base</a>&lt;sqlite_connect&gt; {</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="preprocessor">#    ifdef NEFORCE_SUPPORT_SQLCIPHER</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">enum class</span> key_type : <a class="code hl_typedef" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> {</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        PBKDF2, </div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        RAW     </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    };</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="preprocessor">#    endif</span></div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a1a343fcf2bbaaff503d632100fc66eff">   70</a></span>    ::sqlite3* <a class="code hl_variable" href="structneforce_1_1sqlite__connect.html#a1a343fcf2bbaaff503d632100fc66eff">link_</a> = <span class="keyword">nullptr</span>; </div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">friend</span> <a class="code hl_struct" href="structneforce_1_1sql__connect__base.html">sql_connect_base&lt;sqlite_connect&gt;</a>;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keyword">mutable</span> <span class="keywordtype">string</span> last_error_;       </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keyword">mutable</span> <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> last_errno_ = 0; </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#aef0ec5104d854cb5203bf213d736ffe6">   83</a></span>    <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#aef0ec5104d854cb5203bf213d736ffe6">sqlite_connect</a>() noexcept { ::sqlite3_open(<span class="keyword">nullptr</span>, &amp;<a class="code hl_variable" href="structneforce_1_1sqlite__connect.html#a1a343fcf2bbaaff503d632100fc66eff">link_</a>); }</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a588feeac7cb97769b4eccf3b43b53b85">   90</a></span>    <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a588feeac7cb97769b4eccf3b43b53b85">~sqlite_connect</a>() noexcept<span class="keyword"> override </span>{ this-&gt;<a class="code hl_function" href="structneforce_1_1idb__connect.html#af6d6225fcd7850973d08c130e9cb616e">close</a>(); }</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a7cd9b61f152013234bd97f0cbfd421ca">  100</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a7cd9b61f152013234bd97f0cbfd421ca">connect</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1db__config.html">db_config</a>&amp; config) <span class="keyword">override</span>;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a8d04c2b9bb99c8ad714c4ac1d246feba">  109</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a8d04c2b9bb99c8ad714c4ac1d246feba">reconnect</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1db__config.html">db_config</a>&amp; config) <span class="keyword">override</span>;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="preprocessor">#    ifdef NEFORCE_SUPPORT_SQLCIPHER</span></div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span></div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1idb__connect.html#af553a444d6afed3dc7cdfaf6c4728781">connect</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1db__config.html">db_config</a>&amp; config, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; encryption_key, key_type type = key_type::PBKDF2);</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span></div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1idb__connect.html#ac3d675f377900b875bf98bf831153ba7">reconnect</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1db__config.html">db_config</a>&amp; config, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; encryption_key,</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>                                     key_type type = key_type::PBKDF2);</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> rekey(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; new_key, key_type type = key_type::PBKDF2);</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span><span class="preprocessor">#    endif</span></div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span></div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a568a4d9fea6863e8f89a9e4928fd5f51">  152</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a568a4d9fea6863e8f89a9e4928fd5f51">close</a>() noexcept override;</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span></div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#afc85e450674071723088a6f43d00b1f0">  159</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#afc85e450674071723088a6f43d00b1f0">set_character_set</a>(const <span class="keywordtype">string</span>&amp; encoding) override;</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span></div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a76631f00e78c164cf3a054e568085160">  165</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a76631f00e78c164cf3a054e568085160">get_character_set</a>() const override;</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a5062dfd748195979bd42fb5c0a0246b7">  171</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a5062dfd748195979bd42fb5c0a0246b7">get_error</a>() const override;</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span></div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a322d0550e145937eff76078824b15303">  177</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a322d0550e145937eff76078824b15303">get_errno</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> last_errno_; }</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span></div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a117076f9378c3dd0f4eae3fc452b346f">  184</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a117076f9378c3dd0f4eae3fc452b346f">update</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; sql) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span></div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a457523d521d3fee326ffe64d86bac49b">  191</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;idb_tb_result&gt;</a> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a457523d521d3fee326ffe64d86bac49b">query</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; sql) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span></div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#aea1f4286c81f388c7cd636c889817210">  198</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;idb_prepared_statement&gt;</a> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#aea1f4286c81f388c7cd636c889817210">prepare_statement</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; sql) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span></div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a382475b6cb6370908027adb8c74f139d">  204</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a382475b6cb6370908027adb8c74f139d">connected</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1sqlite__connect.html#a1a343fcf2bbaaff503d632100fc66eff">link_</a> != <span class="keyword">nullptr</span>; }</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span></div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#ae6e61413e9687cb08e1986cb689c0594">  210</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#ae6e61413e9687cb08e1986cb689c0594">is_valid</a>() <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> table_exists(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; table) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span> </div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <span class="keywordtype">size_t</span> batch_insert(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; table, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a>&amp; columns,</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>                        <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a>&gt;&amp; rows) <span class="keyword">override</span>;</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keywordtype">string</span> begin_sql() { <span class="keywordflow">return</span> <span class="stringliteral">&quot;BEGIN TRANSACTION&quot;</span>; }</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keywordtype">string</span> commit_sql() { <span class="keywordflow">return</span> <span class="stringliteral">&quot;COMMIT&quot;</span>; }</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    <span class="keywordtype">string</span> rollback_sql() { <span class="keywordflow">return</span> <span class="stringliteral">&quot;ROLLBACK&quot;</span>; }</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="keywordtype">string</span> table_exists_query(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; table)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;SELECT name FROM sqlite_master WHERE type=&#39;table&#39; AND name=&#39;&quot;</span> + table + <span class="stringliteral">&quot;&#39;&quot;</span>;</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    }</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>};</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#    include &quot;<a class="code" href="sql__connect__base_8hpp.html">NeForce/db/sql_connect_base.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="foldopen" id="foldopen00041" data-start="{" data-end="};">
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html">   41</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#aef0ec5104d854cb5203bf213d736ffe6">sqlite_connect</a> final : <a class="code hl_struct" href="structneforce_1_1sql__connect__base.html">sql_connect_base</a>&lt;sqlite_connect&gt; {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="};">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825b">   52</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825b">key_type</a> : <a class="code hl_typedef" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0">   53</a></span>        pbkdf2, </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825babdd166af3a63f7be696dd17a218a6ffb">   54</a></span>        raw     </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    };</div>
 </div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span></div>
-<div class="foldopen" id="foldopen00232" data-start="{" data-end="};">
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno"><a class="line" href="classneforce_1_1sqlite__factory.html">  232</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1sqlite__factory.html#aa545cce1f134286d19772fb83d5c5544">sqlite_factory</a> final : <span class="keyword">public</span> <a class="code hl_function" href="classneforce_1_1idb__factory.html#ac2d0b0dd016c27abaf402cc1ffdd4f5e">idb_factory</a> {</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span><span class="preprocessor">#    ifdef NEFORCE_SUPPORT_SQLCIPHER</span></div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <span class="keywordtype">string</span> encryption_key_;                                                </div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    sqlite_connect::key_type key_type_ = sqlite_connect::key_type::PBKDF2; </div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span><span class="preprocessor">#    endif</span></div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span> </div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span><span class="keyword">public</span>:</div>
-<div class="foldopen" id="foldopen00243" data-start="{" data-end="}">
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno"><a class="line" href="classneforce_1_1sqlite__factory.html#aa545cce1f134286d19772fb83d5c5544">  243</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1sqlite__factory.html#aa545cce1f134286d19772fb83d5c5544">sqlite_factory</a>(<a class="code hl_struct" href="structneforce_1_1db__config.html">db_config</a> config) :</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    <a class="code hl_function" href="classneforce_1_1idb__factory.html#ac2d0b0dd016c27abaf402cc1ffdd4f5e">idb_factory</a>(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(config)) {}</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#ae89818a40650b50434127f3803345779">   58</a></span>    <span class="keywordtype">void</span>* <a class="code hl_variable" href="structneforce_1_1sqlite__connect.html#ae89818a40650b50434127f3803345779">link_</a> = <span class="keyword">nullptr</span>; </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keyword">friend</span> <a class="code hl_struct" href="structneforce_1_1sql__connect__base.html">sql_connect_base&lt;sqlite_connect&gt;</a>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keyword">mutable</span> <span class="keywordtype">string</span> last_error_;       </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">mutable</span> <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> last_errno_ = 0; </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#aef0ec5104d854cb5203bf213d736ffe6">   71</a></span>    <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#aef0ec5104d854cb5203bf213d736ffe6">sqlite_connect</a>() noexcept;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a588feeac7cb97769b4eccf3b43b53b85">   78</a></span>    ~<a class="code hl_function" href="structneforce_1_1sqlite__connect.html#aef0ec5104d854cb5203bf213d736ffe6">sqlite_connect</a>() noexcept override;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a7cd9b61f152013234bd97f0cbfd421ca">   88</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a7cd9b61f152013234bd97f0cbfd421ca">connect</a>(const <a class="code hl_struct" href="structneforce_1_1db__config.html">db_config</a>&amp; config) override;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a8d04c2b9bb99c8ad714c4ac1d246feba">   95</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a8d04c2b9bb99c8ad714c4ac1d246feba">reconnect</a>(const <a class="code hl_struct" href="structneforce_1_1db__config.html">db_config</a>&amp; config) override;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="preprocessor">#    ifdef NEFORCE_SUPPORT_SQLCIPHER</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a7cd9b61f152013234bd97f0cbfd421ca">connect</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1db__config.html">db_config</a>&amp; config, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; encryption_key, <a class="code hl_enumeration" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825b">key_type</a> type = <a class="code hl_enumvalue" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0">key_type::pbkdf2</a>);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a8d04c2b9bb99c8ad714c4ac1d246feba">reconnect</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1db__config.html">db_config</a>&amp; config, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; encryption_key,</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>                                     <a class="code hl_enumeration" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825b">key_type</a> type = <a class="code hl_enumvalue" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0">key_type::pbkdf2</a>);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> rekey(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; new_key, <a class="code hl_enumeration" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825b">key_type</a> type = <a class="code hl_enumvalue" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0">key_type::pbkdf2</a>);</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a568a4d9fea6863e8f89a9e4928fd5f51">  136</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a568a4d9fea6863e8f89a9e4928fd5f51">close</a>() noexcept override;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#afc85e450674071723088a6f43d00b1f0">  143</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#afc85e450674071723088a6f43d00b1f0">set_character_set</a>(const <span class="keywordtype">string</span>&amp; encoding) override;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a76631f00e78c164cf3a054e568085160">  149</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a76631f00e78c164cf3a054e568085160">get_character_set</a>() const override;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a5062dfd748195979bd42fb5c0a0246b7">  155</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a5062dfd748195979bd42fb5c0a0246b7">get_error</a>() const override;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span></div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a322d0550e145937eff76078824b15303">  161</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a322d0550e145937eff76078824b15303">get_errno</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> last_errno_; }</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a117076f9378c3dd0f4eae3fc452b346f">  168</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a117076f9378c3dd0f4eae3fc452b346f">update</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; sql) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a457523d521d3fee326ffe64d86bac49b">  175</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;idb_tb_result&gt;</a> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a457523d521d3fee326ffe64d86bac49b">query</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; sql) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#aea1f4286c81f388c7cd636c889817210">  182</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;idb_prepared_statement&gt;</a> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#aea1f4286c81f388c7cd636c889817210">prepare_statement</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; sql) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#a382475b6cb6370908027adb8c74f139d">  188</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#a382475b6cb6370908027adb8c74f139d">connected</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1sqlite__connect.html#ae89818a40650b50434127f3803345779">link_</a> != <span class="keyword">nullptr</span>; }</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno"><a class="line" href="structneforce_1_1sqlite__connect.html#ae6e61413e9687cb08e1986cb689c0594">  194</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1sqlite__connect.html#ae6e61413e9687cb08e1986cb689c0594">is_valid</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> table_exists(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; table) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span> </div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <span class="keywordtype">size_t</span> batch_insert(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; table, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a>&amp; columns,</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>                        <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a>&gt;&amp; rows) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span> </div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    <span class="keywordtype">string</span> begin_sql() { <span class="keywordflow">return</span> <span class="stringliteral">&quot;BEGIN TRANSACTION&quot;</span>; }</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keywordtype">string</span> commit_sql() { <span class="keywordflow">return</span> <span class="stringliteral">&quot;COMMIT&quot;</span>; }</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keywordtype">string</span> rollback_sql() { <span class="keywordflow">return</span> <span class="stringliteral">&quot;ROLLBACK&quot;</span>; }</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keywordtype">string</span> table_exists_query(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; table)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;SELECT name FROM sqlite_master WHERE type=&#39;table&#39; AND name=&#39;&quot;</span> + <a class="code hl_enumvalue" href="group___markdown.html#ggaa6807bd0e37f4371bc040220949f59fbaaab9e1de16f38176f86d7a92ba337a8d">table</a> + <span class="stringliteral">&quot;&#39;&quot;</span>;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    }</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>};</div>
 </div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span> </div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span><span class="preprocessor">#    ifdef NEFORCE_SUPPORT_SQLCIPHER</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    <span class="keyword">explicit</span> <a class="code hl_class" href="classneforce_1_1sqlite__factory.html">sqlite_factory</a>(<a class="code hl_struct" href="structneforce_1_1db__config.html">db_config</a> config, <span class="keywordtype">string</span> encryption_key,</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>                            sqlite_connect::key_type type = sqlite_connect::key_type::PBKDF2) :</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    <a class="code hl_class" href="classneforce_1_1idb__factory.html">idb_factory</a>(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(config)),</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    encryption_key_(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(encryption_key)),</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    key_type_(type) {}</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span><span class="preprocessor">#    endif</span></div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span></div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno"><a class="line" href="classneforce_1_1sqlite__factory.html#aa87f4315b156e1f31440095a9a26aa98">  264</a></span>    <a class="code hl_struct" href="structneforce_1_1idb__connect.html">idb_connect</a>* <a class="code hl_function" href="classneforce_1_1sqlite__factory.html#aa87f4315b156e1f31440095a9a26aa98">create_connect</a>() <span class="keyword">override</span>;</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span></div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno"><a class="line" href="classneforce_1_1sqlite__factory.html#a79f5ff45c2040e27d4713a6c3f099d26">  271</a></span>    <a class="code hl_struct" href="structneforce_1_1idb__result.html">idb_result</a>* <a class="code hl_function" href="classneforce_1_1sqlite__factory.html#a79f5ff45c2040e27d4713a6c3f099d26">create_result</a>(<span class="keywordtype">void</span>* native_result) <span class="keyword">override</span>;</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>};</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span></div>
+<div class="foldopen" id="foldopen00216" data-start="{" data-end="};">
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno"><a class="line" href="classneforce_1_1sqlite__factory.html">  216</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1sqlite__factory.html#aa545cce1f134286d19772fb83d5c5544">sqlite_factory</a> final : <span class="keyword">public</span> <a class="code hl_function" href="classneforce_1_1idb__factory.html#ac2d0b0dd016c27abaf402cc1ffdd4f5e">idb_factory</a> {</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="preprocessor">#    ifdef NEFORCE_SUPPORT_SQLCIPHER</span></div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keywordtype">string</span> encryption_key_;                                                </div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <a class="code hl_enumeration" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825b">sqlite_connect::key_type</a> key_type_ = <a class="code hl_enumvalue" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0">sqlite_connect::key_type::pbkdf2</a>; </div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00227" data-start="{" data-end="}">
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno"><a class="line" href="classneforce_1_1sqlite__factory.html#aa545cce1f134286d19772fb83d5c5544">  227</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1sqlite__factory.html#aa545cce1f134286d19772fb83d5c5544">sqlite_factory</a>(<a class="code hl_struct" href="structneforce_1_1db__config.html">db_config</a> config) :</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <a class="code hl_function" href="classneforce_1_1idb__factory.html#ac2d0b0dd016c27abaf402cc1ffdd4f5e">idb_factory</a>(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(config)) {}</div>
 </div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span> <span class="comment">// SQLite3</span></div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> <span class="comment">// Database</span></div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span> </div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_DATABASE_SQLITE_CONNECT_HPP__</span></div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span><span class="preprocessor">#    ifdef NEFORCE_SUPPORT_SQLCIPHER</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1sqlite__factory.html#aa545cce1f134286d19772fb83d5c5544">sqlite_factory</a>(<a class="code hl_struct" href="structneforce_1_1db__config.html">db_config</a> config, <span class="keywordtype">string</span> encryption_key,</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>                            <a class="code hl_enumeration" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825b">sqlite_connect::key_type</a> type = <a class="code hl_enumvalue" href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0">sqlite_connect::key_type::pbkdf2</a>) :</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    <a class="code hl_class" href="classneforce_1_1idb__factory.html">idb_factory</a>(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(config)),</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    encryption_key_(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(encryption_key)),</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    key_type_(type) {}</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span></div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno"><a class="line" href="classneforce_1_1sqlite__factory.html#aa87f4315b156e1f31440095a9a26aa98">  248</a></span>    <a class="code hl_struct" href="structneforce_1_1idb__connect.html">idb_connect</a>* <a class="code hl_function" href="classneforce_1_1sqlite__factory.html#aa87f4315b156e1f31440095a9a26aa98">create_connect</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span></div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno"><a class="line" href="classneforce_1_1sqlite__factory.html#a79f5ff45c2040e27d4713a6c3f099d26">  255</a></span>    <a class="code hl_struct" href="structneforce_1_1idb__result.html">idb_result</a>* <a class="code hl_function" href="classneforce_1_1sqlite__factory.html#a79f5ff45c2040e27d4713a6c3f099d26">create_result</a>(<span class="keywordtype">void</span>* native_result) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>};</div>
+</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span> <span class="comment">// SQLite3</span></div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span> <span class="comment">// Database</span></div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span> </div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_DATABASE_SQLITE_CONNECT_HPP__</span></div>
 <div class="ttc" id="aclassneforce_1_1idb__factory_html"><div class="ttname"><a href="classneforce_1_1idb__factory.html">neforce::idb_factory</a></div><div class="ttdoc">数据库连接工厂抽象基类</div><div class="ttdef"><b>定义</b> <a href="db__interface_8hpp_source.html#l00362">db_interface.hpp:362</a></div></div>
 <div class="ttc" id="aclassneforce_1_1idb__factory_html_ac2d0b0dd016c27abaf402cc1ffdd4f5e"><div class="ttname"><a href="classneforce_1_1idb__factory.html#ac2d0b0dd016c27abaf402cc1ffdd4f5e">neforce::idb_factory::idb_factory</a></div><div class="ttdeci">idb_factory(db_config config) noexcept</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="db__interface_8hpp_source.html#l00371">db_interface.hpp:371</a></div></div>
-<div class="ttc" id="aclassneforce_1_1sqlite__factory_html"><div class="ttname"><a href="classneforce_1_1sqlite__factory.html">neforce::sqlite_factory</a></div><div class="ttdoc">SQLite连接工厂类</div><div class="ttdef"><b>定义</b> <a href="#l00232">sqlite_connect.hpp:232</a></div></div>
 <div class="ttc" id="aclassneforce_1_1sqlite__factory_html_a79f5ff45c2040e27d4713a6c3f099d26"><div class="ttname"><a href="classneforce_1_1sqlite__factory.html#a79f5ff45c2040e27d4713a6c3f099d26">neforce::sqlite_factory::create_result</a></div><div class="ttdeci">idb_result * create_result(void *native_result) override</div><div class="ttdoc">创建SQLite结果集对象</div></div>
-<div class="ttc" id="aclassneforce_1_1sqlite__factory_html_aa545cce1f134286d19772fb83d5c5544"><div class="ttname"><a href="classneforce_1_1sqlite__factory.html#aa545cce1f134286d19772fb83d5c5544">neforce::sqlite_factory::sqlite_factory</a></div><div class="ttdeci">sqlite_factory(db_config config)</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00243">sqlite_connect.hpp:243</a></div></div>
+<div class="ttc" id="aclassneforce_1_1sqlite__factory_html_aa545cce1f134286d19772fb83d5c5544"><div class="ttname"><a href="classneforce_1_1sqlite__factory.html#aa545cce1f134286d19772fb83d5c5544">neforce::sqlite_factory::sqlite_factory</a></div><div class="ttdeci">sqlite_factory(db_config config)</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00227">sqlite_connect.hpp:227</a></div></div>
 <div class="ttc" id="aclassneforce_1_1sqlite__factory_html_aa87f4315b156e1f31440095a9a26aa98"><div class="ttname"><a href="classneforce_1_1sqlite__factory.html#aa87f4315b156e1f31440095a9a26aa98">neforce::sqlite_factory::create_connect</a></div><div class="ttdeci">idb_connect * create_connect() override</div><div class="ttdoc">创建SQLite连接对象</div></div>
-<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00206">unique_ptr.hpp:206</a></div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00167">vector.hpp:167</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga146242c39a2b187142d7b3ca35872740"><div class="ttname"><a href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">neforce::byte_t</a></div><div class="ttdeci">unsigned char byte_t</div><div class="ttdoc">字节类型，定义为无符号字符</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00036">typeinfo/types.hpp:36</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00109">typeinfo/types.hpp:109</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
-<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00022">string_view.hpp:22</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga146242c39a2b187142d7b3ca35872740"><div class="ttname"><a href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">neforce::byte_t</a></div><div class="ttdeci">unsigned char byte_t</div><div class="ttdoc">字节类型，定义为无符号字符</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00039">typeinfo/types.hpp:39</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___markdown_html_ggaa6807bd0e37f4371bc040220949f59fbaaab9e1de16f38176f86d7a92ba337a8d"><div class="ttname"><a href="group___markdown.html#ggaa6807bd0e37f4371bc040220949f59fbaaab9e1de16f38176f86d7a92ba337a8d">neforce::md_block_kind::table</a></div><div class="ttdeci">@ table</div><div class="ttdoc">管道表格</div><div class="ttdef"><b>定义</b> <a href="markdown__value_8hpp_source.html#l00303">markdown_value.hpp:303</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
 <div class="ttc" id="asql__connect__base_8hpp_html"><div class="ttname"><a href="sql__connect__base_8hpp.html">sql_connect_base.hpp</a></div><div class="ttdoc">SQL连接CRTP基类</div></div>
-<div class="ttc" id="astructneforce_1_1db__config_html"><div class="ttname"><a href="structneforce_1_1db__config.html">neforce::db_config</a></div><div class="ttdoc">数据库连接配置结构</div><div class="ttdef"><b>定义</b> <a href="db__config_8hpp_source.html#l00091">db_config.hpp:91</a></div></div>
+<div class="ttc" id="astructneforce_1_1db__config_html"><div class="ttname"><a href="structneforce_1_1db__config.html">neforce::db_config</a></div><div class="ttdoc">数据库连接配置结构</div><div class="ttdef"><b>定义</b> <a href="db__config_8hpp_source.html#l00060">db_config.hpp:60</a></div></div>
 <div class="ttc" id="astructneforce_1_1idb__connect_html"><div class="ttname"><a href="structneforce_1_1idb__connect.html">neforce::idb_connect</a></div><div class="ttdoc">数据库连接抽象基类</div><div class="ttdef"><b>定义</b> <a href="db__interface_8hpp_source.html#l00200">db_interface.hpp:200</a></div></div>
-<div class="ttc" id="astructneforce_1_1idb__connect_html_ac3d675f377900b875bf98bf831153ba7"><div class="ttname"><a href="structneforce_1_1idb__connect.html#ac3d675f377900b875bf98bf831153ba7">neforce::idb_connect::reconnect</a></div><div class="ttdeci">virtual bool reconnect(const db_config &amp;config)=0</div><div class="ttdoc">重新连接</div></div>
-<div class="ttc" id="astructneforce_1_1idb__connect_html_af553a444d6afed3dc7cdfaf6c4728781"><div class="ttname"><a href="structneforce_1_1idb__connect.html#af553a444d6afed3dc7cdfaf6c4728781">neforce::idb_connect::connect</a></div><div class="ttdeci">virtual bool connect(const db_config &amp;config)=0</div><div class="ttdoc">建立连接</div></div>
-<div class="ttc" id="astructneforce_1_1idb__connect_html_af6d6225fcd7850973d08c130e9cb616e"><div class="ttname"><a href="structneforce_1_1idb__connect.html#af6d6225fcd7850973d08c130e9cb616e">neforce::idb_connect::close</a></div><div class="ttdeci">virtual void close()=0</div><div class="ttdoc">关闭连接</div></div>
 <div class="ttc" id="astructneforce_1_1idb__result_html"><div class="ttname"><a href="structneforce_1_1idb__result.html">neforce::idb_result</a></div><div class="ttdoc">数据库结果集抽象基类</div><div class="ttdef"><b>定义</b> <a href="db__interface_8hpp_source.html#l00044">db_interface.hpp:44</a></div></div>
 <div class="ttc" id="astructneforce_1_1sql__connect__base_html"><div class="ttname"><a href="structneforce_1_1sql__connect__base.html">neforce::sql_connect_base</a></div><div class="ttdoc">SQL连接CRTP基类</div><div class="ttdef"><b>定义</b> <a href="sql__connect__base_8hpp_source.html#l00038">sql_connect_base.hpp:38</a></div></div>
 <div class="ttc" id="astructneforce_1_1sqlite__connect_html_a117076f9378c3dd0f4eae3fc452b346f"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a117076f9378c3dd0f4eae3fc452b346f">neforce::sqlite_connect::update</a></div><div class="ttdeci">bool update(const string &amp;sql) const override</div><div class="ttdoc">执行非查询SQL语句</div></div>
-<div class="ttc" id="astructneforce_1_1sqlite__connect_html_a1a343fcf2bbaaff503d632100fc66eff"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a1a343fcf2bbaaff503d632100fc66eff">neforce::sqlite_connect::link_</a></div><div class="ttdeci">::sqlite3 * link_</div><div class="ttdoc">SQLite数据库连接句柄</div><div class="ttdef"><b>定义</b> <a href="#l00070">sqlite_connect.hpp:70</a></div></div>
-<div class="ttc" id="astructneforce_1_1sqlite__connect_html_a322d0550e145937eff76078824b15303"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a322d0550e145937eff76078824b15303">neforce::sqlite_connect::get_errno</a></div><div class="ttdeci">uint32_t get_errno() const override</div><div class="ttdoc">获取最后错误码</div><div class="ttdef"><b>定义</b> <a href="#l00177">sqlite_connect.hpp:177</a></div></div>
-<div class="ttc" id="astructneforce_1_1sqlite__connect_html_a382475b6cb6370908027adb8c74f139d"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a382475b6cb6370908027adb8c74f139d">neforce::sqlite_connect::connected</a></div><div class="ttdeci">bool connected() const override</div><div class="ttdoc">检查连接是否已建立</div><div class="ttdef"><b>定义</b> <a href="#l00204">sqlite_connect.hpp:204</a></div></div>
+<div class="ttc" id="astructneforce_1_1sqlite__connect_html_a322d0550e145937eff76078824b15303"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a322d0550e145937eff76078824b15303">neforce::sqlite_connect::get_errno</a></div><div class="ttdeci">uint32_t get_errno() const override</div><div class="ttdoc">获取最后错误码</div><div class="ttdef"><b>定义</b> <a href="#l00161">sqlite_connect.hpp:161</a></div></div>
+<div class="ttc" id="astructneforce_1_1sqlite__connect_html_a382475b6cb6370908027adb8c74f139d"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a382475b6cb6370908027adb8c74f139d">neforce::sqlite_connect::connected</a></div><div class="ttdeci">bool connected() const override</div><div class="ttdoc">检查连接是否已建立</div><div class="ttdef"><b>定义</b> <a href="#l00188">sqlite_connect.hpp:188</a></div></div>
 <div class="ttc" id="astructneforce_1_1sqlite__connect_html_a457523d521d3fee326ffe64d86bac49b"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a457523d521d3fee326ffe64d86bac49b">neforce::sqlite_connect::query</a></div><div class="ttdeci">unique_ptr&lt; idb_tb_result &gt; query(const string &amp;sql) const override</div><div class="ttdoc">执行查询SQL语句</div></div>
 <div class="ttc" id="astructneforce_1_1sqlite__connect_html_a5062dfd748195979bd42fb5c0a0246b7"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a5062dfd748195979bd42fb5c0a0246b7">neforce::sqlite_connect::get_error</a></div><div class="ttdeci">string_view get_error() const override</div><div class="ttdoc">获取最后错误信息</div></div>
 <div class="ttc" id="astructneforce_1_1sqlite__connect_html_a568a4d9fea6863e8f89a9e4928fd5f51"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a568a4d9fea6863e8f89a9e4928fd5f51">neforce::sqlite_connect::close</a></div><div class="ttdeci">void close() noexcept override</div><div class="ttdoc">关闭数据库连接</div></div>
-<div class="ttc" id="astructneforce_1_1sqlite__connect_html_a588feeac7cb97769b4eccf3b43b53b85"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a588feeac7cb97769b4eccf3b43b53b85">neforce::sqlite_connect::~sqlite_connect</a></div><div class="ttdeci">~sqlite_connect() noexcept override</div><div class="ttdoc">析构函数</div><div class="ttdef"><b>定义</b> <a href="#l00090">sqlite_connect.hpp:90</a></div></div>
+<div class="ttc" id="astructneforce_1_1sqlite__connect_html_a6e061d130c56e14a29f6e20818ab825b"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825b">neforce::sqlite_connect::key_type</a></div><div class="ttdeci">key_type</div><div class="ttdoc">SQLCipher 加密密钥类型</div><div class="ttdef"><b>定义</b> <a href="#l00052">sqlite_connect.hpp:52</a></div></div>
+<div class="ttc" id="astructneforce_1_1sqlite__connect_html_a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0">neforce::sqlite_connect::key_type::pbkdf2</a></div><div class="ttdeci">@ pbkdf2</div><div class="ttdoc">口令派生</div><div class="ttdef"><b>定义</b> <a href="#l00053">sqlite_connect.hpp:53</a></div></div>
 <div class="ttc" id="astructneforce_1_1sqlite__connect_html_a76631f00e78c164cf3a054e568085160"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a76631f00e78c164cf3a054e568085160">neforce::sqlite_connect::get_character_set</a></div><div class="ttdeci">string_view get_character_set() const override</div><div class="ttdoc">获取当前字符集</div></div>
 <div class="ttc" id="astructneforce_1_1sqlite__connect_html_a7cd9b61f152013234bd97f0cbfd421ca"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a7cd9b61f152013234bd97f0cbfd421ca">neforce::sqlite_connect::connect</a></div><div class="ttdeci">bool connect(const db_config &amp;config) override</div><div class="ttdoc">建立数据库连接</div></div>
 <div class="ttc" id="astructneforce_1_1sqlite__connect_html_a8d04c2b9bb99c8ad714c4ac1d246feba"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#a8d04c2b9bb99c8ad714c4ac1d246feba">neforce::sqlite_connect::reconnect</a></div><div class="ttdeci">bool reconnect(const db_config &amp;config) override</div><div class="ttdoc">重新连接数据库</div></div>
 <div class="ttc" id="astructneforce_1_1sqlite__connect_html_ae6e61413e9687cb08e1986cb689c0594"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#ae6e61413e9687cb08e1986cb689c0594">neforce::sqlite_connect::is_valid</a></div><div class="ttdeci">bool is_valid() const override</div><div class="ttdoc">检查连接是否有效</div></div>
+<div class="ttc" id="astructneforce_1_1sqlite__connect_html_ae89818a40650b50434127f3803345779"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#ae89818a40650b50434127f3803345779">neforce::sqlite_connect::link_</a></div><div class="ttdeci">void * link_</div><div class="ttdoc">SQLite数据库连接句柄</div><div class="ttdef"><b>定义</b> <a href="#l00058">sqlite_connect.hpp:58</a></div></div>
 <div class="ttc" id="astructneforce_1_1sqlite__connect_html_aea1f4286c81f388c7cd636c889817210"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#aea1f4286c81f388c7cd636c889817210">neforce::sqlite_connect::prepare_statement</a></div><div class="ttdeci">unique_ptr&lt; idb_prepared_statement &gt; prepare_statement(const string &amp;sql) const override</div><div class="ttdoc">创建预处理语句</div></div>
-<div class="ttc" id="astructneforce_1_1sqlite__connect_html_aef0ec5104d854cb5203bf213d736ffe6"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#aef0ec5104d854cb5203bf213d736ffe6">neforce::sqlite_connect::sqlite_connect</a></div><div class="ttdeci">sqlite_connect() noexcept</div><div class="ttdoc">默认构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00083">sqlite_connect.hpp:83</a></div></div>
+<div class="ttc" id="astructneforce_1_1sqlite__connect_html_aef0ec5104d854cb5203bf213d736ffe6"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#aef0ec5104d854cb5203bf213d736ffe6">neforce::sqlite_connect::sqlite_connect</a></div><div class="ttdeci">sqlite_connect() noexcept</div><div class="ttdoc">默认构造函数</div></div>
 <div class="ttc" id="astructneforce_1_1sqlite__connect_html_afc85e450674071723088a6f43d00b1f0"><div class="ttname"><a href="structneforce_1_1sqlite__connect.html#afc85e450674071723088a6f43d00b1f0">neforce::sqlite_connect::set_character_set</a></div><div class="ttdeci">bool set_character_set(const string &amp;encoding) override</div><div class="ttdoc">设置字符集</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
@@ -256,7 +268,7 @@ $(function(){initNavTree('sqlite__connect_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>db</b></li><li class="navelem"><b>sqlite</b></li><li class="navelem"><a href="sqlite__connect_8hpp.html">sqlite_connect.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

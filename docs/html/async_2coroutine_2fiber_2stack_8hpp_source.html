@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: stack.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('async_2coroutine_2fiber_2stack_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">async/coroutine/fiber/stack.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="async_2coroutine_2fiber_2stack_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_COROUTINE_FIBER_STACK_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_COROUTINE_FIBER_STACK_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="config_8hpp.html">NeForce/core/async/coroutine/fiber/config.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>NEFORCE_BEGIN_FIBER__</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="};">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="structneforce_1_1stack__block.html">   22</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1stack__block.html">stack_block</a> {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structneforce_1_1stack__block.html#a445e9ec6373b5112460d58a8f006baea">   23</a></span>    <span class="keywordtype">void</span>* <a class="code hl_variable" href="structneforce_1_1stack__block.html#a445e9ec6373b5112460d58a8f006baea">base</a>{<span class="keyword">nullptr</span>};       </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structneforce_1_1stack__block.html#a14c2ad67566cd133cd32e932fec0b464">   24</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1stack__block.html#a14c2ad67566cd133cd32e932fec0b464">size</a>{0};            </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structneforce_1_1stack__block.html#a0e70b94f8a0339b4a97d27e2825cc63a">   25</a></span>    <span class="keywordtype">void</span>* <a class="code hl_variable" href="structneforce_1_1stack__block.html#a0e70b94f8a0339b4a97d27e2825cc63a">allocation</a>{<span class="keyword">nullptr</span>}; </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="structneforce_1_1stack__block.html#a450092189290d85cf4a5f4d03b69f43f">   26</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1stack__block.html#a450092189290d85cf4a5f4d03b69f43f">allocation_size</a>{0}; </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>};</div>
+</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="};">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classneforce_1_1stack__allocator.html">   33</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1stack__allocator.html">stack_allocator</a> {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">virtual</span> <a class="code hl_class" href="classneforce_1_1stack__allocator.html">~stack_allocator</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classneforce_1_1stack__allocator.html#a9dd56310069364f889d3f02cddfa121b">   42</a></span>    <span class="keyword">virtual</span> <a class="code hl_struct" href="structneforce_1_1stack__block.html">stack_block</a> <a class="code hl_function" href="classneforce_1_1stack__allocator.html#a9dd56310069364f889d3f02cddfa121b">allocate</a>(<span class="keywordtype">size_t</span> minimum) = 0;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classneforce_1_1stack__allocator.html#adde9d57db1fda210fe055837e3f06ad4">   48</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1stack__allocator.html#adde9d57db1fda210fe055837e3f06ad4">release</a>(<a class="code hl_struct" href="structneforce_1_1stack__block.html">stack_block</a> block) <span class="keyword">noexcept</span> = 0;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>};</div>
+</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="};">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classneforce_1_1virtual__stack__allocator.html">   55</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1virtual__stack__allocator.html">virtual_stack_allocator</a> final : <span class="keyword">public</span> <a class="code hl_class" href="classneforce_1_1stack__allocator.html">stack_allocator</a> {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classneforce_1_1virtual__stack__allocator.html#ad324b5583dbe05a5471822f4e2ff03ac">   63</a></span>    <a class="code hl_struct" href="structneforce_1_1stack__block.html">stack_block</a> <a class="code hl_function" href="classneforce_1_1virtual__stack__allocator.html#ad324b5583dbe05a5471822f4e2ff03ac">allocate</a>(<span class="keywordtype">size_t</span> minimum) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classneforce_1_1virtual__stack__allocator.html#a257a80f68c624cd5766f0438bd2bae01">   69</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1virtual__stack__allocator.html#a257a80f68c624cd5766f0438bd2bae01">release</a>(<a class="code hl_struct" href="structneforce_1_1stack__block.html">stack_block</a> block) <span class="keyword">noexcept</span> <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>};</div>
+</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> <span class="comment">// Coroutine</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>NEFORCE_END_FIBER__</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_COROUTINE_FIBER_STACK_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1stack__allocator_html"><div class="ttname"><a href="classneforce_1_1stack__allocator.html">neforce::stack_allocator</a></div><div class="ttdoc">栈分配器接口</div><div class="ttdef"><b>定义</b> <a href="#l00033">async/coroutine/fiber/stack.hpp:33</a></div></div>
+<div class="ttc" id="aclassneforce_1_1stack__allocator_html_a9dd56310069364f889d3f02cddfa121b"><div class="ttname"><a href="classneforce_1_1stack__allocator.html#a9dd56310069364f889d3f02cddfa121b">neforce::stack_allocator::allocate</a></div><div class="ttdeci">virtual stack_block allocate(size_t minimum)=0</div><div class="ttdoc">分配一段至少 minimum 字节的栈</div></div>
+<div class="ttc" id="aclassneforce_1_1stack__allocator_html_adde9d57db1fda210fe055837e3f06ad4"><div class="ttname"><a href="classneforce_1_1stack__allocator.html#adde9d57db1fda210fe055837e3f06ad4">neforce::stack_allocator::release</a></div><div class="ttdeci">virtual void release(stack_block block) noexcept=0</div><div class="ttdoc">释放栈块</div></div>
+<div class="ttc" id="aclassneforce_1_1virtual__stack__allocator_html"><div class="ttname"><a href="classneforce_1_1virtual__stack__allocator.html">neforce::virtual_stack_allocator</a></div><div class="ttdoc">基于平台虚拟内存的栈分配器</div><div class="ttdef"><b>定义</b> <a href="#l00055">async/coroutine/fiber/stack.hpp:55</a></div></div>
+<div class="ttc" id="aclassneforce_1_1virtual__stack__allocator_html_a257a80f68c624cd5766f0438bd2bae01"><div class="ttname"><a href="classneforce_1_1virtual__stack__allocator.html#a257a80f68c624cd5766f0438bd2bae01">neforce::virtual_stack_allocator::release</a></div><div class="ttdeci">void release(stack_block block) noexcept override</div><div class="ttdoc">释放映射</div></div>
+<div class="ttc" id="aclassneforce_1_1virtual__stack__allocator_html_ad324b5583dbe05a5471822f4e2ff03ac"><div class="ttname"><a href="classneforce_1_1virtual__stack__allocator.html#ad324b5583dbe05a5471822f4e2ff03ac">neforce::virtual_stack_allocator::allocate</a></div><div class="ttdeci">stack_block allocate(size_t minimum) override</div><div class="ttdoc">分配守卫页 + 可读写页</div></div>
+<div class="ttc" id="aconfig_8hpp_html"><div class="ttname"><a href="config_8hpp.html">config.hpp</a></div><div class="ttdoc">有栈协程配置</div></div>
+<div class="ttc" id="astructneforce_1_1stack__block_html"><div class="ttname"><a href="structneforce_1_1stack__block.html">neforce::stack_block</a></div><div class="ttdoc">一段已分配的协程栈</div><div class="ttdef"><b>定义</b> <a href="#l00022">async/coroutine/fiber/stack.hpp:22</a></div></div>
+<div class="ttc" id="astructneforce_1_1stack__block_html_a0e70b94f8a0339b4a97d27e2825cc63a"><div class="ttname"><a href="structneforce_1_1stack__block.html#a0e70b94f8a0339b4a97d27e2825cc63a">neforce::stack_block::allocation</a></div><div class="ttdeci">void * allocation</div><div class="ttdoc">原始映射基址</div><div class="ttdef"><b>定义</b> <a href="#l00025">async/coroutine/fiber/stack.hpp:25</a></div></div>
+<div class="ttc" id="astructneforce_1_1stack__block_html_a14c2ad67566cd133cd32e932fec0b464"><div class="ttname"><a href="structneforce_1_1stack__block.html#a14c2ad67566cd133cd32e932fec0b464">neforce::stack_block::size</a></div><div class="ttdeci">size_t size</div><div class="ttdoc">可写区大小</div><div class="ttdef"><b>定义</b> <a href="#l00024">async/coroutine/fiber/stack.hpp:24</a></div></div>
+<div class="ttc" id="astructneforce_1_1stack__block_html_a445e9ec6373b5112460d58a8f006baea"><div class="ttname"><a href="structneforce_1_1stack__block.html#a445e9ec6373b5112460d58a8f006baea">neforce::stack_block::base</a></div><div class="ttdeci">void * base</div><div class="ttdoc">可写区低地址</div><div class="ttdef"><b>定义</b> <a href="#l00023">async/coroutine/fiber/stack.hpp:23</a></div></div>
+<div class="ttc" id="astructneforce_1_1stack__block_html_a450092189290d85cf4a5f4d03b69f43f"><div class="ttname"><a href="structneforce_1_1stack__block.html#a450092189290d85cf4a5f4d03b69f43f">neforce::stack_block::allocation_size</a></div><div class="ttdeci">size_t allocation_size</div><div class="ttdoc">原始映射大小</div><div class="ttdef"><b>定义</b> <a href="#l00026">async/coroutine/fiber/stack.hpp:26</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><b>coroutine</b></li><li class="navelem"><b>fiber</b></li><li class="navelem"><a href="async_2coroutine_2fiber_2stack_8hpp.html">stack.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

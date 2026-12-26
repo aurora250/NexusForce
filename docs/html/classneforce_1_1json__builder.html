@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::json_builder类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1json__builder.html','','classneforce_1_1json__builder-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1json__builder.html','','classneforce_1_1json__builder-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,7 +114,7 @@ $(function(){initNavTree('classneforce_1_1json__builder.html','','classneforce_1
 </div><!--header-->
 <div class="contents">
 
-<p>JSON配置构建器  
+<p>流式构建 JSON 文档  
  <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a>&gt;</code></p>
@@ -101,52 +122,58 @@ $(function(){initNavTree('classneforce_1_1json__builder.html','','classneforce_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
 <tr class="memitem:a51b7534d23034dab1fd4753ef4f6bb7f" id="r_a51b7534d23034dab1fd4753ef4f6bb7f"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a51b7534d23034dab1fd4753ef4f6bb7f">begin_object</a> ()</td></tr>
-<tr class="memdesc:a51b7534d23034dab1fd4753ef4f6bb7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始一个JSON对象  <br /></td></tr>
+<tr class="memdesc:a51b7534d23034dab1fd4753ef4f6bb7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始一个对象  <br /></td></tr>
 <tr class="memitem:af8c014ab395dfd4d026d13d360be24d2" id="r_af8c014ab395dfd4d026d13d360be24d2"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af8c014ab395dfd4d026d13d360be24d2">begin_array</a> ()</td></tr>
-<tr class="memdesc:af8c014ab395dfd4d026d13d360be24d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始一个JSON数组  <br /></td></tr>
+<tr class="memdesc:af8c014ab395dfd4d026d13d360be24d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始一个数组  <br /></td></tr>
 <tr class="memitem:aa51361e5ca43d9a2ef1fac4891c2f435" id="r_aa51361e5ca43d9a2ef1fac4891c2f435"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa51361e5ca43d9a2ef1fac4891c2f435">end_object</a> ()</td></tr>
-<tr class="memdesc:aa51361e5ca43d9a2ef1fac4891c2f435"><td class="mdescLeft">&#160;</td><td class="mdescRight">结束当前JSON对象  <br /></td></tr>
+<tr class="memdesc:aa51361e5ca43d9a2ef1fac4891c2f435"><td class="mdescLeft">&#160;</td><td class="mdescRight">结束当前对象  <br /></td></tr>
 <tr class="memitem:a55e9e14aa09c64c1644b38696e3c772f" id="r_a55e9e14aa09c64c1644b38696e3c772f"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a55e9e14aa09c64c1644b38696e3c772f">end_array</a> ()</td></tr>
-<tr class="memdesc:a55e9e14aa09c64c1644b38696e3c772f"><td class="mdescLeft">&#160;</td><td class="mdescRight">结束当前JSON数组  <br /></td></tr>
+<tr class="memdesc:a55e9e14aa09c64c1644b38696e3c772f"><td class="mdescLeft">&#160;</td><td class="mdescRight">结束当前数组  <br /></td></tr>
 <tr class="memitem:a73288e2e05b6d830b73352b3cb153e55" id="r_a73288e2e05b6d830b73352b3cb153e55"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a73288e2e05b6d830b73352b3cb153e55">key</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key)</td></tr>
-<tr class="memdesc:a73288e2e05b6d830b73352b3cb153e55"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置当前对象的键名  <br /></td></tr>
-<tr class="memitem:a89dce33ffe841f5d1390caca83041a65" id="r_a89dce33ffe841f5d1390caca83041a65"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a89dce33ffe841f5d1390caca83041a65">value</a> (<a class="el" href="group___core_types.html#gacb98a47b9e384b2934a9c2dbd3c2d598">nullptr_t</a> np)</td></tr>
-<tr class="memdesc:a89dce33ffe841f5d1390caca83041a65"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置null值  <br /></td></tr>
-<tr class="memitem:a10cc96d957ff643351b5ee0e8c9b5207" id="r_a10cc96d957ff643351b5ee0e8c9b5207"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a10cc96d957ff643351b5ee0e8c9b5207">value</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;value)</td></tr>
-<tr class="memdesc:a10cc96d957ff643351b5ee0e8c9b5207"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置字符串值  <br /></td></tr>
-<tr class="memitem:a221f679ce7655e6256d6e0667d73c7c8" id="r_a221f679ce7655e6256d6e0667d73c7c8"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a221f679ce7655e6256d6e0667d73c7c8">value</a> (const char *value)</td></tr>
-<tr class="memdesc:a221f679ce7655e6256d6e0667d73c7c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置C字符串值  <br /></td></tr>
-<tr class="memitem:a5459abea50e80fab1585653f8654bb51" id="r_a5459abea50e80fab1585653f8654bb51"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a5459abea50e80fab1585653f8654bb51">value</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> value)</td></tr>
-<tr class="memdesc:a5459abea50e80fab1585653f8654bb51"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置字符串视图值  <br /></td></tr>
-<tr class="memitem:ae176d651cb1675fa8f268c3806113868" id="r_ae176d651cb1675fa8f268c3806113868"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae176d651cb1675fa8f268c3806113868">value</a> (const double value)</td></tr>
-<tr class="memdesc:ae176d651cb1675fa8f268c3806113868"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置双精度浮点数值  <br /></td></tr>
-<tr class="memitem:a3e11fc0476cec91cc7a9e5d1ab654915" id="r_a3e11fc0476cec91cc7a9e5d1ab654915"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a3e11fc0476cec91cc7a9e5d1ab654915">value</a> (const int value)</td></tr>
-<tr class="memdesc:a3e11fc0476cec91cc7a9e5d1ab654915"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置整数值  <br /></td></tr>
-<tr class="memitem:ae54b6e579ab0983ad177fcaae7d9ac03" id="r_ae54b6e579ab0983ad177fcaae7d9ac03"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae54b6e579ab0983ad177fcaae7d9ac03">value</a> (const bool value)</td></tr>
-<tr class="memdesc:ae54b6e579ab0983ad177fcaae7d9ac03"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置布尔值  <br /></td></tr>
-<tr class="memitem:a10648264ce0db8410ba139e2168ec3c5" id="r_a10648264ce0db8410ba139e2168ec3c5"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a10648264ce0db8410ba139e2168ec3c5">value</a> (<a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1json__value.html">json_value</a> &gt; &amp;&amp;value)</td></tr>
-<tr class="memdesc:a10648264ce0db8410ba139e2168ec3c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置已构建的JSON值  <br /></td></tr>
-<tr class="memitem:a9450279a0e4834eaeb75cfacc3a34340" id="r_a9450279a0e4834eaeb75cfacc3a34340"><td class="memTemplParams" colspan="2">template&lt;typename Iterable&gt; </td></tr>
-<tr class="memitem:a9450279a0e4834eaeb75cfacc3a34340 template"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9450279a0e4834eaeb75cfacc3a34340">value</a> (const Iterable &amp;iterable)</td></tr>
-<tr class="memdesc:a9450279a0e4834eaeb75cfacc3a34340"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置可迭代对象的值  <br /></td></tr>
-<tr class="memitem:a16db90471ec6f881f25062e9a3d508cb" id="r_a16db90471ec6f881f25062e9a3d508cb"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a16db90471ec6f881f25062e9a3d508cb">value_object</a> (const <a class="el" href="classneforce_1_1function.html">function</a>&lt; void(json_builder &amp;)&gt; &amp;build_func)</td></tr>
-<tr class="memdesc:a16db90471ec6f881f25062e9a3d508cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用函数式方式构建对象值  <br /></td></tr>
-<tr class="memitem:ae5ee55c3b0588c466291260903293cbc" id="r_ae5ee55c3b0588c466291260903293cbc"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae5ee55c3b0588c466291260903293cbc">value_array</a> (const <a class="el" href="classneforce_1_1function.html">function</a>&lt; void(json_builder &amp;)&gt; &amp;build_func)</td></tr>
-<tr class="memdesc:ae5ee55c3b0588c466291260903293cbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用函数式方式构建数组值  <br /></td></tr>
-<tr class="memitem:a122a8a70af96abbbc2da4a7dd6178232" id="r_a122a8a70af96abbbc2da4a7dd6178232"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1json__value.html">json_value</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a122a8a70af96abbbc2da4a7dd6178232">build</a> ()</td></tr>
-<tr class="memdesc:a122a8a70af96abbbc2da4a7dd6178232"><td class="mdescLeft">&#160;</td><td class="mdescRight">构建JSON文档  <br /></td></tr>
+<tr class="memdesc:a73288e2e05b6d830b73352b3cb153e55"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置下一个成员的键  <br /></td></tr>
+<tr class="memitem:ae11331efd334f6faf469ac249aa4ec21" id="r_ae11331efd334f6faf469ac249aa4ec21"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae11331efd334f6faf469ac249aa4ec21">key</a> (const char *key)</td></tr>
+<tr class="memdesc:ae11331efd334f6faf469ac249aa4ec21"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置下一个成员的键  <br /></td></tr>
+<tr class="memitem:aab793bd89d658eafe5b13f1e90ad4132" id="r_aab793bd89d658eafe5b13f1e90ad4132"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aab793bd89d658eafe5b13f1e90ad4132">key</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> key)</td></tr>
+<tr class="memdesc:aab793bd89d658eafe5b13f1e90ad4132"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置下一个成员的键  <br /></td></tr>
+<tr class="memitem:abdc299fa73cb3733ef53ccb45eec3182" id="r_abdc299fa73cb3733ef53ccb45eec3182"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#abdc299fa73cb3733ef53ccb45eec3182">value</a> (<a class="el" href="group___core_types.html#gacb98a47b9e384b2934a9c2dbd3c2d598">nullptr_t</a>)</td></tr>
+<tr class="memdesc:abdc299fa73cb3733ef53ccb45eec3182"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入空值  <br /></td></tr>
+<tr class="memitem:a53a952f15e9cc6e993f58e30a2d8cb4d" id="r_a53a952f15e9cc6e993f58e30a2d8cb4d"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a53a952f15e9cc6e993f58e30a2d8cb4d">value</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;text)</td></tr>
+<tr class="memdesc:a53a952f15e9cc6e993f58e30a2d8cb4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入字符串  <br /></td></tr>
+<tr class="memitem:a64c9d18731beb5f80cb9b1f24ae394e3" id="r_a64c9d18731beb5f80cb9b1f24ae394e3"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a64c9d18731beb5f80cb9b1f24ae394e3">value</a> (const char *text)</td></tr>
+<tr class="memdesc:a64c9d18731beb5f80cb9b1f24ae394e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入字符串  <br /></td></tr>
+<tr class="memitem:aec8aeb8184feb49fe1ab84a282a7d3ff" id="r_aec8aeb8184feb49fe1ab84a282a7d3ff"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aec8aeb8184feb49fe1ab84a282a7d3ff">value</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text)</td></tr>
+<tr class="memdesc:aec8aeb8184feb49fe1ab84a282a7d3ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入字符串  <br /></td></tr>
+<tr class="memitem:ab6160d7b87a3b33f9b5afb7d64f37cbd" id="r_ab6160d7b87a3b33f9b5afb7d64f37cbd"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab6160d7b87a3b33f9b5afb7d64f37cbd">value</a> (const <a class="el" href="group___core_types.html#gaaa239a2e1903add7d22b684a72e71c9a">float64_t</a> number)</td></tr>
+<tr class="memdesc:ab6160d7b87a3b33f9b5afb7d64f37cbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入浮点数  <br /></td></tr>
+<tr class="memitem:abe3ed56ec829cc9afc9ab66b2280347c" id="r_abe3ed56ec829cc9afc9ab66b2280347c"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#abe3ed56ec829cc9afc9ab66b2280347c">value</a> (const <a class="el" href="group___core_types.html#ga1b74ac5b55adeb973d712d64e95c9a88">float32_t</a> number)</td></tr>
+<tr class="memdesc:abe3ed56ec829cc9afc9ab66b2280347c"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入浮点数  <br /></td></tr>
+<tr class="memitem:aabf0d2d8d39b6a61f3108d9b871c1eab" id="r_aabf0d2d8d39b6a61f3108d9b871c1eab"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aabf0d2d8d39b6a61f3108d9b871c1eab">value</a> (const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> number)</td></tr>
+<tr class="memdesc:aabf0d2d8d39b6a61f3108d9b871c1eab"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入有符号整数  <br /></td></tr>
+<tr class="memitem:a9c85816b464e3f7a846214e473b5b30f" id="r_a9c85816b464e3f7a846214e473b5b30f"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9c85816b464e3f7a846214e473b5b30f">value</a> (const <a class="el" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> number)</td></tr>
+<tr class="memdesc:a9c85816b464e3f7a846214e473b5b30f"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入有符号整数  <br /></td></tr>
+<tr class="memitem:a8f0107910eb59dd6852ed254e89bcf66" id="r_a8f0107910eb59dd6852ed254e89bcf66"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8f0107910eb59dd6852ed254e89bcf66">value</a> (const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> number)</td></tr>
+<tr class="memdesc:a8f0107910eb59dd6852ed254e89bcf66"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入无符号整数  <br /></td></tr>
+<tr class="memitem:a161b69c3f9e7975aac5d463320609670" id="r_a161b69c3f9e7975aac5d463320609670"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a161b69c3f9e7975aac5d463320609670">value</a> (const bool state)</td></tr>
+<tr class="memdesc:a161b69c3f9e7975aac5d463320609670"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入布尔值  <br /></td></tr>
+<tr class="memitem:ab0737bf44530da47d28628db8ae1d6c7" id="r_ab0737bf44530da47d28628db8ae1d6c7"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab0737bf44530da47d28628db8ae1d6c7">value</a> (const <a class="el" href="classneforce_1_1json__value.html">json_value</a> &amp;value)</td></tr>
+<tr class="memdesc:ab0737bf44530da47d28628db8ae1d6c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入已构造的值  <br /></td></tr>
+<tr class="memitem:ab123956c28dd57f060959611ec749276" id="r_ab123956c28dd57f060959611ec749276"><td class="memTemplParams" colspan="2">template&lt;typename Map, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___type_action_check.html#ga868b703506f6bb0ed800378058e2df7c">is_iterable_v</a>&lt; Map &gt; &amp;&amp;<a class="el" href="group___type_action_check.html#ga80b2d444543224db10bcb49f6d87761d">is_maplike_v</a>&lt; Map &gt;, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ab123956c28dd57f060959611ec749276 template"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab123956c28dd57f060959611ec749276">value</a> (const Map &amp;table)</td></tr>
+<tr class="memdesc:ab123956c28dd57f060959611ec749276"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入映射表，转换为 JSON 对象  <br /></td></tr>
+<tr class="memitem:ae916a6a92ed59882fa6d05a7345be16c" id="r_ae916a6a92ed59882fa6d05a7345be16c"><td class="memTemplParams" colspan="2">template&lt;typename Iterable, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___type_action_check.html#ga868b703506f6bb0ed800378058e2df7c">is_iterable_v</a>&lt; Iterable &gt; &amp;&amp;!<a class="el" href="group___type_action_check.html#ga80b2d444543224db10bcb49f6d87761d">is_maplike_v</a>&lt; Iterable &gt;, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ae916a6a92ed59882fa6d05a7345be16c template"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae916a6a92ed59882fa6d05a7345be16c">value</a> (const Iterable &amp;iterable)</td></tr>
+<tr class="memdesc:ae916a6a92ed59882fa6d05a7345be16c"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入可迭代对象，转换为 JSON 数组  <br /></td></tr>
+<tr class="memitem:a16db90471ec6f881f25062e9a3d508cb" id="r_a16db90471ec6f881f25062e9a3d508cb"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a16db90471ec6f881f25062e9a3d508cb">value_object</a> (const function&lt; void(json_builder &amp;)&gt; &amp;build_func)</td></tr>
+<tr class="memdesc:a16db90471ec6f881f25062e9a3d508cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">用回调构建一个对象  <br /></td></tr>
+<tr class="memitem:ae5ee55c3b0588c466291260903293cbc" id="r_ae5ee55c3b0588c466291260903293cbc"><td class="memItemLeft">json_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae5ee55c3b0588c466291260903293cbc">value_array</a> (const function&lt; void(json_builder &amp;)&gt; &amp;build_func)</td></tr>
+<tr class="memdesc:ae5ee55c3b0588c466291260903293cbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">用回调构建一个数组  <br /></td></tr>
+<tr class="memitem:a7a2a8ef917c9031fa1e5f3e03d120895" id="r_a7a2a8ef917c9031fa1e5f3e03d120895"><td class="memItemLeft"><a class="el" href="classneforce_1_1json__document.html">json_document</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7a2a8ef917c9031fa1e5f3e03d120895">build</a> ()</td></tr>
+<tr class="memdesc:a7a2a8ef917c9031fa1e5f3e03d120895"><td class="mdescLeft">&#160;</td><td class="mdescRight">完成构建  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>JSON配置构建器 </p>
-<p>提供流式接口构建JSON配置格式，支持以下特性：</p><ul>
-<li>链式调用构建对象和数组</li>
-<li>自动类型转换（整数、浮点数、布尔值、字符串）</li>
-<li>函数式构建嵌套结构</li>
-<li>集合类型自动转换（可迭代对象、映射表）</li>
-<li>上下文管理（自动维护当前对象/数组状态） </li>
-</ul>
+<div class="textblock"><p>流式构建 JSON 文档 </p>
 
-<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00038">38</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00027">27</a> 行定义.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
 <a id="af8c014ab395dfd4d026d13d360be24d2" name="af8c014ab395dfd4d026d13d360be24d2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af8c014ab395dfd4d026d13d360be24d2">&#9670;&#160;</a></span>begin_array()</h2>
@@ -163,15 +190,16 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>开始一个JSON数组 </p>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用 </dd></dl>
+<p>开始一个数组 </p>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当根节点已存在或键名缺失时抛出</td></tr>
+    <tr><td class="paramname"><a class="el" href="structjson__exception.html" title="JSON 操作异常">json_exception</a></td><td>层级不匹配时抛出 </td></tr>
   </table>
   </dd>
 </dl>
-<p>创建一个新的JSON数组，并压入上下文栈。 如果当前在顶层，该数组将成为根节点； 否则作为当前上下文的值添加。 </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00186">value()</a>.</p>
 
 </div>
 </div>
@@ -190,26 +218,27 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>开始一个JSON对象 </p>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用 </dd></dl>
+<p>开始一个对象 </p>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当根节点已存在或键名缺失时抛出</td></tr>
+    <tr><td class="paramname"><a class="el" href="structjson__exception.html" title="JSON 操作异常">json_exception</a></td><td>层级不匹配时抛出 </td></tr>
   </table>
   </dd>
 </dl>
-<p>创建一个新的JSON对象，并压入上下文栈。 如果当前在顶层，该对象将成为根节点； 否则作为当前上下文的值添加。 </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00170">value()</a>.</p>
 
 </div>
 </div>
-<a id="a122a8a70af96abbbc2da4a7dd6178232" name="a122a8a70af96abbbc2da4a7dd6178232"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a122a8a70af96abbbc2da4a7dd6178232">&#9670;&#160;</a></span>build()</h2>
+<a id="a7a2a8ef917c9031fa1e5f3e03d120895" name="a7a2a8ef917c9031fa1e5f3e03d120895"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a2a8ef917c9031fa1e5f3e03d120895">&#9670;&#160;</a></span>build()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1json__value.html">json_value</a> &gt; neforce::json_builder::build </td>
+          <td class="memname"><a class="el" href="classneforce_1_1json__document.html">json_document</a> neforce::json_builder::build </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -217,15 +246,14 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>构建JSON文档 </p>
-<dl class="section return"><dt>返回</dt><dd>构建完成的JSON值根节点 </dd></dl>
+<p>完成构建 </p>
+<dl class="section return"><dt>返回</dt><dd>构建出的文档 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当存在未闭合的结构或未完成的键值对时抛出</td></tr>
+    <tr><td class="paramname"><a class="el" href="structjson__exception.html" title="JSON 操作异常">json_exception</a></td><td>容器未闭合时抛出 </td></tr>
   </table>
   </dd>
 </dl>
-<p>完成构建过程，返回构建好的JSON值。 调用前必须确保所有对象/数组都已闭合，且没有未完成的键值对。 </p>
 
 </div>
 </div>
@@ -244,15 +272,16 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>结束当前JSON数组 </p>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用 </dd></dl>
+<p>结束当前数组 </p>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当没有数组可关闭时抛出</td></tr>
+    <tr><td class="paramname"><a class="el" href="structjson__exception.html" title="JSON 操作异常">json_exception</a></td><td>层级不匹配时抛出 </td></tr>
   </table>
   </dd>
 </dl>
-<p>弹出上下文栈顶的数组，返回上一层。 必须与 begin_array 配对使用。 </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00186">value()</a>.</p>
 
 </div>
 </div>
@@ -271,20 +300,61 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>结束当前JSON对象 </p>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用 </dd></dl>
+<p>结束当前对象 </p>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当没有对象可关闭或存在未完成的键值对时抛出</td></tr>
+    <tr><td class="paramname"><a class="el" href="structjson__exception.html" title="JSON 操作异常">json_exception</a></td><td>层级不匹配时抛出 </td></tr>
   </table>
   </dd>
 </dl>
-<p>弹出上下文栈顶的对象，返回上一层。 必须与 begin_object 配对使用。 </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00170">value()</a>.</p>
+
+</div>
+</div>
+<a id="ae11331efd334f6faf469ac249aa4ec21" name="ae11331efd334f6faf469ac249aa4ec21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae11331efd334f6faf469ac249aa4ec21">&#9670;&#160;</a></span>key() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">json_builder &amp; neforce::json_builder::key </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置下一个成员的键 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>键 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00078">78</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="json__builder_8hpp_source.html#l00078">key()</a> , 以及 <a class="el" href="#a73288e2e05b6d830b73352b3cb153e55">key()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00078">key()</a>.</p>
 
 </div>
 </div>
 <a id="a73288e2e05b6d830b73352b3cb153e55" name="a73288e2e05b6d830b73352b3cb153e55"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a73288e2e05b6d830b73352b3cb153e55">&#9670;&#160;</a></span>key()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a73288e2e05b6d830b73352b3cb153e55">&#9670;&#160;</a></span>key() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -298,30 +368,29 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>设置当前对象的键名 </p>
+<p>设置下一个成员的键 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">key</td><td>键名 </td></tr>
+    <tr><td class="paramname">key</td><td>键 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用 </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当不在对象上下文中或键名已设置时抛出</td></tr>
+    <tr><td class="paramname"><a class="el" href="structjson__exception.html" title="JSON 操作异常">json_exception</a></td><td>当前不在对象内时抛出 </td></tr>
   </table>
   </dd>
 </dl>
-<p>为后续的值设置键名，仅在对象上下文中有效。 </p>
 
 <p class="reference">引用了 <a class="el" href="#a73288e2e05b6d830b73352b3cb153e55">key()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#a73288e2e05b6d830b73352b3cb153e55">key()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00078">key()</a>, <a class="el" href="#a73288e2e05b6d830b73352b3cb153e55">key()</a>, <a class="el" href="json__builder_8hpp_source.html#l00085">key()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00170">value()</a>.</p>
 
 </div>
 </div>
-<a id="ae54b6e579ab0983ad177fcaae7d9ac03" name="ae54b6e579ab0983ad177fcaae7d9ac03"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae54b6e579ab0983ad177fcaae7d9ac03">&#9670;&#160;</a></span>value() <span class="overload">[1/9]</span></h2>
+<a id="aab793bd89d658eafe5b13f1e90ad4132" name="aab793bd89d658eafe5b13f1e90ad4132"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab793bd89d658eafe5b13f1e90ad4132">&#9670;&#160;</a></span>key() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -330,9 +399,9 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">json_builder &amp; neforce::json_builder::value </td>
+          <td class="memname">json_builder &amp; neforce::json_builder::key </td>
           <td>(</td>
-          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -343,29 +412,25 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>设置布尔值 </p>
+<p>设置下一个成员的键 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>布尔值 </td></tr>
+    <tr><td class="paramname">key</td><td>键视图 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用 </dd></dl>
-<dl class="exception"><dt>异常</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当上下文无效或键名缺失时抛出 </td></tr>
-  </table>
-  </dd>
-</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00275">275</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00085">85</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="unique__ptr_8hpp_source.html#l00973">neforce::make_unique()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00227">value()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a73288e2e05b6d830b73352b3cb153e55">key()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00085">key()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00085">key()</a>.</p>
 
 </div>
 </div>
-<a id="a221f679ce7655e6256d6e0667d73c7c8" name="a221f679ce7655e6256d6e0667d73c7c8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a221f679ce7655e6256d6e0667d73c7c8">&#9670;&#160;</a></span>value() <span class="overload">[2/9]</span></h2>
+<a id="a161b69c3f9e7975aac5d463320609670" name="a161b69c3f9e7975aac5d463320609670"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a161b69c3f9e7975aac5d463320609670">&#9670;&#160;</a></span>value() <span class="overload">[1/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -376,7 +441,7 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname">json_builder &amp; neforce::json_builder::value </td>
           <td>(</td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>state</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -387,31 +452,25 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>设置C字符串值 </p>
+<p>写入布尔值 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>C字符串 </td></tr>
+    <tr><td class="paramname">state</td><td>布尔值 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用 </dd></dl>
-<dl class="exception"><dt>异常</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当上下文无效或键名缺失时抛出 </td></tr>
-  </table>
-  </dd>
-</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00243">243</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00154">154</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="json__builder_8hpp_source.html#l00243">value()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00227">value()</a>.</p>
+<p class="reference">引用了 <a class="el" href="json__value_8hpp_source.html#l00162">neforce::json_value::make_bool()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00154">value()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00243">value()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00154">value()</a>.</p>
 
 </div>
 </div>
-<a id="ae176d651cb1675fa8f268c3806113868" name="ae176d651cb1675fa8f268c3806113868"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae176d651cb1675fa8f268c3806113868">&#9670;&#160;</a></span>value() <span class="overload">[3/9]</span></h2>
+<a id="a64c9d18731beb5f80cb9b1f24ae394e3" name="a64c9d18731beb5f80cb9b1f24ae394e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64c9d18731beb5f80cb9b1f24ae394e3">&#9670;&#160;</a></span>value() <span class="overload">[2/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -422,7 +481,7 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname">json_builder &amp; neforce::json_builder::value </td>
           <td>(</td>
-          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -433,29 +492,23 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>设置双精度浮点数值 </p>
+<p>写入字符串 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>双精度浮点数 </td></tr>
+    <tr><td class="paramname">text</td><td>字符串 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用 </dd></dl>
-<dl class="exception"><dt>异常</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当上下文无效或键名缺失时抛出 </td></tr>
-  </table>
-  </dd>
-</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00259">259</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00105">105</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="unique__ptr_8hpp_source.html#l00973">neforce::make_unique()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00227">value()</a>.</p>
+<p class="reference">引用了 <a class="el" href="mermaid_8hpp_source.html#l00029">text</a>.</p>
 
 </div>
 </div>
-<a id="a3e11fc0476cec91cc7a9e5d1ab654915" name="a3e11fc0476cec91cc7a9e5d1ab654915"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3e11fc0476cec91cc7a9e5d1ab654915">&#9670;&#160;</a></span>value() <span class="overload">[4/9]</span></h2>
+<a id="abe3ed56ec829cc9afc9ab66b2280347c" name="abe3ed56ec829cc9afc9ab66b2280347c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe3ed56ec829cc9afc9ab66b2280347c">&#9670;&#160;</a></span>value() <span class="overload">[3/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -466,7 +519,7 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname">json_builder &amp; neforce::json_builder::value </td>
           <td>(</td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga1b74ac5b55adeb973d712d64e95c9a88">float32_t</a></td>          <td class="paramname"><span class="paramname"><em>number</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -477,34 +530,150 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>设置整数值 </p>
+<p>写入浮点数 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>整数 </td></tr>
+    <tr><td class="paramname">number</td><td>浮点值 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用 </dd></dl>
-<dl class="exception"><dt>异常</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当上下文无效或键名缺失时抛出 </td></tr>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00126">126</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="json__builder_8hpp_source.html#l00126">value()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00126">value()</a>.</p>
+
+</div>
+</div>
+<a id="ab6160d7b87a3b33f9b5afb7d64f37cbd" name="ab6160d7b87a3b33f9b5afb7d64f37cbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6160d7b87a3b33f9b5afb7d64f37cbd">&#9670;&#160;</a></span>value() <span class="overload">[4/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">json_builder &amp; neforce::json_builder::value </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#gaaa239a2e1903add7d22b684a72e71c9a">float64_t</a></td>          <td class="paramname"><span class="paramname"><em>number</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>写入浮点数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">number</td><td>浮点值 </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00267">267</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00119">119</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="unique__ptr_8hpp_source.html#l00973">neforce::make_unique()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00227">value()</a>.</p>
+<p class="reference">引用了 <a class="el" href="json__value_8hpp_source.html#l00212">neforce::json_value::make_real()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00119">value()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00119">value()</a>.</p>
 
 </div>
 </div>
-<a id="a9450279a0e4834eaeb75cfacc3a34340" name="a9450279a0e4834eaeb75cfacc3a34340"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9450279a0e4834eaeb75cfacc3a34340">&#9670;&#160;</a></span>value() <span class="overload">[5/9]</span></h2>
+<a id="a9c85816b464e3f7a846214e473b5b30f" name="a9c85816b464e3f7a846214e473b5b30f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c85816b464e3f7a846214e473b5b30f">&#9670;&#160;</a></span>value() <span class="overload">[5/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">json_builder &amp; neforce::json_builder::value </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a></td>          <td class="paramname"><span class="paramname"><em>number</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>写入有符号整数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">number</td><td>整数值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00140">140</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="json__builder_8hpp_source.html#l00140">value()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00140">value()</a>.</p>
+
+</div>
+</div>
+<a id="aabf0d2d8d39b6a61f3108d9b871c1eab" name="aabf0d2d8d39b6a61f3108d9b871c1eab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabf0d2d8d39b6a61f3108d9b871c1eab">&#9670;&#160;</a></span>value() <span class="overload">[6/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">json_builder &amp; neforce::json_builder::value </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>number</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>写入有符号整数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">number</td><td>整数值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00133">133</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="json__value_8hpp_source.html#l00174">neforce::json_value::make_integer()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00133">value()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00133">value()</a>.</p>
+
+</div>
+</div>
+<a id="ae916a6a92ed59882fa6d05a7345be16c" name="ae916a6a92ed59882fa6d05a7345be16c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae916a6a92ed59882fa6d05a7345be16c">&#9670;&#160;</a></span>value() <span class="overload">[7/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Iterable&gt; </div>
+template&lt;typename Iterable, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___type_action_check.html#ga868b703506f6bb0ed800378058e2df7c">is_iterable_v</a>&lt; Iterable &gt; &amp;&amp;!<a class="el" href="group___type_action_check.html#ga80b2d444543224db10bcb49f6d87761d">is_maplike_v</a>&lt; Iterable &gt;, int &gt; = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -523,7 +692,7 @@ template&lt;typename Iterable&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>设置可迭代对象的值 </p>
+<p>写入可迭代对象，转换为 JSON 数组 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Iterable</td><td>可迭代类型 </td></tr>
@@ -536,21 +705,49 @@ template&lt;typename Iterable&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用</dd></dl>
-<p>根据类型自动转换为JSON对象或数组：</p><ul>
-<li>映射表类型转换为对象</li>
-<li>其他可迭代类型转换为数组 </li>
-</ul>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00296">296</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00186">186</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="#af8c014ab395dfd4d026d13d360be24d2">begin_array()</a>, <a class="el" href="#a55e9e14aa09c64c1644b38696e3c772f">end_array()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00091">value()</a>.</p>
 
 </div>
 </div>
-<a id="a10cc96d957ff643351b5ee0e8c9b5207" name="a10cc96d957ff643351b5ee0e8c9b5207"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a10cc96d957ff643351b5ee0e8c9b5207">&#9670;&#160;</a></span>value() <span class="overload">[6/9]</span></h2>
+<a id="ab0737bf44530da47d28628db8ae1d6c7" name="ab0737bf44530da47d28628db8ae1d6c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0737bf44530da47d28628db8ae1d6c7">&#9670;&#160;</a></span>value() <span class="overload">[8/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">json_builder &amp; neforce::json_builder::value </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1json__value.html">json_value</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>写入已构造的值 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="json__builder_8hpp_source.html#l00091">value()</a>.</p>
+
+</div>
+</div>
+<a id="ab123956c28dd57f060959611ec749276" name="ab123956c28dd57f060959611ec749276"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab123956c28dd57f060959611ec749276">&#9670;&#160;</a></span>value() <span class="overload">[9/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Map, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___type_action_check.html#ga868b703506f6bb0ed800378058e2df7c">is_iterable_v</a>&lt; Map &gt; &amp;&amp;<a class="el" href="group___type_action_check.html#ga80b2d444543224db10bcb49f6d87761d">is_maplike_v</a>&lt; Map &gt;, int &gt; = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -558,7 +755,7 @@ template&lt;typename Iterable&gt; </div>
         <tr>
           <td class="memname">json_builder &amp; neforce::json_builder::value </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td class="paramtype">const Map &amp;</td>          <td class="paramname"><span class="paramname"><em>table</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -569,29 +766,29 @@ template&lt;typename Iterable&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>设置字符串值 </p>
+<p>写入映射表，转换为 JSON 对象 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Map</td><td>映射表类型 </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>字符串值 </td></tr>
+    <tr><td class="paramname">table</td><td>映射表 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用 </dd></dl>
-<dl class="exception"><dt>异常</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当上下文无效或键名缺失时抛出 </td></tr>
-  </table>
-  </dd>
-</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00235">235</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00170">170</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="unique__ptr_8hpp_source.html#l00973">neforce::make_unique()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00227">value()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a51b7534d23034dab1fd4753ef4f6bb7f">begin_object()</a>, <a class="el" href="#aa51361e5ca43d9a2ef1fac4891c2f435">end_object()</a>, <a class="el" href="pair_8hpp_source.html#l00100">neforce::pair&lt; T1, T2 &gt;::first</a>, <a class="el" href="#a73288e2e05b6d830b73352b3cb153e55">key()</a>, <a class="el" href="pair_8hpp_source.html#l00101">neforce::pair&lt; T1, T2 &gt;::second</a> , 以及 <a class="el" href="markdown__value_8hpp_source.html#l00303">table</a>.</p>
 
 </div>
 </div>
-<a id="a5459abea50e80fab1585653f8654bb51" name="a5459abea50e80fab1585653f8654bb51"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5459abea50e80fab1585653f8654bb51">&#9670;&#160;</a></span>value() <span class="overload">[7/9]</span></h2>
+<a id="a53a952f15e9cc6e993f58e30a2d8cb4d" name="a53a952f15e9cc6e993f58e30a2d8cb4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53a952f15e9cc6e993f58e30a2d8cb4d">&#9670;&#160;</a></span>value() <span class="overload">[10/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -602,7 +799,7 @@ template&lt;typename Iterable&gt; </div>
         <tr>
           <td class="memname">json_builder &amp; neforce::json_builder::value </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -613,31 +810,23 @@ template&lt;typename Iterable&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>设置字符串视图值 </p>
+<p>写入字符串 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>字符串视图 </td></tr>
+    <tr><td class="paramname">text</td><td>字符串 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用 </dd></dl>
-<dl class="exception"><dt>异常</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当上下文无效或键名缺失时抛出 </td></tr>
-  </table>
-  </dd>
-</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00251">251</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00098">98</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="json__builder_8hpp_source.html#l00251">value()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00227">value()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00251">value()</a>.</p>
+<p class="reference">引用了 <a class="el" href="mermaid_8hpp_source.html#l00029">text</a>.</p>
 
 </div>
 </div>
-<a id="a89dce33ffe841f5d1390caca83041a65" name="a89dce33ffe841f5d1390caca83041a65"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a89dce33ffe841f5d1390caca83041a65">&#9670;&#160;</a></span>value() <span class="overload">[8/9]</span></h2>
+<a id="aec8aeb8184feb49fe1ab84a282a7d3ff" name="aec8aeb8184feb49fe1ab84a282a7d3ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec8aeb8184feb49fe1ab84a282a7d3ff">&#9670;&#160;</a></span>value() <span class="overload">[11/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -648,7 +837,7 @@ template&lt;typename Iterable&gt; </div>
         <tr>
           <td class="memname">json_builder &amp; neforce::json_builder::value </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___core_types.html#gacb98a47b9e384b2934a9c2dbd3c2d598">nullptr_t</a></td>          <td class="paramname"><span class="paramname"><em>np</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -659,31 +848,23 @@ template&lt;typename Iterable&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>设置null值 </p>
+<p>写入字符串 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">np</td><td>空指针标记 </td></tr>
+    <tr><td class="paramname">text</td><td>字符串视图 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用 </dd></dl>
-<dl class="exception"><dt>异常</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当上下文无效或键名缺失时抛出 </td></tr>
-  </table>
-  </dd>
-</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00227">227</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00112">112</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="unique__ptr_8hpp_source.html#l00973">neforce::make_unique()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00275">value()</a>, <a class="el" href="json__builder_8hpp_source.html#l00243">value()</a>, <a class="el" href="json__builder_8hpp_source.html#l00259">value()</a>, <a class="el" href="json__builder_8hpp_source.html#l00267">value()</a>, <a class="el" href="json__builder_8hpp_source.html#l00235">value()</a>, <a class="el" href="json__builder_8hpp_source.html#l00251">value()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00283">value()</a>.</p>
+<p class="reference">引用了 <a class="el" href="mermaid_8hpp_source.html#l00029">text</a>.</p>
 
 </div>
 </div>
-<a id="a10648264ce0db8410ba139e2168ec3c5" name="a10648264ce0db8410ba139e2168ec3c5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a10648264ce0db8410ba139e2168ec3c5">&#9670;&#160;</a></span>value() <span class="overload">[9/9]</span></h2>
+<a id="a8f0107910eb59dd6852ed254e89bcf66" name="a8f0107910eb59dd6852ed254e89bcf66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f0107910eb59dd6852ed254e89bcf66">&#9670;&#160;</a></span>value() <span class="overload">[12/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -694,7 +875,7 @@ template&lt;typename Iterable&gt; </div>
         <tr>
           <td class="memname">json_builder &amp; neforce::json_builder::value </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1json__value.html">json_value</a> &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>number</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -705,24 +886,54 @@ template&lt;typename Iterable&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>设置已构建的JSON值 </p>
+<p>写入无符号整数 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>JSON值指针 </td></tr>
+    <tr><td class="paramname">number</td><td>无符号整数值 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用 </dd></dl>
-<dl class="exception"><dt>异常</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当上下文无效或键名缺失时抛出 </td></tr>
-  </table>
-  </dd>
-</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00283">283</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00147">147</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00227">value()</a>.</p>
+<p class="reference">引用了 <a class="el" href="json__value_8hpp_source.html#l00186">neforce::json_value::make_uinteger()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00147">value()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00147">value()</a>.</p>
+
+</div>
+</div>
+<a id="abdc299fa73cb3733ef53ccb45eec3182" name="abdc299fa73cb3733ef53ccb45eec3182"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdc299fa73cb3733ef53ccb45eec3182">&#9670;&#160;</a></span>value() <span class="overload">[13/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">json_builder &amp; neforce::json_builder::value </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gacb98a47b9e384b2934a9c2dbd3c2d598">nullptr_t</a></td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>写入空值 </p>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="json__builder_8hpp_source.html">json_builder.hpp</a> 第 <a class="el" href="json__builder_8hpp_source.html#l00091">91</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="json__value_8hpp_source.html#l00155">neforce::json_value::make_null()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00091">value()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__builder_8hpp_source.html#l00186">value()</a>, <a class="el" href="#ab0737bf44530da47d28628db8ae1d6c7">value()</a> , 以及 <a class="el" href="json__builder_8hpp_source.html#l00091">value()</a>.</p>
 
 </div>
 </div>
@@ -735,21 +946,20 @@ template&lt;typename Iterable&gt; </div>
         <tr>
           <td class="memname">json_builder &amp; neforce::json_builder::value_array </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="classneforce_1_1function.html">function</a>&lt; void(json_builder &amp;)&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>build_func</em></span></td><td>)</td>
+          <td class="paramtype">const function&lt; void(json_builder &amp;)&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>build_func</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>使用函数式方式构建数组值 </p>
+<p>用回调构建一个数组 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">build_func</td><td>构建函数，接收json_builder引用 </td></tr>
+    <tr><td class="paramname">build_func</td><td>构建函数 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用</dd></dl>
-<p>在独立的作用域内构建一个数组，构建完成后自动闭合。 </p>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
 </div>
 </div>
@@ -762,21 +972,20 @@ template&lt;typename Iterable&gt; </div>
         <tr>
           <td class="memname">json_builder &amp; neforce::json_builder::value_object </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="classneforce_1_1function.html">function</a>&lt; void(json_builder &amp;)&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>build_func</em></span></td><td>)</td>
+          <td class="paramtype">const function&lt; void(json_builder &amp;)&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>build_func</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>使用函数式方式构建对象值 </p>
+<p>用回调构建一个对象 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">build_func</td><td>构建函数，接收json_builder引用 </td></tr>
+    <tr><td class="paramname">build_func</td><td>构建函数 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用，支持链式调用</dd></dl>
-<p>在独立的作用域内构建一个对象，构建完成后自动闭合。 </p>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
 </div>
 </div>
@@ -797,7 +1006,7 @@ template&lt;typename Iterable&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1json__builder.html">json_builder</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

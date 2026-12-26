@@ -1,0 +1,27 @@
+var classneforce_1_1memory__pool =
+[
+    [ "spinlock", "structneforce_1_1memory__pool_1_1spinlock.html", "structneforce_1_1memory__pool_1_1spinlock" ],
+    [ "map_entry", "structneforce_1_1memory__pool_1_1map__entry.html", "structneforce_1_1memory__pool_1_1map__entry" ],
+    [ "span_header", "structneforce_1_1memory__pool_1_1span__header.html", "structneforce_1_1memory__pool_1_1span__header" ],
+    [ "class_state", "structneforce_1_1memory__pool_1_1class__state.html", "structneforce_1_1memory__pool_1_1class__state" ],
+    [ "options", "structneforce_1_1memory__pool_1_1options.html", "structneforce_1_1memory__pool_1_1options" ],
+    [ "class_statistics", "structneforce_1_1memory__pool_1_1class__statistics.html", "structneforce_1_1memory__pool_1_1class__statistics" ],
+    [ "statistics", "structneforce_1_1memory__pool_1_1statistics.html", "structneforce_1_1memory__pool_1_1statistics" ],
+    [ "memory_pool", "classneforce_1_1memory__pool.html#a2e69553f0bdddba5babacb952d1f7354", null ],
+    [ "memory_pool", "classneforce_1_1memory__pool.html#ab80abbfff124a481c89c05451e67a46d", null ],
+    [ "~memory_pool", "classneforce_1_1memory__pool.html#a770101240842db9e8d76d7f6dba51b3d", null ],
+    [ "allocate", "classneforce_1_1memory__pool.html#a937d18c4cce11e6153c96e0aa117bc69", null ],
+    [ "config", "classneforce_1_1memory__pool.html#a62eb09cef250223c8918041d002c8fbd", null ],
+    [ "deallocate", "classneforce_1_1memory__pool.html#a8ec65475c46b2ec16352e4caf84f51a7", null ],
+    [ "double_free_count", "classneforce_1_1memory__pool.html#a10335cb29d42889c6495ea0686423b8e", null ],
+    [ "flush_thread_cache", "classneforce_1_1memory__pool.html#a518aee95027142e7f1b92842d8799fa5", null ],
+    [ "foreign_release_count", "classneforce_1_1memory__pool.html#a4fad5d033fc498016d53684c85e152bb", null ],
+    [ "id", "classneforce_1_1memory__pool.html#aedc9a718354b69e6bc9c2236b1d14fa0", null ],
+    [ "owns", "classneforce_1_1memory__pool.html#a07ee3d05cd7b00f720e71c6df75cd700", null ],
+    [ "purge", "classneforce_1_1memory__pool.html#a985b855406f71f4f6b359bda8d9267ae", null ],
+    [ "reallocate", "classneforce_1_1memory__pool.html#a66a122cf50874383097d2c6468cf350a", null ],
+    [ "stats", "classneforce_1_1memory__pool.html#aa168225b81fc961da89d9cb02a121f6b", null ],
+    [ "try_allocate", "classneforce_1_1memory__pool.html#aa96754debda23c3fe9e0c2ac9de78f83", null ],
+    [ "usable_size", "classneforce_1_1memory__pool.html#a2ace3e4d2d2cd32043bad674fcc95891", null ],
+    [ "verify", "classneforce_1_1memory__pool.html#a01526fcc89248c5000b945cf6c058799", null ]
+];

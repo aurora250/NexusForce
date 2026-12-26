@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1smtp__queue_1_1entry" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::smtp_queue::entry</compoundname>
+    <includes refid="smtp__queue_8hpp" local="no">smtp_queue.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1entry_1a5f6007125ea0ec5c2d05eb2a3eac8422" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::smtp_queue::entry::id</definition>
+        <argsstring></argsstring>
+        <name>id</name>
+        <qualifiedname>neforce::smtp_queue::entry::id</qualifiedname>
+        <briefdescription>
+<para>条目唯一标识，不含扩展名 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="64" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1entry_1a951206696d0e4973be58848ee5179488" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::smtp_queue::entry::next_hop</definition>
+        <argsstring></argsstring>
+        <name>next_hop</name>
+        <qualifiedname>neforce::smtp_queue::entry::next_hop</qualifiedname>
+        <briefdescription>
+<para>计划投递的下一跳主机，空表示重新解析 MX </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="65" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1entry_1a10f6c85164f1baf4099e8d44771f5fad" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::smtp_queue::entry::attempts</definition>
+        <argsstring></argsstring>
+        <name>attempts</name>
+        <qualifiedname>neforce::smtp_queue::entry::attempts</qualifiedname>
+        <briefdescription>
+<para>已记录的投递尝试次数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="66" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="66" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1entry_1a4fc0e800a624f37b104a0bcca3aae8d7" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+        <definition>system_clock::time_point neforce::smtp_queue::entry::created</definition>
+        <argsstring></argsstring>
+        <name>created</name>
+        <qualifiedname>neforce::smtp_queue::entry::created</qualifiedname>
+        <briefdescription>
+<para>入队时间 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="67" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1entry_1a6af54c09f0d1d589d571b7871889d7e9" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+        <definition>system_clock::time_point neforce::smtp_queue::entry::next_retry</definition>
+        <argsstring></argsstring>
+        <name>next_retry</name>
+        <qualifiedname>neforce::smtp_queue::entry::next_retry</qualifiedname>
+        <briefdescription>
+<para>下次可重试时间 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="68" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1entry_1a38b184565bdf7bbc532c63f6c53ad79d" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::smtp_queue::entry::last_error</definition>
+        <argsstring></argsstring>
+        <name>last_error</name>
+        <qualifiedname>neforce::smtp_queue::entry::last_error</qualifiedname>
+        <briefdescription>
+<para>最近一次投递失败原因 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="69" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1entry_1a2ee1110fac89c59599cf0874c284b19b" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref></type>
+        <definition>smtp_message neforce::smtp_queue::entry::message</definition>
+        <argsstring></argsstring>
+        <name>message</name>
+        <qualifiedname>neforce::smtp_queue::entry::message</qualifiedname>
+        <briefdescription>
+<para>被持久化的邮件 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="70" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1entry_1ac5304d029cc334a3740f5757f91ab080" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1smtp__bounce" kindref="compound">smtp_bounce</ref> &gt;</type>
+        <definition>optional&lt;smtp_bounce&gt; neforce::smtp_queue::entry::bounce</definition>
+        <argsstring></argsstring>
+        <name>bounce</name>
+        <qualifiedname>neforce::smtp_queue::entry::bounce</qualifiedname>
+        <briefdescription>
+<para>退信元数据，普通邮件为空 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="71" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>队列条目 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>neforce::icommon&lt; optional&lt; neforce::smtp_bounce &gt; &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="12">
+        <label>neforce::icomparable&lt; optional&lt; neforce::smtp_bounce &gt; &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="5">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="13">
+        <label>neforce::ihashable&lt; optional&lt; neforce::smtp_bounce &gt; &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="9">
+        <label>neforce::map&lt; neforce::basic_string&lt; char &gt;, neforce::basic_string&lt; char &gt; &gt;</label>
+        <link refid="classneforce_1_1map"/>
+      </node>
+      <node id="10">
+        <label>neforce::optional&lt; neforce::smtp_bounce &gt;</label>
+        <link refid="classneforce_1_1optional"/>
+        <childnode refid="11" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>neforce::smtp_message</label>
+        <link refid="structneforce_1_1smtp__message"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>body</edgelabel>
+          <edgelabel>dsn_envid</edgelabel>
+          <edgelabel>dsn_notify</edgelabel>
+          <edgelabel>dsn_orcpt</edgelabel>
+          <edgelabel>from</edgelabel>
+          <edgelabel>raw_content</edgelabel>
+          <edgelabel>subject</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>bcc</edgelabel>
+          <edgelabel>cc</edgelabel>
+          <edgelabel>to</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>extra_headers</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::smtp_queue::entry</label>
+        <link refid="structneforce_1_1smtp__queue_1_1entry"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>id</edgelabel>
+          <edgelabel>last_error</edgelabel>
+          <edgelabel>next_hop</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>created</edgelabel>
+          <edgelabel>next_retry</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>message</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>bounce</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>neforce::time_point&lt; system_clock &gt;</label>
+        <link refid="structneforce_1_1time__point"/>
+      </node>
+      <node id="8">
+        <label>neforce::vector&lt; neforce::basic_string&lt; char &gt; &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="63" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="63" bodyend="72"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1smtp__queue_1_1entry_1a10f6c85164f1baf4099e8d44771f5fad" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::entry</scope><name>attempts</name></member>
+      <member refid="structneforce_1_1smtp__queue_1_1entry_1ac5304d029cc334a3740f5757f91ab080" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::entry</scope><name>bounce</name></member>
+      <member refid="structneforce_1_1smtp__queue_1_1entry_1a4fc0e800a624f37b104a0bcca3aae8d7" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::entry</scope><name>created</name></member>
+      <member refid="structneforce_1_1smtp__queue_1_1entry_1a5f6007125ea0ec5c2d05eb2a3eac8422" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::entry</scope><name>id</name></member>
+      <member refid="structneforce_1_1smtp__queue_1_1entry_1a38b184565bdf7bbc532c63f6c53ad79d" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::entry</scope><name>last_error</name></member>
+      <member refid="structneforce_1_1smtp__queue_1_1entry_1a2ee1110fac89c59599cf0874c284b19b" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::entry</scope><name>message</name></member>
+      <member refid="structneforce_1_1smtp__queue_1_1entry_1a951206696d0e4973be58848ee5179488" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::entry</scope><name>next_hop</name></member>
+      <member refid="structneforce_1_1smtp__queue_1_1entry_1a6af54c09f0d1d589d571b7871889d7e9" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::entry</scope><name>next_retry</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

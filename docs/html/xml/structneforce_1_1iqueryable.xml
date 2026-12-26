@@ -1,0 +1,3548 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1iqueryable" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::iqueryable</compoundname>
+    <basecompoundref refid="structneforce_1_1icomparable" prot="public" virt="non-virtual">neforce::icomparable&lt; Derived &gt;</basecompoundref>
+    <includes refid="iqueryable_8hpp" local="no">iqueryable.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Derived</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a6b4d3893231928984c2102cb66a6b87b" prot="private" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>Derived &amp;</type>
+        <definition>Derived &amp; neforce::iqueryable&lt; Derived &gt;::derived</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>derived</name>
+        <qualifiedname>neforce::iqueryable::derived</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="52" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="52" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a8ba6b20270c6995532279cf964c73a65" prot="private" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const Derived &amp;</type>
+        <definition>const Derived &amp; neforce::iqueryable&lt; Derived &gt;::derived</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>derived</name>
+        <qualifiedname>neforce::iqueryable::derived</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="54" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="54" bodyend="54"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a25a155f7cf2d80cb3c05fc16b714d477" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Pred</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::filter</definition>
+        <argsstring>(Pred pred) const &amp;</argsstring>
+        <name>filter</name>
+        <qualifiedname>neforce::iqueryable::filter</qualifiedname>
+        <param>
+          <type>Pred</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+<para>保留满足谓词的元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>判定谓词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="64" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="64" bodyend="66"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a5525c028584f6c0c31b134dd4c953207" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Pred</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::filter</definition>
+        <argsstring>(Pred pred) &amp;&amp;</argsstring>
+        <name>filter</name>
+        <qualifiedname>neforce::iqueryable::filter</qualifiedname>
+        <param>
+          <type>Pred</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+<para>保留满足谓词的元素，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>判定谓词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="75" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="75" bodyend="77"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a1464143892d9f3493a657f385bb872e0" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::transform</definition>
+        <argsstring>(Func func) const &amp;</argsstring>
+        <name>transform</name>
+        <qualifiedname>neforce::iqueryable::transform</qualifiedname>
+        <param>
+          <type>Func</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>将每个元素变换为新元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>变换函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>变换函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="86" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="86" bodyend="88"/>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a91dc72895a2bcb97db63028b8dc5c61f" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::transform</definition>
+        <argsstring>(Func func) &amp;&amp;</argsstring>
+        <name>transform</name>
+        <qualifiedname>neforce::iqueryable::transform</qualifiedname>
+        <param>
+          <type>Func</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>将每个元素变换为新元素，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>变换函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>变换函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="97" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="97" bodyend="99"/>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1abb2b254e24c95c265afefb2e53303920" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::transform_many</definition>
+        <argsstring>(Func func) const &amp;</argsstring>
+        <name>transform_many</name>
+        <qualifiedname>neforce::iqueryable::transform_many</qualifiedname>
+        <param>
+          <type>Func</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>将每个元素变换为范围后展平 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>变换函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>返回范围的变换函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="108" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="108" bodyend="110"/>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a6babdafbc8abbcec65d93c0af7de181a" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::transform_many</definition>
+        <argsstring>(Func func) &amp;&amp;</argsstring>
+        <name>transform_many</name>
+        <qualifiedname>neforce::iqueryable::transform_many</qualifiedname>
+        <param>
+          <type>Func</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>将每个元素变换为范围后展平，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>变换函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>返回范围的变换函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="119" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="119" bodyend="122"/>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a446f27cc08ec88d3eb12dff824ea3cc4" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Size</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::take</definition>
+        <argsstring>(Size count) const &amp;</argsstring>
+        <name>take</name>
+        <qualifiedname>neforce::iqueryable::take</qualifiedname>
+        <param>
+          <type>Size</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>取前若干个元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>计数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>保留的元素个数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="131" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="131" bodyend="133"/>
+        <references refid="structneforce_1_1iqueryable_1ae65914a4fe1cb67bf2aacb25c70a91f5" compoundref="iqueryable_8hpp" startline="834" endline="841">neforce::iqueryable&lt; Derived &gt;::count</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ae47f1ca4eb072096d544dcaf62138082" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Size</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::take</definition>
+        <argsstring>(Size count) &amp;&amp;</argsstring>
+        <name>take</name>
+        <qualifiedname>neforce::iqueryable::take</qualifiedname>
+        <param>
+          <type>Size</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>取前若干个元素，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>计数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>保留的元素个数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="142" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="142" bodyend="144"/>
+        <references refid="structneforce_1_1iqueryable_1ae65914a4fe1cb67bf2aacb25c70a91f5" compoundref="iqueryable_8hpp" startline="834" endline="841">neforce::iqueryable&lt; Derived &gt;::count</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1af938a8b53bc91674707e0d6c1dad3723" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Pred</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::take_while</definition>
+        <argsstring>(Pred pred) const &amp;</argsstring>
+        <name>take_while</name>
+        <qualifiedname>neforce::iqueryable::take_while</qualifiedname>
+        <param>
+          <type>Pred</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+<para>取满足谓词的最长前缀 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>判定谓词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="153" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="153" bodyend="155"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1acdef9ab31626ecbfb9074844a3f2ca6d" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Pred</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::take_while</definition>
+        <argsstring>(Pred pred) &amp;&amp;</argsstring>
+        <name>take_while</name>
+        <qualifiedname>neforce::iqueryable::take_while</qualifiedname>
+        <param>
+          <type>Pred</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+<para>取满足谓词的最长前缀，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>判定谓词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="164" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="164" bodyend="166"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ab473c285319e3883ab57c17123bdd15b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Size</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::drop</definition>
+        <argsstring>(Size count) const &amp;</argsstring>
+        <name>drop</name>
+        <qualifiedname>neforce::iqueryable::drop</qualifiedname>
+        <param>
+          <type>Size</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>丢弃前若干个元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>计数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>丢弃的元素个数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="175" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="175" bodyend="177"/>
+        <references refid="structneforce_1_1iqueryable_1ae65914a4fe1cb67bf2aacb25c70a91f5" compoundref="iqueryable_8hpp" startline="834" endline="841">neforce::iqueryable&lt; Derived &gt;::count</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ac6602db32ad5c089da2af823b4d4f3ea" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Size</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::drop</definition>
+        <argsstring>(Size count) &amp;&amp;</argsstring>
+        <name>drop</name>
+        <qualifiedname>neforce::iqueryable::drop</qualifiedname>
+        <param>
+          <type>Size</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>丢弃前若干个元素，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>计数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>丢弃的元素个数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="186" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="186" bodyend="188"/>
+        <references refid="structneforce_1_1iqueryable_1ae65914a4fe1cb67bf2aacb25c70a91f5" compoundref="iqueryable_8hpp" startline="834" endline="841">neforce::iqueryable&lt; Derived &gt;::count</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a8b3a92af2179790777b83f6597acdf0f" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Pred</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::drop_while</definition>
+        <argsstring>(Pred pred) const &amp;</argsstring>
+        <name>drop_while</name>
+        <qualifiedname>neforce::iqueryable::drop_while</qualifiedname>
+        <param>
+          <type>Pred</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+<para>丢弃满足谓词的最长前缀 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>判定谓词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="197" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="197" bodyend="199"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ab139140372fd6c0f7bb1508de4f8204e" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Pred</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::drop_while</definition>
+        <argsstring>(Pred pred) &amp;&amp;</argsstring>
+        <name>drop_while</name>
+        <qualifiedname>neforce::iqueryable::drop_while</qualifiedname>
+        <param>
+          <type>Pred</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+<para>丢弃满足谓词的最长前缀，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>判定谓词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="208" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="208" bodyend="210"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a73c45a7b6d1b0da3f1acff27690ef767" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::reverse</definition>
+        <argsstring>() const &amp;</argsstring>
+        <name>reverse</name>
+        <qualifiedname>neforce::iqueryable::reverse</qualifiedname>
+        <briefdescription>
+<para>逆序遍历元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="216" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="216" bodyend="218"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1af766a6e6a0d6c4faa88e4fe96d43356e" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::reverse</definition>
+        <argsstring>() &amp;&amp;</argsstring>
+        <name>reverse</name>
+        <qualifiedname>neforce::iqueryable::reverse</qualifiedname>
+        <briefdescription>
+<para>逆序遍历元素，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="224" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="224" bodyend="226"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a91c5302697d9726d76b7c6f54c27e28d" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename R</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::concat</definition>
+        <argsstring>(R &amp;&amp;range) const &amp;</argsstring>
+        <name>concat</name>
+        <qualifiedname>neforce::iqueryable::concat</qualifiedname>
+        <param>
+          <type>R &amp;&amp;</type>
+          <declname>range</declname>
+        </param>
+        <briefdescription>
+<para>在末尾衔接另一个范围 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>范围类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待衔接的范围 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="235" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="235" bodyend="237"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a7d0f5563324e117e93b578f1b0d466b5" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename R</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::concat</definition>
+        <argsstring>(R &amp;&amp;range) &amp;&amp;</argsstring>
+        <name>concat</name>
+        <qualifiedname>neforce::iqueryable::concat</qualifiedname>
+        <param>
+          <type>R &amp;&amp;</type>
+          <declname>range</declname>
+        </param>
+        <briefdescription>
+<para>在末尾衔接另一个范围，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>范围类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待衔接的范围 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="246" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="246" bodyend="248"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1addd52bc638b89bc99589672178f7b143" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>size_t</type>
+            <declname>N</declname>
+            <defname>N</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::elements</definition>
+        <argsstring>() const &amp;</argsstring>
+        <name>elements</name>
+        <qualifiedname>neforce::iqueryable::elements</qualifiedname>
+        <briefdescription>
+<para>取元组或键值对中的第 N 个元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>N</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>元素下标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="256" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="256" bodyend="258"/>
+        <referencedby refid="structneforce_1_1iqueryable_1a0aae084851f7ccfd28c748eb65f12557" compoundref="iqueryable_8hpp" startline="280" endline="280">neforce::iqueryable&lt; Derived &gt;::keys</referencedby>
+        <referencedby refid="structneforce_1_1iqueryable_1a35244690cd2c2593afb9fbdeca79647b" compoundref="iqueryable_8hpp" startline="274" endline="274">neforce::iqueryable&lt; Derived &gt;::keys</referencedby>
+        <referencedby refid="structneforce_1_1iqueryable_1abe46881a0a260964a50d26f2246fd5dc" compoundref="iqueryable_8hpp" startline="292" endline="292">neforce::iqueryable&lt; Derived &gt;::values</referencedby>
+        <referencedby refid="structneforce_1_1iqueryable_1a5217f6d5052d877f53b12e34e468d516" compoundref="iqueryable_8hpp" startline="286" endline="286">neforce::iqueryable&lt; Derived &gt;::values</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a8a28994fccfeee118ad9c0962c93da28" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>size_t</type>
+            <declname>N</declname>
+            <defname>N</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::elements</definition>
+        <argsstring>() &amp;&amp;</argsstring>
+        <name>elements</name>
+        <qualifiedname>neforce::iqueryable::elements</qualifiedname>
+        <briefdescription>
+<para>取元组或键值对中的第 N 个元素，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>N</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>元素下标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="266" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="266" bodyend="268"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a35244690cd2c2593afb9fbdeca79647b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::keys</definition>
+        <argsstring>() const &amp;</argsstring>
+        <name>keys</name>
+        <qualifiedname>neforce::iqueryable::keys</qualifiedname>
+        <briefdescription>
+<para>取键值对中的键 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="274" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="274" bodyend="274"/>
+        <references refid="structneforce_1_1iqueryable_1addd52bc638b89bc99589672178f7b143" compoundref="iqueryable_8hpp" startline="256" endline="258">neforce::iqueryable&lt; Derived &gt;::elements</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a0aae084851f7ccfd28c748eb65f12557" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::keys</definition>
+        <argsstring>() &amp;&amp;</argsstring>
+        <name>keys</name>
+        <qualifiedname>neforce::iqueryable::keys</qualifiedname>
+        <briefdescription>
+<para>取键值对中的键，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="280" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="280" bodyend="280"/>
+        <references refid="structneforce_1_1iqueryable_1addd52bc638b89bc99589672178f7b143" compoundref="iqueryable_8hpp" startline="256" endline="258">neforce::iqueryable&lt; Derived &gt;::elements</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a5217f6d5052d877f53b12e34e468d516" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::values</definition>
+        <argsstring>() const &amp;</argsstring>
+        <name>values</name>
+        <qualifiedname>neforce::iqueryable::values</qualifiedname>
+        <briefdescription>
+<para>取键值对中的值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="286" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="286" bodyend="286"/>
+        <references refid="structneforce_1_1iqueryable_1addd52bc638b89bc99589672178f7b143" compoundref="iqueryable_8hpp" startline="256" endline="258">neforce::iqueryable&lt; Derived &gt;::elements</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1abe46881a0a260964a50d26f2246fd5dc" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::values</definition>
+        <argsstring>() &amp;&amp;</argsstring>
+        <name>values</name>
+        <qualifiedname>neforce::iqueryable::values</qualifiedname>
+        <briefdescription>
+<para>取键值对中的值，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="292" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="292" bodyend="292"/>
+        <references refid="structneforce_1_1iqueryable_1addd52bc638b89bc99589672178f7b143" compoundref="iqueryable_8hpp" startline="256" endline="258">neforce::iqueryable&lt; Derived &gt;::elements</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ad9a49accd909c193c94cec49fed8e65f" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::split</definition>
+        <argsstring>(T delimiter) const &amp;</argsstring>
+        <name>split</name>
+        <qualifiedname>neforce::iqueryable::split</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>delimiter</declname>
+        </param>
+        <briefdescription>
+<para>按分隔元素切分为多个子范围 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分隔元素类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>delimiter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分隔元素 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="301" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="301" bodyend="303"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a7fb28c97d789cc647ae3a117c7b7d775" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::split</definition>
+        <argsstring>(T delimiter) &amp;&amp;</argsstring>
+        <name>split</name>
+        <qualifiedname>neforce::iqueryable::split</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>delimiter</declname>
+        </param>
+        <briefdescription>
+<para>按分隔元素切分为多个子范围，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分隔元素类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>delimiter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分隔元素 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="312" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="312" bodyend="314"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1af6939222647eaac07c1ce0bd1dcdc039" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::slice</definition>
+        <argsstring>(ptrdiff_t start, ptrdiff_t end) const &amp;</argsstring>
+        <name>slice</name>
+        <qualifiedname>neforce::iqueryable::slice</qualifiedname>
+        <param>
+          <type>ptrdiff_t</type>
+          <declname>start</declname>
+        </param>
+        <param>
+          <type>ptrdiff_t</type>
+          <declname>end</declname>
+        </param>
+        <briefdescription>
+<para>截取下标区间 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>start</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>起始下标 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>end</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结束下标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="322" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="322" bodyend="324"/>
+        <references refid="group___type_erasure_functions_1ga79793088dcb7b92aa900ebaef2c77aad" compoundref="type__erase_8hpp" startline="41" endline="43">neforce::end</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a39bcf095c2de6a23269cd0115a3020bb" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::slice</definition>
+        <argsstring>(ptrdiff_t start, ptrdiff_t end) &amp;&amp;</argsstring>
+        <name>slice</name>
+        <qualifiedname>neforce::iqueryable::slice</qualifiedname>
+        <param>
+          <type>ptrdiff_t</type>
+          <declname>start</declname>
+        </param>
+        <param>
+          <type>ptrdiff_t</type>
+          <declname>end</declname>
+        </param>
+        <briefdescription>
+<para>截取下标区间，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>start</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>起始下标 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>end</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结束下标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="332" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="332" bodyend="334"/>
+        <references refid="group___type_erasure_functions_1ga79793088dcb7b92aa900ebaef2c77aad" compoundref="type__erase_8hpp" startline="41" endline="43">neforce::end</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ac28a8683052b91d8e593564f026f419f" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::join</definition>
+        <argsstring>() const &amp;</argsstring>
+        <name>join</name>
+        <qualifiedname>neforce::iqueryable::join</qualifiedname>
+        <briefdescription>
+<para>展平嵌套范围 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="340" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="340" bodyend="340"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a80c604d107c6146f05358a6807cda2a3" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::join</definition>
+        <argsstring>() &amp;&amp;</argsstring>
+        <name>join</name>
+        <qualifiedname>neforce::iqueryable::join</qualifiedname>
+        <briefdescription>
+<para>展平嵌套范围，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="346" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="346" bodyend="348"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a40caa22dfaa8023e877128d5ae98e52e" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::distinct</definition>
+        <argsstring>() const &amp;</argsstring>
+        <name>distinct</name>
+        <qualifiedname>neforce::iqueryable::distinct</qualifiedname>
+        <briefdescription>
+<para>按元素自身去重 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="354" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="354" bodyend="359"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ab686adcf6bb1325a0b8c06033ec4d6df" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::distinct</definition>
+        <argsstring>() &amp;&amp;</argsstring>
+        <name>distinct</name>
+        <qualifiedname>neforce::iqueryable::distinct</qualifiedname>
+        <briefdescription>
+<para>按元素自身去重，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="365" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="365" bodyend="370"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a44e1192bc7fcd0d8e57dd3d6221ad91d" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::distinct_by</definition>
+        <argsstring>(Key key) const &amp;</argsstring>
+        <name>distinct_by</name>
+        <qualifiedname>neforce::iqueryable::distinct_by</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>按键去重 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="379" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="379" bodyend="385"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ab1ab71e2ab0ea6d4f3a4bdac3bd0e14b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::distinct_by</definition>
+        <argsstring>(Key key) &amp;&amp;</argsstring>
+        <name>distinct_by</name>
+        <qualifiedname>neforce::iqueryable::distinct_by</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>按键去重，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="394" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="394" bodyend="400"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a07470e1f7c28bcd2c98477951486e8f6" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::order_by</definition>
+        <argsstring>(Key key) const &amp;</argsstring>
+        <name>order_by</name>
+        <qualifiedname>neforce::iqueryable::order_by</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>按键升序排序 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="409" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="409" bodyend="415"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1abb2e61394a884a2cb6f83cfe6ef8fe5b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::order_by</definition>
+        <argsstring>(Key key) &amp;&amp;</argsstring>
+        <name>order_by</name>
+        <qualifiedname>neforce::iqueryable::order_by</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>按键升序排序，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="424" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="424" bodyend="430"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a95f6b90e9fbb02238c32cfb248cba8c1" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::order_by_descending</definition>
+        <argsstring>(Key key) const &amp;</argsstring>
+        <name>order_by_descending</name>
+        <qualifiedname>neforce::iqueryable::order_by_descending</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>按键降序排序 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="439" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="439" bodyend="445"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a9325cae4c3c0f59377baff808dd25a41" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::order_by_descending</definition>
+        <argsstring>(Key key) &amp;&amp;</argsstring>
+        <name>order_by_descending</name>
+        <qualifiedname>neforce::iqueryable::order_by_descending</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>按键降序排序，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="454" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="454" bodyend="461"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ab22ab9af4d5a9f0684b407629f6ab21c" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::then_by</definition>
+        <argsstring>(Key key) const &amp;</argsstring>
+        <name>then_by</name>
+        <qualifiedname>neforce::iqueryable::then_by</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>在当前排序结果上追加一级升序排序键 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>次级键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="470" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="470" bodyend="482"/>
+        <references refid="group___range_views_1gaf3a4c7fa4552dee5f888d00d67b43fd8" compoundref="order__by__view_8hpp" startline="274">neforce::ranges::is_order_by_view_v</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ae6984a87f5cae637a931cb6d673ba59e" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::then_by</definition>
+        <argsstring>(Key key) &amp;&amp;</argsstring>
+        <name>then_by</name>
+        <qualifiedname>neforce::iqueryable::then_by</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>在当前排序结果上追加一级升序排序键，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>次级键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="491" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="491" bodyend="504"/>
+        <references refid="group___range_views_1gaf3a4c7fa4552dee5f888d00d67b43fd8" compoundref="order__by__view_8hpp" startline="274">neforce::ranges::is_order_by_view_v</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a7016bcde1da41964b0c11d239d4c2f22" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::then_by_descending</definition>
+        <argsstring>(Key key) const &amp;</argsstring>
+        <name>then_by_descending</name>
+        <qualifiedname>neforce::iqueryable::then_by_descending</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>在当前排序结果上追加一级降序排序键 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>次级键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="513" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="513" bodyend="525"/>
+        <references refid="group___range_views_1gaf3a4c7fa4552dee5f888d00d67b43fd8" compoundref="order__by__view_8hpp" startline="274">neforce::ranges::is_order_by_view_v</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ac82c15700d41d25ff17db9a9e8e04f01" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::then_by_descending</definition>
+        <argsstring>(Key key) &amp;&amp;</argsstring>
+        <name>then_by_descending</name>
+        <qualifiedname>neforce::iqueryable::then_by_descending</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>在当前排序结果上追加一级降序排序键，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>次级键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="534" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="534" bodyend="547"/>
+        <references refid="group___range_views_1gaf3a4c7fa4552dee5f888d00d67b43fd8" compoundref="order__by__view_8hpp" startline="274">neforce::ranges::is_order_by_view_v</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ac2ca8c9d5b253131fb74b86c5d61a1fd" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::group_by</definition>
+        <argsstring>(Key key) const &amp;</argsstring>
+        <name>group_by</name>
+        <qualifiedname>neforce::iqueryable::group_by</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>按键分组 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象，元素为分组对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="556" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="556" bodyend="562"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <referencedby refid="structneforce_1_1iqueryable_1a5c9d66666e3a5d80d9dff06cec0d330e" compoundref="iqueryable_8hpp" startline="584" endline="587">neforce::iqueryable&lt; Derived &gt;::group_by</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1adc3a89fd3806268562f0ae1752f577b5" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::group_by</definition>
+        <argsstring>(Key key) &amp;&amp;</argsstring>
+        <name>group_by</name>
+        <qualifiedname>neforce::iqueryable::group_by</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>按键分组，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="571" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="571" bodyend="577"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a5c9d66666e3a5d80d9dff06cec0d330e" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::group_by</definition>
+        <argsstring>() const &amp;</argsstring>
+        <name>group_by</name>
+        <qualifiedname>neforce::iqueryable::group_by</qualifiedname>
+        <briefdescription>
+<para>按元素自身分组 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象，元素为分组对象 </para>
+</simplesect>
+<simplesect kind="note"><para>需要元素支持小于比较。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="584" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="584" bodyend="587"/>
+        <references refid="structneforce_1_1iqueryable_1ac2ca8c9d5b253131fb74b86c5d61a1fd" compoundref="iqueryable_8hpp" startline="556" endline="562">neforce::iqueryable&lt; Derived &gt;::group_by</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ac8efa2ca8781220245e2afb3fe700023" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::group_by</definition>
+        <argsstring>() &amp;&amp;</argsstring>
+        <name>group_by</name>
+        <qualifiedname>neforce::iqueryable::group_by</qualifiedname>
+        <briefdescription>
+<para>按元素自身分组，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="593" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="593" bodyend="596"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a280083eb8749f89ab7daf5e572b2a38e" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Size</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::chunk</definition>
+        <argsstring>(Size count) const &amp;</argsstring>
+        <name>chunk</name>
+        <qualifiedname>neforce::iqueryable::chunk</qualifiedname>
+        <param>
+          <type>Size</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>按固定长度切分为若干块 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>计数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>每块长度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象，元素为子范围 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="605" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="605" bodyend="609"/>
+        <references refid="structneforce_1_1iqueryable_1ae65914a4fe1cb67bf2aacb25c70a91f5" compoundref="iqueryable_8hpp" startline="834" endline="841">neforce::iqueryable&lt; Derived &gt;::count</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ab251bec07c21e9271b683cbc5efa4573" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Size</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::chunk</definition>
+        <argsstring>(Size count) &amp;&amp;</argsstring>
+        <name>chunk</name>
+        <qualifiedname>neforce::iqueryable::chunk</qualifiedname>
+        <param>
+          <type>Size</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>按固定长度切分为若干块，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>计数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>每块长度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="618" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="618" bodyend="623"/>
+        <references refid="structneforce_1_1iqueryable_1ae65914a4fe1cb67bf2aacb25c70a91f5" compoundref="iqueryable_8hpp" startline="834" endline="841">neforce::iqueryable&lt; Derived &gt;::count</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a5d41b8c61e70e51357333353cb4a9c3b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Size</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::sliding</definition>
+        <argsstring>(Size window) const &amp;</argsstring>
+        <name>sliding</name>
+        <qualifiedname>neforce::iqueryable::sliding</qualifiedname>
+        <param>
+          <type>Size</type>
+          <declname>window</declname>
+        </param>
+        <briefdescription>
+<para>产出所有定长滑动窗口 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>计数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>window</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>窗口宽度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象，元素为子范围 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="632" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="632" bodyend="637"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1aa3ccbc010cd9c88eef273450e9b0e4e4" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Size</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::sliding</definition>
+        <argsstring>(Size window) &amp;&amp;</argsstring>
+        <name>sliding</name>
+        <qualifiedname>neforce::iqueryable::sliding</qualifiedname>
+        <param>
+          <type>Size</type>
+          <declname>window</declname>
+        </param>
+        <briefdescription>
+<para>产出所有定长滑动窗口，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>计数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>window</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>窗口宽度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="646" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="646" bodyend="651"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a8287334735718b7907339a183b0de80e" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename R</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::zip</definition>
+        <argsstring>(R &amp;&amp;range) const &amp;</argsstring>
+        <name>zip</name>
+        <qualifiedname>neforce::iqueryable::zip</qualifiedname>
+        <param>
+          <type>R &amp;&amp;</type>
+          <declname>range</declname>
+        </param>
+        <briefdescription>
+<para>与另一个范围逐元素配对 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>范围类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参与配对的另一个范围 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象，元素为 pair </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="660" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="660" bodyend="665"/>
+        <references refid="group___range_views_1gaed0b852006bf1c8967f6988113cd2f63" compoundref="ref__view_8hpp" startline="284" endline="284">neforce::ranges::all</references>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a3d804def758f259aad8b51a1b7f210c5" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename R</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::zip</definition>
+        <argsstring>(R &amp;&amp;range) &amp;&amp;</argsstring>
+        <name>zip</name>
+        <qualifiedname>neforce::iqueryable::zip</qualifiedname>
+        <param>
+          <type>R &amp;&amp;</type>
+          <declname>range</declname>
+        </param>
+        <briefdescription>
+<para>与另一个范围逐元素配对，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>范围类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参与配对的另一个范围 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="674" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="674" bodyend="679"/>
+        <references refid="group___range_views_1gaed0b852006bf1c8967f6988113cd2f63" compoundref="ref__view_8hpp" startline="284" endline="284">neforce::ranges::all</references>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1aa73ea5b09c05530aefe39bdc77c53f73" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::enumerate</definition>
+        <argsstring>() const &amp;</argsstring>
+        <name>enumerate</name>
+        <qualifiedname>neforce::iqueryable::enumerate</qualifiedname>
+        <briefdescription>
+<para>为每个元素附带从 0 开始的连续下标 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象，元素为 pair </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="685" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="685" bodyend="688"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a3ff07ec65da761073d9e27db6bbc9890" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::enumerate</definition>
+        <argsstring>() &amp;&amp;</argsstring>
+        <name>enumerate</name>
+        <qualifiedname>neforce::iqueryable::enumerate</qualifiedname>
+        <briefdescription>
+<para>为每个元素附带从 0 开始的连续下标，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="694" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="694" bodyend="697"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ac49a128e0180fca0784a38d6937ba6f2" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename Op</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::scan</definition>
+        <argsstring>(T init, Op op) const &amp;</argsstring>
+        <name>scan</name>
+        <qualifiedname>neforce::iqueryable::scan</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>init</declname>
+        </param>
+        <param>
+          <type>Op</type>
+          <declname>op</declname>
+        </param>
+        <briefdescription>
+<para>以初值做包含式前缀累计 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累加值类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Op</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累加函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>init</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>初值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>op</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累加函数，签名为 acc(acc, element) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="708" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="708" bodyend="712"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a2a1de70ef44eda530ff58b769f55e6d4" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename Op</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::scan</definition>
+        <argsstring>(T init, Op op) &amp;&amp;</argsstring>
+        <name>scan</name>
+        <qualifiedname>neforce::iqueryable::scan</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>init</declname>
+        </param>
+        <param>
+          <type>Op</type>
+          <declname>op</declname>
+        </param>
+        <briefdescription>
+<para>以初值做包含式前缀累计，并移动底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累加值类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Op</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累加函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>init</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>初值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>op</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累加函数，签名为 acc(acc, element) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新的查询对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="723" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="723" bodyend="727"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a50829a14e017d8ae6ba7ce019441e4d6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::to_map</definition>
+        <argsstring>() const</argsstring>
+        <name>to_map</name>
+        <qualifiedname>neforce::iqueryable::to_map</qualifiedname>
+        <briefdescription>
+<para>以元素中的键值对收集到 map </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>键值映射，键重复时保留第一次出现的元素 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="733" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="733" bodyend="742"/>
+        <references refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447">neforce::declval</references>
+        <references refid="group___async_1ga62fae7780686a01cf8f94a914db3e161" compoundref="future_8hpp" startline="1370" endline="1373">neforce::get</references>
+        <references refid="group___i_o_context_1gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275" compoundref="reactor_8hpp" startline="46">out</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a38fcf1adc0d40a41a3db2e12058ac325" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+          <param>
+            <type>typename Value</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::to_map</definition>
+        <argsstring>(Key key, Value value) const</argsstring>
+        <name>to_map</name>
+        <qualifiedname>neforce::iqueryable::to_map</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>Value</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>按键函数与值函数收集到 map </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>值函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>值函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>键值映射，键重复时保留第一次出现的元素 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="753" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="753" bodyend="762"/>
+        <references refid="group___i_o_context_1gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275" compoundref="reactor_8hpp" startline="46">out</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a1150baa272e91491499d5c3745771584" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::to_lookup</definition>
+        <argsstring>(Key key) const</argsstring>
+        <name>to_lookup</name>
+        <qualifiedname>neforce::iqueryable::to_lookup</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>按键函数收集成分组映射 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>键到元素集合的映射 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="771" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="771" bodyend="784"/>
+        <references refid="structneforce_1_1iqueryable_1a07e5b55702b121e0ca9eee65aefa6a95" compoundref="iqueryable_8hpp" startline="1010" endline="1018">neforce::iqueryable&lt; Derived &gt;::first</references>
+        <references refid="group___i_o_context_1gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275" compoundref="reactor_8hpp" startline="46">out</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a1dfb0c64783d3ca8a6a7a6ca80a4b2bd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Container</type>
+          </param>
+        </templateparamlist>
+        <type>Container</type>
+        <definition>Container neforce::iqueryable&lt; Derived &gt;::to</definition>
+        <argsstring>() const</argsstring>
+        <name>to</name>
+        <qualifiedname>neforce::iqueryable::to</qualifiedname>
+        <briefdescription>
+<para>收集到任意支持 push_back 的容器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="group___container" kindref="compound">标准容器</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标容器类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>收集得到的容器 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="792" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="792" bodyend="804"/>
+        <references refid="group___i_o_context_1gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275" compoundref="reactor_8hpp" startline="46">out</references>
+        <referencedby refid="structneforce_1_1iqueryable_1a31a3bcca2cee9981122b023a95be5a94" compoundref="iqueryable_8hpp" startline="816" endline="816">neforce::iqueryable&lt; Derived &gt;::to_list</referencedby>
+        <referencedby refid="structneforce_1_1iqueryable_1a832ada5c608f71f9c8cebfe0bed1d9ef" compoundref="iqueryable_8hpp" startline="810" endline="810">neforce::iqueryable&lt; Derived &gt;::to_vector</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a832ada5c608f71f9c8cebfe0bed1d9ef" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::to_vector</definition>
+        <argsstring>() const</argsstring>
+        <name>to_vector</name>
+        <qualifiedname>neforce::iqueryable::to_vector</qualifiedname>
+        <briefdescription>
+<para>收集到 vector </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>元素集合 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="810" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="810" bodyend="810"/>
+        <references refid="structneforce_1_1iqueryable_1a1dfb0c64783d3ca8a6a7a6ca80a4b2bd" compoundref="iqueryable_8hpp" startline="792" endline="804">neforce::iqueryable&lt; Derived &gt;::to</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a31a3bcca2cee9981122b023a95be5a94" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::to_list</definition>
+        <argsstring>() const</argsstring>
+        <name>to_list</name>
+        <qualifiedname>neforce::iqueryable::to_list</qualifiedname>
+        <briefdescription>
+<para>收集到 list </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>元素集合 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="816" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="816" bodyend="816"/>
+        <references refid="structneforce_1_1iqueryable_1a1dfb0c64783d3ca8a6a7a6ca80a4b2bd" compoundref="iqueryable_8hpp" startline="792" endline="804">neforce::iqueryable&lt; Derived &gt;::to</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a8162c46d14bfbd1a6f115ce686395847" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::to_set</definition>
+        <argsstring>() const</argsstring>
+        <name>to_set</name>
+        <qualifiedname>neforce::iqueryable::to_set</qualifiedname>
+        <briefdescription>
+<para>收集到 set </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>去重且有序的元素集合 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="822" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="822" bodyend="828"/>
+        <references refid="group___i_o_context_1gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275" compoundref="reactor_8hpp" startline="46">out</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ae65914a4fe1cb67bf2aacb25c70a91f5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::iqueryable&lt; Derived &gt;::count</definition>
+        <argsstring>() const</argsstring>
+        <name>count</name>
+        <qualifiedname>neforce::iqueryable::count</qualifiedname>
+        <briefdescription>
+<para>统计元素个数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>元素个数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="834" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="834" bodyend="841"/>
+        <referencedby refid="structneforce_1_1iqueryable_1ab251bec07c21e9271b683cbc5efa4573" compoundref="iqueryable_8hpp" startline="618" endline="623">neforce::iqueryable&lt; Derived &gt;::chunk</referencedby>
+        <referencedby refid="structneforce_1_1iqueryable_1a280083eb8749f89ab7daf5e572b2a38e" compoundref="iqueryable_8hpp" startline="605" endline="609">neforce::iqueryable&lt; Derived &gt;::chunk</referencedby>
+        <referencedby refid="structneforce_1_1iqueryable_1ac6602db32ad5c089da2af823b4d4f3ea" compoundref="iqueryable_8hpp" startline="186" endline="188">neforce::iqueryable&lt; Derived &gt;::drop</referencedby>
+        <referencedby refid="structneforce_1_1iqueryable_1ab473c285319e3883ab57c17123bdd15b" compoundref="iqueryable_8hpp" startline="175" endline="177">neforce::iqueryable&lt; Derived &gt;::drop</referencedby>
+        <referencedby refid="structneforce_1_1iqueryable_1ae47f1ca4eb072096d544dcaf62138082" compoundref="iqueryable_8hpp" startline="142" endline="144">neforce::iqueryable&lt; Derived &gt;::take</referencedby>
+        <referencedby refid="structneforce_1_1iqueryable_1a446f27cc08ec88d3eb12dff824ea3cc4" compoundref="iqueryable_8hpp" startline="131" endline="133">neforce::iqueryable&lt; Derived &gt;::take</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1afaff7c884ac9e661c6219de408c96425" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Pred</type>
+          </param>
+        </templateparamlist>
+        <type>size_t</type>
+        <definition>size_t neforce::iqueryable&lt; Derived &gt;::count_if</definition>
+        <argsstring>(Pred pred) const</argsstring>
+        <name>count_if</name>
+        <qualifiedname>neforce::iqueryable::count_if</qualifiedname>
+        <param>
+          <type>Pred</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+<para>统计满足谓词的元素个数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>判定谓词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>满足谓词的元素个数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="850" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="850" bodyend="858"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1aed7e7fe0bf205b921394e06dceff8ea4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::iqueryable&lt; Derived &gt;::sum</definition>
+        <argsstring>(T init) const</argsstring>
+        <name>sum</name>
+        <qualifiedname>neforce::iqueryable::sum</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>init</declname>
+        </param>
+        <briefdescription>
+<para>以指定初值求和 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累加类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>init</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>初值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>累加结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="867" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="867" bodyend="872"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ac9e98dde6f75628027c78c5c8268cd78" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::sum</definition>
+        <argsstring>() const</argsstring>
+        <name>sum</name>
+        <qualifiedname>neforce::iqueryable::sum</qualifiedname>
+        <briefdescription>
+<para>求和 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>累加结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="878" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="878" bodyend="878"/>
+        <references refid="structneforce_1_1iqueryable_1ac9e98dde6f75628027c78c5c8268cd78" compoundref="iqueryable_8hpp" startline="878" endline="878">neforce::iqueryable&lt; Derived &gt;::sum</references>
+        <referencedby refid="structneforce_1_1iqueryable_1ac9e98dde6f75628027c78c5c8268cd78" compoundref="iqueryable_8hpp" startline="878" endline="878">neforce::iqueryable&lt; Derived &gt;::sum</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a85f9f4165399c62233056da017ce5db1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::iqueryable&lt; Derived &gt;::product</definition>
+        <argsstring>(T init) const</argsstring>
+        <name>product</name>
+        <qualifiedname>neforce::iqueryable::product</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>init</declname>
+        </param>
+        <briefdescription>
+<para>以指定初值求积 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累乘类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>init</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>初值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>累乘结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="887" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="887" bodyend="892"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1adcc9733ea78344a041e51eb700040630" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::average</definition>
+        <argsstring>() const</argsstring>
+        <name>average</name>
+        <qualifiedname>neforce::iqueryable::average</qualifiedname>
+        <briefdescription>
+<para>求平均值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>平均值，空序列返回 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="898" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="898" bodyend="908"/>
+        <references refid="group___base_type_properties_1ga6fcb1c62c84e7247c26261bf2b271b56" compoundref="type__traits_8hpp" startline="927">neforce::is_arithmetic_v</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a150b807372aa09a01b5416f85bf537e1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::min</definition>
+        <argsstring>() const</argsstring>
+        <name>min</name>
+        <qualifiedname>neforce::iqueryable::min</qualifiedname>
+        <briefdescription>
+<para>求最小值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>最小元素，空序列返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="914" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="914" bodyend="929"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ad3169b939f98dc9a30718808bed6fd1f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::max</definition>
+        <argsstring>() const</argsstring>
+        <name>max</name>
+        <qualifiedname>neforce::iqueryable::max</qualifiedname>
+        <briefdescription>
+<para>求最大值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>最大元素，空序列返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="935" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="935" bodyend="950"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a3f5ba00dbcfc7de3aeca1b3e58d44553" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::min_by</definition>
+        <argsstring>(Key key) const</argsstring>
+        <name>min_by</name>
+        <qualifiedname>neforce::iqueryable::min_by</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>按键取最小元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>键最小的元素，空序列返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="959" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="959" bodyend="977"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a8c40eca85dff9336b8383fd0c2fcf590" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::max_by</definition>
+        <argsstring>(Key key) const</argsstring>
+        <name>max_by</name>
+        <qualifiedname>neforce::iqueryable::max_by</qualifiedname>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>按键取最大元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>键最大的元素，空序列返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="986" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="986" bodyend="1004"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a07e5b55702b121e0ca9eee65aefa6a95" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::first</definition>
+        <argsstring>() const</argsstring>
+        <name>first</name>
+        <qualifiedname>neforce::iqueryable::first</qualifiedname>
+        <briefdescription>
+<para>取第一个元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>第一个元素，空序列返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="1010" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="1010" bodyend="1018"/>
+        <referencedby refid="structneforce_1_1iqueryable_1a1150baa272e91491499d5c3745771584" compoundref="iqueryable_8hpp" startline="771" endline="784">neforce::iqueryable&lt; Derived &gt;::to_lookup</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a079f65c50e8e7e309625bf7fc2b28316" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::first_or</definition>
+        <argsstring>(U &amp;&amp;fallback) const</argsstring>
+        <name>first_or</name>
+        <qualifiedname>neforce::iqueryable::first_or</qualifiedname>
+        <param>
+          <type>U &amp;&amp;</type>
+          <declname>fallback</declname>
+        </param>
+        <briefdescription>
+<para>取第一个元素，空序列返回给定默认值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>默认值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fallback</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>空序列时使用的默认值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>第一个元素或默认值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="1027" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="1027" bodyend="1035"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ac0bc5e2c4241e921647a8dd35abcdcf3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::last</definition>
+        <argsstring>() const</argsstring>
+        <name>last</name>
+        <qualifiedname>neforce::iqueryable::last</qualifiedname>
+        <briefdescription>
+<para>取最后一个元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>最后一个元素，空序列返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="1041" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="1041" bodyend="1048"/>
+        <referencedby refid="structneforce_1_1iqueryable_1a853fc1392c10c82b84103dbd3febdcc5" compoundref="iqueryable_8hpp" startline="1057" endline="1064">neforce::iqueryable&lt; Derived &gt;::last_or</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a853fc1392c10c82b84103dbd3febdcc5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::last_or</definition>
+        <argsstring>(U &amp;&amp;fallback) const</argsstring>
+        <name>last_or</name>
+        <qualifiedname>neforce::iqueryable::last_or</qualifiedname>
+        <param>
+          <type>U &amp;&amp;</type>
+          <declname>fallback</declname>
+        </param>
+        <briefdescription>
+<para>取最后一个元素，空序列返回给定默认值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>默认值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fallback</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>空序列时使用的默认值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>最后一个元素或默认值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="1057" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="1057" bodyend="1064"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="structneforce_1_1iqueryable_1ac0bc5e2c4241e921647a8dd35abcdcf3" compoundref="iqueryable_8hpp" startline="1041" endline="1048">neforce::iqueryable&lt; Derived &gt;::last</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a8e3401e7d6337c6be1f5b83a1a871a08" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Size</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::iqueryable&lt; Derived &gt;::element_at</definition>
+        <argsstring>(Size index) const</argsstring>
+        <name>element_at</name>
+        <qualifiedname>neforce::iqueryable::element_at</qualifiedname>
+        <param>
+          <type>Size</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>取指定下标的元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>下标类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标下标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>目标元素，越界返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="1073" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="1073" bodyend="1083"/>
+        <references refid="group___file_1gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000" compoundref="file__constants_8hpp" startline="190">current</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a2efb8ae7f1fe2ca5a719ab9312133158" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Pred</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::iqueryable&lt; Derived &gt;::any_of</definition>
+        <argsstring>(Pred pred) const</argsstring>
+        <name>any_of</name>
+        <qualifiedname>neforce::iqueryable::any_of</qualifiedname>
+        <param>
+          <type>Pred</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+<para>判断是否存在满足谓词的元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>判定谓词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否存在 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="1092" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="1092" bodyend="1099"/>
+        <referencedby refid="structneforce_1_1iqueryable_1a4699806f476beb25f26adb38f1dc847d" compoundref="iqueryable_8hpp" startline="1124" endline="1126">neforce::iqueryable&lt; Derived &gt;::none_of</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a5b481d683f06ce30fefb4b28690f723e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Pred</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::iqueryable&lt; Derived &gt;::all_of</definition>
+        <argsstring>(Pred pred) const</argsstring>
+        <name>all_of</name>
+        <qualifiedname>neforce::iqueryable::all_of</qualifiedname>
+        <param>
+          <type>Pred</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+<para>判断是否所有元素都满足谓词 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>判定谓词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否全部满足，空序列返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="1108" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="1108" bodyend="1115"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a4699806f476beb25f26adb38f1dc847d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Pred</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::iqueryable&lt; Derived &gt;::none_of</definition>
+        <argsstring>(Pred pred) const</argsstring>
+        <name>none_of</name>
+        <qualifiedname>neforce::iqueryable::none_of</qualifiedname>
+        <param>
+          <type>Pred</type>
+          <declname>pred</declname>
+        </param>
+        <briefdescription>
+<para>判断是否没有元素满足谓词 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>判定谓词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否全部不满足 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="1124" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="1124" bodyend="1126"/>
+        <references refid="structneforce_1_1iqueryable_1a2efb8ae7f1fe2ca5a719ab9312133158" compoundref="iqueryable_8hpp" startline="1092" endline="1099">neforce::iqueryable&lt; Derived &gt;::any_of</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a0249b88af9924076a54d127a01b09f23" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::iqueryable&lt; Derived &gt;::contains</definition>
+        <argsstring>(const U &amp;value) const</argsstring>
+        <name>contains</name>
+        <qualifiedname>neforce::iqueryable::contains</qualifiedname>
+        <param>
+          <type>const U &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>判断是否包含指定元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否包含 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="1135" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="1135" bodyend="1142"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1ad5cbe6e642d94aef944154bf80567dc9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Acc</type>
+          </param>
+          <param>
+            <type>typename Op</type>
+          </param>
+        </templateparamlist>
+        <type>Acc</type>
+        <definition>Acc neforce::iqueryable&lt; Derived &gt;::aggregate</definition>
+        <argsstring>(Acc init, Op op) const</argsstring>
+        <name>aggregate</name>
+        <qualifiedname>neforce::iqueryable::aggregate</qualifiedname>
+        <param>
+          <type>Acc</type>
+          <declname>init</declname>
+        </param>
+        <param>
+          <type>Op</type>
+          <declname>op</declname>
+        </param>
+        <briefdescription>
+<para>以初值和累加函数折叠查询 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Acc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累加器类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Op</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累加函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>init</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>初值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>op</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累加函数，签名为 acc(acc, element) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>折叠结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="1153" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="1153" bodyend="1158"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <referencedby refid="structneforce_1_1iqueryable_1a4d4ea468ebbb3d7435144951fa4378c0" compoundref="iqueryable_8hpp" startline="1169" endline="1171">neforce::iqueryable&lt; Derived &gt;::fold</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a4d4ea468ebbb3d7435144951fa4378c0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Acc</type>
+          </param>
+          <param>
+            <type>typename Op</type>
+          </param>
+        </templateparamlist>
+        <type>Acc</type>
+        <definition>Acc neforce::iqueryable&lt; Derived &gt;::fold</definition>
+        <argsstring>(Acc init, Op op) const</argsstring>
+        <name>fold</name>
+        <qualifiedname>neforce::iqueryable::fold</qualifiedname>
+        <param>
+          <type>Acc</type>
+          <declname>init</declname>
+        </param>
+        <param>
+          <type>Op</type>
+          <declname>op</declname>
+        </param>
+        <briefdescription>
+<para>以初值和累加函数折叠查询 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Acc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累加器类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Op</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累加函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>init</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>初值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>op</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>累加函数，签名为 acc(acc, element) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>折叠结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="1169" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="1169" bodyend="1171"/>
+        <references refid="structneforce_1_1iqueryable_1ad5cbe6e642d94aef944154bf80567dc9" compoundref="iqueryable_8hpp" startline="1153" endline="1158">neforce::iqueryable&lt; Derived &gt;::aggregate</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1aabab3b71e204bd8c27d5925c9af7d580" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+        </templateparamlist>
+        <type>Func</type>
+        <definition>Func neforce::iqueryable&lt; Derived &gt;::for_each</definition>
+        <argsstring>(Func func) const</argsstring>
+        <name>for_each</name>
+        <qualifiedname>neforce::iqueryable::for_each</qualifiedname>
+        <param>
+          <type>Func</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>对每个元素执行操作 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>操作类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>操作函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>传入的操作函数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="1180" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="1180" bodyend="1185"/>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1iqueryable_1a38c8debf85cede0927fa46b64b5a8778" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::iqueryable&lt; Derived &gt;::is_empty</definition>
+        <argsstring>() const</argsstring>
+        <name>is_empty</name>
+        <qualifiedname>neforce::iqueryable::is_empty</qualifiedname>
+        <briefdescription>
+<para>判断查询是否为空 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>是否为空 </para>
+</simplesect>
+<simplesect kind="note"><para>最多遍历一个元素。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="1192" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="1192" bodyend="1195"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>链式查询接口模板 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Derived</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>派生的查询类型</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+以 CRTP 方式为派生类型提供链式算子。</para>
+<para>派生类型需要提供：<itemizedlist>
+<listitem><para><computeroutput>using value_type</computeroutput>：元素类型</para>
+</listitem><listitem><para><computeroutput>using base_view_t</computeroutput>：底层视图类型</para>
+</listitem><listitem><para><computeroutput>view()</computeroutput>：返回底层视图</para>
+</listitem><listitem><para><computeroutput>make(view)</computeroutput>：由给定视图构造新的查询对象 </para>
+</listitem></itemizedlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::icomparable&lt; Derived &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="1">
+        <label>neforce::iqueryable&lt; Derived &gt;</label>
+        <link refid="structneforce_1_1iqueryable"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::icomparable&lt; Derived &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="1">
+        <label>neforce::iqueryable&lt; Derived &gt;</label>
+        <link refid="structneforce_1_1iqueryable"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" line="50" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/iqueryable.hpp" bodystart="50" bodyend="1196"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1iqueryable_1ad5cbe6e642d94aef944154bf80567dc9" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>aggregate</name></member>
+      <member refid="structneforce_1_1iqueryable_1a5b481d683f06ce30fefb4b28690f723e" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>all_of</name></member>
+      <member refid="structneforce_1_1iqueryable_1a2efb8ae7f1fe2ca5a719ab9312133158" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>any_of</name></member>
+      <member refid="structneforce_1_1iqueryable_1adcc9733ea78344a041e51eb700040630" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>average</name></member>
+      <member refid="structneforce_1_1iqueryable_1a280083eb8749f89ab7daf5e572b2a38e" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>chunk</name></member>
+      <member refid="structneforce_1_1iqueryable_1ab251bec07c21e9271b683cbc5efa4573" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>chunk</name></member>
+      <member refid="structneforce_1_1iqueryable_1a91c5302697d9726d76b7c6f54c27e28d" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>concat</name></member>
+      <member refid="structneforce_1_1iqueryable_1a7d0f5563324e117e93b578f1b0d466b5" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>concat</name></member>
+      <member refid="structneforce_1_1iqueryable_1a0249b88af9924076a54d127a01b09f23" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>contains</name></member>
+      <member refid="structneforce_1_1iqueryable_1ae65914a4fe1cb67bf2aacb25c70a91f5" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>count</name></member>
+      <member refid="structneforce_1_1iqueryable_1afaff7c884ac9e661c6219de408c96425" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>count_if</name></member>
+      <member refid="structneforce_1_1iqueryable_1a6b4d3893231928984c2102cb66a6b87b" prot="private" virt="non-virtual"><scope>neforce::iqueryable</scope><name>derived</name></member>
+      <member refid="structneforce_1_1iqueryable_1a8ba6b20270c6995532279cf964c73a65" prot="private" virt="non-virtual"><scope>neforce::iqueryable</scope><name>derived</name></member>
+      <member refid="structneforce_1_1iqueryable_1a40caa22dfaa8023e877128d5ae98e52e" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>distinct</name></member>
+      <member refid="structneforce_1_1iqueryable_1ab686adcf6bb1325a0b8c06033ec4d6df" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>distinct</name></member>
+      <member refid="structneforce_1_1iqueryable_1a44e1192bc7fcd0d8e57dd3d6221ad91d" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>distinct_by</name></member>
+      <member refid="structneforce_1_1iqueryable_1ab1ab71e2ab0ea6d4f3a4bdac3bd0e14b" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>distinct_by</name></member>
+      <member refid="structneforce_1_1iqueryable_1ab473c285319e3883ab57c17123bdd15b" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>drop</name></member>
+      <member refid="structneforce_1_1iqueryable_1ac6602db32ad5c089da2af823b4d4f3ea" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>drop</name></member>
+      <member refid="structneforce_1_1iqueryable_1a8b3a92af2179790777b83f6597acdf0f" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>drop_while</name></member>
+      <member refid="structneforce_1_1iqueryable_1ab139140372fd6c0f7bb1508de4f8204e" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>drop_while</name></member>
+      <member refid="structneforce_1_1iqueryable_1a8e3401e7d6337c6be1f5b83a1a871a08" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>element_at</name></member>
+      <member refid="structneforce_1_1iqueryable_1addd52bc638b89bc99589672178f7b143" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>elements</name></member>
+      <member refid="structneforce_1_1iqueryable_1a8a28994fccfeee118ad9c0962c93da28" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>elements</name></member>
+      <member refid="structneforce_1_1iqueryable_1aa73ea5b09c05530aefe39bdc77c53f73" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>enumerate</name></member>
+      <member refid="structneforce_1_1iqueryable_1a3ff07ec65da761073d9e27db6bbc9890" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>enumerate</name></member>
+      <member refid="structneforce_1_1iqueryable_1a25a155f7cf2d80cb3c05fc16b714d477" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>filter</name></member>
+      <member refid="structneforce_1_1iqueryable_1a5525c028584f6c0c31b134dd4c953207" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>filter</name></member>
+      <member refid="structneforce_1_1iqueryable_1a07e5b55702b121e0ca9eee65aefa6a95" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>first</name></member>
+      <member refid="structneforce_1_1iqueryable_1a079f65c50e8e7e309625bf7fc2b28316" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>first_or</name></member>
+      <member refid="structneforce_1_1iqueryable_1a4d4ea468ebbb3d7435144951fa4378c0" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>fold</name></member>
+      <member refid="structneforce_1_1iqueryable_1aabab3b71e204bd8c27d5925c9af7d580" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>for_each</name></member>
+      <member refid="structneforce_1_1iqueryable_1ac2ca8c9d5b253131fb74b86c5d61a1fd" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>group_by</name></member>
+      <member refid="structneforce_1_1iqueryable_1adc3a89fd3806268562f0ae1752f577b5" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>group_by</name></member>
+      <member refid="structneforce_1_1iqueryable_1a5c9d66666e3a5d80d9dff06cec0d330e" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>group_by</name></member>
+      <member refid="structneforce_1_1iqueryable_1ac8efa2ca8781220245e2afb3fe700023" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>group_by</name></member>
+      <member refid="structneforce_1_1iqueryable_1a38c8debf85cede0927fa46b64b5a8778" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>is_empty</name></member>
+      <member refid="structneforce_1_1iqueryable_1ac28a8683052b91d8e593564f026f419f" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>join</name></member>
+      <member refid="structneforce_1_1iqueryable_1a80c604d107c6146f05358a6807cda2a3" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>join</name></member>
+      <member refid="structneforce_1_1iqueryable_1a35244690cd2c2593afb9fbdeca79647b" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>keys</name></member>
+      <member refid="structneforce_1_1iqueryable_1a0aae084851f7ccfd28c748eb65f12557" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>keys</name></member>
+      <member refid="structneforce_1_1iqueryable_1ac0bc5e2c4241e921647a8dd35abcdcf3" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>last</name></member>
+      <member refid="structneforce_1_1iqueryable_1a853fc1392c10c82b84103dbd3febdcc5" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>last_or</name></member>
+      <member refid="structneforce_1_1iqueryable_1ad3169b939f98dc9a30718808bed6fd1f" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>max</name></member>
+      <member refid="structneforce_1_1iqueryable_1a8c40eca85dff9336b8383fd0c2fcf590" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>max_by</name></member>
+      <member refid="structneforce_1_1iqueryable_1a150b807372aa09a01b5416f85bf537e1" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>min</name></member>
+      <member refid="structneforce_1_1iqueryable_1a3f5ba00dbcfc7de3aeca1b3e58d44553" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>min_by</name></member>
+      <member refid="structneforce_1_1iqueryable_1a4699806f476beb25f26adb38f1dc847d" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>none_of</name></member>
+      <member refid="structneforce_1_1icomparable_1aa385e40eb8ac8bdae736966ad0cf568f" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>operator!=</name></member>
+      <member refid="structneforce_1_1icomparable_1a0641b58de65d6a0d5b87c2bcb47496a4" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>operator&lt;</name></member>
+      <member refid="structneforce_1_1icomparable_1a313fba4bce20aced1ff0e6173ad6aab2" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>operator&lt;=</name></member>
+      <member refid="structneforce_1_1icomparable_1ab9b06f7293eb15299f8c7d5341bfbc83" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>operator==</name></member>
+      <member refid="structneforce_1_1icomparable_1ab8de930acec5c0261656b787f576f08d" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>operator&gt;</name></member>
+      <member refid="structneforce_1_1icomparable_1a644c6002f703eb487427daadfec8fb16" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>operator&gt;=</name></member>
+      <member refid="structneforce_1_1iqueryable_1a07470e1f7c28bcd2c98477951486e8f6" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>order_by</name></member>
+      <member refid="structneforce_1_1iqueryable_1abb2e61394a884a2cb6f83cfe6ef8fe5b" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>order_by</name></member>
+      <member refid="structneforce_1_1iqueryable_1a95f6b90e9fbb02238c32cfb248cba8c1" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>order_by_descending</name></member>
+      <member refid="structneforce_1_1iqueryable_1a9325cae4c3c0f59377baff808dd25a41" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>order_by_descending</name></member>
+      <member refid="structneforce_1_1iqueryable_1a85f9f4165399c62233056da017ce5db1" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>product</name></member>
+      <member refid="structneforce_1_1iqueryable_1a73c45a7b6d1b0da3f1acff27690ef767" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>reverse</name></member>
+      <member refid="structneforce_1_1iqueryable_1af766a6e6a0d6c4faa88e4fe96d43356e" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>reverse</name></member>
+      <member refid="structneforce_1_1iqueryable_1ac49a128e0180fca0784a38d6937ba6f2" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>scan</name></member>
+      <member refid="structneforce_1_1iqueryable_1a2a1de70ef44eda530ff58b769f55e6d4" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>scan</name></member>
+      <member refid="structneforce_1_1iqueryable_1af6939222647eaac07c1ce0bd1dcdc039" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>slice</name></member>
+      <member refid="structneforce_1_1iqueryable_1a39bcf095c2de6a23269cd0115a3020bb" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>slice</name></member>
+      <member refid="structneforce_1_1iqueryable_1a5d41b8c61e70e51357333353cb4a9c3b" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>sliding</name></member>
+      <member refid="structneforce_1_1iqueryable_1aa3ccbc010cd9c88eef273450e9b0e4e4" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>sliding</name></member>
+      <member refid="structneforce_1_1iqueryable_1ad9a49accd909c193c94cec49fed8e65f" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>split</name></member>
+      <member refid="structneforce_1_1iqueryable_1a7fb28c97d789cc647ae3a117c7b7d775" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>split</name></member>
+      <member refid="structneforce_1_1iqueryable_1aed7e7fe0bf205b921394e06dceff8ea4" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>sum</name></member>
+      <member refid="structneforce_1_1iqueryable_1ac9e98dde6f75628027c78c5c8268cd78" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>sum</name></member>
+      <member refid="structneforce_1_1iqueryable_1a446f27cc08ec88d3eb12dff824ea3cc4" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>take</name></member>
+      <member refid="structneforce_1_1iqueryable_1ae47f1ca4eb072096d544dcaf62138082" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>take</name></member>
+      <member refid="structneforce_1_1iqueryable_1af938a8b53bc91674707e0d6c1dad3723" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>take_while</name></member>
+      <member refid="structneforce_1_1iqueryable_1acdef9ab31626ecbfb9074844a3f2ca6d" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>take_while</name></member>
+      <member refid="structneforce_1_1iqueryable_1ab22ab9af4d5a9f0684b407629f6ab21c" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>then_by</name></member>
+      <member refid="structneforce_1_1iqueryable_1ae6984a87f5cae637a931cb6d673ba59e" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>then_by</name></member>
+      <member refid="structneforce_1_1iqueryable_1a7016bcde1da41964b0c11d239d4c2f22" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>then_by_descending</name></member>
+      <member refid="structneforce_1_1iqueryable_1ac82c15700d41d25ff17db9a9e8e04f01" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>then_by_descending</name></member>
+      <member refid="structneforce_1_1iqueryable_1a1dfb0c64783d3ca8a6a7a6ca80a4b2bd" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>to</name></member>
+      <member refid="structneforce_1_1iqueryable_1a31a3bcca2cee9981122b023a95be5a94" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>to_list</name></member>
+      <member refid="structneforce_1_1iqueryable_1a1150baa272e91491499d5c3745771584" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>to_lookup</name></member>
+      <member refid="structneforce_1_1iqueryable_1a50829a14e017d8ae6ba7ce019441e4d6" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>to_map</name></member>
+      <member refid="structneforce_1_1iqueryable_1a38fcf1adc0d40a41a3db2e12058ac325" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>to_map</name></member>
+      <member refid="structneforce_1_1iqueryable_1a8162c46d14bfbd1a6f115ce686395847" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>to_set</name></member>
+      <member refid="structneforce_1_1iqueryable_1a832ada5c608f71f9c8cebfe0bed1d9ef" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>to_vector</name></member>
+      <member refid="structneforce_1_1iqueryable_1a1464143892d9f3493a657f385bb872e0" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>transform</name></member>
+      <member refid="structneforce_1_1iqueryable_1a91dc72895a2bcb97db63028b8dc5c61f" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>transform</name></member>
+      <member refid="structneforce_1_1iqueryable_1abb2b254e24c95c265afefb2e53303920" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>transform_many</name></member>
+      <member refid="structneforce_1_1iqueryable_1a6babdafbc8abbcec65d93c0af7de181a" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>transform_many</name></member>
+      <member refid="structneforce_1_1iqueryable_1a5217f6d5052d877f53b12e34e468d516" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>values</name></member>
+      <member refid="structneforce_1_1iqueryable_1abe46881a0a260964a50d26f2246fd5dc" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>values</name></member>
+      <member refid="structneforce_1_1iqueryable_1a8287334735718b7907339a183b0de80e" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>zip</name></member>
+      <member refid="structneforce_1_1iqueryable_1a3d804def758f259aad8b51a1b7f210c5" prot="public" virt="non-virtual"><scope>neforce::iqueryable</scope><name>zip</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -2,7 +2,7 @@ var structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4 =
 [
     [ "difference_type", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#a7a5dcb7ba91e9b79556f97233327a923", null ],
     [ "value_type", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#a757c6f3cf8f85ef8bd15ab259f1516ba", null ],
-    [ "atomic_ref_base", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#a50891221c20df05bdcbc253d843896c4", null ],
+    [ "atomic_ref_base", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#a756f9ddb471fe989a1087e7b20ea6ed5", null ],
     [ "compare_exchange_strong", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#a69278b935258902965c7119f2756365d", null ],
     [ "compare_exchange_strong", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#a7fb26d65e60042013689d06c24e136ee", null ],
     [ "compare_exchange_weak", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#a97dee500100dc2302505cd48be53f5fe", null ],
@@ -10,7 +10,6 @@ var structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4 =
     [ "exchange", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#a334ad92b0985064873542bc8d3f9c2ca", null ],
     [ "fetch_add", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#a8900e5f786c211dfa7e9da1a9062c222", null ],
     [ "fetch_sub", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#aee34db8f58ea22a3d517ce00e988c191", null ],
-    [ "is_lock_free", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#a962f3dafc53884d089a5143e160473aa", null ],
     [ "load", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#a6941ca39eddcc607c588d8e7dc9ec1fe", null ],
     [ "notify_all", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#af4258fdcfbd8ffef1c95786738daf781", null ],
     [ "notify_one", "structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4.html#ac8bbd7622c1282e5365f3df4ba8ff6ab", null ],

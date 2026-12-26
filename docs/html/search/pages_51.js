@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['插件系统_20plugin_0',['🔌 插件系统 (Plugin)',['../index.html#autotoc_md34',1,'']]]
+  ['性能与精度说明_0',['性能与精度说明',['../group___math_functions.html#performance_notes',1,'']]]
 ];

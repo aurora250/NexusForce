@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ranges_1_1iota__iterator" kind="class" language="C++" prot="public">
     <compoundname>neforce::ranges::iota_iterator</compoundname>
+    <includes refid="iota__view_8hpp" local="no">iota_view.hpp</includes>
     <templateparamlist>
       <param>
         <type>typename T</type>
@@ -15,12 +16,13 @@
         <name>iterator_category</name>
         <qualifiedname>neforce::ranges::iota_iterator::iterator_category</qualifiedname>
         <briefdescription>
+<para>迭代器类别 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1061" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1061" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="26" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="26" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1iota__iterator_1a29304c137132a3ce0963b1254e30b5b4" prot="public" static="no">
         <type>T</type>
@@ -29,26 +31,29 @@
         <name>value_type</name>
         <qualifiedname>neforce::ranges::iota_iterator::value_type</qualifiedname>
         <briefdescription>
+<para>值类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1062" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1062" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="27" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="27" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1iota__iterator_1a6e34da6a7f55bb18c5d0c45185aa396d" prot="public" static="no">
-        <type><ref refid="group___type_traits_utilities_1gaa9ea3c80d957cac4f923264b29fddb54" kindref="member">conditional_t</ref>&lt; <ref refid="group___base_type_properties_1gae89b1cceebf060e6fc2c22b76bc69869" kindref="member">is_integral_v</ref>&lt; T &gt;, <ref refid="group___type_traits_utilities_1gaa9ea3c80d957cac4f923264b29fddb54" kindref="member">conditional_t</ref>&lt; sizeof(T)&lt; sizeof(int), int, T &gt;, <ref refid="group___platform_dependent_types_1gab2c4bc5144496796ce8a7feed7b8ad58" kindref="member">ptrdiff_t</ref> &gt;</type>
-        <definition>using neforce::ranges::iota_iterator&lt; T &gt;::difference_type = conditional_t&lt;is_integral_v&lt;T&gt;, conditional_t&lt;sizeof(T) &lt; sizeof(int), int, T&gt;, ptrdiff_t&gt;</definition>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1iota__iterator_1a0a5bd7e0e71012d1c1500cdbddceb7aa" prot="public" static="no">
+        <type><ref refid="group___type_traits_utilities_1gaa9ea3c80d957cac4f923264b29fddb54" kindref="member">conditional_t</ref>&lt; <ref refid="group___base_type_properties_1gae89b1cceebf060e6fc2c22b76bc69869" kindref="member">is_integral_v</ref>&lt; T &gt;, <ref refid="group___type_traits_utilities_1gaa9ea3c80d957cac4f923264b29fddb54" kindref="member">conditional_t</ref>&lt; sizeof(T)&lt; sizeof(int), int, T &gt;, ptrdiff_t &gt;</type>
+        <definition>using neforce::ranges::iota_iterator&lt; T &gt;::difference_type = conditional_t&lt;is_integral_v&lt;T&gt;, conditional_t&lt;sizeof(T) &lt; sizeof(int), int, T&gt;,
+                                         ptrdiff_t&gt;</definition>
         <argsstring></argsstring>
         <name>difference_type</name>
         <qualifiedname>neforce::ranges::iota_iterator::difference_type</qualifiedname>
         <briefdescription>
+<para>差值类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1063" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1063" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="28" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="28" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1iota__iterator_1aef3cff1128639ce8b837d9c4cdacbd90" prot="public" static="no">
         <type>const T *</type>
@@ -57,12 +62,13 @@
         <name>pointer</name>
         <qualifiedname>neforce::ranges::iota_iterator::pointer</qualifiedname>
         <briefdescription>
+<para>指针类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1064" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1064" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="30" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="30" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1iota__iterator_1a8fc650a466c9ec6c402f773b40f9641a" prot="public" static="no">
         <type>T</type>
@@ -71,12 +77,13 @@
         <name>reference</name>
         <qualifiedname>neforce::ranges::iota_iterator::reference</qualifiedname>
         <briefdescription>
+<para>引用类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1065" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1065" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="31" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="31" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -86,14 +93,13 @@
         <argsstring></argsstring>
         <name>value_</name>
         <qualifiedname>neforce::ranges::iota_iterator::value_</qualifiedname>
-        <initializer>{}</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1095" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1095" bodyend="1095"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="100" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="100" bodyend="100"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -104,12 +110,21 @@
         <name>iota_iterator</name>
         <qualifiedname>neforce::ranges::iota_iterator::iota_iterator</qualifiedname>
         <briefdescription>
+<para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="note"><para>默认构造的迭代器值为值初始化的 T </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1067" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="37" column="15"/>
+        <referencedby refid="classneforce_1_1ranges_1_1iota__iterator_1ad110c7faeeb11d4ac6487066042e618a" compoundref="iota__view_8hpp" startline="86" endline="86">neforce::ranges::iota_iterator&lt; T &gt;::operator!=</referencedby>
+        <referencedby refid="classneforce_1_1ranges_1_1iota__iterator_1ad55f9b09246c56aa1d04088e827e490b" compoundref="iota__view_8hpp" startline="60" endline="63">neforce::ranges::iota_iterator&lt; T &gt;::operator++</referencedby>
+        <referencedby refid="classneforce_1_1ranges_1_1iota__iterator_1a9ef3e2d697cbbcb062899dccb50451ce" compoundref="iota__view_8hpp" startline="69" endline="73">neforce::ranges::iota_iterator&lt; T &gt;::operator++</referencedby>
+        <referencedby refid="classneforce_1_1ranges_1_1iota__iterator_1aa8084367a080d641d0943696f938d488" compoundref="iota__view_8hpp" startline="93" endline="97">neforce::ranges::iota_iterator&lt; T &gt;::operator&lt;</referencedby>
+        <referencedby refid="classneforce_1_1ranges_1_1iota__iterator_1a215abe3dbd762bb2a61360e8ee79b38a" compoundref="iota__view_8hpp" startline="80" endline="80">neforce::ranges::iota_iterator&lt; T &gt;::operator==</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1iota__iterator_1a3510b22720a7e3461846bcb8ce69a50d" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -122,57 +137,81 @@
           <declname>value</declname>
         </param>
         <briefdescription>
+<para>构造函数 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>迭代器当前值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1068" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1068" bodyend="1069"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="42" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="42" bodyend="43"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1iota__iterator_1a586c9673d26ea70f2627d05c17846e4e" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>reference</type>
+        <type><ref refid="classneforce_1_1ranges_1_1iota__iterator_1a8fc650a466c9ec6c402f773b40f9641a" kindref="member">reference</ref></type>
         <definition>reference neforce::ranges::iota_iterator&lt; T &gt;::operator*</definition>
         <argsstring>() const</argsstring>
         <name>operator*</name>
         <qualifiedname>neforce::ranges::iota_iterator::operator*</qualifiedname>
         <briefdescription>
+<para>解引用操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>当前值的拷贝 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1071" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1071" bodyend="1071"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="49" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="49" bodyend="49"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1iota__iterator_1aac00945401bd9cee38e5bf56e6c44163" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>pointer</type>
+        <type><ref refid="classneforce_1_1ranges_1_1iota__iterator_1aef3cff1128639ce8b837d9c4cdacbd90" kindref="member">pointer</ref></type>
         <definition>pointer neforce::ranges::iota_iterator&lt; T &gt;::operator-&gt;</definition>
         <argsstring>() const</argsstring>
         <name>operator-&gt;</name>
         <qualifiedname>neforce::ranges::iota_iterator::operator-&gt;</qualifiedname>
         <briefdescription>
+<para>成员访问操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>指向迭代器内部当前值的指针 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1072" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1072" bodyend="1072"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="54" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="54" bodyend="54"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1iota__iterator_1ad55f9b09246c56aa1d04088e827e490b" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>iota_iterator &amp;</type>
+        <type><ref refid="classneforce_1_1ranges_1_1iota__iterator_1abe898d7ec0e07c5672bb20710b0235a1" kindref="member">iota_iterator</ref> &amp;</type>
         <definition>iota_iterator &amp; neforce::ranges::iota_iterator&lt; T &gt;::operator++</definition>
         <argsstring>()</argsstring>
         <name>operator++</name>
         <qualifiedname>neforce::ranges::iota_iterator::operator++</qualifiedname>
         <briefdescription>
+<para>前置递增操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>递增后的迭代器引用 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1074" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1074" bodyend="1077"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="60" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="60" bodyend="63"/>
+        <references refid="classneforce_1_1ranges_1_1iota__iterator_1abe898d7ec0e07c5672bb20710b0235a1">neforce::ranges::iota_iterator&lt; T &gt;::iota_iterator</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1iota__iterator_1a9ef3e2d697cbbcb062899dccb50451ce" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>iota_iterator</type>
+        <type><ref refid="classneforce_1_1ranges_1_1iota__iterator_1abe898d7ec0e07c5672bb20710b0235a1" kindref="member">iota_iterator</ref></type>
         <definition>iota_iterator neforce::ranges::iota_iterator&lt; T &gt;::operator++</definition>
         <argsstring>(int)</argsstring>
         <name>operator++</name>
@@ -181,12 +220,17 @@
           <type>int</type>
         </param>
         <briefdescription>
+<para>后置递增操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>递增前的迭代器副本 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1079" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1079" bodyend="1083"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="69" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="69" bodyend="73"/>
+        <references refid="classneforce_1_1ranges_1_1iota__iterator_1abe898d7ec0e07c5672bb20710b0235a1">neforce::ranges::iota_iterator&lt; T &gt;::iota_iterator</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1iota__iterator_1a215abe3dbd762bb2a61360e8ee79b38a" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -195,16 +239,30 @@
         <name>operator==</name>
         <qualifiedname>neforce::ranges::iota_iterator::operator==</qualifiedname>
         <param>
-          <type>const iota_iterator &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1iota__iterator_1abe898d7ec0e07c5672bb20710b0235a1" kindref="member">iota_iterator</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
+<para>相等比较操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一递增序列迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>两者当前值是否相等 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1085" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1085" bodyend="1085"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="80" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="80" bodyend="80"/>
+        <references refid="classneforce_1_1ranges_1_1iota__iterator_1abe898d7ec0e07c5672bb20710b0235a1">neforce::ranges::iota_iterator&lt; T &gt;::iota_iterator</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1iota__iterator_1ad110c7faeeb11d4ac6487066042e618a" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -213,16 +271,30 @@
         <name>operator!=</name>
         <qualifiedname>neforce::ranges::iota_iterator::operator!=</qualifiedname>
         <param>
-          <type>const iota_iterator &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1iota__iterator_1abe898d7ec0e07c5672bb20710b0235a1" kindref="member">iota_iterator</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
+<para>不等比较操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一递增序列迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>两者当前值是否不相等 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1086" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1086" bodyend="1086"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="86" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="86" bodyend="86"/>
+        <references refid="classneforce_1_1ranges_1_1iota__iterator_1abe898d7ec0e07c5672bb20710b0235a1">neforce::ranges::iota_iterator&lt; T &gt;::iota_iterator</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1iota__iterator_1aa8084367a080d641d0943696f938d488" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -231,26 +303,51 @@
         <name>operator&lt;</name>
         <qualifiedname>neforce::ranges::iota_iterator::operator&lt;</qualifiedname>
         <param>
-          <type>const iota_iterator &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1iota__iterator_1abe898d7ec0e07c5672bb20710b0235a1" kindref="member">iota_iterator</ref> &amp;</type>
           <declname>other</declname>
         </param>
     <requiresclause>totally_ordered&lt;T&gt;    </requiresclause>
         <briefdescription>
+<para>小于比较操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一递增序列迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>当前值是否小于另一迭代器的值 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1088" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1088" bodyend="1092"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="93" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="93" bodyend="97"/>
+        <references refid="classneforce_1_1ranges_1_1iota__iterator_1abe898d7ec0e07c5672bb20710b0235a1">neforce::ranges::iota_iterator&lt; T &gt;::iota_iterator</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>递增序列迭代器 </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列的值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1059" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1059" bodyend="1096"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="24" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="24" bodyend="101"/>
     <listofallmembers>
-      <member refid="classneforce_1_1ranges_1_1iota__iterator_1a6e34da6a7f55bb18c5d0c45185aa396d" prot="public" virt="non-virtual"><scope>neforce::ranges::iota_iterator</scope><name>difference_type</name></member>
+      <member refid="classneforce_1_1ranges_1_1iota__iterator_1a0a5bd7e0e71012d1c1500cdbddceb7aa" prot="public" virt="non-virtual"><scope>neforce::ranges::iota_iterator</scope><name>difference_type</name></member>
       <member refid="classneforce_1_1ranges_1_1iota__iterator_1abe898d7ec0e07c5672bb20710b0235a1" prot="public" virt="non-virtual"><scope>neforce::ranges::iota_iterator</scope><name>iota_iterator</name></member>
       <member refid="classneforce_1_1ranges_1_1iota__iterator_1a3510b22720a7e3461846bcb8ce69a50d" prot="public" virt="non-virtual"><scope>neforce::ranges::iota_iterator</scope><name>iota_iterator</name></member>
       <member refid="classneforce_1_1ranges_1_1iota__iterator_1a853e80f0b8cc2d8836f825e00f759c28" prot="public" virt="non-virtual"><scope>neforce::ranges::iota_iterator</scope><name>iterator_category</name></member>

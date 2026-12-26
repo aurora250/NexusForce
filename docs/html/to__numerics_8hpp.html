@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: to_numerics.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('to__numerics_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('to__numerics_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,48 +116,49 @@ $(function(){initNavTree('to__numerics_8hpp.html','',''); });
 
 <p>字符串到数值的转换函数  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="math_8hpp_source.html">NeForce/core/numeric/math.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="debug_8hpp_source.html">NeForce/core/exception/debug.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="int128_8hpp_source.html">NeForce/core/numeric/int128.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="math_8hpp_source.html">NeForce/core/numeric/math.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="string__view_8hpp_source.html">NeForce/core/string/string_view.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 to_numerics.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="to__numerics_8hpp__incl.svg" width="1379" height="1216"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="to__numerics_8hpp__incl.svg" width="2212" height="1563"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="to__numerics_8hpp_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:ga141538a1444721bb77e5c6b718825fa3" id="r_ga141538a1444721bb77e5c6b718825fa3"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga1b74ac5b55adeb973d712d64e95c9a88">float32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga141538a1444721bb77e5c6b718825fa3">neforce::to_float32</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr)</td></tr>
+<tr class="memitem:ga141538a1444721bb77e5c6b718825fa3" id="r_ga141538a1444721bb77e5c6b718825fa3"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga1b74ac5b55adeb973d712d64e95c9a88">float32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga141538a1444721bb77e5c6b718825fa3">neforce::to_float32</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr)</td></tr>
 <tr class="memdesc:ga141538a1444721bb77e5c6b718825fa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为32位浮点数  <br /></td></tr>
-<tr class="memitem:ga2af00ddb50d85f89f9a6a7a95bb68bf5" id="r_ga2af00ddb50d85f89f9a6a7a95bb68bf5"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaaa239a2e1903add7d22b684a72e71c9a">float64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga2af00ddb50d85f89f9a6a7a95bb68bf5">neforce::to_float64</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr)</td></tr>
+<tr class="memitem:ga2af00ddb50d85f89f9a6a7a95bb68bf5" id="r_ga2af00ddb50d85f89f9a6a7a95bb68bf5"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaaa239a2e1903add7d22b684a72e71c9a">float64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga2af00ddb50d85f89f9a6a7a95bb68bf5">neforce::to_float64</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr)</td></tr>
 <tr class="memdesc:ga2af00ddb50d85f89f9a6a7a95bb68bf5"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为64位浮点数  <br /></td></tr>
-<tr class="memitem:gac5f096f2aef6794ccf21d88c31ed5b0a" id="r_gac5f096f2aef6794ccf21d88c31ed5b0a"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#gac5f096f2aef6794ccf21d88c31ed5b0a">neforce::to_decimal</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr)</td></tr>
+<tr class="memitem:gac5f096f2aef6794ccf21d88c31ed5b0a" id="r_gac5f096f2aef6794ccf21d88c31ed5b0a"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#gac5f096f2aef6794ccf21d88c31ed5b0a">neforce::to_decimal</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr)</td></tr>
 <tr class="memdesc:gac5f096f2aef6794ccf21d88c31ed5b0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为decimal浮点数  <br /></td></tr>
-<tr class="memitem:ga9342e74294843357e40ab2f0bdb08650" id="r_ga9342e74294843357e40ab2f0bdb08650"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga9342e74294843357e40ab2f0bdb08650">neforce::to_int64</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:ga9342e74294843357e40ab2f0bdb08650" id="r_ga9342e74294843357e40ab2f0bdb08650"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga9342e74294843357e40ab2f0bdb08650">neforce::to_int64</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:ga9342e74294843357e40ab2f0bdb08650"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为64位有符号整数  <br /></td></tr>
-<tr class="memitem:gabd28f88d0c2d487858bd5ad0b97fb361" id="r_gabd28f88d0c2d487858bd5ad0b97fb361"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#gabd28f88d0c2d487858bd5ad0b97fb361">neforce::to_uint64</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:gabd28f88d0c2d487858bd5ad0b97fb361" id="r_gabd28f88d0c2d487858bd5ad0b97fb361"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#gabd28f88d0c2d487858bd5ad0b97fb361">neforce::to_uint64</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:gabd28f88d0c2d487858bd5ad0b97fb361"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为64位无符号整数  <br /></td></tr>
-<tr class="memitem:ga081bff6f8919b89a419cd33ec5df2c8e" id="r_ga081bff6f8919b89a419cd33ec5df2c8e"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga081bff6f8919b89a419cd33ec5df2c8e">neforce::to_int32</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:ga081bff6f8919b89a419cd33ec5df2c8e" id="r_ga081bff6f8919b89a419cd33ec5df2c8e"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga081bff6f8919b89a419cd33ec5df2c8e">neforce::to_int32</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:ga081bff6f8919b89a419cd33ec5df2c8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为32位有符号整数  <br /></td></tr>
-<tr class="memitem:ga749955188e7f6dc19e6a64a217f27fe0" id="r_ga749955188e7f6dc19e6a64a217f27fe0"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga749955188e7f6dc19e6a64a217f27fe0">neforce::to_uint32</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:ga749955188e7f6dc19e6a64a217f27fe0" id="r_ga749955188e7f6dc19e6a64a217f27fe0"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga749955188e7f6dc19e6a64a217f27fe0">neforce::to_uint32</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:ga749955188e7f6dc19e6a64a217f27fe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为32位无符号整数  <br /></td></tr>
-<tr class="memitem:gaebff5af4dc2a494a986f0a89187c1a15" id="r_gaebff5af4dc2a494a986f0a89187c1a15"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gac6f134e56c47f0f3a9e09fe035862ce1">int16_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#gaebff5af4dc2a494a986f0a89187c1a15">neforce::to_int16</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:gaebff5af4dc2a494a986f0a89187c1a15" id="r_gaebff5af4dc2a494a986f0a89187c1a15"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gac6f134e56c47f0f3a9e09fe035862ce1">int16_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#gaebff5af4dc2a494a986f0a89187c1a15">neforce::to_int16</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:gaebff5af4dc2a494a986f0a89187c1a15"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为16位有符号整数  <br /></td></tr>
-<tr class="memitem:ga1f8dcb810456058a814da2522875d1fe" id="r_ga1f8dcb810456058a814da2522875d1fe"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga1f8dcb810456058a814da2522875d1fe">neforce::to_uint16</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:ga1f8dcb810456058a814da2522875d1fe" id="r_ga1f8dcb810456058a814da2522875d1fe"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga1f8dcb810456058a814da2522875d1fe">neforce::to_uint16</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:ga1f8dcb810456058a814da2522875d1fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为16位无符号整数  <br /></td></tr>
-<tr class="memitem:gab62bb893d506b443f843429f998f9708" id="r_gab62bb893d506b443f843429f998f9708"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaf78d727d795c78f04880103b6258af39">int8_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#gab62bb893d506b443f843429f998f9708">neforce::to_int8</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:gab62bb893d506b443f843429f998f9708" id="r_gab62bb893d506b443f843429f998f9708"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaf78d727d795c78f04880103b6258af39">int8_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#gab62bb893d506b443f843429f998f9708">neforce::to_int8</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:gab62bb893d506b443f843429f998f9708"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为8位有符号整数  <br /></td></tr>
-<tr class="memitem:gade251f5df5f9ad1749e475c4ad902cdf" id="r_gade251f5df5f9ad1749e475c4ad902cdf"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#gade251f5df5f9ad1749e475c4ad902cdf">neforce::to_uint8</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:gade251f5df5f9ad1749e475c4ad902cdf" id="r_gade251f5df5f9ad1749e475c4ad902cdf"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#gade251f5df5f9ad1749e475c4ad902cdf">neforce::to_uint8</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:gade251f5df5f9ad1749e475c4ad902cdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为8位无符号整数  <br /></td></tr>
-<tr class="memitem:gaaff36ae675ef62856730749bdd4ed783" id="r_gaaff36ae675ef62856730749bdd4ed783"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1uint128__t.html">uint128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#gaaff36ae675ef62856730749bdd4ed783">neforce::to_uint128</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:gaaff36ae675ef62856730749bdd4ed783" id="r_gaaff36ae675ef62856730749bdd4ed783"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1uint128__t.html">uint128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#gaaff36ae675ef62856730749bdd4ed783">neforce::to_uint128</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:gaaff36ae675ef62856730749bdd4ed783"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为128位无符号整数  <br /></td></tr>
-<tr class="memitem:ga5a57f1923b2d94798fa725d53c786119" id="r_ga5a57f1923b2d94798fa725d53c786119"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1int128__t.html">int128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga5a57f1923b2d94798fa725d53c786119">neforce::to_int128</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:ga5a57f1923b2d94798fa725d53c786119" id="r_ga5a57f1923b2d94798fa725d53c786119"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1int128__t.html">int128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_converts.html#ga5a57f1923b2d94798fa725d53c786119">neforce::to_int128</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:ga5a57f1923b2d94798fa725d53c786119"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为128位有符号整数  <br /></td></tr>
-<tr class="memitem:ga1991d87d953e1866af9997562769b075" id="r_ga1991d87d953e1866af9997562769b075"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1uint128__t.html">uint128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___user_literals.html#ga1991d87d953e1866af9997562769b075">neforce::operator&quot;&quot;_u128</a> (const char *str, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> len)</td></tr>
+<tr class="memitem:ga1991d87d953e1866af9997562769b075" id="r_ga1991d87d953e1866af9997562769b075"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1uint128__t.html">uint128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___user_literals.html#ga1991d87d953e1866af9997562769b075">neforce::operator&quot;&quot;_u128</a> (const char *str, const size_t len)</td></tr>
 <tr class="memdesc:ga1991d87d953e1866af9997562769b075"><td class="mdescLeft">&#160;</td><td class="mdescRight">128位无符号整数字符串字面量  <br /></td></tr>
-<tr class="memitem:gaefd64234837f92141af64ac7dc15facc" id="r_gaefd64234837f92141af64ac7dc15facc"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1int128__t.html">int128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___user_literals.html#gaefd64234837f92141af64ac7dc15facc">neforce::operator&quot;&quot;_i128</a> (const char *str, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> len)</td></tr>
+<tr class="memitem:gaefd64234837f92141af64ac7dc15facc" id="r_gaefd64234837f92141af64ac7dc15facc"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1int128__t.html">int128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___user_literals.html#gaefd64234837f92141af64ac7dc15facc">neforce::operator&quot;&quot;_i128</a> (const char *str, const size_t len)</td></tr>
 <tr class="memdesc:gaefd64234837f92141af64ac7dc15facc"><td class="mdescLeft">&#160;</td><td class="mdescRight">128位有符号整数字符串字面量  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -158,7 +180,7 @@ to_numerics.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>string</b></li><li class="navelem"><a href="to__numerics_8hpp.html">to_numerics.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

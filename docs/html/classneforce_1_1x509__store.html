@@ -1,0 +1,743 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::x509_store类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1x509__store.html','','classneforce_1_1x509__store-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::x509_store类 参考<div class="ingroups"><a class="el" href="group___crypto.html">密码学</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>可信 CA 集合、distrust 列表与链校验器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="x509__store_8hpp_source.html">x509_store.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a45da85027629a42120bf91e0b2a1f681" id="r_a45da85027629a42120bf91e0b2a1f681"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a45da85027629a42120bf91e0b2a1f681">add_certificate</a> (<a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> certificate)</td></tr>
+<tr class="memdesc:a45da85027629a42120bf91e0b2a1f681"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加受信任证书  <br /></td></tr>
+<tr class="memitem:ad046dc0b3008bc4767e42f332bfc43ef" id="r_ad046dc0b3008bc4767e42f332bfc43ef"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad046dc0b3008bc4767e42f332bfc43ef">add_distrusted_certificate</a> (const <a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> &amp;certificate)</td></tr>
+<tr class="memdesc:ad046dc0b3008bc4767e42f332bfc43ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加不受信任证书  <br /></td></tr>
+<tr class="memitem:a4eeac4319c8fefdc6b8b8690f67ef4b2" id="r_a4eeac4319c8fefdc6b8b8690f67ef4b2"><td class="memItemLeft"><a id="a4eeac4319c8fefdc6b8b8690f67ef4b2" name="a4eeac4319c8fefdc6b8b8690f67ef4b2"></a>
+void&#160;</td><td class="memItemRight"><b>clear_distrusted_certificates</b> () noexcept</td></tr>
+<tr class="memdesc:a4eeac4319c8fefdc6b8b8690f67ef4b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空不受信任证书列表 <br /></td></tr>
+<tr class="memitem:a87bc72105454b7cddb422e869dee273f" id="r_a87bc72105454b7cddb422e869dee273f"><td class="memItemLeft"><a id="a87bc72105454b7cddb422e869dee273f" name="a87bc72105454b7cddb422e869dee273f"></a>
+size_t&#160;</td><td class="memItemRight"><b>distrusted_count</b> () const noexcept</td></tr>
+<tr class="memdesc:a87bc72105454b7cddb422e869dee273f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取不受信任证书数量 <br /></td></tr>
+<tr class="memitem:a04ea15e51304907e0b5f89ce6d611fc0" id="r_a04ea15e51304907e0b5f89ce6d611fc0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a04ea15e51304907e0b5f89ce6d611fc0">is_distrusted</a> (const <a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> &amp;certificate) const</td></tr>
+<tr class="memdesc:a04ea15e51304907e0b5f89ce6d611fc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断证书是否位于不受信任列表  <br /></td></tr>
+<tr class="memitem:a4c0da4d3a371f4bbf937244d8cb85636" id="r_a4c0da4d3a371f4bbf937244d8cb85636"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4c0da4d3a371f4bbf937244d8cb85636">load_file</a> (path path)</td></tr>
+<tr class="memdesc:a4c0da4d3a371f4bbf937244d8cb85636"><td class="mdescLeft">&#160;</td><td class="mdescRight">从文件加载证书  <br /></td></tr>
+<tr class="memitem:acbab08ba941d18081adf07f02cfe3d5c" id="r_acbab08ba941d18081adf07f02cfe3d5c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#acbab08ba941d18081adf07f02cfe3d5c">load_directory</a> (path path)</td></tr>
+<tr class="memdesc:acbab08ba941d18081adf07f02cfe3d5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">从目录加载所有 .pem/.crt/.cer 文件  <br /></td></tr>
+<tr class="memitem:a0e6a27d503eebeb3818a0430e417426e" id="r_a0e6a27d503eebeb3818a0430e417426e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0e6a27d503eebeb3818a0430e417426e">load_default_paths</a> (<a class="el" href="structneforce_1_1x509__load__statistics.html">x509_load_statistics</a> *statistics=nullptr)</td></tr>
+<tr class="memdesc:a0e6a27d503eebeb3818a0430e417426e"><td class="mdescLeft">&#160;</td><td class="mdescRight">加载系统根证书  <br /></td></tr>
+<tr class="memitem:a99a16041bdb73de0a721654107fbcdbd" id="r_a99a16041bdb73de0a721654107fbcdbd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a99a16041bdb73de0a721654107fbcdbd">add_crl</a> (<a class="el" href="classneforce_1_1crl.html">crl</a> value)</td></tr>
+<tr class="memdesc:a99a16041bdb73de0a721654107fbcdbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加吊销列表  <br /></td></tr>
+<tr class="memitem:a84b99722e40b0351908eccbf349f0ca9" id="r_a84b99722e40b0351908eccbf349f0ca9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a84b99722e40b0351908eccbf349f0ca9">load_crl_file</a> (path path)</td></tr>
+<tr class="memdesc:a84b99722e40b0351908eccbf349f0ca9"><td class="mdescLeft">&#160;</td><td class="mdescRight">从文件加载吊销列表  <br /></td></tr>
+<tr class="memitem:afd9cadee51bd6d5faf3b991bf2486237" id="r_afd9cadee51bd6d5faf3b991bf2486237"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afd9cadee51bd6d5faf3b991bf2486237">add_ocsp_response</a> (<a class="el" href="classneforce_1_1ocsp__response.html">ocsp_response</a> value)</td></tr>
+<tr class="memdesc:afd9cadee51bd6d5faf3b991bf2486237"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加 OCSP 响应  <br /></td></tr>
+<tr class="memitem:ac80e72e515adfac2a023701dfc4bdb7f" id="r_ac80e72e515adfac2a023701dfc4bdb7f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac80e72e515adfac2a023701dfc4bdb7f">load_ocsp_response_file</a> (path path)</td></tr>
+<tr class="memdesc:ac80e72e515adfac2a023701dfc4bdb7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">从文件加载 OCSP 响应  <br /></td></tr>
+<tr class="memitem:a8e37cd45d5632a415523ee27cd5c4b6b" id="r_a8e37cd45d5632a415523ee27cd5c4b6b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8e37cd45d5632a415523ee27cd5c4b6b">set_revocation_mode</a> (<a class="el" href="group___crypto.html#gae374ae8fe4ed217e18885cad4d22daf4">x509_revocation_mode</a> mode) noexcept</td></tr>
+<tr class="memdesc:a8e37cd45d5632a415523ee27cd5c4b6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置吊销信息不可用时的处理策略  <br /></td></tr>
+<tr class="memitem:adaa11b7e5dfbcf7af156162051a43774" id="r_adaa11b7e5dfbcf7af156162051a43774"><td class="memItemLeft"><a id="adaa11b7e5dfbcf7af156162051a43774" name="adaa11b7e5dfbcf7af156162051a43774"></a>
+<a class="el" href="group___crypto.html#gae374ae8fe4ed217e18885cad4d22daf4">x509_revocation_mode</a>&#160;</td><td class="memItemRight"><b>revocation_mode</b> () const noexcept</td></tr>
+<tr class="memdesc:adaa11b7e5dfbcf7af156162051a43774"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取吊销信息处理策略 <br /></td></tr>
+<tr class="memitem:a8d1700aa4d3ec2cfde0f99d57508f092" id="r_a8d1700aa4d3ec2cfde0f99d57508f092"><td class="memItemLeft"><a id="a8d1700aa4d3ec2cfde0f99d57508f092" name="a8d1700aa4d3ec2cfde0f99d57508f092"></a>
+size_t&#160;</td><td class="memItemRight"><b>crl_count</b> () const noexcept</td></tr>
+<tr class="memdesc:a8d1700aa4d3ec2cfde0f99d57508f092"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取已加载的 CRL 数量 <br /></td></tr>
+<tr class="memitem:a5cff00e1c6285b658274fde06eefbe4b" id="r_a5cff00e1c6285b658274fde06eefbe4b"><td class="memItemLeft"><a id="a5cff00e1c6285b658274fde06eefbe4b" name="a5cff00e1c6285b658274fde06eefbe4b"></a>
+size_t&#160;</td><td class="memItemRight"><b>ocsp_response_count</b> () const noexcept</td></tr>
+<tr class="memdesc:a5cff00e1c6285b658274fde06eefbe4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取已加载的 OCSP 响应数量 <br /></td></tr>
+<tr class="memitem:ae8b0c5bc00f8b7e7822e24a633f77ba9" id="r_ae8b0c5bc00f8b7e7822e24a633f77ba9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae8b0c5bc00f8b7e7822e24a633f77ba9">add_ocsp_responder_certificate</a> (<a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> certificate)</td></tr>
+<tr class="memdesc:ae8b0c5bc00f8b7e7822e24a633f77ba9"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加受信任的 OCSP responder 证书  <br /></td></tr>
+<tr class="memitem:a8c789af5ff59ec89bf61918eab81c139" id="r_a8c789af5ff59ec89bf61918eab81c139"><td class="memItemLeft"><a id="a8c789af5ff59ec89bf61918eab81c139" name="a8c789af5ff59ec89bf61918eab81c139"></a>
+size_t&#160;</td><td class="memItemRight"><b>ocsp_responder_count</b> () const noexcept</td></tr>
+<tr class="memdesc:a8c789af5ff59ec89bf61918eab81c139"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取受信任 OCSP responder 证书数量 <br /></td></tr>
+<tr class="memitem:a403f1fb455adc7fdaec7801364754b5b" id="r_a403f1fb455adc7fdaec7801364754b5b"><td class="memItemLeft"><a class="el" href="structneforce_1_1x509__verify__result.html">x509_verify_result</a>&#160;</td><td class="memItemRight"><a class="el" href="#a403f1fb455adc7fdaec7801364754b5b">verify_ocsp_response_signature</a> (const <a class="el" href="classneforce_1_1ocsp__response.html">ocsp_response</a> &amp;response, const <a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> &amp;issuer) const</td></tr>
+<tr class="memdesc:a403f1fb455adc7fdaec7801364754b5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用信任库与 responder 允许列表验证 OCSP 响应签名  <br /></td></tr>
+<tr class="memitem:a78e068903b396bd4035c16dace05b90b" id="r_a78e068903b396bd4035c16dace05b90b"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a78e068903b396bd4035c16dace05b90b">find_issuer</a> (const <a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> &amp;certificate) const</td></tr>
+<tr class="memdesc:a78e068903b396bd4035c16dace05b90b"><td class="mdescLeft">&#160;</td><td class="mdescRight">从信任库查找并验证证书的签发者  <br /></td></tr>
+<tr class="memitem:aedb84c5af08706d381562be6ae5b914f" id="r_aedb84c5af08706d381562be6ae5b914f"><td class="memItemLeft"><a class="el" href="structneforce_1_1x509__verify__result.html">x509_verify_result</a>&#160;</td><td class="memItemRight"><a class="el" href="#aedb84c5af08706d381562be6ae5b914f">verify</a> (const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> &gt; &amp;chain, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> hostname, size_t max_depth=8, <a class="el" href="group___crypto.html#ga5f3f75a5419b94c7c2250db5d3a8c3a1">x509_purpose</a> purpose=<a class="el" href="group___crypto.html#gga5f3f75a5419b94c7c2250db5d3a8c3a1a100b8cad7cf2a56f6df78f171f97a1ec">x509_purpose::any</a>) const</td></tr>
+<tr class="memdesc:aedb84c5af08706d381562be6ae5b914f"><td class="mdescLeft">&#160;</td><td class="mdescRight">校验证书链  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>可信 CA 集合、distrust 列表与链校验器 </p>
+
+<p class="definition">在文件 <a class="el" href="x509__store_8hpp_source.html">x509_store.hpp</a> 第 <a class="el" href="x509__store_8hpp_source.html#l00077">77</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a45da85027629a42120bf91e0b2a1f681" name="a45da85027629a42120bf91e0b2a1f681"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45da85027629a42120bf91e0b2a1f681">&#9670;&#160;</a></span>add_certificate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::x509_store::add_certificate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a></td>          <td class="paramname"><span class="paramname"><em>certificate</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>添加受信任证书 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">certificate</td><td>证书 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a99a16041bdb73de0a721654107fbcdbd" name="a99a16041bdb73de0a721654107fbcdbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99a16041bdb73de0a721654107fbcdbd">&#9670;&#160;</a></span>add_crl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::x509_store::add_crl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1crl.html">crl</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>添加吊销列表 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>CRL </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a99a16041bdb73de0a721654107fbcdbd">add_crl()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a99a16041bdb73de0a721654107fbcdbd">add_crl()</a>.</p>
+
+</div>
+</div>
+<a id="ad046dc0b3008bc4767e42f332bfc43ef" name="ad046dc0b3008bc4767e42f332bfc43ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad046dc0b3008bc4767e42f332bfc43ef">&#9670;&#160;</a></span>add_distrusted_certificate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::x509_store::add_distrusted_certificate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>certificate</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>添加不受信任证书 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">certificate</td><td>证书</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>按 DER 全等匹配，重复添加同一证书不会增加计数，distrust 优先于 trust。 </p>
+
+</div>
+</div>
+<a id="ae8b0c5bc00f8b7e7822e24a633f77ba9" name="ae8b0c5bc00f8b7e7822e24a633f77ba9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8b0c5bc00f8b7e7822e24a633f77ba9">&#9670;&#160;</a></span>add_ocsp_responder_certificate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::x509_store::add_ocsp_responder_certificate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a></td>          <td class="paramname"><span class="paramname"><em>certificate</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>添加受信任的 OCSP responder 证书 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">certificate</td><td>responder 证书或用于验证 responder 证书链的 CA 证书 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>用于接受非被查询证书 issuer 签发的 delegated responder，未加入列表的第三方 responder 仍会被拒绝 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ae8b0c5bc00f8b7e7822e24a633f77ba9">add_ocsp_responder_certificate()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ae8b0c5bc00f8b7e7822e24a633f77ba9">add_ocsp_responder_certificate()</a>.</p>
+
+</div>
+</div>
+<a id="afd9cadee51bd6d5faf3b991bf2486237" name="afd9cadee51bd6d5faf3b991bf2486237"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd9cadee51bd6d5faf3b991bf2486237">&#9670;&#160;</a></span>add_ocsp_response()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::x509_store::add_ocsp_response </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ocsp__response.html">ocsp_response</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>添加 OCSP 响应 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>OCSP 响应 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#afd9cadee51bd6d5faf3b991bf2486237">add_ocsp_response()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#afd9cadee51bd6d5faf3b991bf2486237">add_ocsp_response()</a>.</p>
+
+</div>
+</div>
+<a id="a78e068903b396bd4035c16dace05b90b" name="a78e068903b396bd4035c16dace05b90b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78e068903b396bd4035c16dace05b90b">&#9670;&#160;</a></span>find_issuer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> &gt; neforce::x509_store::find_issuer </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>certificate</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从信任库查找并验证证书的签发者 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">certificate</td><td>待查找签发者的证书 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>找到信任库中主题匹配、能验证证书签名且满足 CA 用途的签发者时返回该证书 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a78e068903b396bd4035c16dace05b90b">find_issuer()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a78e068903b396bd4035c16dace05b90b">find_issuer()</a>.</p>
+
+</div>
+</div>
+<a id="a04ea15e51304907e0b5f89ce6d611fc0" name="a04ea15e51304907e0b5f89ce6d611fc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04ea15e51304907e0b5f89ce6d611fc0">&#9670;&#160;</a></span>is_distrusted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::x509_store::is_distrusted </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>certificate</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断证书是否位于不受信任列表 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">certificate</td><td>证书 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>证书与列表中某项 DER 全等时返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a04ea15e51304907e0b5f89ce6d611fc0">is_distrusted()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a04ea15e51304907e0b5f89ce6d611fc0">is_distrusted()</a>.</p>
+
+</div>
+</div>
+<a id="a84b99722e40b0351908eccbf349f0ca9" name="a84b99722e40b0351908eccbf349f0ca9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84b99722e40b0351908eccbf349f0ca9">&#9670;&#160;</a></span>load_crl_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::x509_store::load_crl_file </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1path.html">path</a></td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从文件加载吊销列表 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>文件路径 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>至少加载一张 CRL 时返回 true</dd></dl>
+<p>文件为 PEM 时逐个解析 X509 CRL 分块，否则按 DER 解析。 </p>
+
+<p class="reference">引用了 <a class="el" href="#a84b99722e40b0351908eccbf349f0ca9">load_crl_file()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a84b99722e40b0351908eccbf349f0ca9">load_crl_file()</a>.</p>
+
+</div>
+</div>
+<a id="a0e6a27d503eebeb3818a0430e417426e" name="a0e6a27d503eebeb3818a0430e417426e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e6a27d503eebeb3818a0430e417426e">&#9670;&#160;</a></span>load_default_paths()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::x509_store::load_default_paths </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1x509__load__statistics.html">x509_load_statistics</a> *</td>          <td class="paramname"><span class="paramname"><em>statistics</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>加载系统根证书 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">statistics</td><td>可选的统计输出，枚举/解析失败会被记录 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>至少加载一张证书时返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a0e6a27d503eebeb3818a0430e417426e">load_default_paths()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a0e6a27d503eebeb3818a0430e417426e">load_default_paths()</a>.</p>
+
+</div>
+</div>
+<a id="acbab08ba941d18081adf07f02cfe3d5c" name="acbab08ba941d18081adf07f02cfe3d5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbab08ba941d18081adf07f02cfe3d5c">&#9670;&#160;</a></span>load_directory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::x509_store::load_directory </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1path.html">path</a></td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从目录加载所有 .pem/.crt/.cer 文件 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>目录路径 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>至少加载一张证书时返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#acbab08ba941d18081adf07f02cfe3d5c">load_directory()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#acbab08ba941d18081adf07f02cfe3d5c">load_directory()</a>.</p>
+
+</div>
+</div>
+<a id="a4c0da4d3a371f4bbf937244d8cb85636" name="a4c0da4d3a371f4bbf937244d8cb85636"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c0da4d3a371f4bbf937244d8cb85636">&#9670;&#160;</a></span>load_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::x509_store::load_file </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1path.html">path</a></td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从文件加载证书 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>文件路径 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>至少加载一张证书时返回 true</dd></dl>
+<p>格式错误的 PEM 块会被跳过。 </p>
+
+<p class="reference">引用了 <a class="el" href="#a4c0da4d3a371f4bbf937244d8cb85636">load_file()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a4c0da4d3a371f4bbf937244d8cb85636">load_file()</a>.</p>
+
+</div>
+</div>
+<a id="ac80e72e515adfac2a023701dfc4bdb7f" name="ac80e72e515adfac2a023701dfc4bdb7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac80e72e515adfac2a023701dfc4bdb7f">&#9670;&#160;</a></span>load_ocsp_response_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::x509_store::load_ocsp_response_file </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1path.html">path</a></td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从文件加载 OCSP 响应 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>文件路径 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功解析响应时返回 true</dd></dl>
+<p>文件为 PEM 时按 OCSP RESPONSE 分块解析，否则按 DER 解析。 </p>
+
+<p class="reference">引用了 <a class="el" href="#ac80e72e515adfac2a023701dfc4bdb7f">load_ocsp_response_file()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ac80e72e515adfac2a023701dfc4bdb7f">load_ocsp_response_file()</a>.</p>
+
+</div>
+</div>
+<a id="a8e37cd45d5632a415523ee27cd5c4b6b" name="a8e37cd45d5632a415523ee27cd5c4b6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e37cd45d5632a415523ee27cd5c4b6b">&#9670;&#160;</a></span>set_revocation_mode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::x509_store::set_revocation_mode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___crypto.html#gae374ae8fe4ed217e18885cad4d22daf4">x509_revocation_mode</a></td>          <td class="paramname"><span class="paramname"><em>mode</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置吊销信息不可用时的处理策略 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mode</td><td>处理策略 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a8e37cd45d5632a415523ee27cd5c4b6b">set_revocation_mode()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a8e37cd45d5632a415523ee27cd5c4b6b">set_revocation_mode()</a>.</p>
+
+</div>
+</div>
+<a id="aedb84c5af08706d381562be6ae5b914f" name="aedb84c5af08706d381562be6ae5b914f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedb84c5af08706d381562be6ae5b914f">&#9670;&#160;</a></span>verify()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1x509__verify__result.html">x509_verify_result</a> neforce::x509_store::verify </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>chain</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>hostname</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>max_depth</em></span><span class="paramdefsep"> = </span><span class="paramdefval">8</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___crypto.html#ga5f3f75a5419b94c7c2250db5d3a8c3a1">x509_purpose</a></td>          <td class="paramname"><span class="paramname"><em>purpose</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___crypto.html#gga5f3f75a5419b94c7c2250db5d3a8c3a1a100b8cad7cf2a56f6df78f171f97a1ec">x509_purpose::any</a></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>校验证书链 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">chain</td><td>叶证书在前，根证书可缺省 </td></tr>
+    <tr><td class="paramname">hostname</td><td>期望主机名，为空表示不做名称校验 </td></tr>
+    <tr><td class="paramname">max_depth</td><td>最大中间证书数量，0 表示只接受信任锚直接签发的叶证书 </td></tr>
+    <tr><td class="paramname">purpose</td><td>期望的证书用途，默认 <a class="el" href="group___crypto.html#gga5f3f75a5419b94c7c2250db5d3a8c3a1a100b8cad7cf2a56f6df78f171f97a1ec" title="不限定用途">x509_purpose::any</a> 表示不限定用途 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>校验结果</dd></dl>
+<p>显式信任锚豁免 basicConstraints 与 keyUsage 检查， 但其 pathLenConstraint、nameConstraints 与 extendedKeyUsage 仍作用于其下的证书。 主机名校验只匹配 subjectAltName 的 dNSName，不回退 commonName。 链中出现 distrust 列表内的证书时返回 x509_verify_error::distrusted，且 distrust 优先于 trust。 </p>
+
+<p class="reference">引用了 <a class="el" href="x509__store_8hpp_source.html#l00054">best_effort</a> , 以及 <a class="el" href="#aedb84c5af08706d381562be6ae5b914f">verify()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aedb84c5af08706d381562be6ae5b914f">verify()</a>.</p>
+
+</div>
+</div>
+<a id="a403f1fb455adc7fdaec7801364754b5b" name="a403f1fb455adc7fdaec7801364754b5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a403f1fb455adc7fdaec7801364754b5b">&#9670;&#160;</a></span>verify_ocsp_response_signature()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1x509__verify__result.html">x509_verify_result</a> neforce::x509_store::verify_ocsp_response_signature </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1ocsp__response.html">ocsp_response</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1x509__cert.html">x509_cert</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>issuer</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用信任库与 responder 允许列表验证 OCSP 响应签名 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">response</td><td>OCSP 响应 </td></tr>
+    <tr><td class="paramname">issuer</td><td>被查询证书的颁发者证书 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>验证结果 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a403f1fb455adc7fdaec7801364754b5b">verify_ocsp_response_signature()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a403f1fb455adc7fdaec7801364754b5b">verify_ocsp_response_signature()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="x509__store_8hpp_source.html">x509_store.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1x509__store.html">x509_store</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

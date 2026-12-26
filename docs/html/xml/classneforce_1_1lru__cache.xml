@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1lru__cache" kind="class" language="C++" prot="public">
     <compoundname>neforce::lru_cache</compoundname>
     <includes refid="lru__cache_8hpp" local="no">lru_cache.hpp</includes>
@@ -43,7 +43,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="44" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="44" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1lru__cache_1af0bfbd77ec70f399252a164f2c3e8cde" prot="public" static="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>using neforce::lru_cache&lt; Key, Value &gt;::size_type = size_t</definition>
         <argsstring></argsstring>
         <name>size_type</name>
@@ -166,9 +166,9 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="55" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="55" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1lru__cache_1a9cae9fc4a7d081df9e67cfa78b1d2a97" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; Key, list_iterator &gt;</type>
-        <definition>unordered_map&lt;Key, list_iterator&gt; neforce::lru_cache&lt; Key, Value &gt;::map_</definition>
+      <memberdef kind="variable" id="classneforce_1_1lru__cache_1addfe6d07cb084b1b14162214ad179573" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; Key, list_iterator &gt;</type>
+        <definition>flat_unordered_map&lt;Key, list_iterator&gt; neforce::lru_cache&lt; Key, Value &gt;::map_</definition>
         <argsstring></argsstring>
         <name>map_</name>
         <qualifiedname>neforce::lru_cache::map_</qualifiedname>
@@ -179,11 +179,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="56" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="56" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="57" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="57" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1lru__cache_1a496ebcd1a7812a6cd82d9b820272ad7e" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; Key, <ref refid="classneforce_1_1lru__cache_1aca76764bd7b59d4c500debfc9a52fee3" kindref="member">time_point</ref> &gt;</type>
-        <definition>unordered_map&lt;Key, time_point&gt; neforce::lru_cache&lt; Key, Value &gt;::access_times_</definition>
+      <memberdef kind="variable" id="classneforce_1_1lru__cache_1a73886f3ad3d07e2d338f626a04dc52bb" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; Key, <ref refid="classneforce_1_1lru__cache_1aca76764bd7b59d4c500debfc9a52fee3" kindref="member">time_point</ref> &gt;</type>
+        <definition>flat_unordered_map&lt;Key, time_point&gt; neforce::lru_cache&lt; Key, Value &gt;::access_times_</definition>
         <argsstring></argsstring>
         <name>access_times_</name>
         <qualifiedname>neforce::lru_cache::access_times_</qualifiedname>
@@ -194,7 +194,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="57" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="57" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="58" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="58" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -234,8 +234,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="67" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="67" bodyend="72"/>
-        <references refid="classneforce_1_1lru__cache_1a1a38df2a45cb44951377d92406dea9e8" compoundref="lru__cache_8hpp" startline="192" endline="192">neforce::lru_cache&lt; Key, Value &gt;::capacity</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="68" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="68" bodyend="73"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1a3bc4f786e21a41126902c998a69a5299" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -252,7 +251,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="74" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="75" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1a72328fb1fb1519d485424235f394d283" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1lru__cache_1ac1661bb9c958ae5d33b321b2c018c3c7" kindref="member">lru_cache</ref> &amp;</type>
@@ -269,7 +268,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="75" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="76" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1aa1c2d8b72390d2cdcd2d7399a321b518" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -286,7 +285,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="76" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="77" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1a7bf78286604e3a735df64d2b36a5474b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1lru__cache_1ac1661bb9c958ae5d33b321b2c018c3c7" kindref="member">lru_cache</ref> &amp;</type>
@@ -303,7 +302,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="77" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="78" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1a0512ddccb31dc50200988ea8de2e4c12" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -344,8 +343,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="88" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="88" bodyend="104"/>
-        <references refid="structneforce_1_1steady__clock_1a21d376e7630c7c35cde610180e214a1d">neforce::steady_clock::now</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="89" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="89" bodyend="105"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1abd58821b369bc4e75d1051b0bfe2b76e" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; Value &gt;</type>
@@ -376,9 +374,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="113" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="113" bodyend="121"/>
-        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="73" endline="73">neforce::none</references>
-        <references refid="structneforce_1_1steady__clock_1a21d376e7630c7c35cde610180e214a1d">neforce::steady_clock::now</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="114" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="114" bodyend="122"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1ac6a6189e8b24fe645d521e244402ba86" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; Value &gt;</type>
@@ -409,8 +405,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="131" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="131" bodyend="137"/>
-        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="73" endline="73">neforce::none</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="132" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="132" bodyend="138"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1a27270525c47c67748e76b5e94e0e6b4a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -441,8 +436,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="144" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="144" bodyend="152"/>
-        <referencedby refid="classneforce_1_1lru__cache_1a555280af06a7bdfb25ba1e99c3065508" compoundref="lru__cache_8hpp" startline="161" endline="172">neforce::lru_cache&lt; Key, Value &gt;::remove_expired</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="145" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="145" bodyend="153"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1a555280af06a7bdfb25ba1e99c3065508" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -471,9 +465,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="161" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="161" bodyend="172"/>
-        <references refid="classneforce_1_1lru__cache_1a27270525c47c67748e76b5e94e0e6b4a" compoundref="lru__cache_8hpp" startline="144" endline="152">neforce::lru_cache&lt; Key, Value &gt;::erase</references>
-        <references refid="structneforce_1_1steady__clock_1a21d376e7630c7c35cde610180e214a1d">neforce::steady_clock::now</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="162" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="162" bodyend="173"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1a3c083f0b69851f1ad49a43dbf0c5e33d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -488,7 +480,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="177" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="177" bodyend="180"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="178" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="178" bodyend="181"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1a5dcc80bbc66d01187e644301f029a6d6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1lru__cache_1af0bfbd77ec70f399252a164f2c3e8cde" kindref="member">size_type</ref></type>
@@ -506,7 +498,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="186" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="186" bodyend="186"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="187" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="187" bodyend="187"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1a1a38df2a45cb44951377d92406dea9e8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1lru__cache_1af0bfbd77ec70f399252a164f2c3e8cde" kindref="member">size_type</ref></type>
@@ -524,8 +516,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="192" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="192" bodyend="192"/>
-        <referencedby refid="classneforce_1_1lru__cache_1ac1661bb9c958ae5d33b321b2c018c3c7" compoundref="lru__cache_8hpp" startline="67" endline="72">neforce::lru_cache&lt; Key, Value &gt;::lru_cache</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="193" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="193" bodyend="193"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1adfabebc97c40214ffdc46829da85fcab" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -556,7 +547,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="199" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="199" bodyend="199"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="200" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="200" bodyend="200"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1lru__cache_1ab07a7a4a523ed35e9922502044efeab7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -599,7 +590,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="209" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="209" bodyend="218"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="210" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="210" bodyend="219"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -634,9 +625,9 @@
 </simplesect>
 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="41" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="41" bodyend="219"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" line="41" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lru_cache.hpp" bodystart="41" bodyend="220"/>
     <listofallmembers>
-      <member refid="classneforce_1_1lru__cache_1a496ebcd1a7812a6cd82d9b820272ad7e" prot="private" virt="non-virtual"><scope>neforce::lru_cache</scope><name>access_times_</name></member>
+      <member refid="classneforce_1_1lru__cache_1a73886f3ad3d07e2d338f626a04dc52bb" prot="private" virt="non-virtual"><scope>neforce::lru_cache</scope><name>access_times_</name></member>
       <member refid="classneforce_1_1lru__cache_1a1a38df2a45cb44951377d92406dea9e8" prot="public" virt="non-virtual"><scope>neforce::lru_cache</scope><name>capacity</name></member>
       <member refid="classneforce_1_1lru__cache_1ab45609116ad45cbda1cc785b9d47b2ea" prot="private" virt="non-virtual"><scope>neforce::lru_cache</scope><name>capacity_</name></member>
       <member refid="classneforce_1_1lru__cache_1a3c083f0b69851f1ad49a43dbf0c5e33d" prot="public" virt="non-virtual"><scope>neforce::lru_cache</scope><name>clear</name></member>
@@ -652,7 +643,7 @@
       <member refid="classneforce_1_1lru__cache_1ac1661bb9c958ae5d33b321b2c018c3c7" prot="public" virt="non-virtual"><scope>neforce::lru_cache</scope><name>lru_cache</name></member>
       <member refid="classneforce_1_1lru__cache_1a3bc4f786e21a41126902c998a69a5299" prot="public" virt="non-virtual"><scope>neforce::lru_cache</scope><name>lru_cache</name></member>
       <member refid="classneforce_1_1lru__cache_1aa1c2d8b72390d2cdcd2d7399a321b518" prot="public" virt="non-virtual"><scope>neforce::lru_cache</scope><name>lru_cache</name></member>
-      <member refid="classneforce_1_1lru__cache_1a9cae9fc4a7d081df9e67cfa78b1d2a97" prot="private" virt="non-virtual"><scope>neforce::lru_cache</scope><name>map_</name></member>
+      <member refid="classneforce_1_1lru__cache_1addfe6d07cb084b1b14162214ad179573" prot="private" virt="non-virtual"><scope>neforce::lru_cache</scope><name>map_</name></member>
       <member refid="classneforce_1_1lru__cache_1a72328fb1fb1519d485424235f394d283" prot="public" virt="non-virtual"><scope>neforce::lru_cache</scope><name>operator=</name></member>
       <member refid="classneforce_1_1lru__cache_1a7bf78286604e3a735df64d2b36a5474b" prot="public" virt="non-virtual"><scope>neforce::lru_cache</scope><name>operator=</name></member>
       <member refid="classneforce_1_1lru__cache_1ac6a6189e8b24fe645d521e244402ba86" prot="public" virt="non-virtual"><scope>neforce::lru_cache</scope><name>peek</name></member>

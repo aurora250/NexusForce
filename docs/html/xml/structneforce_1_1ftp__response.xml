@@ -1,0 +1,208 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1ftp__response" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::ftp_response</compoundname>
+    <includes refid="ftp__protocol_8hpp" local="no">ftp_protocol.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1ftp__response_1afc190e36eb4a0090925cca1b381ffb91" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int neforce::ftp_response::code</definition>
+        <argsstring></argsstring>
+        <name>code</name>
+        <qualifiedname>neforce::ftp_response::code</qualifiedname>
+        <briefdescription>
+<para>三位回复码 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="83" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" bodystart="83" bodyend="83"/>
+        <referencedby refid="structneforce_1_1ftp__response_1af320458e4e9219aad6a0fd4cc4939052" compoundref="ftp__protocol_8hpp" startline="108" endline="108">is_intermediate</referencedby>
+        <referencedby refid="structneforce_1_1ftp__response_1aac819b40d53d57bbd1a96d7e389de8bb" compoundref="ftp__protocol_8hpp" startline="120" endline="120">is_permanent_negative</referencedby>
+        <referencedby refid="structneforce_1_1ftp__response_1aa2661e223335fe67702ca13c1b8e565d" compoundref="ftp__protocol_8hpp" startline="102" endline="102">is_positive_completion</referencedby>
+        <referencedby refid="structneforce_1_1ftp__response_1ad6653dfeb470e5ebc5152bff4d078ba1" compoundref="ftp__protocol_8hpp" startline="96" endline="96">is_positive_preliminary</referencedby>
+        <referencedby refid="structneforce_1_1ftp__response_1a43932fa413d42fb01dc0aec3ac5ca788" compoundref="ftp__protocol_8hpp" startline="90" endline="90">is_success</referencedby>
+        <referencedby refid="structneforce_1_1ftp__response_1a15906ed4dea8f23d9eb0dbd7810e92b3" compoundref="ftp__protocol_8hpp" startline="114" endline="114">is_transient_negative</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1ftp__response_1ae08510e902cd6d27817e8ea4610d7712" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::ftp_response::message</definition>
+        <argsstring></argsstring>
+        <name>message</name>
+        <qualifiedname>neforce::ftp_response::message</qualifiedname>
+        <briefdescription>
+<para>回复文本，多行回复以 LF 连接 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="84" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" bodystart="84" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1ftp__response_1a43932fa413d42fb01dc0aec3ac5ca788" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ftp_response::is_success</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_success</name>
+        <qualifiedname>neforce::ftp_response::is_success</qualifiedname>
+        <briefdescription>
+<para>是否为成功回复（2xx/3xx） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>2xx/3xx 返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="90" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" bodystart="90" bodyend="90"/>
+        <references refid="structneforce_1_1ftp__response_1afc190e36eb4a0090925cca1b381ffb91" compoundref="ftp__protocol_8hpp" startline="83" endline="83">code</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1ftp__response_1ad6653dfeb470e5ebc5152bff4d078ba1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ftp_response::is_positive_preliminary</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_positive_preliminary</name>
+        <qualifiedname>neforce::ftp_response::is_positive_preliminary</qualifiedname>
+        <briefdescription>
+<para>是否为肯定预备回复（1xx） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>1xx 返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="96" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" bodystart="96" bodyend="96"/>
+        <references refid="structneforce_1_1ftp__response_1afc190e36eb4a0090925cca1b381ffb91" compoundref="ftp__protocol_8hpp" startline="83" endline="83">code</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1ftp__response_1aa2661e223335fe67702ca13c1b8e565d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ftp_response::is_positive_completion</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_positive_completion</name>
+        <qualifiedname>neforce::ftp_response::is_positive_completion</qualifiedname>
+        <briefdescription>
+<para>是否为肯定完成回复（2xx） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>2xx 返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="102" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" bodystart="102" bodyend="102"/>
+        <references refid="structneforce_1_1ftp__response_1afc190e36eb4a0090925cca1b381ffb91" compoundref="ftp__protocol_8hpp" startline="83" endline="83">code</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1ftp__response_1af320458e4e9219aad6a0fd4cc4939052" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ftp_response::is_intermediate</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_intermediate</name>
+        <qualifiedname>neforce::ftp_response::is_intermediate</qualifiedname>
+        <briefdescription>
+<para>是否为中间回复（3xx） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>3xx 返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="108" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" bodystart="108" bodyend="108"/>
+        <references refid="structneforce_1_1ftp__response_1afc190e36eb4a0090925cca1b381ffb91" compoundref="ftp__protocol_8hpp" startline="83" endline="83">code</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1ftp__response_1a15906ed4dea8f23d9eb0dbd7810e92b3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ftp_response::is_transient_negative</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_transient_negative</name>
+        <qualifiedname>neforce::ftp_response::is_transient_negative</qualifiedname>
+        <briefdescription>
+<para>是否为暂时否定回复（4xx） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>4xx 返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="114" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" bodystart="114" bodyend="114"/>
+        <references refid="structneforce_1_1ftp__response_1afc190e36eb4a0090925cca1b381ffb91" compoundref="ftp__protocol_8hpp" startline="83" endline="83">code</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1ftp__response_1aac819b40d53d57bbd1a96d7e389de8bb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ftp_response::is_permanent_negative</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_permanent_negative</name>
+        <qualifiedname>neforce::ftp_response::is_permanent_negative</qualifiedname>
+        <briefdescription>
+<para>是否为永久否定回复（5xx） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>5xx 返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="120" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" bodystart="120" bodyend="120"/>
+        <references refid="structneforce_1_1ftp__response_1afc190e36eb4a0090925cca1b381ffb91" compoundref="ftp__protocol_8hpp" startline="83" endline="83">code</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>FTP 控制连接回复 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::ftp_response</label>
+        <link refid="structneforce_1_1ftp__response"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>message</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="5">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="82" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" bodystart="82" bodyend="121"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1ftp__response_1afc190e36eb4a0090925cca1b381ffb91" prot="public" virt="non-virtual"><scope>neforce::ftp_response</scope><name>code</name></member>
+      <member refid="structneforce_1_1ftp__response_1af320458e4e9219aad6a0fd4cc4939052" prot="public" virt="non-virtual"><scope>neforce::ftp_response</scope><name>is_intermediate</name></member>
+      <member refid="structneforce_1_1ftp__response_1aac819b40d53d57bbd1a96d7e389de8bb" prot="public" virt="non-virtual"><scope>neforce::ftp_response</scope><name>is_permanent_negative</name></member>
+      <member refid="structneforce_1_1ftp__response_1aa2661e223335fe67702ca13c1b8e565d" prot="public" virt="non-virtual"><scope>neforce::ftp_response</scope><name>is_positive_completion</name></member>
+      <member refid="structneforce_1_1ftp__response_1ad6653dfeb470e5ebc5152bff4d078ba1" prot="public" virt="non-virtual"><scope>neforce::ftp_response</scope><name>is_positive_preliminary</name></member>
+      <member refid="structneforce_1_1ftp__response_1a43932fa413d42fb01dc0aec3ac5ca788" prot="public" virt="non-virtual"><scope>neforce::ftp_response</scope><name>is_success</name></member>
+      <member refid="structneforce_1_1ftp__response_1a15906ed4dea8f23d9eb0dbd7810e92b3" prot="public" virt="non-virtual"><scope>neforce::ftp_response</scope><name>is_transient_negative</name></member>
+      <member refid="structneforce_1_1ftp__response_1ae08510e902cd6d27817e8ea4610d7712" prot="public" virt="non-virtual"><scope>neforce::ftp_response</scope><name>message</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

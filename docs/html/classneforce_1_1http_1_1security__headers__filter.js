@@ -15,5 +15,8 @@ var classneforce_1_1http_1_1security__headers__filter =
     [ "frame_option_value", "classneforce_1_1http_1_1security__headers__filter.html#a55ae045b788001caf41e1566f654065a", null ],
     [ "hsts_include_subdomains", "classneforce_1_1http_1_1security__headers__filter.html#ae5e5ca2295f3934367ccbf03ccdd3bcf", null ],
     [ "hsts_max_age", "classneforce_1_1http_1_1security__headers__filter.html#aae18890b72612a65d74c2fbe650046c4", null ],
-    [ "hsts_preload", "classneforce_1_1http_1_1security__headers__filter.html#a5bc3848a0c7fec4ca79a99e50457b0ab", null ]
+    [ "hsts_preload", "classneforce_1_1http_1_1security__headers__filter.html#a5bc3848a0c7fec4ca79a99e50457b0ab", null ],
+    [ "permissions_policy_value", "classneforce_1_1http_1_1security__headers__filter.html#a3990a43fa26915f97d4af46f68c947e6", null ],
+    [ "referrer_policy_value", "classneforce_1_1http_1_1security__headers__filter.html#aab232b302abd4179089087a118653456", null ],
+    [ "xss_protection_value", "classneforce_1_1http_1_1security__headers__filter.html#afafc34502a7a51e33e766a0c6a27f874", null ]
 ];

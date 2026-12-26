@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1grpc__exception" kind="struct" language="C++" prot="public" final="yes">
+    <compoundname>neforce::grpc_exception</compoundname>
+    <basecompoundref refid="structneforce_1_1exception" prot="public" virt="non-virtual">neforce::exception</basecompoundref>
+    <includes refid="grpc_8hpp" local="no">grpc.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1grpc__exception_1aa07be173e943a116160562f3a8b0f867" prot="public" static="no" mutable="no">
+        <type><ref refid="group__g_r_p_c_1ga378303fcd24ae4ab20722b9fc6ba3e94" kindref="member">http::grpc_status</ref></type>
+        <definition>http::grpc_status neforce::grpc_exception::status</definition>
+        <argsstring></argsstring>
+        <name>status</name>
+        <qualifiedname>neforce::grpc_exception::status</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="133" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="133" bodyend="133"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1grpc__exception_1a8dbf9b6ba50978649e8f1ec658174b24" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::grpc_exception::grpc_exception</definition>
+        <argsstring>(http::grpc_status code, const char *info=&quot;gRPC call failed.&quot;) noexcept</argsstring>
+        <name>grpc_exception</name>
+        <qualifiedname>neforce::grpc_exception::grpc_exception</qualifiedname>
+        <param>
+          <type><ref refid="group__g_r_p_c_1ga378303fcd24ae4ab20722b9fc6ba3e94" kindref="member">http::grpc_status</ref></type>
+          <declname>code</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>info</declname>
+          <defval>&quot;gRPC call failed.&quot;</defval>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>code</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>gRPC 状态码 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>info</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>错误说明 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="140" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="140" bodyend="142"/>
+        <references refid="structneforce_1_1exception_1ae64bcc0873cb85a3b913e43b523ac45c">neforce::exception::exception</references>
+        <referencedby refid="structneforce_1_1grpc__exception_1a92b210e35025007696cc04225f27c990" compoundref="grpc_8hpp" startline="145" endline="145">clone</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1grpc__exception_1ade89175a1f59de912d424743f0f08f2e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>const char *</type>
+        <definition>const char * neforce::grpc_exception::type</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>type</name>
+        <qualifiedname>neforce::grpc_exception::type</qualifiedname>
+        <reimplements refid="structneforce_1_1exception_1a894b80a406db269fa18cde6422101197">type</reimplements>
+        <briefdescription>
+<para>获取异常类型 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>异常类型字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="144" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="144" bodyend="144"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1grpc__exception_1a92b210e35025007696cc04225f27c990" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="structneforce_1_1exception_1ae64bcc0873cb85a3b913e43b523ac45c" kindref="member">exception</ref> *</type>
+        <definition>exception * neforce::grpc_exception::clone</definition>
+        <argsstring>() const override</argsstring>
+        <name>clone</name>
+        <qualifiedname>neforce::grpc_exception::clone</qualifiedname>
+        <reimplements refid="structneforce_1_1exception_1ae10e5ff34d88c32a79cd8fe7069d3598">clone</reimplements>
+        <briefdescription>
+<para>克隆当前动态类型的异常 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新分配的异常对象，调用方负责释放 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="145" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="145" bodyend="145"/>
+        <references refid="structneforce_1_1exception_1ae64bcc0873cb85a3b913e43b523ac45c">neforce::exception::exception</references>
+        <references refid="structneforce_1_1grpc__exception_1a8dbf9b6ba50978649e8f1ec658174b24" compoundref="grpc_8hpp" startline="140" endline="142">grpc_exception</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1grpc__exception_1a4079014b26bc762fe2069ce3c4213f7c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void neforce::grpc_exception::rethrow</definition>
+        <argsstring>() const override</argsstring>
+        <name>rethrow</name>
+        <qualifiedname>neforce::grpc_exception::rethrow</qualifiedname>
+        <reimplements refid="structneforce_1_1exception_1a8f1dff9df0b622c026b9bf3042027f62">rethrow</reimplements>
+        <briefdescription>
+<para>按当前动态类型重新抛出异常 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="146" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="146" bodyend="146"/>
+        <references refid="group___performance_hints_1gab99eaaeea0b03af7fb2b2eac5333eb61" compoundref="c_09_09config_8hpp" startline="840">NEFORCE_NORETURN</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>携带 gRPC 状态码的异常 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::exception</label>
+        <link refid="structneforce_1_1exception"/>
+      </node>
+      <node id="1">
+        <label>neforce::grpc_exception</label>
+        <link refid="structneforce_1_1grpc__exception"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::exception</label>
+        <link refid="structneforce_1_1exception"/>
+      </node>
+      <node id="1">
+        <label>neforce::grpc_exception</label>
+        <link refid="structneforce_1_1grpc__exception"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="132" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="132" bodyend="147"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1exception_1accd1509db3d1a656e018082c8a69b3fb" prot="public" virt="non-virtual"><scope>neforce::grpc_exception</scope><name>clear_trace</name></member>
+      <member refid="structneforce_1_1grpc__exception_1a92b210e35025007696cc04225f27c990" prot="public" virt="virtual"><scope>neforce::grpc_exception</scope><name>clone</name></member>
+      <member refid="structneforce_1_1exception_1ae64bcc0873cb85a3b913e43b523ac45c" prot="public" virt="non-virtual"><scope>neforce::grpc_exception</scope><name>exception</name></member>
+      <member refid="structneforce_1_1exception_1a9ae6ab2dc5699adfc63ec7571e87ec94" prot="public" virt="non-virtual"><scope>neforce::grpc_exception</scope><name>exception</name></member>
+      <member refid="structneforce_1_1exception_1a295286b9d2ce7d9338815964b564e289" prot="public" virt="non-virtual"><scope>neforce::grpc_exception</scope><name>exception</name></member>
+      <member refid="structneforce_1_1exception_1ae2992fe5862a76e5fae94c9290aca38e" prot="public" virt="non-virtual"><scope>neforce::grpc_exception</scope><name>exception</name></member>
+      <member refid="structneforce_1_1grpc__exception_1a8dbf9b6ba50978649e8f1ec658174b24" prot="public" virt="non-virtual"><scope>neforce::grpc_exception</scope><name>grpc_exception</name></member>
+      <member refid="structneforce_1_1exception_1a159169892770b6020d5ab0bcbf6066e5" prot="public" virt="non-virtual"><scope>neforce::grpc_exception</scope><name>operator=</name></member>
+      <member refid="structneforce_1_1exception_1a9e4ddd8f9b01a26777cff21e282511a5" prot="public" virt="non-virtual"><scope>neforce::grpc_exception</scope><name>operator=</name></member>
+      <member refid="structneforce_1_1grpc__exception_1a4079014b26bc762fe2069ce3c4213f7c" prot="public" virt="virtual"><scope>neforce::grpc_exception</scope><name>rethrow</name></member>
+      <member refid="structneforce_1_1exception_1ad79c5ef6eac39f5871dff7972f720b5b" prot="public" virt="non-virtual"><scope>neforce::grpc_exception</scope><name>set_trace</name></member>
+      <member refid="structneforce_1_1grpc__exception_1aa07be173e943a116160562f3a8b0f867" prot="public" virt="non-virtual"><scope>neforce::grpc_exception</scope><name>status</name></member>
+      <member refid="structneforce_1_1exception_1aa4f44907d7541de080b45c0721aca0a2" prot="public" virt="non-virtual"><scope>neforce::grpc_exception</scope><name>trace</name></member>
+      <member refid="structneforce_1_1grpc__exception_1ade89175a1f59de912d424743f0f08f2e" prot="public" virt="virtual"><scope>neforce::grpc_exception</scope><name>type</name></member>
+      <member refid="structneforce_1_1exception_1a4c6dcdeed9716bc2d4eed8d28a9a6d14" prot="public" virt="virtual"><scope>neforce::grpc_exception</scope><name>what</name></member>
+      <member refid="structneforce_1_1exception_1ad1fd1013c2e005defa9393e23287371d" prot="public" virt="virtual"><scope>neforce::grpc_exception</scope><name>~exception</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,372 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::AES256_gcm_context类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1_a_e_s256__gcm__context.html','','classneforce_1_1_a_e_s256__gcm__context-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::AES256_gcm_context类 参考<div class="ingroups"><a class="el" href="group___encryption.html">加密算法</a> &raquo; <a class="el" href="group___a_e_s256.html">AES-256</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>有状态的 AES-256-GCM 上下文  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="aes256_8hpp_source.html">aes256.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a54082cf1111715e5778c59fddf9ad8dc" id="r_a54082cf1111715e5778c59fddf9ad8dc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a54082cf1111715e5778c59fddf9ad8dc">AES256_gcm_context</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> iv, <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> max_invocations=<a class="el" href="#a16220816d2993bd61cecaf1fc0b41884">default_max_invocations</a>())</td></tr>
+<tr class="memdesc:a54082cf1111715e5778c59fddf9ad8dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造上下文  <br /></td></tr>
+<tr class="memitem:a7eaf781b024615f3947d162de21b4841" id="r_a7eaf781b024615f3947d162de21b4841"><td class="memItemLeft"><a id="a7eaf781b024615f3947d162de21b4841" name="a7eaf781b024615f3947d162de21b4841"></a>
+&#160;</td><td class="memItemRight"><b>~AES256_gcm_context</b> ()</td></tr>
+<tr class="memdesc:a7eaf781b024615f3947d162de21b4841"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数，清零内部密钥副本 <br /></td></tr>
+<tr class="memitem:a9fc7e72f09c4b0d26e958457b65e2a93" id="r_a9fc7e72f09c4b0d26e958457b65e2a93"><td class="memItemLeft"><a id="a9fc7e72f09c4b0d26e958457b65e2a93" name="a9fc7e72f09c4b0d26e958457b65e2a93"></a>
+<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><b>invocations</b> () const noexcept</td></tr>
+<tr class="memdesc:a9fc7e72f09c4b0d26e958457b65e2a93"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取已消耗调用次数 <br /></td></tr>
+<tr class="memitem:aace40116d2983c1bf96a6f0a48e8375a" id="r_aace40116d2983c1bf96a6f0a48e8375a"><td class="memItemLeft"><a id="aace40116d2983c1bf96a6f0a48e8375a" name="aace40116d2983c1bf96a6f0a48e8375a"></a>
+<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><b>max_invocations</b> () const noexcept</td></tr>
+<tr class="memdesc:aace40116d2983c1bf96a6f0a48e8375a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最大调用次数 <br /></td></tr>
+<tr class="memitem:aae258cd245ef2a28c022b9a5ec321230" id="r_aae258cd245ef2a28c022b9a5ec321230"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#aae258cd245ef2a28c022b9a5ec321230">encrypt</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> aad, <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *tag, size_t tag_len)</td></tr>
+<tr class="memdesc:aae258cd245ef2a28c022b9a5ec321230"><td class="mdescLeft">&#160;</td><td class="mdescRight">加密并生成认证标签  <br /></td></tr>
+<tr class="memitem:a4ee70eb1ba8d2672ac8a37a0bb551c84" id="r_a4ee70eb1ba8d2672ac8a37a0bb551c84"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4ee70eb1ba8d2672ac8a37a0bb551c84">decrypt</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> aad, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> tag, size_t tag_len)</td></tr>
+<tr class="memdesc:a4ee70eb1ba8d2672ac8a37a0bb551c84"><td class="mdescLeft">&#160;</td><td class="mdescRight">解密并验证认证标签  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a16220816d2993bd61cecaf1fc0b41884" id="r_a16220816d2993bd61cecaf1fc0b41884"><td class="memItemLeft">static <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a16220816d2993bd61cecaf1fc0b41884">default_max_invocations</a> () noexcept</td></tr>
+<tr class="memdesc:a16220816d2993bd61cecaf1fc0b41884"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取默认最大调用次数  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>有状态的 AES-256-GCM 上下文 </p>
+<p>持有密钥与 IV，并累计认证加密/解密调用次数。</p>
+<dl class="section note"><dt>注解</dt><dd>当同一密钥需要重复使用时，应使用本类而不是无状态的 <a class="el" href="structneforce_1_1_a_e_s256.html" title="AES-256加密算法结构体">AES256</a> 静态接口 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="aes256_8hpp_source.html">aes256.hpp</a> 第 <a class="el" href="aes256_8hpp_source.html#l00212">212</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a54082cf1111715e5778c59fddf9ad8dc" name="a54082cf1111715e5778c59fddf9ad8dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54082cf1111715e5778c59fddf9ad8dc">&#9670;&#160;</a></span>AES256_gcm_context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::AES256_gcm_context::AES256_gcm_context </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>iv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>max_invocations</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a16220816d2993bd61cecaf1fc0b41884">default_max_invocations</a>()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>构造上下文 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>32 字节密钥 </td></tr>
+    <tr><td class="paramname">iv</td><td>非空初始化向量 </td></tr>
+    <tr><td class="paramname">max_invocations</td><td>本上下文允许的最大调用次数，必须大于 0 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>密钥长度不是 32 字节、IV 为空或最大次数为 0 时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a54082cf1111715e5778c59fddf9ad8dc">AES256_gcm_context()</a>, <a class="el" href="#a16220816d2993bd61cecaf1fc0b41884">default_max_invocations()</a> , 以及 <a class="el" href="#aace40116d2983c1bf96a6f0a48e8375a">max_invocations()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a54082cf1111715e5778c59fddf9ad8dc">AES256_gcm_context()</a> , 以及 <a class="el" href="#a7eaf781b024615f3947d162de21b4841">~AES256_gcm_context()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a4ee70eb1ba8d2672ac8a37a0bb551c84" name="a4ee70eb1ba8d2672ac8a37a0bb551c84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ee70eb1ba8d2672ac8a37a0bb551c84">&#9670;&#160;</a></span>decrypt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::AES256_gcm_context::decrypt </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>aad</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>tag</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>tag_len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解密并验证认证标签 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>密文 </td></tr>
+    <tr><td class="paramname">aad</td><td>附加认证数据 </td></tr>
+    <tr><td class="paramname">tag</td><td>认证标签 </td></tr>
+    <tr><td class="paramname">tag_len</td><td>标签长度 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>与密文等长的明文 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>调用次数达到上限、参数非法或认证失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a> , 以及 <a class="el" href="#a4ee70eb1ba8d2672ac8a37a0bb551c84">decrypt()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a4ee70eb1ba8d2672ac8a37a0bb551c84">decrypt()</a>.</p>
+
+</div>
+</div>
+<a id="a16220816d2993bd61cecaf1fc0b41884" name="a16220816d2993bd61cecaf1fc0b41884"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16220816d2993bd61cecaf1fc0b41884">&#9670;&#160;</a></span>default_max_invocations()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::AES256_gcm_context::default_max_invocations </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取默认最大调用次数 </p>
+<dl class="section return"><dt>返回</dt><dd>2^32（SP 800-38D §8.3） </dd></dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a54082cf1111715e5778c59fddf9ad8dc">AES256_gcm_context()</a>.</p>
+
+</div>
+</div>
+<a id="aae258cd245ef2a28c022b9a5ec321230" name="aae258cd245ef2a28c022b9a5ec321230"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae258cd245ef2a28c022b9a5ec321230">&#9670;&#160;</a></span>encrypt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::AES256_gcm_context::encrypt </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>aad</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>tag_len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>加密并生成认证标签 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>明文 </td></tr>
+    <tr><td class="paramname">aad</td><td>附加认证数据 </td></tr>
+    <tr><td class="paramname">tag</td><td>输出标签缓冲区 </td></tr>
+    <tr><td class="paramname">tag_len</td><td>标签长度，取值范围 [12, 16] </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>与明文等长的密文 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>调用次数达到上限或底层参数/长度校验失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a> , 以及 <a class="el" href="#aae258cd245ef2a28c022b9a5ec321230">encrypt()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aae258cd245ef2a28c022b9a5ec321230">encrypt()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="aes256_8hpp_source.html">aes256.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1_a_e_s256__gcm__context.html">AES256_gcm_context</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

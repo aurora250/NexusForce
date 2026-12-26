@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 平台相关类型</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___platform_dependent_types.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___platform_dependent_types.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -98,170 +119,69 @@ $(function(){initNavTree('group___platform_dependent_types.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 类型定义</h2></td></tr>
-<tr class="memitem:ga31f116430081a5b50d607a7dc714b717" id="r_ga31f116430081a5b50d607a7dc714b717"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga31f116430081a5b50d607a7dc714b717">neforce::size_t</a> = <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td></tr>
-<tr class="memdesc:ga31f116430081a5b50d607a7dc714b717"><td class="mdescLeft">&#160;</td><td class="mdescRight">无符号大小类型  <br /></td></tr>
-<tr class="memitem:gaee9aeee261c91caa424e5eb0ec5bb749" id="r_gaee9aeee261c91caa424e5eb0ec5bb749"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gaee9aeee261c91caa424e5eb0ec5bb749">neforce::ssize_t</a> = <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td></tr>
-<tr class="memdesc:gaee9aeee261c91caa424e5eb0ec5bb749"><td class="mdescLeft">&#160;</td><td class="mdescRight">有符号大小类型  <br /></td></tr>
-<tr class="memitem:gab2c4bc5144496796ce8a7feed7b8ad58" id="r_gab2c4bc5144496796ce8a7feed7b8ad58"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gab2c4bc5144496796ce8a7feed7b8ad58">neforce::ptrdiff_t</a> = <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td></tr>
-<tr class="memdesc:gab2c4bc5144496796ce8a7feed7b8ad58"><td class="mdescLeft">&#160;</td><td class="mdescRight">指针差类型  <br /></td></tr>
-<tr class="memitem:ga9a9cab2273dea86d2dd992fc1d3d2c8c" id="r_ga9a9cab2273dea86d2dd992fc1d3d2c8c"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga9a9cab2273dea86d2dd992fc1d3d2c8c">neforce::intptr_t</a> = <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td></tr>
-<tr class="memdesc:ga9a9cab2273dea86d2dd992fc1d3d2c8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">可容纳指针的有符号整数类型  <br /></td></tr>
-<tr class="memitem:gaa03798c82727c805d232ff715aa36c1d" id="r_gaa03798c82727c805d232ff715aa36c1d"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gaa03798c82727c805d232ff715aa36c1d">neforce::uintptr_t</a> = <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td></tr>
-<tr class="memdesc:gaa03798c82727c805d232ff715aa36c1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">可容纳指针的无符号整数类型  <br /></td></tr>
 <tr class="memitem:ga4c8dba61e26247e8151eaf8748d55f5e" id="r_ga4c8dba61e26247e8151eaf8748d55f5e"><td class="memItemLeft"><a id="ga4c8dba61e26247e8151eaf8748d55f5e" name="ga4c8dba61e26247e8151eaf8748d55f5e"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::int_least8_t</b> = <a class="el" href="group___core_types.html#gaf78d727d795c78f04880103b6258af39">int8_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::int_least8_t</b></td></tr>
 <tr class="memdesc:ga4c8dba61e26247e8151eaf8748d55f5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">至少8位的有符号整数类型 <br /></td></tr>
 <tr class="memitem:gab4b29fac0336d4f4a0fa210fdbfea4ba" id="r_gab4b29fac0336d4f4a0fa210fdbfea4ba"><td class="memItemLeft"><a id="gab4b29fac0336d4f4a0fa210fdbfea4ba" name="gab4b29fac0336d4f4a0fa210fdbfea4ba"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::int_least16_t</b> = <a class="el" href="group___core_types.html#gac6f134e56c47f0f3a9e09fe035862ce1">int16_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::int_least16_t</b></td></tr>
 <tr class="memdesc:gab4b29fac0336d4f4a0fa210fdbfea4ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">至少16位的有符号整数类型 <br /></td></tr>
 <tr class="memitem:ga0e948956442688fafe47c0c48334bb0e" id="r_ga0e948956442688fafe47c0c48334bb0e"><td class="memItemLeft"><a id="ga0e948956442688fafe47c0c48334bb0e" name="ga0e948956442688fafe47c0c48334bb0e"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::int_least32_t</b> = <a class="el" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::int_least32_t</b></td></tr>
 <tr class="memdesc:ga0e948956442688fafe47c0c48334bb0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">至少32位的有符号整数类型 <br /></td></tr>
 <tr class="memitem:ga5ba13e97b6cfc875b2d007a76ee4c866" id="r_ga5ba13e97b6cfc875b2d007a76ee4c866"><td class="memItemLeft"><a id="ga5ba13e97b6cfc875b2d007a76ee4c866" name="ga5ba13e97b6cfc875b2d007a76ee4c866"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::int_least64_t</b> = <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::int_least64_t</b></td></tr>
 <tr class="memdesc:ga5ba13e97b6cfc875b2d007a76ee4c866"><td class="mdescLeft">&#160;</td><td class="mdescRight">至少64位的有符号整数类型 <br /></td></tr>
 <tr class="memitem:ga185d416ec29d234c1ad6e83b1ffa4cca" id="r_ga185d416ec29d234c1ad6e83b1ffa4cca"><td class="memItemLeft"><a id="ga185d416ec29d234c1ad6e83b1ffa4cca" name="ga185d416ec29d234c1ad6e83b1ffa4cca"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::uint_least8_t</b> = <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::uint_least8_t</b></td></tr>
 <tr class="memdesc:ga185d416ec29d234c1ad6e83b1ffa4cca"><td class="mdescLeft">&#160;</td><td class="mdescRight">至少8位的无符号整数类型 <br /></td></tr>
 <tr class="memitem:ga4634588c74ea3a9cac987129279bee1e" id="r_ga4634588c74ea3a9cac987129279bee1e"><td class="memItemLeft"><a id="ga4634588c74ea3a9cac987129279bee1e" name="ga4634588c74ea3a9cac987129279bee1e"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::uint_least16_t</b> = <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::uint_least16_t</b></td></tr>
 <tr class="memdesc:ga4634588c74ea3a9cac987129279bee1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">至少16位的无符号整数类型 <br /></td></tr>
 <tr class="memitem:gac3e6fb472cc1e42315ddb8cfe7356b5c" id="r_gac3e6fb472cc1e42315ddb8cfe7356b5c"><td class="memItemLeft"><a id="gac3e6fb472cc1e42315ddb8cfe7356b5c" name="gac3e6fb472cc1e42315ddb8cfe7356b5c"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::uint_least32_t</b> = <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::uint_least32_t</b></td></tr>
 <tr class="memdesc:gac3e6fb472cc1e42315ddb8cfe7356b5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">至少32位的无符号整数类型 <br /></td></tr>
 <tr class="memitem:gac69bcd8f508dcc5a923d03bbf1383f13" id="r_gac69bcd8f508dcc5a923d03bbf1383f13"><td class="memItemLeft"><a id="gac69bcd8f508dcc5a923d03bbf1383f13" name="gac69bcd8f508dcc5a923d03bbf1383f13"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::uint_least64_t</b> = <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::uint_least64_t</b></td></tr>
 <tr class="memdesc:gac69bcd8f508dcc5a923d03bbf1383f13"><td class="mdescLeft">&#160;</td><td class="mdescRight">至少64位的无符号整数类型 <br /></td></tr>
 <tr class="memitem:gaa319929bdb7909ff40c62419cdc85477" id="r_gaa319929bdb7909ff40c62419cdc85477"><td class="memItemLeft"><a id="gaa319929bdb7909ff40c62419cdc85477" name="gaa319929bdb7909ff40c62419cdc85477"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::int_fast8_t</b> = <a class="el" href="group___core_types.html#gaf78d727d795c78f04880103b6258af39">int8_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::int_fast8_t</b></td></tr>
 <tr class="memdesc:gaa319929bdb7909ff40c62419cdc85477"><td class="mdescLeft">&#160;</td><td class="mdescRight">快速8位有符号整数类型 <br /></td></tr>
 <tr class="memitem:gaaa1e8558d08f7225e4517caa38535e84" id="r_gaaa1e8558d08f7225e4517caa38535e84"><td class="memItemLeft"><a id="gaaa1e8558d08f7225e4517caa38535e84" name="gaaa1e8558d08f7225e4517caa38535e84"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::int_fast16_t</b> = <a class="el" href="#gaee9aeee261c91caa424e5eb0ec5bb749">ssize_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::int_fast16_t</b></td></tr>
 <tr class="memdesc:gaaa1e8558d08f7225e4517caa38535e84"><td class="mdescLeft">&#160;</td><td class="mdescRight">快速16位有符号整数类型 <br /></td></tr>
 <tr class="memitem:gae5a1c805800308e9cf9acfb20c324623" id="r_gae5a1c805800308e9cf9acfb20c324623"><td class="memItemLeft"><a id="gae5a1c805800308e9cf9acfb20c324623" name="gae5a1c805800308e9cf9acfb20c324623"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::int_fast32_t</b> = <a class="el" href="#gaee9aeee261c91caa424e5eb0ec5bb749">ssize_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::int_fast32_t</b></td></tr>
 <tr class="memdesc:gae5a1c805800308e9cf9acfb20c324623"><td class="mdescLeft">&#160;</td><td class="mdescRight">快速32位有符号整数类型 <br /></td></tr>
 <tr class="memitem:gaafabedb415b0d2d199b1bcff15b61ce3" id="r_gaafabedb415b0d2d199b1bcff15b61ce3"><td class="memItemLeft"><a id="gaafabedb415b0d2d199b1bcff15b61ce3" name="gaafabedb415b0d2d199b1bcff15b61ce3"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::int_fast64_t</b> = <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::int_fast64_t</b></td></tr>
 <tr class="memdesc:gaafabedb415b0d2d199b1bcff15b61ce3"><td class="mdescLeft">&#160;</td><td class="mdescRight">快速64位有符号整数类型 <br /></td></tr>
 <tr class="memitem:ga93491db2040f6700e8a733a719995522" id="r_ga93491db2040f6700e8a733a719995522"><td class="memItemLeft"><a id="ga93491db2040f6700e8a733a719995522" name="ga93491db2040f6700e8a733a719995522"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::uint_fast8_t</b> = <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::uint_fast8_t</b></td></tr>
 <tr class="memdesc:ga93491db2040f6700e8a733a719995522"><td class="mdescLeft">&#160;</td><td class="mdescRight">快速8位无符号整数类型 <br /></td></tr>
 <tr class="memitem:gad7a1a42870cbeb1ed16b69aa09c9c9e5" id="r_gad7a1a42870cbeb1ed16b69aa09c9c9e5"><td class="memItemLeft"><a id="gad7a1a42870cbeb1ed16b69aa09c9c9e5" name="gad7a1a42870cbeb1ed16b69aa09c9c9e5"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::uint_fast16_t</b> = <a class="el" href="#ga31f116430081a5b50d607a7dc714b717">size_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::uint_fast16_t</b></td></tr>
 <tr class="memdesc:gad7a1a42870cbeb1ed16b69aa09c9c9e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">快速16位无符号整数类型 <br /></td></tr>
 <tr class="memitem:ga4083b95d7895c10cc8538b5a9023a1a3" id="r_ga4083b95d7895c10cc8538b5a9023a1a3"><td class="memItemLeft"><a id="ga4083b95d7895c10cc8538b5a9023a1a3" name="ga4083b95d7895c10cc8538b5a9023a1a3"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::uint_fast32_t</b> = <a class="el" href="#ga31f116430081a5b50d607a7dc714b717">size_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::uint_fast32_t</b></td></tr>
 <tr class="memdesc:ga4083b95d7895c10cc8538b5a9023a1a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">快速32位无符号整数类型 <br /></td></tr>
 <tr class="memitem:ga228541db0a570c48ed507731fa77e55a" id="r_ga228541db0a570c48ed507731fa77e55a"><td class="memItemLeft"><a id="ga228541db0a570c48ed507731fa77e55a" name="ga228541db0a570c48ed507731fa77e55a"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::uint_fast64_t</b> = <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::uint_fast64_t</b></td></tr>
 <tr class="memdesc:ga228541db0a570c48ed507731fa77e55a"><td class="mdescLeft">&#160;</td><td class="mdescRight">快速64位无符号整数类型 <br /></td></tr>
 <tr class="memitem:gaf791f51377e0355ca3db92eb7d546a8e" id="r_gaf791f51377e0355ca3db92eb7d546a8e"><td class="memItemLeft"><a id="gaf791f51377e0355ca3db92eb7d546a8e" name="gaf791f51377e0355ca3db92eb7d546a8e"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::intmax_t</b> = <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::intmax_t</b></td></tr>
 <tr class="memdesc:gaf791f51377e0355ca3db92eb7d546a8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大有符号整数类型 <br /></td></tr>
 <tr class="memitem:ga6b799fca75477134492afc81da80d464" id="r_ga6b799fca75477134492afc81da80d464"><td class="memItemLeft"><a id="ga6b799fca75477134492afc81da80d464" name="ga6b799fca75477134492afc81da80d464"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::uintmax_t</b> = <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::uintmax_t</b></td></tr>
 <tr class="memdesc:ga6b799fca75477134492afc81da80d464"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大无符号整数类型 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:gaae17eeb7524eb3f89f6bc5e64b9b2898" id="r_gaae17eeb7524eb3f89f6bc5e64b9b2898"><td class="memItemLeft"><a id="gaae17eeb7524eb3f89f6bc5e64b9b2898" name="gaae17eeb7524eb3f89f6bc5e64b9b2898"></a>enum class &#160;</td><td class="memItemRight"><a class="el" href="#gaae17eeb7524eb3f89f6bc5e64b9b2898">neforce::align_t</a> : size_t </td></tr>
+<tr class="memdesc:gaae17eeb7524eb3f89f6bc5e64b9b2898"><td class="mdescLeft">&#160;</td><td class="mdescRight">无符号对齐类型 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>根据平台位数定义的大小和指针相关类型 </p>
-</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">类型定义说明</h2>
-<a id="ga9a9cab2273dea86d2dd992fc1d3d2c8c" name="ga9a9cab2273dea86d2dd992fc1d3d2c8c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga9a9cab2273dea86d2dd992fc1d3d2c8c">&#9670;&#160;</a></span>intptr_t</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">using <a class="el" href="#ga9a9cab2273dea86d2dd992fc1d3d2c8c">neforce::intptr_t</a> = <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>可容纳指针的有符号整数类型 </p>
-<p>64位下为为int64_t，32位下为int32_t。文档以64位平台为例。 </p>
-
-<p class="definition">在文件 <a class="el" href="typeinfo_2types_8hpp_source.html">typeinfo/types.hpp</a> 第 <a class="el" href="typeinfo_2types_8hpp_source.html#l00185">185</a> 行定义.</p>
-
-</div>
-</div>
-<a id="gab2c4bc5144496796ce8a7feed7b8ad58" name="gab2c4bc5144496796ce8a7feed7b8ad58"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gab2c4bc5144496796ce8a7feed7b8ad58">&#9670;&#160;</a></span>ptrdiff_t</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">using <a class="el" href="#gab2c4bc5144496796ce8a7feed7b8ad58">neforce::ptrdiff_t</a> = <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>指针差类型 </p>
-<p>64位下为为int64_t，32位下为int32_t。文档以64位平台为例。 </p>
-
-<p class="definition">在文件 <a class="el" href="typeinfo_2types_8hpp_source.html">typeinfo/types.hpp</a> 第 <a class="el" href="typeinfo_2types_8hpp_source.html#l00177">177</a> 行定义.</p>
-
-</div>
-</div>
-<a id="ga31f116430081a5b50d607a7dc714b717" name="ga31f116430081a5b50d607a7dc714b717"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga31f116430081a5b50d607a7dc714b717">&#9670;&#160;</a></span>size_t</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">using <a class="el" href="#ga31f116430081a5b50d607a7dc714b717">neforce::size_t</a> = <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>无符号大小类型 </p>
-<p>64位下为为uint64_t，32位下为uint32_t。文档以64位平台为例。 </p>
-
-<p class="definition">在文件 <a class="el" href="typeinfo_2types_8hpp_source.html">typeinfo/types.hpp</a> 第 <a class="el" href="typeinfo_2types_8hpp_source.html#l00161">161</a> 行定义.</p>
-
-</div>
-</div>
-<a id="gaee9aeee261c91caa424e5eb0ec5bb749" name="gaee9aeee261c91caa424e5eb0ec5bb749"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaee9aeee261c91caa424e5eb0ec5bb749">&#9670;&#160;</a></span>ssize_t</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">using <a class="el" href="#gaee9aeee261c91caa424e5eb0ec5bb749">neforce::ssize_t</a> = <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>有符号大小类型 </p>
-<p>64位下为为int64_t，32位下为int32_t。文档以64位平台为例。 </p>
-
-<p class="definition">在文件 <a class="el" href="typeinfo_2types_8hpp_source.html">typeinfo/types.hpp</a> 第 <a class="el" href="typeinfo_2types_8hpp_source.html#l00169">169</a> 行定义.</p>
-
-</div>
-</div>
-<a id="gaa03798c82727c805d232ff715aa36c1d" name="gaa03798c82727c805d232ff715aa36c1d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaa03798c82727c805d232ff715aa36c1d">&#9670;&#160;</a></span>uintptr_t</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">using <a class="el" href="#gaa03798c82727c805d232ff715aa36c1d">neforce::uintptr_t</a> = <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>可容纳指针的无符号整数类型 </p>
-<p>64位下为为uint64_t，32位下为uint32_t。文档以64位平台为例。 </p>
-
-<p class="definition">在文件 <a class="el" href="typeinfo_2types_8hpp_source.html">typeinfo/types.hpp</a> 第 <a class="el" href="typeinfo_2types_8hpp_source.html#l00193">193</a> 行定义.</p>
-
-</div>
-</div>
-</div><!-- contents -->
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
@@ -274,7 +194,7 @@ using&#160;</td><td class="memItemRight"><b>neforce::uintmax_t</b> = <a class="e
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

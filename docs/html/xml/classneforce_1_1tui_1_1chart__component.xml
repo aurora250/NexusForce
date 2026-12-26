@@ -1,0 +1,902 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1tui_1_1chart__component" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>neforce::tui::chart_component</compoundname>
+    <basecompoundref refid="classneforce_1_1tui_1_1component__base" prot="public" virt="non-virtual">neforce::tui::component_base</basecompoundref>
+    <includes refid="chart_8hpp" local="no">chart.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1chart__component_1a98e6acd780e90993d7cdd17febe4aab1" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1tui_1_1chart__spec" kindref="compound">chart_spec</ref></type>
+        <definition>chart_spec neforce::tui::chart_component::spec_</definition>
+        <argsstring></argsstring>
+        <name>spec_</name>
+        <qualifiedname>neforce::tui::chart_component::spec_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="397" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="397" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1chart__component_1a71fdb16f1de3aec69cb79633e854f399" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1tui_1_1state" kindref="compound">state</ref>&lt; <ref refid="structneforce_1_1tui_1_1layout__rect" kindref="compound">layout_rect</ref> &gt; *</type>
+        <definition>state&lt;layout_rect&gt;* neforce::tui::chart_component::rect_</definition>
+        <argsstring></argsstring>
+        <name>rect_</name>
+        <qualifiedname>neforce::tui::chart_component::rect_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="398" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="398" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1chart__component_1aeb7cdc543fd228229e3c6f7072773585" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; size_t &gt;</type>
+        <definition>optional&lt;size_t&gt; neforce::tui::chart_component::selected_</definition>
+        <argsstring></argsstring>
+        <name>selected_</name>
+        <qualifiedname>neforce::tui::chart_component::selected_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="399" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="399" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1chart__component_1ad83c447352ad48469c732a4531e9b99d" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float neforce::tui::chart_component::progress_</definition>
+        <argsstring></argsstring>
+        <name>progress_</name>
+        <qualifiedname>neforce::tui::chart_component::progress_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="400" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="400" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1chart__component_1a491eda15b7527cb4cdc7f8437e253af6" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float neforce::tui::chart_component::animation_from_</definition>
+        <argsstring></argsstring>
+        <name>animation_from_</name>
+        <qualifiedname>neforce::tui::chart_component::animation_from_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="401" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="401" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1chart__component_1a5d2619146a9a9869ca5cc341e262e129" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float neforce::tui::chart_component::animation_to_</definition>
+        <argsstring></argsstring>
+        <name>animation_to_</name>
+        <qualifiedname>neforce::tui::chart_component::animation_to_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="402" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="402" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1chart__component_1aa37536afa448f97968f0cc59c3f90781" prot="private" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::tui::chart_component::animation_elapsed_</definition>
+        <argsstring></argsstring>
+        <name>animation_elapsed_</name>
+        <qualifiedname>neforce::tui::chart_component::animation_elapsed_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="403" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="403" bodyend="403"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1chart__component_1af25dfbeb6f6d5fb2a3f4ea15ce4a91cf" prot="private" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::tui::chart_component::animation_duration_</definition>
+        <argsstring></argsstring>
+        <name>animation_duration_</name>
+        <qualifiedname>neforce::tui::chart_component::animation_duration_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="404" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="404" bodyend="404"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1chart__component_1a4e025dc7f0b3de49e52cee2150c0b140" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::tui::chart_component::animating_</definition>
+        <argsstring></argsstring>
+        <name>animating_</name>
+        <qualifiedname>neforce::tui::chart_component::animating_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="405" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="405" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a722d441dfcae484b64da7ef1900f21f5" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::tui::chart_component::chart_component</definition>
+        <argsstring>(chart_spec spec)</argsstring>
+        <name>chart_component</name>
+        <qualifiedname>neforce::tui::chart_component::chart_component</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1chart__spec" kindref="compound">chart_spec</ref></type>
+          <declname>spec</declname>
+        </param>
+        <briefdescription>
+<para>构造交互式图表 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>spec</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>图表描述</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+越界的 <computeroutput><ref refid="classneforce_1_1tui_1_1chart__component_1a23f12afcb792a295c0697aa5c6f027de" kindref="member">selected_index</ref></computeroutput> 会被忽略。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="238" column="14"/>
+        <references refid="classneforce_1_1tui_1_1chart__component_1a3e42b7bc6cf7cf6119f43903c5911929" compoundref="chart_8hpp" startline="244" endline="244">spec</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a3e42b7bc6cf7cf6119f43903c5911929" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1tui_1_1chart__spec" kindref="compound">chart_spec</ref> &amp;</type>
+        <definition>const chart_spec &amp; neforce::tui::chart_component::spec</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>spec</name>
+        <qualifiedname>neforce::tui::chart_component::spec</qualifiedname>
+        <briefdescription>
+<para>获取图表描述 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>图表描述常量引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="244" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="244" bodyend="244"/>
+        <referencedby refid="classneforce_1_1tui_1_1chart__component_1a722d441dfcae484b64da7ef1900f21f5">chart_component</referencedby>
+        <referencedby refid="classneforce_1_1tui_1_1chart__component_1afaa5a9370e41fca456e0842c80f6f88f">set_spec</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1afaa5a9370e41fca456e0842c80f6f88f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::chart_component::set_spec</definition>
+        <argsstring>(chart_spec spec)</argsstring>
+        <name>set_spec</name>
+        <qualifiedname>neforce::tui::chart_component::set_spec</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1chart__spec" kindref="compound">chart_spec</ref></type>
+          <declname>spec</declname>
+        </param>
+        <briefdescription>
+<para>替换图表描述 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>spec</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新图表描述</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+选中索引按新数据范围重新钳制，正在进行的进度动画会被取消。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="252" column="10"/>
+        <references refid="classneforce_1_1tui_1_1chart__component_1a3e42b7bc6cf7cf6119f43903c5911929" compoundref="chart_8hpp" startline="244" endline="244">spec</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1ab6ffb5e901a8d4923da2fbdaaaa12ed6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::chart_component::set_progress</definition>
+        <argsstring>(float progress)</argsstring>
+        <name>set_progress</name>
+        <qualifiedname>neforce::tui::chart_component::set_progress</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>progress</declname>
+        </param>
+        <briefdescription>
+<para>设置揭示进度 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>progress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>进度，超出范围会被钳制，NaN 按 0 处理</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+会取消正在进行的动画。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="260" column="10"/>
+        <references refid="classneforce_1_1tui_1_1chart__component_1ab923932964de901c98c46fa847ae9c55" compoundref="chart_8hpp" startline="266" endline="266">progress</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1ab923932964de901c98c46fa847ae9c55" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float neforce::tui::chart_component::progress</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>progress</name>
+        <qualifiedname>neforce::tui::chart_component::progress</qualifiedname>
+        <briefdescription>
+<para>获取当前揭示进度 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>原始进度，范围 0 到 1 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="266" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="266" bodyend="266"/>
+        <referencedby refid="classneforce_1_1tui_1_1chart__component_1ab6ffb5e901a8d4923da2fbdaaaa12ed6">set_progress</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1ae75f5162c099c497eb929eec56d9d761" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::chart_component::animate_progress</definition>
+        <argsstring>(float target=1.0F, milliseconds duration=320_ms)</argsstring>
+        <name>animate_progress</name>
+        <qualifiedname>neforce::tui::chart_component::animate_progress</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>target</declname>
+          <defval>1.0F</defval>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>duration</declname>
+          <defval>320_ms</defval>
+        </param>
+        <briefdescription>
+<para>启动进度动画 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>target</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标进度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>duration</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>持续时间</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+需要宿主持续调用组件树的帧回调（<computeroutput><ref refid="classneforce_1_1tui_1_1chart__component_1aab7e351e4f7ad66a7b82d29070da684c" kindref="member">on_animation</ref></computeroutput>）。 时间累加使用传入的毫秒增量，因此同一组增量序列产生相同结果。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="276" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a9d229e204f4d1cfc5b1c6e338d6d92b7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::chart_component::animating</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>animating</name>
+        <qualifiedname>neforce::tui::chart_component::animating</qualifiedname>
+        <briefdescription>
+<para>是否正在播放进度动画 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>正在播放返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="282" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="282" bodyend="282"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1ac0a2c26353aa3ecdab5988e2a5a75399" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::tui::chart_component::selection_count</definition>
+        <argsstring>() const</argsstring>
+        <name>selection_count</name>
+        <qualifiedname>neforce::tui::chart_component::selection_count</qualifiedname>
+        <briefdescription>
+<para>获取可选中索引数量 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>数量 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="288" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a23f12afcb792a295c0697aa5c6f027de" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; size_t &gt;</type>
+        <definition>optional&lt; size_t &gt; neforce::tui::chart_component::selected_index</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>selected_index</name>
+        <qualifiedname>neforce::tui::chart_component::selected_index</qualifiedname>
+        <briefdescription>
+<para>获取当前选中索引 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>选中索引，未选中返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="294" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="294" bodyend="294"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1abae7e317d936ab06aa67ef418221ff92" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::chart_component::select</definition>
+        <argsstring>(size_t index)</argsstring>
+        <name>select</name>
+        <qualifiedname>neforce::tui::chart_component::select</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>选中指定索引 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>索引 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>选中状态发生变化返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="301" column="10"/>
+        <references refid="classneforce_1_1tui_1_1component__base_1a5342dbc7ef88ce2d6de50086b0e5db6f" compoundref="component_8hpp" startline="205" endline="215">neforce::tui::component_base::index</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a82f4a161fed27b033a999e34587e55b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::chart_component::select_next</definition>
+        <argsstring>()</argsstring>
+        <name>select_next</name>
+        <qualifiedname>neforce::tui::chart_component::select_next</qualifiedname>
+        <briefdescription>
+<para>选中下一个索引 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>选中状态发生变化返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="307" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a870c9e1e075e09bccdd12908aec858ca" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::chart_component::select_previous</definition>
+        <argsstring>()</argsstring>
+        <name>select_previous</name>
+        <qualifiedname>neforce::tui::chart_component::select_previous</qualifiedname>
+        <briefdescription>
+<para>选中上一个索引 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>选中状态发生变化返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="313" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a0efb140698ee893c22d164c233c0d16c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::chart_component::select_up</definition>
+        <argsstring>()</argsstring>
+        <name>select_up</name>
+        <qualifiedname>neforce::tui::chart_component::select_up</qualifiedname>
+        <briefdescription>
+<para>行方向移动选中索引（热力图为上一行，其他图表与上一个同义） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>选中状态发生变化返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="319" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a0314474fbf650c8436b356c62392614f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::chart_component::select_down</definition>
+        <argsstring>()</argsstring>
+        <name>select_down</name>
+        <qualifiedname>neforce::tui::chart_component::select_down</qualifiedname>
+        <briefdescription>
+<para>行方向移动选中索引 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>选中状态发生变化返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="325" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a0af92b03c145e815eb02887f6f139191" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::chart_component::clear_selection</definition>
+        <argsstring>()</argsstring>
+        <name>clear_selection</name>
+        <qualifiedname>neforce::tui::chart_component::clear_selection</qualifiedname>
+        <briefdescription>
+<para>清除选中 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>此前存在选中返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="331" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1abfe84728f0cb6e6be3a81059806e8d35" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1tui_1_1chart__point" kindref="compound">chart_point</ref> &gt;</type>
+        <definition>optional&lt; chart_point &gt; neforce::tui::chart_component::selected_point</definition>
+        <argsstring>() const</argsstring>
+        <name>selected_point</name>
+        <qualifiedname>neforce::tui::chart_component::selected_point</qualifiedname>
+        <briefdescription>
+<para>获取当前选中的第一个数据点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>数据点，未选中或无有效数值时返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="337" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a3f7bd455aad00bb512b26946749863b0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1tui_1_1chart__point" kindref="compound">chart_point</ref> &gt;</type>
+        <definition>vector&lt; chart_point &gt; neforce::tui::chart_component::selected_points</definition>
+        <argsstring>() const</argsstring>
+        <name>selected_points</name>
+        <qualifiedname>neforce::tui::chart_component::selected_points</qualifiedname>
+        <briefdescription>
+<para>获取当前选中索引对应的全部数据点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>数据点列表 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="343" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a4ef4093fada6d6ed2277f31a5b5b41b1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; size_t &gt;</type>
+        <definition>optional&lt; size_t &gt; neforce::tui::chart_component::hit_test</definition>
+        <argsstring>(int x, int y) const</argsstring>
+        <name>hit_test</name>
+        <qualifiedname>neforce::tui::chart_component::hit_test</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>y</declname>
+        </param>
+        <briefdescription>
+<para>对最近一次绘制区域做局部坐标命中测试 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>相对图表左上角的列坐标 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>相对图表左上角的行坐标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>命中的选中索引，未命中返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="351" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a8217aabf05b5607785e560114189467d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structneforce_1_1tui_1_1layout__rect" kindref="compound">layout_rect</ref></type>
+        <definition>layout_rect neforce::tui::chart_component::area</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>area</name>
+        <qualifiedname>neforce::tui::chart_component::area</qualifiedname>
+        <briefdescription>
+<para>获取最近一次绘制所占的矩形 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>布局矩形，尚未绘制时宽高为 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="357" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a5ff8190656885863c287b47e88ac8f2c" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void neforce::tui::chart_component::setup</definition>
+        <argsstring>() override</argsstring>
+        <name>setup</name>
+        <qualifiedname>neforce::tui::chart_component::setup</qualifiedname>
+        <reimplements refid="classneforce_1_1tui_1_1component__base_1a736db56c7d8740e70b2be1d8bfef8636">setup</reimplements>
+        <briefdescription>
+<para>创建组件状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="362" column="10"/>
+        <references refid="classneforce_1_1tui_1_1chart__component_1a5ff8190656885863c287b47e88ac8f2c">setup</references>
+        <referencedby refid="classneforce_1_1tui_1_1chart__component_1a5ff8190656885863c287b47e88ac8f2c">setup</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a852b79c77c93f4e5fab427fb3b7e24e7" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="classneforce_1_1tui_1_1element" kindref="compound">element</ref></type>
+        <definition>element neforce::tui::chart_component::render</definition>
+        <argsstring>() override</argsstring>
+        <name>render</name>
+        <qualifiedname>neforce::tui::chart_component::render</qualifiedname>
+        <reimplements refid="classneforce_1_1tui_1_1component__base_1a2041f66a3c35966be31037e991abd5fb">render</reimplements>
+        <briefdescription>
+<para>构建图表画布树 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>画布元素 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="368" column="13"/>
+        <references refid="classneforce_1_1tui_1_1chart__component_1a852b79c77c93f4e5fab427fb3b7e24e7">render</references>
+        <referencedby refid="classneforce_1_1tui_1_1chart__component_1a852b79c77c93f4e5fab427fb3b7e24e7">render</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1ac56855254a86e5d29fa31ec3518bb98a" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::chart_component::on_key</definition>
+        <argsstring>(const key_event &amp;e) override</argsstring>
+        <name>on_key</name>
+        <qualifiedname>neforce::tui::chart_component::on_key</qualifiedname>
+        <reimplements refid="classneforce_1_1tui_1_1component__base_1a0b25da364ce75e255497611c8cf02f92">on_key</reimplements>
+        <param>
+          <type>const <ref refid="structneforce_1_1tui_1_1key__event" kindref="compound">key_event</ref> &amp;</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>处理方向键、Home、End 与 Escape </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键盘事件 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>事件已消费返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="375" column="10"/>
+        <references refid="classneforce_1_1tui_1_1chart__component_1ac56855254a86e5d29fa31ec3518bb98a">on_key</references>
+        <referencedby refid="classneforce_1_1tui_1_1chart__component_1ac56855254a86e5d29fa31ec3518bb98a">on_key</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a501a84fbc3b533818fb3ed782945f326" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::chart_component::on_mouse</definition>
+        <argsstring>(const mouse_event &amp;e) override</argsstring>
+        <name>on_mouse</name>
+        <qualifiedname>neforce::tui::chart_component::on_mouse</qualifiedname>
+        <reimplements refid="classneforce_1_1tui_1_1component__base_1af4bfaddd53a497fb4e64367c01eecb63">on_mouse</reimplements>
+        <param>
+          <type>const <ref refid="structneforce_1_1tui_1_1mouse__event" kindref="compound">mouse_event</ref> &amp;</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>处理鼠标按下并做局部坐标命中测试 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>鼠标事件 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>事件已消费返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="382" column="10"/>
+        <references refid="classneforce_1_1tui_1_1chart__component_1a501a84fbc3b533818fb3ed782945f326">on_mouse</references>
+        <referencedby refid="classneforce_1_1tui_1_1chart__component_1a501a84fbc3b533818fb3ed782945f326">on_mouse</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1aab7e351e4f7ad66a7b82d29070da684c" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void neforce::tui::chart_component::on_animation</definition>
+        <argsstring>(milliseconds delta) override</argsstring>
+        <name>on_animation</name>
+        <qualifiedname>neforce::tui::chart_component::on_animation</qualifiedname>
+        <reimplements refid="classneforce_1_1tui_1_1component__base_1ac36b54c79f4daebed59b48cdf12cbe78">on_animation</reimplements>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>delta</declname>
+        </param>
+        <briefdescription>
+<para>推进揭示进度动画 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>距上一帧的毫秒数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="388" column="10"/>
+        <references refid="classneforce_1_1tui_1_1chart__component_1aab7e351e4f7ad66a7b82d29070da684c">on_animation</references>
+        <referencedby refid="classneforce_1_1tui_1_1chart__component_1aab7e351e4f7ad66a7b82d29070da684c">on_animation</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1aa67eb4950ff66f7364954229af6e95c9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::chart_component::focusable</definition>
+        <argsstring>() const override</argsstring>
+        <name>focusable</name>
+        <qualifiedname>neforce::tui::chart_component::focusable</qualifiedname>
+        <reimplements refid="classneforce_1_1tui_1_1component__base_1a80de146cd35df1c867722d78eb0fae4d">focusable</reimplements>
+        <briefdescription>
+<para>图表可获取焦点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>恒为 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="394" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="394" bodyend="394"/>
+        <references refid="classneforce_1_1tui_1_1chart__component_1aa67eb4950ff66f7364954229af6e95c9" compoundref="chart_8hpp" startline="394" endline="394">focusable</references>
+        <referencedby refid="classneforce_1_1tui_1_1chart__component_1aa67eb4950ff66f7364954229af6e95c9" compoundref="chart_8hpp" startline="394" endline="394">focusable</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1chart__component_1a61ed997f16dc9c42b934a644962e2050" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::chart_component::clamp_selection</definition>
+        <argsstring>()</argsstring>
+        <name>clamp_selection</name>
+        <qualifiedname>neforce::tui::chart_component::clamp_selection</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="407" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>交互式图表组件 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>拥有真实的选中状态：方向键左右移动选中类别，热力图额外支持上下移动， 鼠标按下时按实际绘制几何做命中测试。选中后绘制十字线与提示行， <computeroutput><ref refid="classneforce_1_1tui_1_1chart__component_1abfe84728f0cb6e6be3a81059806e8d35" kindref="member">selected_point()</ref></computeroutput> 与 <computeroutput><ref refid="classneforce_1_1tui_1_1chart__component_1a3f7bd455aad00bb512b26946749863b0" kindref="member">selected_points()</ref></computeroutput> 暴露当前选中的标签与数值。</para>
+<para>组件可通过 <computeroutput><ref refid="classneforce_1_1tui_1_1chart__component_1ae75f5162c099c497eb929eec56d9d761" kindref="member">animate_progress()</ref></computeroutput> 在真实帧回调中推进揭示进度， 进度值本身保持线性推进，绘制时再应用 <computeroutput><ref refid="structneforce_1_1tui_1_1chart__spec_1a94f05100817ec71c3b218474b8a82d9b" kindref="member">chart_spec::easing</ref></computeroutput>。 </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>neforce::tui::chart_component</label>
+        <link refid="classneforce_1_1tui_1_1chart__component"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::tui::component_base</label>
+        <link refid="classneforce_1_1tui_1_1component__base"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="4">
+        <label>neforce::reactor</label>
+        <link refid="classneforce_1_1reactor"/>
+      </node>
+      <node id="3">
+        <label>neforce::serial_executor</label>
+        <link refid="classneforce_1_1serial__executor"/>
+      </node>
+      <node id="1">
+        <label>neforce::tui::chart_component</label>
+        <link refid="classneforce_1_1tui_1_1chart__component"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::tui::component_base</label>
+        <link refid="classneforce_1_1tui_1_1component__base"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>active_child_</edgelabel>
+          <edgelabel>parent_</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>strand_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>ctx_</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>children_</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>neforce::vector&lt; neforce::unique_ptr&lt; neforce::tui::component_base &gt; &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" line="230" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/chart.hpp" bodystart="230" bodyend="408"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1tui_1_1component__base_1ab646ef05fdc1339b1321401522792921" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>active</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a1417df6a96170278ccae50d47c86db57" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>active_child</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a40dd5704371529d5a3080807b2ff927d" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>active_child</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a80aebfa7eef650cacfe5d0e61af1a9f1" prot="protected" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>active_child_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a0226d7a0b3784f2cbff7e6ec8f87e4fe" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>add_child</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1ae75f5162c099c497eb929eec56d9d761" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>animate_progress</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a9d229e204f4d1cfc5b1c6e338d6d92b7" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>animating</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a4e025dc7f0b3de49e52cee2150c0b140" prot="private" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>animating_</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1af25dfbeb6f6d5fb2a3f4ea15ce4a91cf" prot="private" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>animation_duration_</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1aa37536afa448f97968f0cc59c3f90781" prot="private" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>animation_elapsed_</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a491eda15b7527cb4cdc7f8437e253af6" prot="private" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>animation_from_</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a5d2619146a9a9869ca5cc341e262e129" prot="private" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>animation_to_</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a8217aabf05b5607785e560114189467d" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>area</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a722d441dfcae484b64da7ef1900f21f5" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>chart_component</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ac2d0059d4d48b0522fd7c1ffde7b9b66" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>child_at</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ac00c6d3259dceb08c4dc4e6aaa0a1ef0" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>child_count</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1aefbcc973f77793bd823ec79c300dc5df" prot="protected" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>children_</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a61ed997f16dc9c42b934a644962e2050" prot="private" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>clamp_selection</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ae75c976b0eec61ec50ae985cc8656aff" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>cleanup</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a0af92b03c145e815eb02887f6f139191" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>clear_selection</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ac7365dcb649e13b9c73fb383038ec946" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>clear_structure_dirty</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ac56f8b15b78f43eec6da29e88fddd599" prot="protected" virt="virtual"><scope>neforce::tui::chart_component</scope><name>collect_focusable</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a9e470e8dfb4b42d81d6d6b33d4535c63" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>component_base</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a470f7bc1655fbd98a742e2c3dc32e5d7" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>component_base</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a7b558414f2f22bd6746707e2fe548809" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>component_base</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1abb6caddef954ff9b2998cd9562a85490" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>context</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a5130decca8dcde9e602f036f7aad9705" prot="protected" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>create_state</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a96d95b962c53d9bb856012ac6eae133c" prot="protected" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>ctx_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1acca399f5c1e6fe6c3135db87b8ae71c2" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>detach</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1acc6779e6eb699d9287b3ab1d2275e289" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>detach_all_children</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1aa67eb4950ff66f7364954229af6e95c9" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>focusable</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a963e0c1e213b62414651c6b3c3b3fc88" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>focused</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a5a41bc0181e5ad936a1390c1ff2ffd03" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>has_focus</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a876201a2059b279844047e8944bb5a61" prot="protected" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>has_focus_</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a4ef4093fada6d6ed2277f31a5b5b41b1" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>hit_test</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a5342dbc7ef88ce2d6de50086b0e5db6f" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>index</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1aa5c199482ce7ceb82a636bfe3eb4b4da" prot="protected" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>mark_structure_dirty</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1aab7e351e4f7ad66a7b82d29070da684c" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>on_animation</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1aa62ac613bfa44b34760d7fef8542aef6" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>on_focus</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1ac56855254a86e5d29fa31ec3518bb98a" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>on_key</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a501a84fbc3b533818fb3ed782945f326" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>on_mouse</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a82ce416c23877065fa4c353f76c8b935" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>on_mouse_leave</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a610871551300448ac072a410c6e4948e" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>on_paste</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a2b26bc07bb0370bb9228d6f7c9becd17" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>on_terminal_resize</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1afad7a7646e55cb9f9c7d0717995c4968" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a448aa70babb1adaf0043596d88747bc8" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ac948e4367be25aa197105e4972760922" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>parent</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a2ad426ec8797c7ab855840eda6991ae3" prot="protected" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>parent_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a296c0a23e06b886a60e78af7ea3aaf35" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>pass_through</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a676128402c69a9488e3f52193d70534d" prot="protected" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>pass_through_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a65b6e1b994be759757bdfebdd23d7203" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>preview_key</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1ab923932964de901c98c46fa847ae9c55" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>progress</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1ad83c447352ad48469c732a4531e9b99d" prot="private" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>progress_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a5e0cd2ed9e7c1ccb0a7360476f66f39a" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>provide_context</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a71fdb16f1de3aec69cb79633e854f399" prot="private" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>rect_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ac6e84e0b79b30f50932633755a11d421" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>release_tree</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1aa99564aa3133a592d13e3e7751b229c7" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>remove_child</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a852b79c77c93f4e5fab427fb3b7e24e7" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>render</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a8bc04bcf2ab0b29df8325ab013a4d0f9" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>request_focus</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a8768fd357a3ebc8e3a113fa6168be502" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>schedule_render</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1abae7e317d936ab06aa67ef418221ff92" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>select</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a0314474fbf650c8436b356c62392614f" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>select_down</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a82f4a161fed27b033a999e34587e55b8" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>select_next</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a870c9e1e075e09bccdd12908aec858ca" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>select_previous</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a0efb140698ee893c22d164c233c0d16c" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>select_up</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1aeb7cdc543fd228229e3c6f7072773585" prot="private" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>selected_</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a23f12afcb792a295c0697aa5c6f027de" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>selected_index</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1abfe84728f0cb6e6be3a81059806e8d35" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>selected_point</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a3f7bd455aad00bb512b26946749863b0" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>selected_points</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1ac0a2c26353aa3ecdab5988e2a5a75399" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>selection_count</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a1fc6ce924b5303ac76813806c1da6760" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>set_active_child</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ad7e2f2c27c22aea35c6c57d8e5456588" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>set_has_focus</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a44b29970061a6bb03ce1b0146fb16826" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>set_pass_through</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1ab6ffb5e901a8d4923da2fbdaaaa12ed6" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>set_progress</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1afaa5a9370e41fca456e0842c80f6f88f" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>set_spec</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a5ff8190656885863c287b47e88ac8f2c" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>setup</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1af5053f5d794fbe69c00b543050ab1130" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>should_update</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a3e42b7bc6cf7cf6119f43903c5911929" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>spec</name></member>
+      <member refid="classneforce_1_1tui_1_1chart__component_1a98e6acd780e90993d7cdd17febe4aab1" prot="private" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>spec_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a9f4c7ef9a571aac6b839e10b6e06e4b6" prot="protected" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>strand_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1aa853e8e724e187f9efb8de0dfaad0017" prot="public" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>structure_dirty</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1acbf4317178149d1214fbd19469b39b00" prot="protected" virt="non-virtual"><scope>neforce::tui::chart_component</scope><name>structure_dirty_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a22adbe654da678fcea385b372d3bcd97" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>take_focus</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a851f4ee044d518e42f197f3696a533c2" prot="public" virt="virtual"><scope>neforce::tui::chart_component</scope><name>~component_base</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

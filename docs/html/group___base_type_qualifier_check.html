@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 类型修饰基本检查</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___base_type_qualifier_check.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___base_type_qualifier_check.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -180,7 +201,7 @@ $(function(){initNavTree('group___base_type_qualifier_check.html','',''); });
 类型定义</h2></td></tr>
 <tr class="memitem:gae0849eb930fcf3bf499d3f81f9696be3" id="r_gae0849eb930fcf3bf499d3f81f9696be3"><td class="memTemplParams" colspan="2"><a id="gae0849eb930fcf3bf499d3f81f9696be3" name="gae0849eb930fcf3bf499d3f81f9696be3"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gae0849eb930fcf3bf499d3f81f9696be3 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::underlying_type_t</b> = typename <a class="el" href="structneforce_1_1underlying__type.html">underlying_type</a>&lt;T&gt;::type</td></tr>
+<tr class="memitem:gae0849eb930fcf3bf499d3f81f9696be3 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>neforce::underlying_type_t</b></td></tr>
 <tr class="memdesc:gae0849eb930fcf3bf499d3f81f9696be3"><td class="mdescLeft">&#160;</td><td class="mdescRight">underlying_type的便捷别名 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
@@ -196,135 +217,135 @@ template&lt;typename T&gt; </td></tr>
 变量</h2></td></tr>
 <tr class="memitem:ga4a53dca51edae23fa49ad985a5fabee5" id="r_ga4a53dca51edae23fa49ad985a5fabee5"><td class="memTemplParams" colspan="2"><a id="ga4a53dca51edae23fa49ad985a5fabee5" name="ga4a53dca51edae23fa49ad985a5fabee5"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga4a53dca51edae23fa49ad985a5fabee5 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_bounded_array_v</b> = <a class="el" href="structneforce_1_1is__bounded__array.html">is_bounded_array</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga4a53dca51edae23fa49ad985a5fabee5 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_bounded_array_v</b></td></tr>
 <tr class="memdesc:ga4a53dca51edae23fa49ad985a5fabee5"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_bounded_array的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gadd4cbcadd3a736cf8023337e4fd2c095" id="r_gadd4cbcadd3a736cf8023337e4fd2c095"><td class="memTemplParams" colspan="2"><a id="gadd4cbcadd3a736cf8023337e4fd2c095" name="gadd4cbcadd3a736cf8023337e4fd2c095"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gadd4cbcadd3a736cf8023337e4fd2c095 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_unbounded_array_v</b> = <a class="el" href="structneforce_1_1is__unbounded__array.html">is_unbounded_array</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gadd4cbcadd3a736cf8023337e4fd2c095 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_unbounded_array_v</b></td></tr>
 <tr class="memdesc:gadd4cbcadd3a736cf8023337e4fd2c095"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_unbounded_array的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gadb7549069d9c2c3522c7dbf74547d4db" id="r_gadb7549069d9c2c3522c7dbf74547d4db"><td class="memTemplParams" colspan="2"><a id="gadb7549069d9c2c3522c7dbf74547d4db" name="gadb7549069d9c2c3522c7dbf74547d4db"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gadb7549069d9c2c3522c7dbf74547d4db template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_array_v</b> = <a class="el" href="structneforce_1_1is__array.html">is_array</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gadb7549069d9c2c3522c7dbf74547d4db template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_array_v</b></td></tr>
 <tr class="memdesc:gadb7549069d9c2c3522c7dbf74547d4db"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_array的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga92107c82e4b9a366be94415c6ac66fe4" id="r_ga92107c82e4b9a366be94415c6ac66fe4"><td class="memTemplParams" colspan="2"><a id="ga92107c82e4b9a366be94415c6ac66fe4" name="ga92107c82e4b9a366be94415c6ac66fe4"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga92107c82e4b9a366be94415c6ac66fe4 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_lvalue_reference_v</b> = <a class="el" href="structneforce_1_1is__lvalue__reference.html">is_lvalue_reference</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga92107c82e4b9a366be94415c6ac66fe4 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_lvalue_reference_v</b></td></tr>
 <tr class="memdesc:ga92107c82e4b9a366be94415c6ac66fe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_lvalue_reference的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gab418b643deca94155b647fa32ed21f83" id="r_gab418b643deca94155b647fa32ed21f83"><td class="memTemplParams" colspan="2"><a id="gab418b643deca94155b647fa32ed21f83" name="gab418b643deca94155b647fa32ed21f83"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gab418b643deca94155b647fa32ed21f83 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_rvalue_reference_v</b> = <a class="el" href="structneforce_1_1is__rvalue__reference.html">is_rvalue_reference</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gab418b643deca94155b647fa32ed21f83 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_rvalue_reference_v</b></td></tr>
 <tr class="memdesc:gab418b643deca94155b647fa32ed21f83"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_rvalue_reference的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga911e9d269b0461111a2483a70489f797" id="r_ga911e9d269b0461111a2483a70489f797"><td class="memTemplParams" colspan="2"><a id="ga911e9d269b0461111a2483a70489f797" name="ga911e9d269b0461111a2483a70489f797"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga911e9d269b0461111a2483a70489f797 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_reference_v</b> = <a class="el" href="structneforce_1_1is__reference.html">is_reference</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga911e9d269b0461111a2483a70489f797 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_reference_v</b></td></tr>
 <tr class="memdesc:ga911e9d269b0461111a2483a70489f797"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_reference的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gae84d4290178fbea81229acf11b92d730" id="r_gae84d4290178fbea81229acf11b92d730"><td class="memTemplParams" colspan="2"><a id="gae84d4290178fbea81229acf11b92d730" name="gae84d4290178fbea81229acf11b92d730"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gae84d4290178fbea81229acf11b92d730 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_null_pointer_v</b> = <a class="el" href="structneforce_1_1is__null__pointer.html">is_null_pointer</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gae84d4290178fbea81229acf11b92d730 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_null_pointer_v</b></td></tr>
 <tr class="memdesc:gae84d4290178fbea81229acf11b92d730"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_null_pointer的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gaa86104a58ef8a3d169d5561f25d42c36" id="r_gaa86104a58ef8a3d169d5561f25d42c36"><td class="memTemplParams" colspan="2"><a id="gaa86104a58ef8a3d169d5561f25d42c36" name="gaa86104a58ef8a3d169d5561f25d42c36"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gaa86104a58ef8a3d169d5561f25d42c36 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_pointer_v</b> = <a class="el" href="structneforce_1_1is__pointer.html">is_pointer</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gaa86104a58ef8a3d169d5561f25d42c36 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_pointer_v</b></td></tr>
 <tr class="memdesc:gaa86104a58ef8a3d169d5561f25d42c36"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_pointer的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga6f28bc64ffec79b899abe155f078e76c" id="r_ga6f28bc64ffec79b899abe155f078e76c"><td class="memTemplParams" colspan="2"><a id="ga6f28bc64ffec79b899abe155f078e76c" name="ga6f28bc64ffec79b899abe155f078e76c"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga6f28bc64ffec79b899abe155f078e76c template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_enum_v</b> = <a class="el" href="structneforce_1_1is__enum.html">is_enum</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga6f28bc64ffec79b899abe155f078e76c template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_enum_v</b></td></tr>
 <tr class="memdesc:ga6f28bc64ffec79b899abe155f078e76c"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_enum的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga5d164f7facbe7c232244a5c3dd84b55c" id="r_ga5d164f7facbe7c232244a5c3dd84b55c"><td class="memTemplParams" colspan="2"><a id="ga5d164f7facbe7c232244a5c3dd84b55c" name="ga5d164f7facbe7c232244a5c3dd84b55c"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga5d164f7facbe7c232244a5c3dd84b55c template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_integral_like_v</b> = <a class="el" href="structneforce_1_1is__integral__like.html">is_integral_like</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga5d164f7facbe7c232244a5c3dd84b55c template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_integral_like_v</b></td></tr>
 <tr class="memdesc:ga5d164f7facbe7c232244a5c3dd84b55c"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_integral_like的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gacedc8783796d98151e992361520a87fe" id="r_gacedc8783796d98151e992361520a87fe"><td class="memTemplParams" colspan="2"><a id="gacedc8783796d98151e992361520a87fe" name="gacedc8783796d98151e992361520a87fe"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gacedc8783796d98151e992361520a87fe template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_union_v</b> = <a class="el" href="structneforce_1_1is__union.html">is_union</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gacedc8783796d98151e992361520a87fe template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_union_v</b></td></tr>
 <tr class="memdesc:gacedc8783796d98151e992361520a87fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_union的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga2615447503741aacc00b2a240a569b87" id="r_ga2615447503741aacc00b2a240a569b87"><td class="memTemplParams" colspan="2"><a id="ga2615447503741aacc00b2a240a569b87" name="ga2615447503741aacc00b2a240a569b87"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga2615447503741aacc00b2a240a569b87 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_class_v</b> = <a class="el" href="structneforce_1_1is__class.html">is_class</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga2615447503741aacc00b2a240a569b87 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_class_v</b></td></tr>
 <tr class="memdesc:ga2615447503741aacc00b2a240a569b87"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_class的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gae57defbda6eb660886b351af3eb71579" id="r_gae57defbda6eb660886b351af3eb71579"><td class="memTemplParams" colspan="2"><a id="gae57defbda6eb660886b351af3eb71579" name="gae57defbda6eb660886b351af3eb71579"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gae57defbda6eb660886b351af3eb71579 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_fundamental_v</b> = <a class="el" href="structneforce_1_1is__fundamental.html">is_fundamental</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gae57defbda6eb660886b351af3eb71579 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_fundamental_v</b></td></tr>
 <tr class="memdesc:gae57defbda6eb660886b351af3eb71579"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_fundamental的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gad7349751821fb95e94bfe0aaeb86bd99" id="r_gad7349751821fb95e94bfe0aaeb86bd99"><td class="memTemplParams" colspan="2"><a id="gad7349751821fb95e94bfe0aaeb86bd99" name="gad7349751821fb95e94bfe0aaeb86bd99"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gad7349751821fb95e94bfe0aaeb86bd99 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_compound_v</b> = <a class="el" href="structneforce_1_1is__compound.html">is_compound</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gad7349751821fb95e94bfe0aaeb86bd99 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_compound_v</b></td></tr>
 <tr class="memdesc:gad7349751821fb95e94bfe0aaeb86bd99"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_compound的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga7008d8e60d2bf1eb2123cb0a641b37ef" id="r_ga7008d8e60d2bf1eb2123cb0a641b37ef"><td class="memTemplParams" colspan="2"><a id="ga7008d8e60d2bf1eb2123cb0a641b37ef" name="ga7008d8e60d2bf1eb2123cb0a641b37ef"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga7008d8e60d2bf1eb2123cb0a641b37ef template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_const_v</b> = <a class="el" href="structneforce_1_1is__const.html">is_const</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga7008d8e60d2bf1eb2123cb0a641b37ef template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_const_v</b></td></tr>
 <tr class="memdesc:ga7008d8e60d2bf1eb2123cb0a641b37ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_const的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga32251dea66e13f96cac21668b2aaf46f" id="r_ga32251dea66e13f96cac21668b2aaf46f"><td class="memTemplParams" colspan="2"><a id="ga32251dea66e13f96cac21668b2aaf46f" name="ga32251dea66e13f96cac21668b2aaf46f"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga32251dea66e13f96cac21668b2aaf46f template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_volatile_v</b> = <a class="el" href="structneforce_1_1is__volatile.html">is_volatile</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga32251dea66e13f96cac21668b2aaf46f template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_volatile_v</b></td></tr>
 <tr class="memdesc:ga32251dea66e13f96cac21668b2aaf46f"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_volatile的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gaabaae38d66b5f3195864ccdc3cdfe7cd" id="r_gaabaae38d66b5f3195864ccdc3cdfe7cd"><td class="memTemplParams" colspan="2"><a id="gaabaae38d66b5f3195864ccdc3cdfe7cd" name="gaabaae38d66b5f3195864ccdc3cdfe7cd"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gaabaae38d66b5f3195864ccdc3cdfe7cd template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_function_v</b> = <a class="el" href="structneforce_1_1is__function.html">is_function</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gaabaae38d66b5f3195864ccdc3cdfe7cd template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_function_v</b></td></tr>
 <tr class="memdesc:gaabaae38d66b5f3195864ccdc3cdfe7cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_function的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gace7484ff66d38df4c692164c5148bed5" id="r_gace7484ff66d38df4c692164c5148bed5"><td class="memTemplParams" colspan="2"><a id="gace7484ff66d38df4c692164c5148bed5" name="gace7484ff66d38df4c692164c5148bed5"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gace7484ff66d38df4c692164c5148bed5 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_allocable_v</b> = <a class="el" href="structneforce_1_1is__allocable.html">is_allocable</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gace7484ff66d38df4c692164c5148bed5 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_allocable_v</b></td></tr>
 <tr class="memdesc:gace7484ff66d38df4c692164c5148bed5"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_allocable的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gabfd40c35527e6ca3735849cb800d0b8c" id="r_gabfd40c35527e6ca3735849cb800d0b8c"><td class="memTemplParams" colspan="2"><a id="gabfd40c35527e6ca3735849cb800d0b8c" name="gabfd40c35527e6ca3735849cb800d0b8c"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gabfd40c35527e6ca3735849cb800d0b8c template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_object_v</b> = <a class="el" href="structneforce_1_1is__object.html">is_object</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gabfd40c35527e6ca3735849cb800d0b8c template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_object_v</b></td></tr>
 <tr class="memdesc:gabfd40c35527e6ca3735849cb800d0b8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_object的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga7712fd7f362d2d8102b95228b50fd532" id="r_ga7712fd7f362d2d8102b95228b50fd532"><td class="memTemplParams" colspan="2"><a id="ga7712fd7f362d2d8102b95228b50fd532" name="ga7712fd7f362d2d8102b95228b50fd532"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga7712fd7f362d2d8102b95228b50fd532 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_cstring_v</b> = <a class="el" href="structneforce_1_1is__cstring.html">is_cstring</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga7712fd7f362d2d8102b95228b50fd532 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_cstring_v</b></td></tr>
 <tr class="memdesc:ga7712fd7f362d2d8102b95228b50fd532"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_cstring的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga83094cf50b61fefaa5213a9f6de60c48" id="r_ga83094cf50b61fefaa5213a9f6de60c48"><td class="memTemplParams" colspan="2"><a id="ga83094cf50b61fefaa5213a9f6de60c48" name="ga83094cf50b61fefaa5213a9f6de60c48"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga83094cf50b61fefaa5213a9f6de60c48 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_member_function_pointer_v</b> = <a class="el" href="structneforce_1_1is__member__function__pointer.html">is_member_function_pointer</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga83094cf50b61fefaa5213a9f6de60c48 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_member_function_pointer_v</b></td></tr>
 <tr class="memdesc:ga83094cf50b61fefaa5213a9f6de60c48"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_member_function_pointer的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gabdc46fc5950c0ddc4dc50c63b972310f" id="r_gabdc46fc5950c0ddc4dc50c63b972310f"><td class="memTemplParams" colspan="2"><a id="gabdc46fc5950c0ddc4dc50c63b972310f" name="gabdc46fc5950c0ddc4dc50c63b972310f"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gabdc46fc5950c0ddc4dc50c63b972310f template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_member_object_pointer_v</b> = <a class="el" href="structneforce_1_1is__member__object__pointer.html">is_member_object_pointer</a>&lt;<a class="el" href="group___remove_qualifiers.html#gae1cc8683a631b48e3c17e0740c4463b1">remove_cv_t</a>&lt;T&gt;&gt;::value</td></tr>
+<tr class="memitem:gabdc46fc5950c0ddc4dc50c63b972310f template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_member_object_pointer_v</b></td></tr>
 <tr class="memdesc:gabdc46fc5950c0ddc4dc50c63b972310f"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_member_object_pointer的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gad77f02bfc9734f2d97742f11a889aa18" id="r_gad77f02bfc9734f2d97742f11a889aa18"><td class="memTemplParams" colspan="2"><a id="gad77f02bfc9734f2d97742f11a889aa18" name="gad77f02bfc9734f2d97742f11a889aa18"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gad77f02bfc9734f2d97742f11a889aa18 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_member_pointer_v</b> = <a class="el" href="structneforce_1_1is__member__pointer.html">is_member_pointer</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gad77f02bfc9734f2d97742f11a889aa18 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_member_pointer_v</b></td></tr>
 <tr class="memdesc:gad77f02bfc9734f2d97742f11a889aa18"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_member_pointer的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga8dbd59a68f19418f633f7a2576d0e680" id="r_ga8dbd59a68f19418f633f7a2576d0e680"><td class="memTemplParams" colspan="2"><a id="ga8dbd59a68f19418f633f7a2576d0e680" name="ga8dbd59a68f19418f633f7a2576d0e680"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga8dbd59a68f19418f633f7a2576d0e680 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_scalar_v</b> = <a class="el" href="structneforce_1_1is__scalar.html">is_scalar</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga8dbd59a68f19418f633f7a2576d0e680 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_scalar_v</b></td></tr>
 <tr class="memdesc:ga8dbd59a68f19418f633f7a2576d0e680"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_scalar的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga3f3f6cb14bb77a9c70fb80c895b80930" id="r_ga3f3f6cb14bb77a9c70fb80c895b80930"><td class="memTemplParams" colspan="2"><a id="ga3f3f6cb14bb77a9c70fb80c895b80930" name="ga3f3f6cb14bb77a9c70fb80c895b80930"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga3f3f6cb14bb77a9c70fb80c895b80930 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_empty_v</b> = <a class="el" href="structneforce_1_1is__empty.html">is_empty</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga3f3f6cb14bb77a9c70fb80c895b80930 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_empty_v</b></td></tr>
 <tr class="memdesc:ga3f3f6cb14bb77a9c70fb80c895b80930"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_empty的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gace442003f04f4a897be8e6ffdb24c290" id="r_gace442003f04f4a897be8e6ffdb24c290"><td class="memTemplParams" colspan="2"><a id="gace442003f04f4a897be8e6ffdb24c290" name="gace442003f04f4a897be8e6ffdb24c290"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gace442003f04f4a897be8e6ffdb24c290 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_polymorphic_v</b> = <a class="el" href="structneforce_1_1is__polymorphic.html">is_polymorphic</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gace442003f04f4a897be8e6ffdb24c290 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_polymorphic_v</b></td></tr>
 <tr class="memdesc:gace442003f04f4a897be8e6ffdb24c290"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_polymorphic的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga870404c7f63a89dc577823f1e1a5ac43" id="r_ga870404c7f63a89dc577823f1e1a5ac43"><td class="memTemplParams" colspan="2"><a id="ga870404c7f63a89dc577823f1e1a5ac43" name="ga870404c7f63a89dc577823f1e1a5ac43"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga870404c7f63a89dc577823f1e1a5ac43 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_abstract_v</b> = <a class="el" href="structneforce_1_1is__abstract.html">is_abstract</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga870404c7f63a89dc577823f1e1a5ac43 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_abstract_v</b></td></tr>
 <tr class="memdesc:ga870404c7f63a89dc577823f1e1a5ac43"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_abstract的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gaaf3924d35ed024c26d760f41f3641ba0" id="r_gaaf3924d35ed024c26d760f41f3641ba0"><td class="memTemplParams" colspan="2"><a id="gaaf3924d35ed024c26d760f41f3641ba0" name="gaaf3924d35ed024c26d760f41f3641ba0"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gaaf3924d35ed024c26d760f41f3641ba0 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_final_v</b> = <a class="el" href="structneforce_1_1is__final.html">is_final</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gaaf3924d35ed024c26d760f41f3641ba0 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_final_v</b></td></tr>
 <tr class="memdesc:gaaf3924d35ed024c26d760f41f3641ba0"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_final的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga3622192637473b9987278b6179aeb3cb" id="r_ga3622192637473b9987278b6179aeb3cb"><td class="memTemplParams" colspan="2"><a id="ga3622192637473b9987278b6179aeb3cb" name="ga3622192637473b9987278b6179aeb3cb"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga3622192637473b9987278b6179aeb3cb template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_standard_layout_v</b> = <a class="el" href="structneforce_1_1is__standard__layout.html">is_standard_layout</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga3622192637473b9987278b6179aeb3cb template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_standard_layout_v</b></td></tr>
 <tr class="memdesc:ga3622192637473b9987278b6179aeb3cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_standard_layout的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga482a139245545f93182f7af9d9511638" id="r_ga482a139245545f93182f7af9d9511638"><td class="memTemplParams" colspan="2"><a id="ga482a139245545f93182f7af9d9511638" name="ga482a139245545f93182f7af9d9511638"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga482a139245545f93182f7af9d9511638 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_pod_v</b> = <a class="el" href="structneforce_1_1is__pod.html">is_pod</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga482a139245545f93182f7af9d9511638 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_pod_v</b></td></tr>
 <tr class="memdesc:ga482a139245545f93182f7af9d9511638"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_pod的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gaa11ee500d70c042bf17a8fc0ac6ba37c" id="r_gaa11ee500d70c042bf17a8fc0ac6ba37c"><td class="memTemplParams" colspan="2"><a id="gaa11ee500d70c042bf17a8fc0ac6ba37c" name="gaa11ee500d70c042bf17a8fc0ac6ba37c"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gaa11ee500d70c042bf17a8fc0ac6ba37c template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::has_unique_object_representations_v</b> = <a class="el" href="structneforce_1_1has__unique__object__representations.html">has_unique_object_representations</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gaa11ee500d70c042bf17a8fc0ac6ba37c template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::has_unique_object_representations_v</b></td></tr>
 <tr class="memdesc:gaa11ee500d70c042bf17a8fc0ac6ba37c"><td class="mdescLeft">&#160;</td><td class="mdescRight">has_unique_object_representations的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga73e4767581c3c37e7bc58fb2c51a59ea" id="r_ga73e4767581c3c37e7bc58fb2c51a59ea"><td class="memTemplParams" colspan="2"><a id="ga73e4767581c3c37e7bc58fb2c51a59ea" name="ga73e4767581c3c37e7bc58fb2c51a59ea"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga73e4767581c3c37e7bc58fb2c51a59ea template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_aggregate_v</b> = <a class="el" href="structneforce_1_1is__aggregate.html">is_aggregate</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga73e4767581c3c37e7bc58fb2c51a59ea template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_aggregate_v</b></td></tr>
 <tr class="memdesc:ga73e4767581c3c37e7bc58fb2c51a59ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_aggregate的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga083057fc920223ef2f21149a6d98384a" id="r_ga083057fc920223ef2f21149a6d98384a"><td class="memTemplParams" colspan="2"><a id="ga083057fc920223ef2f21149a6d98384a" name="ga083057fc920223ef2f21149a6d98384a"></a>
 template&lt;typename T1, typename T2&gt; </td></tr>
-<tr class="memitem:ga083057fc920223ef2f21149a6d98384a template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_layout_compatible_v</b> = <a class="el" href="structneforce_1_1is__layout__compatible.html">is_layout_compatible</a>&lt;T1, T2&gt;::value</td></tr>
+<tr class="memitem:ga083057fc920223ef2f21149a6d98384a template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_layout_compatible_v</b></td></tr>
 <tr class="memdesc:ga083057fc920223ef2f21149a6d98384a"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_layout_compatible的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gacda3a6bab66635ad7a7292c051d05d19" id="r_gacda3a6bab66635ad7a7292c051d05d19"><td class="memTemplParams" colspan="2"><a id="gacda3a6bab66635ad7a7292c051d05d19" name="gacda3a6bab66635ad7a7292c051d05d19"></a>
 template&lt;typename Base, typename Derived&gt; </td></tr>
@@ -332,7 +353,7 @@ template&lt;typename Base, typename Derived&gt; </td></tr>
 <tr class="memdesc:gacda3a6bab66635ad7a7292c051d05d19"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_pointer_interconvertible_base_of的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gaf587c525b5f808c49df5c82b74e7400c" id="r_gaf587c525b5f808c49df5c82b74e7400c"><td class="memTemplParams" colspan="2"><a id="gaf587c525b5f808c49df5c82b74e7400c" name="gaf587c525b5f808c49df5c82b74e7400c"></a>
 template&lt;typename Base, typename Derived&gt; </td></tr>
-<tr class="memitem:gaf587c525b5f808c49df5c82b74e7400c template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_base_of_v</b> = <a class="el" href="structneforce_1_1is__base__of.html">is_base_of</a>&lt;Base, Derived&gt;::value</td></tr>
+<tr class="memitem:gaf587c525b5f808c49df5c82b74e7400c template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_base_of_v</b></td></tr>
 <tr class="memdesc:gaf587c525b5f808c49df5c82b74e7400c"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_base_of的便捷变量模板 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -458,7 +479,7 @@ template&lt;typename T, typename Mem&gt; </div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

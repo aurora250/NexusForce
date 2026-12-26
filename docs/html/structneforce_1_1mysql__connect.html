@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::mysql_connect类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1mysql__connect.html','','structneforce_1_1mysql__connect-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1mysql__connect.html','','structneforce_1_1mysql__connect-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -118,8 +139,8 @@ void&#160;</td><td class="memItemRight"><b>close</b> () noexcept override</td></
 <tr class="memdesc:a5469c3e322cf539246fc23550f31b25c"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭数据库连接 <br /></td></tr>
 <tr class="memitem:a385aa8e9ee9d63b23481bed6199185c6" id="r_a385aa8e9ee9d63b23481bed6199185c6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a385aa8e9ee9d63b23481bed6199185c6">set_character_set</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;encoding) noexcept override</td></tr>
 <tr class="memdesc:a385aa8e9ee9d63b23481bed6199185c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置字符集  <br /></td></tr>
-<tr class="memitem:a6c6bfb9c1154c2bfc6bad901f7204413" id="r_a6c6bfb9c1154c2bfc6bad901f7204413"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6c6bfb9c1154c2bfc6bad901f7204413">set_options</a> (::mysql_option option, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;str) const noexcept</td></tr>
-<tr class="memdesc:a6c6bfb9c1154c2bfc6bad901f7204413"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置MySQL连接选项  <br /></td></tr>
+<tr class="memitem:aa7aa202329b581f0db2d817fea6230e1" id="r_aa7aa202329b581f0db2d817fea6230e1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa7aa202329b581f0db2d817fea6230e1">set_options</a> (<a class="el" href="group___my_s_q_l.html#ga5c7da97a75c7f8df5cede448d81f3d67">mysql_option</a> option, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;str) const noexcept</td></tr>
+<tr class="memdesc:aa7aa202329b581f0db2d817fea6230e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置MySQL连接选项  <br /></td></tr>
 <tr class="memitem:a8c13a9e0325c639888595254d5b996fe" id="r_a8c13a9e0325c639888595254d5b996fe"><td class="memItemLeft"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8c13a9e0325c639888595254d5b996fe">get_character_set</a> () const noexcept override</td></tr>
 <tr class="memdesc:a8c13a9e0325c639888595254d5b996fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前字符集  <br /></td></tr>
 <tr class="memitem:aee6a2c06463f08ce2f503fec73f73b72" id="r_aee6a2c06463f08ce2f503fec73f73b72"><td class="memItemLeft"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#aee6a2c06463f08ce2f503fec73f73b72">get_error</a> () const noexcept override</td></tr>
@@ -136,24 +157,24 @@ void&#160;</td><td class="memItemRight"><b>close</b> () noexcept override</td></
 <tr class="memdesc:a205f1d56a356ca80208c3a8fecb1ef88"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查连接是否已建立  <br /></td></tr>
 <tr class="memitem:ac7ed41f46c01046b773387d56f6abd58" id="r_ac7ed41f46c01046b773387d56f6abd58"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac7ed41f46c01046b773387d56f6abd58">is_valid</a> () const noexcept override</td></tr>
 <tr class="memdesc:ac7ed41f46c01046b773387d56f6abd58"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查连接是否有效  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1idb__connect"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1idb__connect')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1idb__connect.html">neforce::idb_connect</a></td></tr>
-<tr class="memitem:a31a6f186564ed8fba7ce897b657cc50b inherit pub_methods_structneforce_1_1idb__connect" id="r_a31a6f186564ed8fba7ce897b657cc50b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1idb__connect.html#a31a6f186564ed8fba7ce897b657cc50b">refresh_alive</a> () noexcept</td></tr>
-<tr class="memdesc:a31a6f186564ed8fba7ce897b657cc50b inherit pub_methods_structneforce_1_1idb__connect"><td class="mdescLeft">&#160;</td><td class="mdescRight">刷新连接存活时间  <br /></td></tr>
-<tr class="memitem:ab19c064add26edacd224ec8f106561c5 inherit pub_methods_structneforce_1_1idb__connect" id="r_ab19c064add26edacd224ec8f106561c5"><td class="memItemLeft"><a class="el" href="structneforce_1_1idb__connect.html#a19ba4dec4fe5a36a450aa969c526c06b">clock_type</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1idb__connect.html#ab19c064add26edacd224ec8f106561c5">get_alive</a> () const noexcept</td></tr>
-<tr class="memdesc:ab19c064add26edacd224ec8f106561c5 inherit pub_methods_structneforce_1_1idb__connect"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取连接空闲时间  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1idb__connect"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1idb__connect.html">neforce::idb_connect</a></td></tr>
+<tr class="memitem:a31a6f186564ed8fba7ce897b657cc50b pub_methods_structneforce_1_1idb__connect" id="r_a31a6f186564ed8fba7ce897b657cc50b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1idb__connect.html#a31a6f186564ed8fba7ce897b657cc50b">refresh_alive</a> () noexcept</td></tr>
+<tr class="memdesc:a31a6f186564ed8fba7ce897b657cc50b pub_methods_structneforce_1_1idb__connect"><td class="mdescLeft">&#160;</td><td class="mdescRight">刷新连接存活时间  <br /></td></tr>
+<tr class="memitem:ab19c064add26edacd224ec8f106561c5 pub_methods_structneforce_1_1idb__connect" id="r_ab19c064add26edacd224ec8f106561c5"><td class="memItemLeft"><a class="el" href="structneforce_1_1idb__connect.html#a19ba4dec4fe5a36a450aa969c526c06b">clock_type</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1idb__connect.html#ab19c064add26edacd224ec8f106561c5">get_alive</a> () const noexcept</td></tr>
+<tr class="memdesc:ab19c064add26edacd224ec8f106561c5 pub_methods_structneforce_1_1idb__connect"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取连接空闲时间  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected 属性</h2></td></tr>
-<tr class="memitem:a8c63946838dd5fc13ecae93273145432" id="r_a8c63946838dd5fc13ecae93273145432"><td class="memItemLeft"><a id="a8c63946838dd5fc13ecae93273145432" name="a8c63946838dd5fc13ecae93273145432"></a>
-::MYSQL *&#160;</td><td class="memItemRight"><b>link_</b> = nullptr</td></tr>
-<tr class="memdesc:a8c63946838dd5fc13ecae93273145432"><td class="mdescLeft">&#160;</td><td class="mdescRight">MySQL连接句柄 <br /></td></tr>
+<tr class="memitem:abb9193f6327ad541d35ba20a8d52837f" id="r_abb9193f6327ad541d35ba20a8d52837f"><td class="memItemLeft"><a id="abb9193f6327ad541d35ba20a8d52837f" name="abb9193f6327ad541d35ba20a8d52837f"></a>
+void *&#160;</td><td class="memItemRight"><b>link_</b></td></tr>
+<tr class="memdesc:abb9193f6327ad541d35ba20a8d52837f"><td class="mdescLeft">&#160;</td><td class="mdescRight">MySQL连接句柄 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 额外继承的成员函数</h2></td></tr>
-<tr class="inherit_header pub_types_structneforce_1_1idb__connect"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_types_structneforce_1_1idb__connect')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 类型 继承自 <a class="el" href="structneforce_1_1idb__connect.html">neforce::idb_connect</a></td></tr>
-<tr class="memitem:a19ba4dec4fe5a36a450aa969c526c06b inherit pub_types_structneforce_1_1idb__connect" id="r_a19ba4dec4fe5a36a450aa969c526c06b"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td></tr>
-<tr class="memdesc:a19ba4dec4fe5a36a450aa969c526c06b inherit pub_types_structneforce_1_1idb__connect"><td class="mdescLeft">&#160;</td><td class="mdescRight">存活时间计时器类型 <br /></td></tr>
+<tr class="inherit_header pub_types_structneforce_1_1idb__connect"><td colspan="2">Public 类型 继承自 <a class="el" href="structneforce_1_1idb__connect.html">neforce::idb_connect</a></td></tr>
+<tr class="memitem:a19ba4dec4fe5a36a450aa969c526c06b pub_types_structneforce_1_1idb__connect" id="r_a19ba4dec4fe5a36a450aa969c526c06b"><td class="memItemLeft">
+using&#160;</td><td class="memItemRight"><b>clock_type</b></td></tr>
+<tr class="memdesc:a19ba4dec4fe5a36a450aa969c526c06b pub_types_structneforce_1_1idb__connect"><td class="mdescLeft">&#160;</td><td class="mdescRight">存活时间计时器类型 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>MySQL数据库连接类 </p>
@@ -173,9 +194,6 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">neforce::mysql_connect::mysql_connect </td>
@@ -184,19 +202,10 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>构造函数 </p>
 <p>初始化MySQL连接句柄。 </p>
-
-<p class="definition">在文件 <a class="el" href="mysql__connect_8hpp_source.html">mysql_connect.hpp</a> 第 <a class="el" href="mysql__connect_8hpp_source.html#l00056">56</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="mysql__connect_8hpp_source.html#l00043">link_</a>.</p>
 
 </div>
 </div>
@@ -228,7 +237,7 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
 
 <p class="definition">在文件 <a class="el" href="mysql__connect_8hpp_source.html">mysql_connect.hpp</a> 第 <a class="el" href="mysql__connect_8hpp_source.html#l00063">63</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="structneforce_1_1idb__connect.html#af6d6225fcd7850973d08c130e9cb616e">neforce::idb_connect::close()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a5469c3e322cf539246fc23550f31b25c">close()</a>.</p>
 
 </div>
 </div>
@@ -426,7 +435,7 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -435,10 +444,6 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
 <dl class="section return"><dt>返回</dt><dd>有效返回true </dd></dl>
 
 <p>实现了 <a class="el" href="structneforce_1_1idb__connect.html#a63ec7b3d6fed87b7f2d870688a299264">neforce::idb_connect</a>.</p>
-
-<p class="definition">在文件 <a class="el" href="mysql__connect_8hpp_source.html">mysql_connect.hpp</a> 第 <a class="el" href="mysql__connect_8hpp_source.html#l00153">153</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="mysql__connect_8hpp_source.html#l00043">link_</a>.</p>
 
 </div>
 </div>
@@ -475,7 +480,7 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
 <dl class="section return"><dt>返回</dt><dd>预处理语句对象 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1database__stmt__exception.html" title="数据库处理语句操作异常">database_stmt_exception</a></td><td>创建失败时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structdatabase__stmt__exception.html" title="数据库处理语句操作异常">database_stmt_exception</a></td><td>创建失败时抛出 </td></tr>
   </table>
   </dd>
 </dl>
@@ -605,8 +610,8 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
 
 </div>
 </div>
-<a id="a6c6bfb9c1154c2bfc6bad901f7204413" name="a6c6bfb9c1154c2bfc6bad901f7204413"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6c6bfb9c1154c2bfc6bad901f7204413">&#9670;&#160;</a></span>set_options()</h2>
+<a id="aa7aa202329b581f0db2d817fea6230e1" name="aa7aa202329b581f0db2d817fea6230e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7aa202329b581f0db2d817fea6230e1">&#9670;&#160;</a></span>set_options()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -617,7 +622,7 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
         <tr>
           <td class="memname">bool neforce::mysql_connect::set_options </td>
           <td>(</td>
-          <td class="paramtype">::mysql_option</td>          <td class="paramname"><span class="paramname"><em>option</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___my_s_q_l.html#ga5c7da97a75c7f8df5cede448d81f3d67">mysql_option</a></td>          <td class="paramname"><span class="paramname"><em>option</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -642,9 +647,9 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>设置成功返回true </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="#a6c6bfb9c1154c2bfc6bad901f7204413">set_options()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#aa7aa202329b581f0db2d817fea6230e1">set_options()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#a6c6bfb9c1154c2bfc6bad901f7204413">set_options()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#aa7aa202329b581f0db2d817fea6230e1">set_options()</a>.</p>
 
 </div>
 </div>
@@ -705,7 +710,7 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="structneforce_1_1mysql__connect.html">mysql_connect</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,18 +1,18 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1mac__address" kind="class" language="C++" prot="public">
     <compoundname>neforce::mac_address</compoundname>
     <basecompoundref refid="structneforce_1_1istringify" prot="public" virt="non-virtual">neforce::istringify&lt; mac_address &gt;</basecompoundref>
     <includes refid="mac__address_8hpp" local="no">mac_address.hpp</includes>
     <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="classneforce_1_1mac__address_1aafb31d4331dd5294762a2da503d8e167" prot="public" static="no">
-        <type><ref refid="classneforce_1_1array" kindref="compound">array</ref>&lt; <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref>, <ref refid="classneforce_1_1mac__address_1a4b08f8d1bc5e94d8c8e901ebc855dfc6" kindref="member">MAC_LEN</ref> &gt;</type>
-        <definition>using neforce::mac_address::bytes_type = array&lt;byte_t, MAC_LEN&gt;</definition>
+      <memberdef kind="typedef" id="classneforce_1_1mac__address_1aa7ddb2f41b08884ac2a9e7d4462a2b98" prot="public" static="no">
+        <type><ref refid="classneforce_1_1array" kindref="compound">array</ref>&lt; <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref>, <ref refid="classneforce_1_1mac__address_1adbce802438385087e93c00a49e876e5b" kindref="member">mac_len</ref> &gt;</type>
+        <definition>using neforce::mac_address::bytes_type = array&lt;byte_t, mac_len&gt;</definition>
         <argsstring></argsstring>
         <name>bytes_type</name>
         <qualifiedname>neforce::mac_address::bytes_type</qualifiedname>
         <briefdescription>
-<para>MAC地址字节数组类型 </para>
+<para>MAC 地址字节数组类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -22,34 +22,32 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
-      <memberdef kind="variable" id="classneforce_1_1mac__address_1a4b08f8d1bc5e94d8c8e901ebc855dfc6" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::mac_address::MAC_LEN</definition>
+      <memberdef kind="variable" id="classneforce_1_1mac__address_1adbce802438385087e93c00a49e876e5b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::mac_address::mac_len</definition>
         <argsstring></argsstring>
-        <name>MAC_LEN</name>
-        <qualifiedname>neforce::mac_address::MAC_LEN</qualifiedname>
-        <initializer>= 6</initializer>
+        <name>mac_len</name>
+        <qualifiedname>neforce::mac_address::mac_len</qualifiedname>
         <briefdescription>
-<para>MAC地址字节长度 </para>
+<para>MAC 地址字节长度 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="86" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" bodystart="86" bodyend="-1"/>
-        <referencedby refid="classneforce_1_1mac__address_1a160d586a1a6d59983b0460524366fd21" compoundref="mac__address_8hpp" startline="104" endline="104">mac_address</referencedby>
+        <referencedby refid="classneforce_1_1mac__address_1a160d586a1a6d59983b0460524366fd21" compoundref="mac__address_8hpp" startline="102" endline="102">mac_address</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classneforce_1_1mac__address_1a4459e2b9b5846da5ad6b6a283387a481" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1mac__address_1aafb31d4331dd5294762a2da503d8e167" kindref="member">bytes_type</ref></type>
+        <type><ref refid="classneforce_1_1mac__address_1aa7ddb2f41b08884ac2a9e7d4462a2b98" kindref="member">bytes_type</ref></type>
         <definition>bytes_type neforce::mac_address::bytes_</definition>
         <argsstring></argsstring>
         <name>bytes_</name>
         <qualifiedname>neforce::mac_address::bytes_</qualifiedname>
-        <initializer>{}</initializer>
         <briefdescription>
-<para>存储的MAC地址字节 </para>
+<para>存储的 MAC 地址字节 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -69,14 +67,13 @@
 <para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
-<para>创建全零的MAC地址。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="98" column="5"/>
-        <referencedby refid="classneforce_1_1mac__address_1a160d586a1a6d59983b0460524366fd21" compoundref="mac__address_8hpp" startline="104" endline="104">mac_address</referencedby>
-        <referencedby refid="classneforce_1_1mac__address_1ac3028cc2005b649575c075c9ab813976" compoundref="mac__address_8hpp" startline="155" endline="155">operator!=</referencedby>
-        <referencedby refid="classneforce_1_1mac__address_1a49f6bdbb1746faef10c44d51aed348a4" compoundref="mac__address_8hpp" startline="148" endline="148">operator==</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="96" column="5"/>
+        <referencedby refid="classneforce_1_1mac__address_1a160d586a1a6d59983b0460524366fd21" compoundref="mac__address_8hpp" startline="102" endline="102">mac_address</referencedby>
+        <referencedby refid="classneforce_1_1mac__address_1ac3028cc2005b649575c075c9ab813976" compoundref="mac__address_8hpp" startline="146" endline="146">operator!=</referencedby>
+        <referencedby refid="classneforce_1_1mac__address_1a49f6bdbb1746faef10c44d51aed348a4" compoundref="mac__address_8hpp" startline="139" endline="139">operator==</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1mac__address_1a160d586a1a6d59983b0460524366fd21" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -97,7 +94,7 @@
 <parametername>bytes</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>指向6字节数据的指针 </para>
+<para>指向 6 字节数据的指针 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -105,11 +102,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="104" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" bodystart="104" bodyend="104"/>
-        <references refid="classneforce_1_1mac__address_1a85f9e8dee1e189a1e4cf22e455702dc5" compoundref="mac__address_8hpp" startline="161" endline="161">bytes</references>
-        <references refid="group___shift_algorithms_1ga4b2c906611d9c77fbe7db696b043d1b9" compoundref="shift_8hpp" startline="90" endline="98">neforce::copy</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="102" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" bodystart="102" bodyend="102"/>
+        <references refid="classneforce_1_1mac__address_1a85f9e8dee1e189a1e4cf22e455702dc5" compoundref="mac__address_8hpp" startline="152" endline="152">bytes</references>
+        <references refid="group___shift_algorithms_1ga4b2c906611d9c77fbe7db696b043d1b9" compoundref="shift_8hpp" startline="110" endline="118">neforce::copy</references>
         <references refid="classneforce_1_1mac__address_1ac18b242fb828b25c42b3120f7bc2a876">mac_address</references>
-        <references refid="classneforce_1_1mac__address_1a4b08f8d1bc5e94d8c8e901ebc855dfc6" compoundref="mac__address_8hpp" startline="86">MAC_LEN</references>
+        <references refid="classneforce_1_1mac__address_1adbce802438385087e93c00a49e876e5b" compoundref="mac__address_8hpp" startline="86">mac_len</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1mac__address_1a711d371322c45fbe9c90720a4864f6b9" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -118,7 +115,7 @@
         <name>mac_address</name>
         <qualifiedname>neforce::mac_address::mac_address</qualifiedname>
         <param>
-          <type>const <ref refid="classneforce_1_1mac__address_1aafb31d4331dd5294762a2da503d8e167" kindref="member">bytes_type</ref> &amp;</type>
+          <type>const <ref refid="classneforce_1_1mac__address_1aa7ddb2f41b08884ac2a9e7d4462a2b98" kindref="member">bytes_type</ref> &amp;</type>
           <declname>bytes</declname>
         </param>
         <briefdescription>
@@ -130,7 +127,7 @@
 <parametername>bytes</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>MAC地址字节数组 </para>
+<para>MAC 地址字节数组 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -138,8 +135,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="110" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" bodystart="110" bodyend="111"/>
-        <references refid="classneforce_1_1mac__address_1a85f9e8dee1e189a1e4cf22e455702dc5" compoundref="mac__address_8hpp" startline="161" endline="161">bytes</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="108" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" bodystart="108" bodyend="109"/>
+        <references refid="classneforce_1_1mac__address_1a85f9e8dee1e189a1e4cf22e455702dc5" compoundref="mac__address_8hpp" startline="152" endline="152">bytes</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1mac__address_1a00d06f3240eeff2cd1a2b35ab12f30c3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -151,13 +148,13 @@
 <para>转换为字符串表示 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>格式化的MAC地址字符串 </para>
+<para><simplesect kind="return"><para>格式化的 MAC 地址字符串 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="141" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="132" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1mac__address_1a49f6bdbb1746faef10c44d51aed348a4" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -178,17 +175,17 @@
 <parametername>other</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>另一个MAC地址 </para>
+<para>另一个 MAC 地址 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>地址相同返回true </para>
+<simplesect kind="return"><para>地址相同返回 true </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="148" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" bodystart="148" bodyend="148"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="139" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" bodystart="139" bodyend="139"/>
         <references refid="classneforce_1_1mac__address_1ac18b242fb828b25c42b3120f7bc2a876">mac_address</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1mac__address_1ac3028cc2005b649575c075c9ab813976" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
@@ -210,38 +207,38 @@
 <parametername>other</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>另一个MAC地址 </para>
+<para>另一个 MAC 地址 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>地址不同返回true </para>
+<simplesect kind="return"><para>地址不同返回 true </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="155" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" bodystart="155" bodyend="155"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="146" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" bodystart="146" bodyend="146"/>
         <references refid="classneforce_1_1mac__address_1ac18b242fb828b25c42b3120f7bc2a876">mac_address</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1mac__address_1a85f9e8dee1e189a1e4cf22e455702dc5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>const <ref refid="classneforce_1_1mac__address_1aafb31d4331dd5294762a2da503d8e167" kindref="member">bytes_type</ref> &amp;</type>
+        <type>const <ref refid="classneforce_1_1mac__address_1aa7ddb2f41b08884ac2a9e7d4462a2b98" kindref="member">bytes_type</ref> &amp;</type>
         <definition>const bytes_type &amp; neforce::mac_address::bytes</definition>
         <argsstring>() const noexcept</argsstring>
         <name>bytes</name>
         <qualifiedname>neforce::mac_address::bytes</qualifiedname>
         <briefdescription>
-<para>获取MAC地址字节数组 </para>
+<para>获取 MAC 地址字节数组 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>6字节数组的常量引用 </para>
+<para><simplesect kind="return"><para>6 字节数组的常量引用 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="161" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" bodystart="161" bodyend="161"/>
-        <referencedby refid="classneforce_1_1mac__address_1a160d586a1a6d59983b0460524366fd21" compoundref="mac__address_8hpp" startline="104" endline="104">mac_address</referencedby>
-        <referencedby refid="classneforce_1_1mac__address_1a711d371322c45fbe9c90720a4864f6b9" compoundref="mac__address_8hpp" startline="110" endline="111">mac_address</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="152" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" bodystart="152" bodyend="152"/>
+        <referencedby refid="classneforce_1_1mac__address_1a160d586a1a6d59983b0460524366fd21" compoundref="mac__address_8hpp" startline="102" endline="102">mac_address</referencedby>
+        <referencedby refid="classneforce_1_1mac__address_1a711d371322c45fbe9c90720a4864f6b9" compoundref="mac__address_8hpp" startline="108" endline="109">mac_address</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -256,7 +253,7 @@
           <declname>str</declname>
         </param>
         <briefdescription>
-<para>从字符串解析MAC地址 </para>
+<para>从字符串解析 MAC 地址 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -264,21 +261,17 @@
 <parametername>str</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>MAC地址字符串 </para>
+<para>MAC 地址字符串 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>解析成功返回MAC地址对象，失败返回none</para>
+<simplesect kind="return"><para>解析成功返回 MAC 地址对象 </para>
 </simplesect>
-支持的格式：<itemizedlist>
-<listitem><para>&quot;00:11:22:33:44:55&quot;（冒号分隔）</para>
-</listitem><listitem><para>&quot;00-11-22-33-44-55&quot;（连字符分隔） </para>
-</listitem></itemizedlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="122" column="21"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="116" column="21"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1mac__address_1ae1ae16b3b107a0cc01d7635a58fec908" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1mac__address_1ac18b242fb828b25c42b3120f7bc2a876" kindref="member">mac_address</ref> &gt;</type>
@@ -296,7 +289,7 @@
           <defval>nullptr</defval>
         </param>
         <briefdescription>
-<para>从IP地址获取MAC地址 </para>
+<para>从 IP 地址获取 MAC 地址 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -304,7 +297,7 @@
 <parametername>ip</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>IP地址对象 </para>
+<para>IP 地址对象 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -312,22 +305,21 @@
 <parametername>iface</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>网络接口名称（Linux可选） </para>
+<para>网络接口名称（Linux） </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>成功返回MAC地址，失败返回none</para>
+<simplesect kind="return"><para>成功返回 MAC 地址 </para>
 </simplesect>
-通过ARP查询指定IP对应的MAC地址。</para>
-<para><simplesect kind="note"><para>仅在本地网络中有效，需要目标主机在线且可达。 </para>
+<simplesect kind="note"><para>仅在本地网络中有效，需要目标主机在线且可达 </para>
 </simplesect>
-<simplesect kind="note"><para>此操作可能需要适当的系统权限。 </para>
+<simplesect kind="note"><para>此操作可能需要适当的系统权限 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="135" column="21"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="126" column="21"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -335,7 +327,7 @@
     </briefdescription>
     <detaileddescription>
 <para>支持MAC地址的解析、格式化和通过ARP协议从IP地址获取MAC地址。</para>
-<sect1 id="group___s_m_t_p_1standards">
+<sect1 id="group___a_e_s128_1standards">
 <title>遵循的国际标准</title><para>本实现严格遵循以下网络寻址与协议相关标准规范：</para>
 <para><bold>MAC 地址标准（IEEE 802 系列）：</bold><itemizedlist>
 <listitem><para>**IEEE 802-2014**：IEEE 局域网和城域网标准 — 概览与架构 <ulink url="https://standards.ieee.org/ieee/802/3714/">https://standards.ieee.org/ieee/802/3714/</ulink></para>
@@ -466,15 +458,15 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="84" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" bodystart="84" bodyend="162"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" line="84" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mac_address.hpp" bodystart="84" bodyend="153"/>
     <listofallmembers>
       <member refid="classneforce_1_1mac__address_1a85f9e8dee1e189a1e4cf22e455702dc5" prot="public" virt="non-virtual"><scope>neforce::mac_address</scope><name>bytes</name></member>
       <member refid="classneforce_1_1mac__address_1a4459e2b9b5846da5ad6b6a283387a481" prot="private" virt="non-virtual"><scope>neforce::mac_address</scope><name>bytes_</name></member>
-      <member refid="classneforce_1_1mac__address_1aafb31d4331dd5294762a2da503d8e167" prot="public" virt="non-virtual"><scope>neforce::mac_address</scope><name>bytes_type</name></member>
+      <member refid="classneforce_1_1mac__address_1aa7ddb2f41b08884ac2a9e7d4462a2b98" prot="public" virt="non-virtual"><scope>neforce::mac_address</scope><name>bytes_type</name></member>
       <member refid="classneforce_1_1mac__address_1ac18b242fb828b25c42b3120f7bc2a876" prot="public" virt="non-virtual"><scope>neforce::mac_address</scope><name>mac_address</name></member>
       <member refid="classneforce_1_1mac__address_1a160d586a1a6d59983b0460524366fd21" prot="public" virt="non-virtual"><scope>neforce::mac_address</scope><name>mac_address</name></member>
       <member refid="classneforce_1_1mac__address_1a711d371322c45fbe9c90720a4864f6b9" prot="public" virt="non-virtual"><scope>neforce::mac_address</scope><name>mac_address</name></member>
-      <member refid="classneforce_1_1mac__address_1a4b08f8d1bc5e94d8c8e901ebc855dfc6" prot="public" virt="non-virtual"><scope>neforce::mac_address</scope><name>MAC_LEN</name></member>
+      <member refid="classneforce_1_1mac__address_1adbce802438385087e93c00a49e876e5b" prot="public" virt="non-virtual"><scope>neforce::mac_address</scope><name>mac_len</name></member>
       <member refid="classneforce_1_1mac__address_1ac3028cc2005b649575c075c9ab813976" prot="public" virt="non-virtual"><scope>neforce::mac_address</scope><name>operator!=</name></member>
       <member refid="classneforce_1_1mac__address_1a49f6bdbb1746faef10c44d51aed348a4" prot="public" virt="non-virtual"><scope>neforce::mac_address</scope><name>operator==</name></member>
       <member refid="classneforce_1_1mac__address_1ab054ed64ca71523865a305490f474214" prot="public" virt="non-virtual"><scope>neforce::mac_address</scope><name>parse</name></member>

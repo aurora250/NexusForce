@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::unique_ptr&lt; T, Deleter &gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1unique__ptr.html','','classneforce_1_1unique__ptr-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1unique__ptr.html','','classneforce_1_1unique__ptr-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,13 +122,13 @@ $(function(){initNavTree('classneforce_1_1unique__ptr.html','','classneforce_1_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:a15c9dc5ffa2f71f234166804082da03b" id="r_a15c9dc5ffa2f71f234166804082da03b"><td class="memItemLeft"><a id="a15c9dc5ffa2f71f234166804082da03b" name="a15c9dc5ffa2f71f234166804082da03b"></a>
-using&#160;</td><td class="memItemRight"><b>pointer</b> = typename inner::__unique_ptr_impl&lt;T, Deleter&gt;::pointer</td></tr>
+using&#160;</td><td class="memItemRight"><b>pointer</b></td></tr>
 <tr class="memdesc:a15c9dc5ffa2f71f234166804082da03b"><td class="mdescLeft">&#160;</td><td class="mdescRight">指针类型 <br /></td></tr>
 <tr class="memitem:ad491e5b8d9ca342d2d53d5ae8fc34c6b" id="r_ad491e5b8d9ca342d2d53d5ae8fc34c6b"><td class="memItemLeft"><a id="ad491e5b8d9ca342d2d53d5ae8fc34c6b" name="ad491e5b8d9ca342d2d53d5ae8fc34c6b"></a>
-using&#160;</td><td class="memItemRight"><b>element_type</b> = T</td></tr>
+using&#160;</td><td class="memItemRight"><b>element_type</b></td></tr>
 <tr class="memdesc:ad491e5b8d9ca342d2d53d5ae8fc34c6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">元素类型 <br /></td></tr>
 <tr class="memitem:a139a433cfbe9730952f26bda78eaf1ae" id="r_a139a433cfbe9730952f26bda78eaf1ae"><td class="memItemLeft"><a id="a139a433cfbe9730952f26bda78eaf1ae" name="a139a433cfbe9730952f26bda78eaf1ae"></a>
-using&#160;</td><td class="memItemRight"><b>deleter_type</b> = Deleter</td></tr>
+using&#160;</td><td class="memItemRight"><b>deleter_type</b></td></tr>
 <tr class="memdesc:a139a433cfbe9730952f26bda78eaf1ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除器类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -159,9 +180,8 @@ constexpr const <a class="el" href="#a139a433cfbe9730952f26bda78eaf1ae">deleter_
 <tr class="memdesc:ad26763347e5da22c280ff83ab4d5ab93"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取删除器常量引用 <br /></td></tr>
 <tr class="memitem:ab1e6202f4734c07d7cae64bf862160d8" id="r_ab1e6202f4734c07d7cae64bf862160d8"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#ab1e6202f4734c07d7cae64bf862160d8">operator bool</a> () const noexcept</td></tr>
 <tr class="memdesc:ab1e6202f4734c07d7cae64bf862160d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">bool转换运算符  <br /></td></tr>
-<tr class="memitem:ad6923036e4ee2baab7ea6217ff45da3e" id="r_ad6923036e4ee2baab7ea6217ff45da3e"><td class="memItemLeft"><a id="ad6923036e4ee2baab7ea6217ff45da3e" name="ad6923036e4ee2baab7ea6217ff45da3e"></a>
-constexpr <a class="el" href="#a15c9dc5ffa2f71f234166804082da03b">pointer</a>&#160;</td><td class="memItemRight"><b>release</b> () noexcept</td></tr>
-<tr class="memdesc:ad6923036e4ee2baab7ea6217ff45da3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放所有权 <br /></td></tr>
+<tr class="memitem:ad46771c24c51f0da61274122e69009cb" id="r_ad46771c24c51f0da61274122e69009cb"><td class="memItemLeft">NEFORCE_LEAK_NODISCARD constexpr <a class="el" href="#a15c9dc5ffa2f71f234166804082da03b">pointer</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad46771c24c51f0da61274122e69009cb">release</a> () noexcept</td></tr>
+<tr class="memdesc:ad46771c24c51f0da61274122e69009cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放所有权  <br /></td></tr>
 <tr class="memitem:a056ed7d7096f7361e51c3d4e57a57d34" id="r_a056ed7d7096f7361e51c3d4e57a57d34"><td class="memItemLeft"><a id="a056ed7d7096f7361e51c3d4e57a57d34" name="a056ed7d7096f7361e51c3d4e57a57d34"></a>
 constexpr void&#160;</td><td class="memItemRight"><b>reset</b> (<a class="el" href="#a15c9dc5ffa2f71f234166804082da03b">pointer</a> ptr=<a class="el" href="#a15c9dc5ffa2f71f234166804082da03b">pointer</a>()) noexcept</td></tr>
 <tr class="memdesc:a056ed7d7096f7361e51c3d4e57a57d34"><td class="mdescLeft">&#160;</td><td class="mdescRight">重置管理的指针 <br /></td></tr>
@@ -180,13 +200,13 @@ class neforce::unique_ptr&lt; T, Deleter &gt;</div><p>独占智能指针 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>元素类型 </td></tr>
-    <tr><td class="paramname">Deleter</td><td>删除器类型，默认为default_delete&lt;T&gt;</td></tr>
+    <tr><td class="paramname"><a class="el" href="group___deleter.html" title="智能指针使用的删除器">删除器</a></td><td>删除器类型，默认为default_delete&lt;T&gt;</td></tr>
   </table>
   </dd>
 </dl>
 <p>管理动态分配对象的独占所有权，确保对象在离开作用域时被正确删除。 </p>
 
-<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00206">206</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00208">208</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="a4f455628401a32088a4cd32e3e797e9d" name="a4f455628401a32088a4cd32e3e797e9d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4f455628401a32088a4cd32e3e797e9d">&#9670;&#160;</a></span>unique_ptr() <span class="overload">[1/4]</span></h2>
@@ -223,7 +243,7 @@ template&lt;typename Del = Deleter, typename = DeleterConstraint&lt;Del&gt;&gt; 
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00229">229</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00231">231</a> 行定义.</p>
 
 </div>
 </div>
@@ -268,7 +288,7 @@ template&lt;typename Del = Deleter, typename = DeleterConstraint&lt;Del&gt;&gt; 
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00237">237</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00239">239</a> 行定义.</p>
 
 </div>
 </div>
@@ -312,7 +332,7 @@ template&lt;typename Del = Deleter, <a class="el" href="group___type_traits_util
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00246">246</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00248">248</a> 行定义.</p>
 
 </div>
 </div>
@@ -358,7 +378,7 @@ template&lt;typename U, typename E, <a class="el" href="group___type_traits_util
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00262">262</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00264">264</a> 行定义.</p>
 
 </div>
 </div>
@@ -391,7 +411,7 @@ template&lt;typename T, typename Deleter = default_deleter&lt;T&gt;&gt; </div>
 <p>bool转换运算符 </p>
 <dl class="section return"><dt>返回</dt><dd>是否管理非空对象 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00346">346</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00348">348</a> 行定义.</p>
 
 </div>
 </div>
@@ -423,7 +443,7 @@ template&lt;typename T, typename Deleter = default_deleter&lt;T&gt;&gt; </div>
 <p>解引用运算符 </p>
 <dl class="section return"><dt>返回</dt><dd>管理对象的引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00306">306</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00308">308</a> 行定义.</p>
 
 </div>
 </div>
@@ -455,7 +475,7 @@ template&lt;typename T, typename Deleter = default_deleter&lt;T&gt;&gt; </div>
 <p>成员访问运算符 </p>
 <dl class="section return"><dt>返回</dt><dd>管理对象的指针 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00315">315</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00317">317</a> 行定义.</p>
 
 </div>
 </div>
@@ -487,7 +507,7 @@ template&lt;typename T, typename Deleter = default_deleter&lt;T&gt;&gt; </div>
 <p>nullptr赋值运算符 </p>
 <dl class="section return"><dt>返回</dt><dd>当前对象引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00297">297</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00299">299</a> 行定义.</p>
 
 </div>
 </div>
@@ -534,7 +554,39 @@ template&lt;typename U, typename E, <a class="el" href="group___type_traits_util
 </dl>
 <dl class="section return"><dt>返回</dt><dd>当前对象引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00287">287</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00289">289</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad46771c24c51f0da61274122e69009cb" name="ad46771c24c51f0da61274122e69009cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad46771c24c51f0da61274122e69009cb">&#9670;&#160;</a></span>release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Deleter = default_deleter&lt;T&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">NEFORCE_LEAK_NODISCARD constexpr <a class="el" href="#a15c9dc5ffa2f71f234166804082da03b">pointer</a> <a class="el" href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a>&lt; T, Deleter &gt;::release </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>释放所有权 </p>
+<dl class="section warning"><dt>警告</dt><dd>调用方需管理指针生命周期，否则可能造成内存泄漏 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00354">354</a> 行定义.</p>
 
 </div>
 </div>
@@ -571,7 +623,7 @@ template&lt;typename T, typename Deleter = default_deleter&lt;T&gt;&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00366">366</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="unique__ptr_8hpp_source.html">unique_ptr.hpp</a> 第 <a class="el" href="unique__ptr_8hpp_source.html#l00369">369</a> 行定义.</p>
 
 </div>
 </div>
@@ -592,7 +644,7 @@ template&lt;typename T, typename Deleter = default_deleter&lt;T&gt;&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1unique__ptr.html">unique_ptr</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

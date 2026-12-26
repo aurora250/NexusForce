@@ -1,38 +1,242 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="latch_8hpp" kind="file" language="C++">
     <compoundname>latch.hpp</compoundname>
-    <includes refid="atomic__base_8hpp" local="yes">NeForce/core/async/atomic_base.hpp</includes>
+    <includes refid="atomic__base_8hpp" local="yes">NeForce/core/atomic/atomic_base.hpp</includes>
     <includes refid="numeric__traits_8hpp" local="yes">NeForce/core/numeric/numeric_traits.hpp</includes>
     <incdepgraph>
       <node id="2">
-        <label>NeForce/core/async/atomic_base.hpp</label>
+        <label>NeForce/core/atomic/atomic_base.hpp</label>
         <link refid="atomic__base_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>NeForce/core/atomic/atomic_wait.hpp</label>
+        <link refid="atomic__wait_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>NeForce/core/atomic/memory_order.hpp</label>
+        <link refid="memory__order_8hpp"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>NeForce/core/config/c++config.hpp</label>
+        <link refid="c_09_09config_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>NeForce/core/config/version.hpp</label>
+        <link refid="version_8hpp_source"/>
+      </node>
+      <node id="37">
+        <label>NeForce/core/config/windef.hpp</label>
+        <link refid="windef_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>NeForce/core/exception/debug.hpp</label>
+        <link refid="debug_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>NeForce/core/memory/bit.hpp</label>
+        <link refid="bit_8hpp"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>NeForce/core/memory/memory.hpp</label>
+        <link refid="memory_2memory_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
+        <label>NeForce/core/numeric/numeric_traits.hpp</label>
+        <link refid="numeric__traits_8hpp"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>NeForce/core/simd/arch/arm/bytes.hpp</label>
+        <link refid="arch_2arm_2bytes_8hpp_source"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>NeForce/core/simd/arch/arm/compare.hpp</label>
+        <link refid="simd_2arch_2arm_2compare_8hpp_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>NeForce/core/simd/arch/arm/memory.hpp</label>
+        <link refid="simd_2arch_2arm_2memory_8hpp_source"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>NeForce/core/simd/arch/arm/sve_memory.hpp</label>
+        <link refid="sve__memory_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>NeForce/core/simd/arch/loongarch/bytes.hpp</label>
+        <link refid="arch_2loongarch_2bytes_8hpp_source"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>NeForce/core/simd/arch/loongarch/compare.hpp</label>
+        <link refid="simd_2arch_2loongarch_2compare_8hpp_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>NeForce/core/simd/arch/loongarch/memory.hpp</label>
+        <link refid="simd_2arch_2loongarch_2memory_8hpp_source"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>NeForce/core/simd/arch/riscv/bytes.hpp</label>
+        <link refid="arch_2riscv_2bytes_8hpp_source"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>NeForce/core/simd/arch/riscv/compare.hpp</label>
+        <link refid="simd_2arch_2riscv_2compare_8hpp"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>NeForce/core/simd/arch/riscv/memory.hpp</label>
+        <link refid="simd_2arch_2riscv_2memory_8hpp_source"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>NeForce/core/simd/arch/x86/bytes.hpp</label>
+        <link refid="arch_2x86_2bytes_8hpp_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>NeForce/core/simd/arch/x86/compare.hpp</label>
+        <link refid="simd_2arch_2x86_2compare_8hpp_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>NeForce/core/simd/arch/x86/memory.hpp</label>
+        <link refid="simd_2arch_2x86_2memory_8hpp_source"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>NeForce/core/simd/bytes.hpp</label>
+        <link refid="bytes_8hpp"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>NeForce/core/simd/compare.hpp</label>
+        <link refid="simd_2compare_8hpp"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>NeForce/core/simd/memory.hpp</label>
+        <link refid="simd_2memory_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>NeForce/core/simd/scalar/bytes.hpp</label>
+        <link refid="scalar_2bytes_8hpp_source"/>
         <childnode refid="17" relation="include">
         </childnode>
+      </node>
+      <node id="26">
+        <label>NeForce/core/simd/scalar/compare.hpp</label>
+        <link refid="simd_2scalar_2compare_8hpp_source"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>NeForce/core/simd/scalar/lane.hpp</label>
+        <link refid="lane_8hpp"/>
         <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>NeForce/core/simd/scalar/memory.hpp</label>
+        <link refid="simd_2scalar_2memory_8hpp_source"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>NeForce/core/simd/types.hpp</label>
+        <link refid="simd_2types_8hpp"/>
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
       </node>
-      <node id="3">
-        <label>NeForce/core/async/atomic_wait.hpp</label>
-        <link refid="atomic__wait_8hpp"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
-        </childnode>
-      </node>
-      <node id="4">
-        <label>NeForce/core/async/futex.hpp</label>
+      <node id="35">
+        <label>NeForce/core/sync/futex.hpp</label>
         <link refid="futex_8hpp"/>
-        <childnode refid="5" relation="include">
+        <childnode refid="34" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -40,98 +244,49 @@
         <link refid="latch_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
       </node>
-      <node id="17">
-        <label>NeForce/core/async/memory_order.hpp</label>
-        <link refid="memory__order_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-      </node>
-      <node id="10">
-        <label>NeForce/core/async/this_thread.hpp</label>
+      <node id="36">
+        <label>NeForce/core/thread/this_thread.hpp</label>
         <link refid="this__thread_8hpp"/>
-        <childnode refid="5" relation="include">
+        <childnode refid="34" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="39" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
+      </node>
+      <node id="34">
+        <label>NeForce/core/typeinfo/type_traits.hpp</label>
+        <link refid="type__traits_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="7">
-        <label>NeForce/core/config/c++config.hpp</label>
-        <link refid="c_09_09config_8hpp"/>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-      </node>
-      <node id="9">
-        <label>NeForce/core/config/version.hpp</label>
-        <link refid="version_8hpp_source"/>
-      </node>
-      <node id="11">
-        <label>NeForce/core/config/windef.hpp</label>
-        <link refid="windef_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="18">
-        <label>NeForce/core/exception/debug.hpp</label>
-        <link refid="debug_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="16">
-        <label>NeForce/core/memory/memory.hpp</label>
-        <link refid="memory_2memory_8hpp"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-      </node>
-      <node id="21">
-        <label>NeForce/core/numeric/numeric_traits.hpp</label>
-        <link refid="numeric__traits_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-      </node>
-      <node id="5">
-        <label>NeForce/core/typeinfo/type_traits.hpp</label>
-        <link refid="type__traits_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-      </node>
-      <node id="6">
+      <node id="15">
         <label>NeForce/core/typeinfo/types.hpp</label>
         <link refid="typeinfo_2types_8hpp"/>
-        <childnode refid="7" relation="include">
+        <childnode refid="6" relation="include">
         </childnode>
       </node>
-      <node id="8">
+      <node id="7">
         <label>cassert</label>
       </node>
-      <node id="15">
-        <label>ctime</label>
-      </node>
       <node id="19">
-        <label>intrin.h</label>
+        <label>immintrin.h</label>
       </node>
       <node id="20">
+        <label>intrin.h</label>
+      </node>
+      <node id="41">
         <label>intrin0.inl.h</label>
       </node>
-      <node id="12">
+      <node id="38">
         <label>processthreadsapi.h</label>
       </node>
-      <node id="14">
-        <label>sched.h</label>
-      </node>
-      <node id="13">
+      <node id="39">
         <label>synchapi.h</label>
       </node>
     </incdepgraph>
@@ -144,11 +299,11 @@
 <para>此文件提供了闩锁的实现，用于线程同步。 闩锁是一种线程协调机制，允许一个或多个线程等待，直到计数器减为零。 </para>
     </detaileddescription>
     <programlisting>
-<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>NEFORCE_CORE_ASYNC_LATCH_HPP__</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_CORE_ASYNC_LATCH_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>NEFORCE_CORE_SYNC_LATCH_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_CORE_SYNC_LATCH_HPP__</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
 <codeline lineno="11"><highlight class="normal"></highlight></codeline>
-<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="atomic__base_8hpp" kindref="compound">NeForce/core/async/atomic_base.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="atomic__base_8hpp" kindref="compound">NeForce/core/atomic/atomic_base.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="numeric__traits_8hpp" kindref="compound">NeForce/core/numeric/numeric_traits.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="14"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
 <codeline lineno="15"><highlight class="normal"></highlight></codeline>
@@ -163,31 +318,31 @@
 <codeline lineno="46"><highlight class="normal"></highlight></codeline>
 <codeline lineno="53" refid="classneforce_1_1latch_1a76543147be07fd675cc3d3eca9e08454" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1latch_1a76543147be07fd675cc3d3eca9e08454" kindref="member">latch</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref><sp/>expected)<sp/>noexcept<sp/>:</highlight></codeline>
 <codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>counter_(expected)<sp/>{</highlight></codeline>
-<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___debug_and_assertions_1gaeb5cd7dd15c349020f35d669e0e7dd73" kindref="member">NEFORCE_CONSTEXPR_ASSERT</ref>(expected<sp/>&gt;=<sp/>0);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___debug_a_assertions_a_optimize_1gaeb5cd7dd15c349020f35d669e0e7dd73" kindref="member">NEFORCE_CONSTEXPR_ASSERT</ref>(expected<sp/>&gt;=<sp/>0);</highlight></codeline>
 <codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="57"><highlight class="normal"></highlight></codeline>
 <codeline lineno="58" refid="classneforce_1_1latch_1ad3961c1df6218c93c83fb7d595745c26" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1latch_1ad3961c1df6218c93c83fb7d595745c26" kindref="member">~latch</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="59" refid="classneforce_1_1latch_1afe0f29bd8d042de508c2099e5b44ac8c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1latch_1afe0f29bd8d042de508c2099e5b44ac8c" kindref="member">latch</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1latch_1a76543147be07fd675cc3d3eca9e08454" kindref="member">latch</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="60" refid="classneforce_1_1latch_1a6ed8251320fed69c8daf7794b0f8f55b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1latch_1a76543147be07fd675cc3d3eca9e08454" kindref="member">latch</ref>&amp;<sp/><ref refid="classneforce_1_1latch_1a6ed8251320fed69c8daf7794b0f8f55b" kindref="member">operator=</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1latch_1a76543147be07fd675cc3d3eca9e08454" kindref="member">latch</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;<sp/></highlight></codeline>
 <codeline lineno="61"><highlight class="normal"></highlight></codeline>
-<codeline lineno="70" refid="classneforce_1_1latch_1afd1402035622af45e87fd7377fa18615" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_ALWAYS_INLINE<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1latch_1afd1402035622af45e87fd7377fa18615" kindref="member">count_down</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref><sp/>update<sp/>=<sp/>1)<sp/>noexcept<sp/>{</highlight></codeline>
-<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>old_value<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___atomic_operations_1ga62f2fffce08ba508062c408e45c584ad" kindref="member">atomic_fetch_sub</ref>(&amp;counter_,<sp/>update,<sp/><ref refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" kindref="member">memory_order_release</ref>);</highlight></codeline>
-<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(old_value<sp/>==<sp/>update)<sp/>{</highlight></codeline>
+<codeline lineno="70" refid="classneforce_1_1latch_1afd1402035622af45e87fd7377fa18615" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" kindref="member">NEFORCE_ALWAYS_INLINE</ref><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1latch_1afd1402035622af45e87fd7377fa18615" kindref="member">count_down</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref><sp/>update<sp/>=<sp/>1)<sp/>noexcept<sp/>{</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>old_value<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___atomic_operations_1ga62f2fffce08ba508062c408e45c584ad" kindref="member">atomic_fetch_sub</ref>(&amp;counter_,<sp/><ref refid="group___s_q_l_1gga9d5bf7a57d6624484d10d6145e3e9bc1a3ac340832f29c11538fbe2d6f75e8bcc" kindref="member">update</ref>,<sp/><ref refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" kindref="member">memory_order_release</ref>);</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(old_value<sp/>==<sp/><ref refid="group___s_q_l_1gga9d5bf7a57d6624484d10d6145e3e9bc1a3ac340832f29c11538fbe2d6f75e8bcc" kindref="member">update</ref>)<sp/>{</highlight></codeline>
 <codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_NEFORCE<sp/><ref refid="group___atomic_operations_1gafe5ce51b3344134870849f820098063f" kindref="member">atomic_notify_address</ref>(&amp;counter_,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="76"><highlight class="normal"></highlight></codeline>
-<codeline lineno="83" refid="classneforce_1_1latch_1a704e8a2341429590cdb7ef266eccbcc2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/>NEFORCE_ALWAYS_INLINE<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1latch_1a704e8a2341429590cdb7ef266eccbcc2" kindref="member">try_wait</ref>()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
+<codeline lineno="83" refid="classneforce_1_1latch_1a704e8a2341429590cdb7ef266eccbcc2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" kindref="member">NEFORCE_ALWAYS_INLINE</ref><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1latch_1a704e8a2341429590cdb7ef266eccbcc2" kindref="member">try_wait</ref>()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
 <codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_NEFORCE<sp/><ref refid="group___atomic_operations_1gae9de058c5e8b4c3eeeba88b55b655abd" kindref="member">atomic_load</ref>(&amp;counter_,<sp/><ref refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" kindref="member">memory_order_acquire</ref>)<sp/>==<sp/>0;</highlight></codeline>
 <codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="86"><highlight class="normal"></highlight></codeline>
-<codeline lineno="94" refid="classneforce_1_1latch_1adc1500a9f8b663f255063ede0e956ee8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_ALWAYS_INLINE<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1latch_1adc1500a9f8b663f255063ede0e956ee8" kindref="member">wait</ref>()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
+<codeline lineno="94" refid="classneforce_1_1latch_1adc1500a9f8b663f255063ede0e956ee8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" kindref="member">NEFORCE_ALWAYS_INLINE</ref><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1latch_1adc1500a9f8b663f255063ede0e956ee8" kindref="member">wait</ref>()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
 <codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>predicate<sp/>=<sp/>[</highlight><highlight class="keyword">this</highlight><highlight class="normal">]<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>this-&gt;<ref refid="classneforce_1_1latch_1a704e8a2341429590cdb7ef266eccbcc2" kindref="member">try_wait</ref>();<sp/>};</highlight></codeline>
 <codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_NEFORCE<sp/><ref refid="group___atomic_operations_1gae06adb4c7ce500e642f4fa53f1c5411d" kindref="member">atomic_wait_address</ref>(&amp;counter_,<sp/>predicate);</highlight></codeline>
 <codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="98"><highlight class="normal"></highlight></codeline>
-<codeline lineno="108" refid="classneforce_1_1latch_1a4a38f7f9990f93dc80d2e871703949fd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_ALWAYS_INLINE<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1latch_1a4a38f7f9990f93dc80d2e871703949fd" kindref="member">arrive_and_wait</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref><sp/>update<sp/>=<sp/>1)<sp/>noexcept<sp/>{</highlight></codeline>
-<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1latch_1afd1402035622af45e87fd7377fa18615" kindref="member">count_down</ref>(update);</highlight></codeline>
+<codeline lineno="108" refid="classneforce_1_1latch_1a4a38f7f9990f93dc80d2e871703949fd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" kindref="member">NEFORCE_ALWAYS_INLINE</ref><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1latch_1a4a38f7f9990f93dc80d2e871703949fd" kindref="member">arrive_and_wait</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___futex_1ga6f85f98f5266663425a7c56be8ecda52" kindref="member">platform_wait_t</ref><sp/>update<sp/>=<sp/>1)<sp/>noexcept<sp/>{</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1latch_1afd1402035622af45e87fd7377fa18615" kindref="member">count_down</ref>(<ref refid="group___s_q_l_1gga9d5bf7a57d6624484d10d6145e3e9bc1a3ac340832f29c11538fbe2d6f75e8bcc" kindref="member">update</ref>);</highlight></codeline>
 <codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1latch_1adc1500a9f8b663f255063ede0e956ee8" kindref="member">wait</ref>();</highlight></codeline>
 <codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="112"><highlight class="normal">};</highlight></codeline>
@@ -195,8 +350,8 @@
 <codeline lineno="115"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>AsyncComponents</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="117"><highlight class="normal"></highlight></codeline>
 <codeline lineno="118"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
-<codeline lineno="119"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_ASYNC_LATCH_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_SYNC_LATCH_HPP__</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/latch.hpp"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/latch.hpp"/>
   </compounddef>
 </doxygen>

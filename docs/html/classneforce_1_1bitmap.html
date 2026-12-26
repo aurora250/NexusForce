@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::bitmap类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1bitmap.html','','classneforce_1_1bitmap-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1bitmap.html','','classneforce_1_1bitmap-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -106,40 +127,40 @@ $(function(){initNavTree('classneforce_1_1bitmap.html','','classneforce_1_1bitma
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:a2c470767d6a2194e1b2fb1d3fee574de" id="r_a2c470767d6a2194e1b2fb1d3fee574de"><td class="memItemLeft"><a id="a2c470767d6a2194e1b2fb1d3fee574de" name="a2c470767d6a2194e1b2fb1d3fee574de"></a>
-using&#160;</td><td class="memItemRight"><b>value_type</b> = bool</td></tr>
+using&#160;</td><td class="memItemRight"><b>value_type</b></td></tr>
 <tr class="memdesc:a2c470767d6a2194e1b2fb1d3fee574de"><td class="mdescLeft">&#160;</td><td class="mdescRight">值类型 <br /></td></tr>
 <tr class="memitem:a34e109c751281ce67c27159dc9bb129b" id="r_a34e109c751281ce67c27159dc9bb129b"><td class="memItemLeft"><a id="a34e109c751281ce67c27159dc9bb129b" name="a34e109c751281ce67c27159dc9bb129b"></a>
-using&#160;</td><td class="memItemRight"><b>pointer</b> = <a class="el" href="structneforce_1_1bit__reference.html">bit_reference</a>*</td></tr>
+using&#160;</td><td class="memItemRight"><b>pointer</b></td></tr>
 <tr class="memdesc:a34e109c751281ce67c27159dc9bb129b"><td class="mdescLeft">&#160;</td><td class="mdescRight">指针类型 <br /></td></tr>
 <tr class="memitem:a9afc1c91cc93ae43ce06208bb9c33fd1" id="r_a9afc1c91cc93ae43ce06208bb9c33fd1"><td class="memItemLeft"><a id="a9afc1c91cc93ae43ce06208bb9c33fd1" name="a9afc1c91cc93ae43ce06208bb9c33fd1"></a>
-using&#160;</td><td class="memItemRight"><b>reference</b> = <a class="el" href="structneforce_1_1bit__reference.html">bit_reference</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>reference</b></td></tr>
 <tr class="memdesc:a9afc1c91cc93ae43ce06208bb9c33fd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">引用类型 <br /></td></tr>
 <tr class="memitem:a9660bd435a82cd128a62e862f0536683" id="r_a9660bd435a82cd128a62e862f0536683"><td class="memItemLeft"><a id="a9660bd435a82cd128a62e862f0536683" name="a9660bd435a82cd128a62e862f0536683"></a>
-using&#160;</td><td class="memItemRight"><b>const_pointer</b> = const bool*</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_pointer</b></td></tr>
 <tr class="memdesc:a9660bd435a82cd128a62e862f0536683"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量指针类型 <br /></td></tr>
 <tr class="memitem:a1a761e14574fa4f66ec48cc66ca646b6" id="r_a1a761e14574fa4f66ec48cc66ca646b6"><td class="memItemLeft"><a id="a1a761e14574fa4f66ec48cc66ca646b6" name="a1a761e14574fa4f66ec48cc66ca646b6"></a>
-using&#160;</td><td class="memItemRight"><b>const_reference</b> = const bool</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_reference</b></td></tr>
 <tr class="memdesc:a1a761e14574fa4f66ec48cc66ca646b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量引用类型 <br /></td></tr>
 <tr class="memitem:a2e1719613413a5ee11d8b73319c6c371" id="r_a2e1719613413a5ee11d8b73319c6c371"><td class="memItemLeft"><a id="a2e1719613413a5ee11d8b73319c6c371" name="a2e1719613413a5ee11d8b73319c6c371"></a>
-using&#160;</td><td class="memItemRight"><b>size_type</b> = <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>size_type</b></td></tr>
 <tr class="memdesc:a2e1719613413a5ee11d8b73319c6c371"><td class="mdescLeft">&#160;</td><td class="mdescRight">大小类型 <br /></td></tr>
 <tr class="memitem:a5a9e1b42601fb4761cf67a04751db7b9" id="r_a5a9e1b42601fb4761cf67a04751db7b9"><td class="memItemLeft"><a id="a5a9e1b42601fb4761cf67a04751db7b9" name="a5a9e1b42601fb4761cf67a04751db7b9"></a>
-using&#160;</td><td class="memItemRight"><b>difference_type</b> = <a class="el" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>difference_type</b></td></tr>
 <tr class="memdesc:a5a9e1b42601fb4761cf67a04751db7b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">差值类型 <br /></td></tr>
 <tr class="memitem:a370ba51ee2ae5d4016a705421c368fdd" id="r_a370ba51ee2ae5d4016a705421c368fdd"><td class="memItemLeft"><a id="a370ba51ee2ae5d4016a705421c368fdd" name="a370ba51ee2ae5d4016a705421c368fdd"></a>
-using&#160;</td><td class="memItemRight"><b>iterator</b> = <a class="el" href="structneforce_1_1bitmap__iterator.html">bitmap_iterator</a>&lt;false, <a class="el" href="#a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>iterator</b></td></tr>
 <tr class="memdesc:a370ba51ee2ae5d4016a705421c368fdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">迭代器类型 <br /></td></tr>
 <tr class="memitem:ae3746bb0c5d29ba4e6a2dd557d76658e" id="r_ae3746bb0c5d29ba4e6a2dd557d76658e"><td class="memItemLeft"><a id="ae3746bb0c5d29ba4e6a2dd557d76658e" name="ae3746bb0c5d29ba4e6a2dd557d76658e"></a>
-using&#160;</td><td class="memItemRight"><b>const_iterator</b> = <a class="el" href="structneforce_1_1bitmap__iterator.html">bitmap_iterator</a>&lt;true, <a class="el" href="#a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_iterator</b></td></tr>
 <tr class="memdesc:ae3746bb0c5d29ba4e6a2dd557d76658e"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量迭代器类型 <br /></td></tr>
 <tr class="memitem:a3ac1648eb3b54bffaa7c2995254d3cdc" id="r_a3ac1648eb3b54bffaa7c2995254d3cdc"><td class="memItemLeft"><a id="a3ac1648eb3b54bffaa7c2995254d3cdc" name="a3ac1648eb3b54bffaa7c2995254d3cdc"></a>
-using&#160;</td><td class="memItemRight"><b>reverse_iterator</b> = _NEFORCE <a class="el" href="#a3ac1648eb3b54bffaa7c2995254d3cdc">reverse_iterator</a>&lt;<a class="el" href="#a370ba51ee2ae5d4016a705421c368fdd">iterator</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>reverse_iterator</b></td></tr>
 <tr class="memdesc:a3ac1648eb3b54bffaa7c2995254d3cdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向迭代器类型 <br /></td></tr>
 <tr class="memitem:abb4464db57c98908f07a1c936f5d6173" id="r_abb4464db57c98908f07a1c936f5d6173"><td class="memItemLeft"><a id="abb4464db57c98908f07a1c936f5d6173" name="abb4464db57c98908f07a1c936f5d6173"></a>
-using&#160;</td><td class="memItemRight"><b>const_reverse_iterator</b> = _NEFORCE <a class="el" href="#a3ac1648eb3b54bffaa7c2995254d3cdc">reverse_iterator</a>&lt;<a class="el" href="#ae3746bb0c5d29ba4e6a2dd557d76658e">const_iterator</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_reverse_iterator</b></td></tr>
 <tr class="memdesc:abb4464db57c98908f07a1c936f5d6173"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量反向迭代器类型 <br /></td></tr>
 <tr class="memitem:ada4e97e8f00366045bfb23b3fb270145" id="r_ada4e97e8f00366045bfb23b3fb270145"><td class="memItemLeft"><a id="ada4e97e8f00366045bfb23b3fb270145" name="ada4e97e8f00366045bfb23b3fb270145"></a>
-using&#160;</td><td class="memItemRight"><b>allocator_type</b> = <a class="el" href="group___memory_allocator.html#gabd6174043c688f04c1d71b9b21148ec1">allocator</a>&lt;<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>allocator_type</b></td></tr>
 <tr class="memdesc:ada4e97e8f00366045bfb23b3fb270145"><td class="mdescLeft">&#160;</td><td class="mdescRight">分配器类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -152,7 +173,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a954d87b80135ba2396e54b5d15a97b0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数，指定大小和初始值  <br /></td></tr>
 <tr class="memitem:a403fa8e63ea48f887b03a471132441fb" id="r_a403fa8e63ea48f887b03a471132441fb"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a403fa8e63ea48f887b03a471132441fb">bitmap</a> (const <a class="el" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> word, const bool value)</td></tr>
 <tr class="memdesc:a403fa8e63ea48f887b03a471132441fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">32位整数构造函数  <br /></td></tr>
-<tr class="memitem:a01f303ea60e8d703de6c9d264e05b6a8" id="r_a01f303ea60e8d703de6c9d264e05b6a8"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a01f303ea60e8d703de6c9d264e05b6a8">bitmap</a> (const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> word, const bool value)</td></tr>
+<tr class="memitem:a01f303ea60e8d703de6c9d264e05b6a8" id="r_a01f303ea60e8d703de6c9d264e05b6a8"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a01f303ea60e8d703de6c9d264e05b6a8">bitmap</a> (const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> word, const bool value)</td></tr>
 <tr class="memdesc:a01f303ea60e8d703de6c9d264e05b6a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">64位整数构造函数  <br /></td></tr>
 <tr class="memitem:a6211560dbe6738f80bef18659ae5f4db" id="r_a6211560dbe6738f80bef18659ae5f4db"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a6211560dbe6738f80bef18659ae5f4db">bitmap</a> (const bitmap &amp;other)</td></tr>
 <tr class="memdesc:a6211560dbe6738f80bef18659ae5f4db"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝构造函数  <br /></td></tr>
@@ -227,7 +248,7 @@ constexpr&#160;</td><td class="memItemRight"><b>~bitmap</b> ()=default</td></tr>
 <tr class="memdesc:ab70ea36467e3b34a8e417e5f653dbf87"><td class="mdescLeft">&#160;</td><td class="mdescRight">插入n个相同的位  <br /></td></tr>
 <tr class="memitem:a2f643f655a337f20aa1cecd1112e619d" id="r_a2f643f655a337f20aa1cecd1112e619d"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a2f643f655a337f20aa1cecd1112e619d">insert</a> (const <a class="el" href="#a370ba51ee2ae5d4016a705421c368fdd">iterator</a> &amp;pos, const <a class="el" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> n, const bool value)</td></tr>
 <tr class="memdesc:a2f643f655a337f20aa1cecd1112e619d"><td class="mdescLeft">&#160;</td><td class="mdescRight">插入n个相同的位  <br /></td></tr>
-<tr class="memitem:a7ae301f427a1cc62d78cb03cb902fde0" id="r_a7ae301f427a1cc62d78cb03cb902fde0"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a7ae301f427a1cc62d78cb03cb902fde0">insert</a> (const <a class="el" href="#a370ba51ee2ae5d4016a705421c368fdd">iterator</a> &amp;pos, const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> n, const bool value)</td></tr>
+<tr class="memitem:a7ae301f427a1cc62d78cb03cb902fde0" id="r_a7ae301f427a1cc62d78cb03cb902fde0"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a7ae301f427a1cc62d78cb03cb902fde0">insert</a> (const <a class="el" href="#a370ba51ee2ae5d4016a705421c368fdd">iterator</a> &amp;pos, const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> n, const bool value)</td></tr>
 <tr class="memdesc:a7ae301f427a1cc62d78cb03cb902fde0"><td class="mdescLeft">&#160;</td><td class="mdescRight">插入n个相同的位  <br /></td></tr>
 <tr class="memitem:a42bb4d85b6b26587cd80342dca3216a1" id="r_a42bb4d85b6b26587cd80342dca3216a1"><td class="memItemLeft"><a id="a42bb4d85b6b26587cd80342dca3216a1" name="a42bb4d85b6b26587cd80342dca3216a1"></a>
 constexpr void&#160;</td><td class="memItemRight"><b>pop_back</b> ()</td></tr>
@@ -247,19 +268,19 @@ constexpr void&#160;</td><td class="memItemRight"><b>clear</b> ()</td></tr>
 <tr class="memdesc:ab796444e27f72ac3ad3acf64f4957db1"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较操作符  <br /></td></tr>
 <tr class="memitem:a6dc5bf5f1f84d5ed5fcfb5c9b9f4dec6" id="r_a6dc5bf5f1f84d5ed5fcfb5c9b9f4dec6"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a6dc5bf5f1f84d5ed5fcfb5c9b9f4dec6">less_than</a> (const <a class="el" href="#a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap</a> &amp;rhs) const noexcept(noexcept(_NEFORCE <a class="el" href="group___compare_algorithms.html#ga7ec7e4cc2238e4a9f86b2d646d7cd032">lexicographical_compare</a>(this-&gt;<a class="el" href="#ac61d0ec9209ffae7564bec499f5a16e6">cbegin</a>(), this-&gt;<a class="el" href="#aff1eac82a4bf1339e24db60d5088ffcc">cend</a>(), rhs.cbegin(), rhs.cend())))</td></tr>
 <tr class="memdesc:a6dc5bf5f1f84d5ed5fcfb5c9b9f4dec6"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较操作符  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1icomparable"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1icomparable')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; bitmap &gt;</a></td></tr>
-<tr class="memitem:ab9b06f7293eb15299f8c7d5341bfbc83 inherit pub_methods_structneforce_1_1icomparable" id="r_ab9b06f7293eb15299f8c7d5341bfbc83"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a> (const <a class="el" href="classneforce_1_1bitmap.html">bitmap</a> &amp;rhs) const noexcept(noexcept(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs)))</td></tr>
-<tr class="memdesc:ab9b06f7293eb15299f8c7d5341bfbc83 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较运算符  <br /></td></tr>
-<tr class="memitem:aa385e40eb8ac8bdae736966ad0cf568f inherit pub_methods_structneforce_1_1icomparable" id="r_aa385e40eb8ac8bdae736966ad0cf568f"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#aa385e40eb8ac8bdae736966ad0cf568f">operator!=</a> (const <a class="el" href="classneforce_1_1bitmap.html">bitmap</a> &amp;rhs) const noexcept(noexcept(!(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs))))</td></tr>
-<tr class="memdesc:aa385e40eb8ac8bdae736966ad0cf568f inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">不等比较运算符  <br /></td></tr>
-<tr class="memitem:a0641b58de65d6a0d5b87c2bcb47496a4 inherit pub_methods_structneforce_1_1icomparable" id="r_a0641b58de65d6a0d5b87c2bcb47496a4"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a> (const <a class="el" href="classneforce_1_1bitmap.html">bitmap</a> &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td></tr>
-<tr class="memdesc:a0641b58de65d6a0d5b87c2bcb47496a4 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较运算符  <br /></td></tr>
-<tr class="memitem:ab8de930acec5c0261656b787f576f08d inherit pub_methods_structneforce_1_1icomparable" id="r_ab8de930acec5c0261656b787f576f08d"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a> (const <a class="el" href="classneforce_1_1bitmap.html">bitmap</a> &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td></tr>
-<tr class="memdesc:ab8de930acec5c0261656b787f576f08d inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于比较运算符  <br /></td></tr>
-<tr class="memitem:a313fba4bce20aced1ff0e6173ad6aab2 inherit pub_methods_structneforce_1_1icomparable" id="r_a313fba4bce20aced1ff0e6173ad6aab2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a> (const <a class="el" href="classneforce_1_1bitmap.html">bitmap</a> &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td></tr>
-<tr class="memdesc:a313fba4bce20aced1ff0e6173ad6aab2 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于等于比较运算符  <br /></td></tr>
-<tr class="memitem:a644c6002f703eb487427daadfec8fb16 inherit pub_methods_structneforce_1_1icomparable" id="r_a644c6002f703eb487427daadfec8fb16"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a> (const <a class="el" href="classneforce_1_1bitmap.html">bitmap</a> &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td></tr>
-<tr class="memdesc:a644c6002f703eb487427daadfec8fb16 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于等于比较运算符  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1icomparable"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; bitmap &gt;</a></td></tr>
+<tr class="memitem:ab9b06f7293eb15299f8c7d5341bfbc83 pub_methods_structneforce_1_1icomparable" id="r_ab9b06f7293eb15299f8c7d5341bfbc83"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a> (const <a class="el" href="classneforce_1_1bitmap.html">bitmap</a> &amp;rhs) const noexcept(noexcept(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs)))</td></tr>
+<tr class="memdesc:ab9b06f7293eb15299f8c7d5341bfbc83 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较运算符  <br /></td></tr>
+<tr class="memitem:aa385e40eb8ac8bdae736966ad0cf568f pub_methods_structneforce_1_1icomparable" id="r_aa385e40eb8ac8bdae736966ad0cf568f"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#aa385e40eb8ac8bdae736966ad0cf568f">operator!=</a> (const <a class="el" href="classneforce_1_1bitmap.html">bitmap</a> &amp;rhs) const noexcept(noexcept(!(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs))))</td></tr>
+<tr class="memdesc:aa385e40eb8ac8bdae736966ad0cf568f pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">不等比较运算符  <br /></td></tr>
+<tr class="memitem:a0641b58de65d6a0d5b87c2bcb47496a4 pub_methods_structneforce_1_1icomparable" id="r_a0641b58de65d6a0d5b87c2bcb47496a4"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a> (const <a class="el" href="classneforce_1_1bitmap.html">bitmap</a> &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td></tr>
+<tr class="memdesc:a0641b58de65d6a0d5b87c2bcb47496a4 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较运算符  <br /></td></tr>
+<tr class="memitem:ab8de930acec5c0261656b787f576f08d pub_methods_structneforce_1_1icomparable" id="r_ab8de930acec5c0261656b787f576f08d"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a> (const <a class="el" href="classneforce_1_1bitmap.html">bitmap</a> &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td></tr>
+<tr class="memdesc:ab8de930acec5c0261656b787f576f08d pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于比较运算符  <br /></td></tr>
+<tr class="memitem:a313fba4bce20aced1ff0e6173ad6aab2 pub_methods_structneforce_1_1icomparable" id="r_a313fba4bce20aced1ff0e6173ad6aab2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a> (const <a class="el" href="classneforce_1_1bitmap.html">bitmap</a> &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td></tr>
+<tr class="memdesc:a313fba4bce20aced1ff0e6173ad6aab2 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于等于比较运算符  <br /></td></tr>
+<tr class="memitem:a644c6002f703eb487427daadfec8fb16 pub_methods_structneforce_1_1icomparable" id="r_a644c6002f703eb487427daadfec8fb16"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a> (const <a class="el" href="classneforce_1_1bitmap.html">bitmap</a> &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td></tr>
+<tr class="memdesc:a644c6002f703eb487427daadfec8fb16 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于等于比较运算符  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>位图容器 </p>
@@ -331,7 +352,7 @@ constexpr void&#160;</td><td class="memItemRight"><b>clear</b> ()</td></tr>
 
 <p class="definition">在文件 <a class="el" href="bitmap_8hpp_source.html">bitmap.hpp</a> 第 <a class="el" href="bitmap_8hpp_source.html#l00715">715</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="#a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00418">neforce::fill_n()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00459">neforce::fill_n()</a>.</p>
 
 </div>
 </div>
@@ -373,7 +394,7 @@ constexpr void&#160;</td><td class="memItemRight"><b>clear</b> ()</td></tr>
 
 <p class="definition">在文件 <a class="el" href="bitmap_8hpp_source.html">bitmap.hpp</a> 第 <a class="el" href="bitmap_8hpp_source.html#l00729">729</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00398">neforce::fill()</a>.</p>
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00439">neforce::fill()</a>.</p>
 
 </div>
 </div>
@@ -431,7 +452,7 @@ constexpr void&#160;</td><td class="memItemRight"><b>clear</b> ()</td></tr>
         <tr>
           <td class="memname">neforce::bitmap::bitmap </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>word</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>word</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -494,7 +515,7 @@ constexpr void&#160;</td><td class="memItemRight"><b>clear</b> ()</td></tr>
 
 <p class="definition">在文件 <a class="el" href="bitmap_8hpp_source.html">bitmap.hpp</a> 第 <a class="el" href="bitmap_8hpp_source.html#l00758">758</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="#a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap()</a>, <a class="el" href="bitmap_8hpp_source.html#l00857">cbegin()</a>, <a class="el" href="bitmap_8hpp_source.html#l00863">cend()</a>, <a class="el" href="bitmap_8hpp_source.html#l00921">empty()</a>, <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="bitmap_8hpp_source.html#l00909">size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap()</a>, <a class="el" href="bitmap_8hpp_source.html#l00857">cbegin()</a>, <a class="el" href="bitmap_8hpp_source.html#l00863">cend()</a>, <a class="el" href="bitmap_8hpp_source.html#l00921">empty()</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="bitmap_8hpp_source.html#l00909">size()</a>.</p>
 
 </div>
 </div>
@@ -531,7 +552,7 @@ constexpr void&#160;</td><td class="memItemRight"><b>clear</b> ()</td></tr>
 
 <p class="definition">在文件 <a class="el" href="bitmap_8hpp_source.html">bitmap.hpp</a> 第 <a class="el" href="bitmap_8hpp_source.html#l00792">792</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="#a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -1224,7 +1245,7 @@ template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1392,7 +1413,7 @@ template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities
 
 <p class="definition">在文件 <a class="el" href="bitmap_8hpp_source.html">bitmap.hpp</a> 第 <a class="el" href="bitmap_8hpp_source.html#l01058">1058</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bitmap_8hpp_source.html#l00927">capacity()</a>, <a class="el" href="bitmap_8hpp_source.html#l00839">end()</a>, <a class="el" href="shift_8hpp_source.html#l00398">neforce::fill()</a> , 以及 <a class="el" href="bitmap_8hpp_source.html#l00909">size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bitmap_8hpp_source.html#l00927">capacity()</a>, <a class="el" href="bitmap_8hpp_source.html#l00839">end()</a>, <a class="el" href="shift_8hpp_source.html#l00439">neforce::fill()</a> , 以及 <a class="el" href="bitmap_8hpp_source.html#l00909">size()</a>.</p>
 
 </div>
 </div>
@@ -1590,7 +1611,7 @@ template&lt;typename Iterator&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="bitmap_8hpp_source.html">bitmap.hpp</a> 第 <a class="el" href="bitmap_8hpp_source.html#l00778">778</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">neforce::addressof()</a>, <a class="el" href="#a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">neforce::addressof()</a>, <a class="el" href="#a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -1869,7 +1890,7 @@ template&lt;typename Iterator&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="bitmap_8hpp_source.html">bitmap.hpp</a> 第 <a class="el" href="bitmap_8hpp_source.html#l00979">979</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bitmap_8hpp_source.html#l00833">begin()</a>, <a class="el" href="bitmap_8hpp_source.html#l00927">capacity()</a>, <a class="el" href="bitmap_8hpp_source.html#l00839">end()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bitmap_8hpp_source.html#l00833">begin()</a>, <a class="el" href="bitmap_8hpp_source.html#l00927">capacity()</a>, <a class="el" href="bitmap_8hpp_source.html#l00839">end()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -2005,7 +2026,7 @@ template&lt;typename Iterator&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1bitmap.html">bitmap</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

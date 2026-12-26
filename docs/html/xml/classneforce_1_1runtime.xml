@@ -1,0 +1,302 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1runtime" kind="class" language="C++" prot="public">
+    <compoundname>neforce::runtime</compoundname>
+    <includes refid="runtime_8hpp" local="no">runtime.hpp</includes>
+    <innerclass refid="structneforce_1_1runtime_1_1options" prot="public">neforce::runtime::options</innerclass>
+    <innerclass refid="classneforce_1_1runtime_1_1executor" prot="public">neforce::runtime::executor</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1runtime_1a8477e24ba7771605ff07b28ed6d43077" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1runtime_1_1options" kindref="compound">options</ref></type>
+        <definition>options neforce::runtime::opts_</definition>
+        <argsstring></argsstring>
+        <name>opts_</name>
+        <qualifiedname>neforce::runtime::opts_</qualifiedname>
+        <briefdescription>
+<para>配置 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="159" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1runtime_1aa17ac21dca9963d5a4f1d09aeb031350" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref></type>
+        <definition>reactor neforce::runtime::reactor_</definition>
+        <argsstring></argsstring>
+        <name>reactor_</name>
+        <qualifiedname>neforce::runtime::reactor_</qualifiedname>
+        <briefdescription>
+<para>事件循环 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="160" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="160" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1runtime_1a50c1f6af21b8168c80250a6d5974d04a" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1thread__pool" kindref="compound">thread_pool</ref></type>
+        <definition>thread_pool neforce::runtime::pool_</definition>
+        <argsstring></argsstring>
+        <name>pool_</name>
+        <qualifiedname>neforce::runtime::pool_</qualifiedname>
+        <briefdescription>
+<para>工作线程池 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="161" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="161" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1runtime_1a08146607f28d8437fb10c7d030ebc93c" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1reactor_1_1work" kindref="compound">reactor::work</ref> &gt;</type>
+        <definition>unique_ptr&lt;reactor::work&gt; neforce::runtime::work_</definition>
+        <argsstring></argsstring>
+        <name>work_</name>
+        <qualifiedname>neforce::runtime::work_</qualifiedname>
+        <briefdescription>
+<para>保持事件循环运行的存活计数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="162" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="162" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1runtime_1a36826e9e78ded74ed988689754508bfa" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::runtime::stopped_</definition>
+        <argsstring></argsstring>
+        <name>stopped_</name>
+        <qualifiedname>neforce::runtime::stopped_</qualifiedname>
+        <briefdescription>
+<para>停止标志 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="163" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="163" bodyend="163"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1runtime_1aa8d02df91c1675f4c89e56a8030edfff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::runtime::runtime</definition>
+        <argsstring>()</argsstring>
+        <name>runtime</name>
+        <qualifiedname>neforce::runtime::runtime</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="116" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1a821aa00700bd4fb494b6be83dfbca3d2" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::runtime::runtime</definition>
+        <argsstring>(options opts)</argsstring>
+        <name>runtime</name>
+        <qualifiedname>neforce::runtime::runtime</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1runtime_1_1options" kindref="compound">options</ref></type>
+          <declname>opts</declname>
+        </param>
+        <briefdescription>
+<para>构造运行时 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>opts</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="122" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1a0216f83470aa4a9e230c4ce22f2441a1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::runtime::~runtime</definition>
+        <argsstring>()</argsstring>
+        <name>~runtime</name>
+        <qualifiedname>neforce::runtime::~runtime</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="124" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1a1eff40bf6dcb72b4b1ee15571262ae43" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::runtime::runtime</definition>
+        <argsstring>(const runtime &amp;)=delete</argsstring>
+        <name>runtime</name>
+        <qualifiedname>neforce::runtime::runtime</qualifiedname>
+        <param>
+          <type>const runtime &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="126" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1a3aef007ba16e6ff304d12fce7fd0f22e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>runtime &amp;</type>
+        <definition>runtime &amp; neforce::runtime::operator=</definition>
+        <argsstring>(const runtime &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::runtime::operator=</qualifiedname>
+        <param>
+          <type>const runtime &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="127" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1a30c0da2ea025cde5e6835db7e081e700" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1any__executor" kindref="compound">any_executor</ref></type>
+        <definition>any_executor neforce::runtime::get_executor</definition>
+        <argsstring>() const</argsstring>
+        <name>get_executor</name>
+        <qualifiedname>neforce::runtime::get_executor</qualifiedname>
+        <briefdescription>
+<para>获取运行时执行器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>执行器句柄 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="133" column="19"/>
+        <referencedby refid="group___runtime_1gaf019a4278b1f7d7c1c788d90cac89521" compoundref="runtime_8hpp" startline="192" endline="219">neforce::sync_wait</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1a1bd4a350f89141eae3d86946cb9b43b6" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
+        <definition>reactor &amp; neforce::runtime::get_reactor</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>get_reactor</name>
+        <qualifiedname>neforce::runtime::get_reactor</qualifiedname>
+        <briefdescription>
+<para>获取事件循环 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>事件循环引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="139" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="139" bodyend="139"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1a62d1c6ab29a2e34d13efe9304a74a2f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::runtime::run</definition>
+        <argsstring>()</argsstring>
+        <name>run</name>
+        <qualifiedname>neforce::runtime::run</qualifiedname>
+        <briefdescription>
+<para>阻塞运行事件循环直到 <ref refid="classneforce_1_1runtime_1aa7b802c69ab078d3d12a4a0989f48123" kindref="member">stop()</ref> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="144" column="10"/>
+        <referencedby refid="group___runtime_1gaf019a4278b1f7d7c1c788d90cac89521" compoundref="runtime_8hpp" startline="192" endline="219">neforce::sync_wait</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1aa7b802c69ab078d3d12a4a0989f48123" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::runtime::stop</definition>
+        <argsstring>()</argsstring>
+        <name>stop</name>
+        <qualifiedname>neforce::runtime::stop</qualifiedname>
+        <briefdescription>
+<para>停止事件循环与工作线程 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="149" column="10"/>
+        <referencedby refid="group___runtime_1gaf019a4278b1f7d7c1c788d90cac89521" compoundref="runtime_8hpp" startline="192" endline="219">neforce::sync_wait</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1a08ee0db6c29cdcf8a83b92ae6cfcadd1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::runtime::run_for</definition>
+        <argsstring>(milliseconds d)</argsstring>
+        <name>run_for</name>
+        <qualifiedname>neforce::runtime::run_for</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>d</declname>
+        </param>
+        <briefdescription>
+<para>运行指定时长 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>d</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>时长 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>到时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="156" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>组合运行时 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="34" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="34" bodyend="164"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1runtime_1a30c0da2ea025cde5e6835db7e081e700" prot="public" virt="non-virtual"><scope>neforce::runtime</scope><name>get_executor</name></member>
+      <member refid="classneforce_1_1runtime_1a1bd4a350f89141eae3d86946cb9b43b6" prot="public" virt="non-virtual"><scope>neforce::runtime</scope><name>get_reactor</name></member>
+      <member refid="classneforce_1_1runtime_1a3aef007ba16e6ff304d12fce7fd0f22e" prot="public" virt="non-virtual"><scope>neforce::runtime</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1runtime_1a8477e24ba7771605ff07b28ed6d43077" prot="private" virt="non-virtual"><scope>neforce::runtime</scope><name>opts_</name></member>
+      <member refid="classneforce_1_1runtime_1a50c1f6af21b8168c80250a6d5974d04a" prot="private" virt="non-virtual"><scope>neforce::runtime</scope><name>pool_</name></member>
+      <member refid="classneforce_1_1runtime_1aa17ac21dca9963d5a4f1d09aeb031350" prot="private" virt="non-virtual"><scope>neforce::runtime</scope><name>reactor_</name></member>
+      <member refid="classneforce_1_1runtime_1a62d1c6ab29a2e34d13efe9304a74a2f6" prot="public" virt="non-virtual"><scope>neforce::runtime</scope><name>run</name></member>
+      <member refid="classneforce_1_1runtime_1a08ee0db6c29cdcf8a83b92ae6cfcadd1" prot="public" virt="non-virtual"><scope>neforce::runtime</scope><name>run_for</name></member>
+      <member refid="classneforce_1_1runtime_1aa8d02df91c1675f4c89e56a8030edfff" prot="public" virt="non-virtual"><scope>neforce::runtime</scope><name>runtime</name></member>
+      <member refid="classneforce_1_1runtime_1a821aa00700bd4fb494b6be83dfbca3d2" prot="public" virt="non-virtual"><scope>neforce::runtime</scope><name>runtime</name></member>
+      <member refid="classneforce_1_1runtime_1a1eff40bf6dcb72b4b1ee15571262ae43" prot="public" virt="non-virtual"><scope>neforce::runtime</scope><name>runtime</name></member>
+      <member refid="classneforce_1_1runtime_1aa7b802c69ab078d3d12a4a0989f48123" prot="public" virt="non-virtual"><scope>neforce::runtime</scope><name>stop</name></member>
+      <member refid="classneforce_1_1runtime_1a36826e9e78ded74ed988689754508bfa" prot="private" virt="non-virtual"><scope>neforce::runtime</scope><name>stopped_</name></member>
+      <member refid="classneforce_1_1runtime_1a08146607f28d8437fb10c7d030ebc93c" prot="private" virt="non-virtual"><scope>neforce::runtime</scope><name>work_</name></member>
+      <member refid="classneforce_1_1runtime_1a0216f83470aa4a9e230c4ce22f2441a1" prot="public" virt="non-virtual"><scope>neforce::runtime</scope><name>~runtime</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

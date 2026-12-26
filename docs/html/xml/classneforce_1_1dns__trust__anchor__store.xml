@@ -1,0 +1,285 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1dns__trust__anchor__store" kind="class" language="C++" prot="public">
+    <compoundname>neforce::dns_trust_anchor_store</compoundname>
+    <includes refid="dnssec_8hpp" local="no">dnssec.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classneforce_1_1dns__trust__anchor__store_1a1421e189e37bcd5976cf2770df463e3a" prot="public" static="no" strong="yes">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <name>anchor_state</name>
+        <qualifiedname>neforce::dns_trust_anchor_store::anchor_state</qualifiedname>
+        <enumvalue id="classneforce_1_1dns__trust__anchor__store_1a1421e189e37bcd5976cf2770df463e3aa4cec9a9b74d05916b2289aa29483f673" prot="public">
+          <name>add_pending</name>
+          <briefdescription>
+<para>等待加入 hold-down </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1dns__trust__anchor__store_1a1421e189e37bcd5976cf2770df463e3aa9f7d0ee82b6a6ca7ddeae841f3253059" prot="public">
+          <name>valid</name>
+          <briefdescription>
+<para>有效信任锚 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1dns__trust__anchor__store_1a1421e189e37bcd5976cf2770df463e3aab19ea19deb3cbbcaddaa8d73004e8e85" prot="public">
+          <name>remove_pending</name>
+          <briefdescription>
+<para>等待撤销 hold-down </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1dns__trust__anchor__store_1a1421e189e37bcd5976cf2770df463e3aab07286ebbb5bc7aa91cc3eaa8bc19711" prot="public">
+          <name>removed</name>
+          <briefdescription>
+<para>已移除 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>信任锚状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="116" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" bodystart="116" bodyend="121"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1dns__trust__anchor__store_1af1f0473df7677e39b9ce8f48f83d3d81" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; impl &gt;</type>
+        <definition>unique_ptr&lt;impl&gt; neforce::dns_trust_anchor_store::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>neforce::dns_trust_anchor_store::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="125" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" bodystart="125" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1dns__trust__anchor__store_1ab793963fc9eff288c759c4cc4f2f9f43" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dns_trust_anchor_store::~dns_trust_anchor_store</definition>
+        <argsstring>()</argsstring>
+        <name>~dns_trust_anchor_store</name>
+        <qualifiedname>neforce::dns_trust_anchor_store::~dns_trust_anchor_store</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="128" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__trust__anchor__store_1aa34bf901c7a89114ab3a4df23863567b" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dns_trust_anchor_store::dns_trust_anchor_store</definition>
+        <argsstring>(seconds holddown=seconds{30U *24U *60U *60U}, vector&lt; dns_record &gt; anchors={})</argsstring>
+        <name>dns_trust_anchor_store</name>
+        <qualifiedname>neforce::dns_trust_anchor_store::dns_trust_anchor_store</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+          <declname>holddown</declname>
+          <defval><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref>{30U *24U *60U *60U}</defval>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &gt;</type>
+          <declname>anchors</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>holddown</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>hold-down 时长，默认 30 天 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>anchors</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>初始 DS/DNSKEY 信任锚 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="135" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__trust__anchor__store_1a44132ba0019907279d2f4e3c7c1bbdc5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dns_trust_anchor_store::dns_trust_anchor_store</definition>
+        <argsstring>(const dns_trust_anchor_store &amp;)=delete</argsstring>
+        <name>dns_trust_anchor_store</name>
+        <qualifiedname>neforce::dns_trust_anchor_store::dns_trust_anchor_store</qualifiedname>
+        <param>
+          <type>const dns_trust_anchor_store &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="137" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__trust__anchor__store_1a4a7c86320962116e0c736bd5b1cadfca" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1dns__trust__anchor__store_1aa34bf901c7a89114ab3a4df23863567b" kindref="member">dns_trust_anchor_store</ref> &amp;</type>
+        <definition>dns_trust_anchor_store &amp; neforce::dns_trust_anchor_store::operator=</definition>
+        <argsstring>(const dns_trust_anchor_store &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::dns_trust_anchor_store::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1dns__trust__anchor__store_1aa34bf901c7a89114ab3a4df23863567b" kindref="member">dns_trust_anchor_store</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="138" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__trust__anchor__store_1ae3c5393107245d1acd4f1a32458bbb4c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &gt;</type>
+        <definition>vector&lt; dns_record &gt; neforce::dns_trust_anchor_store::observe</definition>
+        <argsstring>(const vector&lt; dns_record &gt; &amp;dnskey_rrset, uint32_t now)</argsstring>
+        <name>observe</name>
+        <qualifiedname>neforce::dns_trust_anchor_store::observe</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &gt; &amp;</type>
+          <declname>dnskey_rrset</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>now</declname>
+        </param>
+        <briefdescription>
+<para>观察一次 DNSKEY RRset </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dnskey_rrset</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>根区 DNSKEY RRset </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>now</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当前 Unix 时间戳 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>当前有效锚 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="146" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__trust__anchor__store_1aa32e6765660ad1b34bc032efbc0dc737" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &gt;</type>
+        <definition>vector&lt; dns_record &gt; neforce::dns_trust_anchor_store::anchors</definition>
+        <argsstring>() const</argsstring>
+        <name>anchors</name>
+        <qualifiedname>neforce::dns_trust_anchor_store::anchors</qualifiedname>
+        <briefdescription>
+<para>获取当前有效锚 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>DS/DNSKEY 记录列表 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="152" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__trust__anchor__store_1a9f863c6293ec670e080fc71ed001f10a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1dns__trust__anchor__store_1a1421e189e37bcd5976cf2770df463e3a" kindref="member">anchor_state</ref></type>
+        <definition>anchor_state neforce::dns_trust_anchor_store::state_for</definition>
+        <argsstring>(uint16_t key_tag, uint8_t algorithm) const</argsstring>
+        <name>state_for</name>
+        <qualifiedname>neforce::dns_trust_anchor_store::state_for</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>key_tag</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>algorithm</declname>
+        </param>
+        <briefdescription>
+<para>查询指定密钥的状态 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key_tag</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>密钥标签 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>algorithm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>算法 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>锚状态，未知密钥返回 removed </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="160" column="19"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>信任锚状态机 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>跟踪 DNSKEY 信任锚的 add/remove hold-down 状态。 观察到的 SEP+ZONE 密钥在连续 hold-down 后转为有效锚，带 REVOKE 位的有效锚在 remove hold-down 后移除。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="110" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" bodystart="110" bodyend="161"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1dns__trust__anchor__store_1a1421e189e37bcd5976cf2770df463e3a" prot="public" virt="non-virtual"><scope>neforce::dns_trust_anchor_store</scope><name>anchor_state</name></member>
+      <member refid="classneforce_1_1dns__trust__anchor__store_1aa32e6765660ad1b34bc032efbc0dc737" prot="public" virt="non-virtual"><scope>neforce::dns_trust_anchor_store</scope><name>anchors</name></member>
+      <member refid="classneforce_1_1dns__trust__anchor__store_1aa34bf901c7a89114ab3a4df23863567b" prot="public" virt="non-virtual"><scope>neforce::dns_trust_anchor_store</scope><name>dns_trust_anchor_store</name></member>
+      <member refid="classneforce_1_1dns__trust__anchor__store_1a44132ba0019907279d2f4e3c7c1bbdc5" prot="public" virt="non-virtual"><scope>neforce::dns_trust_anchor_store</scope><name>dns_trust_anchor_store</name></member>
+      <member refid="classneforce_1_1dns__trust__anchor__store_1af1f0473df7677e39b9ce8f48f83d3d81" prot="private" virt="non-virtual"><scope>neforce::dns_trust_anchor_store</scope><name>impl_</name></member>
+      <member refid="classneforce_1_1dns__trust__anchor__store_1ae3c5393107245d1acd4f1a32458bbb4c" prot="public" virt="non-virtual"><scope>neforce::dns_trust_anchor_store</scope><name>observe</name></member>
+      <member refid="classneforce_1_1dns__trust__anchor__store_1a4a7c86320962116e0c736bd5b1cadfca" prot="public" virt="non-virtual"><scope>neforce::dns_trust_anchor_store</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1dns__trust__anchor__store_1a9f863c6293ec670e080fc71ed001f10a" prot="public" virt="non-virtual"><scope>neforce::dns_trust_anchor_store</scope><name>state_for</name></member>
+      <member refid="classneforce_1_1dns__trust__anchor__store_1ab793963fc9eff288c759c4cc4f2f9f43" prot="public" virt="non-virtual"><scope>neforce::dns_trust_anchor_store</scope><name>~dns_trust_anchor_store</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 随机数生成器</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___random_generators.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___random_generators.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,20 +114,85 @@ $(function(){initNavTree('group___random_generators.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>线性同余法、梅森旋转算法和硬件真随机数生成器实现  
+<p>线性同余法、梅森旋转算法、置换同余法、异或移位旋转算法、位宽适配与硬件真随机数生成器实现  
 <a href="#details">更多...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Abit_5Fgenerator_3C_20Engine_2C_20W_2C_20UIntType_20_3E" id="r_neforce_3A_3Abit_5Fgenerator_3C_20Engine_2C_20W_2C_20UIntType_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1bit__generator.html">neforce::bit_generator&lt; Engine, W, UIntType &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">指定位宽的位生成器适配器  <a href="classneforce_1_1bit__generator.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Arandom_5Fengine_3C_20Derived_20_3E" id="r_neforce_3A_3Arandom_5Fengine_3C_20Derived_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1random__engine.html">neforce::random_engine&lt; Derived &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">随机数引擎公共基类  <a href="classneforce_1_1random__engine.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Arandom_5Flcd" id="r_neforce_3A_3Arandom_5Flcd"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">线性同余随机数生成器  <a href="classneforce_1_1random__lcd.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Arandom_5Fmt" id="r_neforce_3A_3Arandom_5Fmt"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1random__mt.html">neforce::random_mt</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">梅森旋转随机数生成器  <a href="classneforce_1_1random__mt.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Arandom_5Fpcg32" id="r_neforce_3A_3Arandom_5Fpcg32"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1random__pcg32.html">neforce::random_pcg32</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">PCG 系列 32 位随机数生成器  <a href="classneforce_1_1random__pcg32.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Arandom_5Fpcg64" id="r_neforce_3A_3Arandom_5Fpcg64"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1random__pcg64.html">neforce::random_pcg64</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">PCG 系列 64 位随机数生成器  <a href="classneforce_1_1random__pcg64.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Asecret" id="r_neforce_3A_3Asecret"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1secret.html">neforce::secret</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">真随机数生成器  <a href="classneforce_1_1secret.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Arandom_5Fxoroshiro128_3C_20Scramble_20_3E" id="r_neforce_3A_3Arandom_5Fxoroshiro128_3C_20Scramble_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1random__xoroshiro128.html">neforce::random_xoroshiro128&lt; Scramble &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">128 位异或移位旋转随机数生成器  <a href="classneforce_1_1random__xoroshiro128.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Arandom_5Fxoroshiro256_3C_20Scramble_20_3E" id="r_neforce_3A_3Arandom_5Fxoroshiro256_3C_20Scramble_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1random__xoroshiro256.html">neforce::random_xoroshiro256&lt; Scramble &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">256 位异或移位旋转随机数生成器  <a href="classneforce_1_1random__xoroshiro256.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:ga519b41427b519ac5a91f9b262a6bc631" id="r_ga519b41427b519ac5a91f9b262a6bc631"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga519b41427b519ac5a91f9b262a6bc631">neforce::xoroshiro_scramble</a> : byte_t { <a class="el" href="#gga519b41427b519ac5a91f9b262a6bc631a883acd43c77567e1c3baced84ccf6ed7">xoroshiro_scramble::PLUS</a>
+, <a class="el" href="#gga519b41427b519ac5a91f9b262a6bc631a41478dbc562bc2cdaa328e2fa04558b2">xoroshiro_scramble::STAR_STAR</a>
+, <a class="el" href="#gga519b41427b519ac5a91f9b262a6bc631a94dd72b8bd6edcf98323d5b12f301841">xoroshiro_scramble::PLUS_PLUS</a>
+ }</td></tr>
+<tr class="memdesc:ga519b41427b519ac5a91f9b262a6bc631"><td class="mdescLeft">&#160;</td><td class="mdescRight">异或移位旋转生成器的输出混淆方式  <a href="#ga519b41427b519ac5a91f9b262a6bc631">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga74ed1334e4a060dc65236747ec4dbd41" id="r_ga74ed1334e4a060dc65236747ec4dbd41"><td class="memTemplParams" colspan="2">template&lt;typename Engine&gt; </td></tr>
+<tr class="memitem:ga74ed1334e4a060dc65236747ec4dbd41 template"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga74ed1334e4a060dc65236747ec4dbd41">neforce::uniform_bits</a> (Engine &amp;engine, const size_t bits) noexcept</td></tr>
+<tr class="memdesc:ga74ed1334e4a060dc65236747ec4dbd41"><td class="mdescLeft">&#160;</td><td class="mdescRight">从随机数引擎中提取指定位数的均匀随机位  <br /></td></tr>
+<tr class="memitem:ga17166f46c12d591e5a3f7065ac8d669a" id="r_ga17166f46c12d591e5a3f7065ac8d669a"><td class="memTemplParams" colspan="2">template&lt;typename Engine&gt; </td></tr>
+<tr class="memitem:ga17166f46c12d591e5a3f7065ac8d669a template"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#ga17166f46c12d591e5a3f7065ac8d669a">neforce::uniform_real</a> (Engine &amp;engine) noexcept</td></tr>
+<tr class="memdesc:ga17166f46c12d591e5a3f7065ac8d669a"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成 [0, 1) 范围内均匀分布的浮点数  <br /></td></tr>
+<tr class="memitem:gaba895c7fb204c532402376ba30b5662c" id="r_gaba895c7fb204c532402376ba30b5662c"><td class="memTemplParams" colspan="2">template&lt;typename Engine&gt; </td></tr>
+<tr class="memitem:gaba895c7fb204c532402376ba30b5662c template"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#gaba895c7fb204c532402376ba30b5662c">neforce::uniform_real</a> (Engine &amp;engine, const double min, const double max) noexcept</td></tr>
+<tr class="memdesc:gaba895c7fb204c532402376ba30b5662c"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成 [min, max) 范围内均匀分布的浮点数  <br /></td></tr>
+<tr class="memitem:ga83ac88ea9032e8f7cf275800ac76e188" id="r_ga83ac88ea9032e8f7cf275800ac76e188"><td class="memTemplParams" colspan="2">template&lt;typename Engine, typename T&gt; </td></tr>
+<tr class="memitem:ga83ac88ea9032e8f7cf275800ac76e188 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="#ga83ac88ea9032e8f7cf275800ac76e188">neforce::uniform_int</a> (Engine &amp;engine, const T min, const T max) noexcept</td></tr>
+<tr class="memdesc:ga83ac88ea9032e8f7cf275800ac76e188"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成 [min, max) 范围内均匀分布的整数  <br /></td></tr>
+<tr class="memitem:gad7308a4f518e33c93d83bf788d855399" id="r_gad7308a4f518e33c93d83bf788d855399"><td class="memTemplParams" colspan="2">template&lt;typename Engine&gt; </td></tr>
+<tr class="memitem:gad7308a4f518e33c93d83bf788d855399 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#gad7308a4f518e33c93d83bf788d855399">neforce::bernoulli</a> (Engine &amp;engine, const double probability) noexcept</td></tr>
+<tr class="memdesc:gad7308a4f518e33c93d83bf788d855399"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成服从伯努利分布的随机布尔值  <br /></td></tr>
+<tr class="memitem:ga8023589606de5276d38a7c03cb1f2020" id="r_ga8023589606de5276d38a7c03cb1f2020"><td class="memTemplParams" colspan="2">template&lt;typename Engine&gt; </td></tr>
+<tr class="memitem:ga8023589606de5276d38a7c03cb1f2020 template"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#ga8023589606de5276d38a7c03cb1f2020">neforce::normal</a> (Engine &amp;engine, const double mean=0.0, const double stddev=1.0) noexcept</td></tr>
+<tr class="memdesc:ga8023589606de5276d38a7c03cb1f2020"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成服从正态分布的随机浮点数  <br /></td></tr>
+<tr class="memitem:ga49e8d46065b8a6de4d9664177ce883b2" id="r_ga49e8d46065b8a6de4d9664177ce883b2"><td class="memTemplParams" colspan="2">template&lt;typename Engine&gt; </td></tr>
+<tr class="memitem:ga49e8d46065b8a6de4d9664177ce883b2 template"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#ga49e8d46065b8a6de4d9664177ce883b2">neforce::exponential</a> (Engine &amp;engine, const double lambda) noexcept</td></tr>
+<tr class="memdesc:ga49e8d46065b8a6de4d9664177ce883b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成服从指数分布的随机浮点数  <br /></td></tr>
+<tr class="memitem:ga680abc245c30a176454a0dbaa1f63a1a" id="r_ga680abc245c30a176454a0dbaa1f63a1a"><td class="memTemplParams" colspan="2">template&lt;typename Engine&gt; </td></tr>
+<tr class="memitem:ga680abc245c30a176454a0dbaa1f63a1a template"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#ga680abc245c30a176454a0dbaa1f63a1a">neforce::log_uniform</a> (Engine &amp;engine, const double min, const double max) noexcept</td></tr>
+<tr class="memdesc:ga680abc245c30a176454a0dbaa1f63a1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成服从对数均匀分布的随机浮点数  <br /></td></tr>
+<tr class="memitem:ga0e3c4f80eca62fd73eb437bb446bebde" id="r_ga0e3c4f80eca62fd73eb437bb446bebde"><td class="memTemplParams" colspan="2">template&lt;typename Engine&gt; </td></tr>
+<tr class="memitem:ga0e3c4f80eca62fd73eb437bb446bebde template"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga0e3c4f80eca62fd73eb437bb446bebde">neforce::poisson</a> (Engine &amp;engine, const double mean) noexcept</td></tr>
+<tr class="memdesc:ga0e3c4f80eca62fd73eb437bb446bebde"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成服从泊松分布的随机整数  <br /></td></tr>
+<tr class="memitem:ga1e5233a05d7780be1a4831bbaa5bab45" id="r_ga1e5233a05d7780be1a4831bbaa5bab45"><td class="memTemplParams" colspan="2">template&lt;typename Generator&gt; </td></tr>
+<tr class="memitem:ga1e5233a05d7780be1a4831bbaa5bab45 template"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga1e5233a05d7780be1a4831bbaa5bab45">neforce::lemire_bounded</a> (Generator &amp;&amp;gen, const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> max) noexcept(noexcept(gen()))</td></tr>
+<tr class="memdesc:ga1e5233a05d7780be1a4831bbaa5bab45"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用 Lemire 算法将均匀 64 位随机数无偏映射到 [0, max)  <br /></td></tr>
+<tr class="memitem:gaae0fe3b7cfd676e8aa4a7b81a3b3b5af" id="r_gaae0fe3b7cfd676e8aa4a7b81a3b3b5af"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">neforce::random_seed</a> () noexcept</td></tr>
+<tr class="memdesc:gaae0fe3b7cfd676e8aa4a7b81a3b3b5af"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成默认随机种子  <br /></td></tr>
+<tr class="memitem:ga003ff55050b4dd3ed330ff799c968043" id="r_ga003ff55050b4dd3ed330ff799c968043"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga003ff55050b4dd3ed330ff799c968043">neforce::splitmix64</a> (<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &amp;state) noexcept</td></tr>
+<tr class="memdesc:ga003ff55050b4dd3ed330ff799c968043"><td class="mdescLeft">&#160;</td><td class="mdescRight">SplitMix64 种子扩展  <br /></td></tr>
+<tr class="memitem:ga406d5d3b26a660ecb1147ef173537d68" id="r_ga406d5d3b26a660ecb1147ef173537d68"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga406d5d3b26a660ecb1147ef173537d68">neforce::random_range_bits</a> (const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> min_value, const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> max_value, const size_t type_bits) noexcept</td></tr>
+<tr class="memdesc:ga406d5d3b26a660ecb1147ef173537d68"><td class="mdescLeft">&#160;</td><td class="mdescRight">根据均匀随机数范围计算均匀随机位数  <br /></td></tr>
+<tr class="memitem:ga8792ed7c3df7f3edabc6e488f402277b" id="r_ga8792ed7c3df7f3edabc6e488f402277b"><td class="memTemplParams" colspan="2">template&lt;typename Engine&gt; </td></tr>
+<tr class="memitem:ga8792ed7c3df7f3edabc6e488f402277b template"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga8792ed7c3df7f3edabc6e488f402277b">neforce::engine_word_bits</a> () noexcept</td></tr>
+<tr class="memdesc:ga8792ed7c3df7f3edabc6e488f402277b"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取满足 UniformRandomBitGenerator 的引擎单次输出的均匀随机位数  <br /></td></tr>
+<tr class="memitem:gaebb4d096b4589e56eee6f2d237a569c0" id="r_gaebb4d096b4589e56eee6f2d237a569c0"><td class="memTemplParams" colspan="2">template&lt;typename Engine&gt; </td></tr>
+<tr class="memitem:gaebb4d096b4589e56eee6f2d237a569c0 template"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaebb4d096b4589e56eee6f2d237a569c0">neforce::extract_bits</a> (<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &amp;buffer, size_t &amp;available, Engine &amp;engine, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gaebb4d096b4589e56eee6f2d237a569c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">从随机数引擎中提取指定位数的均匀随机位  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>线性同余法、梅森旋转算法和硬件真随机数生成器实现 </p>
+<div class="textblock"><p>线性同余法、梅森旋转算法、置换同余法、异或移位旋转算法、位宽适配与硬件真随机数生成器实现 </p>
 <h1 class="doxsection"><a class="anchor" id="standards"></a>
 遵循的国际标准</h1>
 <p>本实现严格遵循以下密码学与随机数生成相关标准规范：</p>
@@ -122,6 +208,10 @@ $(function(){initNavTree('group___random_generators.html','',''); });
 <li>线性同余生成器 (LCG)：遵循 POSIX.1-2001 rand() 规范 <a href="https://pubs.opengroup.org/onlinepubs/009695399/functions/rand.html">https://pubs.opengroup.org/onlinepubs/009695399/functions/rand.html</a></li>
 <li>梅森旋转算法 (MT19937)：遵循松本真、西村拓士 1998 年原始论文 <a href="http://www.math.sci.hiroshima-u.ac.jp/m-mat/MT/ARTICLES/mt.pdf">http://www.math.sci.hiroshima-u.ac.jp/m-mat/MT/ARTICLES/mt.pdf</a></li>
 <li>无偏整数映射算法：Daniel Lemire, 2019 <a href="https://arxiv.org/abs/1805.10941">https://arxiv.org/abs/1805.10941</a></li>
+<li>置换同余生成器 (PCG)：Melissa E. O'Neill, 2014 <a href="https://www.pcg-random.org/pdf/hmc-cs-2014-0905.pdf">https://www.pcg-random.org/pdf/hmc-cs-2014-0905.pdf</a></li>
+<li>异或移位旋转生成器 (xoroshiro/xoshiro)：David Blackman, Sebastiano Vigna, 2018 <a href="https://arxiv.org/abs/1805.01407">https://arxiv.org/abs/1805.01407</a></li>
+<li>SplitMix 种子扩展：Sebastiano Vigna, 2014 <a href="https://arxiv.org/abs/1404.0390">https://arxiv.org/abs/1404.0390</a></li>
+<li>泊松分布 PTRS 算法：Wolfgang Hörmann, 1993, Insurance: Mathematics and Economics 12(1)</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="implementation_details"></a>
 实现细节</h1>
@@ -133,8 +223,41 @@ $(function(){initNavTree('group___random_generators.html','',''); });
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1random__mt.html" title="梅森旋转随机数生成器">random_mt</a>  </td><td class="markdownTableBodyNone">MT19937 梅森旋转  </td><td class="markdownTableBodyNone">2^19937 - 1  </td><td class="markdownTableBodyNone">科学计算、统计分析  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1random__pcg32.html" title="PCG 系列 32 位随机数生成器">random_pcg32</a>  </td><td class="markdownTableBodyNone">PCG XSH-RR 64/32  </td><td class="markdownTableBodyNone">2^64  </td><td class="markdownTableBodyNone">高性能模拟、并行流  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1random__pcg64.html" title="PCG 系列 64 位随机数生成器">random_pcg64</a>  </td><td class="markdownTableBodyNone">PCG XSL-RR 128/64  </td><td class="markdownTableBodyNone">2^128  </td><td class="markdownTableBodyNone">大规模蒙特卡洛  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1random__xoroshiro128.html" title="128 位异或移位旋转随机数生成器">random_xoroshiro128</a>  </td><td class="markdownTableBodyNone">异或移位旋转 2×64 位状态  </td><td class="markdownTableBodyNone">2^128 - 1  </td><td class="markdownTableBodyNone">高性能模拟、并行流  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1random__xoroshiro256.html" title="256 位异或移位旋转随机数生成器">random_xoroshiro256</a>  </td><td class="markdownTableBodyNone">异或移位旋转 4×64 位状态  </td><td class="markdownTableBodyNone">2^256 - 1  </td><td class="markdownTableBodyNone">超长周期模拟  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">bit_gen  </td><td class="markdownTableBodyNone">位宽适配 (1-64 位)  </td><td class="markdownTableBodyNone">取决于底层引擎  </td><td class="markdownTableBodyNone">非 2 的幂次位宽随机数  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">secret  </td><td class="markdownTableBodyNone">操作系统熵源  </td><td class="markdownTableBodyNone">不可预测  </td><td class="markdownTableBodyNone">加密密钥、安全令牌  </td></tr>
 </table>
+<h1 class="doxsection"><a class="anchor" id="distribution_details"></a>
+分布函数</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">分布函数  </th><th class="markdownTableHeadNone">分布  </th><th class="markdownTableHeadNone">说明  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">uniform_int  </td><td class="markdownTableBodyNone">离散均匀分布  </td><td class="markdownTableBodyNone">[min, max) 上的均匀整数  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">uniform_real  </td><td class="markdownTableBodyNone">连续均匀分布  </td><td class="markdownTableBodyNone">[0, 1) 或 [min, max) 上的均匀浮点数  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">bernoulli  </td><td class="markdownTableBodyNone">伯努利分布  </td><td class="markdownTableBodyNone">以给定概率返回 true  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">normal  </td><td class="markdownTableBodyNone">正态分布  </td><td class="markdownTableBodyNone">可指定均值与标准差，无样本缓存  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">exponential  </td><td class="markdownTableBodyNone">指数分布  </td><td class="markdownTableBodyNone">可指定速率参数  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">log_uniform  </td><td class="markdownTableBodyNone">对数均匀分布  </td><td class="markdownTableBodyNone">区间端点必须为正数  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">poisson  </td><td class="markdownTableBodyNone">泊松分布  </td><td class="markdownTableBodyNone">小均值用乘积法，大均值用 PTRS 精确算法  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="engine_concept"></a>
+引擎接口约定</h1>
+<p>所有引擎都提供符合 UniformRandomBitGenerator 的接口以及本库统一的取值接口， 因此既可以配合标准分布函数使用，也可以直接使用 <a class="el" href="distribution_8hpp.html" title="随机数分布函数">random/distribution.hpp</a> 中的分布函数； bit_gen 可以把任意引擎适配为指定 1-64 位字宽的随机源。</p>
 <h1 class="doxsection"><a class="anchor" id="next_int_algorithm"></a>
 next_int 无偏映射算法</h1>
 <p>使用 Lemire 算法将均匀分布的 64 位随机数无偏映射到 [0, max)：</p>
@@ -145,8 +268,828 @@ next_int 无偏映射算法</h1>
 </ol>
 <dl class="section see"><dt>参见</dt><dd><a href="https://www.iso.org/standard/54945.html">https://www.iso.org/standard/54945.html</a> </dd>
 <dd>
-<a href="https://csrc.nist.gov/projects/random-bit-generation">https://csrc.nist.gov/projects/random-bit-generation</a> </dd></dl>
-</div></div><!-- contents -->
+<a href="https://csrc.nist.gov/projects/random-bit-generation">https://csrc.nist.gov/projects/random-bit-generation</a></dd></dl>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">枚举类型说明</h2>
+<a id="ga519b41427b519ac5a91f9b262a6bc631" name="ga519b41427b519ac5a91f9b262a6bc631"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga519b41427b519ac5a91f9b262a6bc631">&#9670;&#160;</a></span>xoroshiro_scramble</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga519b41427b519ac5a91f9b262a6bc631">neforce::xoroshiro_scramble</a> : <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>异或移位旋转生成器的输出混淆方式 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga519b41427b519ac5a91f9b262a6bc631a883acd43c77567e1c3baced84ccf6ed7" name="gga519b41427b519ac5a91f9b262a6bc631a883acd43c77567e1c3baced84ccf6ed7"></a>PLUS&#160;</td><td class="fielddoc"><ul>
+<li>混淆：输出为两个状态字之和，速度最快 </li>
+</ul>
+</td></tr>
+<tr><td class="fieldname"><a id="gga519b41427b519ac5a91f9b262a6bc631a41478dbc562bc2cdaa328e2fa04558b2" name="gga519b41427b519ac5a91f9b262a6bc631a41478dbc562bc2cdaa328e2fa04558b2"></a>STAR_STAR&#160;</td><td class="fielddoc"><p>** 混淆：乘法混淆后循环移位，速度与质量折中 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga519b41427b519ac5a91f9b262a6bc631a94dd72b8bd6edcf98323d5b12f301841" name="gga519b41427b519ac5a91f9b262a6bc631a94dd72b8bd6edcf98323d5b12f301841"></a>PLUS_PLUS&#160;</td><td class="fielddoc"><p>++ 混淆：求和循环移位后加回状态字，统计质量最好 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="xoroshiro_8hpp_source.html">xoroshiro.hpp</a> 第 <a class="el" href="xoroshiro_8hpp_source.html#l00021">21</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="gad7308a4f518e33c93d83bf788d855399" name="gad7308a4f518e33c93d83bf788d855399"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad7308a4f518e33c93d83bf788d855399">&#9670;&#160;</a></span>bernoulli()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Engine&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::bernoulli </td>
+          <td>(</td>
+          <td class="paramtype">Engine &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>probability</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成服从伯努利分布的随机布尔值 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Engine</td><td>随机数引擎类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">engine</td><td>随机数引擎 </td></tr>
+    <tr><td class="paramname">probability</td><td>返回 true 的概率，取值范围 [0, 1] </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>以 probability 的概率返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="distribution_8hpp_source.html">distribution.hpp</a> 第 <a class="el" href="distribution_8hpp_source.html#l00104">104</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="distribution_8hpp_source.html#l00104">bernoulli()</a> , 以及 <a class="el" href="distribution_8hpp_source.html#l00053">uniform_real()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="distribution_8hpp_source.html#l00104">bernoulli()</a>.</p>
+
+</div>
+</div>
+<a id="ga8792ed7c3df7f3edabc6e488f402277b" name="ga8792ed7c3df7f3edabc6e488f402277b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8792ed7c3df7f3edabc6e488f402277b">&#9670;&#160;</a></span>engine_word_bits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Engine&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::engine_word_bits </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取满足 UniformRandomBitGenerator 的引擎单次输出的均匀随机位数 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Engine</td><td>随机数引擎类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>均匀随机位数 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="engine_8hpp_source.html">engine.hpp</a> 第 <a class="el" href="engine_8hpp_source.html#l00104">104</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="engine_8hpp_source.html#l00104">engine_word_bits()</a> , 以及 <a class="el" href="engine_8hpp_source.html#l00081">random_range_bits()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="engine_8hpp_source.html#l00104">engine_word_bits()</a>, <a class="el" href="engine_8hpp_source.html#l00119">extract_bits()</a> , 以及 <a class="el" href="distribution_8hpp_source.html#l00029">uniform_bits()</a>.</p>
+
+</div>
+</div>
+<a id="ga49e8d46065b8a6de4d9664177ce883b2" name="ga49e8d46065b8a6de4d9664177ce883b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga49e8d46065b8a6de4d9664177ce883b2">&#9670;&#160;</a></span>exponential()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Engine&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double neforce::exponential </td>
+          <td>(</td>
+          <td class="paramtype">Engine &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>lambda</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成服从指数分布的随机浮点数 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Engine</td><td>随机数引擎类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">engine</td><td>随机数引擎 </td></tr>
+    <tr><td class="paramname">lambda</td><td>速率参数，必须为正数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>服从 Exp(lambda) 的随机浮点数，期望为 1 / lambda </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="distribution_8hpp_source.html">distribution.hpp</a> 第 <a class="el" href="distribution_8hpp_source.html#l00150">150</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="math_8hpp_source.html#l00369">exponential()</a>, <a class="el" href="math_8hpp_source.html#l00565">logarithm_1p()</a> , 以及 <a class="el" href="distribution_8hpp_source.html#l00053">uniform_real()</a>.</p>
+
+</div>
+</div>
+<a id="gaebb4d096b4589e56eee6f2d237a569c0" name="gaebb4d096b4589e56eee6f2d237a569c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaebb4d096b4589e56eee6f2d237a569c0">&#9670;&#160;</a></span>extract_bits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Engine&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::extract_bits </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t &amp;</td>          <td class="paramname"><span class="paramname"><em>available</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Engine &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从随机数引擎中提取指定位数的均匀随机位 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Engine</td><td>随机数引擎类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">buffer</td><td>输入输出参数，位缓冲区，低位为尚未使用的随机位 </td></tr>
+    <tr><td class="paramname">available</td><td>输入输出参数，位缓冲区中可用的随机位数 </td></tr>
+    <tr><td class="paramname">engine</td><td>随机数引擎 </td></tr>
+    <tr><td class="paramname">count</td><td>需要提取的位数，取值范围 [1, 64] </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>提取到的 count 位均匀随机数 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="engine_8hpp_source.html">engine.hpp</a> 第 <a class="el" href="engine_8hpp_source.html#l00119">119</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a>, <a class="el" href="engine_8hpp_source.html#l00104">engine_word_bits()</a> , 以及 <a class="el" href="engine_8hpp_source.html#l00119">extract_bits()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="engine_8hpp_source.html#l00119">extract_bits()</a>.</p>
+
+</div>
+</div>
+<a id="ga1e5233a05d7780be1a4831bbaa5bab45" name="ga1e5233a05d7780be1a4831bbaa5bab45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1e5233a05d7780be1a4831bbaa5bab45">&#9670;&#160;</a></span>lemire_bounded()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Generator&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::lemire_bounded </td>
+          <td>(</td>
+          <td class="paramtype">Generator &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>gen</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>max</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用 Lemire 算法将均匀 64 位随机数无偏映射到 [0, max) </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Generator</td><td>无参可调用对象类型，返回均匀分布的 64 位随机数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">gen</td><td>随机数产生器 </td></tr>
+    <tr><td class="paramname">max</td><td>上限（不包含） </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>[0, max) 范围内的随机数，max 为 0 或 1 时返回 0</dd></dl>
+<p>相比简单取模，该算法避免了分布偏差，且期望拒绝次数小于 1 次。 </p>
+
+<p class="definition">在文件 <a class="el" href="engine_8hpp_source.html">engine.hpp</a> 第 <a class="el" href="engine_8hpp_source.html#l00031">31</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="msvc__intrinsic_8hpp_source.html#l00086">__umul128()</a>, <a class="el" href="engine_8hpp_source.html#l00031">lemire_bounded()</a> , 以及 <a class="el" href="algorithm_2compare_8hpp_source.html#l00133">max()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="engine_8hpp_source.html#l00031">lemire_bounded()</a>, <a class="el" href="engine_8hpp_source.html#l00202">neforce::random_engine&lt; Derived &gt;::next_int()</a>, <a class="el" href="secret_8hpp_source.html#l00055">neforce::secret::next_int()</a>, <a class="el" href="engine_8hpp_source.html#l00243">neforce::random_engine&lt; Derived &gt;::next_uint64()</a>, <a class="el" href="secret_8hpp_source.html#l00099">neforce::secret::next_uint64()</a> , 以及 <a class="el" href="distribution_8hpp_source.html#l00083">uniform_int()</a>.</p>
+
+</div>
+</div>
+<a id="ga680abc245c30a176454a0dbaa1f63a1a" name="ga680abc245c30a176454a0dbaa1f63a1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga680abc245c30a176454a0dbaa1f63a1a">&#9670;&#160;</a></span>log_uniform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Engine&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double neforce::log_uniform </td>
+          <td>(</td>
+          <td class="paramtype">Engine &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>min</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>max</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成服从对数均匀分布的随机浮点数 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Engine</td><td>随机数引擎类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">engine</td><td>随机数引擎 </td></tr>
+    <tr><td class="paramname">min</td><td>下限（包含），必须为正数 </td></tr>
+    <tr><td class="paramname">max</td><td>上限（不包含），必须大于 min </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>服从 [min, max) 上对数均匀分布的随机浮点数 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="distribution_8hpp_source.html">distribution.hpp</a> 第 <a class="el" href="distribution_8hpp_source.html#l00163">163</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="math_8hpp_source.html#l00447">exponential_e()</a>, <a class="el" href="distribution_8hpp_source.html#l00163">log_uniform()</a>, <a class="el" href="math_8hpp_source.html#l00500">logarithm_e()</a>, <a class="el" href="hexadecimal_8hpp_source.html#l00312">lower</a>, <a class="el" href="algorithm_2compare_8hpp_source.html#l00133">max()</a>, <a class="el" href="algorithm_2compare_8hpp_source.html#l00163">min()</a>, <a class="el" href="distribution_8hpp_source.html#l00053">uniform_real()</a> , 以及 <a class="el" href="hexadecimal_8hpp_source.html#l00313">upper</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="distribution_8hpp_source.html#l00163">log_uniform()</a>.</p>
+
+</div>
+</div>
+<a id="ga8023589606de5276d38a7c03cb1f2020" name="ga8023589606de5276d38a7c03cb1f2020"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8023589606de5276d38a7c03cb1f2020">&#9670;&#160;</a></span>normal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Engine&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double neforce::normal </td>
+          <td>(</td>
+          <td class="paramtype">Engine &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>mean</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>stddev</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成服从正态分布的随机浮点数 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Engine</td><td>随机数引擎类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">engine</td><td>随机数引擎 </td></tr>
+    <tr><td class="paramname">mean</td><td>均值 </td></tr>
+    <tr><td class="paramname">stddev</td><td>标准差，必须为正数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>服从 N(mean, stddev^2) 的随机浮点数</dd></dl>
+<p>使用 Marsaglia 极坐标法，不需要分布对象保存状态。 </p>
+
+<p class="definition">在文件 <a class="el" href="distribution_8hpp_source.html">distribution.hpp</a> 第 <a class="el" href="distribution_8hpp_source.html#l00125">125</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="math_8hpp_source.html#l00500">logarithm_e()</a>, <a class="el" href="distribution_8hpp_source.html#l00125">normal()</a>, <a class="el" href="math_8hpp_source.html#l00643">square_root()</a> , 以及 <a class="el" href="distribution_8hpp_source.html#l00053">uniform_real()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classneforce_1_1file.html#af34cbf5dbe64f13c32d6a031d65e60d4">neforce::file::file()</a>, <a class="el" href="distribution_8hpp_source.html#l00125">normal()</a>, <a class="el" href="classneforce_1_1file.html#ab6719e07552d4f7ddee87801ebca5edc">neforce::file::open()</a> , 以及 <a class="el" href="classneforce_1_1file.html#a252b7a76db73f8e8b8fcc4746c4d7c61">neforce::file::open()</a>.</p>
+
+</div>
+</div>
+<a id="ga0e3c4f80eca62fd73eb437bb446bebde" name="ga0e3c4f80eca62fd73eb437bb446bebde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0e3c4f80eca62fd73eb437bb446bebde">&#9670;&#160;</a></span>poisson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Engine&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::poisson </td>
+          <td>(</td>
+          <td class="paramtype">Engine &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>mean</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成服从泊松分布的随机整数 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Engine</td><td>随机数引擎类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">engine</td><td>随机数引擎 </td></tr>
+    <tr><td class="paramname">mean</td><td>均值，必须为非负数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>服从 Poisson(mean) 的随机整数 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="distribution_8hpp_source.html">distribution.hpp</a> 第 <a class="el" href="distribution_8hpp_source.html#l00178">178</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="math_8hpp_source.html#l00199">absolute()</a>, <a class="el" href="search_8hpp_source.html#l00391">count()</a>, <a class="el" href="math_8hpp_source.html#l00447">exponential_e()</a>, <a class="el" href="math_8hpp_source.html#l00767">floor()</a>, <a class="el" href="math_8hpp_source.html#l00500">logarithm_e()</a>, <a class="el" href="math_8hpp_source.html#l00744">logarithm_factorial()</a>, <a class="el" href="distribution_8hpp_source.html#l00178">poisson()</a>, <a class="el" href="math_8hpp_source.html#l00110">safe_truncate()</a>, <a class="el" href="math_8hpp_source.html#l00643">square_root()</a> , 以及 <a class="el" href="distribution_8hpp_source.html#l00053">uniform_real()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="distribution_8hpp_source.html#l00178">poisson()</a>.</p>
+
+</div>
+</div>
+<a id="ga406d5d3b26a660ecb1147ef173537d68" name="ga406d5d3b26a660ecb1147ef173537d68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga406d5d3b26a660ecb1147ef173537d68">&#9670;&#160;</a></span>random_range_bits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::random_range_bits </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>min_value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>max_value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>type_bits</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>根据均匀随机数范围计算均匀随机位数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">min_value</td><td>随机数下界 </td></tr>
+    <tr><td class="paramname">max_value</td><td>随机数上界 </td></tr>
+    <tr><td class="paramname">type_bits</td><td>随机数类型的位数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>均匀随机位数</dd></dl>
+<p>用于从随机数引擎的 <a class="el" href="group___compare_algorithms.html#ga7bddcf59f3f004edc5551486bdbf5595" title="返回两个值中的较小者">min()</a> / <a class="el" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057" title="返回两个值中的较大者">max()</a> 推导其单次输出包含的均匀随机位数， 要求 <a class="el" href="structneforce_1_1max__value.html" title="获取值列表中的最大值">max_value</a> - min_value + 1 为 2 的整数次幂。 </p>
+
+<p class="definition">在文件 <a class="el" href="engine_8hpp_source.html">engine.hpp</a> 第 <a class="el" href="engine_8hpp_source.html#l00081">81</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="engine_8hpp_source.html#l00081">random_range_bits()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="engine_8hpp_source.html#l00104">engine_word_bits()</a> , 以及 <a class="el" href="engine_8hpp_source.html#l00081">random_range_bits()</a>.</p>
+
+</div>
+</div>
+<a id="gaae0fe3b7cfd676e8aa4a7b81a3b3b5af" name="gaae0fe3b7cfd676e8aa4a7b81a3b3b5af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">&#9670;&#160;</a></span>random_seed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::random_seed </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成默认随机种子 </p>
+<dl class="section return"><dt>返回</dt><dd>64 位随机种子</dd></dl>
+<p>种子由当前时间戳、线程局部调用序号与地址熵混合得到， 同一时刻的多次调用也会返回互不相同的值，适合为多个生成器分别播种。 </p>
+
+<p class="reference">引用了 <a class="el" href="#gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">random_seed()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">random_seed()</a>, <a class="el" href="xoroshiro_8hpp_source.html#l00082">neforce::random_xoroshiro128&lt; Scramble &gt;::random_xoroshiro128()</a> , 以及 <a class="el" href="xoroshiro_8hpp_source.html#l00158">neforce::random_xoroshiro256&lt; Scramble &gt;::random_xoroshiro256()</a>.</p>
+
+</div>
+</div>
+<a id="ga003ff55050b4dd3ed330ff799c968043" name="ga003ff55050b4dd3ed330ff799c968043"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga003ff55050b4dd3ed330ff799c968043">&#9670;&#160;</a></span>splitmix64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::splitmix64 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>state</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>SplitMix64 种子扩展 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">state</td><td>输入输出参数，种子状态，调用后推进一个步长 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>混合后的 64 位随机数</dd></dl>
+<p>使用 SplitMix64 算法把单个种子扩展为任意长度且相互独立的随机状态字， 常用于为异或移位旋转类生成器播种。 </p>
+
+<p class="definition">在文件 <a class="el" href="engine_8hpp_source.html">engine.hpp</a> 第 <a class="el" href="engine_8hpp_source.html#l00063">63</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="engine_8hpp_source.html#l00063">splitmix64()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="xoroshiro_8hpp_source.html#l00094">neforce::random_xoroshiro128&lt; Scramble &gt;::set_seed()</a>, <a class="el" href="xoroshiro_8hpp_source.html#l00170">neforce::random_xoroshiro256&lt; Scramble &gt;::set_seed()</a> , 以及 <a class="el" href="engine_8hpp_source.html#l00063">splitmix64()</a>.</p>
+
+</div>
+</div>
+<a id="ga74ed1334e4a060dc65236747ec4dbd41" name="ga74ed1334e4a060dc65236747ec4dbd41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga74ed1334e4a060dc65236747ec4dbd41">&#9670;&#160;</a></span>uniform_bits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Engine&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::uniform_bits </td>
+          <td>(</td>
+          <td class="paramtype">Engine &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>bits</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从随机数引擎中提取指定位数的均匀随机位 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Engine</td><td>随机数引擎类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">engine</td><td>随机数引擎 </td></tr>
+    <tr><td class="paramname">bits</td><td>提取的位数，取值范围 [1, 64] </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>均匀分布于 [0, 2^bits) 的随机数 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="distribution_8hpp_source.html">distribution.hpp</a> 第 <a class="el" href="distribution_8hpp_source.html#l00029">29</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="engine_8hpp_source.html#l00104">engine_word_bits()</a> , 以及 <a class="el" href="distribution_8hpp_source.html#l00029">uniform_bits()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="distribution_8hpp_source.html#l00029">uniform_bits()</a>, <a class="el" href="distribution_8hpp_source.html#l00083">uniform_int()</a> , 以及 <a class="el" href="distribution_8hpp_source.html#l00053">uniform_real()</a>.</p>
+
+</div>
+</div>
+<a id="ga83ac88ea9032e8f7cf275800ac76e188" name="ga83ac88ea9032e8f7cf275800ac76e188"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga83ac88ea9032e8f7cf275800ac76e188">&#9670;&#160;</a></span>uniform_int()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Engine, typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T neforce::uniform_int </td>
+          <td>(</td>
+          <td class="paramtype">Engine &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>min</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>max</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成 [min, max) 范围内均匀分布的整数 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Engine</td><td>随机数引擎类型 </td></tr>
+    <tr><td class="paramname">T</td><td>整形类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">engine</td><td>随机数引擎 </td></tr>
+    <tr><td class="paramname">min</td><td>下限（包含） </td></tr>
+    <tr><td class="paramname">max</td><td>上限（不包含） </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>[min, max) 范围内的均匀随机整数，max 不大于 min 时返回 min </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="distribution_8hpp_source.html">distribution.hpp</a> 第 <a class="el" href="distribution_8hpp_source.html#l00083">83</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l00889">is_integral_v</a>, <a class="el" href="engine_8hpp_source.html#l00031">lemire_bounded()</a>, <a class="el" href="algorithm_2compare_8hpp_source.html#l00133">max()</a>, <a class="el" href="algorithm_2compare_8hpp_source.html#l00163">min()</a>, <a class="el" href="distribution_8hpp_source.html#l00029">uniform_bits()</a> , 以及 <a class="el" href="distribution_8hpp_source.html#l00083">uniform_int()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="distribution_8hpp_source.html#l00083">uniform_int()</a>.</p>
+
+</div>
+</div>
+<a id="ga17166f46c12d591e5a3f7065ac8d669a" name="ga17166f46c12d591e5a3f7065ac8d669a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga17166f46c12d591e5a3f7065ac8d669a">&#9670;&#160;</a></span>uniform_real() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Engine&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double neforce::uniform_real </td>
+          <td>(</td>
+          <td class="paramtype">Engine &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成 [0, 1) 范围内均匀分布的浮点数 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Engine</td><td>随机数引擎类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">engine</td><td>随机数引擎 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>[0, 1) 范围内的均匀随机浮点数</dd></dl>
+<p>使用 53 位随机精度构造，结果严格小于 1。 </p>
+
+<p class="definition">在文件 <a class="el" href="distribution_8hpp_source.html">distribution.hpp</a> 第 <a class="el" href="distribution_8hpp_source.html#l00053">53</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="distribution_8hpp_source.html#l00029">uniform_bits()</a> , 以及 <a class="el" href="distribution_8hpp_source.html#l00053">uniform_real()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="distribution_8hpp_source.html#l00104">bernoulli()</a>, <a class="el" href="distribution_8hpp_source.html#l00150">exponential()</a>, <a class="el" href="distribution_8hpp_source.html#l00163">log_uniform()</a>, <a class="el" href="distribution_8hpp_source.html#l00125">normal()</a>, <a class="el" href="distribution_8hpp_source.html#l00178">poisson()</a>, <a class="el" href="distribution_8hpp_source.html#l00053">uniform_real()</a> , 以及 <a class="el" href="distribution_8hpp_source.html#l00066">uniform_real()</a>.</p>
+
+</div>
+</div>
+<a id="gaba895c7fb204c532402376ba30b5662c" name="gaba895c7fb204c532402376ba30b5662c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaba895c7fb204c532402376ba30b5662c">&#9670;&#160;</a></span>uniform_real() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Engine&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double neforce::uniform_real </td>
+          <td>(</td>
+          <td class="paramtype">Engine &amp;</td>          <td class="paramname"><span class="paramname"><em>engine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>min</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>max</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成 [min, max) 范围内均匀分布的浮点数 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Engine</td><td>随机数引擎类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">engine</td><td>随机数引擎 </td></tr>
+    <tr><td class="paramname">min</td><td>下限（包含） </td></tr>
+    <tr><td class="paramname">max</td><td>上限（不包含） </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>[min, max) 范围内的均匀随机浮点数，max 不大于 min 时返回 min </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="distribution_8hpp_source.html">distribution.hpp</a> 第 <a class="el" href="distribution_8hpp_source.html#l00066">66</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="algorithm_2compare_8hpp_source.html#l00133">max()</a>, <a class="el" href="algorithm_2compare_8hpp_source.html#l00163">min()</a> , 以及 <a class="el" href="distribution_8hpp_source.html#l00053">uniform_real()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
@@ -159,7 +1102,7 @@ next_int 无偏映射算法</h1>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

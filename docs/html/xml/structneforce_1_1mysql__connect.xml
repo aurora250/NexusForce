@@ -1,17 +1,16 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1mysql__connect" kind="class" language="C++" prot="public" final="yes">
     <compoundname>neforce::mysql_connect</compoundname>
     <basecompoundref refid="structneforce_1_1sql__connect__base" prot="public" virt="non-virtual">neforce::sql_connect_base&lt; mysql_connect &gt;</basecompoundref>
     <includes refid="mysql__connect_8hpp" local="no">mysql_connect.hpp</includes>
     <sectiondef kind="protected-attrib">
-      <memberdef kind="variable" id="structneforce_1_1mysql__connect_1a8c63946838dd5fc13ecae93273145432" prot="protected" static="no" mutable="no">
-        <type>::MYSQL *</type>
-        <definition>::MYSQL* neforce::mysql_connect::link_</definition>
+      <memberdef kind="variable" id="structneforce_1_1mysql__connect_1abb9193f6327ad541d35ba20a8d52837f" prot="protected" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* neforce::mysql_connect::link_</definition>
         <argsstring></argsstring>
         <name>link_</name>
         <qualifiedname>neforce::mysql_connect::link_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>MySQL连接句柄 </para>
         </briefdescription>
@@ -19,10 +18,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" line="43" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" bodystart="43" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" line="43" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" bodystart="43" bodyend="-1"/>
         <referencedby refid="structneforce_1_1mysql__connect_1a205f1d56a356ca80208c3a8fecb1ef88" compoundref="mysql__connect_8hpp" startline="147" endline="147">connected</referencedby>
-        <referencedby refid="structneforce_1_1mysql__connect_1ac7ed41f46c01046b773387d56f6abd58" compoundref="mysql__connect_8hpp" startline="153" endline="153">is_valid</referencedby>
-        <referencedby refid="structneforce_1_1mysql__connect_1a2960515267260fa39bd1d9de79dca437" compoundref="mysql__connect_8hpp" startline="56" endline="56">mysql_connect</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1mysql__connect_1a9b6728be5b4c9945b10f0b736fb06632" prot="protected" static="no" mutable="no">
         <type>friend</type>
@@ -61,7 +58,6 @@
         <argsstring></argsstring>
         <name>last_errno_</name>
         <qualifiedname>neforce::mysql_connect::last_errno_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>最后错误码 </para>
         </briefdescription>
@@ -73,7 +69,7 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1mysql__connect_1a2960515267260fa39bd1d9de79dca437" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1mysql__connect_1a2960515267260fa39bd1d9de79dca437" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::mysql_connect::mysql_connect</definition>
         <argsstring>()</argsstring>
@@ -87,8 +83,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" line="56" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" bodystart="56" bodyend="56"/>
-        <references refid="structneforce_1_1mysql__connect_1a8c63946838dd5fc13ecae93273145432" compoundref="mysql__connect_8hpp" startline="43">link_</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" line="56" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1mysql__connect_1ad0e6d2ad38c7e4f60fe5bc8560fb91c9" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -105,7 +100,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" line="63" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" bodystart="63" bodyend="63"/>
-        <references refid="structneforce_1_1idb__connect_1af6d6225fcd7850973d08c130e9cb616e">neforce::idb_connect::close</references>
+        <references refid="structneforce_1_1mysql__connect_1a5469c3e322cf539246fc23550f31b25c">close</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1mysql__connect_1a95cc263aee05ad9eadd85fa216b6f1fb" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -186,6 +181,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" line="86" column="10"/>
+        <referencedby refid="structneforce_1_1mysql__connect_1ad0e6d2ad38c7e4f60fe5bc8560fb91c9" compoundref="mysql__connect_8hpp" startline="63" endline="63">~mysql_connect</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1mysql__connect_1a385aa8e9ee9d63b23481bed6199185c6" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="virtual">
         <type>bool</type>
@@ -221,14 +217,14 @@
         <references refid="structneforce_1_1mysql__connect_1a385aa8e9ee9d63b23481bed6199185c6">set_character_set</references>
         <referencedby refid="structneforce_1_1mysql__connect_1a385aa8e9ee9d63b23481bed6199185c6">set_character_set</referencedby>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1mysql__connect_1a6c6bfb9c1154c2bfc6bad901f7204413" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1mysql__connect_1aa7aa202329b581f0db2d817fea6230e1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::mysql_connect::set_options</definition>
-        <argsstring>(::mysql_option option, const string &amp;str) const noexcept</argsstring>
+        <argsstring>(mysql_option option, const string &amp;str) const noexcept</argsstring>
         <name>set_options</name>
         <qualifiedname>neforce::mysql_connect::set_options</qualifiedname>
         <param>
-          <type>::mysql_option</type>
+          <type><ref refid="group___my_s_q_l_1ga5c7da97a75c7f8df5cede448d81f3d67" kindref="member">mysql_option</ref></type>
           <declname>option</declname>
         </param>
         <param>
@@ -263,8 +259,8 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" line="101" column="11"/>
-        <references refid="structneforce_1_1mysql__connect_1a6c6bfb9c1154c2bfc6bad901f7204413">set_options</references>
-        <referencedby refid="structneforce_1_1mysql__connect_1a6c6bfb9c1154c2bfc6bad901f7204413">set_options</referencedby>
+        <references refid="structneforce_1_1mysql__connect_1aa7aa202329b581f0db2d817fea6230e1">set_options</references>
+        <referencedby refid="structneforce_1_1mysql__connect_1aa7aa202329b581f0db2d817fea6230e1">set_options</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1mysql__connect_1a8c13a9e0325c639888595254d5b996fe" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="virtual">
         <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
@@ -425,7 +421,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__stmt__exception" kindref="compound">database_stmt_exception</ref></parametername>
+<parametername><ref refid="structdatabase__stmt__exception" kindref="compound">database_stmt_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>创建失败时抛出 </para>
@@ -459,10 +455,10 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" line="147" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" bodystart="147" bodyend="147"/>
         <references refid="structneforce_1_1mysql__connect_1a205f1d56a356ca80208c3a8fecb1ef88" compoundref="mysql__connect_8hpp" startline="147" endline="147">connected</references>
-        <references refid="structneforce_1_1mysql__connect_1a8c63946838dd5fc13ecae93273145432" compoundref="mysql__connect_8hpp" startline="43">link_</references>
+        <references refid="structneforce_1_1mysql__connect_1abb9193f6327ad541d35ba20a8d52837f" compoundref="mysql__connect_8hpp" startline="43">link_</references>
         <referencedby refid="structneforce_1_1mysql__connect_1a205f1d56a356ca80208c3a8fecb1ef88" compoundref="mysql__connect_8hpp" startline="147" endline="147">connected</referencedby>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1mysql__connect_1ac7ed41f46c01046b773387d56f6abd58" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+      <memberdef kind="function" id="structneforce_1_1mysql__connect_1ac7ed41f46c01046b773387d56f6abd58" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="virtual">
         <type>bool</type>
         <definition>bool neforce::mysql_connect::is_valid</definition>
         <argsstring>() const noexcept override</argsstring>
@@ -479,11 +475,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" line="153" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" bodystart="153" bodyend="153"/>
-        <references refid="structneforce_1_1mysql__connect_1a8c63946838dd5fc13ecae93273145432" compoundref="mysql__connect_8hpp" startline="43">link_</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_connect.hpp" line="153" column="11"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1mysql__connect_1a38a633ff57d6888b9d694b300c5fd768" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::mysql_connect::batch_insert</definition>
         <argsstring>(const string &amp;table, const vector&lt; string &gt; &amp;columns, const vector&lt; vector&lt; string &gt; &gt; &amp;rows) override</argsstring>
         <name>batch_insert</name>
@@ -652,7 +647,7 @@
       <member refid="structneforce_1_1mysql__connect_1ac7ed41f46c01046b773387d56f6abd58" prot="public" virt="virtual"><scope>neforce::mysql_connect</scope><name>is_valid</name></member>
       <member refid="structneforce_1_1mysql__connect_1ab703ca32257f6da2e71f5af1d2e62a50" prot="private" virt="non-virtual"><scope>neforce::mysql_connect</scope><name>last_errno_</name></member>
       <member refid="structneforce_1_1mysql__connect_1a8456dbde64c1833354ab9d02e6da41bb" prot="private" virt="non-virtual"><scope>neforce::mysql_connect</scope><name>last_error_</name></member>
-      <member refid="structneforce_1_1mysql__connect_1a8c63946838dd5fc13ecae93273145432" prot="protected" virt="non-virtual"><scope>neforce::mysql_connect</scope><name>link_</name></member>
+      <member refid="structneforce_1_1mysql__connect_1abb9193f6327ad541d35ba20a8d52837f" prot="protected" virt="non-virtual"><scope>neforce::mysql_connect</scope><name>link_</name></member>
       <member refid="structneforce_1_1mysql__connect_1a2960515267260fa39bd1d9de79dca437" prot="public" virt="non-virtual"><scope>neforce::mysql_connect</scope><name>mysql_connect</name></member>
       <member refid="structneforce_1_1sql__connect__base_1a5c29e008e209ec188ce553222cc61f0b" prot="public" virt="virtual"><scope>neforce::mysql_connect</scope><name>native_handle</name></member>
       <member refid="structneforce_1_1mysql__connect_1a19299109ec26b85c13a467a8e1f8827d" prot="public" virt="virtual"><scope>neforce::mysql_connect</scope><name>prepare_statement</name></member>
@@ -662,7 +657,7 @@
       <member refid="structneforce_1_1sql__connect__base_1a5086b129f6620c26ec736934d49e88c6" prot="public" virt="virtual"><scope>neforce::mysql_connect</scope><name>rollback</name></member>
       <member refid="structneforce_1_1mysql__connect_1a6061e8debed8c46e998d446b0b262f42" prot="private" virt="non-virtual"><scope>neforce::mysql_connect</scope><name>rollback_sql</name></member>
       <member refid="structneforce_1_1mysql__connect_1a385aa8e9ee9d63b23481bed6199185c6" prot="public" virt="virtual"><scope>neforce::mysql_connect</scope><name>set_character_set</name></member>
-      <member refid="structneforce_1_1mysql__connect_1a6c6bfb9c1154c2bfc6bad901f7204413" prot="public" virt="non-virtual"><scope>neforce::mysql_connect</scope><name>set_options</name></member>
+      <member refid="structneforce_1_1mysql__connect_1aa7aa202329b581f0db2d817fea6230e1" prot="public" virt="non-virtual"><scope>neforce::mysql_connect</scope><name>set_options</name></member>
       <member refid="structneforce_1_1mysql__connect_1a9b6728be5b4c9945b10f0b736fb06632" prot="protected" virt="non-virtual"><scope>neforce::mysql_connect</scope><name>sql_connect_base&lt; mysql_connect &gt;</name></member>
       <member refid="structneforce_1_1sql__connect__base_1a8595e98e2e765023f8e2746cf099e0d3" prot="public" virt="virtual"><scope>neforce::mysql_connect</scope><name>table_exists</name></member>
       <member refid="structneforce_1_1mysql__connect_1ac072f212524a07276695c25496d5c55d" prot="private" virt="non-virtual"><scope>neforce::mysql_connect</scope><name>table_exists_query</name></member>

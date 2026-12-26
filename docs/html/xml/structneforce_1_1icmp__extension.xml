@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1icmp__extension" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::icmp_extension</compoundname>
+    <includes refid="icmp__message_8hpp" local="no">icmp_message.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1icmp__extension_1a053b55906568ae2af39bebe619a0c873" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::icmp_extension::version</definition>
+        <argsstring></argsstring>
+        <name>version</name>
+        <qualifiedname>neforce::icmp_extension::version</qualifiedname>
+        <briefdescription>
+<para>扩展版本，RFC 4884 为 2 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="222" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" bodystart="222" bodyend="222"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1icmp__extension_1a6d2b39603605154657ea1ce9abd35bb1" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+        <definition>uint16_t neforce::icmp_extension::checksum</definition>
+        <argsstring></argsstring>
+        <name>checksum</name>
+        <qualifiedname>neforce::icmp_extension::checksum</qualifiedname>
+        <briefdescription>
+<para>扩展校验和，0 表示未提供 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="223" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" bodystart="223" bodyend="223"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1icmp__extension_1a7bdc43f030120889dbff864a1114a355" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::icmp_extension::valid_checksum</definition>
+        <argsstring></argsstring>
+        <name>valid_checksum</name>
+        <qualifiedname>neforce::icmp_extension::valid_checksum</qualifiedname>
+        <briefdescription>
+<para>扩展校验和是否有效 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="224" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" bodystart="224" bodyend="224"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1icmp__extension_1a0588cd9528e9dfbd5d0ac7c02f2dd9e8" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1icmp__extension__object" kindref="compound">icmp_extension_object</ref> &gt;</type>
+        <definition>vector&lt;icmp_extension_object&gt; neforce::icmp_extension::objects</definition>
+        <argsstring></argsstring>
+        <name>objects</name>
+        <qualifiedname>neforce::icmp_extension::objects</qualifiedname>
+        <briefdescription>
+<para>扩展对象 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="225" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" bodystart="225" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>RFC 4884 多部分消息扩展 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>neforce::icmp_extension</label>
+        <link refid="structneforce_1_1icmp__extension"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>objects</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="2">
+        <label>neforce::vector&lt; neforce::icmp_extension_object &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="221" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" bodystart="221" bodyend="226"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1icmp__extension_1a6d2b39603605154657ea1ce9abd35bb1" prot="public" virt="non-virtual"><scope>neforce::icmp_extension</scope><name>checksum</name></member>
+      <member refid="structneforce_1_1icmp__extension_1a0588cd9528e9dfbd5d0ac7c02f2dd9e8" prot="public" virt="non-virtual"><scope>neforce::icmp_extension</scope><name>objects</name></member>
+      <member refid="structneforce_1_1icmp__extension_1a7bdc43f030120889dbff864a1114a355" prot="public" virt="non-virtual"><scope>neforce::icmp_extension</scope><name>valid_checksum</name></member>
+      <member refid="structneforce_1_1icmp__extension_1a053b55906568ae2af39bebe619a0c873" prot="public" virt="non-virtual"><scope>neforce::icmp_extension</scope><name>version</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

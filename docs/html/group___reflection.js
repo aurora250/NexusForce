@@ -68,6 +68,7 @@ var group___reflection =
       [ "property", "classneforce_1_1reflect_1_1type__builder.html#a1960ff53060cd1d15aeb6c2f590947ca", null ],
       [ "property", "classneforce_1_1reflect_1_1type__builder.html#aec7e4d35bee58f5e791d7dbfcfb7283f", null ],
       [ "readonly_property", "classneforce_1_1reflect_1_1type__builder.html#a93c4773b98864c239079273ca361e5bc", null ],
+      [ "signal", "classneforce_1_1reflect_1_1type__builder.html#a06e100ec7f58e3a72873fd3f494d9d0d", null ],
       [ "static_function", "classneforce_1_1reflect_1_1type__builder.html#aa3e2ba6db484d67c24c9ac9745912854", null ],
       [ "table_name", "classneforce_1_1reflect_1_1type__builder.html#aaa5ec023eb5c3de2e30a0ebecf6b00ed", null ]
     ] ],
@@ -129,8 +130,8 @@ var group___reflection =
       [ "properties", "classneforce_1_1reflect_1_1meta__type.html#ac151f0c3221e3bf171f36867d2aa0e67", null ],
       [ "property", "classneforce_1_1reflect_1_1meta__type.html#a7691d721351724cf3b27692dce36a350", null ],
       [ "register_signal", "classneforce_1_1reflect_1_1meta__type.html#ab64bad2e00e0e5c2c8b906cf7116262c", null ],
-      [ "resolve_bases", "classneforce_1_1reflect_1_1meta__type.html#afbe0ec185f665fabe9be5921d93157b1", null ],
-      [ "resolve_bases_unlocked", "classneforce_1_1reflect_1_1meta__type.html#af49d1f730db85515dd12e3ad9679d219", null ],
+      [ "resolve_bases", "classneforce_1_1reflect_1_1meta__type.html#a0d7095dee9a8c1147962b2d82c409c62", null ],
+      [ "resolve_bases_unlocked", "classneforce_1_1reflect_1_1meta__type.html#a7cc2b8a3beee5ba751b88da3a7f4a71e", null ],
       [ "set_table_name", "classneforce_1_1reflect_1_1meta__type.html#a83522039d766b6a9d364ed1d2b05a88f", null ],
       [ "signal_names", "classneforce_1_1reflect_1_1meta__type.html#af6e3daa67aa0845f44686afc2ef87076", null ],
       [ "size", "classneforce_1_1reflect_1_1meta__type.html#adff7aefdc07927664a641adc555d0aa5", null ],

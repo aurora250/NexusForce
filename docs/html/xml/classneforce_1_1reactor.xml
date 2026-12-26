@@ -1,0 +1,1192 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1reactor" kind="class" language="C++" prot="public">
+    <compoundname>neforce::reactor</compoundname>
+    <includes refid="reactor_8hpp" local="no">reactor.hpp</includes>
+    <innerclass refid="structneforce_1_1reactor_1_1options" prot="public">neforce::reactor::options</innerclass>
+    <innerclass refid="classneforce_1_1reactor_1_1executor" prot="public">neforce::reactor::executor</innerclass>
+    <innerclass refid="classneforce_1_1reactor_1_1work" prot="public">neforce::reactor::work</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classneforce_1_1reactor_1aa1f787a2b8e8a9ac05a63af040977845" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>backend</name>
+        <qualifiedname>neforce::reactor::backend</qualifiedname>
+        <enumvalue id="classneforce_1_1reactor_1aa1f787a2b8e8a9ac05a63af040977845acee059a84dc4bd66b41dbec1a7047a2f" prot="public">
+          <name>readiness</name>
+          <briefdescription>
+<para>epoll/kqueue 就绪模型 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1reactor_1aa1f787a2b8e8a9ac05a63af040977845a5bfc897d17a3b6c9efc35f3f85c8342d" prot="public">
+          <name>completion</name>
+          <briefdescription>
+<para>io_uring/IOCP 完成模型 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>事件循环后端类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="125" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" bodystart="125" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1reactor_1ad7b99ca9d4d4ff1a023054ee05af136d" prot="public" static="no">
+        <type>function&lt; void(<ref refid="group___core_types_1ga0bba73620340c4784419a6cad108552b" kindref="member">native_socket_type</ref> fd, <ref refid="group___i_o_context_1ga776d7096eec3221c481727238cfecb5b" kindref="member">epoll_event</ref> events, <ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref> ec)&gt;</type>
+        <definition>using neforce::reactor::fd_callback = function&lt;void(native_socket_type fd, epoll_event events, error_code ec)&gt;</definition>
+        <argsstring></argsstring>
+        <name>fd_callback</name>
+        <qualifiedname>neforce::reactor::fd_callback</qualifiedname>
+        <briefdescription>
+<para>描述符事件回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fd</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>socket 句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>events</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>epoll 事件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ec</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>错误码 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="116" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" bodystart="116" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classneforce_1_1reactor_1a7e86d886e6d8e29d2f2adf2d76d9083f" prot="private" static="no">
+        <type>function&lt; void(<ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref>, size_t, void *)&gt;</type>
+        <definition>using neforce::reactor::file_completion_callback = function&lt;void(error_code, size_t, void*)&gt;</definition>
+        <argsstring></argsstring>
+        <name>file_completion_callback</name>
+        <qualifiedname>neforce::reactor::file_completion_callback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="361" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" bodystart="361" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1reactor_1abf83956eb21b86ec8c04e217eb8b1c12" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::reactor::buffer_block_size</definition>
+        <argsstring></argsstring>
+        <name>buffer_block_size</name>
+        <qualifiedname>neforce::reactor::buffer_block_size</qualifiedname>
+        <briefdescription>
+<para>注册缓冲槽的单块大小 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="143" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" bodystart="143" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1reactor_1afa984747317711c3ee792322ec0366d8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class file_async</definition>
+        <argsstring></argsstring>
+        <name>file_async</name>
+        <qualifiedname>neforce::reactor::file_async</qualifiedname>
+        <param>
+          <type>file_async</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="355" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" bodystart="355" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classneforce_1_1reactor_1a37b1a01e9c79589e6566001e891c0c9c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class registered_buffer</definition>
+        <argsstring></argsstring>
+        <name>registered_buffer</name>
+        <qualifiedname>neforce::reactor::registered_buffer</qualifiedname>
+        <param>
+          <type>registered_buffer</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="368" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" bodystart="368" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1reactor_1a3a4d3e8da412dc9eb979a7e9728d5bc6" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; impl &gt;</type>
+        <definition>unique_ptr&lt;impl&gt; neforce::reactor::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>neforce::reactor::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="358" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" bodystart="358" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1reactor_1ac4ba52d21ea6117ed22c0e452a32ef04" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::reactor::reactor</definition>
+        <argsstring>()</argsstring>
+        <name>reactor</name>
+        <qualifiedname>neforce::reactor::reactor</qualifiedname>
+        <briefdescription>
+<para>构造 reactor </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="149" column="5"/>
+        <referencedby refid="classneforce_1_1reactor_1_1work_1a00981a4512e82691cfd306af7828e5bb" compoundref="reactor_8hpp" startline="469" endline="472">neforce::reactor::work::work</referencedby>
+        <referencedby refid="classneforce_1_1reactor_1a70033c7dac5c79918b0a631d16f84089">~reactor</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a787117f8a94b02e3a21a8e0427592126" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::reactor::reactor</definition>
+        <argsstring>(const options &amp;opts)</argsstring>
+        <name>reactor</name>
+        <qualifiedname>neforce::reactor::reactor</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1reactor_1_1options" kindref="compound">options</ref> &amp;</type>
+          <declname>opts</declname>
+        </param>
+        <briefdescription>
+<para>按配置构造 reactor </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>opts</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="155" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a70033c7dac5c79918b0a631d16f84089" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::reactor::~reactor</definition>
+        <argsstring>()</argsstring>
+        <name>~reactor</name>
+        <qualifiedname>neforce::reactor::~reactor</qualifiedname>
+        <briefdescription>
+<para>析构 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>自动 stop 并释放资源 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="162" column="5"/>
+        <references refid="classneforce_1_1reactor_1ac4ba52d21ea6117ed22c0e452a32ef04">reactor</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a29ddc36a0465e86b0752b2f5ef3cecb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::reactor::reactor</definition>
+        <argsstring>(const reactor &amp;)=delete</argsstring>
+        <name>reactor</name>
+        <qualifiedname>neforce::reactor::reactor</qualifiedname>
+        <param>
+          <type>const reactor &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="164" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a10a90c28f96f05981cfa34813b2d1486" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1reactor_1ac4ba52d21ea6117ed22c0e452a32ef04" kindref="member">reactor</ref> &amp;</type>
+        <definition>reactor &amp; neforce::reactor::operator=</definition>
+        <argsstring>(const reactor &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::reactor::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1reactor_1ac4ba52d21ea6117ed22c0e452a32ef04" kindref="member">reactor</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="165" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1ab775c9b673365c54d0de1dc63071ec57" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1reactor_1_1executor" kindref="compound">executor</ref></type>
+        <definition>executor neforce::reactor::get_executor</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>get_executor</name>
+        <qualifiedname>neforce::reactor::get_executor</qualifiedname>
+        <briefdescription>
+<para>获取默认执行器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="170" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a881f069b3b6b2d4d032fbc6aac0737d0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1reactor_1aa1f787a2b8e8a9ac05a63af040977845" kindref="member">backend</ref></type>
+        <definition>backend neforce::reactor::kind</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>kind</name>
+        <qualifiedname>neforce::reactor::kind</qualifiedname>
+        <briefdescription>
+<para>查询后端类型 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>后端类型 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="176" column="14"/>
+        <references refid="classneforce_1_1reactor_1a881f069b3b6b2d4d032fbc6aac0737d0">kind</references>
+        <referencedby refid="classneforce_1_1reactor_1a881f069b3b6b2d4d032fbc6aac0737d0">kind</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1af6f86af9df6f83b4a35331907f18e481" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::reactor::batch</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>batch</name>
+        <qualifiedname>neforce::reactor::batch</qualifiedname>
+        <briefdescription>
+<para>单轮最多处理的事件数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>批量上限 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="182" column="13"/>
+        <references refid="classneforce_1_1reactor_1af6f86af9df6f83b4a35331907f18e481">batch</references>
+        <referencedby refid="classneforce_1_1reactor_1af6f86af9df6f83b4a35331907f18e481">batch</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a5386f87f66f15f3f246dc4fc60bbf4c7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::reactor::buffer_pool_size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>buffer_pool_size</name>
+        <qualifiedname>neforce::reactor::buffer_pool_size</qualifiedname>
+        <briefdescription>
+<para>注册缓冲槽数量 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>缓冲槽数量 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="188" column="13"/>
+        <references refid="classneforce_1_1reactor_1a5386f87f66f15f3f246dc4fc60bbf4c7">buffer_pool_size</references>
+        <referencedby refid="classneforce_1_1reactor_1a5386f87f66f15f3f246dc4fc60bbf4c7">buffer_pool_size</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1ac6035d76cc1a5961ae2ccef299c4cfbd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::reactor::completion_pending</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>completion_pending</name>
+        <qualifiedname>neforce::reactor::completion_pending</qualifiedname>
+        <briefdescription>
+<para>查询 completion 后端尚未收割的操作数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>未完成操作数，readiness 后端恒为 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="194" column="13"/>
+        <references refid="classneforce_1_1reactor_1ac6035d76cc1a5961ae2ccef299c4cfbd">completion_pending</references>
+        <referencedby refid="classneforce_1_1reactor_1ac6035d76cc1a5961ae2ccef299c4cfbd">completion_pending</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a0e6656515c8a06f00bc8e5f1ff66c9f2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::reactor::has_registered_buffers</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_registered_buffers</name>
+        <qualifiedname>neforce::reactor::has_registered_buffers</qualifiedname>
+        <briefdescription>
+<para>检查注册缓冲是否已提交到内核 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已注册返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="200" column="11"/>
+        <references refid="classneforce_1_1reactor_1a0e6656515c8a06f00bc8e5f1ff66c9f2">has_registered_buffers</references>
+        <referencedby refid="classneforce_1_1reactor_1a0e6656515c8a06f00bc8e5f1ff66c9f2">has_registered_buffers</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a7ff7244b5a928ea42d915526f4928344" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::reactor::running_in_this_thread</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>running_in_this_thread</name>
+        <qualifiedname>neforce::reactor::running_in_this_thread</qualifiedname>
+        <briefdescription>
+<para>检查当前线程是否在该事件循环中 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>是返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="206" column="11"/>
+        <references refid="classneforce_1_1reactor_1a7ff7244b5a928ea42d915526f4928344">running_in_this_thread</references>
+        <referencedby refid="classneforce_1_1reactor_1a7ff7244b5a928ea42d915526f4928344">running_in_this_thread</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a041fd77f864290597e6a434d66323402" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::reactor::post</definition>
+        <argsstring>(function&lt; void()&gt; handler)</argsstring>
+        <name>post</name>
+        <qualifiedname>neforce::reactor::post</qualifiedname>
+        <param>
+          <type>function&lt; void()&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>将 handler 投递到队列末尾 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要执行的回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="212" column="10"/>
+        <references refid="classneforce_1_1reactor_1a041fd77f864290597e6a434d66323402">post</references>
+        <referencedby refid="classneforce_1_1reactor_1a041fd77f864290597e6a434d66323402">post</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1abcff982c6312bb30d15c8afb79f106c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::reactor::dispatch</definition>
+        <argsstring>(function&lt; void()&gt; handler)</argsstring>
+        <name>dispatch</name>
+        <qualifiedname>neforce::reactor::dispatch</qualifiedname>
+        <param>
+          <type>function&lt; void()&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>若当前在 reactor 线程上则立即执行 handler，否则 post </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要执行的回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="218" column="10"/>
+        <references refid="classneforce_1_1reactor_1abcff982c6312bb30d15c8afb79f106c8">dispatch</references>
+        <referencedby refid="classneforce_1_1reactor_1abcff982c6312bb30d15c8afb79f106c8">dispatch</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a51fd837cfc41dc9135cf355741cc5606" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::reactor::work_started</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>work_started</name>
+        <qualifiedname>neforce::reactor::work_started</qualifiedname>
+        <briefdescription>
+<para>登记一项未完成的异步操作 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>必须与 <ref refid="classneforce_1_1reactor_1a012a116037b2d4534ef45206537317da" kindref="member">work_finished()</ref> 严格配对，且每次配对只对应一项操作。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="224" column="10"/>
+        <references refid="classneforce_1_1reactor_1a51fd837cfc41dc9135cf355741cc5606">work_started</references>
+        <referencedby refid="classneforce_1_1reactor_1a51fd837cfc41dc9135cf355741cc5606">work_started</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a012a116037b2d4534ef45206537317da" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::reactor::work_finished</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>work_finished</name>
+        <qualifiedname>neforce::reactor::work_finished</qualifiedname>
+        <briefdescription>
+<para>标记一项异步操作已完成 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>必须与 <ref refid="classneforce_1_1reactor_1a51fd837cfc41dc9135cf355741cc5606" kindref="member">work_started()</ref> 严格配对，且每次配对只对应一项操作。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="230" column="10"/>
+        <references refid="classneforce_1_1reactor_1a012a116037b2d4534ef45206537317da">work_finished</references>
+        <referencedby refid="classneforce_1_1reactor_1_1executor_1a4ede15f37181013ffef4e5fda0e4d976" compoundref="reactor_8hpp" startline="423" endline="426">neforce::reactor::executor::acquire_work</referencedby>
+        <referencedby refid="classneforce_1_1reactor_1a012a116037b2d4534ef45206537317da">work_finished</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a200e44057c36ae2561b1c06804d43fea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::reactor::run</definition>
+        <argsstring>()</argsstring>
+        <name>run</name>
+        <qualifiedname>neforce::reactor::run</qualifiedname>
+        <briefdescription>
+<para>单线程阻塞驱动事件循环 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>执行的 handler 数量</para>
+</simplesect>
+循环直到 <ref refid="classneforce_1_1reactor_1af713748356c85d1b33248241c47b0a1a" kindref="member">stop()</ref> 被调用且无待处理工作。</para>
+<para><simplesect kind="note"><para>若需防止提前退出，使用 <ref refid="classneforce_1_1reactor_1_1work" kindref="compound">reactor::work</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="240" column="12"/>
+        <references refid="classneforce_1_1reactor_1a200e44057c36ae2561b1c06804d43fea">run</references>
+        <referencedby refid="classneforce_1_1reactor_1a200e44057c36ae2561b1c06804d43fea">run</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1aa652befa74a577fce5ac222fb6a8f71f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::reactor::run_pool</definition>
+        <argsstring>(size_t n)</argsstring>
+        <name>run_pool</name>
+        <qualifiedname>neforce::reactor::run_pool</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+<para>多线程并发驱动事件循环 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>线程数</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+启动 n 个线程同时调用 <ref refid="classneforce_1_1reactor_1a200e44057c36ae2561b1c06804d43fea" kindref="member">run()</ref>。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="248" column="10"/>
+        <references refid="classneforce_1_1reactor_1aa652befa74a577fce5ac222fb6a8f71f">run_pool</references>
+        <referencedby refid="classneforce_1_1reactor_1aa652befa74a577fce5ac222fb6a8f71f">run_pool</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a960ff771f11b7d4eeba625a9ebf9c3af" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::reactor::run_one</definition>
+        <argsstring>(milliseconds timeout=milliseconds{-1})</argsstring>
+        <name>run_one</name>
+        <qualifiedname>neforce::reactor::run_one</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>timeout</declname>
+          <defval><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref>{-1}</defval>
+        </param>
+        <briefdescription>
+<para>等待并执行一个就绪的 handler </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最大等待时间，-1 表示无限等待 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>执行的 handler 数量（0 或 1） </para>
+</simplesect>
+<simplesect kind="note"><para>依赖外部事件而尚未登记工作的场景，应使用 <ref refid="classneforce_1_1reactor_1_1work" kindref="compound">reactor::work</ref> 守卫或先调用 <ref refid="classneforce_1_1reactor_1a51fd837cfc41dc9135cf355741cc5606" kindref="member">work_started()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="256" column="12"/>
+        <references refid="classneforce_1_1reactor_1a960ff771f11b7d4eeba625a9ebf9c3af">run_one</references>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
+        <referencedby refid="classneforce_1_1reactor_1a960ff771f11b7d4eeba625a9ebf9c3af">run_one</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1aedc454e298e22960d52eb0be0f9cec61" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::reactor::poll</definition>
+        <argsstring>()</argsstring>
+        <name>poll</name>
+        <qualifiedname>neforce::reactor::poll</qualifiedname>
+        <briefdescription>
+<para>执行所有已就绪的 handler 后立即返回 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>执行的 handler 数量 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="262" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1adbf3bdd7e3a5febb36f8b1fd83f3fae2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::reactor::poll_one</definition>
+        <argsstring>()</argsstring>
+        <name>poll_one</name>
+        <qualifiedname>neforce::reactor::poll_one</qualifiedname>
+        <briefdescription>
+<para>非阻塞单次轮询 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>执行的 handler 数量 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="268" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1af713748356c85d1b33248241c47b0a1a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::reactor::stop</definition>
+        <argsstring>()</argsstring>
+        <name>stop</name>
+        <qualifiedname>neforce::reactor::stop</qualifiedname>
+        <briefdescription>
+<para>停止事件循环 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>设置停止标志并唤醒 <ref refid="classneforce_1_1reactor_1a200e44057c36ae2561b1c06804d43fea" kindref="member">run()</ref>。正在执行的 handler 会完成，不再启动新的迭代。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="275" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a48e3c81a7fb12fd8cc96e319aa7b391f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::reactor::stopped</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>stopped</name>
+        <qualifiedname>neforce::reactor::stopped</qualifiedname>
+        <briefdescription>
+<para>检查是否已停止 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="280" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a748a6c400fd2fe58d5c2554594678503" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::reactor::restart</definition>
+        <argsstring>()</argsstring>
+        <name>restart</name>
+        <qualifiedname>neforce::reactor::restart</qualifiedname>
+        <briefdescription>
+<para>重置停止标志，允许再次 <ref refid="classneforce_1_1reactor_1a200e44057c36ae2561b1c06804d43fea" kindref="member">run()</ref> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="285" column="10"/>
+        <references refid="classneforce_1_1reactor_1a748a6c400fd2fe58d5c2554594678503">restart</references>
+        <referencedby refid="classneforce_1_1reactor_1a748a6c400fd2fe58d5c2554594678503">restart</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a15e0e96f743437175d1094549a6d3fe4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::reactor::drain</definition>
+        <argsstring>()</argsstring>
+        <name>drain</name>
+        <qualifiedname>neforce::reactor::drain</qualifiedname>
+        <briefdescription>
+<para>排空已排队的工作后停止 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>执行的 handler 数量 </para>
+</simplesect>
+<simplesect kind="note"><para>只处理已排队的工作，不等待 fd 事件。 </para>
+</simplesect>
+<simplesect kind="note"><para>应在没有线程运行事件循环时调用。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="293" column="12"/>
+        <references refid="classneforce_1_1reactor_1a15e0e96f743437175d1094549a6d3fe4">drain</references>
+        <referencedby refid="classneforce_1_1reactor_1a15e0e96f743437175d1094549a6d3fe4">drain</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1aea5a5b7417cd66b1ae89ea39ae4d441f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::reactor::schedule_timer</definition>
+        <argsstring>(milliseconds delay, function&lt; void()&gt; handler)</argsstring>
+        <name>schedule_timer</name>
+        <qualifiedname>neforce::reactor::schedule_timer</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>delay</declname>
+        </param>
+        <param>
+          <type>function&lt; void()&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>调度一次性定时器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>delay</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>延迟毫秒数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>到期时执行的回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>定时器 ID，可用于 <ref refid="classneforce_1_1reactor_1a58aa0b873198f15014f4c7f0733f4513" kindref="member">cancel_timer()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="301" column="12"/>
+        <references refid="classneforce_1_1reactor_1aea5a5b7417cd66b1ae89ea39ae4d441f">schedule_timer</references>
+        <referencedby refid="classneforce_1_1reactor_1aea5a5b7417cd66b1ae89ea39ae4d441f">schedule_timer</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a58aa0b873198f15014f4c7f0733f4513" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::reactor::cancel_timer</definition>
+        <argsstring>(size_t timer_id)</argsstring>
+        <name>cancel_timer</name>
+        <qualifiedname>neforce::reactor::cancel_timer</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>timer_id</declname>
+        </param>
+        <briefdescription>
+<para>取消待执行的定时器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timer_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="classneforce_1_1reactor_1aea5a5b7417cd66b1ae89ea39ae4d441f" kindref="member">schedule_timer()</ref> 返回的 ID </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>找到并取消返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="308" column="10"/>
+        <references refid="classneforce_1_1reactor_1a58aa0b873198f15014f4c7f0733f4513">cancel_timer</references>
+        <referencedby refid="classneforce_1_1reactor_1a58aa0b873198f15014f4c7f0733f4513">cancel_timer</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a3a2a6bec0d9dcf19d6d4540997f60a28" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::reactor::add_fd</definition>
+        <argsstring>(native_socket_type fd, epoll_event events, fd_callback cb, bool edge_triggered=true)</argsstring>
+        <name>add_fd</name>
+        <qualifiedname>neforce::reactor::add_fd</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga0bba73620340c4784419a6cad108552b" kindref="member">native_socket_type</ref></type>
+          <declname>fd</declname>
+        </param>
+        <param>
+          <type><ref refid="group___i_o_context_1ga776d7096eec3221c481727238cfecb5b" kindref="member">epoll_event</ref></type>
+          <declname>events</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1reactor_1ad7b99ca9d4d4ff1a023054ee05af136d" kindref="member">fd_callback</ref></type>
+          <declname>cb</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>edge_triggered</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>注册 fd 进行事件监控 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fd</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要监控的文件描述符 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>events</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="group___i_o_context_1ga776d7096eec3221c481727238cfecb5b" kindref="member">epoll_event</ref> 事件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cb</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>事件就绪时的回调 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>edge_triggered</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否使用边缘触发模式，默认 true </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="317" column="10"/>
+        <references refid="classneforce_1_1reactor_1a3a2a6bec0d9dcf19d6d4540997f60a28">add_fd</references>
+        <referencedby refid="classneforce_1_1reactor_1a3a2a6bec0d9dcf19d6d4540997f60a28">add_fd</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a7079d0a08dd1d91246ffe99984b29547" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::reactor::mod_fd</definition>
+        <argsstring>(native_socket_type fd, epoll_event events, bool edge_triggered=true)</argsstring>
+        <name>mod_fd</name>
+        <qualifiedname>neforce::reactor::mod_fd</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga0bba73620340c4784419a6cad108552b" kindref="member">native_socket_type</ref></type>
+          <declname>fd</declname>
+        </param>
+        <param>
+          <type><ref refid="group___i_o_context_1ga776d7096eec3221c481727238cfecb5b" kindref="member">epoll_event</ref></type>
+          <declname>events</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>edge_triggered</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>修改已注册 fd 的事件掩码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fd</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已注册的文件描述符 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>events</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新的事件掩码 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>edge_triggered</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否使用边缘触发模式，默认 true </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="325" column="10"/>
+        <references refid="classneforce_1_1reactor_1a7079d0a08dd1d91246ffe99984b29547">mod_fd</references>
+        <referencedby refid="classneforce_1_1reactor_1a7079d0a08dd1d91246ffe99984b29547">mod_fd</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a4b77f959aed3f9275bb1814034b651ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::reactor::remove_fd</definition>
+        <argsstring>(native_socket_type fd)</argsstring>
+        <name>remove_fd</name>
+        <qualifiedname>neforce::reactor::remove_fd</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga0bba73620340c4784419a6cad108552b" kindref="member">native_socket_type</ref></type>
+          <declname>fd</declname>
+        </param>
+        <briefdescription>
+<para>取消 fd 的事件监控 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fd</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已注册的文件描述符 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="331" column="10"/>
+        <references refid="classneforce_1_1reactor_1a4b77f959aed3f9275bb1814034b651ac">remove_fd</references>
+        <referencedby refid="classneforce_1_1reactor_1a4b77f959aed3f9275bb1814034b651ac">remove_fd</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1aeac5f379144066f1b842fa53d10901cc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; <ref refid="group___i_o_context_1gaa167c80bd407f14f2304f6098df2f5f2" kindref="member">io_event</ref> &gt; &gt;</type>
+        <definition>task&lt; result&lt; io_event &gt; &gt; neforce::reactor::async_wait</definition>
+        <argsstring>(native_socket_type handle, io_event interest, cancellation_slot slot)</argsstring>
+        <name>async_wait</name>
+        <qualifiedname>neforce::reactor::async_wait</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga0bba73620340c4784419a6cad108552b" kindref="member">native_socket_type</ref></type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type><ref refid="group___i_o_context_1gaa167c80bd407f14f2304f6098df2f5f2" kindref="member">io_event</ref></type>
+          <declname>interest</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+<para>等待句柄就绪 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>interest</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>关注的事件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>就绪的事件</para>
+</simplesect>
+完成或取消后自动注销 fd。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="343" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1ad747c581b409312a7f6a03f48ff80939" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; result&lt; size_t &gt; &gt; neforce::reactor::async_submit</definition>
+        <argsstring>(io_request request, cancellation_slot slot)</argsstring>
+        <name>async_submit</name>
+        <qualifiedname>neforce::reactor::async_submit</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1io__request" kindref="compound">io_request</ref></type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+<para>以完成语义提交一次 I/O </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>完成的字节数；accept 返回新句柄 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="351" column="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1reactor_1aa92e50c471664a97e96adda70c56a57c" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * neforce::reactor::iocp_handle</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>iocp_handle</name>
+        <qualifiedname>neforce::reactor::iocp_handle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="363" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a9c1fbbd8f5940c14f7bdf4561d7226cb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::reactor::register_file_completion</definition>
+        <argsstring>(uintptr_t key, file_completion_callback callback)</argsstring>
+        <name>register_file_completion</name>
+        <qualifiedname>neforce::reactor::register_file_completion</qualifiedname>
+        <param>
+          <type>uintptr_t</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>file_completion_callback</type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="364" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a7802d4868cd1a3e933fe954d815ffc9a" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::reactor::unregister_file_completion</definition>
+        <argsstring>(uintptr_t key) noexcept</argsstring>
+        <name>unregister_file_completion</name>
+        <qualifiedname>neforce::reactor::unregister_file_completion</qualifiedname>
+        <param>
+          <type>uintptr_t</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="365" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1a2a70e40444225c2eca5ecdecfb49cba9" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::reactor::acquire_buffer</definition>
+        <argsstring>(uint32_t &amp;index, void *&amp;data, size_t &amp;size) noexcept</argsstring>
+        <name>acquire_buffer</name>
+        <qualifiedname>neforce::reactor::acquire_buffer</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &amp;</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>void *&amp;</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t &amp;</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="370" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1reactor_1aa1c7f95f67c4b9df078e92aaed465db8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::reactor::release_buffer</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>release_buffer</name>
+        <qualifiedname>neforce::reactor::release_buffer</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="371" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>统一异步操作核心 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>合并 I/O 多路复用、定时器管理和工作投递。</para>
+<para>使用示例： <programlisting><codeline><highlight class="normal"><ref refid="classneforce_1_1reactor_1ac4ba52d21ea6117ed22c0e452a32ef04" kindref="member">reactor</ref><sp/>ctx;</highlight></codeline>
+<codeline><highlight class="normal">ctx.post([]<sp/>{<sp/><ref refid="group___console_i_o_1ga9c4e1ac58957b1892c3091006222f66b" kindref="member">println</ref>(</highlight><highlight class="stringliteral">&quot;async<sp/>work&quot;</highlight><highlight class="normal">);<sp/>});</highlight></codeline>
+<codeline><highlight class="normal">ctx.schedule_timer(1000,<sp/>[]<sp/>{<sp/><ref refid="group___console_i_o_1ga9c4e1ac58957b1892c3091006222f66b" kindref="member">println</ref>(</highlight><highlight class="stringliteral">&quot;1<sp/>second<sp/>later&quot;</highlight><highlight class="normal">);<sp/>});</highlight></codeline>
+<codeline><highlight class="normal">ctx.run();<sp/></highlight><highlight class="comment">//<sp/>驱动事件循环</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="108" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" bodystart="108" bodyend="372"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1reactor_1a2a70e40444225c2eca5ecdecfb49cba9" prot="private" virt="non-virtual"><scope>neforce::reactor</scope><name>acquire_buffer</name></member>
+      <member refid="classneforce_1_1reactor_1a3a2a6bec0d9dcf19d6d4540997f60a28" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>add_fd</name></member>
+      <member refid="classneforce_1_1reactor_1ad747c581b409312a7f6a03f48ff80939" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>async_submit</name></member>
+      <member refid="classneforce_1_1reactor_1aeac5f379144066f1b842fa53d10901cc" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>async_wait</name></member>
+      <member refid="classneforce_1_1reactor_1aa1f787a2b8e8a9ac05a63af040977845" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>backend</name></member>
+      <member refid="classneforce_1_1reactor_1af6f86af9df6f83b4a35331907f18e481" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>batch</name></member>
+      <member refid="classneforce_1_1reactor_1abf83956eb21b86ec8c04e217eb8b1c12" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>buffer_block_size</name></member>
+      <member refid="classneforce_1_1reactor_1a5386f87f66f15f3f246dc4fc60bbf4c7" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>buffer_pool_size</name></member>
+      <member refid="classneforce_1_1reactor_1a58aa0b873198f15014f4c7f0733f4513" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>cancel_timer</name></member>
+      <member refid="classneforce_1_1reactor_1ac6035d76cc1a5961ae2ccef299c4cfbd" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>completion_pending</name></member>
+      <member refid="classneforce_1_1reactor_1abcff982c6312bb30d15c8afb79f106c8" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>dispatch</name></member>
+      <member refid="classneforce_1_1reactor_1a15e0e96f743437175d1094549a6d3fe4" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>drain</name></member>
+      <member refid="classneforce_1_1reactor_1ad7b99ca9d4d4ff1a023054ee05af136d" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>fd_callback</name></member>
+      <member refid="classneforce_1_1reactor_1a7e86d886e6d8e29d2f2adf2d76d9083f" prot="private" virt="non-virtual"><scope>neforce::reactor</scope><name>file_completion_callback</name></member>
+      <member refid="classneforce_1_1reactor_1ab775c9b673365c54d0de1dc63071ec57" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>get_executor</name></member>
+      <member refid="classneforce_1_1reactor_1a0e6656515c8a06f00bc8e5f1ff66c9f2" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>has_registered_buffers</name></member>
+      <member refid="classneforce_1_1reactor_1a3a4d3e8da412dc9eb979a7e9728d5bc6" prot="private" virt="non-virtual"><scope>neforce::reactor</scope><name>impl_</name></member>
+      <member refid="classneforce_1_1reactor_1aa92e50c471664a97e96adda70c56a57c" prot="private" virt="non-virtual"><scope>neforce::reactor</scope><name>iocp_handle</name></member>
+      <member refid="classneforce_1_1reactor_1a881f069b3b6b2d4d032fbc6aac0737d0" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>kind</name></member>
+      <member refid="classneforce_1_1reactor_1a7079d0a08dd1d91246ffe99984b29547" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>mod_fd</name></member>
+      <member refid="classneforce_1_1reactor_1a10a90c28f96f05981cfa34813b2d1486" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1reactor_1aedc454e298e22960d52eb0be0f9cec61" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>poll</name></member>
+      <member refid="classneforce_1_1reactor_1adbf3bdd7e3a5febb36f8b1fd83f3fae2" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>poll_one</name></member>
+      <member refid="classneforce_1_1reactor_1a041fd77f864290597e6a434d66323402" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>post</name></member>
+      <member refid="classneforce_1_1reactor_1ac4ba52d21ea6117ed22c0e452a32ef04" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>reactor</name></member>
+      <member refid="classneforce_1_1reactor_1a787117f8a94b02e3a21a8e0427592126" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>reactor</name></member>
+      <member refid="classneforce_1_1reactor_1a29ddc36a0465e86b0752b2f5ef3cecb8" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>reactor</name></member>
+      <member refid="classneforce_1_1reactor_1a9c1fbbd8f5940c14f7bdf4561d7226cb" prot="private" virt="non-virtual"><scope>neforce::reactor</scope><name>register_file_completion</name></member>
+      <member refid="classneforce_1_1reactor_1aa1c7f95f67c4b9df078e92aaed465db8" prot="private" virt="non-virtual"><scope>neforce::reactor</scope><name>release_buffer</name></member>
+      <member refid="classneforce_1_1reactor_1a4b77f959aed3f9275bb1814034b651ac" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>remove_fd</name></member>
+      <member refid="classneforce_1_1reactor_1a748a6c400fd2fe58d5c2554594678503" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>restart</name></member>
+      <member refid="classneforce_1_1reactor_1a200e44057c36ae2561b1c06804d43fea" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>run</name></member>
+      <member refid="classneforce_1_1reactor_1a960ff771f11b7d4eeba625a9ebf9c3af" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>run_one</name></member>
+      <member refid="classneforce_1_1reactor_1aa652befa74a577fce5ac222fb6a8f71f" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>run_pool</name></member>
+      <member refid="classneforce_1_1reactor_1a7ff7244b5a928ea42d915526f4928344" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>running_in_this_thread</name></member>
+      <member refid="classneforce_1_1reactor_1aea5a5b7417cd66b1ae89ea39ae4d441f" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>schedule_timer</name></member>
+      <member refid="classneforce_1_1reactor_1af713748356c85d1b33248241c47b0a1a" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>stop</name></member>
+      <member refid="classneforce_1_1reactor_1a48e3c81a7fb12fd8cc96e319aa7b391f" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>stopped</name></member>
+      <member refid="classneforce_1_1reactor_1a7802d4868cd1a3e933fe954d815ffc9a" prot="private" virt="non-virtual"><scope>neforce::reactor</scope><name>unregister_file_completion</name></member>
+      <member refid="classneforce_1_1reactor_1a012a116037b2d4534ef45206537317da" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>work_finished</name></member>
+      <member refid="classneforce_1_1reactor_1a51fd837cfc41dc9135cf355741cc5606" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>work_started</name></member>
+      <member refid="classneforce_1_1reactor_1a70033c7dac5c79918b0a631d16f84089" prot="public" virt="non-virtual"><scope>neforce::reactor</scope><name>~reactor</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

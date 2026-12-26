@@ -1,0 +1,446 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http3__message__codec" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::http3_message_codec</compoundname>
+    <includes refid="http3__protocol_8hpp" local="no">http3_protocol.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http3__message__codec_1a430716a60b2f28d660007223a716348e" prot="private" static="no" mutable="no">
+        <type>qpack_encoder</type>
+        <definition>qpack_encoder neforce::http::http3_message_codec::encoder_</definition>
+        <argsstring></argsstring>
+        <name>encoder_</name>
+        <qualifiedname>neforce::http::http3_message_codec::encoder_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="209" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="209" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http3__message__codec_1a5ed43c71ec31dd03d945cd236247ded6" prot="private" static="no" mutable="no">
+        <type>qpack_decoder</type>
+        <definition>qpack_decoder neforce::http::http3_message_codec::decoder_</definition>
+        <argsstring></argsstring>
+        <name>decoder_</name>
+        <qualifiedname>neforce::http::http3_message_codec::decoder_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="210" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="210" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__message__codec_1abd7e8180e00c28481acfb87af2e61eb7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http3_message_codec::decode_head</definition>
+        <argsstring>(uint64_t stream_id, string_view field_section, bool response, http3_request_head &amp;head, http3_error &amp;error)</argsstring>
+        <name>decode_head</name>
+        <qualifiedname>neforce::http::http3_message_codec::decode_head</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>field_section</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>response</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http3__request__head" kindref="compound">http3_request_head</ref> &amp;</type>
+          <declname>head</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p3_1ga60970e0db5a69fc0d5bb0bcb7d48054e" kindref="member">http3_error</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="211" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__message__codec_1a0f6ba93cae04b111fcf71f62252574d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http3_message_codec::http3_message_codec</definition>
+        <argsstring>()</argsstring>
+        <name>http3_message_codec</name>
+        <qualifiedname>neforce::http::http3_message_codec::http3_message_codec</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="215" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__message__codec_1a2a137853ebbe86d64cdc90571d836a0e" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1http3__encoded__request" kindref="compound">http3_encoded_request</ref></type>
+        <definition>http3_encoded_request neforce::http::http3_message_codec::encode_request</definition>
+        <argsstring>(uint64_t stream_id, const http3_request_head &amp;head, string_view body, bool last=true)</argsstring>
+        <name>encode_request</name>
+        <qualifiedname>neforce::http::http3_message_codec::encode_request</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http3__request__head" kindref="compound">http3_request_head</ref> &amp;</type>
+          <declname>head</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>body</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>last</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>编码请求 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求流 ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>head</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求头 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>body</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求正文 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否结束请求流 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>编码结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="225" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__message__codec_1aaba8a4270637be36133432fbd0d7ca01" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http3_message_codec::decode_request_head</definition>
+        <argsstring>(uint64_t stream_id, string_view field_section, http3_request_head &amp;head, http3_error &amp;error)</argsstring>
+        <name>decode_request_head</name>
+        <qualifiedname>neforce::http::http3_message_codec::decode_request_head</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>field_section</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http3__request__head" kindref="compound">http3_request_head</ref> &amp;</type>
+          <declname>head</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p3_1ga60970e0db5a69fc0d5bb0bcb7d48054e" kindref="member">http3_error</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+<para>解码请求头字段段 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求流 ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>field_section</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>QPACK 字段段 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>head</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出请求头 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出 HTTP/3 错误 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="236" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__message__codec_1aa39b2b27fd20e35d5ab158d4134f1e35" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1http3__encoded__request" kindref="compound">http3_encoded_request</ref></type>
+        <definition>http3_encoded_request neforce::http::http3_message_codec::encode_response</definition>
+        <argsstring>(uint64_t stream_id, uint16_t status, const vector&lt; qpack_field &gt; &amp;fields, string_view body, bool last=true)</argsstring>
+        <name>encode_response</name>
+        <qualifiedname>neforce::http::http3_message_codec::encode_response</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>status</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; qpack_field &gt; &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>body</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>last</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="239" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__message__codec_1a65c2ab13a9b9c93a961d860e09e2e8e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http3_message_codec::decode_response_head</definition>
+        <argsstring>(uint64_t stream_id, string_view field_section, http3_request_head &amp;head, http3_error &amp;error)</argsstring>
+        <name>decode_response_head</name>
+        <qualifiedname>neforce::http::http3_message_codec::decode_response_head</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>field_section</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http3__request__head" kindref="compound">http3_request_head</ref> &amp;</type>
+          <declname>head</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p3_1ga60970e0db5a69fc0d5bb0bcb7d48054e" kindref="member">http3_error</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+<para>解码并校验响应字段段 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="246" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__message__codec_1ade7b72058091edc5d1df7c6a15ec0cd8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http3_message_codec::decode_trailers</definition>
+        <argsstring>(uint64_t stream_id, string_view field_section, vector&lt; qpack_field &gt; &amp;trailers, http3_error &amp;error)</argsstring>
+        <name>decode_trailers</name>
+        <qualifiedname>neforce::http::http3_message_codec::decode_trailers</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>field_section</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; qpack_field &gt; &amp;</type>
+          <declname>trailers</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p3_1ga60970e0db5a69fc0d5bb0bcb7d48054e" kindref="member">http3_error</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+<para>解码并校验尾部字段段 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>字段语义错误返回 message_error，QPACK 解码错误返回连接级错误。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="254" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__message__codec_1a81c2d410f429d3f0317dac09c27e32a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http3_message_codec::feed_encoder_stream</definition>
+        <argsstring>(const byte_t *data, size_t len, http3_error &amp;error)</argsstring>
+        <name>feed_encoder_stream</name>
+        <qualifiedname>neforce::http::http3_message_codec::feed_encoder_stream</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p3_1ga60970e0db5a69fc0d5bb0bcb7d48054e" kindref="member">http3_error</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+<para>处理 QPACK 编码器流数据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出错误 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="264" column="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__message__codec_1a81d0ad6c1dc7d248c1dc45fa8e44b7c2" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::http::http3_message_codec::take_decoder_stream</definition>
+        <argsstring>()</argsstring>
+        <name>take_decoder_stream</name>
+        <qualifiedname>neforce::http::http3_message_codec::take_decoder_stream</qualifiedname>
+        <briefdescription>
+<para>取出 QPACK 解码器流输出 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>解码器流指令 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="270" column="18"/>
+        <references refid="group___h_t_t_p3_1ggaa59cb7dd8fa19d24355f44698929926aa69cf4c7ca3b11d2d90366db22022178a" compoundref="http3__protocol_8hpp" startline="70">qpack_encoder</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__message__codec_1ada4d302992d7ec83bb035682043ce1fe" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>qpack_encoder &amp;</type>
+        <definition>qpack_encoder &amp; neforce::http::http3_message_codec::encoder</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>encoder</name>
+        <qualifiedname>neforce::http::http3_message_codec::encoder</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="272" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__message__codec_1acfd6dbd52e2d41d9eb84a855f053e190" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>qpack_decoder &amp;</type>
+        <definition>qpack_decoder &amp; neforce::http::http3_message_codec::decoder</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>decoder</name>
+        <qualifiedname>neforce::http::http3_message_codec::decoder</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="274" column="20"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>HTTP/3 请求/响应字段段与正文编解码 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="207" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="207" bodyend="275"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http3__message__codec_1abd7e8180e00c28481acfb87af2e61eb7" prot="private" virt="non-virtual"><scope>neforce::http::http3_message_codec</scope><name>decode_head</name></member>
+      <member refid="classneforce_1_1http_1_1http3__message__codec_1aaba8a4270637be36133432fbd0d7ca01" prot="public" virt="non-virtual"><scope>neforce::http::http3_message_codec</scope><name>decode_request_head</name></member>
+      <member refid="classneforce_1_1http_1_1http3__message__codec_1a65c2ab13a9b9c93a961d860e09e2e8e5" prot="public" virt="non-virtual"><scope>neforce::http::http3_message_codec</scope><name>decode_response_head</name></member>
+      <member refid="classneforce_1_1http_1_1http3__message__codec_1ade7b72058091edc5d1df7c6a15ec0cd8" prot="public" virt="non-virtual"><scope>neforce::http::http3_message_codec</scope><name>decode_trailers</name></member>
+      <member refid="classneforce_1_1http_1_1http3__message__codec_1acfd6dbd52e2d41d9eb84a855f053e190" prot="public" virt="non-virtual"><scope>neforce::http::http3_message_codec</scope><name>decoder</name></member>
+      <member refid="classneforce_1_1http_1_1http3__message__codec_1a5ed43c71ec31dd03d945cd236247ded6" prot="private" virt="non-virtual"><scope>neforce::http::http3_message_codec</scope><name>decoder_</name></member>
+      <member refid="classneforce_1_1http_1_1http3__message__codec_1a2a137853ebbe86d64cdc90571d836a0e" prot="public" virt="non-virtual"><scope>neforce::http::http3_message_codec</scope><name>encode_request</name></member>
+      <member refid="classneforce_1_1http_1_1http3__message__codec_1aa39b2b27fd20e35d5ab158d4134f1e35" prot="public" virt="non-virtual"><scope>neforce::http::http3_message_codec</scope><name>encode_response</name></member>
+      <member refid="classneforce_1_1http_1_1http3__message__codec_1ada4d302992d7ec83bb035682043ce1fe" prot="public" virt="non-virtual"><scope>neforce::http::http3_message_codec</scope><name>encoder</name></member>
+      <member refid="classneforce_1_1http_1_1http3__message__codec_1a430716a60b2f28d660007223a716348e" prot="private" virt="non-virtual"><scope>neforce::http::http3_message_codec</scope><name>encoder_</name></member>
+      <member refid="classneforce_1_1http_1_1http3__message__codec_1a81c2d410f429d3f0317dac09c27e32a8" prot="public" virt="non-virtual"><scope>neforce::http::http3_message_codec</scope><name>feed_encoder_stream</name></member>
+      <member refid="classneforce_1_1http_1_1http3__message__codec_1a0f6ba93cae04b111fcf71f62252574d8" prot="public" virt="non-virtual"><scope>neforce::http::http3_message_codec</scope><name>http3_message_codec</name></member>
+      <member refid="classneforce_1_1http_1_1http3__message__codec_1a81d0ad6c1dc7d248c1dc45fa8e44b7c2" prot="public" virt="non-virtual"><scope>neforce::http::http3_message_codec</scope><name>take_decoder_stream</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

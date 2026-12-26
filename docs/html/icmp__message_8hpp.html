@@ -1,0 +1,227 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: icmp_message.hpp 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('icmp__message_8hpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">icmp_message.hpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>ICMPv4 报文、IPv4 封装与 RFC 4884 扩展解析  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="vector_8hpp_source.html">NeForce/core/container/vector.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="endian_8hpp_source.html">NeForce/core/memory/endian.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ip__address_8hpp_source.html">NeForce/network/util/ip_address.hpp</a>&quot;</code><br />
+<code>#include &quot;NeForce/network/util/network_exception.hpp&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+icmp_message.hpp 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="icmp__message_8hpp__incl.svg" width="2668" height="2198"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="icmp__message_8hpp_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Aicmp_5Fheader" id="r_neforce_3A_3Aicmp_5Fheader"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icmp__header.html">neforce::icmp_header</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Echo/Timestamp 类 ICMP 的 8 字节头  <a href="structneforce_1_1icmp__header.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aicmp_5Fecho" id="r_neforce_3A_3Aicmp_5Fecho"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icmp__echo.html">neforce::icmp_echo</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Echo Request/Reply 的可变部分  <a href="structneforce_1_1icmp__echo.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aicmp_5Fdestination_5Funreachable" id="r_neforce_3A_3Aicmp_5Fdestination_5Funreachable"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icmp__destination__unreachable.html">neforce::icmp_destination_unreachable</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destination Unreachable 的可变部分  <a href="structneforce_1_1icmp__destination__unreachable.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aicmp_5Fredirect" id="r_neforce_3A_3Aicmp_5Fredirect"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icmp__redirect.html">neforce::icmp_redirect</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redirect 的可变部分  <a href="structneforce_1_1icmp__redirect.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aicmp_5Ftime_5Fexceeded" id="r_neforce_3A_3Aicmp_5Ftime_5Fexceeded"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icmp__time__exceeded.html">neforce::icmp_time_exceeded</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time Exceeded 的可变部分  <a href="structneforce_1_1icmp__time__exceeded.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aicmp_5Fparameter_5Fproblem" id="r_neforce_3A_3Aicmp_5Fparameter_5Fproblem"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icmp__parameter__problem.html">neforce::icmp_parameter_problem</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parameter Problem 的可变部分  <a href="structneforce_1_1icmp__parameter__problem.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aicmp_5Ftimestamp" id="r_neforce_3A_3Aicmp_5Ftimestamp"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icmp__timestamp.html">neforce::icmp_timestamp</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timestamp Request/Reply 的可变部分  <a href="structneforce_1_1icmp__timestamp.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aicmp_5Faddress_5Fmask" id="r_neforce_3A_3Aicmp_5Faddress_5Fmask"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icmp__address__mask.html">neforce::icmp_address_mask</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Address Mask Request/Reply 的可变部分  <a href="structneforce_1_1icmp__address__mask.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aicmp_5Fextension_5Fobject" id="r_neforce_3A_3Aicmp_5Fextension_5Fobject"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icmp__extension__object.html">neforce::icmp_extension_object</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">RFC 4884 扩展对象  <a href="structneforce_1_1icmp__extension__object.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aicmp_5Fextension" id="r_neforce_3A_3Aicmp_5Fextension"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icmp__extension.html">neforce::icmp_extension</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">RFC 4884 多部分消息扩展  <a href="structneforce_1_1icmp__extension.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aicmp_5Fmessage" id="r_neforce_3A_3Aicmp_5Fmessage"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1icmp__message.html">neforce::icmp_message</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">ICMPv4 报文  <a href="classneforce_1_1icmp__message.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aicmp_5Fpacket" id="r_neforce_3A_3Aicmp_5Fpacket"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icmp__packet.html">neforce::icmp_packet</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析后的 IPv4 ICMP 数据包  <a href="structneforce_1_1icmp__packet.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:ga3db102bf17cc3134bcf4119f408025fe" id="r_ga3db102bf17cc3134bcf4119f408025fe"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___i_c_m_p.html#ga3db102bf17cc3134bcf4119f408025fe">neforce::destination_unreachable_code</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025fea6ef80f4188b7de7c24e13164154d79d7">destination_unreachable_code::net_unreachable</a>
+, <a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025feafe2377fbd16d7f335474e1df7d6376bf">destination_unreachable_code::host_unreachable</a>
+, <a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025fea649f7269902e719496c2f7f4a1fc5f92">destination_unreachable_code::protocol_unreachable</a>
+, <a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025fea5ed0b5655cd2b5c4a1be411088c04292">destination_unreachable_code::port_unreachable</a>
+, <br />
+&#160;&#160;<a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025fea233a5374bce0b5a70a75b4d7126e5fb5">destination_unreachable_code::fragmentation_needed</a>
+, <a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025fea6e19a5bfafb7908d5481d5ea327f0e1b">destination_unreachable_code::source_route_failed</a>
+, <a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025feab64108c54d76a929739949b98a3bae11">destination_unreachable_code::network_unknown</a>
+, <a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025fea5342cd866f93bf4bad2f138f44f3609b">destination_unreachable_code::host_unknown</a>
+, <br />
+&#160;&#160;<a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025feaf4ca33906dc88565c9631fa65495577d">destination_unreachable_code::source_host_isolated</a>
+, <a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025fea5449e685dda2e0af96aa6d7b3dabcfcf">destination_unreachable_code::network_prohibited</a>
+, <a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025feaf761fc79fb978b56fc27b5f1e2d55857">destination_unreachable_code::host_prohibited</a>
+, <a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025feab22ac911ffdff6a60360af19083dec58">destination_unreachable_code::network_tos_unreachable</a>
+, <br />
+&#160;&#160;<a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025feaa6e3cc107db0dd44b6b98229f58ce54d">destination_unreachable_code::host_tos_unreachable</a>
+, <a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025fea3d5b91e2d24b18fd696c710d809066f2">destination_unreachable_code::communication_prohibited</a>
+, <a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025fea7dc8d322575c01d91b6018d7fd840e27">destination_unreachable_code::precedence_violation</a>
+, <a class="el" href="group___i_c_m_p.html#gga3db102bf17cc3134bcf4119f408025feaccb8444c6b6d635934895718eebfa4a4">destination_unreachable_code::precedence_cutoff</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga3db102bf17cc3134bcf4119f408025fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destination Unreachable 的 Code  <a href="group___i_c_m_p.html#ga3db102bf17cc3134bcf4119f408025fe">更多...</a><br /></td></tr>
+<tr class="memitem:ga7bf0e14729b853cc862ca52d21bdbe7f" id="r_ga7bf0e14729b853cc862ca52d21bdbe7f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___i_c_m_p.html#ga7bf0e14729b853cc862ca52d21bdbe7f">neforce::time_exceeded_code</a> : uint8_t { <a class="el" href="group___i_c_m_p.html#gga7bf0e14729b853cc862ca52d21bdbe7fa2ea8a62432f74c33ddf69d44693d556c">time_exceeded_code::ttl_exceeded</a>
+, <a class="el" href="group___i_c_m_p.html#gga7bf0e14729b853cc862ca52d21bdbe7fa7499f778f91a3f570328c460020dd5fc">time_exceeded_code::reassembly_timeout</a>
+ }</td></tr>
+<tr class="memdesc:ga7bf0e14729b853cc862ca52d21bdbe7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time Exceeded 的 Code  <a href="group___i_c_m_p.html#ga7bf0e14729b853cc862ca52d21bdbe7f">更多...</a><br /></td></tr>
+<tr class="memitem:gac7d634a9f3c2482be73f966f45879272" id="r_gac7d634a9f3c2482be73f966f45879272"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___i_c_m_p.html#gac7d634a9f3c2482be73f966f45879272">neforce::redirect_code</a> : uint8_t { <a class="el" href="group___i_c_m_p.html#ggac7d634a9f3c2482be73f966f45879272a91e02cd2b8621d0c05197f645668c5c4">redirect_code::network</a>
+, <a class="el" href="group___i_c_m_p.html#ggac7d634a9f3c2482be73f966f45879272a67b3dba8bc6778101892eb77249db32e">redirect_code::host</a>
+, <a class="el" href="group___i_c_m_p.html#ggac7d634a9f3c2482be73f966f45879272ac79074390105cb360561ffde536777a6">redirect_code::tos_network</a>
+, <a class="el" href="group___i_c_m_p.html#ggac7d634a9f3c2482be73f966f45879272ae5eb1cf2fef84a3e966fdb151834aaa1">redirect_code::tos_host</a>
+ }</td></tr>
+<tr class="memdesc:gac7d634a9f3c2482be73f966f45879272"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redirect 的 Code  <a href="group___i_c_m_p.html#gac7d634a9f3c2482be73f966f45879272">更多...</a><br /></td></tr>
+<tr class="memitem:gaf664e046de4b7825499a98f9b9734e29" id="r_gaf664e046de4b7825499a98f9b9734e29"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___i_c_m_p.html#gaf664e046de4b7825499a98f9b9734e29">neforce::parameter_problem_code</a> : uint8_t { <a class="el" href="group___i_c_m_p.html#ggaf664e046de4b7825499a98f9b9734e29a1c3862e3b917cdf92015998a6dee5617">parameter_problem_code::pointer_indicates_error</a>
+, <a class="el" href="group___i_c_m_p.html#ggaf664e046de4b7825499a98f9b9734e29a9e2cba295da3035af6547dd35ce38d8e">parameter_problem_code::missing_required_option</a>
+, <a class="el" href="group___i_c_m_p.html#ggaf664e046de4b7825499a98f9b9734e29a0903e14d8afbfbf829b6dc0e78f0e553">parameter_problem_code::bad_length</a>
+ }</td></tr>
+<tr class="memdesc:gaf664e046de4b7825499a98f9b9734e29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parameter Problem 的 Code  <a href="group___i_c_m_p.html#gaf664e046de4b7825499a98f9b9734e29">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga618acafbfa5d901d93fd6efdcf1bb37b" id="r_ga618acafbfa5d901d93fd6efdcf1bb37b"><td class="memItemLeft"><a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___i_c_m_p.html#ga618acafbfa5d901d93fd6efdcf1bb37b">neforce::internet_checksum</a> (<a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> &gt; data) noexcept</td></tr>
+<tr class="memdesc:ga618acafbfa5d901d93fd6efdcf1bb37b"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算 Internet 校验和  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>ICMPv4 报文、IPv4 封装与 RFC 4884 扩展解析 </p>
+<p>提供 ICMPv4 类型/代码、Echo、错误报文、时间戳、地址掩码、RFC 4884 扩展对象、 Internet 校验和以及 IPv4 原始报文解析。 </p>
+
+<p class="definition">在文件 <a class="el" href="icmp__message_8hpp_source.html">icmp_message.hpp</a> 中定义.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>icmp</b></li><li class="navelem"><a href="icmp__message_8hpp.html">icmp_message.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

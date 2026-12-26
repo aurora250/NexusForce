@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::json_parser类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1json__parser.html','','classneforce_1_1json__parser-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1json__parser.html','','classneforce_1_1json__parser-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,36 +114,65 @@ $(function(){initNavTree('classneforce_1_1json__parser.html','','classneforce_1_
 </div><!--header-->
 <div class="contents">
 
-<p>JSON配置解析器  
+<p>JSON 解析器  
  <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="json__parser_8hpp_source.html">json_parser.hpp</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
+<tr class="memitem:a4a70a193191cfbe3e071a4b2a018bece" id="r_a4a70a193191cfbe3e071a4b2a018bece"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4a70a193191cfbe3e071a4b2a018bece">json_parser</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text) noexcept</td></tr>
+<tr class="memdesc:a4a70a193191cfbe3e071a4b2a018bece"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造零拷贝解析器  <br /></td></tr>
 <tr class="memitem:a1e7fe19c6cb2533d7ec5cdc0d204c623" id="r_a1e7fe19c6cb2533d7ec5cdc0d204c623"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1e7fe19c6cb2533d7ec5cdc0d204c623">json_parser</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> text) noexcept</td></tr>
-<tr class="memdesc:a1e7fe19c6cb2533d7ec5cdc0d204c623"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
-<tr class="memitem:a28e1577cbe516c355a461b8510a31d31" id="r_a28e1577cbe516c355a461b8510a31d31"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1json__value.html">json_value</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a28e1577cbe516c355a461b8510a31d31">parse</a> ()</td></tr>
-<tr class="memdesc:a28e1577cbe516c355a461b8510a31d31"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行解析  <br /></td></tr>
-<tr class="memitem:a9a26e287091c165287efacd97c248b6f" id="r_a9a26e287091c165287efacd97c248b6f"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1json__value.html">json_value</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9a26e287091c165287efacd97c248b6f">try_parse</a> ()</td></tr>
-<tr class="memdesc:a9a26e287091c165287efacd97c248b6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试执行解析  <br /></td></tr>
+<tr class="memdesc:a1e7fe19c6cb2533d7ec5cdc0d204c623"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造自包含解析器  <br /></td></tr>
+<tr class="memitem:af27a9d9030f8b798083690dd3da38593" id="r_af27a9d9030f8b798083690dd3da38593"><td class="memItemLeft"><a class="el" href="classneforce_1_1json__document.html">json_document</a>&#160;</td><td class="memItemRight"><a class="el" href="#af27a9d9030f8b798083690dd3da38593">parse</a> ()</td></tr>
+<tr class="memdesc:af27a9d9030f8b798083690dd3da38593"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析整份文本  <br /></td></tr>
+<tr class="memitem:acc8ca5746f1e028006d66052aa63d689" id="r_acc8ca5746f1e028006d66052aa63d689"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1json__document.html">json_document</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acc8ca5746f1e028006d66052aa63d689">try_parse</a> () noexcept</td></tr>
+<tr class="memdesc:acc8ca5746f1e028006d66052aa63d689"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试解析整份文本  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>JSON配置解析器 </p>
-<p>采用递归下降解析算法。 解析过程会维护行号和列号信息，便于错误定位。</p>
-<p>解析符合ECMA-404 JSON标准的格式，支持以下特性：</p><ul>
-<li>对象（Object）：键值对集合</li>
-<li>数组（Array）：有序值列表</li>
-<li>字符串（String）：双引号包裹的Unicode字符序列</li>
-<li>数字（Number）：整数和浮点数</li>
-<li>布尔值（Boolean）：true/false</li>
-<li>null值 </li>
-</ul>
+<div class="textblock"><p>JSON 解析器 </p>
 
-<p class="definition">在文件 <a class="el" href="json__parser_8hpp_source.html">json_parser.hpp</a> 第 <a class="el" href="json__parser_8hpp_source.html#l00041">41</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="json__parser_8hpp_source.html">json_parser.hpp</a> 第 <a class="el" href="json__parser_8hpp_source.html#l00027">27</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a4a70a193191cfbe3e071a4b2a018bece" name="a4a70a193191cfbe3e071a4b2a018bece"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a70a193191cfbe3e071a4b2a018bece">&#9670;&#160;</a></span>json_parser() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::json_parser::json_parser </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造零拷贝解析器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>输入文本 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>text 生命周期需覆盖文档使用期 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="json__parser_8hpp_source.html">json_parser.hpp</a> 第 <a class="el" href="json__parser_8hpp_source.html#l00034">34</a> 行定义.</p>
+
+</div>
+</div>
 <a id="a1e7fe19c6cb2533d7ec5cdc0d204c623" name="a1e7fe19c6cb2533d7ec5cdc0d204c623"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1e7fe19c6cb2533d7ec5cdc0d204c623">&#9670;&#160;</a></span>json_parser()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e7fe19c6cb2533d7ec5cdc0d204c623">&#9670;&#160;</a></span>json_parser() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -144,30 +194,30 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>构造函数 </p>
+<p>构造自包含解析器 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">text</td><td>待解析的JSON字符串</td></tr>
+    <tr><td class="paramname">text</td><td>输入文本 </td></tr>
   </table>
   </dd>
 </dl>
-<p>初始化解析器，准备开始解析。 </p>
+<dl class="section note"><dt>注解</dt><dd>解析器持有 text 副本 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="json__parser_8hpp_source.html">json_parser.hpp</a> 第 <a class="el" href="json__parser_8hpp_source.html#l00142">142</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="json__parser_8hpp_source.html">json_parser.hpp</a> 第 <a class="el" href="json__parser_8hpp_source.html#l00042">42</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="a28e1577cbe516c355a461b8510a31d31" name="a28e1577cbe516c355a461b8510a31d31"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a28e1577cbe516c355a461b8510a31d31">&#9670;&#160;</a></span>parse()</h2>
+<a id="af27a9d9030f8b798083690dd3da38593" name="af27a9d9030f8b798083690dd3da38593"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af27a9d9030f8b798083690dd3da38593">&#9670;&#160;</a></span>parse()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1json__value.html">json_value</a> &gt; neforce::json_parser::parse </td>
+          <td class="memname"><a class="el" href="classneforce_1_1json__document.html">json_document</a> neforce::json_parser::parse </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -175,36 +225,44 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>执行解析 </p>
-<dl class="section return"><dt>返回</dt><dd>解析完成的JSON值根节点 </dd></dl>
+<p>解析整份文本 </p>
+<dl class="section return"><dt>返回</dt><dd>解析出的文档 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1json__exception.html" title="JSON格式操作失败">json_exception</a></td><td>当解析过程中遇到语法错误时抛出</td></tr>
+    <tr><td class="paramname"><a class="el" href="structjson__exception.html" title="JSON 操作异常">json_exception</a></td><td>语法错误或存在尾随内容时抛出 </td></tr>
   </table>
   </dd>
 </dl>
-<p>解析整个JSON文本，构建完整的JSON值树。 解析完成后会检查是否还有未处理的字符。 </p>
 
 </div>
 </div>
-<a id="a9a26e287091c165287efacd97c248b6f" name="a9a26e287091c165287efacd97c248b6f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9a26e287091c165287efacd97c248b6f">&#9670;&#160;</a></span>try_parse()</h2>
+<a id="acc8ca5746f1e028006d66052aa63d689" name="acc8ca5746f1e028006d66052aa63d689"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc8ca5746f1e028006d66052aa63d689">&#9670;&#160;</a></span>try_parse()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1json__value.html">json_value</a> &gt; &gt; neforce::json_parser::try_parse </td>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1json__document.html">json_document</a> &gt; neforce::json_parser::try_parse </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>尝试执行解析 </p>
-<dl class="section return"><dt>返回</dt><dd>解析结果的可选对象</dd></dl>
-<p>如果解析成功返回包含JSON值的optional， 如果解析失败返回空的optional。 </p>
+<p>尝试解析整份文本 </p>
+<dl class="section return"><dt>返回</dt><dd>成功时返回文档，失败时返回空 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00041">neforce::end()</a>.</p>
 
 </div>
 </div>
@@ -225,7 +283,7 @@ Public 成员函数</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1json__parser.html">json_parser</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

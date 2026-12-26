@@ -1,0 +1,241 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: redis_cache.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('redis__cache_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">redis_cache.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="redis__cache_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_HTTP_REDIS_CACHE_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_HTTP_REDIS_CACHE_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="atomic_8hpp.html">NeForce/core/atomic/atomic.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="http__cache_8hpp.html">NeForce/network/http/http_cache.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="session__store__redis_8hpp.html">NeForce/network/http/session_store_redis.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_HTTP__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1redis__cache__options.html">   29</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1http_1_1redis__cache__options.html">redis_cache_options</a> {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1redis__cache__options.html#aaedd3396b33d4ddbc70cf68db01767d7">   30</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1redis__cache__options.html#aaedd3396b33d4ddbc70cf68db01767d7">key_prefix</a>{<span class="stringliteral">&quot;httpcache:&quot;</span>}; </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1redis__cache__options.html#af9c707042bcd6317f38703759d6a57f8">   31</a></span>    <a class="code hl_typedef" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> <a class="code hl_variable" href="structneforce_1_1http_1_1redis__cache__options.html#af9c707042bcd6317f38703759d6a57f8">default_ttl</a>{60};         </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1redis__cache__options.html#a5bd026c0bc40926fadb0888072080478">   32</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1http_1_1redis__cache__options.html#a5bd026c0bc40926fadb0888072080478">redirect_retries</a>{3};      </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>};</div>
+</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="foldopen" id="foldopen00039" data-start="{" data-end="};">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1redis__cache__stats.html">   39</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1http_1_1redis__cache__stats.html">redis_cache_stats</a> {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1redis__cache__stats.html#aabc379cad68dc4c00600bf902a1aad5c">   40</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1http_1_1redis__cache__stats.html#aabc379cad68dc4c00600bf902a1aad5c">hits</a>{0};      </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1redis__cache__stats.html#a25877fb5973376bdc484d6e4641e19f7">   41</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1http_1_1redis__cache__stats.html#a25877fb5973376bdc484d6e4641e19f7">misses</a>{0};    </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1redis__cache__stats.html#a28ec15ed2dd70014aa8dc2bb5af18c2e">   42</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1http_1_1redis__cache__stats.html#a28ec15ed2dd70014aa8dc2bb5af18c2e">errors</a>{0};    </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1redis__cache__stats.html#a65aa6e2d726d0c5944fc309743b05c98">   43</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1http_1_1redis__cache__stats.html#a65aa6e2d726d0c5944fc309743b05c98">writes</a>{0};    </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1redis__cache__stats.html#a20702765af8babef945154b631212375">   44</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1http_1_1redis__cache__stats.html#a20702765af8babef945154b631212375">redirects</a>{0}; </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>};</div>
+</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="};">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1redis__cache__store.html">   57</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1http_1_1redis__cache__store.html#a5cceebc6ca1cdf9926476fa297583603">redis_cache_store</a> {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1redis__cache__store.html#a5cceebc6ca1cdf9926476fa297583603">   65</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1http_1_1redis__cache__store.html#a5cceebc6ca1cdf9926476fa297583603">redis_cache_store</a>(<a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;redis_transport&gt;</a> transport, <a class="code hl_struct" href="structneforce_1_1http_1_1redis__cache__options.html">redis_cache_options</a> options = {},</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>                               <a class="code hl_typedef" href="group___h_t_t_p_session.html#ga35ce4d5e20270e381c8bc16557c20a93">redis_transport_factory</a> factory = {});</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1redis__cache__store.html#a88ad64d3f922038bcb1432edab10573d">   73</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1http_1_1redis__cache__store.html#a88ad64d3f922038bcb1432edab10573d">redis_cache_store</a>(<a class="code hl_struct" href="structneforce_1_1http_1_1redis__endpoint.html">redis_endpoint</a> endpoint, <a class="code hl_struct" href="structneforce_1_1http_1_1redis__cache__options.html">redis_cache_options</a> options = {});</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1redis__cache__store.html#a7754cfd9afd38b7ecb7af43deff23052">   79</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1redis__cache__store.html#a7754cfd9afd38b7ecb7af43deff23052">set_transport</a>(<a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;redis_transport&gt;</a> transport);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1redis__cache__store.html#aa9126d73c1be9128f6c0f3f5797e068b">   85</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1redis__cache__store.html#aa9126d73c1be9128f6c0f3f5797e068b">set_transport_factory</a>(<a class="code hl_typedef" href="group___h_t_t_p_session.html#ga35ce4d5e20270e381c8bc16557c20a93">redis_transport_factory</a> factory);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1redis__cache__store.html#a9f2bab8bcbf175644b3df95d47a98d16">   92</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;response_cache::cached_response&gt;</a> <a class="code hl_function" href="classneforce_1_1http_1_1redis__cache__store.html#a9f2bab8bcbf175644b3df95d47a98d16">get</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; key);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1redis__cache__store.html#a21368d6782bace9fe3b8990ce1cff694">  101</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1redis__cache__store.html#a21368d6782bace9fe3b8990ce1cff694">put</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; key, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1response__cache_1_1cached__response.html">response_cache::cached_response</a>&amp; response, <a class="code hl_typedef" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> ttl = -1_s);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1redis__cache__store.html#aa3accc7017c2144de6c413801ed57429">  108</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1redis__cache__store.html#aa3accc7017c2144de6c413801ed57429">remove</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; key);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1redis__cache__store.html#a6da59ee80c35f571a7629f4f039e37a9">  113</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> <a class="code hl_function" href="classneforce_1_1http_1_1redis__cache__store.html#a6da59ee80c35f571a7629f4f039e37a9">default_ttl</a>() const noexcept;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1redis__cache__store.html#af454ba0385dd5144783a85ba716e704d">  118</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1http_1_1redis__cache__stats.html">redis_cache_stats</a> <a class="code hl_function" href="classneforce_1_1http_1_1redis__cache__store.html#af454ba0385dd5144783a85ba716e704d">stats</a>() const;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1redis__cache__store.html#a5800680775daa89cf4d4e1492458607f">  125</a></span>    NEFORCE_NODISCARD static <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1http_1_1redis__cache__store.html#a5800680775daa89cf4d4e1492458607f">serialize_response</a>(const <a class="code hl_class" href="classneforce_1_1http_1_1response__cache.html">response_cache</a>::cached_response&amp; response);</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1redis__cache__store.html#ac4242ad96c9bc3d32d52aa5cfbb6d109">  132</a></span>    NEFORCE_NODISCARD static <a class="code hl_class" href="classneforce_1_1optional.html">optional</a>&lt;<a class="code hl_class" href="classneforce_1_1http_1_1response__cache.html">response_cache</a>::cached_response&gt; <a class="code hl_function" href="classneforce_1_1http_1_1redis__cache__store.html#ac4242ad96c9bc3d32d52aa5cfbb6d109">deserialize_response</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> payload);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>private:</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    mutable <a class="code hl_class" href="classneforce_1_1mutex.html">mutex</a> mutex_;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt;<a class="code hl_class" href="classneforce_1_1http_1_1redis__transport.html">redis_transport</a>&gt; transport_;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <a class="code hl_typedef" href="group___h_t_t_p_session.html#ga35ce4d5e20270e381c8bc16557c20a93">redis_transport_factory</a> factory_;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <a class="code hl_struct" href="structneforce_1_1http_1_1redis__cache__options.html">redis_cache_options</a> options_;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    mutable <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic</a>&lt;<span class="keywordtype">size_t</span>&gt; hits_{0};</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keyword">mutable</span> <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;size_t&gt;</a> misses_{0};</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keyword">mutable</span> <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;size_t&gt;</a> errors_{0};</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keyword">mutable</span> atomic&lt;size_t&gt; writes_{0};</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keyword">mutable</span> atomic&lt;size_t&gt; redirects_{0};</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    NEFORCE_NODISCARD redis_reply execute(<span class="keyword">const</span> vector&lt;string&gt;&amp; args);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    NEFORCE_NODISCARD shared_ptr&lt;redis_transport&gt; make_redirect_transport(<span class="keyword">const</span> redis_endpoint&amp; endpoint,</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>                                                                          <span class="keyword">const</span> redis_endpoint&amp; current);</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>};</div>
+</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> <span class="comment">// HTTPFilter</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> <span class="comment">// HTTP</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>NEFORCE_END_HTTP__</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_HTTP_REDIS_CACHE_HPP__</span></div>
+<div class="ttc" id="aatomic_8hpp_html"><div class="ttname"><a href="atomic_8hpp.html">atomic.hpp</a></div><div class="ttdoc">原子类型完整实现</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1redis__cache__store_html_a21368d6782bace9fe3b8990ce1cff694"><div class="ttname"><a href="classneforce_1_1http_1_1redis__cache__store.html#a21368d6782bace9fe3b8990ce1cff694">neforce::http::redis_cache_store::put</a></div><div class="ttdeci">bool put(const string &amp;key, const response_cache::cached_response &amp;response, seconds ttl=-1_s)</div><div class="ttdoc">写入缓存</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1redis__cache__store_html_a5800680775daa89cf4d4e1492458607f"><div class="ttname"><a href="classneforce_1_1http_1_1redis__cache__store.html#a5800680775daa89cf4d4e1492458607f">neforce::http::redis_cache_store::serialize_response</a></div><div class="ttdeci">static string serialize_response(const response_cache::cached_response &amp;response)</div><div class="ttdoc">序列化缓存响应</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1redis__cache__store_html_a5cceebc6ca1cdf9926476fa297583603"><div class="ttname"><a href="classneforce_1_1http_1_1redis__cache__store.html#a5cceebc6ca1cdf9926476fa297583603">neforce::http::redis_cache_store::redis_cache_store</a></div><div class="ttdeci">redis_cache_store(shared_ptr&lt; redis_transport &gt; transport, redis_cache_options options={}, redis_transport_factory factory={})</div><div class="ttdoc">使用已有传输构造</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1redis__cache__store_html_a6da59ee80c35f571a7629f4f039e37a9"><div class="ttname"><a href="classneforce_1_1http_1_1redis__cache__store.html#a6da59ee80c35f571a7629f4f039e37a9">neforce::http::redis_cache_store::default_ttl</a></div><div class="ttdeci">seconds default_ttl() const noexcept</div><div class="ttdoc">获取默认 TTL</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1redis__cache__store_html_a7754cfd9afd38b7ecb7af43deff23052"><div class="ttname"><a href="classneforce_1_1http_1_1redis__cache__store.html#a7754cfd9afd38b7ecb7af43deff23052">neforce::http::redis_cache_store::set_transport</a></div><div class="ttdeci">void set_transport(shared_ptr&lt; redis_transport &gt; transport)</div><div class="ttdoc">替换 Redis 传输</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1redis__cache__store_html_a88ad64d3f922038bcb1432edab10573d"><div class="ttname"><a href="classneforce_1_1http_1_1redis__cache__store.html#a88ad64d3f922038bcb1432edab10573d">neforce::http::redis_cache_store::redis_cache_store</a></div><div class="ttdeci">redis_cache_store(redis_endpoint endpoint, redis_cache_options options={})</div><div class="ttdoc">使用节点地址构造</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1redis__cache__store_html_a9f2bab8bcbf175644b3df95d47a98d16"><div class="ttname"><a href="classneforce_1_1http_1_1redis__cache__store.html#a9f2bab8bcbf175644b3df95d47a98d16">neforce::http::redis_cache_store::get</a></div><div class="ttdeci">optional&lt; response_cache::cached_response &gt; get(const string &amp;key)</div><div class="ttdoc">读取缓存</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1redis__cache__store_html_aa3accc7017c2144de6c413801ed57429"><div class="ttname"><a href="classneforce_1_1http_1_1redis__cache__store.html#aa3accc7017c2144de6c413801ed57429">neforce::http::redis_cache_store::remove</a></div><div class="ttdeci">bool remove(const string &amp;key)</div><div class="ttdoc">删除缓存</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1redis__cache__store_html_aa9126d73c1be9128f6c0f3f5797e068b"><div class="ttname"><a href="classneforce_1_1http_1_1redis__cache__store.html#aa9126d73c1be9128f6c0f3f5797e068b">neforce::http::redis_cache_store::set_transport_factory</a></div><div class="ttdeci">void set_transport_factory(redis_transport_factory factory)</div><div class="ttdoc">设置重定向传输工厂</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1redis__cache__store_html_ac4242ad96c9bc3d32d52aa5cfbb6d109"><div class="ttname"><a href="classneforce_1_1http_1_1redis__cache__store.html#ac4242ad96c9bc3d32d52aa5cfbb6d109">neforce::http::redis_cache_store::deserialize_response</a></div><div class="ttdeci">static optional&lt; response_cache::cached_response &gt; deserialize_response(string_view payload)</div><div class="ttdoc">反序列化缓存响应</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1redis__cache__store_html_af454ba0385dd5144783a85ba716e704d"><div class="ttname"><a href="classneforce_1_1http_1_1redis__cache__store.html#af454ba0385dd5144783a85ba716e704d">neforce::http::redis_cache_store::stats</a></div><div class="ttdeci">redis_cache_stats stats() const</div><div class="ttdoc">获取统计快照</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1redis__transport_html"><div class="ttname"><a href="classneforce_1_1http_1_1redis__transport.html">neforce::http::redis_transport</a></div><div class="ttdoc">Redis 连接传输接口</div><div class="ttdef"><b>定义</b> <a href="session__store__redis_8hpp_source.html#l00144">session_store_redis.hpp:144</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1response__cache_html"><div class="ttname"><a href="classneforce_1_1http_1_1response__cache.html">neforce::http::response_cache</a></div><div class="ttdoc">HTTP响应缓存</div><div class="ttdef"><b>定义</b> <a href="http__cache_8hpp_source.html#l00031">http_cache.hpp:31</a></div></div>
+<div class="ttc" id="aclassneforce_1_1mutex_html"><div class="ttname"><a href="classneforce_1_1mutex.html">neforce::mutex</a></div><div class="ttdoc">非递归互斥锁</div><div class="ttdef"><b>定义</b> <a href="mutex_8hpp_source.html#l00045">mutex.hpp:45</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1shared__ptr_html"><div class="ttname"><a href="classneforce_1_1shared__ptr.html">neforce::shared_ptr</a></div><div class="ttdoc">共享智能指针类模板</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00270">shared_ptr.hpp:270</a></div></div>
+<div class="ttc" id="agroup___duration_html_ga8254730759b00eba24c4a01b0c8e10c3"><div class="ttname"><a href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">neforce::seconds</a></div><div class="ttdeci">duration&lt; int64_t &gt; seconds</div><div class="ttdoc">秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00158">duration.hpp:158</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_session_html_ga35ce4d5e20270e381c8bc16557c20a93"><div class="ttname"><a href="group___h_t_t_p_session.html#ga35ce4d5e20270e381c8bc16557c20a93">neforce::http::redis_transport_factory</a></div><div class="ttdeci">function&lt; shared_ptr&lt; redis_transport &gt;(const redis_endpoint &amp;endpoint)&gt; redis_transport_factory</div><div class="ttdoc">根据节点地址创建传输对象</div><div class="ttdef"><b>定义</b> <a href="session__store__redis_8hpp_source.html#l00184">session_store_redis.hpp:184</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="ahttp__cache_8hpp_html"><div class="ttname"><a href="http__cache_8hpp.html">http_cache.hpp</a></div><div class="ttdoc">HTTP 响应缓存与缓存过滤器</div></div>
+<div class="ttc" id="asession__store__redis_8hpp_html"><div class="ttname"><a href="session__store__redis_8hpp.html">session_store_redis.hpp</a></div><div class="ttdoc">Redis 会话存储与 HA 路由</div></div>
+<div class="ttc" id="astructneforce_1_1atomic_html"><div class="ttname"><a href="structneforce_1_1atomic.html">neforce::atomic</a></div><div class="ttdoc">通用原子类型模板</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00034">atomic.hpp:34</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1redis__cache__options_html"><div class="ttname"><a href="structneforce_1_1http_1_1redis__cache__options.html">neforce::http::redis_cache_options</a></div><div class="ttdoc">Redis 共享缓存选项</div><div class="ttdef"><b>定义</b> <a href="#l00029">redis_cache.hpp:29</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1redis__cache__options_html_a5bd026c0bc40926fadb0888072080478"><div class="ttname"><a href="structneforce_1_1http_1_1redis__cache__options.html#a5bd026c0bc40926fadb0888072080478">neforce::http::redis_cache_options::redirect_retries</a></div><div class="ttdeci">size_t redirect_retries</div><div class="ttdoc">MOVED/ASK 最大重试次数</div><div class="ttdef"><b>定义</b> <a href="#l00032">redis_cache.hpp:32</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1redis__cache__options_html_aaedd3396b33d4ddbc70cf68db01767d7"><div class="ttname"><a href="structneforce_1_1http_1_1redis__cache__options.html#aaedd3396b33d4ddbc70cf68db01767d7">neforce::http::redis_cache_options::key_prefix</a></div><div class="ttdeci">string key_prefix</div><div class="ttdoc">Redis key 前缀</div><div class="ttdef"><b>定义</b> <a href="#l00030">redis_cache.hpp:30</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1redis__cache__options_html_af9c707042bcd6317f38703759d6a57f8"><div class="ttname"><a href="structneforce_1_1http_1_1redis__cache__options.html#af9c707042bcd6317f38703759d6a57f8">neforce::http::redis_cache_options::default_ttl</a></div><div class="ttdeci">seconds default_ttl</div><div class="ttdoc">未显式指定 TTL 时的默认有效期</div><div class="ttdef"><b>定义</b> <a href="#l00031">redis_cache.hpp:31</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1redis__cache__stats_html"><div class="ttname"><a href="structneforce_1_1http_1_1redis__cache__stats.html">neforce::http::redis_cache_stats</a></div><div class="ttdoc">Redis 共享缓存统计快照</div><div class="ttdef"><b>定义</b> <a href="#l00039">redis_cache.hpp:39</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1redis__cache__stats_html_a20702765af8babef945154b631212375"><div class="ttname"><a href="structneforce_1_1http_1_1redis__cache__stats.html#a20702765af8babef945154b631212375">neforce::http::redis_cache_stats::redirects</a></div><div class="ttdeci">size_t redirects</div><div class="ttdoc">MOVED/ASK 重定向次数</div><div class="ttdef"><b>定义</b> <a href="#l00044">redis_cache.hpp:44</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1redis__cache__stats_html_a25877fb5973376bdc484d6e4641e19f7"><div class="ttname"><a href="structneforce_1_1http_1_1redis__cache__stats.html#a25877fb5973376bdc484d6e4641e19f7">neforce::http::redis_cache_stats::misses</a></div><div class="ttdeci">size_t misses</div><div class="ttdoc">未命中次数</div><div class="ttdef"><b>定义</b> <a href="#l00041">redis_cache.hpp:41</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1redis__cache__stats_html_a28ec15ed2dd70014aa8dc2bb5af18c2e"><div class="ttname"><a href="structneforce_1_1http_1_1redis__cache__stats.html#a28ec15ed2dd70014aa8dc2bb5af18c2e">neforce::http::redis_cache_stats::errors</a></div><div class="ttdeci">size_t errors</div><div class="ttdoc">传输失败或反序列化失败次数</div><div class="ttdef"><b>定义</b> <a href="#l00042">redis_cache.hpp:42</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1redis__cache__stats_html_a65aa6e2d726d0c5944fc309743b05c98"><div class="ttname"><a href="structneforce_1_1http_1_1redis__cache__stats.html#a65aa6e2d726d0c5944fc309743b05c98">neforce::http::redis_cache_stats::writes</a></div><div class="ttdeci">size_t writes</div><div class="ttdoc">写入成功次数</div><div class="ttdef"><b>定义</b> <a href="#l00043">redis_cache.hpp:43</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1redis__cache__stats_html_aabc379cad68dc4c00600bf902a1aad5c"><div class="ttname"><a href="structneforce_1_1http_1_1redis__cache__stats.html#aabc379cad68dc4c00600bf902a1aad5c">neforce::http::redis_cache_stats::hits</a></div><div class="ttdeci">size_t hits</div><div class="ttdoc">命中次数</div><div class="ttdef"><b>定义</b> <a href="#l00040">redis_cache.hpp:40</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1redis__endpoint_html"><div class="ttname"><a href="structneforce_1_1http_1_1redis__endpoint.html">neforce::http::redis_endpoint</a></div><div class="ttdoc">Redis 节点地址</div><div class="ttdef"><b>定义</b> <a href="session__store__redis_8hpp_source.html#l00033">session_store_redis.hpp:33</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1response__cache_1_1cached__response_html"><div class="ttname"><a href="structneforce_1_1http_1_1response__cache_1_1cached__response.html">neforce::http::response_cache::cached_response</a></div><div class="ttdoc">缓存的HTTP响应</div><div class="ttdef"><b>定义</b> <a href="http__cache_8hpp_source.html#l00037">http_cache.hpp:37</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><b>filter</b></li><li class="navelem"><a href="redis__cache_8hpp.html">redis_cache.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

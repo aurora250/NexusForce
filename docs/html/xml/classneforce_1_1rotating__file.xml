@@ -1,0 +1,614 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1rotating__file" kind="class" language="C++" prot="public">
+    <compoundname>neforce::rotating_file</compoundname>
+    <includes refid="rotating__file_8hpp" local="no">rotating_file.hpp</includes>
+    <innerclass refid="structneforce_1_1rotating__file_1_1options" prot="public">neforce::rotating_file::options</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classneforce_1_1rotating__file_1ac88221814a223eb7a1b31afeefecea0b" prot="public" static="no" strong="yes">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <name>naming</name>
+        <qualifiedname>neforce::rotating_file::naming</qualifiedname>
+        <enumvalue id="classneforce_1_1rotating__file_1ac88221814a223eb7a1b31afeefecea0ba6d8710f59b81f08bacfbb940aedf03a0" prot="public">
+          <name>rollover</name>
+          <briefdescription>
+<para>base -&gt; .1 -&gt; .2 ...，base 始终是当前文件 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1rotating__file_1ac88221814a223eb7a1b31afeefecea0ba7efb96e1de8fcda98dee6e2a29a521f0" prot="public">
+          <name>indexed</name>
+          <briefdescription>
+<para>轮转后写 base.N，N 单调递增 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1rotating__file_1ac88221814a223eb7a1b31afeefecea0ba9fdb22c02cef180d7fd326993a39aada" prot="public">
+          <name>dated</name>
+          <briefdescription>
+<para>base[.date][.index]，日期变化时索引归零 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>轮转后的文件命名方式 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="41" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" bodystart="41" bodyend="45"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1rotating__file_1a54e2b28f409bdf0875242a50260cca35" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+        <definition>path neforce::rotating_file::base_path_</definition>
+        <argsstring></argsstring>
+        <name>base_path_</name>
+        <qualifiedname>neforce::rotating_file::base_path_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="130" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" bodystart="130" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1rotating__file_1a059bf9b67534c856636cfff1eca49e16" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+        <definition>path neforce::rotating_file::current_path_</definition>
+        <argsstring></argsstring>
+        <name>current_path_</name>
+        <qualifiedname>neforce::rotating_file::current_path_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="131" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" bodystart="131" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1rotating__file_1a1b94e09f007627582c827c870705b0a1" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1rotating__file_1_1options" kindref="compound">rotating_file::options</ref></type>
+        <definition>rotating_file::options neforce::rotating_file::options_</definition>
+        <argsstring></argsstring>
+        <name>options_</name>
+        <qualifiedname>neforce::rotating_file::options_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="132" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" bodystart="132" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1rotating__file_1ac0e969a72a32e3825d27b5776187c5d6" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1file" kindref="compound">file</ref></type>
+        <definition>file neforce::rotating_file::file_</definition>
+        <argsstring></argsstring>
+        <name>file_</name>
+        <qualifiedname>neforce::rotating_file::file_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="133" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" bodystart="133" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1rotating__file_1a1ac475277adc8adf279d11593941811f" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::rotating_file::current_date_</definition>
+        <argsstring></argsstring>
+        <name>current_date_</name>
+        <qualifiedname>neforce::rotating_file::current_date_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="134" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" bodystart="134" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1rotating__file_1a5dd32b3d79af0474bee8f3643b21bf0b" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::rotating_file::current_index_</definition>
+        <argsstring></argsstring>
+        <name>current_index_</name>
+        <qualifiedname>neforce::rotating_file::current_index_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="135" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" bodystart="135" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1rotating__file_1a941f01e7d427181413453c4c5086c1aa" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::rotating_file::size_</definition>
+        <argsstring></argsstring>
+        <name>size_</name>
+        <qualifiedname>neforce::rotating_file::size_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="136" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" bodystart="136" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1ac6aefb956096559c0af57d79662317c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::rotating_file::rotating_file</definition>
+        <argsstring>(path file, rotating_file::options opts)</argsstring>
+        <name>rotating_file</name>
+        <qualifiedname>neforce::rotating_file::rotating_file</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+          <declname>file</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1rotating__file_1_1options" kindref="compound">rotating_file::options</ref></type>
+          <declname>opts</declname>
+        </param>
+        <briefdescription>
+<para>构造轮转文件 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>file</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当前文件路径 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>opts</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>轮转配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件无法创建或打开时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="91" column="5"/>
+        <references refid="classneforce_1_1rotating__file_1ac6aefb956096559c0af57d79662317c1">rotating_file</references>
+        <referencedby refid="classneforce_1_1rotating__file_1a9b2a7ac1124a055f664377fc743ae2b7">current_path</referencedby>
+        <referencedby refid="classneforce_1_1rotating__file_1ac6aefb956096559c0af57d79662317c1">rotating_file</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1ad8d7d4c9376761054e0e8db76b137873" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::rotating_file::~rotating_file</definition>
+        <argsstring>()=default</argsstring>
+        <name>~rotating_file</name>
+        <qualifiedname>neforce::rotating_file::~rotating_file</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="93" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a8b697e23a58e709adc40af2a0243f2c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::rotating_file::rotating_file</definition>
+        <argsstring>(const rotating_file &amp;)=delete</argsstring>
+        <name>rotating_file</name>
+        <qualifiedname>neforce::rotating_file::rotating_file</qualifiedname>
+        <param>
+          <type>const rotating_file &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="95" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a99d27339ac73600ca11c43a65b6bd23b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1rotating__file_1ac6aefb956096559c0af57d79662317c1" kindref="member">rotating_file</ref> &amp;</type>
+        <definition>rotating_file &amp; neforce::rotating_file::operator=</definition>
+        <argsstring>(const rotating_file &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::rotating_file::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1rotating__file_1ac6aefb956096559c0af57d79662317c1" kindref="member">rotating_file</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="96" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a055982b4ad91446cde2a97f69807ec82" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::rotating_file::write</definition>
+        <argsstring>(string_view data)</argsstring>
+        <name>write</name>
+        <qualifiedname>neforce::rotating_file::write</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>写入原始数据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="103" column="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a83b719ae36606ea3947f98d7589cc39a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::rotating_file::flush</definition>
+        <argsstring>()</argsstring>
+        <name>flush</name>
+        <qualifiedname>neforce::rotating_file::flush</qualifiedname>
+        <briefdescription>
+<para>刷新文件缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="109" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1aab909bd5acd0793c6a932ee847adac27" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::rotating_file::rotate</definition>
+        <argsstring>()</argsstring>
+        <name>rotate</name>
+        <qualifiedname>neforce::rotating_file::rotate</qualifiedname>
+        <briefdescription>
+<para>立即轮转一次 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="115" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1aad3db24a64dd4e9716435c31c1327195" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::rotating_file::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>neforce::rotating_file::size</qualifiedname>
+        <briefdescription>
+<para>当前文件已写入字节数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>字节数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="121" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a9b2a7ac1124a055f664377fc743ae2b7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classneforce_1_1path" kindref="compound">path</ref> &amp;</type>
+        <definition>const path &amp; neforce::rotating_file::current_path</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>current_path</name>
+        <qualifiedname>neforce::rotating_file::current_path</qualifiedname>
+        <briefdescription>
+<para>当前文件路径 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>路径 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="127" column="17"/>
+        <references refid="group___async_1ga3b100cc284ba1351140d99912b389764" compoundref="async_8hpp" startline="43" endline="56">neforce::async</references>
+        <references refid="classneforce_1_1rotating__file_1a9b2a7ac1124a055f664377fc743ae2b7">current_path</references>
+        <references refid="classneforce_1_1rotating__file_1ac6aefb956096559c0af57d79662317c1">rotating_file</references>
+        <references refid="group___math_functions_1gaf8e28d174893bf102919d4630bcb3f42" compoundref="math_8hpp" startline="969" endline="973">neforce::truncate</references>
+        <referencedby refid="classneforce_1_1rotating__file_1a9b2a7ac1124a055f664377fc743ae2b7">current_path</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a0773651a142cb0a4514a5158bd8baf16" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+        <definition>path neforce::rotating_file::path_for</definition>
+        <argsstring>(size_t index) const</argsstring>
+        <name>path_for</name>
+        <qualifiedname>neforce::rotating_file::path_for</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="138" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a37b5e269879e427b12210d9fd263089e" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; size_t &gt;</type>
+        <definition>vector&lt; size_t &gt; neforce::rotating_file::rotated_indices</definition>
+        <argsstring>() const</argsstring>
+        <name>rotated_indices</name>
+        <qualifiedname>neforce::rotating_file::rotated_indices</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="139" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a49770d252241e6b7e56531cf3d17f8f9" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1path" kindref="compound">path</ref> &gt;</type>
+        <definition>vector&lt; path &gt; neforce::rotating_file::history_paths</definition>
+        <argsstring>() const</argsstring>
+        <name>history_paths</name>
+        <qualifiedname>neforce::rotating_file::history_paths</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="140" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1af620b0756eeba1e65a87347be67c3243" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::rotating_file::open_at</definition>
+        <argsstring>(size_t index, bool truncate)</argsstring>
+        <name>open_at</name>
+        <qualifiedname>neforce::rotating_file::open_at</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>truncate</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="142" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a02c750d0136730cef601b064ce8d1f1f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::rotating_file::cleanup_old_files</definition>
+        <argsstring>(bool async)</argsstring>
+        <name>cleanup_old_files</name>
+        <qualifiedname>neforce::rotating_file::cleanup_old_files</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>async</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="143" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1aa94621235b751a37404bf2a27f451c40" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::rotating_file::cleanup_dated_files</definition>
+        <argsstring>(bool async)</argsstring>
+        <name>cleanup_dated_files</name>
+        <qualifiedname>neforce::rotating_file::cleanup_dated_files</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>async</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="144" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1ad3fa8ef5f2f8c3d2c3a6021cfac93ea7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::rotating_file::cleanup_legacy_files</definition>
+        <argsstring>(bool async)</argsstring>
+        <name>cleanup_legacy_files</name>
+        <qualifiedname>neforce::rotating_file::cleanup_legacy_files</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>async</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="145" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a573eea02f962950bb3e9bcb57b431d61" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::rotating_file::remove_stale_files</definition>
+        <argsstring>(vector&lt; path &gt; files, bool async)</argsstring>
+        <name>remove_stale_files</name>
+        <qualifiedname>neforce::rotating_file::remove_stale_files</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1path" kindref="compound">path</ref> &gt;</type>
+          <declname>files</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>async</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="146" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a4dba919aff1102bf0e56572f4cf7abbe" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::rotating_file::report_cleanup_failure</definition>
+        <argsstring>(const path &amp;target, bool async)</argsstring>
+        <name>report_cleanup_failure</name>
+        <qualifiedname>neforce::rotating_file::report_cleanup_failure</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1path" kindref="compound">path</ref> &amp;</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>async</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="147" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a3d6f6ec082a4de586555c632fce8a59b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::rotating_file::rotate_rollover</definition>
+        <argsstring>()</argsstring>
+        <name>rotate_rollover</name>
+        <qualifiedname>neforce::rotating_file::rotate_rollover</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="148" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a09fc9df26602272a45c41032fe7868f6" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::rotating_file::rotate_indexed</definition>
+        <argsstring>()</argsstring>
+        <name>rotate_indexed</name>
+        <qualifiedname>neforce::rotating_file::rotate_indexed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="149" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1rotating__file_1a1184cbc02e67e63f3a8eb9be6425826a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::rotating_file::rotate_dated</definition>
+        <argsstring>()</argsstring>
+        <name>rotate_dated</name>
+        <qualifiedname>neforce::rotating_file::rotate_dated</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="150" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>按大小轮转的原始文件写入器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><computeroutput>rollover</computeroutput> 在轮转时把当前 <computeroutput>base</computeroutput> 改名为 <computeroutput>.1</computeroutput>，历史文件依次后移， 因此 <computeroutput>base</computeroutput> 永远是当前文件；<computeroutput>indexed</computeroutput> 则保留 <computeroutput>base</computeroutput>，在新文件 <computeroutput>base.N</computeroutput> 中继续写入。</para>
+<para><simplesect kind="note"><para><computeroutput>max_bytes</computeroutput> 只限制单次记录之间的边界；单条记录超过上限时仍会完整写入。 </para>
+</simplesect>
+<simplesect kind="note"><para><computeroutput>max_files</computeroutput> 统计的是除当前文件以外的历史文件数。 </para>
+</simplesect>
+<simplesect kind="warning"><para>该类不是线程安全的；多个线程写入同一实例需要调用方加锁。 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" line="35" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/rotating_file.hpp" bodystart="35" bodyend="151"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1rotating__file_1a54e2b28f409bdf0875242a50260cca35" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>base_path_</name></member>
+      <member refid="classneforce_1_1rotating__file_1aa94621235b751a37404bf2a27f451c40" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>cleanup_dated_files</name></member>
+      <member refid="classneforce_1_1rotating__file_1ad3fa8ef5f2f8c3d2c3a6021cfac93ea7" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>cleanup_legacy_files</name></member>
+      <member refid="classneforce_1_1rotating__file_1a02c750d0136730cef601b064ce8d1f1f" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>cleanup_old_files</name></member>
+      <member refid="classneforce_1_1rotating__file_1a1ac475277adc8adf279d11593941811f" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>current_date_</name></member>
+      <member refid="classneforce_1_1rotating__file_1a5dd32b3d79af0474bee8f3643b21bf0b" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>current_index_</name></member>
+      <member refid="classneforce_1_1rotating__file_1a9b2a7ac1124a055f664377fc743ae2b7" prot="public" virt="non-virtual"><scope>neforce::rotating_file</scope><name>current_path</name></member>
+      <member refid="classneforce_1_1rotating__file_1a059bf9b67534c856636cfff1eca49e16" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>current_path_</name></member>
+      <member refid="classneforce_1_1rotating__file_1ac0e969a72a32e3825d27b5776187c5d6" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>file_</name></member>
+      <member refid="classneforce_1_1rotating__file_1a83b719ae36606ea3947f98d7589cc39a" prot="public" virt="non-virtual"><scope>neforce::rotating_file</scope><name>flush</name></member>
+      <member refid="classneforce_1_1rotating__file_1a49770d252241e6b7e56531cf3d17f8f9" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>history_paths</name></member>
+      <member refid="classneforce_1_1rotating__file_1ac88221814a223eb7a1b31afeefecea0b" prot="public" virt="non-virtual"><scope>neforce::rotating_file</scope><name>naming</name></member>
+      <member refid="classneforce_1_1rotating__file_1af620b0756eeba1e65a87347be67c3243" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>open_at</name></member>
+      <member refid="classneforce_1_1rotating__file_1a99d27339ac73600ca11c43a65b6bd23b" prot="public" virt="non-virtual"><scope>neforce::rotating_file</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1rotating__file_1a1b94e09f007627582c827c870705b0a1" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>options_</name></member>
+      <member refid="classneforce_1_1rotating__file_1a0773651a142cb0a4514a5158bd8baf16" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>path_for</name></member>
+      <member refid="classneforce_1_1rotating__file_1a573eea02f962950bb3e9bcb57b431d61" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>remove_stale_files</name></member>
+      <member refid="classneforce_1_1rotating__file_1a4dba919aff1102bf0e56572f4cf7abbe" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>report_cleanup_failure</name></member>
+      <member refid="classneforce_1_1rotating__file_1aab909bd5acd0793c6a932ee847adac27" prot="public" virt="non-virtual"><scope>neforce::rotating_file</scope><name>rotate</name></member>
+      <member refid="classneforce_1_1rotating__file_1a1184cbc02e67e63f3a8eb9be6425826a" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>rotate_dated</name></member>
+      <member refid="classneforce_1_1rotating__file_1a09fc9df26602272a45c41032fe7868f6" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>rotate_indexed</name></member>
+      <member refid="classneforce_1_1rotating__file_1a3d6f6ec082a4de586555c632fce8a59b" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>rotate_rollover</name></member>
+      <member refid="classneforce_1_1rotating__file_1a37b5e269879e427b12210d9fd263089e" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>rotated_indices</name></member>
+      <member refid="classneforce_1_1rotating__file_1ac6aefb956096559c0af57d79662317c1" prot="public" virt="non-virtual"><scope>neforce::rotating_file</scope><name>rotating_file</name></member>
+      <member refid="classneforce_1_1rotating__file_1a8b697e23a58e709adc40af2a0243f2c3" prot="public" virt="non-virtual"><scope>neforce::rotating_file</scope><name>rotating_file</name></member>
+      <member refid="classneforce_1_1rotating__file_1aad3db24a64dd4e9716435c31c1327195" prot="public" virt="non-virtual"><scope>neforce::rotating_file</scope><name>size</name></member>
+      <member refid="classneforce_1_1rotating__file_1a941f01e7d427181413453c4c5086c1aa" prot="private" virt="non-virtual"><scope>neforce::rotating_file</scope><name>size_</name></member>
+      <member refid="classneforce_1_1rotating__file_1a055982b4ad91446cde2a97f69807ec82" prot="public" virt="non-virtual"><scope>neforce::rotating_file</scope><name>write</name></member>
+      <member refid="classneforce_1_1rotating__file_1ad8d7d4c9376761054e0e8db76b137873" prot="public" virt="non-virtual"><scope>neforce::rotating_file</scope><name>~rotating_file</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

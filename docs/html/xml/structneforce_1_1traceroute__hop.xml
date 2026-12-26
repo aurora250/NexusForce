@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1traceroute__hop" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::traceroute_hop</compoundname>
+    <includes refid="icmp__types_8hpp" local="no">icmp_types.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1traceroute__hop_1a569495851856ab2aec745a83cc6207d0" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref></type>
+        <definition>ip_address neforce::traceroute_hop::address</definition>
+        <argsstring></argsstring>
+        <name>address</name>
+        <qualifiedname>neforce::traceroute_hop::address</qualifiedname>
+        <briefdescription>
+<para>跳点地址，无响应时无效 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="108" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="108" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1traceroute__hop_1af80d29f7cdc0de38dfcaeda8928f1c1f" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref> &gt;</type>
+        <definition>vector&lt;milliseconds&gt; neforce::traceroute_hop::rtt</definition>
+        <argsstring></argsstring>
+        <name>rtt</name>
+        <qualifiedname>neforce::traceroute_hop::rtt</qualifiedname>
+        <briefdescription>
+<para>每次探测 RTT，超时为 -1 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="109" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1traceroute__hop_1a10786f61342c2dc17926a4f764e8f767" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::traceroute_hop::reached</definition>
+        <argsstring></argsstring>
+        <name>reached</name>
+        <qualifiedname>neforce::traceroute_hop::reached</qualifiedname>
+        <briefdescription>
+<para>是否到达目标 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="110" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="110" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1traceroute__hop_1af0d5ae69f9c30c490aa1289080be6f62" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::traceroute_hop::unreachable</definition>
+        <argsstring></argsstring>
+        <name>unreachable</name>
+        <qualifiedname>neforce::traceroute_hop::unreachable</qualifiedname>
+        <briefdescription>
+<para>是否收到目标不可达 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="111" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="111" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1traceroute__hop_1a6542f5c6ddf6285d13591a25db89704e" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1icmp__error" kindref="compound">icmp_error</ref> &gt;</type>
+        <definition>optional&lt;icmp_error&gt; neforce::traceroute_hop::error</definition>
+        <argsstring></argsstring>
+        <name>error</name>
+        <qualifiedname>neforce::traceroute_hop::error</qualifiedname>
+        <briefdescription>
+<para>错误详情 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="112" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="112" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Traceroute 单跳结果 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="6">
+        <label>neforce::icommon&lt; optional&lt; neforce::icmp_error &gt; &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>neforce::icomparable&lt; optional&lt; neforce::icmp_error &gt; &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="8">
+        <label>neforce::ihashable&lt; optional&lt; neforce::icmp_error &gt; &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="2">
+        <label>neforce::ip_address</label>
+        <link refid="classneforce_1_1ip__address"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::istringify&lt; ip_address &gt;</label>
+        <link refid="structneforce_1_1istringify"/>
+      </node>
+      <node id="5">
+        <label>neforce::optional&lt; neforce::icmp_error &gt;</label>
+        <link refid="classneforce_1_1optional"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::traceroute_hop</label>
+        <link refid="structneforce_1_1traceroute__hop"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>address</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>rtt</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>error</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::vector&lt; neforce::duration&lt; int64_t, milli &gt; &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="107" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="107" bodyend="113"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1traceroute__hop_1a569495851856ab2aec745a83cc6207d0" prot="public" virt="non-virtual"><scope>neforce::traceroute_hop</scope><name>address</name></member>
+      <member refid="structneforce_1_1traceroute__hop_1a6542f5c6ddf6285d13591a25db89704e" prot="public" virt="non-virtual"><scope>neforce::traceroute_hop</scope><name>error</name></member>
+      <member refid="structneforce_1_1traceroute__hop_1a10786f61342c2dc17926a4f764e8f767" prot="public" virt="non-virtual"><scope>neforce::traceroute_hop</scope><name>reached</name></member>
+      <member refid="structneforce_1_1traceroute__hop_1af80d29f7cdc0de38dfcaeda8928f1c1f" prot="public" virt="non-virtual"><scope>neforce::traceroute_hop</scope><name>rtt</name></member>
+      <member refid="structneforce_1_1traceroute__hop_1af0d5ae69f9c30c490aa1289080be6f62" prot="public" virt="non-virtual"><scope>neforce::traceroute_hop</scope><name>unreachable</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

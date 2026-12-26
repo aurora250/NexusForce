@@ -1,8 +1,5 @@
 var searchData=
 [
-  ['operator_21_3d_0',['operator!=',['../classneforce_1_1exception__ptr.html#ae83e5337244cc12f57b1dd611a3d13e1',1,'neforce::exception_ptr']]],
-  ['operator_26_1',['operator&amp;',['../classneforce_1_1stacktrace.html#a70cdd3612e7d2d1e39767a9abd969561',1,'neforce::stacktrace']]],
-  ['operator_2b_2',['operator+',['../structneforce_1_1iiterator.html#a98b16bb6ca0bea7f7a5d8de244664739',1,'neforce::iiterator']]],
-  ['operator_3d_3d_3',['operator==',['../classneforce_1_1exception__ptr.html#adf0357fce8f51722c2f546487405cea7',1,'neforce::exception_ptr']]],
-  ['operator_7c_4',['operator|',['../classneforce_1_1stacktrace.html#ab3359fd7eea228b171bb3223bd284f65',1,'neforce::stacktrace']]]
+  ['make_5fexception_5fptr_0',['make_exception_ptr',['../classneforce_1_1exception__ptr.html#ac43ce5d8fc82090c24f3088e37cc2d89',1,'neforce::exception_ptr::make_exception_ptr(Ex ex)'],['../classneforce_1_1exception__ptr.html#ac43ce5d8fc82090c24f3088e37cc2d89',1,'neforce::exception_ptr::make_exception_ptr(Ex ex)']]],
+  ['make_5ftraced_5fexception_5fptr_1',['make_traced_exception_ptr',['../classneforce_1_1exception__ptr.html#a68ed419455661938c165d24790a08d4d',1,'neforce::exception_ptr::make_traced_exception_ptr(const exception &amp;error, const stacktrace &amp;trace)'],['../classneforce_1_1exception__ptr.html#a634e431a7d49f7b2f1076d3a9c8b4e50',1,'neforce::exception_ptr::make_traced_exception_ptr(const exception &amp;error)']]]
 ];

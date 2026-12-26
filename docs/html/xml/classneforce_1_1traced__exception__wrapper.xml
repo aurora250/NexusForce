@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1traced__exception__wrapper" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>neforce::traced_exception_wrapper</compoundname>
+    <basecompoundref refid="classneforce_1_1owned__exception__wrapper" prot="public" virt="non-virtual">neforce::owned_exception_wrapper</basecompoundref>
+    <includes refid="stacktrace_8hpp" local="no">stacktrace.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1traced__exception__wrapper_1a1d35d57003ee733264466dd195230e29" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1stacktrace" kindref="compound">stacktrace</ref></type>
+        <definition>stacktrace neforce::traced_exception_wrapper::trace_</definition>
+        <argsstring></argsstring>
+        <name>trace_</name>
+        <qualifiedname>neforce::traced_exception_wrapper::trace_</qualifiedname>
+        <briefdescription>
+<para>显式保存的堆栈跟踪 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" line="246" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" bodystart="246" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1traced__exception__wrapper_1a48b77961b4827a5a2e0ead9ad437b5a2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::traced_exception_wrapper::traced_exception_wrapper</definition>
+        <argsstring>(unique_ptr&lt; exception &gt; exception, stacktrace trace)</argsstring>
+        <name>traced_exception_wrapper</name>
+        <qualifiedname>neforce::traced_exception_wrapper::traced_exception_wrapper</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="structneforce_1_1exception" kindref="compound">exception</ref> &gt;</type>
+          <declname>exception</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1stacktrace" kindref="compound">stacktrace</ref></type>
+          <declname>trace</declname>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>exception</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异常对象的所有权 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>trace</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要保存的堆栈跟踪 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" line="254" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" bodystart="254" bodyend="256"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="classneforce_1_1owned__exception__wrapper_1a19f0134c60b33c5a0b6022cf380c5293" compoundref="exception__ptr_8hpp" startline="134" endline="135">neforce::owned_exception_wrapper::owned_exception_wrapper</references>
+        <references refid="classneforce_1_1traced__exception__wrapper_1a6cb172a11f5b6d59f2b226e06f5e3fc4" compoundref="stacktrace_8hpp" startline="262" endline="262">trace</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1traced__exception__wrapper_1a6cb172a11f5b6d59f2b226e06f5e3fc4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classneforce_1_1stacktrace" kindref="compound">stacktrace</ref> &amp;</type>
+        <definition>const stacktrace &amp; neforce::traced_exception_wrapper::trace</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>trace</name>
+        <qualifiedname>neforce::traced_exception_wrapper::trace</qualifiedname>
+        <briefdescription>
+<para>获取保存的堆栈跟踪 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>堆栈跟踪常量引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" line="262" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" bodystart="262" bodyend="262"/>
+        <referencedby refid="classneforce_1_1traced__exception__wrapper_1a48b77961b4827a5a2e0ead9ad437b5a2" compoundref="stacktrace_8hpp" startline="254" endline="256">traced_exception_wrapper</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1traced__exception__wrapper_1a47a8b3f0fe77ab691756a1216f3130ee" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1exception__wrapper" kindref="compound">exception_wrapper</ref> &gt;</type>
+        <definition>unique_ptr&lt; exception_wrapper &gt; neforce::traced_exception_wrapper::clone</definition>
+        <argsstring>() const override</argsstring>
+        <name>clone</name>
+        <qualifiedname>neforce::traced_exception_wrapper::clone</qualifiedname>
+        <reimplements refid="classneforce_1_1owned__exception__wrapper_1a7533bbc908b9350a6d483b9b4534c664">clone</reimplements>
+        <briefdescription>
+<para>克隆包装器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>复制异常对象与堆栈跟踪的新包装器 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" line="268" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" bodystart="268" bodyend="270"/>
+        <references refid="classneforce_1_1owned__exception__wrapper_1adf9fadcea8dd7cfdbee3174f605cfb95" compoundref="exception__ptr_8hpp" startline="127">neforce::owned_exception_wrapper::exception_</references>
+        <references refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" compoundref="unique__ptr_8hpp" startline="976" endline="978">neforce::make_unique</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>携带显式堆栈跟踪的异常包装器 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>neforce::exception_wrapper</label>
+        <link refid="classneforce_1_1exception__wrapper"/>
+      </node>
+      <node id="2">
+        <label>neforce::owned_exception_wrapper</label>
+        <link refid="classneforce_1_1owned__exception__wrapper"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::traced_exception_wrapper</label>
+        <link refid="classneforce_1_1traced__exception__wrapper"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="3">
+        <label>neforce::exception_wrapper</label>
+        <link refid="classneforce_1_1exception__wrapper"/>
+      </node>
+      <node id="2">
+        <label>neforce::owned_exception_wrapper</label>
+        <link refid="classneforce_1_1owned__exception__wrapper"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>exception_</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::traced_exception_wrapper</label>
+        <link refid="classneforce_1_1traced__exception__wrapper"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::unique_ptr&lt; neforce::exception &gt;</label>
+        <link refid="classneforce_1_1unique__ptr"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" line="244" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" bodystart="244" bodyend="271"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1traced__exception__wrapper_1a47a8b3f0fe77ab691756a1216f3130ee" prot="public" virt="virtual"><scope>neforce::traced_exception_wrapper</scope><name>clone</name></member>
+      <member refid="classneforce_1_1owned__exception__wrapper_1adf9fadcea8dd7cfdbee3174f605cfb95" prot="protected" virt="non-virtual"><scope>neforce::traced_exception_wrapper</scope><name>exception_</name></member>
+      <member refid="classneforce_1_1owned__exception__wrapper_1aee9e9b3d68ec7e67d91dec48a96a9663" prot="public" virt="non-virtual"><scope>neforce::traced_exception_wrapper</scope><name>owned_exception</name></member>
+      <member refid="classneforce_1_1owned__exception__wrapper_1a19f0134c60b33c5a0b6022cf380c5293" prot="public" virt="non-virtual"><scope>neforce::traced_exception_wrapper</scope><name>owned_exception_wrapper</name></member>
+      <member refid="classneforce_1_1owned__exception__wrapper_1a638fb3d95a780707e570bb88a9a4f7ef" prot="public" virt="virtual"><scope>neforce::traced_exception_wrapper</scope><name>rethrow</name></member>
+      <member refid="classneforce_1_1traced__exception__wrapper_1a6cb172a11f5b6d59f2b226e06f5e3fc4" prot="public" virt="non-virtual"><scope>neforce::traced_exception_wrapper</scope><name>trace</name></member>
+      <member refid="classneforce_1_1traced__exception__wrapper_1a1d35d57003ee733264466dd195230e29" prot="private" virt="non-virtual"><scope>neforce::traced_exception_wrapper</scope><name>trace_</name></member>
+      <member refid="classneforce_1_1traced__exception__wrapper_1a48b77961b4827a5a2e0ead9ad437b5a2" prot="public" virt="non-virtual"><scope>neforce::traced_exception_wrapper</scope><name>traced_exception_wrapper</name></member>
+      <member refid="classneforce_1_1owned__exception__wrapper_1a4ce1f70d071c5f308192be18cf3496bf" prot="public" virt="virtual"><scope>neforce::traced_exception_wrapper</scope><name>type</name></member>
+      <member refid="classneforce_1_1exception__wrapper_1a1f7cf7ad52dbf310ff97951028e2e9c6" prot="public" virt="virtual"><scope>neforce::traced_exception_wrapper</scope><name>~exception_wrapper</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

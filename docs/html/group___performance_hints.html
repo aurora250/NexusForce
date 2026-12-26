@@ -1,0 +1,284 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: 性能优化提示</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___performance_hints.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">性能优化提示 </div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>编译器性能优化相关的宏定义  
+<a href="#details">更多...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+宏定义</h2></td></tr>
+<tr class="memitem:ga98a1e5733188ddc7ffccd1c9043d4623" id="r_ga98a1e5733188ddc7ffccd1c9043d4623"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga98a1e5733188ddc7ffccd1c9043d4623">NEFORCE_OPTIMIZE</a>(LEVEL)</td></tr>
+<tr class="memdesc:ga98a1e5733188ddc7ffccd1c9043d4623"><td class="mdescLeft">&#160;</td><td class="mdescRight">为单个函数指定优化级别  <br /></td></tr>
+<tr class="memitem:ga8953fe2f1c8b807695ff2056c3e63a1d" id="r_ga8953fe2f1c8b807695ff2056c3e63a1d"><td class="memItemLeft"><a id="ga8953fe2f1c8b807695ff2056c3e63a1d" name="ga8953fe2f1c8b807695ff2056c3e63a1d"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_HOT</b></td></tr>
+<tr class="memdesc:ga8953fe2f1c8b807695ff2056c3e63a1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">指定函数被编译器优化代码布局以提高缓存局部性 <br /></td></tr>
+<tr class="memitem:ga784399590400d45b343d128e0f883065" id="r_ga784399590400d45b343d128e0f883065"><td class="memItemLeft"><a id="ga784399590400d45b343d128e0f883065" name="ga784399590400d45b343d128e0f883065"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_COLD</b></td></tr>
+<tr class="memdesc:ga784399590400d45b343d128e0f883065"><td class="mdescLeft">&#160;</td><td class="mdescRight">指定函数被编译器移出热点路径 <br /></td></tr>
+<tr class="memitem:ga8f167147a676fc393f00fc1e78815204" id="r_ga8f167147a676fc393f00fc1e78815204"><td class="memItemLeft"><a id="ga8f167147a676fc393f00fc1e78815204" name="ga8f167147a676fc393f00fc1e78815204"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NOINLINE</b></td></tr>
+<tr class="memdesc:ga8f167147a676fc393f00fc1e78815204"><td class="mdescLeft">&#160;</td><td class="mdescRight">禁止编译器内联函数 <br /></td></tr>
+<tr class="memitem:gacd8619e8a2b44ea87abbb665769d1fdd" id="r_gacd8619e8a2b44ea87abbb665769d1fdd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gacd8619e8a2b44ea87abbb665769d1fdd">NEFORCE_TARGET</a>(ARCH)</td></tr>
+<tr class="memdesc:gacd8619e8a2b44ea87abbb665769d1fdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">为函数指定目标指令集  <br /></td></tr>
+<tr class="memitem:ga0b79b4847161035e5c7f145390bf3778" id="r_ga0b79b4847161035e5c7f145390bf3778"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga0b79b4847161035e5c7f145390bf3778">NEFORCE_TARGET_CLONES</a>(ARCH_LIST)</td></tr>
+<tr class="memdesc:ga0b79b4847161035e5c7f145390bf3778"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建函数的多个版本，运行时自动选择最优版本  <br /></td></tr>
+<tr class="memitem:gaadb356601f82fbef50459825de7f5ebf" id="r_gaadb356601f82fbef50459825de7f5ebf"><td class="memItemLeft"><a id="gaadb356601f82fbef50459825de7f5ebf" name="gaadb356601f82fbef50459825de7f5ebf"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ALWAYS_INLINE</b></td></tr>
+<tr class="memdesc:gaadb356601f82fbef50459825de7f5ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">强制编译器内联函数 <br /></td></tr>
+<tr class="memitem:ga844fe12cff03022a86002ef10fdc86b2" id="r_ga844fe12cff03022a86002ef10fdc86b2"><td class="memItemLeft"><a id="ga844fe12cff03022a86002ef10fdc86b2" name="ga844fe12cff03022a86002ef10fdc86b2"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ALWAYS_INLINE_INLINE</b></td></tr>
+<tr class="memdesc:ga844fe12cff03022a86002ef10fdc86b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">强制内联并显式添加 inline 关键字 <br /></td></tr>
+<tr class="memitem:ga9668bef90c4514b9443277585be05c5f" id="r_ga9668bef90c4514b9443277585be05c5f"><td class="memItemLeft"><a id="ga9668bef90c4514b9443277585be05c5f" name="ga9668bef90c4514b9443277585be05c5f"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_UNLIKELY</b></td></tr>
+<tr class="memdesc:ga9668bef90c4514b9443277585be05c5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">提示编译器该分支不太可能执行 <br /></td></tr>
+<tr class="memitem:gacea62899334ed0bb2a8c0708f8f1a864" id="r_gacea62899334ed0bb2a8c0708f8f1a864"><td class="memItemLeft"><a id="gacea62899334ed0bb2a8c0708f8f1a864" name="gacea62899334ed0bb2a8c0708f8f1a864"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_LIKELY</b></td></tr>
+<tr class="memdesc:gacea62899334ed0bb2a8c0708f8f1a864"><td class="mdescLeft">&#160;</td><td class="mdescRight">提示编译器该分支很可能执行 <br /></td></tr>
+<tr class="memitem:gab99eaaeea0b03af7fb2b2eac5333eb61" id="r_gab99eaaeea0b03af7fb2b2eac5333eb61"><td class="memItemLeft"><a id="gab99eaaeea0b03af7fb2b2eac5333eb61" name="gab99eaaeea0b03af7fb2b2eac5333eb61"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NORETURN</b></td></tr>
+<tr class="memdesc:gab99eaaeea0b03af7fb2b2eac5333eb61"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记函数不会返回 <br /></td></tr>
+<tr class="memitem:ga57f5b8bc73dede46895fd107b82475d3" id="r_ga57f5b8bc73dede46895fd107b82475d3"><td class="memItemLeft"><a id="ga57f5b8bc73dede46895fd107b82475d3" name="ga57f5b8bc73dede46895fd107b82475d3"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_PURE_FUNCTION</b></td></tr>
+<tr class="memdesc:ga57f5b8bc73dede46895fd107b82475d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记函数为纯函数（仅依赖参数） <br /></td></tr>
+<tr class="memitem:gaf5b311b7bc679b66403be1fd559da1bf" id="r_gaf5b311b7bc679b66403be1fd559da1bf"><td class="memItemLeft"><a id="gaf5b311b7bc679b66403be1fd559da1bf" name="gaf5b311b7bc679b66403be1fd559da1bf"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_CONST_FUNCTION</b></td></tr>
+<tr class="memdesc:gaf5b311b7bc679b66403be1fd559da1bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记函数为常量函数（只读全局状态） <br /></td></tr>
+<tr class="memitem:ga421916f0e07831dd337fc2ab33516542" id="r_ga421916f0e07831dd337fc2ab33516542"><td class="memItemLeft"><a id="ga421916f0e07831dd337fc2ab33516542" name="ga421916f0e07831dd337fc2ab33516542"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NOVTABLE</b></td></tr>
+<tr class="memdesc:ga421916f0e07831dd337fc2ab33516542"><td class="mdescLeft">&#160;</td><td class="mdescRight">抑制虚表生成 <br /></td></tr>
+<tr class="memitem:ga9c1059cb2b7ade9d604e6b0ddbba8045" id="r_ga9c1059cb2b7ade9d604e6b0ddbba8045"><td class="memItemLeft"><a id="ga9c1059cb2b7ade9d604e6b0ddbba8045" name="ga9c1059cb2b7ade9d604e6b0ddbba8045"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ALLOCATOR</b></td></tr>
+<tr class="memdesc:ga9c1059cb2b7ade9d604e6b0ddbba8045"><td class="mdescLeft">&#160;</td><td class="mdescRight">MSVC 内存分配函数提示 <br /></td></tr>
+<tr class="memitem:gafe89b45aca325d7f661b5f692f34b1b8" id="r_gafe89b45aca325d7f661b5f692f34b1b8"><td class="memItemLeft"><a id="gafe89b45aca325d7f661b5f692f34b1b8" name="gafe89b45aca325d7f661b5f692f34b1b8"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ALLOC_OPTIMIZE</b></td></tr>
+<tr class="memdesc:gafe89b45aca325d7f661b5f692f34b1b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记分配器函数，提示编译器进行优化 <br /></td></tr>
+<tr class="memitem:ga17d0cfc7c81d5a4e0c4af9368890425e" id="r_ga17d0cfc7c81d5a4e0c4af9368890425e"><td class="memItemLeft"><a id="ga17d0cfc7c81d5a4e0c4af9368890425e" name="ga17d0cfc7c81d5a4e0c4af9368890425e"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_RESTRICT</b></td></tr>
+<tr class="memdesc:ga17d0cfc7c81d5a4e0c4af9368890425e"><td class="mdescLeft">&#160;</td><td class="mdescRight">指示指针不与其他指针别名，以助编译器优化 <br /></td></tr>
+<tr class="memitem:gae518e362794137e1227c198000c0059e" id="r_gae518e362794137e1227c198000c0059e"><td class="memItemLeft"><a id="gae518e362794137e1227c198000c0059e" name="gae518e362794137e1227c198000c0059e"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NO_TSAN</b></td></tr>
+<tr class="memdesc:gae518e362794137e1227c198000c0059e"><td class="mdescLeft">&#160;</td><td class="mdescRight">禁用线程检查 ThreadSanitizer <br /></td></tr>
+<tr class="memitem:ga002ef5b11ce3fa8625074d80faa22b97" id="r_ga002ef5b11ce3fa8625074d80faa22b97"><td class="memItemLeft"><a id="ga002ef5b11ce3fa8625074d80faa22b97" name="ga002ef5b11ce3fa8625074d80faa22b97"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NO_ASAN</b></td></tr>
+<tr class="memdesc:ga002ef5b11ce3fa8625074d80faa22b97"><td class="mdescLeft">&#160;</td><td class="mdescRight">禁用地址检查 AddressSanitizer <br /></td></tr>
+<tr class="memitem:ga1e7ef02368bfb4c58fb067a5bf8847d4" id="r_ga1e7ef02368bfb4c58fb067a5bf8847d4"><td class="memItemLeft"><a id="ga1e7ef02368bfb4c58fb067a5bf8847d4" name="ga1e7ef02368bfb4c58fb067a5bf8847d4"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NO_MSAN</b></td></tr>
+<tr class="memdesc:ga1e7ef02368bfb4c58fb067a5bf8847d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">禁用内存检查 MemorySanitizer <br /></td></tr>
+<tr class="memitem:gab084cf770de5ee358841ef5832cb49b9" id="r_gab084cf770de5ee358841ef5832cb49b9"><td class="memItemLeft"><a id="gab084cf770de5ee358841ef5832cb49b9" name="gab084cf770de5ee358841ef5832cb49b9"></a>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NO_UBSAN</b></td></tr>
+<tr class="memdesc:gab084cf770de5ee358841ef5832cb49b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">禁用未定义行为检查 UndefinedBehaviorSanitizer <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>编译器性能优化相关的宏定义 </p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">宏定义说明</h2>
+<a id="ga98a1e5733188ddc7ffccd1c9043d4623" name="ga98a1e5733188ddc7ffccd1c9043d4623"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga98a1e5733188ddc7ffccd1c9043d4623">&#9670;&#160;</a></span>NEFORCE_OPTIMIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NEFORCE_OPTIMIZE</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>LEVEL</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>为单个函数指定优化级别 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">LEVEL</td><td>优化级别，如 "O0", "O1", "O2", "O3", "Os", "Ofast" </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="c_09_09config_8hpp_source.html">c++config.hpp</a> 第 <a class="el" href="c_09_09config_8hpp_source.html#l00729">729</a> 行定义.</p>
+
+</div>
+</div>
+<a id="gacd8619e8a2b44ea87abbb665769d1fdd" name="gacd8619e8a2b44ea87abbb665769d1fdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacd8619e8a2b44ea87abbb665769d1fdd">&#9670;&#160;</a></span>NEFORCE_TARGET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NEFORCE_TARGET</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>ARCH</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>为函数指定目标指令集 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ARCH</td><td>指令集名称，如 "sse4.2", "avx2", "avx512f" </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="c_09_09config_8hpp_source.html">c++config.hpp</a> 第 <a class="el" href="c_09_09config_8hpp_source.html#l00775">775</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga0b79b4847161035e5c7f145390bf3778" name="ga0b79b4847161035e5c7f145390bf3778"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0b79b4847161035e5c7f145390bf3778">&#9670;&#160;</a></span>NEFORCE_TARGET_CLONES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NEFORCE_TARGET_CLONES</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>ARCH_LIST</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>创建函数的多个版本，运行时自动选择最优版本 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ARCH_LIST</td><td>以逗号分隔的指令集列表，如 "sse4.2,avx,avx2" </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="c_09_09config_8hpp_source.html">c++config.hpp</a> 第 <a class="el" href="c_09_09config_8hpp_source.html#l00788">788</a> 行定义.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

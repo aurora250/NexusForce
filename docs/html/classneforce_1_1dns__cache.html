@@ -1,0 +1,698 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::dns_cache类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1dns__cache.html','','classneforce_1_1dns__cache-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::dns_cache类 参考<div class="ingroups"><a class="el" href="group___d_n_s.html">DNS</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>DNS 查询结果缓存  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="dns__cache_8hpp_source.html">dns_cache.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a7feed524477ef1d40d15f1f02c27da3d" id="r_a7feed524477ef1d40d15f1f02c27da3d"><td class="memItemLeft"><a id="a7feed524477ef1d40d15f1f02c27da3d" name="a7feed524477ef1d40d15f1f02c27da3d"></a>
+using&#160;</td><td class="memItemRight"><b>key_type</b></td></tr>
+<tr class="memdesc:a7feed524477ef1d40d15f1f02c27da3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">缓存键类型 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:afa11f7594bfdb1d876537dc745a2dd83" id="r_afa11f7594bfdb1d876537dc745a2dd83"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afa11f7594bfdb1d876537dc745a2dd83">dns_cache</a> (<a class="el" href="structneforce_1_1dns__cache__config.html">dns_cache_config</a> config={})</td></tr>
+<tr class="memdesc:afa11f7594bfdb1d876537dc745a2dd83"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:ac39c065ce7c3af85154591f2b1528bd3" id="r_ac39c065ce7c3af85154591f2b1528bd3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac39c065ce7c3af85154591f2b1528bd3">put</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key, const <a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>, <a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> ttl, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;ecs_scope={})</td></tr>
+<tr class="memdesc:ac39c065ce7c3af85154591f2b1528bd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入/更新缓存条目  <br /></td></tr>
+<tr class="memitem:a32dfec79167f2f1983fa39d1efe3d75e" id="r_a32dfec79167f2f1983fa39d1efe3d75e"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a32dfec79167f2f1983fa39d1efe3d75e">get</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key, bool allow_stale=false, bool *stale=nullptr)</td></tr>
+<tr class="memdesc:a32dfec79167f2f1983fa39d1efe3d75e"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取缓存条目  <br /></td></tr>
+<tr class="memitem:a914c62539904451fa5805c99576f69a9" id="r_a914c62539904451fa5805c99576f69a9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a914c62539904451fa5805c99576f69a9">invalidate</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key)</td></tr>
+<tr class="memdesc:a914c62539904451fa5805c99576f69a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">使指定键失效  <br /></td></tr>
+<tr class="memitem:ad7982e058d2cb20731bb568ef68eeb4f" id="r_ad7982e058d2cb20731bb568ef68eeb4f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad7982e058d2cb20731bb568ef68eeb4f">clear</a> () noexcept</td></tr>
+<tr class="memdesc:ad7982e058d2cb20731bb568ef68eeb4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空全部缓存条目  <br /></td></tr>
+<tr class="memitem:a234ff359068ebfbb65a319d0aaf8e546" id="r_a234ff359068ebfbb65a319d0aaf8e546"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a234ff359068ebfbb65a319d0aaf8e546">size</a> () const noexcept</td></tr>
+<tr class="memdesc:a234ff359068ebfbb65a319d0aaf8e546"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前缓存条目数  <br /></td></tr>
+<tr class="memitem:aa7e8e1d5201287a1153ccd24c59b3f19" id="r_aa7e8e1d5201287a1153ccd24c59b3f19"><td class="memItemLeft"><a class="el" href="classneforce_1_1byte__size.html">byte_size</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa7e8e1d5201287a1153ccd24c59b3f19">capacity</a> () const noexcept</td></tr>
+<tr class="memdesc:aa7e8e1d5201287a1153ccd24c59b3f19"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取缓存容量  <br /></td></tr>
+<tr class="memitem:ae3a37e425342974ea70ba499561a2934" id="r_ae3a37e425342974ea70ba499561a2934"><td class="memItemLeft"><a class="el" href="structneforce_1_1dns__cache__stats.html">dns_cache_stats</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae3a37e425342974ea70ba499561a2934">stats</a> () const noexcept</td></tr>
+<tr class="memdesc:ae3a37e425342974ea70ba499561a2934"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取统计计数快照  <br /></td></tr>
+<tr class="memitem:a5d41ed3643da40c7524f780f0ea8f218" id="r_a5d41ed3643da40c7524f780f0ea8f218"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a5d41ed3643da40c7524f780f0ea8f218">keys_needing_prefetch</a> () const</td></tr>
+<tr class="memdesc:a5d41ed3643da40c7524f780f0ea8f218"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前需要预取的键列表  <br /></td></tr>
+<tr class="memitem:a87d91669beae43dc8ee3b29f7e01d75c" id="r_a87d91669beae43dc8ee3b29f7e01d75c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a87d91669beae43dc8ee3b29f7e01d75c">needs_prefetch</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key) const</td></tr>
+<tr class="memdesc:a87d91669beae43dc8ee3b29f7e01d75c"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查指定键是否需要预取  <br /></td></tr>
+<tr class="memitem:a9bce2782d557c5a5d7458fae0bb32a8b" id="r_a9bce2782d557c5a5d7458fae0bb32a8b"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9bce2782d557c5a5d7458fae0bb32a8b">ecs_scope</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key) const</td></tr>
+<tr class="memdesc:a9bce2782d557c5a5d7458fae0bb32a8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取条目存储的 ECS 作用域  <br /></td></tr>
+<tr class="memitem:a573e67e39f05424fb5b2fce150364238" id="r_a573e67e39f05424fb5b2fce150364238"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a573e67e39f05424fb5b2fce150364238">enabled</a> () const noexcept</td></tr>
+<tr class="memdesc:a573e67e39f05424fb5b2fce150364238"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查缓存是否启用  <br /></td></tr>
+<tr class="memitem:afa2f0bdfea5a2195016e17cae314e525" id="r_afa2f0bdfea5a2195016e17cae314e525"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afa2f0bdfea5a2195016e17cae314e525">set_enabled</a> (bool enable) noexcept</td></tr>
+<tr class="memdesc:afa2f0bdfea5a2195016e17cae314e525"><td class="mdescLeft">&#160;</td><td class="mdescRight">启用或禁用缓存  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:ab7dca7f219c8cc79ac7c1c8402e514cb" id="r_ab7dca7f219c8cc79ac7c1c8402e514cb"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab7dca7f219c8cc79ac7c1c8402e514cb">make_key</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> key, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> ecs_scope)</td></tr>
+<tr class="memdesc:ab7dca7f219c8cc79ac7c1c8402e514cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造带 ECS 作用域的保守缓存键  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>DNS 查询结果缓存 </p>
+<p>将查询键映射到 dns_query_result，并为每个条目记录 写入时间、生效 TTL 与可选的 ECS 作用域。</p>
+<dl class="section note"><dt>注解</dt><dd>ECS 隔离采用精确作用域键策略，不同 scope 生成不同键，上层可通过 <a class="el" href="#a9bce2782d557c5a5d7458fae0bb32a8b" title="获取条目存储的 ECS 作用域">ecs_scope()</a> 取回条目作用域并重建作用域键 </dd></dl>
+<dl class="section warning"><dt>警告</dt><dd>serve_stale 会返回过期数据，调用方应结合 stale 标记决定是否刷新 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="dns__cache_8hpp_source.html">dns_cache.hpp</a> 第 <a class="el" href="dns__cache_8hpp_source.html#l00074">74</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="afa11f7594bfdb1d876537dc745a2dd83" name="afa11f7594bfdb1d876537dc745a2dd83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa11f7594bfdb1d876537dc745a2dd83">&#9670;&#160;</a></span>dns_cache()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::dns_cache::dns_cache </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1dns__cache__config.html">dns_cache_config</a></td>          <td class="paramname"><span class="paramname"><em>config</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">config</td><td>缓存配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>配置项非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="aa7e8e1d5201287a1153ccd24c59b3f19" name="aa7e8e1d5201287a1153ccd24c59b3f19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7e8e1d5201287a1153ccd24c59b3f19">&#9670;&#160;</a></span>capacity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1byte__size.html">byte_size</a> neforce::dns_cache::capacity </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取缓存容量 </p>
+<dl class="section return"><dt>返回</dt><dd>配置的容量上限 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aa7e8e1d5201287a1153ccd24c59b3f19">capacity()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa7e8e1d5201287a1153ccd24c59b3f19">capacity()</a>.</p>
+
+</div>
+</div>
+<a id="ad7982e058d2cb20731bb568ef68eeb4f" name="ad7982e058d2cb20731bb568ef68eeb4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7982e058d2cb20731bb568ef68eeb4f">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_cache::clear </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>清空全部缓存条目 </p>
+<dl class="section note"><dt>注解</dt><dd>不清零累计统计计数 </dd></dl>
+
+</div>
+</div>
+<a id="a9bce2782d557c5a5d7458fae0bb32a8b" name="a9bce2782d557c5a5d7458fae0bb32a8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9bce2782d557c5a5d7458fae0bb32a8b">&#9670;&#160;</a></span>ecs_scope()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; neforce::dns_cache::ecs_scope </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取条目存储的 ECS 作用域 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>缓存键 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>条目存在时返回其作用域，未指定作用域时返回空字符串 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a9bce2782d557c5a5d7458fae0bb32a8b">ecs_scope()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a9bce2782d557c5a5d7458fae0bb32a8b">ecs_scope()</a>, <a class="el" href="#ab7dca7f219c8cc79ac7c1c8402e514cb">make_key()</a> , 以及 <a class="el" href="#ac39c065ce7c3af85154591f2b1528bd3">put()</a>.</p>
+
+</div>
+</div>
+<a id="a573e67e39f05424fb5b2fce150364238" name="a573e67e39f05424fb5b2fce150364238"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a573e67e39f05424fb5b2fce150364238">&#9670;&#160;</a></span>enabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::dns_cache::enabled </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查缓存是否启用 </p>
+<dl class="section return"><dt>返回</dt><dd>启用返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a573e67e39f05424fb5b2fce150364238">enabled()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a573e67e39f05424fb5b2fce150364238">enabled()</a>.</p>
+
+</div>
+</div>
+<a id="a32dfec79167f2f1983fa39d1efe3d75e" name="a32dfec79167f2f1983fa39d1efe3d75e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32dfec79167f2f1983fa39d1efe3d75e">&#9670;&#160;</a></span>get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a> &gt; neforce::dns_cache::get </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>allow_stale</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>stale</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取缓存条目 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>缓存键 </td></tr>
+    <tr><td class="paramname">allow_stale</td><td>是否允许在陈旧窗口内返回过期条目 </td></tr>
+    <tr><td class="paramname">stale</td><td>命中陈旧条目时置为 true </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>命中的查询结果，未命中或不允许陈旧返回时为空 </dd></dl>
+
+</div>
+</div>
+<a id="a914c62539904451fa5805c99576f69a9" name="a914c62539904451fa5805c99576f69a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a914c62539904451fa5805c99576f69a9">&#9670;&#160;</a></span>invalidate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::dns_cache::invalidate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>使指定键失效 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>缓存键 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>条目存在并被删除时返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a5d41ed3643da40c7524f780f0ea8f218" name="a5d41ed3643da40c7524f780f0ea8f218"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d41ed3643da40c7524f780f0ea8f218">&#9670;&#160;</a></span>keys_needing_prefetch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; neforce::dns_cache::keys_needing_prefetch </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前需要预取的键列表 </p>
+<dl class="section return"><dt>返回</dt><dd>剩余 TTL 低于预取阈值或处于陈旧窗口内的键 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a5d41ed3643da40c7524f780f0ea8f218">keys_needing_prefetch()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a5d41ed3643da40c7524f780f0ea8f218">keys_needing_prefetch()</a>.</p>
+
+</div>
+</div>
+<a id="ab7dca7f219c8cc79ac7c1c8402e514cb" name="ab7dca7f219c8cc79ac7c1c8402e514cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7dca7f219c8cc79ac7c1c8402e514cb">&#9670;&#160;</a></span>make_key()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::dns_cache::make_key </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>ecs_scope</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造带 ECS 作用域的保守缓存键 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>基础查询键 </td></tr>
+    <tr><td class="paramname">ecs_scope</td><td>ECS 作用域，为空时原样返回基础键 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>作用域隔离后的缓存键 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>不同作用域生成不同键，同一基础键的不同作用域不会互相命中 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a9bce2782d557c5a5d7458fae0bb32a8b">ecs_scope()</a> , 以及 <a class="el" href="#ab7dca7f219c8cc79ac7c1c8402e514cb">make_key()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ab7dca7f219c8cc79ac7c1c8402e514cb">make_key()</a>.</p>
+
+</div>
+</div>
+<a id="a87d91669beae43dc8ee3b29f7e01d75c" name="a87d91669beae43dc8ee3b29f7e01d75c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87d91669beae43dc8ee3b29f7e01d75c">&#9670;&#160;</a></span>needs_prefetch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::dns_cache::needs_prefetch </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查指定键是否需要预取 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>缓存键 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>条目存在且剩余 TTL 低于预取阈值或处于陈旧窗口时返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a87d91669beae43dc8ee3b29f7e01d75c">needs_prefetch()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a87d91669beae43dc8ee3b29f7e01d75c">needs_prefetch()</a>.</p>
+
+</div>
+</div>
+<a id="ac39c065ce7c3af85154591f2b1528bd3" name="ac39c065ce7c3af85154591f2b1528bd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac39c065ce7c3af85154591f2b1528bd3">&#9670;&#160;</a></span>put()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_cache::put </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a></td>          <td class="paramname"><span class="paramname"><em>ttl</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ecs_scope</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>写入/更新缓存条目 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>缓存键 </td></tr>
+    <tr><td class="paramname">result</td><td>查询结果 </td></tr>
+    <tr><td class="paramname">ttl</td><td>条目生存时间，不得为负数 </td></tr>
+    <tr><td class="paramname">ecs_scope</td><td>ECS 作用域 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>ttl 为负数时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a9bce2782d557c5a5d7458fae0bb32a8b">ecs_scope()</a>.</p>
+
+</div>
+</div>
+<a id="afa2f0bdfea5a2195016e17cae314e525" name="afa2f0bdfea5a2195016e17cae314e525"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa2f0bdfea5a2195016e17cae314e525">&#9670;&#160;</a></span>set_enabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_cache::set_enabled </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>启用或禁用缓存 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enable</td><td>是否启用 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>禁用时已有条目保留但不可读取，重新启用后仍按原 TTL 判断 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#afa2f0bdfea5a2195016e17cae314e525">set_enabled()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#afa2f0bdfea5a2195016e17cae314e525">set_enabled()</a>.</p>
+
+</div>
+</div>
+<a id="a234ff359068ebfbb65a319d0aaf8e546" name="a234ff359068ebfbb65a319d0aaf8e546"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a234ff359068ebfbb65a319d0aaf8e546">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::dns_cache::size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前缓存条目数 </p>
+<dl class="section return"><dt>返回</dt><dd>缓存条目数量 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a234ff359068ebfbb65a319d0aaf8e546">size()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a234ff359068ebfbb65a319d0aaf8e546">size()</a>.</p>
+
+</div>
+</div>
+<a id="ae3a37e425342974ea70ba499561a2934" name="ae3a37e425342974ea70ba499561a2934"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3a37e425342974ea70ba499561a2934">&#9670;&#160;</a></span>stats()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1dns__cache__stats.html">dns_cache_stats</a> neforce::dns_cache::stats </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取统计计数快照 </p>
+<dl class="section return"><dt>返回</dt><dd>统计计数副本 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ae3a37e425342974ea70ba499561a2934">stats()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ae3a37e425342974ea70ba499561a2934">stats()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="dns__cache_8hpp_source.html">dns_cache.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1dns__cache.html">dns_cache</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1bump__arena" kind="class" language="C++" prot="public">
+    <compoundname>neforce::bump_arena</compoundname>
+    <includes refid="bump__arena_8hpp" local="no">bump_arena.hpp</includes>
+    <innerclass refid="structneforce_1_1bump__arena_1_1chunk" prot="private">neforce::bump_arena::chunk</innerclass>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1bump__arena_1a8f01e84af2a025721a9e2bafdf6df59a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::bump_arena::default_alignment</definition>
+        <argsstring></argsstring>
+        <name>default_alignment</name>
+        <qualifiedname>neforce::bump_arena::default_alignment</qualifiedname>
+        <briefdescription>
+<para>默认对齐要求 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="25" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="25" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1bump__arena_1aea3ffda5b58d8713aa1f060cf06e42aa" compoundref="bump__arena_8hpp" startline="77" endline="104">allocate</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1bump__arena_1a6de597a4bedc7745a789eeaf92c346ce" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::bump_arena::natural_alignment</definition>
+        <argsstring></argsstring>
+        <name>natural_alignment</name>
+        <qualifiedname>neforce::bump_arena::natural_alignment</qualifiedname>
+        <briefdescription>
+<para>平台自然对齐要求 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="26" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="26" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1bump__arena_1acc7c5f0a0f274c9bafe457fe6b699204" compoundref="bump__arena_8hpp" startline="113" endline="121">reserve</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1bump__arena_1a67a73aa3284e9b0a66fe912aab85c308" prot="private" static="no" mutable="no">
+        <type>chunk *</type>
+        <definition>chunk* neforce::bump_arena::head_</definition>
+        <argsstring></argsstring>
+        <name>head_</name>
+        <qualifiedname>neforce::bump_arena::head_</qualifiedname>
+        <briefdescription>
+<para>块链表头 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="154" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1bump__arena_1a31f2af104e59a6e94edde8638fc0360f" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+        <definition>byte_t* neforce::bump_arena::current_</definition>
+        <argsstring></argsstring>
+        <name>current_</name>
+        <qualifiedname>neforce::bump_arena::current_</qualifiedname>
+        <briefdescription>
+<para>当前块写入位置 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="155" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1bump__arena_1ac42a1f19b6a4f3a619cbcc650a0ac790" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::bump_arena::used_</definition>
+        <argsstring></argsstring>
+        <name>used_</name>
+        <qualifiedname>neforce::bump_arena::used_</qualifiedname>
+        <briefdescription>
+<para>当前块已用字节数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="156" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1bump__arena_1aacfaf07cca33c9bb0d74590baee5fbb7" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::bump_arena::capacity_</definition>
+        <argsstring></argsstring>
+        <name>capacity_</name>
+        <qualifiedname>neforce::bump_arena::capacity_</qualifiedname>
+        <briefdescription>
+<para>当前块可用字节数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="157" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="157" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1bump__arena_1af7b159200593aaa904995b97d7c2625f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::bump_arena::bump_arena</definition>
+        <argsstring>() noexcept=default</argsstring>
+        <name>bump_arena</name>
+        <qualifiedname>neforce::bump_arena::bump_arena</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="28" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bump__arena_1a846d6787ea4b04dee123deab6d482d05" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::bump_arena::~bump_arena</definition>
+        <argsstring>()</argsstring>
+        <name>~bump_arena</name>
+        <qualifiedname>neforce::bump_arena::~bump_arena</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="29" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="29" bodyend="29"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bump__arena_1ab2ac6c0cd0edda482f783da2643bc632" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::bump_arena::bump_arena</definition>
+        <argsstring>(const bump_arena &amp;)=delete</argsstring>
+        <name>bump_arena</name>
+        <qualifiedname>neforce::bump_arena::bump_arena</qualifiedname>
+        <param>
+          <type>const bump_arena &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="31" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bump__arena_1ad3267535538a16154ecf7ce949aebe91" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bump_arena &amp;</type>
+        <definition>bump_arena &amp; neforce::bump_arena::operator=</definition>
+        <argsstring>(const bump_arena &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::bump_arena::operator=</qualifiedname>
+        <param>
+          <type>const bump_arena &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="32" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bump__arena_1a0ee042cffad47fc9a917fa1a8f06ef03" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::bump_arena::bump_arena</definition>
+        <argsstring>(bump_arena &amp;&amp;other) noexcept</argsstring>
+        <name>bump_arena</name>
+        <qualifiedname>neforce::bump_arena::bump_arena</qualifiedname>
+        <param>
+          <type>bump_arena &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>移动构造 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="38" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="38" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bump__arena_1a270750c177d62776193657d0f1e5e6cb" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bump_arena &amp;</type>
+        <definition>bump_arena &amp; neforce::bump_arena::operator=</definition>
+        <argsstring>(bump_arena &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::bump_arena::operator=</qualifiedname>
+        <param>
+          <type>bump_arena &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>移动赋值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>自身引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="54" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="54" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bump__arena_1aea3ffda5b58d8713aa1f060cf06e42aa" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * neforce::bump_arena::allocate</definition>
+        <argsstring>(const size_t count, const size_t size, const size_t alignment=default_alignment)</argsstring>
+        <name>allocate</name>
+        <qualifiedname>neforce::bump_arena::allocate</qualifiedname>
+        <param>
+          <type>const size_t</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>alignment</declname>
+          <defval><ref refid="classneforce_1_1bump__arena_1a8f01e84af2a025721a9e2bafdf6df59a" kindref="member">default_alignment</ref></defval>
+        </param>
+        <briefdescription>
+<para>分配未初始化的连续内存 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>元素个数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>单元素字节数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>alignment</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>对齐要求，必须是 2 的幂 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>内存起始地址 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1allocate__exception" kindref="compound">allocate_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败、参数非法或对齐要求无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="77" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="77" bodyend="104"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="classneforce_1_1bump__arena_1a8f01e84af2a025721a9e2bafdf6df59a" compoundref="bump__arena_8hpp" startline="25">default_alignment</references>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+        <referencedby refid="group___markdown_1gac920c91ce8c5c0eabcaa1a92c94e54a8" compoundref="markdown__value_8hpp" startline="427" endline="437">neforce::md_block::make_code</referencedby>
+        <referencedby refid="group___markdown_1gaba534287acd261fe158f64561642126d" compoundref="markdown__value_8hpp" startline="439" endline="445">neforce::md_block::make_table</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bump__arena_1acc7c5f0a0f274c9bafe457fe6b699204" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::bump_arena::reserve</definition>
+        <argsstring>(const size_t bytes, const size_t alignment=natural_alignment)</argsstring>
+        <name>reserve</name>
+        <qualifiedname>neforce::bump_arena::reserve</qualifiedname>
+        <param>
+          <type>const size_t</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>alignment</declname>
+          <defval><ref refid="classneforce_1_1bump__arena_1a6de597a4bedc7745a789eeaf92c346ce" kindref="member">natural_alignment</ref></defval>
+        </param>
+        <briefdescription>
+<para>预留首块容量 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望的首块可用字节数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>alignment</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>首块数据的对齐要求，必须是 2 的幂 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1allocate__exception" kindref="compound">allocate_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败、对齐要求无效或块大小无法表示时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>只在尚未分配任何块时生效 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="113" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="113" bodyend="121"/>
+        <references refid="classneforce_1_1bump__arena_1a6de597a4bedc7745a789eeaf92c346ce" compoundref="bump__arena_8hpp" startline="26">natural_alignment</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bump__arena_1a7f9303b409494cc7bf33c1182b52f611" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::bump_arena::try_extend</definition>
+        <argsstring>(const void *pointer, const size_t old_bytes, const size_t new_bytes) noexcept</argsstring>
+        <name>try_extend</name>
+        <qualifiedname>neforce::bump_arena::try_extend</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>pointer</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>old_bytes</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>new_bytes</declname>
+        </param>
+        <briefdescription>
+<para>尝试把最近一次分配原地扩容 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pointer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原分配地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>old_bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原字节数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>new_bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>扩容成功返回 true，地址不变；否则返回 false，调用方需重新分配并拷贝 </para>
+</simplesect>
+<simplesect kind="note"><para>仅当该分配是当前块的最后一次分配且块内余量足够时成功 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="131" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="131" bodyend="146"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1bump__arena_1a8ae6b0c534701a0fca4d58b1b242228e" prot="private" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static constexpr bool neforce::bump_arena::valid_alignment</definition>
+        <argsstring>(const size_t alignment) noexcept</argsstring>
+        <name>valid_alignment</name>
+        <qualifiedname>neforce::bump_arena::valid_alignment</qualifiedname>
+        <param>
+          <type>const size_t</type>
+          <declname>alignment</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="159" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="159" bodyend="161"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1bump__arena_1a5b6c3a37d247ae3056cc27ff10970502" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::bump_arena::grow</definition>
+        <argsstring>(const size_t bytes, const size_t alignment)</argsstring>
+        <name>grow</name>
+        <qualifiedname>neforce::bump_arena::grow</qualifiedname>
+        <param>
+          <type>const size_t</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>alignment</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="163" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="163" bodyend="166"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bump__arena_1a1e910fea3dda7d255a76692ce11928ca" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::bump_arena::grow_capacity</definition>
+        <argsstring>(const size_t capacity, const size_t alignment)</argsstring>
+        <name>grow_capacity</name>
+        <qualifiedname>neforce::bump_arena::grow_capacity</qualifiedname>
+        <param>
+          <type>const size_t</type>
+          <declname>capacity</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>alignment</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="168" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="168" bodyend="188"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bump__arena_1a4a7c2b1843baa6d6aaa19794025bb5bc" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::bump_arena::release</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>release</name>
+        <qualifiedname>neforce::bump_arena::release</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="190" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="190" bodyend="201"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>按块分配、整块释放的线性分配器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>所有对象都从按块申请的缓冲区中切分，析构时只释放整块。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" line="23" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/bump_arena.hpp" bodystart="23" bodyend="202"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1bump__arena_1aea3ffda5b58d8713aa1f060cf06e42aa" prot="public" virt="non-virtual"><scope>neforce::bump_arena</scope><name>allocate</name></member>
+      <member refid="classneforce_1_1bump__arena_1af7b159200593aaa904995b97d7c2625f" prot="public" virt="non-virtual"><scope>neforce::bump_arena</scope><name>bump_arena</name></member>
+      <member refid="classneforce_1_1bump__arena_1ab2ac6c0cd0edda482f783da2643bc632" prot="public" virt="non-virtual"><scope>neforce::bump_arena</scope><name>bump_arena</name></member>
+      <member refid="classneforce_1_1bump__arena_1a0ee042cffad47fc9a917fa1a8f06ef03" prot="public" virt="non-virtual"><scope>neforce::bump_arena</scope><name>bump_arena</name></member>
+      <member refid="classneforce_1_1bump__arena_1aacfaf07cca33c9bb0d74590baee5fbb7" prot="private" virt="non-virtual"><scope>neforce::bump_arena</scope><name>capacity_</name></member>
+      <member refid="classneforce_1_1bump__arena_1a31f2af104e59a6e94edde8638fc0360f" prot="private" virt="non-virtual"><scope>neforce::bump_arena</scope><name>current_</name></member>
+      <member refid="classneforce_1_1bump__arena_1a8f01e84af2a025721a9e2bafdf6df59a" prot="public" virt="non-virtual"><scope>neforce::bump_arena</scope><name>default_alignment</name></member>
+      <member refid="classneforce_1_1bump__arena_1a5b6c3a37d247ae3056cc27ff10970502" prot="private" virt="non-virtual"><scope>neforce::bump_arena</scope><name>grow</name></member>
+      <member refid="classneforce_1_1bump__arena_1a1e910fea3dda7d255a76692ce11928ca" prot="private" virt="non-virtual"><scope>neforce::bump_arena</scope><name>grow_capacity</name></member>
+      <member refid="classneforce_1_1bump__arena_1a67a73aa3284e9b0a66fe912aab85c308" prot="private" virt="non-virtual"><scope>neforce::bump_arena</scope><name>head_</name></member>
+      <member refid="classneforce_1_1bump__arena_1a6de597a4bedc7745a789eeaf92c346ce" prot="public" virt="non-virtual"><scope>neforce::bump_arena</scope><name>natural_alignment</name></member>
+      <member refid="classneforce_1_1bump__arena_1ad3267535538a16154ecf7ce949aebe91" prot="public" virt="non-virtual"><scope>neforce::bump_arena</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1bump__arena_1a270750c177d62776193657d0f1e5e6cb" prot="public" virt="non-virtual"><scope>neforce::bump_arena</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1bump__arena_1a4a7c2b1843baa6d6aaa19794025bb5bc" prot="private" virt="non-virtual"><scope>neforce::bump_arena</scope><name>release</name></member>
+      <member refid="classneforce_1_1bump__arena_1acc7c5f0a0f274c9bafe457fe6b699204" prot="public" virt="non-virtual"><scope>neforce::bump_arena</scope><name>reserve</name></member>
+      <member refid="classneforce_1_1bump__arena_1a7f9303b409494cc7bf33c1182b52f611" prot="public" virt="non-virtual"><scope>neforce::bump_arena</scope><name>try_extend</name></member>
+      <member refid="classneforce_1_1bump__arena_1ac42a1f19b6a4f3a619cbcc650a0ac790" prot="private" virt="non-virtual"><scope>neforce::bump_arena</scope><name>used_</name></member>
+      <member refid="classneforce_1_1bump__arena_1a8ae6b0c534701a0fca4d58b1b242228e" prot="private" virt="non-virtual"><scope>neforce::bump_arena</scope><name>valid_alignment</name></member>
+      <member refid="classneforce_1_1bump__arena_1a846d6787ea4b04dee123deab6d482d05" prot="public" virt="non-virtual"><scope>neforce::bump_arena</scope><name>~bump_arena</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

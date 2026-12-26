@@ -38,7 +38,7 @@ var duration_8hpp =
     [ "neforce::operator==", "group___duration.html#gabee631c362a8ccca1855ff6b065405bf", null ],
     [ "neforce::operator>", "group___duration.html#gaa16182d2ab969f0ebe0aa23bb6786f37", null ],
     [ "neforce::operator>=", "group___duration.html#ga4d65bbac0a6111cd4b92799639a20e59", null ],
-    [ "neforce::this_thread::sleep_for", "group___thread.html#ga6766cb5de385633df0df100446f3c544", null ],
+    [ "neforce::this_thread::sleep_for", "group___thread.html#ga1aa58440b70656320de94e93172e6bfb", null ],
     [ "neforce::time_cast", "group___duration.html#ga89d9c0e7540c0ac580481c7de279ad3b", null ],
     [ "neforce::is_duration_v", "group___duration.html#gaa617e1783a20152a1bd44dee1be8a9fb", null ]
 ];

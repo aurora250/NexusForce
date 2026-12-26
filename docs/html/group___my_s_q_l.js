@@ -14,9 +14,9 @@ var group___my_s_q_l =
       [ "query", "structneforce_1_1mysql__connect.html#a7dee46dc3869091019367e984b9b5f5c", null ],
       [ "reconnect", "structneforce_1_1mysql__connect.html#a8af2d738e52a8c025d070297fdfd9b96", null ],
       [ "set_character_set", "structneforce_1_1mysql__connect.html#a385aa8e9ee9d63b23481bed6199185c6", null ],
-      [ "set_options", "structneforce_1_1mysql__connect.html#a6c6bfb9c1154c2bfc6bad901f7204413", null ],
+      [ "set_options", "structneforce_1_1mysql__connect.html#aa7aa202329b581f0db2d817fea6230e1", null ],
       [ "update", "structneforce_1_1mysql__connect.html#a7f296e1ae5817e61d8719b44d56d663a", null ],
-      [ "link_", "structneforce_1_1mysql__connect.html#a8c63946838dd5fc13ecae93273145432", null ]
+      [ "link_", "structneforce_1_1mysql__connect.html#abb9193f6327ad541d35ba20a8d52837f", null ]
     ] ],
     [ "neforce::mysql_factory", "classneforce_1_1mysql__factory.html", [
       [ "mysql_factory", "classneforce_1_1mysql__factory.html#abcc63aa1d945a9d93e93eb7bbe89ffa6", null ],
@@ -24,12 +24,12 @@ var group___my_s_q_l =
       [ "create_result", "classneforce_1_1mysql__factory.html#ab7fcaad69ce07ee020fd44d7545ada31", null ]
     ] ],
     [ "neforce::mysql_prepared_result", "classneforce_1_1mysql__prepared__result.html", [
-      [ "mysql_prepared_result", "classneforce_1_1mysql__prepared__result.html#ae503a2c560fdb649594861279d7afa67", null ],
+      [ "mysql_prepared_result", "classneforce_1_1mysql__prepared__result.html#aa7982f76f7f5dccc113b0f192adc4903", null ],
       [ "~mysql_prepared_result", "classneforce_1_1mysql__prepared__result.html#abf2526d9a2d7bf03bf5420810b17e841", null ],
       [ "column_count", "classneforce_1_1mysql__prepared__result.html#af5f30df36fd9f20d8ce75f0ed7d20aec", null ],
       [ "column_metadata", "classneforce_1_1mysql__prepared__result.html#a5d60dbaa78a488ddc4687faa31ee4d9c", null ],
       [ "column_names", "classneforce_1_1mysql__prepared__result.html#afe95365986c93b5f388194bc86822df1", null ],
-      [ "column_types", "classneforce_1_1mysql__prepared__result.html#a06199703f4ea2bf211e437471862d3f2", null ],
+      [ "column_types", "classneforce_1_1mysql__prepared__result.html#aadd18a076d997198f336e999ee907c42", null ],
       [ "empty", "classneforce_1_1mysql__prepared__result.html#a548d5b684ac93050c0c9b39cc10a9b56", null ],
       [ "get", "classneforce_1_1mysql__prepared__result.html#aecfa2eb09be106197415bfe640507c16", null ],
       [ "get_bit", "classneforce_1_1mysql__prepared__result.html#a4eb3b0bbcefcc63e1a2fc634c0751a7b", null ],
@@ -49,12 +49,12 @@ var group___my_s_q_l =
       [ "row_count", "classneforce_1_1mysql__prepared__result.html#a8b863c294b68c56489d584c1ecd1ab4c", null ]
     ] ],
     [ "neforce::mysql_prepared_statement", "classneforce_1_1mysql__prepared__statement.html", [
-      [ "mysql_prepared_statement", "classneforce_1_1mysql__prepared__statement.html#abdb17d628769afb9c8e71cf58cfbd954", null ],
+      [ "mysql_prepared_statement", "classneforce_1_1mysql__prepared__statement.html#adfc24cad60f2247fb8a410402b062cc6", null ],
       [ "mysql_prepared_statement", "classneforce_1_1mysql__prepared__statement.html#aaa670423d85ba345c8cae6c7d4e87364", null ],
       [ "~mysql_prepared_statement", "classneforce_1_1mysql__prepared__statement.html#ab0a9db410c2d00f2ea35028b63065062", null ],
-      [ "bind_param", "classneforce_1_1mysql__prepared__statement.html#a97799d1181cab98135ab0673b6bea59d", null ],
       [ "bind_param", "classneforce_1_1mysql__prepared__statement.html#a1404aaf40e6972e99387b41206f17310", null ],
       [ "bind_param", "classneforce_1_1mysql__prepared__statement.html#ae2765b1bc26bfe84a7431df7eb8a1371", null ],
+      [ "bind_param", "classneforce_1_1mysql__prepared__statement.html#a624fe475493fd14485ff0154770de4ef", null ],
       [ "bind_param", "classneforce_1_1mysql__prepared__statement.html#a8bac9b73982a148e4f881262467442aa", null ],
       [ "bind_param", "classneforce_1_1mysql__prepared__statement.html#a1d33319e4848936cfaa114f30d1fc96f", null ],
       [ "bind_param", "classneforce_1_1mysql__prepared__statement.html#afe17bd730c7ca1a3dd54e4b6123b79df", null ],
@@ -68,12 +68,12 @@ var group___my_s_q_l =
     ] ],
     [ "neforce::mysql_result", "structneforce_1_1mysql__result.html", [
       [ "mysql_result", "structneforce_1_1mysql__result.html#a861087427f5aff06cc844d1ca55a73e1", null ],
-      [ "mysql_result", "structneforce_1_1mysql__result.html#a70092d2cdeabaca83d0a85461d05d10e", null ],
+      [ "mysql_result", "structneforce_1_1mysql__result.html#a9778beaff994a0f83d8873b5de75d82a", null ],
       [ "~mysql_result", "structneforce_1_1mysql__result.html#ad3f333d8d90c60ddeed076651a05ca1b", null ],
       [ "column_count", "structneforce_1_1mysql__result.html#a2fa2470f682423727303dbea2a386fc6", null ],
       [ "column_metadata", "structneforce_1_1mysql__result.html#a067cb1babd7ae130a0d7f4b20bad9c63", null ],
       [ "column_names", "structneforce_1_1mysql__result.html#a88d2bcc76927f1ab2376969f828a8368", null ],
-      [ "column_types", "structneforce_1_1mysql__result.html#ad75ba92b0b4dd6aaaca718b7093c0e82", null ],
+      [ "column_types", "structneforce_1_1mysql__result.html#a81f9adf5a55af6a29f217708b032c722", null ],
       [ "empty", "structneforce_1_1mysql__result.html#af33f8b035f15a1086b23445009a07309", null ],
       [ "get", "structneforce_1_1mysql__result.html#a0d605285474741e97e97e0955ee6c4af", null ],
       [ "get_bit", "structneforce_1_1mysql__result.html#a504e9f5423181cd513fc1e90a9978bf7", null ],
@@ -91,5 +91,6 @@ var group___my_s_q_l =
       [ "get_timestamp", "structneforce_1_1mysql__result.html#a5564580d8d22422abf625a686b1d75cb", null ],
       [ "next", "structneforce_1_1mysql__result.html#aead3451df547d95689cfc4635488b45c", null ],
       [ "row_count", "structneforce_1_1mysql__result.html#a80ca2bd79a1cdfd13829aa0ff6d09c20", null ]
-    ] ]
+    ] ],
+    [ "neforce::mysql_option", "group___my_s_q_l.html#ga5c7da97a75c7f8df5cede448d81f3d67", null ]
 ];

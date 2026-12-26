@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1http_1_1request__validation__result" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::http::request_validation_result</compoundname>
+    <includes refid="request__validator_8hpp" local="no">request_validator.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1http_1_1request__validation__result_1a2c38f16689708dc670e876bfddc239da" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::request_validation_result::valid</definition>
+        <argsstring></argsstring>
+        <name>valid</name>
+        <qualifiedname>neforce::http::request_validation_result::valid</qualifiedname>
+        <briefdescription>
+<para>是否通过全部校验 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/request_validator.hpp" line="101" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/request_validator.hpp" bodystart="101" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1request__validation__result_1ab4e842466a4a201a8f29250d6e75f5ec" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1http_1_1request__validation__error" kindref="compound">request_validation_error</ref> &gt;</type>
+        <definition>vector&lt;request_validation_error&gt; neforce::http::request_validation_result::errors</definition>
+        <argsstring></argsstring>
+        <name>errors</name>
+        <qualifiedname>neforce::http::request_validation_result::errors</qualifiedname>
+        <briefdescription>
+<para>失败明细，按 schema 声明顺序排列 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/request_validator.hpp" line="102" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/request_validator.hpp" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1request__validation__result_1a95129dd3b0819518521f8607a50cb735" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>flat_unordered_map&lt;string, string&gt; neforce::http::request_validation_result::values</definition>
+        <argsstring></argsstring>
+        <name>values</name>
+        <qualifiedname>neforce::http::request_validation_result::values</qualifiedname>
+        <briefdescription>
+<para>通过校验字段的规范化字符串值 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/request_validator.hpp" line="103" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/request_validator.hpp" bodystart="103" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>请求校验结果 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="5">
+        <label>neforce::flat_unordered_map&lt; neforce::basic_string&lt; char &gt;, neforce::basic_string&lt; char &gt; &gt;</label>
+        <link refid="classneforce_1_1flat__unordered__map"/>
+      </node>
+      <node id="1">
+        <label>neforce::http::request_validation_result</label>
+        <link refid="structneforce_1_1http_1_1request__validation__result"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>errors</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>values</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="2">
+        <label>neforce::vector&lt; neforce::http::request_validation_error &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/request_validator.hpp" line="100" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/request_validator.hpp" bodystart="100" bodyend="104"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1http_1_1request__validation__result_1ab4e842466a4a201a8f29250d6e75f5ec" prot="public" virt="non-virtual"><scope>neforce::http::request_validation_result</scope><name>errors</name></member>
+      <member refid="structneforce_1_1http_1_1request__validation__result_1a2c38f16689708dc670e876bfddc239da" prot="public" virt="non-virtual"><scope>neforce::http::request_validation_result</scope><name>valid</name></member>
+      <member refid="structneforce_1_1http_1_1request__validation__result_1a95129dd3b0819518521f8607a50cb735" prot="public" virt="non-virtual"><scope>neforce::http::request_validation_result</scope><name>values</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

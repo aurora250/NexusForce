@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: weak_ptr.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('weak__ptr_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('weak__ptr_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -138,8 +159,8 @@ $(function(){initNavTree('weak__ptr_8hpp_source.html','',''); });
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U, enable_if_t&lt;is_convertible_v&lt;U*, T*&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
 <div class="foldopen" id="foldopen00091" data-start="{" data-end="}">
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classneforce_1_1weak__ptr.html#a80f4b082a88d88846c49a7b508bc9870">   91</a></span>    <a class="code hl_function" href="classneforce_1_1weak__ptr.html#a80f4b082a88d88846c49a7b508bc9870">weak_ptr</a>(<span class="keyword">const</span> shared_ptr&lt;U&gt;&amp; shared) noexcept :</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    ptr_(shared.get()),</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    owner_(<span class="keyword">reinterpret_cast&lt;</span>inner::__smart_ptr_counter*<span class="keyword">&gt;</span>(shared.owner_)) {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    ptr_(<a class="code hl_enumvalue" href="group___file.html#gga6979e1292f76c54002397b9630caa386a9e81e7b963c71363e2fb3eefcfecfc0e">shared</a>.get()),</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    owner_(<span class="keyword">reinterpret_cast&lt;</span>inner::__smart_ptr_counter*<span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="group___file.html#gga6979e1292f76c54002397b9630caa386a9e81e7b963c71363e2fb3eefcfecfc0e">shared</a>.owner_)) {</div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordflow">if</span> (owner_) {</div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            owner_-&gt;incref_weak();</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        }</div>
@@ -226,8 +247,8 @@ $(function(){initNavTree('weak__ptr_8hpp_source.html','',''); });
 <div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        <span class="keywordflow">if</span> (owner_) {</div>
 <div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>            owner_-&gt;decref_weak();</div>
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        }</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        ptr_ = shared.get();</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        owner_ = <span class="keyword">reinterpret_cast&lt;</span>inner::__smart_ptr_counter*<span class="keyword">&gt;</span>(shared.owner_);</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        ptr_ = <a class="code hl_enumvalue" href="group___file.html#gga6979e1292f76c54002397b9630caa386a9e81e7b963c71363e2fb3eefcfecfc0e">shared</a>.get();</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        owner_ = <span class="keyword">reinterpret_cast&lt;</span>inner::__smart_ptr_counter*<span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="group___file.html#gga6979e1292f76c54002397b9630caa386a9e81e7b963c71363e2fb3eefcfecfc0e">shared</a>.owner_);</div>
 <div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        <span class="keywordflow">if</span> (owner_) {</div>
 <div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>            owner_-&gt;incref_weak();</div>
 <div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        }</div>
@@ -549,10 +570,11 @@ $(function(){initNavTree('weak__ptr_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___args_forward_functions_html_ga57a2cf85645286e20c82caae70cd13dc"><div class="ttname"><a href="group___args_forward_functions.html#ga57a2cf85645286e20c82caae70cd13dc">neforce::addressof</a></div><div class="ttdeci">constexpr T * addressof(T &amp;x) noexcept</div><div class="ttdoc">获取对象的地址</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03084">type_traits.hpp:3084</a></div></div>
 <div class="ttc" id="agroup___base_type_qualifier_check_html_gaf587c525b5f808c49df5c82b74e7400c"><div class="ttname"><a href="group___base_type_qualifier_check.html#gaf587c525b5f808c49df5c82b74e7400c">neforce::is_base_of_v</a></div><div class="ttdeci">constexpr bool is_base_of_v</div><div class="ttdoc">is_base_of的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l02253">type_traits.hpp:2253</a></div></div>
 <div class="ttc" id="agroup___core_types_html_gacb98a47b9e384b2934a9c2dbd3c2d598"><div class="ttname"><a href="group___core_types.html#gacb98a47b9e384b2934a9c2dbd3c2d598">neforce::nullptr_t</a></div><div class="ttdeci">decltype(nullptr) nullptr_t</div><div class="ttdoc">空指针类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00024">typeinfo/types.hpp:24</a></div></div>
-<div class="ttc" id="agroup___memory_order_html_ga0f58a89872a7e9d14332b2722c26f037"><div class="ttname"><a href="group___memory_order.html#ga0f58a89872a7e9d14332b2722c26f037">neforce::memory_order_seq_cst</a></div><div class="ttdeci">constexpr auto memory_order_seq_cst</div><div class="ttdoc">顺序一致性内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00183">memory_order.hpp:183</a></div></div>
-<div class="ttc" id="agroup___memory_order_html_ga32429d28b076dd15b690263f2d6c29cc"><div class="ttname"><a href="group___memory_order.html#ga32429d28b076dd15b690263f2d6c29cc">neforce::cmpexch_failure_order</a></div><div class="ttdeci">constexpr memory_order cmpexch_failure_order(const memory_order mo) noexcept</div><div class="ttdoc">获取原子比较交换操作失败时的内存顺序</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00273">memory_order.hpp:273</a></div></div>
-<div class="ttc" id="agroup___memory_order_html_ga6c8ae7c1b2f51ad0fc22ca0044bab9f7"><div class="ttname"><a href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">neforce::memory_order</a></div><div class="ttdeci">memory_order</div><div class="ttdoc">内存顺序</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00163">memory_order.hpp:163</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
+<div class="ttc" id="agroup___file_html_gga6979e1292f76c54002397b9630caa386a9e81e7b963c71363e2fb3eefcfecfc0e"><div class="ttname"><a href="group___file.html#gga6979e1292f76c54002397b9630caa386a9e81e7b963c71363e2fb3eefcfecfc0e">neforce::file_lock::shared</a></div><div class="ttdeci">@ shared</div><div class="ttdoc">共享锁</div><div class="ttdef"><b>定义</b> <a href="file__constants_8hpp_source.html#l00208">file_constants.hpp:208</a></div></div>
+<div class="ttc" id="agroup___memory_order_html_ga0f58a89872a7e9d14332b2722c26f037"><div class="ttname"><a href="group___memory_order.html#ga0f58a89872a7e9d14332b2722c26f037">neforce::memory_order_seq_cst</a></div><div class="ttdeci">constexpr auto memory_order_seq_cst</div><div class="ttdoc">顺序一致性内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00182">memory_order.hpp:182</a></div></div>
+<div class="ttc" id="agroup___memory_order_html_ga32429d28b076dd15b690263f2d6c29cc"><div class="ttname"><a href="group___memory_order.html#ga32429d28b076dd15b690263f2d6c29cc">neforce::cmpexch_failure_order</a></div><div class="ttdeci">constexpr memory_order cmpexch_failure_order(const memory_order mo) noexcept</div><div class="ttdoc">获取原子比较交换操作失败时的内存顺序</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00268">memory_order.hpp:268</a></div></div>
+<div class="ttc" id="agroup___memory_order_html_ga6c8ae7c1b2f51ad0fc22ca0044bab9f7"><div class="ttname"><a href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">neforce::memory_order</a></div><div class="ttdeci">memory_order</div><div class="ttdoc">内存顺序</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00162">memory_order.hpp:162</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
 <div class="ttc" id="agroup___weak_pointer_html_ga236e99bbc94cebedf0e903f2488b5b86"><div class="ttname"><a href="group___weak_pointer.html#ga236e99bbc94cebedf0e903f2488b5b86">neforce::enable_shared_from_this::weak_from_this</a></div><div class="ttdeci">weak_ptr&lt; T &gt; weak_from_this() noexcept</div><div class="ttdoc">获取指向 this 的弱指针</div><div class="ttdef"><b>定义</b> <a href="#l00348">weak_ptr.hpp:348</a></div></div>
 <div class="ttc" id="ashared__ptr_8hpp_html"><div class="ttname"><a href="shared__ptr_8hpp.html">shared_ptr.hpp</a></div><div class="ttdoc">共享智能指针实现</div></div>
 <div class="ttc" id="astructneforce_1_1atomic_3_01weak__ptr_3_01_t_01_4_01_4_html_a07c14e9bba1534f8e1f740cdbab30104"><div class="ttname"><a href="structneforce_1_1atomic_3_01weak__ptr_3_01_t_01_4_01_4.html#a07c14e9bba1534f8e1f740cdbab30104">neforce::atomic&lt; weak_ptr&lt; T &gt; &gt;::exchange</a></div><div class="ttdeci">value_type exchange(value_type desired, memory_order mo=memory_order_seq_cst) noexcept</div><div class="ttdoc">交换操作</div><div class="ttdef"><b>定义</b> <a href="#l00551">weak_ptr.hpp:551</a></div></div>
@@ -589,7 +611,7 @@ $(function(){initNavTree('weak__ptr_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>memory</b></li><li class="navelem"><a href="weak__ptr_8hpp.html">weak_ptr.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

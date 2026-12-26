@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 数组</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___array.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___array.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -107,16 +128,16 @@ $(function(){initNavTree('group___array.html','',''); });
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:ga7e61fbcc78fc433743e20a3cd97d4593" id="r_ga7e61fbcc78fc433743e20a3cd97d4593"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Idx, typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:ga7e61fbcc78fc433743e20a3cd97d4593" id="r_ga7e61fbcc78fc433743e20a3cd97d4593"><td class="memTemplParams" colspan="2">template&lt;size_t Idx, typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:ga7e61fbcc78fc433743e20a3cd97d4593 template"><td class="memItemLeft">constexpr T &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ga7e61fbcc78fc433743e20a3cd97d4593">neforce::get</a> (<a class="el" href="classneforce_1_1array.html">array</a>&lt; T, Size &gt; &amp;arr) noexcept</td></tr>
 <tr class="memdesc:ga7e61fbcc78fc433743e20a3cd97d4593"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取左值数组指定位置的元素  <br /></td></tr>
-<tr class="memitem:ga2df0ab2c25383119bb80b81888c53756" id="r_ga2df0ab2c25383119bb80b81888c53756"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Idx, typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:ga2df0ab2c25383119bb80b81888c53756" id="r_ga2df0ab2c25383119bb80b81888c53756"><td class="memTemplParams" colspan="2">template&lt;size_t Idx, typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:ga2df0ab2c25383119bb80b81888c53756 template"><td class="memItemLeft">constexpr const T &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ga2df0ab2c25383119bb80b81888c53756">neforce::get</a> (const <a class="el" href="classneforce_1_1array.html">array</a>&lt; T, Size &gt; &amp;arr) noexcept</td></tr>
 <tr class="memdesc:ga2df0ab2c25383119bb80b81888c53756"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取常量左值数组指定位置的常量元素  <br /></td></tr>
-<tr class="memitem:ga89a6093d8731c27a49ac37484cfc2a66" id="r_ga89a6093d8731c27a49ac37484cfc2a66"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Idx, typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:ga89a6093d8731c27a49ac37484cfc2a66" id="r_ga89a6093d8731c27a49ac37484cfc2a66"><td class="memTemplParams" colspan="2">template&lt;size_t Idx, typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:ga89a6093d8731c27a49ac37484cfc2a66 template"><td class="memItemLeft">constexpr T &amp;&amp;&#160;</td><td class="memItemRight"><a class="el" href="#ga89a6093d8731c27a49ac37484cfc2a66">neforce::get</a> (<a class="el" href="classneforce_1_1array.html">array</a>&lt; T, Size &gt; &amp;&amp;arr) noexcept</td></tr>
 <tr class="memdesc:ga89a6093d8731c27a49ac37484cfc2a66"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取右值数组指定位置的常量元素  <br /></td></tr>
-<tr class="memitem:ga292340b7abaa793cd0362890f9a98171" id="r_ga292340b7abaa793cd0362890f9a98171"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Idx, typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:ga292340b7abaa793cd0362890f9a98171" id="r_ga292340b7abaa793cd0362890f9a98171"><td class="memTemplParams" colspan="2">template&lt;size_t Idx, typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:ga292340b7abaa793cd0362890f9a98171 template"><td class="memItemLeft">constexpr const T &amp;&amp;&#160;</td><td class="memItemRight"><a class="el" href="#ga292340b7abaa793cd0362890f9a98171">neforce::get</a> (const <a class="el" href="classneforce_1_1array.html">array</a>&lt; T, Size &gt; &amp;&amp;arr) noexcept</td></tr>
 <tr class="memdesc:ga292340b7abaa793cd0362890f9a98171"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取常量右值数组指定位置的常量元素  <br /></td></tr>
 </table>
@@ -129,7 +150,7 @@ $(function(){initNavTree('group___array.html','',''); });
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Idx, typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;size_t Idx, typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -165,9 +186,9 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指定位置元素的右值引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="array_8hpp_source.html">array.hpp</a> 第 <a class="el" href="array_8hpp_source.html#l00603">603</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="array_8hpp_source.html">array.hpp</a> 第 <a class="el" href="array_8hpp_source.html#l00605">605</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="future_8hpp_source.html#l01189">get()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="future_8hpp_source.html#l01370">get()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">move()</a>.</p>
 
 </div>
 </div>
@@ -177,7 +198,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Idx, typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;size_t Idx, typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -213,9 +234,9 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指定位置元素的引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="array_8hpp_source.html">array.hpp</a> 第 <a class="el" href="array_8hpp_source.html#l00575">575</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="array_8hpp_source.html">array.hpp</a> 第 <a class="el" href="array_8hpp_source.html#l00577">577</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="future_8hpp_source.html#l01189">get()</a>.</p>
+<p class="reference">引用了 <a class="el" href="future_8hpp_source.html#l01370">get()</a>.</p>
 
 </div>
 </div>
@@ -225,7 +246,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Idx, typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;size_t Idx, typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -261,9 +282,9 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指定位置元素的常量右值引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="array_8hpp_source.html">array.hpp</a> 第 <a class="el" href="array_8hpp_source.html#l00617">617</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="array_8hpp_source.html">array.hpp</a> 第 <a class="el" href="array_8hpp_source.html#l00619">619</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="future_8hpp_source.html#l01189">get()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="future_8hpp_source.html#l01370">get()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">move()</a>.</p>
 
 </div>
 </div>
@@ -273,7 +294,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Idx, typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;size_t Idx, typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -309,9 +330,9 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指定位置元素的常量引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="array_8hpp_source.html">array.hpp</a> 第 <a class="el" href="array_8hpp_source.html#l00589">589</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="array_8hpp_source.html">array.hpp</a> 第 <a class="el" href="array_8hpp_source.html#l00591">591</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="future_8hpp_source.html#l01189">get()</a>.</p>
+<p class="reference">引用了 <a class="el" href="future_8hpp_source.html#l01370">get()</a>.</p>
 
 </div>
 </div>
@@ -328,7 +349,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

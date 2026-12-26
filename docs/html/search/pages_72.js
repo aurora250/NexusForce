@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['系统、并发与命令行_0',['⚙️ 系统、并发与命令行',['../index.html#autotoc_md14',1,'']]],
-  ['系统接口_20system_1',['⚙️ 系统接口 (System)',['../index.html#autotoc_md26',1,'']]]
+  ['端口号注册表_0',['IANA 端口号注册表',['../structneforce_1_1ports.html#port_registry',1,'']]]
 ];

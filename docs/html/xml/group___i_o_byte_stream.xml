@@ -1,0 +1,271 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___i_o_byte_stream" kind="group">
+    <compoundname>IOByteStream</compoundname>
+    <title>字节流</title>
+    <innerclass refid="classneforce_1_1byte__source" prot="public">neforce::byte_source</innerclass>
+    <innerclass refid="classneforce_1_1byte__sink" prot="public">neforce::byte_sink</innerclass>
+    <innerclass refid="classneforce_1_1seekable" prot="public">neforce::seekable</innerclass>
+    <innerclass refid="classneforce_1_1async__byte__source" prot="public">neforce::async_byte_source</innerclass>
+    <innerclass refid="classneforce_1_1async__byte__sink" prot="public">neforce::async_byte_sink</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___i_o_byte_stream_1ga7eb3d0f87dae80fd7d3ce586d505e2d1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Source</type>
+          </param>
+        </templateparamlist>
+        <type>io_result&lt; size_t &gt;</type>
+        <definition>io_result&lt; size_t &gt; neforce::read_exact</definition>
+        <argsstring>(Source &amp;source, const byte_view buffer, const io_deadline deadline={})</argsstring>
+        <name>read_exact</name>
+        <qualifiedname>neforce::read_exact</qualifiedname>
+        <param>
+          <type>Source &amp;</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>const byte_view</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>const io_deadline</type>
+          <declname>deadline</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>读取直到填满缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>source</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节源 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>接收缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>deadline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>截止时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>总读取字节数；对端提前关闭返回 unexpected_eof </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="105" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" bodystart="105" bodyend="121"/>
+        <references refid="group___i_o_byte_stream_1ga7eb3d0f87dae80fd7d3ce586d505e2d1" compoundref="byte__stream_8hpp" startline="105" endline="121">neforce::read_exact</references>
+        <referencedby refid="group___i_o_byte_stream_1ga7eb3d0f87dae80fd7d3ce586d505e2d1" compoundref="byte__stream_8hpp" startline="105" endline="121">neforce::read_exact</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___i_o_byte_stream_1ga927af46d78372757be8f94044b5acf0b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Sink</type>
+          </param>
+        </templateparamlist>
+        <type>io_result&lt; size_t &gt;</type>
+        <definition>io_result&lt; size_t &gt; neforce::write_all</definition>
+        <argsstring>(Sink &amp;sink, const const_byte_view buffer, const io_deadline deadline={})</argsstring>
+        <name>write_all</name>
+        <qualifiedname>neforce::write_all</qualifiedname>
+        <param>
+          <type>Sink &amp;</type>
+          <declname>sink</declname>
+        </param>
+        <param>
+          <type>const const_byte_view</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>const io_deadline</type>
+          <declname>deadline</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>写入直到全部完成 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sink</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节目标 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>deadline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>截止时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>总写入字节数或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="131" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" bodystart="131" bodyend="147"/>
+        <references refid="group___i_o_byte_stream_1ga927af46d78372757be8f94044b5acf0b" compoundref="byte__stream_8hpp" startline="131" endline="147">neforce::write_all</references>
+        <referencedby refid="group___i_o_byte_stream_1ga927af46d78372757be8f94044b5acf0b" compoundref="byte__stream_8hpp" startline="131" endline="147">neforce::write_all</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___i_o_byte_stream_1ga1251df67303ba87f26e869fec8caf19a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Source</type>
+          </param>
+        </templateparamlist>
+        <type>task&lt; io_result&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; io_result&lt; size_t &gt; &gt; neforce::async_read_exact</definition>
+        <argsstring>(Source &amp;source, const byte_view buffer, cancellation_slot slot={})</argsstring>
+        <name>async_read_exact</name>
+        <qualifiedname>neforce::async_read_exact</qualifiedname>
+        <param>
+          <type>Source &amp;</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>const byte_view</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>cancellation_slot</type>
+          <declname>slot</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>异步读取直到填满 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>source</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步源 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>接收缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>总读取字节数或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="193" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" bodystart="193" bodyend="206"/>
+        <references refid="group___i_o_byte_stream_1ga1251df67303ba87f26e869fec8caf19a" compoundref="byte__stream_8hpp" startline="193" endline="206">neforce::async_read_exact</references>
+        <referencedby refid="group___i_o_byte_stream_1ga1251df67303ba87f26e869fec8caf19a" compoundref="byte__stream_8hpp" startline="193" endline="206">neforce::async_read_exact</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___i_o_byte_stream_1ga47a1f1e5a7a939f3a28ee0cd98b242ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Sink</type>
+          </param>
+        </templateparamlist>
+        <type>task&lt; io_result&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; io_result&lt; size_t &gt; &gt; neforce::async_write_all</definition>
+        <argsstring>(Sink &amp;sink, const const_byte_view buffer, cancellation_slot slot={})</argsstring>
+        <name>async_write_all</name>
+        <qualifiedname>neforce::async_write_all</qualifiedname>
+        <param>
+          <type>Sink &amp;</type>
+          <declname>sink</declname>
+        </param>
+        <param>
+          <type>const const_byte_view</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>cancellation_slot</type>
+          <declname>slot</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>异步写入直到全部完成 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sink</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步目标 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>总写入字节数或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="216" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" bodystart="216" bodyend="230"/>
+        <references refid="group___i_o_byte_stream_1ga47a1f1e5a7a939f3a28ee0cd98b242ec" compoundref="byte__stream_8hpp" startline="216" endline="230">neforce::async_write_all</references>
+        <referencedby refid="group___i_o_byte_stream_1ga47a1f1e5a7a939f3a28ee0cd98b242ec" compoundref="byte__stream_8hpp" startline="216" endline="230">neforce::async_write_all</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>无边界字节读写契约 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

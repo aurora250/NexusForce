@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1dmarc__options" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::dmarc_options</compoundname>
+    <includes refid="smtp__security_8hpp" local="no">smtp_security.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structneforce_1_1dmarc__options_1a8a971cb2a0fb5388d073f32c45c7f831" prot="public" static="no">
+        <type>function&lt; <ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;(<ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref> domain)&gt;</type>
+        <definition>using neforce::dmarc_options::public_suffix_provider = function&lt;optional&lt;string&gt;(string_view domain)&gt;</definition>
+        <argsstring></argsstring>
+        <name>public_suffix_provider</name>
+        <qualifiedname>neforce::dmarc_options::public_suffix_provider</qualifiedname>
+        <briefdescription>
+<para>公共后缀列表查询回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>domain</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待查询的域名 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>该域名的公共后缀，返回空 optional 表示回退到内置常见后缀表，支持多级后缀 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="373" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="373" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1dmarc__options_1a277427ee803c7f62a06e6fc79d82133d" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1dmarc__options_1a8a971cb2a0fb5388d073f32c45c7f831" kindref="member">public_suffix_provider</ref></type>
+        <definition>public_suffix_provider neforce::dmarc_options::public_suffix</definition>
+        <argsstring></argsstring>
+        <name>public_suffix</name>
+        <qualifiedname>neforce::dmarc_options::public_suffix</qualifiedname>
+        <briefdescription>
+<para>可注入的 PSL 查询，为空时使用内置常见多级后缀表 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="375" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="375" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__options_1a2dea77ef26a5cd710dc2c8bcc72f3836" prot="public" static="no" mutable="no">
+        <type>function&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref>()&gt;</type>
+        <definition>function&lt;uint32_t()&gt; neforce::dmarc_options::pct_sampler</definition>
+        <argsstring></argsstring>
+        <name>pct_sampler</name>
+        <qualifiedname>neforce::dmarc_options::pct_sampler</qualifiedname>
+        <briefdescription>
+<para>pct= 抽样回调，应返回 [0,100)，为空时使用基于域名的确定性抽样 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="376" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="376" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>DMARC 评估选项 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="367" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="367" bodyend="377"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1dmarc__options_1a2dea77ef26a5cd710dc2c8bcc72f3836" prot="public" virt="non-virtual"><scope>neforce::dmarc_options</scope><name>pct_sampler</name></member>
+      <member refid="structneforce_1_1dmarc__options_1a277427ee803c7f62a06e6fc79d82133d" prot="public" virt="non-virtual"><scope>neforce::dmarc_options</scope><name>public_suffix</name></member>
+      <member refid="structneforce_1_1dmarc__options_1a8a971cb2a0fb5388d073f32c45c7f831" prot="public" virt="non-virtual"><scope>neforce::dmarc_options</scope><name>public_suffix_provider</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

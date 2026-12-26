@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::task&lt; T &gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1task.html','','classneforce_1_1task-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1task.html','','classneforce_1_1task-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,101 +110,116 @@ $(function(){initNavTree('classneforce_1_1task.html','','classneforce_1_1task-me
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::task&lt; T &gt; 模板类 参考<div class="ingroups"><a class="el" href="group___coroutine.html">协程</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::task&lt; T &gt; 模板类 参考<div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a> &raquo; <a class="el" href="group___coroutine.html">协程</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>异步任务  
+<p>有栈协程任务  
  <a href="#details">更多...</a></p>
 
-<p><code>#include &lt;<a class="el" href="generator_8hpp_source.html">generator.hpp</a>&gt;</code></p>
+<p><code>#include &lt;<a class="el" href="fiber_2task_8hpp_source.html">task.hpp</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
 <tr class="memitem:promise_5Ftype" id="r_promise_5Ftype"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1task_1_1promise__type.html">promise_type</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">任务的promise类型  <a href="structneforce_1_1task_1_1promise__type.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">协程 promise  <a href="structneforce_1_1task_1_1promise__type.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:awaiter" id="r_awaiter"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1task_1_1awaiter.html">awaiter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">任务等待器  <a href="structneforce_1_1task_1_1awaiter.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">co_await 等待器  <a href="structneforce_1_1task_1_1awaiter.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a70c3a06225d566b61ba3708bb8518a05" id="r_a70c3a06225d566b61ba3708bb8518a05"><td class="memItemLeft"><a id="a70c3a06225d566b61ba3708bb8518a05" name="a70c3a06225d566b61ba3708bb8518a05"></a>
+using&#160;</td><td class="memItemRight"><b>value_type</b></td></tr>
+<tr class="memdesc:a70c3a06225d566b61ba3708bb8518a05"><td class="mdescLeft">&#160;</td><td class="mdescRight">结果类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:abca764b629538220c7d49272ccb4c950" id="r_abca764b629538220c7d49272ccb4c950"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abca764b629538220c7d49272ccb4c950">task</a> (<a class="el" href="group___coroutine.html#gaeab1ef2c1054244fa37d634f805cf95d">coroutine_handle</a>&lt; <a class="el" href="structneforce_1_1task_1_1promise__type.html">promise_type</a> &gt; h)</td></tr>
-<tr class="memdesc:abca764b629538220c7d49272ccb4c950"><td class="mdescLeft">&#160;</td><td class="mdescRight">从协程句柄构造  <br /></td></tr>
 <tr class="memitem:afa39b847607407f4f2433c6e7c5f5b4a" id="r_afa39b847607407f4f2433c6e7c5f5b4a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afa39b847607407f4f2433c6e7c5f5b4a">task</a> (task &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:afa39b847607407f4f2433c6e7c5f5b4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
-<tr class="memitem:ace8993a0e934d1ab2b348202cf1b9d7b" id="r_ace8993a0e934d1ab2b348202cf1b9d7b"><td class="memItemLeft"><a class="el" href="#abca764b629538220c7d49272ccb4c950">task</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ace8993a0e934d1ab2b348202cf1b9d7b">operator=</a> (<a class="el" href="#abca764b629538220c7d49272ccb4c950">task</a> &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:ace8993a0e934d1ab2b348202cf1b9d7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
-<tr class="memitem:a1f9481eef6db3f162d56395986f4f420" id="r_a1f9481eef6db3f162d56395986f4f420"><td class="memItemLeft"><a id="a1f9481eef6db3f162d56395986f4f420" name="a1f9481eef6db3f162d56395986f4f420"></a>
-&#160;</td><td class="memItemRight"><b>~task</b> ()</td></tr>
-<tr class="memdesc:a1f9481eef6db3f162d56395986f4f420"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数，销毁协程 <br /></td></tr>
-<tr class="memitem:ad3fe7c0ac549d6b193c38ac00972f057" id="r_ad3fe7c0ac549d6b193c38ac00972f057"><td class="memItemLeft"><a class="el" href="structneforce_1_1task_1_1awaiter.html">awaiter</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad3fe7c0ac549d6b193c38ac00972f057">operator co_await</a> ()</td></tr>
-<tr class="memdesc:ad3fe7c0ac549d6b193c38ac00972f057"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取等待器  <br /></td></tr>
+<tr class="memdesc:afa39b847607407f4f2433c6e7c5f5b4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造  <br /></td></tr>
+<tr class="memitem:ace8993a0e934d1ab2b348202cf1b9d7b" id="r_ace8993a0e934d1ab2b348202cf1b9d7b"><td class="memItemLeft">task &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ace8993a0e934d1ab2b348202cf1b9d7b">operator=</a> (task &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:ace8993a0e934d1ab2b348202cf1b9d7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值  <br /></td></tr>
+<tr class="memitem:a9ea22156fcf91193f897dcf7ffb770a6" id="r_a9ea22156fcf91193f897dcf7ffb770a6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9ea22156fcf91193f897dcf7ffb770a6">valid</a> () const noexcept</td></tr>
+<tr class="memdesc:a9ea22156fcf91193f897dcf7ffb770a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查任务是否有效  <br /></td></tr>
+<tr class="memitem:a2a56b693c27a9404fce4416b1f6dba66" id="r_a2a56b693c27a9404fce4416b1f6dba66"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2a56b693c27a9404fce4416b1f6dba66">started</a> () const noexcept</td></tr>
+<tr class="memdesc:a2a56b693c27a9404fce4416b1f6dba66"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查任务是否已启动  <br /></td></tr>
+<tr class="memitem:ad9d0f187ac854c4ff8f3a1cb7c6b2078" id="r_ad9d0f187ac854c4ff8f3a1cb7c6b2078"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad9d0f187ac854c4ff8f3a1cb7c6b2078">done</a> () const noexcept</td></tr>
+<tr class="memdesc:ad9d0f187ac854c4ff8f3a1cb7c6b2078"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查任务是否完成  <br /></td></tr>
+<tr class="memitem:afb9a354d85a3e43e7fb8100432c981ef" id="r_afb9a354d85a3e43e7fb8100432c981ef"><td class="memItemLeft"><a class="el" href="classneforce_1_1any__executor.html">any_executor</a>&#160;</td><td class="memItemRight"><a class="el" href="#afb9a354d85a3e43e7fb8100432c981ef">get_executor</a> () const noexcept</td></tr>
+<tr class="memdesc:afb9a354d85a3e43e7fb8100432c981ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取任务执行器  <br /></td></tr>
+<tr class="memitem:a2a8ad571414e37e67134caee5dfb427f" id="r_a2a8ad571414e37e67134caee5dfb427f"><td class="memItemLeft">task&#160;</td><td class="memItemRight"><a class="el" href="#a2a8ad571414e37e67134caee5dfb427f">on</a> (<a class="el" href="classneforce_1_1any__executor.html">any_executor</a> ex) &amp;&amp;</td></tr>
+<tr class="memdesc:a2a8ad571414e37e67134caee5dfb427f"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定执行器  <br /></td></tr>
+<tr class="memitem:ab1a922ea1a97821c4fe38270a35a1cac" id="r_ab1a922ea1a97821c4fe38270a35a1cac"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab1a922ea1a97821c4fe38270a35a1cac">set_cancellation_slot</a> (const <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> &amp;slot)</td></tr>
+<tr class="memdesc:ab1a922ea1a97821c4fe38270a35a1cac"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置取消槽  <br /></td></tr>
+<tr class="memitem:a9a6aee73df5b03494d55b23fe8f70cb3" id="r_a9a6aee73df5b03494d55b23fe8f70cb3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9a6aee73df5b03494d55b23fe8f70cb3">is_cancelled</a> () const noexcept</td></tr>
+<tr class="memdesc:a9a6aee73df5b03494d55b23fe8f70cb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否已取消  <br /></td></tr>
+<tr class="memitem:a610b88a0c86f714eb5cea58b076734d8" id="r_a610b88a0c86f714eb5cea58b076734d8"><td class="memItemLeft"><a class="el" href="classneforce_1_1error__code.html">error_code</a>&#160;</td><td class="memItemRight"><a class="el" href="#a610b88a0c86f714eb5cea58b076734d8">cancellation_reason</a> () const</td></tr>
+<tr class="memdesc:a610b88a0c86f714eb5cea58b076734d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取取消原因  <br /></td></tr>
+<tr class="memitem:af1721c06b3e4e611183349d5caecef6c" id="r_af1721c06b3e4e611183349d5caecef6c"><td class="memItemLeft"><a id="af1721c06b3e4e611183349d5caecef6c" name="af1721c06b3e4e611183349d5caecef6c"></a>
+void&#160;</td><td class="memItemRight"><b>request_cancel</b> ()</td></tr>
+<tr class="memdesc:af1721c06b3e4e611183349d5caecef6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求取消 <br /></td></tr>
+<tr class="memitem:a1b45005f92925b4dc1ccaf4b3da6f85f" id="r_a1b45005f92925b4dc1ccaf4b3da6f85f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1b45005f92925b4dc1ccaf4b3da6f85f">await_ready</a> () const noexcept</td></tr>
+<tr class="memdesc:a1b45005f92925b4dc1ccaf4b3da6f85f"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否已就绪  <br /></td></tr>
+<tr class="memitem:a4629094308154693512b9291fce423b3" id="r_a4629094308154693512b9291fce423b3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4629094308154693512b9291fce423b3">await_suspend</a> (<a class="el" href="classneforce_1_1handle.html">handle</a> parent)</td></tr>
+<tr class="memdesc:a4629094308154693512b9291fce423b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">登记续体并启动子任务  <br /></td></tr>
+<tr class="memitem:aa270f0b5be92bb70ed9039a2f0efc15b" id="r_aa270f0b5be92bb70ed9039a2f0efc15b"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#aa270f0b5be92bb70ed9039a2f0efc15b">await_resume</a> ()</td></tr>
+<tr class="memdesc:aa270f0b5be92bb70ed9039a2f0efc15b"><td class="mdescLeft">&#160;</td><td class="mdescRight">取任务结果  <br /></td></tr>
+<tr class="memitem:a79e2a8b0f5babfe45d8e0d5c77973256" id="r_a79e2a8b0f5babfe45d8e0d5c77973256"><td class="memItemLeft">task&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a79e2a8b0f5babfe45d8e0d5c77973256">get_awaiter</a> () &amp;&amp;noexcept</td></tr>
+<tr class="memdesc:a79e2a8b0f5babfe45d8e0d5c77973256"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取等待器  <br /></td></tr>
+<tr class="memitem:a9af7658f08e9f18ec9eb2ae4851bb5af" id="r_a9af7658f08e9f18ec9eb2ae4851bb5af"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#a9af7658f08e9f18ec9eb2ae4851bb5af">take</a> ()</td></tr>
+<tr class="memdesc:a9af7658f08e9f18ec9eb2ae4851bb5af"><td class="mdescLeft">&#160;</td><td class="mdescRight">取出结果  <br /></td></tr>
+<tr class="memitem:af7bad9291cfe5b776d348786917e8877" id="r_af7bad9291cfe5b776d348786917e8877"><td class="memItemLeft"><a class="el" href="classneforce_1_1handle.html">handle</a>&#160;</td><td class="memItemRight"><a class="el" href="#af7bad9291cfe5b776d348786917e8877">frame_handle</a> () const noexcept</td></tr>
+<tr class="memdesc:af7bad9291cfe5b776d348786917e8877"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取帧句柄  <br /></td></tr>
+<tr class="memitem:acedc67497a99dfa1048a3662a64f0866" id="r_acedc67497a99dfa1048a3662a64f0866"><td class="memItemLeft"><a class="el" href="classneforce_1_1handle.html">handle</a>&#160;</td><td class="memItemRight"><a class="el" href="#acedc67497a99dfa1048a3662a64f0866">release</a> () noexcept</td></tr>
+<tr class="memdesc:acedc67497a99dfa1048a3662a64f0866"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放所有权  <br /></td></tr>
+<tr class="memitem:a9ea22156fcf91193f897dcf7ffb770a6" id="r_a9ea22156fcf91193f897dcf7ffb770a6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9ea22156fcf91193f897dcf7ffb770a6">valid</a> () const noexcept</td></tr>
+<tr class="memdesc:a9ea22156fcf91193f897dcf7ffb770a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查任务是否有效  <br /></td></tr>
+<tr class="memitem:a2a56b693c27a9404fce4416b1f6dba66" id="r_a2a56b693c27a9404fce4416b1f6dba66"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2a56b693c27a9404fce4416b1f6dba66">started</a> () const noexcept</td></tr>
+<tr class="memdesc:a2a56b693c27a9404fce4416b1f6dba66"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查任务是否已启动  <br /></td></tr>
+<tr class="memitem:a2a8ad571414e37e67134caee5dfb427f" id="r_a2a8ad571414e37e67134caee5dfb427f"><td class="memItemLeft">task&#160;</td><td class="memItemRight"><a class="el" href="#a2a8ad571414e37e67134caee5dfb427f">on</a> (<a class="el" href="classneforce_1_1any__executor.html">any_executor</a> ex) &amp;&amp;</td></tr>
+<tr class="memdesc:a2a8ad571414e37e67134caee5dfb427f"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定任务的恢复执行器  <br /></td></tr>
 <tr class="memitem:ad9d0f187ac854c4ff8f3a1cb7c6b2078" id="r_ad9d0f187ac854c4ff8f3a1cb7c6b2078"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad9d0f187ac854c4ff8f3a1cb7c6b2078">done</a> () const noexcept</td></tr>
 <tr class="memdesc:ad9d0f187ac854c4ff8f3a1cb7c6b2078"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查任务是否已完成  <br /></td></tr>
+<tr class="memitem:afb9a354d85a3e43e7fb8100432c981ef" id="r_afb9a354d85a3e43e7fb8100432c981ef"><td class="memItemLeft"><a class="el" href="classneforce_1_1any__executor.html">any_executor</a>&#160;</td><td class="memItemRight"><a class="el" href="#afb9a354d85a3e43e7fb8100432c981ef">get_executor</a> () const noexcept</td></tr>
+<tr class="memdesc:afb9a354d85a3e43e7fb8100432c981ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取任务绑定的执行器  <br /></td></tr>
+<tr class="memitem:acaf3ee45236b7b42ae150878c4aefd93" id="r_acaf3ee45236b7b42ae150878c4aefd93"><td class="memItemLeft"><a class="el" href="structneforce_1_1task_1_1awaiter.html">awaiter</a>&#160;</td><td class="memItemRight"><a class="el" href="#acaf3ee45236b7b42ae150878c4aefd93">operator co_await</a> () &amp;noexcept</td></tr>
+<tr class="memdesc:acaf3ee45236b7b42ae150878c4aefd93"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取 co_await 等待器  <br /></td></tr>
+<tr class="memitem:a062be0c0f1025bae885c035b4d0d748b" id="r_a062be0c0f1025bae885c035b4d0d748b"><td class="memItemLeft"><a class="el" href="structneforce_1_1task_1_1awaiter.html">awaiter</a>&#160;</td><td class="memItemRight"><a class="el" href="#a062be0c0f1025bae885c035b4d0d748b">operator co_await</a> () &amp;&amp;noexcept</td></tr>
+<tr class="memdesc:a062be0c0f1025bae885c035b4d0d748b"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取 co_await 等待器  <br /></td></tr>
 <tr class="memitem:a9aa547581573c4c07e97a50b6d44a46a" id="r_a9aa547581573c4c07e97a50b6d44a46a"><td class="memItemLeft"><a id="a9aa547581573c4c07e97a50b6d44a46a" name="a9aa547581573c4c07e97a50b6d44a46a"></a>
 void&#160;</td><td class="memItemRight"><b>resume</b> ()</td></tr>
 <tr class="memdesc:a9aa547581573c4c07e97a50b6d44a46a"><td class="mdescLeft">&#160;</td><td class="mdescRight">恢复任务执行 <br /></td></tr>
 <tr class="memitem:aa7f6a3b9550bcc79330cb14fbcb7d372" id="r_aa7f6a3b9550bcc79330cb14fbcb7d372"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#aa7f6a3b9550bcc79330cb14fbcb7d372">get</a> ()</td></tr>
-<tr class="memdesc:aa7f6a3b9550bcc79330cb14fbcb7d372"><td class="mdescLeft">&#160;</td><td class="mdescRight">同步获取任务结果  <br /></td></tr>
-<tr class="memitem:aa57d83607866a8ab367eac4f88594316" id="r_aa57d83607866a8ab367eac4f88594316"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa57d83607866a8ab367eac4f88594316">set_cancellation_token</a> (<a class="el" href="classneforce_1_1cancellation__token.html">cancellation_token</a> &amp;token)</td></tr>
-<tr class="memdesc:aa57d83607866a8ab367eac4f88594316"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置取消令牌  <br /></td></tr>
+<tr class="memdesc:aa7f6a3b9550bcc79330cb14fbcb7d372"><td class="mdescLeft">&#160;</td><td class="mdescRight">同步获取结果  <br /></td></tr>
+<tr class="memitem:ab1a922ea1a97821c4fe38270a35a1cac" id="r_ab1a922ea1a97821c4fe38270a35a1cac"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab1a922ea1a97821c4fe38270a35a1cac">set_cancellation_slot</a> (const <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> &amp;slot)</td></tr>
+<tr class="memdesc:ab1a922ea1a97821c4fe38270a35a1cac"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置取消槽  <br /></td></tr>
 <tr class="memitem:a9a6aee73df5b03494d55b23fe8f70cb3" id="r_a9a6aee73df5b03494d55b23fe8f70cb3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9a6aee73df5b03494d55b23fe8f70cb3">is_cancelled</a> () const noexcept</td></tr>
 <tr class="memdesc:a9a6aee73df5b03494d55b23fe8f70cb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查任务是否被取消  <br /></td></tr>
+<tr class="memitem:ad332dcfcf18ce5f60d4a103fdffd38db" id="r_ad332dcfcf18ce5f60d4a103fdffd38db"><td class="memItemLeft"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad332dcfcf18ce5f60d4a103fdffd38db">get_cancellation_slot</a> () const noexcept</td></tr>
+<tr class="memdesc:ad332dcfcf18ce5f60d4a103fdffd38db"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取任务的取消槽  <br /></td></tr>
+<tr class="memitem:a610b88a0c86f714eb5cea58b076734d8" id="r_a610b88a0c86f714eb5cea58b076734d8"><td class="memItemLeft"><a class="el" href="classneforce_1_1error__code.html">error_code</a>&#160;</td><td class="memItemRight"><a class="el" href="#a610b88a0c86f714eb5cea58b076734d8">cancellation_reason</a> () const</td></tr>
+<tr class="memdesc:a610b88a0c86f714eb5cea58b076734d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取任务的取消原因  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:ae613d9da7bf282e73cf74cfa7abdc0fb" id="r_ae613d9da7bf282e73cf74cfa7abdc0fb"><td class="memItemLeft">static task&#160;</td><td class="memItemRight"><a class="el" href="#ae613d9da7bf282e73cf74cfa7abdc0fb">from_handle</a> (<a class="el" href="classneforce_1_1handle.html">handle</a> h) noexcept</td></tr>
+<tr class="memdesc:ae613d9da7bf282e73cf74cfa7abdc0fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">从帧句柄构造任务  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
-class neforce::task&lt; T &gt;</div><p>异步任务 </p>
+class neforce::task&lt; T &gt;</div><p>有栈协程任务 </p>
+<p>惰性、单次、可取消的异步任务</p>
+<p>void 任务特化</p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">T</td><td>任务结果类型</td></tr>
+    <tr><td class="paramname">T</td><td>结果类型 </td></tr>
   </table>
   </dd>
 </dl>
-<p>表示一个可能产生结果的异步操作。 支持co_await等待、取消、组合等操作。 </p>
 
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00520">520</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00298">298</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
-<a id="abca764b629538220c7d49272ccb4c950" name="abca764b629538220c7d49272ccb4c950"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abca764b629538220c7d49272ccb4c950">&#9670;&#160;</a></span>task() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::task </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="group___coroutine.html#gaeab1ef2c1054244fa37d634f805cf95d">coroutine_handle</a>&lt; <a class="el" href="structneforce_1_1task_1_1promise__type.html">promise_type</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>h</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>从协程句柄构造 </p>
-<dl class="params"><dt>参数</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">h</td><td>协程句柄 </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00648">648</a> 行定义.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="generator_8hpp_source.html#l00567">neforce::task&lt; T &gt;::promise_type::get_return_object()</a>, <a class="el" href="generator_8hpp_source.html#l00665">operator=()</a> , 以及 <a class="el" href="generator_8hpp_source.html#l00655">task()</a>.</p>
-
-</div>
-</div>
 <a id="afa39b847607407f4f2433c6e7c5f5b4a" name="afa39b847607407f4f2433c6e7c5f5b4a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afa39b847607407f4f2433c6e7c5f5b4a">&#9670;&#160;</a></span>task() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#afa39b847607407f4f2433c6e7c5f5b4a">&#9670;&#160;</a></span>task()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -207,23 +243,229 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>移动构造函数 </p>
+<p>移动构造 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">other</td><td>被移动的对象 </td></tr>
+    <tr><td class="paramname">other</td><td>源任务 </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00655">655</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="generator_8hpp_source.html#l00648">task()</a>.</p>
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00103">103</a> 行定义.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a1b45005f92925b4dc1ccaf4b3da6f85f" name="a1b45005f92925b4dc1ccaf4b3da6f85f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b45005f92925b4dc1ccaf4b3da6f85f">&#9670;&#160;</a></span>await_ready()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::await_ready </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否已就绪 </p>
+<dl class="section return"><dt>返回</dt><dd>已就绪返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00200">200</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="fiber_2task_8hpp_source.html#l00140">done()</a>.</p>
+
+</div>
+</div>
+<a id="aa270f0b5be92bb70ed9039a2f0efc15b" name="aa270f0b5be92bb70ed9039a2f0efc15b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa270f0b5be92bb70ed9039a2f0efc15b">&#9670;&#160;</a></span>await_resume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::await_resume </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>取任务结果 </p>
+<dl class="section return"><dt>返回</dt><dd>结果 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00226">226</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="fiber_2task_8hpp_source.html#l00252">release()</a>.</p>
+
+</div>
+</div>
+<a id="a4629094308154693512b9291fce423b3" name="a4629094308154693512b9291fce423b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4629094308154693512b9291fce423b3">&#9670;&#160;</a></span>await_suspend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::await_suspend </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1handle.html">handle</a></td>          <td class="paramname"><span class="paramname"><em>parent</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>登记续体并启动子任务 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parent</td><td>父帧 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>需要挂起返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00207">207</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="classneforce_1_1cancellation__state.html#abc0e24decc506120cdaa9f11354088e5">neforce::cancellation_state::bind()</a>, <a class="el" href="frame_8hpp_source.html#l00153">neforce::frame_state::cancel</a>, <a class="el" href="frame_8hpp_source.html#l00216">neforce::handle::context()</a>, <a class="el" href="frame_8hpp_source.html#l00154">neforce::frame_state::continuation</a>, <a class="el" href="frame_8hpp_source.html#l00152">neforce::frame_state::executor</a>, <a class="el" href="frame_8hpp_source.html#l00177">neforce::frame::flags</a>, <a class="el" href="frame_8hpp_source.html#l00189">neforce::frame_started</a>, <a class="el" href="cancellation_8hpp_source.html#l00349">neforce::cancellation_state::signal()</a>, <a class="el" href="classneforce_1_1cancellation__signal.html#ac54e711c05a04e1f31867672ac5b3bf4">neforce::cancellation_signal::slot()</a> , 以及 <a class="el" href="frame_8hpp_source.html#l00175">neforce::frame::state</a>.</p>
+
+</div>
+</div>
+<a id="a610b88a0c86f714eb5cea58b076734d8" name="a610b88a0c86f714eb5cea58b076734d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a610b88a0c86f714eb5cea58b076734d8">&#9670;&#160;</a></span>cancellation_reason() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1error__code.html">error_code</a> <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::cancellation_reason </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取取消原因 </p>
+<dl class="section return"><dt>返回</dt><dd>取消原因 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00182">182</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="fiber_2task_8hpp_source.html#l00126">valid()</a>.</p>
+
+</div>
+</div>
+<a id="a610b88a0c86f714eb5cea58b076734d8" name="a610b88a0c86f714eb5cea58b076734d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a610b88a0c86f714eb5cea58b076734d8">&#9670;&#160;</a></span>cancellation_reason() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1error__code.html">error_code</a> <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::cancellation_reason </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取任务的取消原因 </p>
+<dl class="section return"><dt>返回</dt><dd>已取消时返回取消原因，否则返回空错误码 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00532">532</a> 行定义.</p>
+
+</div>
+</div>
 <a id="ad9d0f187ac854c4ff8f3a1cb7c6b2078" name="ad9d0f187ac854c4ff8f3a1cb7c6b2078"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad9d0f187ac854c4ff8f3a1cb7c6b2078">&#9670;&#160;</a></span>done()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9d0f187ac854c4ff8f3a1cb7c6b2078">&#9670;&#160;</a></span>done() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::done </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查任务是否完成 </p>
+<dl class="section return"><dt>返回</dt><dd>完成返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00140">140</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="fiber_2task_8hpp_source.html#l00200">await_ready()</a>, <a class="el" href="task_8hpp_source.html#l00488">get()</a> , 以及 <a class="el" href="task_8hpp_source.html#l00478">resume()</a>.</p>
+
+</div>
+</div>
+<a id="ad9d0f187ac854c4ff8f3a1cb7c6b2078" name="ad9d0f187ac854c4ff8f3a1cb7c6b2078"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9d0f187ac854c4ff8f3a1cb7c6b2078">&#9670;&#160;</a></span>done() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -248,9 +490,83 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>检查任务是否已完成 </p>
-<dl class="section return"><dt>返回</dt><dd>是否已完成 </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>已完成返回 true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00701">701</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00449">449</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a>.</p>
+
+</div>
+</div>
+<a id="af7bad9291cfe5b776d348786917e8877" name="af7bad9291cfe5b776d348786917e8877"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7bad9291cfe5b776d348786917e8877">&#9670;&#160;</a></span>frame_handle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1handle.html">handle</a> <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::frame_handle </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取帧句柄 </p>
+<dl class="section return"><dt>返回</dt><dd>帧句柄 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00246">246</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae613d9da7bf282e73cf74cfa7abdc0fb" name="ae613d9da7bf282e73cf74cfa7abdc0fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae613d9da7bf282e73cf74cfa7abdc0fb">&#9670;&#160;</a></span>from_handle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">task <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::from_handle </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1handle.html">handle</a></td>          <td class="paramname"><span class="paramname"><em>h</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从帧句柄构造任务 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">h</td><td>帧句柄 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>任务 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00263">263</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="fiber__frame_8hpp_source.html#l00189">neforce::make_fiber_task()</a>.</p>
 
 </div>
 </div>
@@ -279,17 +595,184 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>同步获取任务结果 </p>
+<p>同步获取结果 </p>
 <dl class="section return"><dt>返回</dt><dd>任务结果 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00716">716</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00488">488</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="group___exception_handling.html#ga09d5c2dc1625675845c99869cc8a916c">neforce::rethrow_exception()</a>.</p>
+<p class="reference">引用了 <a class="el" href="fiber_2task_8hpp_source.html#l00140">done()</a>, <a class="el" href="task_8hpp_source.html#l00054">invalid_task</a>, <a class="el" href="task_8hpp_source.html#l00080">neforce::make_error_code()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00180">neforce::memory_order_acq_rel</a>.</p>
+
+</div>
+</div>
+<a id="a79e2a8b0f5babfe45d8e0d5c77973256" name="a79e2a8b0f5babfe45d8e0d5c77973256"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79e2a8b0f5babfe45d8e0d5c77973256">&#9670;&#160;</a></span>get_awaiter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">task&lt; T &gt; <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::get_awaiter </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> &amp;&amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取等待器 </p>
+<dl class="section return"><dt>返回</dt><dd>任务自身 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>等待会消费任务 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00233">233</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a id="ad332dcfcf18ce5f60d4a103fdffd38db" name="ad332dcfcf18ce5f60d4a103fdffd38db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad332dcfcf18ce5f60d4a103fdffd38db">&#9670;&#160;</a></span>get_cancellation_slot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::get_cancellation_slot </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取任务的取消槽 </p>
+<dl class="section return"><dt>返回</dt><dd>父任务传入的取消槽 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00524">524</a> 行定义.</p>
+
+</div>
+</div>
+<a id="afb9a354d85a3e43e7fb8100432c981ef" name="afb9a354d85a3e43e7fb8100432c981ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb9a354d85a3e43e7fb8100432c981ef">&#9670;&#160;</a></span>get_executor() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1any__executor.html">any_executor</a> <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::get_executor </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取任务执行器 </p>
+<dl class="section return"><dt>返回</dt><dd>执行器 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00146">146</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="fiber_2task_8hpp_source.html#l00126">valid()</a>.</p>
+
+</div>
+</div>
+<a id="afb9a354d85a3e43e7fb8100432c981ef" name="afb9a354d85a3e43e7fb8100432c981ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb9a354d85a3e43e7fb8100432c981ef">&#9670;&#160;</a></span>get_executor() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1any__executor.html">any_executor</a> <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::get_executor </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取任务绑定的执行器 </p>
+<dl class="section return"><dt>返回</dt><dd>执行器；未绑定时为空 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00457">457</a> 行定义.</p>
 
 </div>
 </div>
 <a id="a9a6aee73df5b03494d55b23fe8f70cb3" name="a9a6aee73df5b03494d55b23fe8f70cb3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9a6aee73df5b03494d55b23fe8f70cb3">&#9670;&#160;</a></span>is_cancelled()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a6aee73df5b03494d55b23fe8f70cb3">&#9670;&#160;</a></span>is_cancelled() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::is_cancelled </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查是否已取消 </p>
+<dl class="section return"><dt>返回</dt><dd>已取消返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00176">176</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="fiber_2task_8hpp_source.html#l00126">valid()</a>.</p>
+
+</div>
+</div>
+<a id="a9a6aee73df5b03494d55b23fe8f70cb3" name="a9a6aee73df5b03494d55b23fe8f70cb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a6aee73df5b03494d55b23fe8f70cb3">&#9670;&#160;</a></span>is_cancelled() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -314,14 +797,95 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>检查任务是否被取消 </p>
-<dl class="section return"><dt>返回</dt><dd>是否被取消 </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>已取消返回 true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00740">740</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00518">518</a> 行定义.</p>
 
 </div>
 </div>
-<a id="ad3fe7c0ac549d6b193c38ac00972f057" name="ad3fe7c0ac549d6b193c38ac00972f057"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad3fe7c0ac549d6b193c38ac00972f057">&#9670;&#160;</a></span>operator co_await()</h2>
+<a id="a2a8ad571414e37e67134caee5dfb427f" name="a2a8ad571414e37e67134caee5dfb427f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a8ad571414e37e67134caee5dfb427f">&#9670;&#160;</a></span>on() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">task <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::on </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1any__executor.html">any_executor</a></td>          <td class="paramname"><span class="paramname"><em>ex</em></span></td><td>)</td>
+          <td> &amp;&amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>绑定执行器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ex</td><td>执行器 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>任务自身 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00155">155</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00132">started()</a> , 以及 <a class="el" href="fiber_2task_8hpp_source.html#l00126">valid()</a>.</p>
+
+</div>
+</div>
+<a id="a2a8ad571414e37e67134caee5dfb427f" name="a2a8ad571414e37e67134caee5dfb427f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a8ad571414e37e67134caee5dfb427f">&#9670;&#160;</a></span>on() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">task <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::on </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1any__executor.html">any_executor</a></td>          <td class="paramname"><span class="paramname"><em>ex</em></span></td><td>)</td>
+          <td> &amp;&amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>绑定任务的恢复执行器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ex</td><td>执行器 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>任务自身 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>仅对未启动的任务生效 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00438">438</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a id="a062be0c0f1025bae885c035b4d0d748b" name="a062be0c0f1025bae885c035b4d0d748b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a062be0c0f1025bae885c035b4d0d748b">&#9670;&#160;</a></span>operator co_await() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -335,20 +899,54 @@ template&lt;typename T&gt; </div>
           <td class="memname"><a class="el" href="structneforce_1_1task_1_1awaiter.html">awaiter</a> <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::operator co_await </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
+          <td> &amp;&amp;</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>获取等待器 </p>
-<dl class="section return"><dt>返回</dt><dd>等待器对象 </dd></dl>
+<p>获取 co_await 等待器 </p>
+<dl class="section return"><dt>返回</dt><dd>等待器 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>等待会消费任务 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00695">695</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00473">473</a> 行定义.</p>
+
+</div>
+</div>
+<a id="acaf3ee45236b7b42ae150878c4aefd93" name="acaf3ee45236b7b42ae150878c4aefd93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acaf3ee45236b7b42ae150878c4aefd93">&#9670;&#160;</a></span>operator co_await() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1task_1_1awaiter.html">awaiter</a> <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::operator co_await </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> &amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取 co_await 等待器 </p>
+<dl class="section return"><dt>返回</dt><dd>等待器 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>等待会消费任务 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00466">466</a> 行定义.</p>
 
 </div>
 </div>
@@ -364,9 +962,9 @@ template&lt;typename T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#abca764b629538220c7d49272ccb4c950">task</a> &amp; <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::operator= </td>
+          <td class="memname">task &amp; <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::operator= </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#abca764b629538220c7d49272ccb4c950">task</a>&lt; T &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td class="paramtype">task&lt; T &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -377,23 +975,21 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>移动赋值运算符 </p>
+<p>移动赋值 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">other</td><td>被移动的对象 </td></tr>
+    <tr><td class="paramname">other</td><td>源任务 </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00665">665</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">neforce::addressof()</a> , 以及 <a class="el" href="generator_8hpp_source.html#l00648">task()</a>.</p>
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00111">111</a> 行定义.</p>
 
 </div>
 </div>
-<a id="aa57d83607866a8ab367eac4f88594316" name="aa57d83607866a8ab367eac4f88594316"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa57d83607866a8ab367eac4f88594316">&#9670;&#160;</a></span>set_cancellation_token()</h2>
+<a id="acedc67497a99dfa1048a3662a64f0866" name="acedc67497a99dfa1048a3662a64f0866"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acedc67497a99dfa1048a3662a64f0866">&#9670;&#160;</a></span>release()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -404,9 +1000,43 @@ template&lt;typename T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::set_cancellation_token </td>
+          <td class="memname"><a class="el" href="classneforce_1_1handle.html">handle</a> <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::release </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__token.html">cancellation_token</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>token</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>释放所有权 </p>
+<dl class="section return"><dt>返回</dt><dd>帧句柄 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00252">252</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="fiber_2task_8hpp_source.html#l00226">await_resume()</a> , 以及 <a class="el" href="fiber_2task_8hpp_source.html#l00240">take()</a>.</p>
+
+</div>
+</div>
+<a id="ab1a922ea1a97821c4fe38270a35a1cac" name="ab1a922ea1a97821c4fe38270a35a1cac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1a922ea1a97821c4fe38270a35a1cac">&#9670;&#160;</a></span>set_cancellation_slot() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::set_cancellation_slot </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>slot</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -417,20 +1047,238 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>设置取消令牌 </p>
+<p>设置取消槽 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">token</td><td>取消令牌 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00730">730</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00166">166</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="fiber_2task_8hpp_source.html#l00126">valid()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="async__scope_8hpp_source.html#l00085">neforce::async_scope::spawn()</a>.</p>
+
+</div>
+</div>
+<a id="ab1a922ea1a97821c4fe38270a35a1cac" name="ab1a922ea1a97821c4fe38270a35a1cac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1a922ea1a97821c4fe38270a35a1cac">&#9670;&#160;</a></span>set_cancellation_slot() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::set_cancellation_slot </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>slot</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置取消槽 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00508">508</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2a56b693c27a9404fce4416b1f6dba66" name="a2a56b693c27a9404fce4416b1f6dba66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a56b693c27a9404fce4416b1f6dba66">&#9670;&#160;</a></span>started() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::started </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查任务是否已启动 </p>
+<dl class="section return"><dt>返回</dt><dd>已启动返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00132">132</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="frame_8hpp_source.html#l00189">neforce::frame_started</a> , 以及 <a class="el" href="fiber_2task_8hpp_source.html#l00126">valid()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="fiber_2task_8hpp_source.html#l00155">on()</a>.</p>
+
+</div>
+</div>
+<a id="a2a56b693c27a9404fce4416b1f6dba66" name="a2a56b693c27a9404fce4416b1f6dba66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a56b693c27a9404fce4416b1f6dba66">&#9670;&#160;</a></span>started() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::started </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查任务是否已启动 </p>
+<dl class="section return"><dt>返回</dt><dd>已启动返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00428">428</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a>.</p>
+
+</div>
+</div>
+<a id="a9af7658f08e9f18ec9eb2ae4851bb5af" name="a9af7658f08e9f18ec9eb2ae4851bb5af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9af7658f08e9f18ec9eb2ae4851bb5af">&#9670;&#160;</a></span>take()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::take </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>取出结果 </p>
+<dl class="section return"><dt>返回</dt><dd>结果 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1system__exception.html" title="系统访问异常">system_exception</a></td><td>任务无效、被取消或失败 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00240">240</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="fiber_2task_8hpp_source.html#l00252">release()</a>.</p>
+
+</div>
+</div>
+<a id="a9ea22156fcf91193f897dcf7ffb770a6" name="a9ea22156fcf91193f897dcf7ffb770a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ea22156fcf91193f897dcf7ffb770a6">&#9670;&#160;</a></span>valid() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::valid </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查任务是否有效 </p>
+<dl class="section return"><dt>返回</dt><dd>有效返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a> 第 <a class="el" href="fiber_2task_8hpp_source.html#l00126">126</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="fiber_2task_8hpp_source.html#l00182">cancellation_reason()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00146">get_executor()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00176">is_cancelled()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00155">on()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00189">request_cancel()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00166">set_cancellation_slot()</a>, <a class="el" href="async__scope_8hpp_source.html#l00085">neforce::async_scope::spawn()</a> , 以及 <a class="el" href="fiber_2task_8hpp_source.html#l00132">started()</a>.</p>
+
+</div>
+</div>
+<a id="a9ea22156fcf91193f897dcf7ffb770a6" name="a9ea22156fcf91193f897dcf7ffb770a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ea22156fcf91193f897dcf7ffb770a6">&#9670;&#160;</a></span>valid() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::valid </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查任务是否有效 </p>
+<dl class="section return"><dt>返回</dt><dd>有效返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00422">422</a> 行定义.</p>
 
 </div>
 </div>
 <hr/>该类的文档由以下文件生成:<ul>
-<li><a class="el" href="generator_8hpp_source.html">generator.hpp</a></li>
+<li><a class="el" href="fiber_2task_8hpp_source.html">fiber/task.hpp</a></li>
+<li><a class="el" href="task_8hpp_source.html">task.hpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -446,7 +1294,7 @@ template&lt;typename T&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1task.html">task</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

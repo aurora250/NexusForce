@@ -15,14 +15,17 @@ var classneforce_1_1logger =
     [ "info", "classneforce_1_1logger.html#af4bad028743ee60c859551147bc6351f", null ],
     [ "is_async", "classneforce_1_1logger.html#aef1de33e629444452c772c1575d202a8", null ],
     [ "level", "classneforce_1_1logger.html#a9b0b91555a373dc80e200cc2cbeaa6bb", null ],
+    [ "log", "classneforce_1_1logger.html#acca5dce7b573476d87f8c7695354a055", null ],
     [ "log", "classneforce_1_1logger.html#a8169e6e08c8a0de05db59c37b0682c16", null ],
+    [ "log_formatted", "classneforce_1_1logger.html#a71c85cf59afbf516d6859d1e94f6cf71", null ],
     [ "name", "classneforce_1_1logger.html#ad2c32e6ce2531a01198001bf9ec323ca", null ],
     [ "parent", "classneforce_1_1logger.html#aec5191bb161ad0ad4637e4d516d3e800", null ],
     [ "remove_context", "classneforce_1_1logger.html#a6d8a67952352c8140a6ac2a7632bb9de", null ],
     [ "set_auto_flush", "classneforce_1_1logger.html#a7ab5ece5ae210ab66caadaa5f0b20609", null ],
     [ "set_filter", "classneforce_1_1logger.html#aa204e73cf6f06d37cc2f3aded61c57ae", null ],
     [ "set_level", "classneforce_1_1logger.html#aa5380e8af1d871a8565de99daeacdb2f", null ],
-    [ "should_log", "classneforce_1_1logger.html#a736f977b8d0ee87e1cfdcb1a14c1ec1f", null ],
+    [ "should_log", "classneforce_1_1logger.html#aad84e03b07d477473f7545bc6585632f", null ],
+    [ "statistics", "classneforce_1_1logger.html#adbcfb422f97dceb24412a0761498ab01", null ],
     [ "trace", "classneforce_1_1logger.html#a0a39217354bc035b386d595706534ac9", null ],
     [ "warn", "classneforce_1_1logger.html#ae9e74422c4d9dc8e93cf3360305032d4", null ]
 ];

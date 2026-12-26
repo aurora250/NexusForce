@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::http::proxy_backend结构体 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1http_1_1proxy__backend.html','','structneforce_1_1http_1_1proxy__backend-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1http_1_1proxy__backend.html','','structneforce_1_1http_1_1proxy__backend-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,7 +110,7 @@ $(function(){initNavTree('structneforce_1_1http_1_1proxy__backend.html','','stru
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::http::proxy_backend结构体 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::http::proxy_backend结构体 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p_filter.html">HTTP 过滤器</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -100,20 +121,26 @@ $(function(){initNavTree('structneforce_1_1http_1_1proxy__backend.html','','stru
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
+<tr class="memitem:a85738a3ee0ac13a06d5b95c7b67305d5" id="r_a85738a3ee0ac13a06d5b95c7b67305d5"><td class="memItemLeft"><a id="a85738a3ee0ac13a06d5b95c7b67305d5" name="a85738a3ee0ac13a06d5b95c7b67305d5"></a>
+<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>host</b></td></tr>
+<tr class="memdesc:a85738a3ee0ac13a06d5b95c7b67305d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">后端主机名或 IP 字面量 <br /></td></tr>
+<tr class="memitem:a14a5655b2efd8cb1c177f15e05d6be05" id="r_a14a5655b2efd8cb1c177f15e05d6be05"><td class="memItemLeft"><a id="a14a5655b2efd8cb1c177f15e05d6be05" name="a14a5655b2efd8cb1c177f15e05d6be05"></a>
+<a class="el" href="structneforce_1_1ports.html">ports</a>&#160;</td><td class="memItemRight"><b>port</b></td></tr>
+<tr class="memdesc:a14a5655b2efd8cb1c177f15e05d6be05"><td class="mdescLeft">&#160;</td><td class="mdescRight">后端端口 <br /></td></tr>
 <tr class="memitem:a9a63fd4003f6fe7ba708e88da4f1e55c" id="r_a9a63fd4003f6fe7ba708e88da4f1e55c"><td class="memItemLeft"><a id="a9a63fd4003f6fe7ba708e88da4f1e55c" name="a9a63fd4003f6fe7ba708e88da4f1e55c"></a>
-<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>scheme</b> {&quot;http&quot;}</td></tr>
+<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>scheme</b></td></tr>
 <tr class="memdesc:a9a63fd4003f6fe7ba708e88da4f1e55c"><td class="mdescLeft">&#160;</td><td class="mdescRight">"http" 或 "https" <br /></td></tr>
 <tr class="memitem:a0e819b54f05243cf75e85e629f893ea0" id="r_a0e819b54f05243cf75e85e629f893ea0"><td class="memItemLeft"><a id="a0e819b54f05243cf75e85e629f893ea0" name="a0e819b54f05243cf75e85e629f893ea0"></a>
-<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>weight</b> {1}</td></tr>
-<tr class="memdesc:a0e819b54f05243cf75e85e629f893ea0"><td class="mdescLeft">&#160;</td><td class="mdescRight">权重（用于加权负载均衡） <br /></td></tr>
+size_t&#160;</td><td class="memItemRight"><b>weight</b></td></tr>
+<tr class="memdesc:a0e819b54f05243cf75e85e629f893ea0"><td class="mdescLeft">&#160;</td><td class="mdescRight">权重 <br /></td></tr>
 <tr class="memitem:aff542f53e49f3b8bbc17763472e94be8" id="r_aff542f53e49f3b8bbc17763472e94be8"><td class="memItemLeft"><a id="aff542f53e49f3b8bbc17763472e94be8" name="aff542f53e49f3b8bbc17763472e94be8"></a>
-bool&#160;</td><td class="memItemRight"><b>enabled</b> {true}</td></tr>
+bool&#160;</td><td class="memItemRight"><b>enabled</b></td></tr>
 <tr class="memdesc:aff542f53e49f3b8bbc17763472e94be8"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否启用 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>反向代理后端服务器配置 </p>
 
-<p class="definition">在文件 <a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a> 第 <a class="el" href="reverse__proxy_8hpp_source.html#l00025">25</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a> 第 <a class="el" href="reverse__proxy_8hpp_source.html#l00062">62</a> 行定义.</p>
 </div><hr/>该结构体的文档由以下文件生成:<ul>
 <li><a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a></li>
 </ul>
@@ -131,7 +158,7 @@ bool&#160;</td><td class="memItemRight"><b>enabled</b> {true}</td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="structneforce_1_1http_1_1proxy__backend.html">proxy_backend</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

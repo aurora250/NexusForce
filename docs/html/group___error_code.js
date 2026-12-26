@@ -43,9 +43,21 @@ var group___error_code =
       [ "operator bool", "classneforce_1_1error__condition.html#a0608805f96ae829fe430617a73a788c0", null ],
       [ "value", "classneforce_1_1error__condition.html#aabdb6d396409a0cd44e4a191931b37b5", null ]
     ] ],
+    [ "neforce::http_error_category", "classneforce_1_1http__error__category.html", [
+      [ "message", "classneforce_1_1http__error__category.html#a6e9f91258b7f699a217ff2d3f94406fb", null ],
+      [ "name", "classneforce_1_1http__error__category.html#adb7490161989b5b771c0cec7566c8741", null ]
+    ] ],
     [ "neforce::ssl_error_category", "classneforce_1_1ssl__error__category.html", [
       [ "message", "classneforce_1_1ssl__error__category.html#aa5b8458c511fa469b8bc800e4e2d6cd9", null ],
       [ "name", "classneforce_1_1ssl__error__category.html#a367f15f3cbd122f85cdb53d659b51625", null ]
+    ] ],
+    [ "neforce::tls_error_category", "classneforce_1_1tls__error__category.html", [
+      [ "message", "classneforce_1_1tls__error__category.html#a552adb80de793ae727d7654706422ec5", null ],
+      [ "name", "classneforce_1_1tls__error__category.html#aaf5061aad64b28ff4205eea1a5b3ecf1", null ]
+    ] ],
+    [ "neforce::network_error_category", "classneforce_1_1network__error__category.html", [
+      [ "message", "classneforce_1_1network__error__category.html#ad42bbd59af4aa8a8930a05feb51aefe7", null ],
+      [ "name", "classneforce_1_1network__error__category.html#a88862140813fbfe69988d515060618f6", null ]
     ] ],
     [ "neforce::errc", "group___error_code.html#ga38f004367057c8366c3e941dd4070681", [
       [ "neforce::errc::success", "group___error_code.html#gga38f004367057c8366c3e941dd4070681a260ca9dd8a4577fc00b7bd5810298076", null ],
@@ -125,12 +137,42 @@ var group___error_code =
       [ "neforce::errc::no_link", "group___error_code.html#gga38f004367057c8366c3e941dd4070681add431dfaf61ea842693dca8be1ebcaf7", null ],
       [ "neforce::errc::not_a_socket", "group___error_code.html#gga38f004367057c8366c3e941dd4070681a22ac64bb14c46bcbc338a21950b6e722", null ]
     ] ],
+    [ "neforce::network_errc", "group___error_code.html#ga32f2f9b9c9f383cfadd6afc23908fb44", [
+      [ "neforce::network_errc::timeout", "group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44a90272dda245ae1fb3cf197e91a8689dc", null ],
+      [ "neforce::network_errc::network_error", "group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44a294ea92b1494a8527fab4be63404daec", null ],
+      [ "neforce::network_errc::parse_error", "group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44a456e19aeafa334241c7ff3f589547f9d", null ],
+      [ "neforce::network_errc::server_failure", "group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44a3a169f67a2b179c0dcdd889bfce54d5f", null ],
+      [ "neforce::network_errc::truncated", "group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44aac273a9aa2a7a6e63ef477fa7f6d1980", null ],
+      [ "neforce::network_errc::no_record", "group___error_code.html#gga32f2f9b9c9f383cfadd6afc23908fb44ad127767c98ad4b2df5e1ced8f906ee09", null ]
+    ] ],
+    [ "neforce::tls_errc", "group___error_code.html#ga0eb86ec98d7ee6646ecf1987adb80b74", [
+      [ "neforce::tls_errc::protocol_error", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a9665c745d0a9132d8da6ed55e89a0564", null ],
+      [ "neforce::tls_errc::unexpected_message", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a597cfdb46675641f694b1f918760d432", null ],
+      [ "neforce::tls_errc::decode_error", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a3cb045915778215e2fced65afb8434d7", null ],
+      [ "neforce::tls_errc::decrypt_error", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74ae75cba472a2ac192de9a705aee85463e", null ],
+      [ "neforce::tls_errc::bad_record_mac", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a8fd1a30f4f67f92962d89771ec9d47af", null ],
+      [ "neforce::tls_errc::record_overflow", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a2695b59c259f00730dc5b5d42ac2139c", null ],
+      [ "neforce::tls_errc::handshake_failure", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a79db796776246d2c3aaca8b375e662c4", null ],
+      [ "neforce::tls_errc::bad_certificate", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74aa122ea521767a141ab57b4d536bd096b", null ],
+      [ "neforce::tls_errc::certificate_expired", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a8d63d2bcd5d2d335aafbac7d5d6853f2", null ],
+      [ "neforce::tls_errc::unknown_ca", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74adb7f455b40363afef20f7b4e52287086", null ],
+      [ "neforce::tls_errc::hostname_mismatch", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74ab5cd6b545a328c9d5acbdb8188da8e63", null ],
+      [ "neforce::tls_errc::no_application_protocol", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a65444c751cbdb326fe7719d61e9ebcf6", null ],
+      [ "neforce::tls_errc::unsupported_version", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a2af01f2c39c66a1641045dd660e839b5", null ],
+      [ "neforce::tls_errc::unsupported_cipher", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a3b7166ee24eabe511343c304c2189ff5", null ],
+      [ "neforce::tls_errc::unsupported_group", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74afd3cd39198976fc12fb544954ac1b394", null ],
+      [ "neforce::tls_errc::would_block", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74ab8328ce74de4af0fd6e177d2f9a840ec", null ],
+      [ "neforce::tls_errc::closed", "group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a349e686330723975502e9ef4f939a5ac", null ]
+    ] ],
     [ "neforce::error_category::generic", "group___error_code.html#ga52a4236c9579cb54331eb063e9ab38cc", null ],
     [ "neforce::generic_category", "group___error_code.html#ga309a6ebbc58242dc5e090f91d55387d4", null ],
+    [ "neforce::http_category", "group___error_code.html#ga440c781a128fa1731075659d06e9a79c", null ],
     [ "neforce::last_error", "group___error_code.html#ga7da0a00b538fca01dcfea41a3feb8321", null ],
     [ "neforce::make_error_code", "group___error_code.html#gaeb55d836475c295566662760af609ea3", null ],
     [ "neforce::make_error_condition", "group___error_code.html#ga70fff5872dd8e94ebd771535e0a95c3e", null ],
+    [ "neforce::network_category", "group___error_code.html#ga7dbe75036a7dcaef33353baf63f8c497", null ],
     [ "neforce::ssl_category", "group___error_code.html#ga21291bf64d44470ffbd9d85fc8340fe5", null ],
     [ "neforce::error_category::system", "group___error_code.html#gadbaaf9541588fa4235c8e0972ee09e6f", null ],
-    [ "neforce::system_category", "group___error_code.html#ga895e4a66fd0b19a4b685c2963820ec00", null ]
+    [ "neforce::system_category", "group___error_code.html#ga895e4a66fd0b19a4b685c2963820ec00", null ],
+    [ "neforce::tls_category", "group___error_code.html#ga776d5ee18c09f77a55033cc4169a5fd8", null ]
 ];

@@ -1,16 +1,15 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1murmur__hash" kind="struct" language="C++" prot="public">
     <compoundname>neforce::murmur_hash</compoundname>
-    <includes refid="hash_8hpp" local="no">hash.hpp</includes>
+    <includes refid="murmur_8hpp" local="no">murmur.hpp</includes>
     <sectiondef kind="public-attrib">
       <memberdef kind="variable" id="structneforce_1_1murmur__hash_1a8ca08bc6f9b535f66c8e49c57057531c" prot="public" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::murmur_hash::low</definition>
         <argsstring></argsstring>
         <name>low</name>
         <qualifiedname>neforce::murmur_hash::low</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>哈希值的低64位 </para>
         </briefdescription>
@@ -18,16 +17,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/hash.hpp" line="363" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/hash.hpp" bodystart="363" bodyend="-1"/>
-        <referencedby refid="structneforce_1_1murmur__hash_1aaf90481fd01211b2e40ad6f471b97218" compoundref="hash_8hpp" startline="374" endline="376">murmur_hash</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" line="26" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" bodystart="26" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1murmur__hash_1aaf90481fd01211b2e40ad6f471b97218" compoundref="murmur_8hpp" startline="37" endline="39">murmur_hash</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1murmur__hash_1afb76302e9adce6a93915dad1e94541af" prot="public" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::murmur_hash::high</definition>
         <argsstring></argsstring>
         <name>high</name>
         <qualifiedname>neforce::murmur_hash::high</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>哈希值的高64位 </para>
         </briefdescription>
@@ -35,8 +33,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/hash.hpp" line="364" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/hash.hpp" bodystart="364" bodyend="-1"/>
-        <referencedby refid="structneforce_1_1murmur__hash_1aaf90481fd01211b2e40ad6f471b97218" compoundref="hash_8hpp" startline="374" endline="376">murmur_hash</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" line="27" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" bodystart="27" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1murmur__hash_1aaf90481fd01211b2e40ad6f471b97218" compoundref="murmur_8hpp" startline="37" endline="39">murmur_hash</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -52,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/hash.hpp" line="366" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" line="29" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1murmur__hash_1aa2a0422ba510cd80e8bf240fdf74c553" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -66,7 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/hash.hpp" line="367" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" line="30" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1murmur__hash_1aaf90481fd01211b2e40ad6f471b97218" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -75,11 +73,11 @@
         <name>murmur_hash</name>
         <qualifiedname>neforce::murmur_hash::murmur_hash</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>l</declname>
         </param>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>h</declname>
         </param>
         <briefdescription>
@@ -107,9 +105,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/hash.hpp" line="374" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/hash.hpp" bodystart="374" bodyend="376"/>
-        <references refid="structneforce_1_1murmur__hash_1afb76302e9adce6a93915dad1e94541af" compoundref="hash_8hpp" startline="364">high</references>
-        <references refid="structneforce_1_1murmur__hash_1a8ca08bc6f9b535f66c8e49c57057531c" compoundref="hash_8hpp" startline="363">low</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" line="37" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" bodystart="37" bodyend="39"/>
+        <references refid="structneforce_1_1murmur__hash_1afb76302e9adce6a93915dad1e94541af" compoundref="murmur_8hpp" startline="27">high</references>
+        <references refid="structneforce_1_1murmur__hash_1a8ca08bc6f9b535f66c8e49c57057531c" compoundref="murmur_8hpp" startline="26">low</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -118,7 +116,7 @@
     <detaileddescription>
 <para>MurmurHash_x64算法产生128位哈希值，拆分为两个64位整数存储。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/hash.hpp" line="362" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/hash.hpp" bodystart="362" bodyend="377"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" line="25" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" bodystart="25" bodyend="40"/>
     <listofallmembers>
       <member refid="structneforce_1_1murmur__hash_1afb76302e9adce6a93915dad1e94541af" prot="public" virt="non-virtual"><scope>neforce::murmur_hash</scope><name>high</name></member>
       <member refid="structneforce_1_1murmur__hash_1a8ca08bc6f9b535f66c8e49c57057531c" prot="public" virt="non-virtual"><scope>neforce::murmur_hash</scope><name>low</name></member>

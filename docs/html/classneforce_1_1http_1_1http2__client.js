@@ -1,0 +1,27 @@
+var classneforce_1_1http_1_1http2__client =
+[
+    [ "config", "structneforce_1_1http_1_1http2__client_1_1config.html", "structneforce_1_1http_1_1http2__client_1_1config" ],
+    [ "http2_client", "classneforce_1_1http_1_1http2__client.html#af608d523662ee182fd80ef74241e02cd", null ],
+    [ "http2_client", "classneforce_1_1http_1_1http2__client.html#aae5e8c71d37c08e09cb973cd63ca29c0", null ],
+    [ "http2_client", "classneforce_1_1http_1_1http2__client.html#ad30b0284c12047365925ceba3960c273", null ],
+    [ "http2_client", "classneforce_1_1http_1_1http2__client.html#a0e7a221e5aaec3b7e9eafa261197e2b4", null ],
+    [ "active_stream_count", "classneforce_1_1http_1_1http2__client.html#ae5fdd95a564a341dc6efc97cf53d1448", null ],
+    [ "close", "classneforce_1_1http_1_1http2__client.html#af34bc92d6b9138924a70e8f0fa6540b0", null ],
+    [ "connect", "classneforce_1_1http_1_1http2__client.html#a4b5344e99240f14d4eb38c1b98818a4d", null ],
+    [ "get", "classneforce_1_1http_1_1http2__client.html#a13491f6aeca376c16c23054e521b32c6", null ],
+    [ "get_config", "classneforce_1_1http_1_1http2__client.html#add239796d32b51adb86d1fcf865758a0", null ],
+    [ "goaway_last_stream_id", "classneforce_1_1http_1_1http2__client.html#abc3fe46767751fa7a12f642843cba7ff", null ],
+    [ "goaway_received", "classneforce_1_1http_1_1http2__client.html#afa48b051b718aaba85c2db0678415548", null ],
+    [ "is_connected", "classneforce_1_1http_1_1http2__client.html#a44706c2e3ea4d1ccf44053ccab77fcd0", null ],
+    [ "last_failure_error", "classneforce_1_1http_1_1http2__client.html#a406568b136469dfe6beae85516fb0398", null ],
+    [ "last_failure_kind", "classneforce_1_1http_1_1http2__client.html#af094a118e4e85b12caa9dfe13054e27c", null ],
+    [ "last_failure_stream_id", "classneforce_1_1http_1_1http2__client.html#aee924d12210e6f612b14b75e6e06b73e", null ],
+    [ "last_stream_id", "classneforce_1_1http_1_1http2__client.html#ae87e32aaf01175ad1054c826c2d85261", null ],
+    [ "negotiated_alpn", "classneforce_1_1http_1_1http2__client.html#adada0b7b990983f351a2340532b5f6a4", null ],
+    [ "post", "classneforce_1_1http_1_1http2__client.html#a69b4b000da85404a558055d794261852", null ],
+    [ "remote_settings", "classneforce_1_1http_1_1http2__client.html#a6e244851b27872bf6f9de6983acf6f62", null ],
+    [ "request", "classneforce_1_1http_1_1http2__client.html#a940482546dc4ddcc87ba75669db794c5", null ],
+    [ "request_many", "classneforce_1_1http_1_1http2__client.html#a7a2cb9adfd843bdaf18f3e86f8e6b536", null ],
+    [ "set_config", "classneforce_1_1http_1_1http2__client.html#a80f5152081a319a3ce28265a97b5a95a", null ],
+    [ "set_ssl_context", "classneforce_1_1http_1_1http2__client.html#a195dfeaf5ae36ce07d691f93f1027ac3", null ]
+];

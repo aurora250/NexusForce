@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1http_1_1http__server.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1http__server.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,46 +116,79 @@ $(function(){initNavTree('classneforce_1_1http_1_1http__server.html','',''); });
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a>,包括所有继承而来的类成员</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a1ccc0e3c3ff6fff1eba086cfd2250d5c">add_sni_host</a>(const string &amp;hostname, ssl_context ctx)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a6f813645658228ee9286c9182fb15751">access_log</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a4f73b97a40ad84a13a0356247eb9937e">access_log_callback</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#abdf6d87ffa9660a035fcf2ae95db5dac">active_connections</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a71a4e9cae272c5c56a4b5b3111f41846">active_socket_count</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a1ccc0e3c3ff6fff1eba086cfd2250d5c">add_sni_host</a>(const string &amp;hostname, ssl_context ctx)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a30c6a4b08a988545e4f8615d2e8a3a04">body_read_timeout</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#aced3a0bec9c2cca653d3bcfccef07d68">cookie_name</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a2b3bb4b77219aaeb80d2ca38d4ddb9ce">enable_connect</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a169d8a50718fa1b942b3007ad2598da3">enable_websocket</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#af817fa1666007f314d3fe375b95f0c54">get_session</a>(http_request &amp;request, bool create=false)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#ac82ebafb2e245f28449e454b34cb0cbf">http_server</a>(ports port, io_context &amp;ioc, size_t worker_count=0)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a0c9af410f27474f786221425f8c35add">http_server</a>(ports port, io_context &amp;ioc, ssl_context ctx, size_t worker_count=0)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a5ad5f5aada47c0693c3e7f2727b0041b">is_running</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a9ca6250f45d3f576b2cbbf3f62312e9d">load_certificate</a>(const string &amp;cert_file, const string &amp;key_file)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a610eb5bc9301c3869406f40eb5dfa92a">max_connections_per_ip</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#aa35412096180930597bb52e784716810">connect_allowlist</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#aced3a0bec9c2cca653d3bcfccef07d68">cookie_name</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a23685e8ec63077287c9d8e3bc4d30225">disable_http3</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a6bcdc8e0db62d398ba5feba37d0d7692">enable_async_http1</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a2b3bb4b77219aaeb80d2ca38d4ddb9ce">enable_connect</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a954c87bd507f24fd118a67fc36e78806">enable_http3</a>(http3_server_config config)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#aa737562b810f70d17b72e2e049fb1f4f">enable_metrics_endpoint</a>(string path=&quot;/metrics&quot;)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a169d8a50718fa1b942b3007ad2598da3">enable_websocket</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a2b00d3bf363162d6b543402c1e9e0260">error_log</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#adc29932d02eb7a42c65d3ac193b917fe">error_log_callback</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#af817fa1666007f314d3fe375b95f0c54">get_session</a>(http_request &amp;request, bool create=false)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#aea28d2282c130f8cb31708c1e2f1092d">h2_drain_timeout</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#ae37510d079c48abb0e1b2c9b5e5e842a">h2_max_concurrent_streams</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a380ccde9dce9e2a99b84c0a295f90c73">h2_max_request_body_size</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#abe77a024a10b82b612cf57e095e90cfc">http3_port</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a6ea3291653a2f787f866a9edf3d6ff29">http3_running</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#afd29828a5519762e6bb63ca4b52c73e7">http_server</a>(ports port, reactor &amp;ioc, size_t worker_count=0)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a23585e770b167e54e1ec892e015213c3">http_server</a>(ports port, reactor &amp;ioc, ssl_context ctx, size_t worker_count=0)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a5ad5f5aada47c0693c3e7f2727b0041b">is_running</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a017b439c4c9e0765c010e3974cff53fa">load_certificate</a>(const path &amp;cert_file, const path &amp;key_file)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a6971c32c6bc8a31cd74d0b83600f577b">max_connections</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a610eb5bc9301c3869406f40eb5dfa92a">max_connections_per_ip</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a02fe60c757d0a478e044a43f266edfa4">max_h2_connections</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#af2dc4c32e67dfe764bbfdbe551365983">max_h2c_upgrades</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#ac5029fab9751537528811602ddf84e5b">max_header_count</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a31c40d5725335b53025f69484839b35e">max_server_body_size</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a6a5fec4c9586a6cc03eb1cf6a3441d36">max_server_header_size</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#aed5dd3ac1b43a6050c4bc53ad60434fd">port</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#afa09f73aff3b6035bb05033e9e2c5a51">router</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#aea08a7652f1e3b44b57b9ba4ccdc0098">router</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#ab12779372b756461d559a6d3c0564d6a">server</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a2c1b66cc93b857907eec411eb7ebba60">server</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#afc79e223603b068c0e87a6e89ee48722">session_store</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a59b76158d68c00295df0546c27e650fd">set_cookie_name</a>(http_cookie_name name) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a0a85b123e43503bae3ccd9d9f78ffb09">set_max_sessions</a>(size_t max) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a1f06ea9d1406daeadc4a611ebd273756">set_session_cleanup_interval</a>(seconds interval) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a41455d51aac17a0d7057989d9843f4ee">set_session_store</a>(unique_ptr&lt; session_store &gt; store) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#ae42f9572fa86369e39b9451b15e85314">set_upgrade_handler</a>(string protocol, function&lt; bool(http_request &amp;, tcp_socket *)&gt; handler)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a572970905ac12049747fef19c82e7704">sni</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#adf3f923f64f084846323fb087c0b5482">sni</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a945e1a917f681749e5e4eb9ed350e168">max_keep_alive_requests</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a31c40d5725335b53025f69484839b35e">max_server_body_size</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a6a5fec4c9586a6cc03eb1cf6a3441d36">max_server_header_size</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a1b3792e1e6152ce10af47b52fab2bda7">max_websocket_sessions</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#aef2775f9ef949c8dacc16a2f3836a4f0">metrics_auth_token</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#ab7f48148ade81882a06c59d0683294b6">metrics_endpoint_enabled</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#aed5dd3ac1b43a6050c4bc53ad60434fd">port</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#ac40a4a758ccbb20f485bcebe8805b6d3">pre_body_handler</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#aa9d31d71625729f7955b8311924a1ed4">regenerate_session</a>(http_request &amp;request)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a92d68b41485fe6b25d1ea57b77e8c618">request_read_timeout</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a66633f59f59a9191f83d541794fde649">response_write_timeout</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#afa09f73aff3b6035bb05033e9e2c5a51">router</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#aea08a7652f1e3b44b57b9ba4ccdc0098">router</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#ab12779372b756461d559a6d3c0564d6a">server</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a2c1b66cc93b857907eec411eb7ebba60">server</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#ae2db0d1b98cb830e553a4390a5424e05">session_max_lifetime</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a9daad8201240dca1c22cb2d3d55a4aef">session_rotation_interval</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#afc79e223603b068c0e87a6e89ee48722">session_store</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#abd34038b1bab5d08bb463f81cedd7c31">session_store_fail_open</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a59b76158d68c00295df0546c27e650fd">set_cookie_name</a>(http_cookie_name name) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a0a85b123e43503bae3ccd9d9f78ffb09">set_max_sessions</a>(size_t max) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a73ade54acf040f514fbdc469c1ddcfaf">set_pre_body_handler</a>(pre_body_handler handler)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a1f06ea9d1406daeadc4a611ebd273756">set_session_cleanup_interval</a>(seconds interval) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a485609966d864e3ca9afe80ca94de15a">set_session_event_handler</a>(session_event_handler handler)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#aa6f48c693e599a8c741cb5d497e2e5c8">set_session_store</a>(unique_ptr&lt; http::session_store &gt; store) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#ae42f9572fa86369e39b9451b15e85314">set_upgrade_handler</a>(string protocol, function&lt; bool(http_request &amp;, tcp_socket *)&gt; handler)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a099933ae8595884b566cd29405288ab6">shutdown_grace_timeout</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a572970905ac12049747fef19c82e7704">sni</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#adf3f923f64f084846323fb087c0b5482">sni</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a216a7eeb7e8daf36112e9dcfd7cb539f">socket_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#aba29722f8c0fa10117eb32dc51085960">start</a>(int backlog=SOMAXCONN)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a31f80674964aa00c89036eee95f5b9c8">stop</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a599f3b4704589041eb59cb296e3ce84e">websocket</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a72f51eb6272969cabf60589428ab2827">websocket</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#ae2a9bf3caa9badf7b14d5566a3d0bc9f">start</a>(int backlog=socket_base::max_backlog)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a31f80674964aa00c89036eee95f5b9c8">stop</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#af96bec9ef11a65b3a1ed8b3b4cd65815">trust_proxy_headers</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a599f3b4704589041eb59cb296e3ce84e">websocket</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html#a72f51eb6272969cabf60589428ab2827">websocket</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

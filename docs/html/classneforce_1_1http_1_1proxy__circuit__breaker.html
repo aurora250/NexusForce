@@ -1,0 +1,418 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::http::proxy_circuit_breaker类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1proxy__circuit__breaker.html','','classneforce_1_1http_1_1proxy__circuit__breaker-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::http::proxy_circuit_breaker类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p_filter.html">HTTP 过滤器</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>单后端熔断器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a4fc3deaa758ead2e6e00af6c6801e189" id="r_a4fc3deaa758ead2e6e00af6c6801e189"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4fc3deaa758ead2e6e00af6c6801e189">set_policy</a> (size_t failure_threshold, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> cooldown, size_t probes)</td></tr>
+<tr class="memdesc:a4fc3deaa758ead2e6e00af6c6801e189"><td class="mdescLeft">&#160;</td><td class="mdescRight">更新熔断策略  <br /></td></tr>
+<tr class="memitem:ab7c3840e5da7ea5d7a19c5453a4e7bd9" id="r_ab7c3840e5da7ea5d7a19c5453a4e7bd9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab7c3840e5da7ea5d7a19c5453a4e7bd9">allow_request</a> (<a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> now=<a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">steady_clock::now</a>())</td></tr>
+<tr class="memdesc:ab7c3840e5da7ea5d7a19c5453a4e7bd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断当前是否放行请求  <br /></td></tr>
+<tr class="memitem:a24cfb37210ec1d3954eb5bfdf4d5b2c8" id="r_a24cfb37210ec1d3954eb5bfdf4d5b2c8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a24cfb37210ec1d3954eb5bfdf4d5b2c8">record_success</a> (<a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> now=<a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">steady_clock::now</a>())</td></tr>
+<tr class="memdesc:a24cfb37210ec1d3954eb5bfdf4d5b2c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">记录一次成功请求  <br /></td></tr>
+<tr class="memitem:af69835f2fe0381568f20fe7ea8f70e45" id="r_af69835f2fe0381568f20fe7ea8f70e45"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af69835f2fe0381568f20fe7ea8f70e45">record_failure</a> (<a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> now=<a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">steady_clock::now</a>())</td></tr>
+<tr class="memdesc:af69835f2fe0381568f20fe7ea8f70e45"><td class="mdescLeft">&#160;</td><td class="mdescRight">记录一次失败请求  <br /></td></tr>
+<tr class="memitem:aa84fed3e2a8d79611c0cf30dc8cddf66" id="r_aa84fed3e2a8d79611c0cf30dc8cddf66"><td class="memItemLeft"><a class="el" href="group___h_t_t_p_filter.html#gae558c54d8dd59188f441e5795482f49b">circuit_state</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa84fed3e2a8d79611c0cf30dc8cddf66">state</a> (<a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> now=<a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">steady_clock::now</a>()) const</td></tr>
+<tr class="memdesc:aa84fed3e2a8d79611c0cf30dc8cddf66"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询当前状态  <br /></td></tr>
+<tr class="memitem:ab6eee9a4a8946fbed06465e0fec0872c" id="r_ab6eee9a4a8946fbed06465e0fec0872c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab6eee9a4a8946fbed06465e0fec0872c">release_probe</a> (<a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> now=<a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">steady_clock::now</a>())</td></tr>
+<tr class="memdesc:ab6eee9a4a8946fbed06465e0fec0872c"><td class="mdescLeft">&#160;</td><td class="mdescRight">归还半开状态下的探测名额且不改变熔断状态  <br /></td></tr>
+<tr class="memitem:ae296249f0ca871b044f376b26507b639" id="r_ae296249f0ca871b044f376b26507b639"><td class="memItemLeft"><a id="ae296249f0ca871b044f376b26507b639" name="ae296249f0ca871b044f376b26507b639"></a>
+void&#160;</td><td class="memItemRight"><b>reset</b> ()</td></tr>
+<tr class="memdesc:ae296249f0ca871b044f376b26507b639"><td class="mdescLeft">&#160;</td><td class="mdescRight">重置为 closed 并清零计数 <br /></td></tr>
+<tr class="memitem:a3e9cb35704dbef9828cb7dc0c962ac61" id="r_a3e9cb35704dbef9828cb7dc0c962ac61"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a3e9cb35704dbef9828cb7dc0c962ac61">consecutive_failures</a> () const</td></tr>
+<tr class="memdesc:a3e9cb35704dbef9828cb7dc0c962ac61"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前连续失败计数  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:a033a3f05c6382ed9d184af119e83b593" id="r_a033a3f05c6382ed9d184af119e83b593"><td class="memItemLeft"><a id="a033a3f05c6382ed9d184af119e83b593" name="a033a3f05c6382ed9d184af119e83b593"></a>
+size_t&#160;</td><td class="memItemRight"><b>failure_threshold</b></td></tr>
+<tr class="memdesc:a033a3f05c6382ed9d184af119e83b593"><td class="mdescLeft">&#160;</td><td class="mdescRight">连续失败达到该值后打开，0 表示禁用熔断 <br /></td></tr>
+<tr class="memitem:adab771f139e91245083f1e2d2891df49" id="r_adab771f139e91245083f1e2d2891df49"><td class="memItemLeft"><a id="adab771f139e91245083f1e2d2891df49" name="adab771f139e91245083f1e2d2891df49"></a>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>recovery_timeout</b></td></tr>
+<tr class="memdesc:adab771f139e91245083f1e2d2891df49"><td class="mdescLeft">&#160;</td><td class="mdescRight">打开后经过该时长进入半开 <br /></td></tr>
+<tr class="memitem:a20e9465020c54986e0e04c3d416e9a2e" id="r_a20e9465020c54986e0e04c3d416e9a2e"><td class="memItemLeft"><a id="a20e9465020c54986e0e04c3d416e9a2e" name="a20e9465020c54986e0e04c3d416e9a2e"></a>
+size_t&#160;</td><td class="memItemRight"><b>half_open_max_requests</b></td></tr>
+<tr class="memdesc:a20e9465020c54986e0e04c3d416e9a2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">半开状态同时放行的探测请求数，0 视为 1 <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>单后端熔断器 </p>
+<p>使用示例： </p><div class="fragment"><div class="line">proxy_circuit_breaker breaker;</div>
+<div class="line">breaker.<a class="code hl_variable" href="#a033a3f05c6382ed9d184af119e83b593">failure_threshold</a> = 5;</div>
+<div class="line">breaker.<a class="code hl_variable" href="#adab771f139e91245083f1e2d2891df49">recovery_timeout</a> = <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(3000);</div>
+<div class="line"><span class="keywordflow">if</span> (breaker.<a class="code hl_function" href="#ab7c3840e5da7ea5d7a19c5453a4e7bd9">allow_request</a>()) {</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code hl_enumvalue" href="group___crypto.html#ggae5520291aee653959611f50addcc1fc0a444bcb3a3fcf8389296c49467f27e1d6">ok</a> = call_backend();</div>
+<div class="line">    <a class="code hl_enumvalue" href="group___crypto.html#ggae5520291aee653959611f50addcc1fc0a444bcb3a3fcf8389296c49467f27e1d6">ok</a> ? breaker.<a class="code hl_function" href="#a24cfb37210ec1d3954eb5bfdf4d5b2c8">record_success</a>() : breaker.<a class="code hl_function" href="#af69835f2fe0381568f20fe7ea8f70e45">record_failure</a>();</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassneforce_1_1http_1_1proxy__circuit__breaker_html_a033a3f05c6382ed9d184af119e83b593"><div class="ttname"><a href="#a033a3f05c6382ed9d184af119e83b593">neforce::http::proxy_circuit_breaker::failure_threshold</a></div><div class="ttdeci">size_t failure_threshold</div><div class="ttdoc">连续失败达到该值后打开，0 表示禁用熔断</div><div class="ttdef"><b>定义</b> <a href="reverse__proxy_8hpp_source.html#l00121">reverse_proxy.hpp:121</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1proxy__circuit__breaker_html_a24cfb37210ec1d3954eb5bfdf4d5b2c8"><div class="ttname"><a href="#a24cfb37210ec1d3954eb5bfdf4d5b2c8">neforce::http::proxy_circuit_breaker::record_success</a></div><div class="ttdeci">void record_success(steady_clock::time_point now=steady_clock::now())</div><div class="ttdoc">记录一次成功请求</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1proxy__circuit__breaker_html_ab7c3840e5da7ea5d7a19c5453a4e7bd9"><div class="ttname"><a href="#ab7c3840e5da7ea5d7a19c5453a4e7bd9">neforce::http::proxy_circuit_breaker::allow_request</a></div><div class="ttdeci">bool allow_request(steady_clock::time_point now=steady_clock::now())</div><div class="ttdoc">判断当前是否放行请求</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1proxy__circuit__breaker_html_adab771f139e91245083f1e2d2891df49"><div class="ttname"><a href="#adab771f139e91245083f1e2d2891df49">neforce::http::proxy_circuit_breaker::recovery_timeout</a></div><div class="ttdeci">milliseconds recovery_timeout</div><div class="ttdoc">打开后经过该时长进入半开</div><div class="ttdef"><b>定义</b> <a href="reverse__proxy_8hpp_source.html#l00122">reverse_proxy.hpp:122</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1proxy__circuit__breaker_html_af69835f2fe0381568f20fe7ea8f70e45"><div class="ttname"><a href="#af69835f2fe0381568f20fe7ea8f70e45">neforce::http::proxy_circuit_breaker::record_failure</a></div><div class="ttdeci">void record_failure(steady_clock::time_point now=steady_clock::now())</div><div class="ttdoc">记录一次失败请求</div></div>
+<div class="ttc" id="agroup___crypto_html_ggae5520291aee653959611f50addcc1fc0a444bcb3a3fcf8389296c49467f27e1d6"><div class="ttname"><a href="group___crypto.html#ggae5520291aee653959611f50addcc1fc0a444bcb3a3fcf8389296c49467f27e1d6">neforce::ocsp_verify_error::ok</a></div><div class="ttdeci">@ ok</div><div class="ttdoc">验证通过</div><div class="ttdef"><b>定义</b> <a href="ocsp_8hpp_source.html#l00071">ocsp.hpp:71</a></div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">在文件 <a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a> 第 <a class="el" href="reverse__proxy_8hpp_source.html#l00119">119</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="ab7c3840e5da7ea5d7a19c5453a4e7bd9" name="ab7c3840e5da7ea5d7a19c5453a4e7bd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7c3840e5da7ea5d7a19c5453a4e7bd9">&#9670;&#160;</a></span>allow_request()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::proxy_circuit_breaker::allow_request </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a></td>          <td class="paramname"><span class="paramname"><em>now</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">steady_clock::now</a>()</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断当前是否放行请求 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">now</td><td>当前时间 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>放行返回 true </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>半开状态下每次放行都会占用一个探测名额，调用方必须调用 record_success 或 record_failure 归还名额 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">neforce::steady_clock::now()</a>.</p>
+
+</div>
+</div>
+<a id="a3e9cb35704dbef9828cb7dc0c962ac61" name="a3e9cb35704dbef9828cb7dc0c962ac61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e9cb35704dbef9828cb7dc0c962ac61">&#9670;&#160;</a></span>consecutive_failures()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::http::proxy_circuit_breaker::consecutive_failures </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前连续失败计数 </p>
+<dl class="section return"><dt>返回</dt><dd>连续失败次数 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="reverse__proxy_8hpp_source.html#l00098">closed</a>.</p>
+
+</div>
+</div>
+<a id="af69835f2fe0381568f20fe7ea8f70e45" name="af69835f2fe0381568f20fe7ea8f70e45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af69835f2fe0381568f20fe7ea8f70e45">&#9670;&#160;</a></span>record_failure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::proxy_circuit_breaker::record_failure </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a></td>          <td class="paramname"><span class="paramname"><em>now</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">steady_clock::now</a>()</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>记录一次失败请求 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">now</td><td>当前时间 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>半开状态下探测失败会立即重新打开熔断器 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">neforce::steady_clock::now()</a>.</p>
+
+</div>
+</div>
+<a id="a24cfb37210ec1d3954eb5bfdf4d5b2c8" name="a24cfb37210ec1d3954eb5bfdf4d5b2c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24cfb37210ec1d3954eb5bfdf4d5b2c8">&#9670;&#160;</a></span>record_success()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::proxy_circuit_breaker::record_success </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a></td>          <td class="paramname"><span class="paramname"><em>now</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">steady_clock::now</a>()</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>记录一次成功请求 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">now</td><td>当前时间 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>成功后熔断器回到 closed 并清零失败计数 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">neforce::steady_clock::now()</a>.</p>
+
+</div>
+</div>
+<a id="ab6eee9a4a8946fbed06465e0fec0872c" name="ab6eee9a4a8946fbed06465e0fec0872c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6eee9a4a8946fbed06465e0fec0872c">&#9670;&#160;</a></span>release_probe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::proxy_circuit_breaker::release_probe </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a></td>          <td class="paramname"><span class="paramname"><em>now</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">steady_clock::now</a>()</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>归还半开状态下的探测名额且不改变熔断状态 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">now</td><td>当前时间 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">neforce::steady_clock::now()</a>.</p>
+
+</div>
+</div>
+<a id="a4fc3deaa758ead2e6e00af6c6801e189" name="a4fc3deaa758ead2e6e00af6c6801e189"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fc3deaa758ead2e6e00af6c6801e189">&#9670;&#160;</a></span>set_policy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::proxy_circuit_breaker::set_policy </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>failure_threshold</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>cooldown</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>probes</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>更新熔断策略 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">failure_threshold</td><td>连续失败阈值，0 表示禁用 </td></tr>
+    <tr><td class="paramname">cooldown</td><td>打开到半开的冷却时长 </td></tr>
+    <tr><td class="paramname">probes</td><td>半开探测并发上限，0 视为 1 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="reverse__proxy_8hpp_source.html#l00121">failure_threshold</a>.</p>
+
+</div>
+</div>
+<a id="aa84fed3e2a8d79611c0cf30dc8cddf66" name="aa84fed3e2a8d79611c0cf30dc8cddf66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa84fed3e2a8d79611c0cf30dc8cddf66">&#9670;&#160;</a></span>state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___h_t_t_p_filter.html#gae558c54d8dd59188f441e5795482f49b">circuit_state</a> neforce::http::proxy_circuit_breaker::state </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a></td>          <td class="paramname"><span class="paramname"><em>now</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">steady_clock::now</a>()</span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查询当前状态 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">now</td><td>当前时间 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>当前熔断状态 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">neforce::steady_clock::now()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1proxy__circuit__breaker.html">proxy_circuit_breaker</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

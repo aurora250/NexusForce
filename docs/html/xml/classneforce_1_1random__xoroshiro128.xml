@@ -1,0 +1,367 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1random__xoroshiro128" kind="class" language="C++" prot="public">
+    <compoundname>neforce::random_xoroshiro128</compoundname>
+    <basecompoundref refid="classneforce_1_1random__engine" prot="public" virt="non-virtual">neforce::random_engine&lt; random_xoroshiro128&lt; xoroshiro_scramble::PLUS_PLUS &gt; &gt;</basecompoundref>
+    <includes refid="xoroshiro_8hpp" local="no">xoroshiro.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type><ref refid="group___random_generators_1ga519b41427b519ac5a91f9b262a6bc631" kindref="member">xoroshiro_scramble</ref></type>
+        <declname>Scramble</declname>
+        <defname>Scramble</defname>
+        <defval><ref refid="group___random_generators_1gga519b41427b519ac5a91f9b262a6bc631a94dd72b8bd6edcf98323d5b12f301841" kindref="member">xoroshiro_scramble::PLUS_PLUS</ref></defval>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1random__xoroshiro128_1a37b5e4934d41e8e5b0e83a3b60613a75" prot="public" static="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>using neforce::random_xoroshiro128&lt; Scramble &gt;::result_type = uint64_t</definition>
+        <argsstring></argsstring>
+        <name>result_type</name>
+        <qualifiedname>neforce::random_xoroshiro128::result_type</qualifiedname>
+        <briefdescription>
+<para>结果类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="40" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1random__xoroshiro128_1a695de54f08b3d98e826adf468f941049" prot="public" static="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>using neforce::random_xoroshiro128&lt; Scramble &gt;::seed_type = uint64_t</definition>
+        <argsstring></argsstring>
+        <name>seed_type</name>
+        <qualifiedname>neforce::random_xoroshiro128::seed_type</qualifiedname>
+        <briefdescription>
+<para>种子类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="41" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1random__xoroshiro128_1acc2e5606f437757bcc9ee29c3d7b3639" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename</type>
+          </param>
+        </templateparamlist>
+        <type>class</type>
+        <definition>friend class random_engine</definition>
+        <argsstring></argsstring>
+        <name>random_engine</name>
+        <qualifiedname>neforce::random_xoroshiro128::random_engine</qualifiedname>
+        <param>
+          <type>random_engine</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="45" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1random__xoroshiro128_1a21d8368c9d34c55e65906da5beb3c0bf" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::random_xoroshiro128&lt; Scramble &gt;::is_plus</definition>
+        <argsstring></argsstring>
+        <name>is_plus</name>
+        <qualifiedname>neforce::random_xoroshiro128::is_plus</qualifiedname>
+        <briefdescription>
+<para>是否为 + 混淆 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="47" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1random__xoroshiro128_1aa29accb9104c924b6b973f859ab0375d" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::random_xoroshiro128&lt; Scramble &gt;::is_star_star</definition>
+        <argsstring></argsstring>
+        <name>is_star_star</name>
+        <qualifiedname>neforce::random_xoroshiro128::is_star_star</qualifiedname>
+        <briefdescription>
+<para>是否为 ** 混淆 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="48" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1random__xoroshiro128_1aaa786f91759e6d8663411603372a21b6" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1random__xoroshiro128_1a695de54f08b3d98e826adf468f941049" kindref="member">seed_type</ref></type>
+        <definition>seed_type neforce::random_xoroshiro128&lt; Scramble &gt;::state_[2]</definition>
+        <argsstring>[2]</argsstring>
+        <name>state_</name>
+        <qualifiedname>neforce::random_xoroshiro128::state_</qualifiedname>
+        <briefdescription>
+<para>状态字 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="50" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="50" bodyend="50"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1random__xoroshiro128_1a6a643ce4f81e5152b1395126e4c58235" prot="private" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>static uint64_t neforce::random_xoroshiro128&lt; Scramble &gt;::rotate_left</definition>
+        <argsstring>(const uint64_t value, const int shift) noexcept</argsstring>
+        <name>rotate_left</name>
+        <qualifiedname>neforce::random_xoroshiro128::rotate_left</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>shift</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="52" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="52" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__xoroshiro128_1a63a8d47b691d4c9ba17629b0af05e4ae" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static constexpr int neforce::random_xoroshiro128&lt; Scramble &gt;::rotate_a</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>rotate_a</name>
+        <qualifiedname>neforce::random_xoroshiro128::rotate_a</qualifiedname>
+        <briefdescription>
+<para>状态转移循环移位量 a </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="56" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__xoroshiro128_1a1e201344c5db7b5e54a6afe63c99af43" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static constexpr int neforce::random_xoroshiro128&lt; Scramble &gt;::rotate_b</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>rotate_b</name>
+        <qualifiedname>neforce::random_xoroshiro128::rotate_b</qualifiedname>
+        <briefdescription>
+<para>状态转移左移量 b </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="59" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="59" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__xoroshiro128_1a73659875ef68b3db01d6b80a98240cc4" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static constexpr int neforce::random_xoroshiro128&lt; Scramble &gt;::rotate_c</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>rotate_c</name>
+        <qualifiedname>neforce::random_xoroshiro128::rotate_c</qualifiedname>
+        <briefdescription>
+<para>状态转移循环移位量 c </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="60" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="60" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__xoroshiro128_1a30a17abfbfdf6546fb675c66536a12cd" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>static constexpr size_t neforce::random_xoroshiro128&lt; Scramble &gt;::word_bits</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>word_bits</name>
+        <qualifiedname>neforce::random_xoroshiro128::word_bits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="64" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="64" bodyend="64"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1random__xoroshiro128_1a70b1ae2598107712b86a21b577e3c5a4" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1random__xoroshiro128_1a37b5e4934d41e8e5b0e83a3b60613a75" kindref="member">result_type</ref></type>
+        <definition>result_type neforce::random_xoroshiro128&lt; Scramble &gt;::generate_word</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>generate_word</name>
+        <qualifiedname>neforce::random_xoroshiro128::generate_word</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="66" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="66" bodyend="76"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1random__xoroshiro128_1a130c0e5d71f319f8e31e06cf46149bd3" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::random_xoroshiro128&lt; Scramble &gt;::random_xoroshiro128</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>random_xoroshiro128</name>
+        <qualifiedname>neforce::random_xoroshiro128::random_xoroshiro128</qualifiedname>
+        <briefdescription>
+<para>默认构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="82" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="82" bodyend="82"/>
+        <references refid="group___random_generators_1gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">neforce::random_seed</references>
+        <references refid="classneforce_1_1random__xoroshiro128_1a960ccaee04bab6a56f95451ad496c765" compoundref="xoroshiro_8hpp" startline="94" endline="102">neforce::random_xoroshiro128&lt; Scramble &gt;::set_seed</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__xoroshiro128_1abe57e0ccbfe2a2126be0147a1670f23e" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::random_xoroshiro128&lt; Scramble &gt;::random_xoroshiro128</definition>
+        <argsstring>(seed_type seed) noexcept</argsstring>
+        <name>random_xoroshiro128</name>
+        <qualifiedname>neforce::random_xoroshiro128::random_xoroshiro128</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1random__xoroshiro128_1a695de54f08b3d98e826adf468f941049" kindref="member">seed_type</ref></type>
+          <declname>seed</declname>
+        </param>
+        <briefdescription>
+<para>带种子构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>初始种子值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="88" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="88" bodyend="88"/>
+        <references refid="classneforce_1_1random__xoroshiro128_1a960ccaee04bab6a56f95451ad496c765" compoundref="xoroshiro_8hpp" startline="94" endline="102">neforce::random_xoroshiro128&lt; Scramble &gt;::set_seed</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__xoroshiro128_1a960ccaee04bab6a56f95451ad496c765" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::random_xoroshiro128&lt; Scramble &gt;::set_seed</definition>
+        <argsstring>(seed_type seed) noexcept</argsstring>
+        <name>set_seed</name>
+        <qualifiedname>neforce::random_xoroshiro128::set_seed</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1random__xoroshiro128_1a695de54f08b3d98e826adf468f941049" kindref="member">seed_type</ref></type>
+          <declname>seed</declname>
+        </param>
+        <briefdescription>
+<para>设置随机数种子 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新种子值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="94" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="94" bodyend="102"/>
+        <references refid="group___random_generators_1ga003ff55050b4dd3ed330ff799c968043" compoundref="engine_8hpp" startline="63" endline="69">neforce::splitmix64</references>
+        <referencedby refid="classneforce_1_1random__xoroshiro128_1a130c0e5d71f319f8e31e06cf46149bd3" compoundref="xoroshiro_8hpp" startline="82" endline="82">neforce::random_xoroshiro128&lt; Scramble &gt;::random_xoroshiro128</referencedby>
+        <referencedby refid="classneforce_1_1random__xoroshiro128_1abe57e0ccbfe2a2126be0147a1670f23e" compoundref="xoroshiro_8hpp" startline="88" endline="88">neforce::random_xoroshiro128&lt; Scramble &gt;::random_xoroshiro128</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>128 位异或移位旋转随机数生成器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>使用 2 个 64 位状态字，周期为 2^128 - 1，状态转移仅由循环移位、异或与加法组成， 在保持高质量统计性质的同时具有很高的吞吐量。</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Scramble</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出混淆方式 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="warning"><para>该生成器不具备密码学安全性 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::random_engine&lt; random_xoroshiro128&lt; xoroshiro_scramble::PLUS_PLUS &gt; &gt;</label>
+        <link refid="classneforce_1_1random__engine"/>
+      </node>
+      <node id="1">
+        <label>neforce::random_xoroshiro128&lt; Scramble &gt;</label>
+        <link refid="classneforce_1_1random__xoroshiro128"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::random_engine&lt; random_xoroshiro128&lt; xoroshiro_scramble::PLUS_PLUS &gt; &gt;</label>
+        <link refid="classneforce_1_1random__engine"/>
+      </node>
+      <node id="1">
+        <label>neforce::random_xoroshiro128&lt; Scramble &gt;</label>
+        <link refid="classneforce_1_1random__xoroshiro128"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" line="38" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/xoroshiro.hpp" bodystart="38" bodyend="103"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1random__engine_1acda16235d5e0feb9be9d092329cc9dcc" prot="public" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>discard</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1a70b1ae2598107712b86a21b577e3c5a4" prot="private" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>generate_word</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1a21d8368c9d34c55e65906da5beb3c0bf" prot="private" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>is_plus</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1aa29accb9104c924b6b973f859ab0375d" prot="private" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>is_star_star</name></member>
+      <member refid="classneforce_1_1random__engine_1a9f466a830a07fdcef93da8a795a765fa" prot="public" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>max</name></member>
+      <member refid="classneforce_1_1random__engine_1aa56b5be446f85ddc5767168d6d2e7e7a" prot="public" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>min</name></member>
+      <member refid="classneforce_1_1random__engine_1a4862ef33e2e41fa6953b97bd487b9377" prot="public" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>next_float</name></member>
+      <member refid="classneforce_1_1random__engine_1ac579c504b1e609d3533bc955b1f85d9f" prot="public" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>next_int</name></member>
+      <member refid="classneforce_1_1random__engine_1afae9bd4c55f0bd0eadb358c740216d49" prot="public" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>next_uint64</name></member>
+      <member refid="classneforce_1_1random__engine_1ad0970a0490a33eb958e5169476a19a32" prot="public" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>operator()</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1a130c0e5d71f319f8e31e06cf46149bd3" prot="public" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>random_xoroshiro128</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1abe57e0ccbfe2a2126be0147a1670f23e" prot="public" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>random_xoroshiro128</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1a37b5e4934d41e8e5b0e83a3b60613a75" prot="public" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>result_type</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1a63a8d47b691d4c9ba17629b0af05e4ae" prot="private" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>rotate_a</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1a1e201344c5db7b5e54a6afe63c99af43" prot="private" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>rotate_b</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1a73659875ef68b3db01d6b80a98240cc4" prot="private" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>rotate_c</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1a6a643ce4f81e5152b1395126e4c58235" prot="private" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>rotate_left</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1a695de54f08b3d98e826adf468f941049" prot="public" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>seed_type</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1a960ccaee04bab6a56f95451ad496c765" prot="public" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>set_seed</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1aaa786f91759e6d8663411603372a21b6" prot="private" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>state_</name></member>
+      <member refid="classneforce_1_1random__xoroshiro128_1a30a17abfbfdf6546fb675c66536a12cd" prot="private" virt="non-virtual"><scope>neforce::random_xoroshiro128</scope><name>word_bits</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['futex_0',['FUTEX',['../group___futex.html',1,'']]]
+  ['dns_0',['DNS',['../group___d_n_s.html',1,'']]]
 ];

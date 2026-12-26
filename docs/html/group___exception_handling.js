@@ -13,6 +13,14 @@ var group___exception_handling =
       [ "rethrow", "classneforce_1_1typed__exception__wrapper.html#a368dc7ab80d721cdd531c6823d25e943", null ],
       [ "type", "classneforce_1_1typed__exception__wrapper.html#adb712621d9629b548e736acec5c0d3fb", null ]
     ] ],
+    [ "neforce::owned_exception_wrapper", "classneforce_1_1owned__exception__wrapper.html", [
+      [ "owned_exception_wrapper", "classneforce_1_1owned__exception__wrapper.html#a19f0134c60b33c5a0b6022cf380c5293", null ],
+      [ "clone", "classneforce_1_1owned__exception__wrapper.html#a7533bbc908b9350a6d483b9b4534c664", null ],
+      [ "owned_exception", "classneforce_1_1owned__exception__wrapper.html#aee9e9b3d68ec7e67d91dec48a96a9663", null ],
+      [ "rethrow", "classneforce_1_1owned__exception__wrapper.html#a638fb3d95a780707e570bb88a9a4f7ef", null ],
+      [ "type", "classneforce_1_1owned__exception__wrapper.html#a4ce1f70d071c5f308192be18cf3496bf", null ],
+      [ "exception_", "classneforce_1_1owned__exception__wrapper.html#adf9fadcea8dd7cfdbee3174f605cfb95", null ]
+    ] ],
     [ "neforce::exception_ptr", "classneforce_1_1exception__ptr.html", [
       [ "ecb", "structneforce_1_1exception__ptr_1_1ecb.html", [
         [ "ecb", "structneforce_1_1exception__ptr_1_1ecb.html#a0ffca233d96c7525dae1a13d920554bf", null ],
@@ -37,14 +45,22 @@ var group___exception_handling =
       [ "current_exception", "classneforce_1_1exception__ptr.html#a71f0549a1cdf5c7742d5172b7bda6a14", null ],
       [ "make_exception_ptr", "classneforce_1_1exception__ptr.html#ac43ce5d8fc82090c24f3088e37cc2d89", null ],
       [ "make_exception_ptr", "classneforce_1_1exception__ptr.html#ac43ce5d8fc82090c24f3088e37cc2d89", null ],
+      [ "make_traced_exception_ptr", "classneforce_1_1exception__ptr.html#a634e431a7d49f7b2f1076d3a9c8b4e50", null ],
+      [ "make_traced_exception_ptr", "classneforce_1_1exception__ptr.html#a68ed419455661938c165d24790a08d4d", null ],
       [ "operator!=", "classneforce_1_1exception__ptr.html#ae83e5337244cc12f57b1dd611a3d13e1", null ],
       [ "operator==", "classneforce_1_1exception__ptr.html#adf0357fce8f51722c2f546487405cea7", null ],
       [ "rethrow_exception", "classneforce_1_1exception__ptr.html#a1243c44815ccfbf3c4dce89124d38405", null ]
+    ] ],
+    [ "neforce::traced_exception_wrapper", "classneforce_1_1traced__exception__wrapper.html", [
+      [ "traced_exception_wrapper", "classneforce_1_1traced__exception__wrapper.html#a48b77961b4827a5a2e0ead9ad437b5a2", null ],
+      [ "clone", "classneforce_1_1traced__exception__wrapper.html#a47a8b3f0fe77ab691756a1216f3130ee", null ],
+      [ "trace", "classneforce_1_1traced__exception__wrapper.html#a6cb172a11f5b6d59f2b226e06f5e3fc4", null ]
     ] ],
     [ "NEFORCE_ERROR_BUILD_DERIVED_CLASS", "group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae", null ],
     [ "NEFORCE_ERROR_BUILD_FINAL_CLASS", "group___exception_handling.html#ga438313508830676344f6ccbfad172758", null ],
     [ "neforce::current_exception", "group___exception_handling.html#gaf0efe4ba1751e45e66d3311a3fd348c2", null ],
     [ "neforce::make_exception_ptr", "group___exception_handling.html#ga7044ffcc3b8e51921c44ebc9a78bfbad", null ],
+    [ "neforce::report_with_stack", "group___exception_handling.html#ga421eb961ffc96eac4b7eafb22e4c9073", null ],
     [ "neforce::rethrow_exception", "group___exception_handling.html#ga09d5c2dc1625675845c99869cc8a916c", null ],
     [ "neforce::throw_with_stack", "group___exception_handling.html#gaac49cfce086124c4f4833fd5ecf06da9", null ],
     [ "neforce::uncaught_exceptions", "group___exception_handling.html#ga5cc7001b98ddceb9b2dfa92adb683d21", null ]

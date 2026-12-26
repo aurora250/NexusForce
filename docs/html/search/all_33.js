@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['作用域守卫_0',['作用域守卫',['../group___scope_guard.html',1,'']]]
+  ['伪终端会话_0',['伪终端会话',['../group___pty.html',1,'']]]
 ];

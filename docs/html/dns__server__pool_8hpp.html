@@ -1,0 +1,179 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: dns_server_pool.hpp 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dns__server__pool_8hpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">dns_server_pool.hpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>DNS 上游服务器池与健康管理  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="mt_8hpp_source.html">NeForce/core/numeric/random/mt.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="mutex_8hpp_source.html">NeForce/core/sync/mutex.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="clocks_8hpp_source.html">NeForce/core/time/clocks.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dns__message_8hpp_source.html">NeForce/network/dns/dns_message.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ports_8hpp_source.html">NeForce/network/util/ports.hpp</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+dns_server_pool.hpp 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="dns__server__pool_8hpp__incl.svg" width="3510" height="1942"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="dns__server__pool_8hpp_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fserver" id="r_neforce_3A_3Adns_5Fserver"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__server.html">neforce::dns_server</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 上游服务器及其健康状态  <a href="structneforce_1_1dns__server.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fserver_5Fpool" id="r_neforce_3A_3Adns_5Fserver_5Fpool"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dns__server__pool.html">neforce::dns_server_pool</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS 上游服务器池  <a href="classneforce_1_1dns__server__pool.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adns_5Fserver_5Fpool_3A_3Aconfig" id="r_neforce_3A_3Adns_5Fserver_5Fpool_3A_3Aconfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__server__pool_1_1config.html">neforce::dns_server_pool::config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">服务器池配置  <a href="structneforce_1_1dns__server__pool_1_1config.html#details">更多...</a><br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>DNS 上游服务器池与健康管理 </p>
+<p>维护一组 DNS 上游服务器，跟踪连续失败、成功次数、RTT 指数移动平均与隔离截止时间，并按健康度产生候选列表。 连续失败的服务器会被临时隔离，隔离期满后重新参与选择。</p>
+<p>主要功能：</p><ul>
+<li>上游增删与快照</li>
+<li>连续失败隔离与自动恢复</li>
+<li>概率性隔离探测</li>
+<li>基于 RTT EMA 的动态超时</li>
+<li>可选的轮转候选顺序</li>
+<li>线程安全</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="dns_server_pool_standards"></a>
+对齐的国际标准</h1>
+<ul>
+<li>**IETF RFC 1035 §4.2**：DNS 传输与超时重试 <a href="https://www.rfc-editor.org/rfc/rfc1035.html">https://www.rfc-editor.org/rfc/rfc1035.html</a></li>
+<li>**IETF RFC 7766**：DNS over TCP 实现要求 <a href="https://www.rfc-editor.org/rfc/rfc7766.html">https://www.rfc-editor.org/rfc/rfc7766.html</a></li>
+<li>**IETF RFC 8767**：服务陈旧数据期间的可用性考虑 <a href="https://www.rfc-editor.org/rfc/rfc8767.html">https://www.rfc-editor.org/rfc/rfc8767.html</a> </li>
+</ul>
+
+<p class="definition">在文件 <a class="el" href="dns__server__pool_8hpp_source.html">dns_server_pool.hpp</a> 中定义.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>dns</b></li><li class="navelem"><a href="dns__server__pool_8hpp.html">dns_server_pool.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

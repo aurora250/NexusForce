@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: dynamic_library_exception结构体 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,31 +26,56 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
-   <div id="projectbrief">A Modern C++ Library with extended functionality, web components, and utility libraries</div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
  </tr>
  </tbody>
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structdynamic__library__exception.html','','structdynamic__library__exception-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structdynamic__library__exception.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,7 +110,7 @@ $(function(){initNavTree('structdynamic__library__exception.html','','structdyna
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">dynamic_library_exception结构体 参考<span class="mlabels"><span class="mlabel final">final</span></span><div class="ingroups"><a class="el" href="group___exception_handling.html">异常处理</a> &raquo; <a class="el" href="group___exceptions.html">异常类集</a></div></div></div>
+  <div class="headertitle"><div class="title">dynamic_library_exception结构体 参考<div class="ingroups"><a class="el" href="group___exception_handling.html">异常处理</a> &raquo; <a class="el" href="group___exceptions.html">异常类集</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -97,81 +118,9 @@ $(function(){initNavTree('structdynamic__library__exception.html','','structdyna
  <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="dynamic__library_8hpp_source.html">dynamic_library.hpp</a>&gt;</code></p>
-<div class="dynheader">
-类 dynamic_library_exception 继承关系图:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structdynamic__library__exception__inherit__graph.svg" width="187" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-<center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
-Public 成员函数</h2></td></tr>
-<tr class="memitem:ac70669cad727ee43835b7d1d673a796e" id="r_ac70669cad727ee43835b7d1d673a796e"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#ac70669cad727ee43835b7d1d673a796e">type</a> () const noexcept override</td></tr>
-<tr class="memdesc:ac70669cad727ee43835b7d1d673a796e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取异常类型  <br /></td></tr>
-<tr class="inherit_header pub_methods_structsystem__exception"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structsystem__exception')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structsystem__exception.html">system_exception</a></td></tr>
-<tr class="memitem:a046b81a819459477aef3e3e542127983 inherit pub_methods_structsystem__exception" id="r_a046b81a819459477aef3e3e542127983"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="structsystem__exception.html#a046b81a819459477aef3e3e542127983">type</a> () const noexcept override</td></tr>
-<tr class="memdesc:a046b81a819459477aef3e3e542127983 inherit pub_methods_structsystem__exception"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取异常类型  <br /></td></tr>
-<tr class="inherit_header pub_methods_structexception"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structexception')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structexception.html">exception</a></td></tr>
-<tr class="memitem:ab5edb0e5cd38ed6c450413eb52d95fed inherit pub_methods_structexception" id="r_ab5edb0e5cd38ed6c450413eb52d95fed"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="structexception.html#ab5edb0e5cd38ed6c450413eb52d95fed">exception</a> (const char *info=&quot;&quot;)</td></tr>
-<tr class="memdesc:ab5edb0e5cd38ed6c450413eb52d95fed inherit pub_methods_structexception"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
-<tr class="memitem:ad53654133be61ac0d671b96eea49a2c3 inherit pub_methods_structexception" id="r_ad53654133be61ac0d671b96eea49a2c3"><td class="memItemLeft">
-&#160;</td><td class="memItemRight"><b>exception</b> (const <a class="el" href="structexception.html">exception</a> &amp;other) noexcept</td></tr>
-<tr class="memdesc:ad53654133be61ac0d671b96eea49a2c3 inherit pub_methods_structexception"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制构造函数 <br /></td></tr>
-<tr class="memitem:a1a1667b7354203e2aa5a89d211ca3a6b inherit pub_methods_structexception" id="r_a1a1667b7354203e2aa5a89d211ca3a6b"><td class="memItemLeft">
-<a class="el" href="structexception.html">exception</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const <a class="el" href="structexception.html">exception</a> &amp;other) noexcept</td></tr>
-<tr class="memdesc:a1a1667b7354203e2aa5a89d211ca3a6b inherit pub_methods_structexception"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制赋值运算符 <br /></td></tr>
-<tr class="memitem:af7e2ec88aedbf1ac46326caa556ce434 inherit pub_methods_structexception" id="r_af7e2ec88aedbf1ac46326caa556ce434"><td class="memItemLeft">
-&#160;</td><td class="memItemRight"><b>exception</b> (<a class="el" href="structexception.html">exception</a> &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:af7e2ec88aedbf1ac46326caa556ce434 inherit pub_methods_structexception"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数 <br /></td></tr>
-<tr class="memitem:a709d705f97cbad7d531dfb5023107536 inherit pub_methods_structexception" id="r_a709d705f97cbad7d531dfb5023107536"><td class="memItemLeft">
-<a class="el" href="structexception.html">exception</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (<a class="el" href="structexception.html">exception</a> &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:a709d705f97cbad7d531dfb5023107536 inherit pub_methods_structexception"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符 <br /></td></tr>
-<tr class="memitem:abae6850b5707d91a23d8b8f78b99e7c7 inherit pub_methods_structexception" id="r_abae6850b5707d91a23d8b8f78b99e7c7"><td class="memTemplParams" colspan="2">template&lt;typename Error, <a class="el" href="group___type_traits_utilities.html#gafd80b775b0bd95747206fc628ad065f0">enable_if_t</a>&lt; <a class="el" href="group___base_type_qualifier_check.html#ga096bf5b121d9f427c8027f2949e8198e">is_base_of_v</a>&lt; <a class="el" href="structexception.html">exception</a>, Error &gt;, int &gt; = 0&gt; </td></tr>
-<tr class="memitem:abae6850b5707d91a23d8b8f78b99e7c7 inherit pub_methods_structexception template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="structexception.html#abae6850b5707d91a23d8b8f78b99e7c7">exception</a> (const Error &amp;error)</td></tr>
-<tr class="memdesc:abae6850b5707d91a23d8b8f78b99e7c7 inherit pub_methods_structexception"><td class="mdescLeft">&#160;</td><td class="mdescRight">模板构造函数  <br /></td></tr>
-<tr class="memitem:a80249b2b108c9b913dc7144839092a2b inherit pub_methods_structexception" id="r_a80249b2b108c9b913dc7144839092a2b"><td class="memItemLeft">
-virtual&#160;</td><td class="memItemRight"><b>~exception</b> ()=default</td></tr>
-<tr class="memdesc:a80249b2b108c9b913dc7144839092a2b inherit pub_methods_structexception"><td class="mdescLeft">&#160;</td><td class="mdescRight">虚析构函数 <br /></td></tr>
-<tr class="memitem:ae5dc04391190559c19adcf269cab48e2 inherit pub_methods_structexception" id="r_ae5dc04391190559c19adcf269cab48e2"><td class="memItemLeft">virtual const char *&#160;</td><td class="memItemRight"><a class="el" href="structexception.html#ae5dc04391190559c19adcf269cab48e2">what</a> () const noexcept</td></tr>
-<tr class="memdesc:ae5dc04391190559c19adcf269cab48e2 inherit pub_methods_structexception"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取错误信息  <br /></td></tr>
-</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>动态库操作异常 </p>
-
-<p class="definition">在文件 <a class="el" href="dynamic__library_8hpp_source.html">dynamic_library.hpp</a> 第 <a class="el" href="dynamic__library_8hpp_source.html#l00024">24</a> 行定义.</p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="ac70669cad727ee43835b7d1d673a796e" name="ac70669cad727ee43835b7d1d673a796e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac70669cad727ee43835b7d1d673a796e">&#9670;&#160;</a></span>type()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">const char * dynamic_library_exception::type </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>获取异常类型 </p>
-<dl class="section return"><dt>返回</dt><dd>异常类型字符串 </dd></dl>
-
-<p>重载 <a class="el" href="structexception.html#a2f7dcc6349b3ef905ebb76859aa8abe6">exception</a> .</p>
-
-<p class="definition">在文件 <a class="el" href="dynamic__library_8hpp_source.html">dynamic_library.hpp</a> 第 <a class="el" href="dynamic__library_8hpp_source.html#l00034">34</a> 行定义.</p>
-
-</div>
-</div>
-<hr/>该结构体的文档由以下文件生成:<ul>
+</div><hr/>该结构体的文档由以下文件生成:<ul>
 <li><a class="el" href="dynamic__library_8hpp_source.html">dynamic_library.hpp</a></li>
 </ul>
 </div><!-- contents -->
@@ -188,7 +137,7 @@ virtual&#160;</td><td class="memItemRight"><b>~exception</b> ()=default</td></tr
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="structdynamic__library__exception.html">dynamic_library_exception</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

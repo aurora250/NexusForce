@@ -1,159 +1,93 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1icmp__socket" kind="class" language="C++" prot="public" final="yes">
     <compoundname>neforce::icmp_socket</compoundname>
-    <basecompoundref refid="classneforce_1_1socket__base" prot="public" virt="non-virtual">neforce::socket_base</basecompoundref>
+    <basecompoundref refid="classneforce_1_1ip__socket" prot="public" virt="non-virtual">neforce::ip_socket</basecompoundref>
     <includes refid="icmp__socket_8hpp" local="no">icmp_socket.hpp</includes>
-    <innerclass refid="structneforce_1_1icmp__socket_1_1ping__result" prot="public">neforce::icmp_socket::ping_result</innerclass>
-    <innerclass refid="structneforce_1_1icmp__socket_1_1traceroute__hop" prot="public">neforce::icmp_socket::traceroute_hop</innerclass>
-    <sectiondef kind="public-type">
-      <memberdef kind="enum" id="classneforce_1_1icmp__socket_1aa7e1c9ee2bb8fe59e3f19c3ca968526b" prot="public" static="no" strong="no">
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1icmp__socket_1a9450be7c51c77184799f20c05888521f" prot="private" static="no" mutable="no">
         <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
-        <name>icmp_type</name>
-        <qualifiedname>neforce::icmp_socket::icmp_type</qualifiedname>
-        <enumvalue id="classneforce_1_1icmp__socket_1aa7e1c9ee2bb8fe59e3f19c3ca968526ba9b0665cd3059876e4ada1f13c9943069" prot="public">
-          <name>ICMP_ECHO_REPLY</name>
-          <initializer>= 0</initializer>
-          <briefdescription>
-<para>Echo Reply（Ping响应） </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="classneforce_1_1icmp__socket_1aa7e1c9ee2bb8fe59e3f19c3ca968526ba9ba13c17ded5f46816d67f68c9d355b0" prot="public">
-          <name>ICMP_ECHO_REQUEST</name>
-          <initializer>= 8</initializer>
-          <briefdescription>
-<para>Echo Request（Ping请求） </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="classneforce_1_1icmp__socket_1aa7e1c9ee2bb8fe59e3f19c3ca968526baca638ddbcb21f5b46a72b07941e6bdb0" prot="public">
-          <name>ICMP_TIME_EXCEEDED</name>
-          <initializer>= 11</initializer>
-          <briefdescription>
-<para>Time Exceeded（TTL超时） </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
+        <definition>uint8_t neforce::icmp_socket::default_ttl_</definition>
+        <argsstring></argsstring>
+        <name>default_ttl_</name>
+        <qualifiedname>neforce::icmp_socket::default_ttl_</qualifiedname>
         <briefdescription>
-<para>ICMP消息类型常量 </para>
+<para>默认发送 TTL </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp_socket.hpp" line="209" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp_socket.hpp" bodystart="209" bodyend="213"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="226" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" bodystart="226" bodyend="226"/>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-func">
-      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a0ecdafa60872f2d95ca930e00fb4d5aa" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool neforce::icmp_socket::receive_reply</definition>
-        <argsstring>(milliseconds timeout, uint16_t expected_id, uint16_t expected_seq, ip_address &amp;sender, icmp_header &amp;out_header, vector&lt; char &gt; &amp;out_data, uint8_t &amp;recv_ttl)</argsstring>
-        <name>receive_reply</name>
-        <qualifiedname>neforce::icmp_socket::receive_reply</qualifiedname>
-        <param>
-          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
-          <declname>timeout</declname>
-        </param>
-        <param>
-          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
-          <declname>expected_id</declname>
-        </param>
-        <param>
-          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
-          <declname>expected_seq</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &amp;</type>
-          <declname>sender</declname>
-        </param>
-        <param>
-          <type><ref refid="structneforce_1_1icmp__header" kindref="compound">icmp_header</ref> &amp;</type>
-          <declname>out_header</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; char &gt; &amp;</type>
-          <declname>out_data</declname>
-        </param>
-        <param>
-          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref> &amp;</type>
-          <declname>recv_ttl</declname>
-        </param>
+      <memberdef kind="variable" id="classneforce_1_1icmp__socket_1a69cea1525155633d173ef1db7190a9b1" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::icmp_socket::default_tos_</definition>
+        <argsstring></argsstring>
+        <name>default_tos_</name>
+        <qualifiedname>neforce::icmp_socket::default_tos_</qualifiedname>
         <briefdescription>
+<para>默认发送 TOS </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp_socket.hpp" line="238" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="227" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" bodystart="227" bodyend="227"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1icmp__socket_1ae2741b65424f52f026475e8a5cb1970b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void neforce::icmp_socket::send_echo_request</definition>
-        <argsstring>(const ip_address &amp;dest, uint16_t id, uint16_t seq, int ttl, const void *data, size_t data_len)</argsstring>
-        <name>send_echo_request</name>
-        <qualifiedname>neforce::icmp_socket::send_echo_request</qualifiedname>
-        <param>
-          <type>const <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &amp;</type>
-          <declname>dest</declname>
-        </param>
-        <param>
-          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
-          <declname>id</declname>
-        </param>
-        <param>
-          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
-          <declname>seq</declname>
-        </param>
-        <param>
-          <type>int</type>
-          <declname>ttl</declname>
-        </param>
-        <param>
-          <type>const void *</type>
-          <declname>data</declname>
-        </param>
-        <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-          <declname>data_len</declname>
-        </param>
+      <memberdef kind="variable" id="classneforce_1_1icmp__socket_1a14088dad810c291f4073170c1f480d90" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &gt;</type>
+        <definition>optional&lt;ip_address&gt; neforce::icmp_socket::source_</definition>
+        <argsstring></argsstring>
+        <name>source_</name>
+        <qualifiedname>neforce::icmp_socket::source_</qualifiedname>
         <briefdescription>
+<para>绑定的源地址 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp_socket.hpp" line="241" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="228" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" bodystart="228" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a3570c151adec6c416fa41eacd799926c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a20aabc73f77478be28de3876a34761de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::icmp_socket::icmp_socket</definition>
-        <argsstring>()=default</argsstring>
+        <argsstring>()</argsstring>
         <name>icmp_socket</name>
         <qualifiedname>neforce::icmp_socket::icmp_socket</qualifiedname>
         <briefdescription>
-<para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp_socket.hpp" line="248" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="29" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a49870cae561262283efde7e18c05ca66" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1aec156e12e5920c93b6668e390751df07" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::icmp_socket::~icmp_socket</definition>
+        <argsstring>() override</argsstring>
+        <name>~icmp_socket</name>
+        <qualifiedname>neforce::icmp_socket::~icmp_socket</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="30" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a35b3a4c57f2c09693f5a651a8d4ad56d" prot="public" static="no" const="no" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::icmp_socket::icmp_socket</definition>
-        <argsstring>(native_handle_type fd) noexcept</argsstring>
+        <argsstring>(native_socket_type fd) noexcept</argsstring>
         <name>icmp_socket</name>
         <qualifiedname>neforce::icmp_socket::icmp_socket</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1socket__base_1a4c5f2953bd5b46ee48a334d5c247bc0d" kindref="member">native_handle_type</ref></type>
+          <type><ref refid="group___core_types_1ga0bba73620340c4784419a6cad108552b" kindref="member">native_socket_type</ref></type>
           <declname>fd</declname>
         </param>
         <briefdescription>
@@ -165,7 +99,7 @@
 <parametername>fd</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>原生socket句柄 </para>
+<para>原生 Socket 句柄 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -173,7 +107,75 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp_socket.hpp" line="254" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp_socket.hpp" bodystart="254" bodyend="255"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="36" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a3f1b023162290b60a965d639834407b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::icmp_socket::icmp_socket</definition>
+        <argsstring>(const icmp_socket &amp;)=delete</argsstring>
+        <name>icmp_socket</name>
+        <qualifiedname>neforce::icmp_socket::icmp_socket</qualifiedname>
+        <param>
+          <type>const icmp_socket &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="38" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a63460f78b44b7f51b60210e959064bc4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>icmp_socket &amp;</type>
+        <definition>icmp_socket &amp; neforce::icmp_socket::operator=</definition>
+        <argsstring>(const icmp_socket &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::icmp_socket::operator=</qualifiedname>
+        <param>
+          <type>const icmp_socket &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="39" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a88896976b423212df8859dca11146d16" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::icmp_socket::icmp_socket</definition>
+        <argsstring>(icmp_socket &amp;&amp;) noexcept</argsstring>
+        <name>icmp_socket</name>
+        <qualifiedname>neforce::icmp_socket::icmp_socket</qualifiedname>
+        <param>
+          <type>icmp_socket &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="40" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1ada32bdd366571c0edd47183e5c7babc5" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>icmp_socket &amp;</type>
+        <definition>icmp_socket &amp; neforce::icmp_socket::operator=</definition>
+        <argsstring>(icmp_socket &amp;&amp;) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::icmp_socket::operator=</qualifiedname>
+        <param>
+          <type>icmp_socket &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="41" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1icmp__socket_1a50fc7b97c473a0fbeab35fb917f20727" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -182,7 +184,7 @@
         <name>open</name>
         <qualifiedname>neforce::icmp_socket::open</qualifiedname>
         <briefdescription>
-<para>打开ICMP socket </para>
+<para>打开 IPv4 原始 ICMP Socket </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="exception"><parameteritem>
@@ -190,18 +192,490 @@
 <parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>创建失败时抛出</para>
+<para>创建失败时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-创建原始ICMP套接字，需要适当权限。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp_socket.hpp" line="263" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="47" column="10"/>
+        <references refid="classneforce_1_1icmp__socket_1a50fc7b97c473a0fbeab35fb917f20727">open</references>
+        <referencedby refid="classneforce_1_1icmp__socket_1a50fc7b97c473a0fbeab35fb917f20727">open</referencedby>
+        <referencedby refid="classneforce_1_1icmp__socket_1acc40317eb22951f7ff5958c46d62a944">open</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1icmp__socket_1ab55084298084be71ee8028d8136a32d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structneforce_1_1icmp__socket_1_1ping__result" kindref="compound">ping_result</ref></type>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1acc40317eb22951f7ff5958c46d62a944" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::icmp_socket::open</definition>
+        <argsstring>(ip_family family)</argsstring>
+        <name>open</name>
+        <qualifiedname>neforce::icmp_socket::open</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1ip__address_1a5632d25a52dfda97486b1aa3b6cc69a8" kindref="member">ip_family</ref></type>
+          <declname>family</declname>
+        </param>
+        <briefdescription>
+<para>打开指定地址族的 ICMP Socket </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>family</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>地址族；当前只支持 inet4 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>地址族不支持时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>创建失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="55" column="10"/>
+        <references refid="classneforce_1_1icmp__socket_1a50fc7b97c473a0fbeab35fb917f20727">open</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1adfe0e160795abe5819ca81e260648709" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::icmp_socket::set_default_ttl</definition>
+        <argsstring>(uint8_t ttl)</argsstring>
+        <name>set_default_ttl</name>
+        <qualifiedname>neforce::icmp_socket::set_default_ttl</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>ttl</declname>
+        </param>
+        <briefdescription>
+<para>设置默认发送 TTL </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ttl</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>1..255 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>越界时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="62" column="10"/>
+        <references refid="classneforce_1_1icmp__socket_1adfe0e160795abe5819ca81e260648709">set_default_ttl</references>
+        <referencedby refid="classneforce_1_1icmp__socket_1adfe0e160795abe5819ca81e260648709">set_default_ttl</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a186619e3e03a026866fe6f496941bc61" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::icmp_socket::set_default_tos</definition>
+        <argsstring>(uint8_t tos) noexcept</argsstring>
+        <name>set_default_tos</name>
+        <qualifiedname>neforce::icmp_socket::set_default_tos</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>tos</declname>
+        </param>
+        <briefdescription>
+<para>设置默认发送 TOS </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tos</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>TOS 字节 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="68" column="10"/>
+        <references refid="classneforce_1_1icmp__socket_1a186619e3e03a026866fe6f496941bc61">set_default_tos</references>
+        <referencedby refid="classneforce_1_1icmp__socket_1a186619e3e03a026866fe6f496941bc61">set_default_tos</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a644fbd04ccf9af280a9813d8a340e39a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::icmp_socket::default_ttl</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>default_ttl</name>
+        <qualifiedname>neforce::icmp_socket::default_ttl</qualifiedname>
+        <briefdescription>
+<para>获取默认发送 TTL </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>TTL </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="74" column="14"/>
+        <references refid="classneforce_1_1icmp__socket_1a644fbd04ccf9af280a9813d8a340e39a">default_ttl</references>
+        <referencedby refid="classneforce_1_1icmp__socket_1a644fbd04ccf9af280a9813d8a340e39a">default_ttl</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1aeb9d7ea458b6c08f3eac5461652658cb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::icmp_socket::default_tos</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>default_tos</name>
+        <qualifiedname>neforce::icmp_socket::default_tos</qualifiedname>
+        <briefdescription>
+<para>获取默认发送 TOS </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>TOS </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="80" column="14"/>
+        <references refid="classneforce_1_1icmp__socket_1aeb9d7ea458b6c08f3eac5461652658cb">default_tos</references>
+        <referencedby refid="classneforce_1_1icmp__socket_1aeb9d7ea458b6c08f3eac5461652658cb">default_tos</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a88dae6878ad2e8dd2dc5389daf05b1eb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::icmp_socket::bind_source</definition>
+        <argsstring>(const ip_address &amp;source)</argsstring>
+        <name>bind_source</name>
+        <qualifiedname>neforce::icmp_socket::bind_source</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &amp;</type>
+          <declname>source</declname>
+        </param>
+        <briefdescription>
+<para>绑定源地址 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>source</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源 IPv4 地址 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>地址无效或不是 IPv4 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>绑定失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="88" column="10"/>
+        <references refid="classneforce_1_1icmp__socket_1a88dae6878ad2e8dd2dc5389daf05b1eb">bind_source</references>
+        <referencedby refid="classneforce_1_1icmp__socket_1a88dae6878ad2e8dd2dc5389daf05b1eb">bind_source</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a27706a1a2d4cc22cab59e0c4e6c1f972" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::icmp_socket::clear_source</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>clear_source</name>
+        <qualifiedname>neforce::icmp_socket::clear_source</qualifiedname>
+        <briefdescription>
+<para>清除源地址绑定 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="93" column="10"/>
+        <references refid="classneforce_1_1icmp__socket_1a27706a1a2d4cc22cab59e0c4e6c1f972">clear_source</references>
+        <referencedby refid="classneforce_1_1icmp__socket_1a27706a1a2d4cc22cab59e0c4e6c1f972">clear_source</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1abae293b0309b7fde446948b36934f013" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::icmp_socket::send</definition>
+        <argsstring>(const icmp_message &amp;message, const ip_address &amp;destination, uint8_t ttl, uint8_t tos)</argsstring>
+        <name>send</name>
+        <qualifiedname>neforce::icmp_socket::send</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1icmp__message" kindref="compound">icmp_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &amp;</type>
+          <declname>destination</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>ttl</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>tos</declname>
+        </param>
+        <briefdescription>
+<para>发送一条 ICMP 报文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>合法 ICMP 报文 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>destination</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标 IPv4 地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ttl</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送 TTL </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>tos</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送 TOS </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参数非法或 socket 未打开时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送失败或发送长度不完整时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="104" column="10"/>
+        <references refid="classneforce_1_1icmp__socket_1abae293b0309b7fde446948b36934f013">send</references>
+        <referencedby refid="classneforce_1_1icmp__socket_1a1e4cd0b135ad71aae60857907979f7e9">send</referencedby>
+        <referencedby refid="classneforce_1_1icmp__socket_1abae293b0309b7fde446948b36934f013">send</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a1e4cd0b135ad71aae60857907979f7e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::icmp_socket::send</definition>
+        <argsstring>(const icmp_message &amp;message, const ip_address &amp;destination)</argsstring>
+        <name>send</name>
+        <qualifiedname>neforce::icmp_socket::send</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1icmp__message" kindref="compound">icmp_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &amp;</type>
+          <declname>destination</declname>
+        </param>
+        <briefdescription>
+<para>使用默认 TTL/TOS 发送 ICMP 报文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>ICMP 报文 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>destination</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标 IPv4 地址 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参数非法或 socket 未打开时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送失败或发送长度不完整时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="113" column="10"/>
+        <references refid="classneforce_1_1icmp__socket_1abae293b0309b7fde446948b36934f013">send</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1ae2d110f51d3aeed9550718d60ac31871" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1icmp__packet" kindref="compound">icmp_packet</ref> &gt;</type>
+        <definition>optional&lt; icmp_packet &gt; neforce::icmp_socket::receive</definition>
+        <argsstring>(const ip_address &amp;target, uint16_t identifier, uint16_t sequence, milliseconds timeout, bool allow_errors=true)</argsstring>
+        <name>receive</name>
+        <qualifiedname>neforce::icmp_socket::receive</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &amp;</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>identifier</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>sequence</declname>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>timeout</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>allow_errors</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>接收并匹配一条 ICMP 响应 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>target</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>identifier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望 ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sequence</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望 Sequence </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>超时 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allow_errors</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否接受 Time Exceeded/Destination Unreachable/Parameter Problem </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>匹配的 IPv4+ICMP 包，超时返回空 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>socket 未打开或参数非法时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>接收失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>Windows raw socket 可能不交付 Time Exceeded </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="127" column="15"/>
+        <references refid="classneforce_1_1icmp__socket_1ae2d110f51d3aeed9550718d60ac31871">receive</references>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
+        <referencedby refid="classneforce_1_1icmp__socket_1ae2d110f51d3aeed9550718d60ac31871">receive</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1ab55084298084be71ee8028d8136a32d8" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1ping__result" kindref="compound">ping_result</ref></type>
         <definition>ping_result neforce::icmp_socket::ping</definition>
         <argsstring>(const ip_address &amp;dest, milliseconds timeout, uint16_t sequence=0, const void *data=nullptr, size_t data_len=0)</argsstring>
         <name>ping</name>
@@ -225,12 +699,12 @@
           <defval>nullptr</defval>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>data_len</declname>
           <defval>0</defval>
         </param>
         <briefdescription>
-<para>执行Ping操作 </para>
+<para>单次同步 Ping </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -238,7 +712,7 @@
 <parametername>dest</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>目标IPv4地址 </para>
+<para>目标 IPv4 地址 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -246,7 +720,7 @@
 <parametername>timeout</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>超时时间 </para>
+<para>超时 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -254,7 +728,7 @@
 <parametername>sequence</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>序列号（默认0） </para>
+<para>序列号；0 表示自动分配 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -262,7 +736,7 @@
 <parametername>data</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>附加数据（可选） </para>
+<para>附加数据 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -274,17 +748,99 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Ping结果</para>
+<simplesect kind="return"><para>Ping 结果 </para>
 </simplesect>
-发送ICMP Echo请求并等待响应，测量RTT。 </para>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参数非法或 socket 未打开时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送/接收失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp_socket.hpp" line="276" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="154" column="18"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1icmp__socket_1ab55084298084be71ee8028d8136a32d8">ping</references>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
+        <referencedby refid="classneforce_1_1icmp__socket_1a7c28d8dbd137ebee264f835e7dc977ac">ping</referencedby>
+        <referencedby refid="classneforce_1_1icmp__socket_1ab55084298084be71ee8028d8136a32d8">ping</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a463e462f1e68f80e93a3d30195ff1ef3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1icmp__socket_1_1traceroute__hop" kindref="compound">traceroute_hop</ref> &gt;</type>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a7c28d8dbd137ebee264f835e7dc977ac" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1ping__result" kindref="compound">ping_result</ref></type>
+        <definition>ping_result neforce::icmp_socket::ping</definition>
+        <argsstring>(const ip_address &amp;dest, const ping_options &amp;options)</argsstring>
+        <name>ping</name>
+        <qualifiedname>neforce::icmp_socket::ping</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &amp;</type>
+          <declname>dest</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1ping__options" kindref="compound">ping_options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>单次同步 Ping </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dest</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标 IPv4 地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Ping 配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Ping 结果 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参数非法或 socket 未打开时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送/接收失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="165" column="18"/>
+        <references refid="classneforce_1_1icmp__socket_1ab55084298084be71ee8028d8136a32d8">ping</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a463e462f1e68f80e93a3d30195ff1ef3" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1traceroute__hop" kindref="compound">traceroute_hop</ref> &gt;</type>
         <definition>vector&lt; traceroute_hop &gt; neforce::icmp_socket::traceroute</definition>
         <argsstring>(const ip_address &amp;dest, int max_hops=30, milliseconds probe_timeout=milliseconds(1000), int probes_per_hop=3)</argsstring>
         <name>traceroute</name>
@@ -309,7 +865,7 @@
           <defval>3</defval>
         </param>
         <briefdescription>
-<para>执行Traceroute操作 </para>
+<para>同步 Traceroute </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -317,7 +873,7 @@
 <parametername>dest</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>目标IPv4地址 </para>
+<para>目标 IPv4 地址 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -325,7 +881,7 @@
 <parametername>max_hops</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>最大跳数（默认30） </para>
+<para>最大跳数 1..255 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -333,7 +889,7 @@
 <parametername>probe_timeout</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>每跳探测超时时间（默认1000ms） </para>
+<para>单次探测超时 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -341,33 +897,483 @@
 <parametername>probes_per_hop</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>每跳探测次数（默认3） </para>
+<para>每跳探测次数 1..256 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>跳点信息列表</para>
+<simplesect kind="return"><para>跳点列表 </para>
 </simplesect>
-通过逐步增加TTL值探测网络路径， 收集每个中间路由器的IP地址和响应时间。 </para>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参数非法或 socket 未打开时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送/接收失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp_socket.hpp" line="290" column="12"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="177" column="13"/>
+        <references refid="classneforce_1_1icmp__socket_1a463e462f1e68f80e93a3d30195ff1ef3">traceroute</references>
+        <referencedby refid="classneforce_1_1icmp__socket_1a4ec9c48f420cb81028a41169e03e69d9">traceroute</referencedby>
+        <referencedby refid="classneforce_1_1icmp__socket_1a463e462f1e68f80e93a3d30195ff1ef3">traceroute</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a4ec9c48f420cb81028a41169e03e69d9" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1traceroute__hop" kindref="compound">traceroute_hop</ref> &gt;</type>
+        <definition>vector&lt; traceroute_hop &gt; neforce::icmp_socket::traceroute</definition>
+        <argsstring>(const ip_address &amp;dest, const traceroute_options &amp;options)</argsstring>
+        <name>traceroute</name>
+        <qualifiedname>neforce::icmp_socket::traceroute</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &amp;</type>
+          <declname>dest</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1traceroute__options" kindref="compound">traceroute_options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>同步 Traceroute </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dest</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标 IPv4 地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Traceroute 配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>跳点列表 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参数非法或 socket 未打开时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送/接收失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="189" column="13"/>
+        <references refid="classneforce_1_1icmp__socket_1a463e462f1e68f80e93a3d30195ff1ef3">traceroute</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a9c7fbfa2e6e29429781bf9088769ec61" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; <ref refid="structneforce_1_1ping__result" kindref="compound">ping_result</ref> &gt; &gt;</type>
+        <definition>task&lt; result&lt; ping_result &gt; &gt; neforce::icmp_socket::async_ping</definition>
+        <argsstring>(ip_address dest, milliseconds timeout, uint16_t sequence=0, const void *data=nullptr, size_t data_len=0, cancellation_slot slot={})</argsstring>
+        <name>async_ping</name>
+        <qualifiedname>neforce::icmp_socket::async_ping</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref></type>
+          <declname>dest</declname>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>timeout</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>sequence</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>data</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>data_len</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>异步 Ping </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dest</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标 IPv4 地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>超时 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sequence</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列号；0 表示自动分配 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>附加数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data_len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>附加数据长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Ping 结果或错误码 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="202" column="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1ae6b9352aeefefb2d3936dffdac66c6df" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; <ref refid="structneforce_1_1ping__result" kindref="compound">ping_result</ref> &gt; &gt;</type>
+        <definition>task&lt; result&lt; ping_result &gt; &gt; neforce::icmp_socket::async_ping</definition>
+        <argsstring>(ip_address dest, ping_options options, cancellation_slot slot={})</argsstring>
+        <name>async_ping</name>
+        <qualifiedname>neforce::icmp_socket::async_ping</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref></type>
+          <declname>dest</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1ping__options" kindref="compound">ping_options</ref></type>
+          <declname>options</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>异步 Ping </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dest</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标 IPv4 地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Ping 配置 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Ping 结果或错误码 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="212" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a5610fc676c032f9a9f8c18c1cb9eca93" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1traceroute__hop" kindref="compound">traceroute_hop</ref> &gt; &gt; &gt;</type>
+        <definition>task&lt; result&lt; vector&lt; traceroute_hop &gt; &gt; &gt; neforce::icmp_socket::async_traceroute</definition>
+        <argsstring>(ip_address dest, traceroute_options options={}, cancellation_slot slot={})</argsstring>
+        <name>async_traceroute</name>
+        <qualifiedname>neforce::icmp_socket::async_traceroute</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref></type>
+          <declname>dest</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1traceroute__options" kindref="compound">traceroute_options</ref></type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>异步 Traceroute </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dest</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标 IPv4 地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Traceroute 配置 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>跳点列表或错误码 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="221" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a935e7ccb826966971d685331a71bb0af" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::icmp_socket::accepts_response</definition>
+        <argsstring>(const icmp_packet &amp;packet, const ip_address &amp;target, uint16_t identifier, uint16_t sequence, bool allow_errors=true) noexcept</argsstring>
+        <name>accepts_response</name>
+        <qualifiedname>neforce::icmp_socket::accepts_response</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1icmp__packet" kindref="compound">icmp_packet</ref> &amp;</type>
+          <declname>packet</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &amp;</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>identifier</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>sequence</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>allow_errors</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>判断收到的包是否匹配一次探测 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>packet</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已解析的 IPv4+ICMP 包 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>target</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>identifier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望 ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sequence</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望 Sequence </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allow_errors</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否接受错误类响应 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>匹配返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="139" column="18"/>
+        <references refid="classneforce_1_1icmp__socket_1a935e7ccb826966971d685331a71bb0af">accepts_response</references>
+        <referencedby refid="classneforce_1_1icmp__socket_1a935e7ccb826966971d685331a71bb0af">accepts_response</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1ab44f6f47c5e3e4564c4165a4ea7bac16" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::icmp_socket::apply_socket_options</definition>
+        <argsstring>(uint8_t ttl, uint8_t tos)</argsstring>
+        <name>apply_socket_options</name>
+        <qualifiedname>neforce::icmp_socket::apply_socket_options</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>ttl</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>tos</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="230" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1aab03a295213219ac7ad4994f6651f50b" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1ping__result" kindref="compound">ping_result</ref></type>
+        <definition>ping_result neforce::icmp_socket::ping_impl</definition>
+        <argsstring>(const ip_address &amp;dest, const ping_options &amp;options)</argsstring>
+        <name>ping_impl</name>
+        <qualifiedname>neforce::icmp_socket::ping_impl</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &amp;</type>
+          <declname>dest</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1ping__options" kindref="compound">ping_options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="231" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__socket_1a97a1698e5bf15998ac78991e8e6b459f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; <ref refid="structneforce_1_1icmp__packet" kindref="compound">icmp_packet</ref> &gt; &gt;</type>
+        <definition>task&lt; result&lt; icmp_packet &gt; &gt; neforce::icmp_socket::async_receive_impl</definition>
+        <argsstring>(ip_address target, uint16_t identifier, uint16_t sequence, bool allow_errors, milliseconds timeout, cancellation_slot slot)</argsstring>
+        <name>async_receive_impl</name>
+        <qualifiedname>neforce::icmp_socket::async_receive_impl</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref></type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>identifier</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>sequence</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>allow_errors</declname>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>timeout</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="234" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>ICMP Socket类 </para>
+<para>IPv4 ICMP 原始 Socket </para>
     </briefdescription>
     <detaileddescription>
-<para>实现ICMP协议的原始套接字，支持Ping和Traceroute功能。</para>
-<para>主要功能：<itemizedlist>
-<listitem><para>ICMP Echo请求/回复（Ping）</para>
-</listitem><listitem><para>网络路径追踪（Traceroute）</para>
-</listitem><listitem><para>ICMP超时消息处理</para>
-</listitem><listitem><para>RTT（往返时间）测量</para>
-</listitem><listitem><para>TTL设置和读取</para>
-</listitem></itemizedlist>
-</para>
-<para><simplesect kind="note"><para>在Linux上需要root权限才能创建原始ICMP套接字。 Windows可能需要管理员权限。 </para>
+<para><simplesect kind="note"><para>原始 ICMP Socket 在 Linux/macOS/FreeBSD 需要 root/CAP_NET_RAW，Windows 需要管理员权限 </para>
 </simplesect>
 </para>
     </detaileddescription>
@@ -379,6 +1385,12 @@
         </childnode>
       </node>
       <node id="2">
+        <label>neforce::ip_socket</label>
+        <link refid="classneforce_1_1ip__socket"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
         <label>neforce::socket_base</label>
         <link refid="classneforce_1_1socket__base"/>
       </node>
@@ -391,18 +1403,39 @@
         </childnode>
       </node>
       <node id="2">
+        <label>neforce::ip_socket</label>
+        <link refid="classneforce_1_1ip__socket"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
         <label>neforce::socket_base</label>
         <link refid="classneforce_1_1socket__base"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp_socket.hpp" line="203" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp_socket.hpp" bodystart="203" bodyend="292"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" line="27" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_socket.hpp" bodystart="27" bodyend="237"/>
     <listofallmembers>
+      <member refid="classneforce_1_1icmp__socket_1a935e7ccb826966971d685331a71bb0af" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>accepts_response</name></member>
+      <member refid="classneforce_1_1ip__socket_1a7b68bd78b961f4ca792f385e296cdb22" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>address_family</name></member>
+      <member refid="classneforce_1_1icmp__socket_1ab44f6f47c5e3e4564c4165a4ea7bac16" prot="private" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>apply_socket_options</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a9c7fbfa2e6e29429781bf9088769ec61" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>async_ping</name></member>
+      <member refid="classneforce_1_1icmp__socket_1ae6b9352aeefefb2d3936dffdac66c6df" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>async_ping</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a97a1698e5bf15998ac78991e8e6b459f" prot="private" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>async_receive_impl</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a5610fc676c032f9a9f8c18c1cb9eca93" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>async_traceroute</name></member>
       <member refid="classneforce_1_1socket__base_1ae7a4566c2df82eb0ba3fff8b5fc7df46" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>bind</name></member>
-      <member refid="classneforce_1_1socket__base_1a8de8f78559fccaf6b9ed6da6b89f27c3" prot="public" virt="virtual"><scope>neforce::icmp_socket</scope><name>close</name></member>
-      <member refid="classneforce_1_1socket__base_1a90d93d8cb0d95db21274a08b6d27205a" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>family</name></member>
-      <member refid="classneforce_1_1socket__base_1a0d91356affbee30bd1e6f7cc483e508d" prot="protected" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>fd_</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a88dae6878ad2e8dd2dc5389daf05b1eb" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>bind_source</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a27706a1a2d4cc22cab59e0c4e6c1f972" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>clear_source</name></member>
+      <member refid="classneforce_1_1ip__socket_1ac28c4d988187869d423dd9c881b6c1ad" prot="public" virt="virtual"><scope>neforce::icmp_socket</scope><name>close</name></member>
+      <member refid="classneforce_1_1ip__socket_1a4cdbfc7ec62fb1980c9b432567c544b8" prot="public" virt="virtual"><scope>neforce::icmp_socket</scope><name>connect</name></member>
+      <member refid="classneforce_1_1icmp__socket_1aeb9d7ea458b6c08f3eac5461652658cb" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>default_tos</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a69cea1525155633d173ef1db7190a9b1" prot="private" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>default_tos_</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a644fbd04ccf9af280a9813d8a340e39a" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>default_ttl</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a9450be7c51c77184799f20c05888521f" prot="private" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>default_ttl_</name></member>
+      <member refid="classneforce_1_1socket__base_1a3451466fa1a95f6fbda4cd39b2f8cdf5" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>enumerate_sockets</name></member>
+      <member refid="classneforce_1_1ip__socket_1ad112f248857893cb5b44a5d2acea8893" prot="protected" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>family_</name></member>
+      <member refid="classneforce_1_1socket__base_1a03cd7eb62ba553b016a8742768b75050" prot="protected" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>fd_</name></member>
       <member refid="classneforce_1_1socket__base_1af49df530dda2a79b2c71300f8288bba7" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>get_keep_alive</name></member>
-      <member refid="classneforce_1_1socket__base_1a17ec17b8a17e3bee456b0048596320a8" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>get_option</name></member>
+      <member refid="classneforce_1_1socket__base_1a132e95790a93dcbe26bf152bc36dfa50" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>get_option</name></member>
       <member refid="classneforce_1_1socket__base_1a520522c4fdfcdc32ab604032228b959f" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>get_receive_buffer_size</name></member>
       <member refid="classneforce_1_1socket__base_1acbd2aa324a89474bde619a624e3c9844" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>get_receive_timeout</name></member>
       <member refid="classneforce_1_1socket__base_1a3fe176f51955f4696822063fb30d726a" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>get_reuse_address</name></member>
@@ -410,34 +1443,49 @@
       <member refid="classneforce_1_1socket__base_1a91af69f055fd07c06ce5e03f7714dfcc" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>get_send_buffer_size</name></member>
       <member refid="classneforce_1_1socket__base_1a67995540ea809991a0b57c04be823fc6" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>get_send_timeout</name></member>
       <member refid="classneforce_1_1socket__base_1a21579daf2fbc2531ab85713ed529e487" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>get_tcp_nodelay</name></member>
-      <member refid="classneforce_1_1icmp__socket_1aa7e1c9ee2bb8fe59e3f19c3ca968526ba9b0665cd3059876e4ada1f13c9943069" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>ICMP_ECHO_REPLY</name></member>
-      <member refid="classneforce_1_1icmp__socket_1aa7e1c9ee2bb8fe59e3f19c3ca968526ba9ba13c17ded5f46816d67f68c9d355b0" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>ICMP_ECHO_REQUEST</name></member>
-      <member refid="classneforce_1_1icmp__socket_1a3570c151adec6c416fa41eacd799926c" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>icmp_socket</name></member>
-      <member refid="classneforce_1_1icmp__socket_1a49870cae561262283efde7e18c05ca66" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>icmp_socket</name></member>
-      <member refid="classneforce_1_1icmp__socket_1aa7e1c9ee2bb8fe59e3f19c3ca968526baca638ddbcb21f5b46a72b07941e6bdb0" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>ICMP_TIME_EXCEEDED</name></member>
-      <member refid="classneforce_1_1icmp__socket_1aa7e1c9ee2bb8fe59e3f19c3ca968526b" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>icmp_type</name></member>
-      <member refid="classneforce_1_1socket__base_1af49691de702dac3413c30d84bb64f734" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>invalid_handle</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a20aabc73f77478be28de3876a34761de" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>icmp_socket</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a35b3a4c57f2c09693f5a651a8d4ad56d" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>icmp_socket</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a3f1b023162290b60a965d639834407b1" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>icmp_socket</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a88896976b423212df8859dca11146d16" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>icmp_socket</name></member>
+      <member refid="classneforce_1_1ip__socket_1a134a0e0c6c8494250c9e29ee8dc503f7" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>ip_socket</name></member>
+      <member refid="classneforce_1_1ip__socket_1a24cb395310bd417ef6f27184885d1ed5" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>ip_socket</name></member>
+      <member refid="classneforce_1_1ip__socket_1ab00c04d8df1df46dda74dc8d1a43df94" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>ip_socket</name></member>
+      <member refid="classneforce_1_1ip__socket_1a4049446373a34fdb1368394b3d17540c" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>ip_socket</name></member>
+      <member refid="classneforce_1_1ip__socket_1a4931794a3b297db3646a6c8b85e9dec2" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>is_ipv4</name></member>
+      <member refid="classneforce_1_1ip__socket_1ac145bfaba7d2e8640b40ea30e4b64e0c" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>is_ipv6</name></member>
       <member refid="classneforce_1_1socket__base_1acf76f07c4bb9652e701eb39247850f76" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>is_nonblocking</name></member>
       <member refid="classneforce_1_1socket__base_1a688c59e456551b33a230cb139dbd685a" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>is_open</name></member>
+      <member refid="classneforce_1_1socket__base_1aec889920df86e2f5d303ba0dadc0f6f9" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>level</name></member>
       <member refid="classneforce_1_1socket__base_1aada611fdaa46fb9f055ef566be7fbd05" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>listen</name></member>
       <member refid="classneforce_1_1socket__base_1abaa18d7f634b115ad1989ec023c0bf32" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>local_endpoint</name></member>
-      <member refid="classneforce_1_1socket__base_1a55e7e77823236aaf022990256793783d" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>native_handle</name></member>
-      <member refid="classneforce_1_1socket__base_1a4c5f2953bd5b46ee48a334d5c247bc0d" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>native_handle_type</name></member>
+      <member refid="classneforce_1_1socket__base_1aac239511f1efda7c70753fa254b391ea" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>max_backlog</name></member>
+      <member refid="classneforce_1_1socket__base_1a4ed507bf6b8ee968c9eed440901fd9d9" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>native_handle</name></member>
       <member refid="classneforce_1_1socket__base_1ad636c7b9448f24dcea9ae92e3b27c263" prot="protected" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>nonblocking_</name></member>
       <member refid="classneforce_1_1icmp__socket_1a50fc7b97c473a0fbeab35fb917f20727" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>open</name></member>
-      <member refid="classneforce_1_1socket__base_1aa25cb567f6980041f5dc74b91913eb6d" prot="public" virt="non-virtual" ambiguityscope="neforce::socket_base::"><scope>neforce::icmp_socket</scope><name>open</name></member>
+      <member refid="classneforce_1_1icmp__socket_1acc40317eb22951f7ff5958c46d62a944" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>open</name></member>
+      <member refid="classneforce_1_1socket__base_1a31410a8014df25c0c3d4d3a22d12eb38" prot="public" virt="non-virtual" ambiguityscope="neforce::ip_socket::"><scope>neforce::icmp_socket</scope><name>open</name></member>
+      <member refid="classneforce_1_1ip__socket_1adcf29c02f146f71c2714aa45e8b300d7" prot="protected" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>open_ip</name></member>
       <member refid="classneforce_1_1socket__base_1ac4c5240cbfd92f1b31e3f8dc7093987a" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>operator bool</name></member>
-      <member refid="classneforce_1_1socket__base_1ab20b8caa25bbb8071e4c908691251667" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>operator=</name></member>
-      <member refid="classneforce_1_1socket__base_1a9e86d2bd403dbba7ba100a163ea130d0" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a63460f78b44b7f51b60210e959064bc4" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1icmp__socket_1ada32bdd366571c0edd47183e5c7babc5" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1ip__socket_1abccdfb370b9830ce3147d465261eeed9" prot="public" virt="non-virtual" ambiguityscope="neforce::ip_socket::"><scope>neforce::icmp_socket</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1ip__socket_1acd978787ab0a7d3b0123917f8c6b8a96" prot="public" virt="non-virtual" ambiguityscope="neforce::ip_socket::"><scope>neforce::icmp_socket</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1socket__base_1ab20b8caa25bbb8071e4c908691251667" prot="public" virt="non-virtual" ambiguityscope="neforce::socket_base::"><scope>neforce::icmp_socket</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1socket__base_1a9e86d2bd403dbba7ba100a163ea130d0" prot="public" virt="non-virtual" ambiguityscope="neforce::socket_base::"><scope>neforce::icmp_socket</scope><name>operator=</name></member>
       <member refid="classneforce_1_1icmp__socket_1ab55084298084be71ee8028d8136a32d8" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>ping</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a7c28d8dbd137ebee264f835e7dc977ac" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>ping</name></member>
+      <member refid="classneforce_1_1icmp__socket_1aab03a295213219ac7ad4994f6651f50b" prot="private" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>ping_impl</name></member>
       <member refid="classneforce_1_1socket__base_1a8cbdda2bb8a0e190c258eb25bb445992" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>protocol</name></member>
-      <member refid="classneforce_1_1icmp__socket_1a0ecdafa60872f2d95ca930e00fb4d5aa" prot="private" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>receive_reply</name></member>
-      <member refid="classneforce_1_1socket__base_1a32f1e147a349925c32839fa1ce3b8fdc" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>release</name></member>
+      <member refid="classneforce_1_1icmp__socket_1ae2d110f51d3aeed9550718d60ac31871" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>receive</name></member>
+      <member refid="classneforce_1_1socket__base_1ad2ed90398249a4c85783df561aa53e83" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>release</name></member>
       <member refid="classneforce_1_1socket__base_1ae1a4b45ff284ba83fac92aa5dc4a9adb" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>remote_endpoint</name></member>
-      <member refid="classneforce_1_1icmp__socket_1ae2741b65424f52f026475e8a5cb1970b" prot="private" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>send_echo_request</name></member>
+      <member refid="classneforce_1_1icmp__socket_1abae293b0309b7fde446948b36934f013" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>send</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a1e4cd0b135ad71aae60857907979f7e9" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>send</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a186619e3e03a026866fe6f496941bc61" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>set_default_tos</name></member>
+      <member refid="classneforce_1_1icmp__socket_1adfe0e160795abe5819ca81e260648709" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>set_default_ttl</name></member>
       <member refid="classneforce_1_1socket__base_1ab55494ddb7435ace44483bf2a13d1b19" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>set_keep_alive</name></member>
       <member refid="classneforce_1_1socket__base_1a9b75e2f51a01febdd29f2fd6941fd2ab" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>set_nonblocking</name></member>
-      <member refid="classneforce_1_1socket__base_1aebf9cdaaa399bcbdff7e7a47345d039a" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>set_option</name></member>
+      <member refid="classneforce_1_1socket__base_1a84923cbb37709d8b0c1fc4aa86e3cc93" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>set_option</name></member>
       <member refid="classneforce_1_1socket__base_1a2b3e9bc783b3e3469bb213604220deed" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>set_receive_buffer_size</name></member>
       <member refid="classneforce_1_1socket__base_1a3e028a27cad5bca645c4d8f645751dfa" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>set_receive_timeout</name></member>
       <member refid="classneforce_1_1socket__base_1af311eb5e4b8693da9b1d1e16d0b10d13" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>set_reuse_address</name></member>
@@ -449,12 +1497,20 @@
       <member refid="classneforce_1_1socket__base_1a852458c313e65acc1e74bc16130e0502" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>shutdown_receive</name></member>
       <member refid="classneforce_1_1socket__base_1ac0d78cde8681391cedca79f28e89119e" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>shutdown_send</name></member>
       <member refid="classneforce_1_1socket__base_1a9b8731a4cb059cf60c43ca97aa688162" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>socket_base</name></member>
-      <member refid="classneforce_1_1socket__base_1accb5b278a3bc2792f893357f1e7e9812" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>socket_base</name></member>
       <member refid="classneforce_1_1socket__base_1afa79ec1d00e839df5aaf63de31028566" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>socket_base</name></member>
       <member refid="classneforce_1_1socket__base_1a08db6bdff24ac7930d2010da313fe5f8" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>socket_base</name></member>
+      <member refid="classneforce_1_1socket__base_1a96b13619ad3567ac5d7048b9227bd298" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>socket_base</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a14088dad810c291f4073170c1f480d90" prot="private" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>source_</name></member>
+      <member refid="classneforce_1_1socket__base_1a4b09afc94111cd02a8979962e3ceec0f" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>state</name></member>
+      <member refid="classneforce_1_1socket__base_1a60e36639f89ee4aef7c9c0b4146052cd" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>state_name</name></member>
+      <member refid="classneforce_1_1socket__base_1a9ecd15aca397ace821e12abd6e951a1a" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>state_name</name></member>
+      <member refid="classneforce_1_1socket__base_1a93213518244a4ced639f11db2b16a5d6" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>to_state</name></member>
       <member refid="classneforce_1_1icmp__socket_1a463e462f1e68f80e93a3d30195ff1ef3" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>traceroute</name></member>
-      <member refid="classneforce_1_1socket__base_1a6b1c0921703871f28d6903be8f02690e" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>try_open</name></member>
+      <member refid="classneforce_1_1icmp__socket_1a4ec9c48f420cb81028a41169e03e69d9" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>traceroute</name></member>
+      <member refid="classneforce_1_1socket__base_1a97f81e976fc2c7ee3022d05b48924a12" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>try_open</name></member>
       <member refid="classneforce_1_1socket__base_1a322e65239feb4f0d2fa3bf3763f31256" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>type</name></member>
+      <member refid="classneforce_1_1icmp__socket_1aec156e12e5920c93b6668e390751df07" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>~icmp_socket</name></member>
+      <member refid="classneforce_1_1ip__socket_1a40b908afe34460e2d5d890a36913fac1" prot="public" virt="non-virtual"><scope>neforce::icmp_socket</scope><name>~ip_socket</name></member>
       <member refid="classneforce_1_1socket__base_1aef05deba68ee95bf9f5a5e3c408851a3" prot="public" virt="virtual"><scope>neforce::icmp_socket</scope><name>~socket_base</name></member>
     </listofallmembers>
   </compounddef>

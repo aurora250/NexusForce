@@ -1,0 +1,1283 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::ftp_session类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1ftp__session.html','','classneforce_1_1ftp__session-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::ftp_session类 参考<span class="mlabels"><span class="mlabel final">final</span></span><div class="ingroups"><a class="el" href="group___f_t_p.html">FTP</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>FTP 服务端控制会话  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="ftp__session_8hpp_source.html">ftp_session.hpp</a>&gt;</code></p>
+<div class="dynheader">
+类 neforce::ftp_session 继承关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1ftp__session__inherit__graph.svg" width="284" height="336"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:config" id="r_config"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ftp__session_1_1config.html">config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">会话配置  <a href="structneforce_1_1ftp__session_1_1config.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a7b0e00a857905ac7f681fb0dd54a6d00" id="r_a7b0e00a857905ac7f681fb0dd54a6d00"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a7b0e00a857905ac7f681fb0dd54a6d00">authenticator_handler</a></td></tr>
+<tr class="memdesc:a7b0e00a857905ac7f681fb0dd54a6d00"><td class="mdescLeft">&#160;</td><td class="mdescRight">认证回调  <br /></td></tr>
+<tr class="inherit_header pub_types_classneforce_1_1socket__base"><td colspan="2">Public 类型 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
+<tr class="memitem:a4b09afc94111cd02a8979962e3ceec0f pub_types_classneforce_1_1socket__base" id="r_a4b09afc94111cd02a8979962e3ceec0f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a4b09afc94111cd02a8979962e3ceec0f">state</a> : uint8_t { <br />
+ }</td></tr>
+<tr class="memdesc:a4b09afc94111cd02a8979962e3ceec0f pub_types_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">套接字状态  <a href="classneforce_1_1socket__base.html#a4b09afc94111cd02a8979962e3ceec0f">更多...</a><br /></td></tr>
+<tr class="memitem:a322e65239feb4f0d2fa3bf3763f31256 pub_types_classneforce_1_1socket__base" id="r_a322e65239feb4f0d2fa3bf3763f31256"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256">type</a> : int32_t { <br />
+&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256af7b44cfafd5c52223d5498196c8a2e7b">stream</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256afbf7c787e5a1bb8634a7639a596aa786">dgram</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256abdd166af3a63f7be696dd17a218a6ffb">raw</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256a4625809eb2690f70abd21c4a9aa6b2c7">rdm</a>
+, <br />
+&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256abce1aac2877561e29912f89b78354ae3">seqpacket</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a322e65239feb4f0d2fa3bf3763f31256 pub_types_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket 类型枚举  <a href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256">更多...</a><br /></td></tr>
+<tr class="memitem:aec889920df86e2f5d303ba0dadc0f6f9 pub_types_classneforce_1_1socket__base" id="r_aec889920df86e2f5d303ba0dadc0f6f9"><td class="memItemLeft"><a id="aec889920df86e2f5d303ba0dadc0f6f9" name="aec889920df86e2f5d303ba0dadc0f6f9"></a>enum class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#aec889920df86e2f5d303ba0dadc0f6f9">level</a> : int32_t </td></tr>
+<tr class="memdesc:aec889920df86e2f5d303ba0dadc0f6f9 pub_types_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket 选项层级 <br /></td></tr>
+<tr class="memitem:a8cbdda2bb8a0e190c258eb25bb445992 pub_types_classneforce_1_1socket__base" id="r_a8cbdda2bb8a0e190c258eb25bb445992"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> : int32_t { <br />
+&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ae271e2d9f011df547b9b98db5a3f287a">auto_</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a1249ce19ef6180e143506b5287be8a7a">icmp</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ae20bb202b1d5537b1415e3263a37ed78">tcp</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a84864c1fe095359bc9c5ac068e24e781">udp</a>
+, <br />
+&#160;&#160;<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992aae57ccdabf12f8d8b4e7daceab17510c">sctp</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992abdd166af3a63f7be696dd17a218a6ffb">raw</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a4878a0c647b31c5074ae45586fefd018">esp</a>
+, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992a3cf4046014cbdfaa7ea8e6904ab04608">ah</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a8cbdda2bb8a0e190c258eb25bb445992 pub_types_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket 协议枚举  <a href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ae00fcd4d77b4b5ce7eb12181ffbc1940" id="r_ae00fcd4d77b4b5ce7eb12181ffbc1940"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae00fcd4d77b4b5ce7eb12181ffbc1940">ftp_session</a> (<a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> &amp;&amp;sock)</td></tr>
+<tr class="memdesc:ae00fcd4d77b4b5ce7eb12181ffbc1940"><td class="mdescLeft">&#160;</td><td class="mdescRight">从已接受的 TCP socket 构造会话  <br /></td></tr>
+<tr class="memitem:a7f7468a0fd8c403cd241f7df64150b14" id="r_a7f7468a0fd8c403cd241f7df64150b14"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7f7468a0fd8c403cd241f7df64150b14">set_config</a> (<a class="el" href="structneforce_1_1ftp__session_1_1config.html">config</a> cfg) noexcept</td></tr>
+<tr class="memdesc:a7f7468a0fd8c403cd241f7df64150b14"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置会话配置  <br /></td></tr>
+<tr class="memitem:ab131b6dca341c32960a0afe7f96133a1" id="r_ab131b6dca341c32960a0afe7f96133a1"><td class="memItemLeft">const <a class="el" href="structneforce_1_1ftp__session_1_1config.html">config</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab131b6dca341c32960a0afe7f96133a1">get_config</a> () const noexcept</td></tr>
+<tr class="memdesc:ab131b6dca341c32960a0afe7f96133a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取会话配置  <br /></td></tr>
+<tr class="memitem:a40db625e0b6321b1de522a95204d5b0e" id="r_a40db625e0b6321b1de522a95204d5b0e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a40db625e0b6321b1de522a95204d5b0e">set_authenticator</a> (<a class="el" href="#a7b0e00a857905ac7f681fb0dd54a6d00">authenticator_handler</a> auth)</td></tr>
+<tr class="memdesc:a40db625e0b6321b1de522a95204d5b0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置认证回调  <br /></td></tr>
+<tr class="memitem:aac867dd56cb92916e1dc4340b8917472" id="r_aac867dd56cb92916e1dc4340b8917472"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aac867dd56cb92916e1dc4340b8917472">set_tls_context</a> (const <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> &amp;ctx) noexcept</td></tr>
+<tr class="memdesc:aac867dd56cb92916e1dc4340b8917472"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置显式/隐式 TLS 上下文  <br /></td></tr>
+<tr class="memitem:a9391edea772430f59add46da81223f95" id="r_a9391edea772430f59add46da81223f95"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9391edea772430f59add46da81223f95">start_implicit_tls</a> ()</td></tr>
+<tr class="memdesc:a9391edea772430f59add46da81223f95"><td class="mdescLeft">&#160;</td><td class="mdescRight">以隐式 TLS 启动会话  <br /></td></tr>
+<tr class="memitem:a1e7fa395ad8db6e747b97aee32312086" id="r_a1e7fa395ad8db6e747b97aee32312086"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1e7fa395ad8db6e747b97aee32312086">run</a> ()</td></tr>
+<tr class="memdesc:a1e7fa395ad8db6e747b97aee32312086"><td class="mdescLeft">&#160;</td><td class="mdescRight">运行命令循环直到客户端退出或连接关闭  <br /></td></tr>
+<tr class="memitem:a452896832f2e9d879c7172c79222321a" id="r_a452896832f2e9d879c7172c79222321a"><td class="memItemLeft"><a class="el" href="structneforce_1_1ftp__command.html">ftp_command</a>&#160;</td><td class="memItemRight"><a class="el" href="#a452896832f2e9d879c7172c79222321a">read_command</a> ()</td></tr>
+<tr class="memdesc:a452896832f2e9d879c7172c79222321a"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取一条命令  <br /></td></tr>
+<tr class="memitem:a00998a6a5652e3dbc4c327e79e8ba88c" id="r_a00998a6a5652e3dbc4c327e79e8ba88c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a00998a6a5652e3dbc4c327e79e8ba88c">reply</a> (int code, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;message)</td></tr>
+<tr class="memdesc:a00998a6a5652e3dbc4c327e79e8ba88c"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送单行回复  <br /></td></tr>
+<tr class="memitem:a25bb3328637a6a71e8a379cca0661e65" id="r_a25bb3328637a6a71e8a379cca0661e65"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a25bb3328637a6a71e8a379cca0661e65">reply</a> (const <a class="el" href="structneforce_1_1ftp__response.html">ftp_response</a> &amp;response)</td></tr>
+<tr class="memdesc:a25bb3328637a6a71e8a379cca0661e65"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送单行回复  <br /></td></tr>
+<tr class="memitem:a2ead3e693ad2bf87cca83d6b47f28401" id="r_a2ead3e693ad2bf87cca83d6b47f28401"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2ead3e693ad2bf87cca83d6b47f28401">reply_multiline</a> (int code, const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;lines)</td></tr>
+<tr class="memdesc:a2ead3e693ad2bf87cca83d6b47f28401"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送多行回复  <br /></td></tr>
+<tr class="memitem:a43b556ccdee344541d6a8cf543cd5c43" id="r_a43b556ccdee344541d6a8cf543cd5c43"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a43b556ccdee344541d6a8cf543cd5c43">accept_tls</a> (const <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> &amp;ctx)</td></tr>
+<tr class="memdesc:a43b556ccdee344541d6a8cf543cd5c43"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行服务端 TLS 握手  <br /></td></tr>
+<tr class="memitem:a9fb564120ed9cec97b0010a5b4c0c6ee" id="r_a9fb564120ed9cec97b0010a5b4c0c6ee"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9fb564120ed9cec97b0010a5b4c0c6ee">set_data_protection</a> (<a class="el" href="ftp__constants_8hpp.html#aa7898b634bd8a16d2b8b7e03bcd56237">data_protection</a> level<a class="el" href="classneforce_1_1socket__base.html#aec889920df86e2f5d303ba0dadc0f6f9">level</a>)</td></tr>
+<tr class="memdesc:a9fb564120ed9cec97b0010a5b4c0c6ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">校验并使用客户端提供的数据连接保护级别  <br /></td></tr>
+<tr class="memitem:afe119c531856f4ccd43c454b3ce60fb2" id="r_afe119c531856f4ccd43c454b3ce60fb2"><td class="memItemLeft"><a class="el" href="structneforce_1_1ports.html">ports</a>&#160;</td><td class="memItemRight"><a class="el" href="#afe119c531856f4ccd43c454b3ce60fb2">enter_passive</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a> family=ip_family::inet4)</td></tr>
+<tr class="memdesc:afe119c531856f4ccd43c454b3ce60fb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">进入被动模式并打开监听器  <br /></td></tr>
+<tr class="memitem:afdc600f8c5f5de41a1be3ddd90b3ac88" id="r_afdc600f8c5f5de41a1be3ddd90b3ac88"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afdc600f8c5f5de41a1be3ddd90b3ac88">reply_pasv</a> ()</td></tr>
+<tr class="memdesc:afdc600f8c5f5de41a1be3ddd90b3ac88"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送 PASV 回复  <br /></td></tr>
+<tr class="memitem:a9daf516d974f6b4be56a5627145b4a77" id="r_a9daf516d974f6b4be56a5627145b4a77"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9daf516d974f6b4be56a5627145b4a77">reply_epsv</a> ()</td></tr>
+<tr class="memdesc:a9daf516d974f6b4be56a5627145b4a77"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送 EPSV 回复  <br /></td></tr>
+<tr class="memitem:a7064dda0541a73151d1f47fe5bcf3d63" id="r_a7064dda0541a73151d1f47fe5bcf3d63"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ftp__data__channel.html">ftp_data_channel</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7064dda0541a73151d1f47fe5bcf3d63">accept_data</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout)</td></tr>
+<tr class="memdesc:a7064dda0541a73151d1f47fe5bcf3d63"><td class="mdescLeft">&#160;</td><td class="mdescRight">接受被动模式数据连接  <br /></td></tr>
+<tr class="memitem:a152fc0c161c08d8a3fe17f3515db926f" id="r_a152fc0c161c08d8a3fe17f3515db926f"><td class="memItemLeft"><a class="el" href="classneforce_1_1ftp__data__channel.html">ftp_data_channel</a>&#160;</td><td class="memItemRight"><a class="el" href="#a152fc0c161c08d8a3fe17f3515db926f">open_active</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> argument, bool extended)</td></tr>
+<tr class="memdesc:a152fc0c161c08d8a3fe17f3515db926f"><td class="mdescLeft">&#160;</td><td class="mdescRight">建立主动模式数据连接  <br /></td></tr>
+<tr class="memitem:ae0199733f6d505aa28d6f4fbc035d916" id="r_ae0199733f6d505aa28d6f4fbc035d916"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae0199733f6d505aa28d6f4fbc035d916">start_data_tls</a> (<a class="el" href="classneforce_1_1ftp__data__channel.html">ftp_data_channel</a> &amp;channel)</td></tr>
+<tr class="memdesc:ae0199733f6d505aa28d6f4fbc035d916"><td class="mdescLeft">&#160;</td><td class="mdescRight">在数据连接上执行服务端 TLS 握手  <br /></td></tr>
+<tr class="memitem:a2f441c4818ed672f10e445191b494499" id="r_a2f441c4818ed672f10e445191b494499"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2f441c4818ed672f10e445191b494499">requires_data_tls</a> () const noexcept</td></tr>
+<tr class="memdesc:a2f441c4818ed672f10e445191b494499"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否要求数据连接 TLS  <br /></td></tr>
+<tr class="memitem:a9df293532d4cd6c154884bd85e1a41f2" id="r_a9df293532d4cd6c154884bd85e1a41f2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9df293532d4cd6c154884bd85e1a41f2">data_session_reused</a> () const noexcept</td></tr>
+<tr class="memdesc:a9df293532d4cd6c154884bd85e1a41f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">最近一次数据连接是否复用了控制连接 TLS 会话  <br /></td></tr>
+<tr class="memitem:a977a0b86811cc14d47f7470b0623ccc0" id="r_a977a0b86811cc14d47f7470b0623ccc0"><td class="memItemLeft"><a id="a977a0b86811cc14d47f7470b0623ccc0" name="a977a0b86811cc14d47f7470b0623ccc0"></a>
+<a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; void &gt; &gt;&#160;</td><td class="memItemRight"><b>async_accept_tls</b> (const <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> &amp;ctx, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:a977a0b86811cc14d47f7470b0623ccc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步执行服务端 TLS 握手 <br /></td></tr>
+<tr class="memitem:a88f9bb47ea209b4eec0c624f05916379" id="r_a88f9bb47ea209b4eec0c624f05916379"><td class="memItemLeft"><a id="a88f9bb47ea209b4eec0c624f05916379" name="a88f9bb47ea209b4eec0c624f05916379"></a>
+<a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; void &gt; &gt;&#160;</td><td class="memItemRight"><b>async_start_implicit_tls</b> (<a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:a88f9bb47ea209b4eec0c624f05916379"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步以隐式 TLS 启动会话 <br /></td></tr>
+<tr class="memitem:a941b65b7f8095cae8b1caa39656026bc" id="r_a941b65b7f8095cae8b1caa39656026bc"><td class="memItemLeft"><a id="a941b65b7f8095cae8b1caa39656026bc" name="a941b65b7f8095cae8b1caa39656026bc"></a>
+<a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="structneforce_1_1ftp__command.html">ftp_command</a> &gt; &gt;&#160;</td><td class="memItemRight"><b>async_read_command</b> (<a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:a941b65b7f8095cae8b1caa39656026bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步读取一条命令 <br /></td></tr>
+<tr class="memitem:ad30c93f5a17dd1850b2c780e86aede30" id="r_ad30c93f5a17dd1850b2c780e86aede30"><td class="memItemLeft"><a id="ad30c93f5a17dd1850b2c780e86aede30" name="ad30c93f5a17dd1850b2c780e86aede30"></a>
+<a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; void &gt; &gt;&#160;</td><td class="memItemRight"><b>async_reply</b> (int code, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;message, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:ad30c93f5a17dd1850b2c780e86aede30"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步发送单行回复 <br /></td></tr>
+<tr class="memitem:a8d1dcf540e0a16f2be29750d5e8da511" id="r_a8d1dcf540e0a16f2be29750d5e8da511"><td class="memItemLeft"><a id="a8d1dcf540e0a16f2be29750d5e8da511" name="a8d1dcf540e0a16f2be29750d5e8da511"></a>
+<a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="classneforce_1_1ftp__data__channel.html">ftp_data_channel</a> &gt; &gt;&#160;</td><td class="memItemRight"><b>async_accept_data</b> (<a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:a8d1dcf540e0a16f2be29750d5e8da511"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步接受被动数据连接 <br /></td></tr>
+<tr class="memitem:a72558a91196421d6a4e11178851695e4" id="r_a72558a91196421d6a4e11178851695e4"><td class="memItemLeft"><a id="a72558a91196421d6a4e11178851695e4" name="a72558a91196421d6a4e11178851695e4"></a>
+<a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="classneforce_1_1ftp__data__channel.html">ftp_data_channel</a> &gt; &gt;&#160;</td><td class="memItemRight"><b>async_open_active</b> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> argument, bool extended, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:a72558a91196421d6a4e11178851695e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步建立主动数据连接 <br /></td></tr>
+<tr class="memitem:adf1bc747abbb651f4a33350e8b1086f7" id="r_adf1bc747abbb651f4a33350e8b1086f7"><td class="memItemLeft"><a id="adf1bc747abbb651f4a33350e8b1086f7" name="adf1bc747abbb651f4a33350e8b1086f7"></a>
+<a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; void &gt; &gt;&#160;</td><td class="memItemRight"><b>async_start_data_tls</b> (<a class="el" href="classneforce_1_1ftp__data__channel.html">ftp_data_channel</a> &amp;channel, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:adf1bc747abbb651f4a33350e8b1086f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步在数据连接上执行服务端 TLS 握手 <br /></td></tr>
+<tr class="memitem:a6d4d28f075614571dcd0bf4d5caf5791" id="r_a6d4d28f075614571dcd0bf4d5caf5791"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6d4d28f075614571dcd0bf4d5caf5791">is_authenticated</a> () const noexcept</td></tr>
+<tr class="memdesc:a6d4d28f075614571dcd0bf4d5caf5791"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否已认证  <br /></td></tr>
+<tr class="memitem:a1300986270052069c7e73c66ce568bec" id="r_a1300986270052069c7e73c66ce568bec"><td class="memItemLeft">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a1300986270052069c7e73c66ce568bec">current_directory</a> () const noexcept</td></tr>
+<tr class="memdesc:a1300986270052069c7e73c66ce568bec"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前虚拟工作目录  <br /></td></tr>
+<tr class="inherit_header pub_methods_classneforce_1_1ftp__socket"><td colspan="2">Public 成员函数 继承自 <a class="el" href="classneforce_1_1ftp__socket.html">neforce::ftp_socket</a></td></tr>
+<tr class="memitem:ab4b48ffce110a13fe2f0224c6326db32 pub_methods_classneforce_1_1ftp__socket" id="r_ab4b48ffce110a13fe2f0224c6326db32"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ftp__socket.html#ab4b48ffce110a13fe2f0224c6326db32">is_tls_active</a> () const noexcept</td></tr>
+<tr class="memdesc:ab4b48ffce110a13fe2f0224c6326db32 pub_methods_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">TLS 是否已在控制连接激活  <br /></td></tr>
+<tr class="memitem:a2f18cdb5a159f6a7a99df0e0f0d76c91 pub_methods_classneforce_1_1ftp__socket" id="r_a2f18cdb5a159f6a7a99df0e0f0d76c91"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ftp__socket.html#a2f18cdb5a159f6a7a99df0e0f0d76c91">is_data_protected</a> () const noexcept</td></tr>
+<tr class="memdesc:a2f18cdb5a159f6a7a99df0e0f0d76c91 pub_methods_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">数据连接是否协商为私有保护  <br /></td></tr>
+<tr class="memitem:a75a8e2cd2df6082cd736f0a8b2006965 pub_methods_classneforce_1_1ftp__socket" id="r_a75a8e2cd2df6082cd736f0a8b2006965"><td class="memItemLeft">virtual <a class="el" href="structneforce_1_1ftp__tls__info.html">ftp_tls_info</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ftp__socket.html#a75a8e2cd2df6082cd736f0a8b2006965">get_tls_info</a> () const</td></tr>
+<tr class="memdesc:a75a8e2cd2df6082cd736f0a8b2006965 pub_methods_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取控制连接 TLS 状态  <br /></td></tr>
+<tr class="memitem:ae11a59786cb1d068f839ecace7aadaad pub_methods_classneforce_1_1ftp__socket" id="r_ae11a59786cb1d068f839ecace7aadaad"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ftp__socket.html#ae11a59786cb1d068f839ecace7aadaad">set_max_line_length</a> (<a class="el" href="classneforce_1_1byte__size.html">byte_size</a> limit) noexcept</td></tr>
+<tr class="memdesc:ae11a59786cb1d068f839ecace7aadaad pub_methods_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置单行读取上限  <br /></td></tr>
+<tr class="inherit_header pub_methods_classneforce_1_1tcp__socket"><td colspan="2">Public 成员函数 继承自 <a class="el" href="classneforce_1_1tcp__socket.html">neforce::tcp_socket</a></td></tr>
+<tr class="memitem:a81d6865a6306853ee0175463d116c49e pub_methods_classneforce_1_1tcp__socket" id="r_a81d6865a6306853ee0175463d116c49e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#a81d6865a6306853ee0175463d116c49e">tcp_socket</a> (<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd)</td></tr>
+<tr class="memdesc:a81d6865a6306853ee0175463d116c49e pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">从原生句柄构造  <br /></td></tr>
+<tr class="memitem:a463ea01092c37d93f77e9a9c2ff148c0 pub_methods_classneforce_1_1tcp__socket" id="r_a463ea01092c37d93f77e9a9c2ff148c0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#a463ea01092c37d93f77e9a9c2ff148c0">open</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a> f=ip_family::inet4)</td></tr>
+<tr class="memdesc:a463ea01092c37d93f77e9a9c2ff148c0 pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">打开 socket  <br /></td></tr>
+<tr class="memitem:aab06024893fd6ec0a3542344f7d1af64 pub_methods_classneforce_1_1tcp__socket" id="r_aab06024893fd6ec0a3542344f7d1af64"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#aab06024893fd6ec0a3542344f7d1af64">connect</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;endpoint, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout, bool was_blocking=true)</td></tr>
+<tr class="memdesc:aab06024893fd6ec0a3542344f7d1af64 pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到远程服务器  <br /></td></tr>
+<tr class="memitem:a0146c7f6d295457760a69418d93760ce pub_methods_classneforce_1_1tcp__socket" id="r_a0146c7f6d295457760a69418d93760ce"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#a0146c7f6d295457760a69418d93760ce">reset_close</a> () noexcept</td></tr>
+<tr class="memdesc:a0146c7f6d295457760a69418d93760ce pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">强制重置并关闭 socket  <br /></td></tr>
+<tr class="memitem:a5f23387a4e2c469e14877ac7b7b3776c pub_methods_classneforce_1_1tcp__socket" id="r_a5f23387a4e2c469e14877ac7b7b3776c"><td class="memItemLeft">virtual ssize_t&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#a5f23387a4e2c469e14877ac7b7b3776c">send</a> (<a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; const char &gt; data, int flags=0)</td></tr>
+<tr class="memdesc:a5f23387a4e2c469e14877ac7b7b3776c pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送数据  <br /></td></tr>
+<tr class="memitem:ac359ad778b92a4cfb424bc85dcb18ba3 pub_methods_classneforce_1_1tcp__socket" id="r_ac359ad778b92a4cfb424bc85dcb18ba3"><td class="memItemLeft">ssize_t&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#ac359ad778b92a4cfb424bc85dcb18ba3">send</a> (<a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; const char &gt; data, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout, int flags=0)</td></tr>
+<tr class="memdesc:ac359ad778b92a4cfb424bc85dcb18ba3 pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">带超时的发送数据  <br /></td></tr>
+<tr class="memitem:a47db41682920a6af19400051d63c7bb5 pub_methods_classneforce_1_1tcp__socket" id="r_a47db41682920a6af19400051d63c7bb5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#a47db41682920a6af19400051d63c7bb5">send_all</a> (<a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; const char &gt; data)</td></tr>
+<tr class="memdesc:a47db41682920a6af19400051d63c7bb5 pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送所有数据  <br /></td></tr>
+<tr class="memitem:a660888e044096d8f9b95282b71671daf pub_methods_classneforce_1_1tcp__socket" id="r_a660888e044096d8f9b95282b71671daf"><td class="memItemLeft">virtual ssize_t&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#a660888e044096d8f9b95282b71671daf">receive</a> (<a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; char &gt; buffer, int flags=0)</td></tr>
+<tr class="memdesc:a660888e044096d8f9b95282b71671daf pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收数据  <br /></td></tr>
+<tr class="memitem:afd614f43dcd278045ddbc027fc63ccb4 pub_methods_classneforce_1_1tcp__socket" id="r_afd614f43dcd278045ddbc027fc63ccb4"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; ssize_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#afd614f43dcd278045ddbc027fc63ccb4">receive_with_status</a> (<a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; char &gt; buffer, int flags=0)</td></tr>
+<tr class="memdesc:afd614f43dcd278045ddbc027fc63ccb4 pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收明文 TCP 数据并区分暂不可读与连接关闭  <br /></td></tr>
+<tr class="memitem:a4ba6f5e50891e69de3c15048fc410fed pub_methods_classneforce_1_1tcp__socket" id="r_a4ba6f5e50891e69de3c15048fc410fed"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; char &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#a4ba6f5e50891e69de3c15048fc410fed">receive_all</a> (size_t expected_size)</td></tr>
+<tr class="memdesc:a4ba6f5e50891e69de3c15048fc410fed pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收指定大小的所有数据  <br /></td></tr>
+<tr class="memitem:a42506372b37f5b7c6012a1f443bf4ef5 pub_methods_classneforce_1_1tcp__socket" id="r_a42506372b37f5b7c6012a1f443bf4ef5"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#a42506372b37f5b7c6012a1f443bf4ef5">is_ssl</a> () const noexcept</td></tr>
+<tr class="memdesc:a42506372b37f5b7c6012a1f443bf4ef5 pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否为 SSL/TLS socket  <br /></td></tr>
+<tr class="memitem:a99e81d6e0a7595360df40b7b0caafebb pub_methods_classneforce_1_1tcp__socket" id="r_a99e81d6e0a7595360df40b7b0caafebb"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; void &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#a99e81d6e0a7595360df40b7b0caafebb">async_connect</a> (<a class="el" href="classneforce_1_1ip__address.html">ip_address</a> endpoint, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:a99e81d6e0a7595360df40b7b0caafebb pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步连接到远程端点  <br /></td></tr>
+<tr class="memitem:a2016307bf6867ab95240e9bdb3850412 pub_methods_classneforce_1_1tcp__socket" id="r_a2016307bf6867ab95240e9bdb3850412"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#a2016307bf6867ab95240e9bdb3850412">async_read_some</a> (<a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; char &gt; buffer, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={}) override</td></tr>
+<tr class="memdesc:a2016307bf6867ab95240e9bdb3850412 pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步读取一次  <br /></td></tr>
+<tr class="memitem:aa89b3653c02a64db4924831f6b8dbabf pub_methods_classneforce_1_1tcp__socket" id="r_aa89b3653c02a64db4924831f6b8dbabf"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#aa89b3653c02a64db4924831f6b8dbabf">async_write_some</a> (<a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; const char &gt; buffer, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={}) override</td></tr>
+<tr class="memdesc:aa89b3653c02a64db4924831f6b8dbabf pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步写入一次  <br /></td></tr>
+<tr class="memitem:a41d37299d8132b045e38fade2c6d3971 pub_methods_classneforce_1_1tcp__socket" id="r_a41d37299d8132b045e38fade2c6d3971"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#a41d37299d8132b045e38fade2c6d3971">read_into</a> (<a class="el" href="classneforce_1_1registered__buffer.html">registered_buffer</a> &amp;buffer, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={}) override</td></tr>
+<tr class="memdesc:a41d37299d8132b045e38fade2c6d3971 pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">从注册缓冲槽读取  <br /></td></tr>
+<tr class="memitem:a4f0f56fffa9f3d5b0eb2903d175284f1 pub_methods_classneforce_1_1tcp__socket" id="r_a4f0f56fffa9f3d5b0eb2903d175284f1"><td class="memItemLeft"><a class="el" href="group___async_stream.html#ga2f4c95ac77d32c43b4d14bc4844ecc9f">io_model</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__socket.html#a4f0f56fffa9f3d5b0eb2903d175284f1">model</a> () const noexcept override</td></tr>
+<tr class="memdesc:a4f0f56fffa9f3d5b0eb2903d175284f1 pub_methods_classneforce_1_1tcp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取完成模型  <br /></td></tr>
+<tr class="inherit_header pub_methods_classneforce_1_1ip__socket"><td colspan="2">Public 成员函数 继承自 <a class="el" href="classneforce_1_1ip__socket.html">neforce::ip_socket</a></td></tr>
+<tr class="memitem:a4049446373a34fdb1368394b3d17540c pub_methods_classneforce_1_1ip__socket" id="r_a4049446373a34fdb1368394b3d17540c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ip__socket.html#a4049446373a34fdb1368394b3d17540c">ip_socket</a> (<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd) noexcept</td></tr>
+<tr class="memdesc:a4049446373a34fdb1368394b3d17540c pub_methods_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">从原生句柄构造  <br /></td></tr>
+<tr class="memitem:a7b68bd78b961f4ca792f385e296cdb22 pub_methods_classneforce_1_1ip__socket" id="r_a7b68bd78b961f4ca792f385e296cdb22"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a>&#160;</td><td class="memItemRight"><b>address_family</b> () const noexcept</td></tr>
+<tr class="memdesc:a7b68bd78b961f4ca792f385e296cdb22 pub_methods_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取地址族 <br /></td></tr>
+<tr class="memitem:a4931794a3b297db3646a6c8b85e9dec2 pub_methods_classneforce_1_1ip__socket" id="r_a4931794a3b297db3646a6c8b85e9dec2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ip__socket.html#a4931794a3b297db3646a6c8b85e9dec2">is_ipv4</a> () const noexcept</td></tr>
+<tr class="memdesc:a4931794a3b297db3646a6c8b85e9dec2 pub_methods_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否为 IPv4  <br /></td></tr>
+<tr class="memitem:ac145bfaba7d2e8640b40ea30e4b64e0c pub_methods_classneforce_1_1ip__socket" id="r_ac145bfaba7d2e8640b40ea30e4b64e0c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ip__socket.html#ac145bfaba7d2e8640b40ea30e4b64e0c">is_ipv6</a> () const noexcept</td></tr>
+<tr class="memdesc:ac145bfaba7d2e8640b40ea30e4b64e0c pub_methods_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否为 IPv6  <br /></td></tr>
+<tr class="memitem:a4cdbfc7ec62fb1980c9b432567c544b8 pub_methods_classneforce_1_1ip__socket" id="r_a4cdbfc7ec62fb1980c9b432567c544b8"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ip__socket.html#a4cdbfc7ec62fb1980c9b432567c544b8">connect</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;endpoint)</td></tr>
+<tr class="memdesc:a4cdbfc7ec62fb1980c9b432567c544b8 pub_methods_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到远程 TCP 端点  <br /></td></tr>
+<tr class="memitem:ac28c4d988187869d423dd9c881b6c1ad pub_methods_classneforce_1_1ip__socket" id="r_ac28c4d988187869d423dd9c881b6c1ad"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ip__socket.html#ac28c4d988187869d423dd9c881b6c1ad">close</a> () noexcept override</td></tr>
+<tr class="memdesc:ac28c4d988187869d423dd9c881b6c1ad pub_methods_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭 socket  <br /></td></tr>
+<tr class="inherit_header pub_methods_classneforce_1_1socket__base"><td colspan="2">Public 成员函数 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
+<tr class="memitem:a96b13619ad3567ac5d7048b9227bd298 pub_methods_classneforce_1_1socket__base" id="r_a96b13619ad3567ac5d7048b9227bd298"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a96b13619ad3567ac5d7048b9227bd298">socket_base</a> (<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd) noexcept</td></tr>
+<tr class="memdesc:a96b13619ad3567ac5d7048b9227bd298 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">从原生句柄构造  <br /></td></tr>
+<tr class="memitem:a4ed507bf6b8ee968c9eed440901fd9d9 pub_methods_classneforce_1_1socket__base" id="r_a4ed507bf6b8ee968c9eed440901fd9d9"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a4ed507bf6b8ee968c9eed440901fd9d9">native_handle</a> () const noexcept</td></tr>
+<tr class="memdesc:a4ed507bf6b8ee968c9eed440901fd9d9 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取原生句柄  <br /></td></tr>
+<tr class="memitem:a688c59e456551b33a230cb139dbd685a pub_methods_classneforce_1_1socket__base" id="r_a688c59e456551b33a230cb139dbd685a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a688c59e456551b33a230cb139dbd685a">is_open</a> () const noexcept</td></tr>
+<tr class="memdesc:a688c59e456551b33a230cb139dbd685a pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查 socket 是否已打开  <br /></td></tr>
+<tr class="memitem:ac4c5240cbfd92f1b31e3f8dc7093987a pub_methods_classneforce_1_1socket__base" id="r_ac4c5240cbfd92f1b31e3f8dc7093987a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ac4c5240cbfd92f1b31e3f8dc7093987a">operator bool</a> () const noexcept</td></tr>
+<tr class="memdesc:ac4c5240cbfd92f1b31e3f8dc7093987a pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">布尔转换运算符  <br /></td></tr>
+<tr class="memitem:a31410a8014df25c0c3d4d3a22d12eb38 pub_methods_classneforce_1_1socket__base" id="r_a31410a8014df25c0c3d4d3a22d12eb38"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a31410a8014df25c0c3d4d3a22d12eb38">open</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a> f, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256">type</a> t=<a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256af7b44cfafd5c52223d5498196c8a2e7b">type::stream</a>, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> p=<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ae271e2d9f011df547b9b98db5a3f287a">protocol::auto_</a>)</td></tr>
+<tr class="memdesc:a31410a8014df25c0c3d4d3a22d12eb38 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">打开 socket  <br /></td></tr>
+<tr class="memitem:a97f81e976fc2c7ee3022d05b48924a12 pub_methods_classneforce_1_1socket__base" id="r_a97f81e976fc2c7ee3022d05b48924a12"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a97f81e976fc2c7ee3022d05b48924a12">try_open</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a> f, <a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256">type</a> t=<a class="el" href="classneforce_1_1socket__base.html#a322e65239feb4f0d2fa3bf3763f31256af7b44cfafd5c52223d5498196c8a2e7b">type::stream</a>, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> p=<a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992ae271e2d9f011df547b9b98db5a3f287a">protocol::auto_</a>) noexcept</td></tr>
+<tr class="memdesc:a97f81e976fc2c7ee3022d05b48924a12 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试打开 socket  <br /></td></tr>
+<tr class="memitem:acf76f07c4bb9652e701eb39247850f76 pub_methods_classneforce_1_1socket__base" id="r_acf76f07c4bb9652e701eb39247850f76"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#acf76f07c4bb9652e701eb39247850f76">is_nonblocking</a> () const noexcept</td></tr>
+<tr class="memdesc:acf76f07c4bb9652e701eb39247850f76 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询是否为非阻塞模式  <br /></td></tr>
+<tr class="memitem:a9b75e2f51a01febdd29f2fd6941fd2ab pub_methods_classneforce_1_1socket__base" id="r_a9b75e2f51a01febdd29f2fd6941fd2ab"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a9b75e2f51a01febdd29f2fd6941fd2ab">set_nonblocking</a> (bool enable) noexcept</td></tr>
+<tr class="memdesc:a9b75e2f51a01febdd29f2fd6941fd2ab pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置非阻塞模式  <br /></td></tr>
+<tr class="memitem:ac0d78cde8681391cedca79f28e89119e pub_methods_classneforce_1_1socket__base" id="r_ac0d78cde8681391cedca79f28e89119e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ac0d78cde8681391cedca79f28e89119e">shutdown_send</a> () noexcept</td></tr>
+<tr class="memdesc:ac0d78cde8681391cedca79f28e89119e pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭发送方向  <br /></td></tr>
+<tr class="memitem:a852458c313e65acc1e74bc16130e0502 pub_methods_classneforce_1_1socket__base" id="r_a852458c313e65acc1e74bc16130e0502"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a852458c313e65acc1e74bc16130e0502">shutdown_receive</a> () noexcept</td></tr>
+<tr class="memdesc:a852458c313e65acc1e74bc16130e0502 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭接收方向  <br /></td></tr>
+<tr class="memitem:a53d78f352e1c34a1d54f475d6eaf7922 pub_methods_classneforce_1_1socket__base" id="r_a53d78f352e1c34a1d54f475d6eaf7922"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a53d78f352e1c34a1d54f475d6eaf7922">shutdown_both</a> () noexcept</td></tr>
+<tr class="memdesc:a53d78f352e1c34a1d54f475d6eaf7922 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭双向通信  <br /></td></tr>
+<tr class="memitem:a84923cbb37709d8b0c1fc4aa86e3cc93 pub_methods_classneforce_1_1socket__base" id="r_a84923cbb37709d8b0c1fc4aa86e3cc93"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a84923cbb37709d8b0c1fc4aa86e3cc93">set_option</a> (level<a class="el" href="classneforce_1_1socket__base.html#aec889920df86e2f5d303ba0dadc0f6f9">level</a> level<a class="el" href="classneforce_1_1socket__base.html#aec889920df86e2f5d303ba0dadc0f6f9">level</a>, int optname, const void *value, ::socklen_t len) noexcept</td></tr>
+<tr class="memdesc:a84923cbb37709d8b0c1fc4aa86e3cc93 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置socket选项  <br /></td></tr>
+<tr class="memitem:a132e95790a93dcbe26bf152bc36dfa50 pub_methods_classneforce_1_1socket__base" id="r_a132e95790a93dcbe26bf152bc36dfa50"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a132e95790a93dcbe26bf152bc36dfa50">get_option</a> (level<a class="el" href="classneforce_1_1socket__base.html#aec889920df86e2f5d303ba0dadc0f6f9">level</a> level<a class="el" href="classneforce_1_1socket__base.html#aec889920df86e2f5d303ba0dadc0f6f9">level</a>, int optname, void *optval, ::socklen_t *optlen) const noexcept</td></tr>
+<tr class="memdesc:a132e95790a93dcbe26bf152bc36dfa50 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取socket选项  <br /></td></tr>
+<tr class="memitem:a3fe176f51955f4696822063fb30d726a pub_methods_classneforce_1_1socket__base" id="r_a3fe176f51955f4696822063fb30d726a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a3fe176f51955f4696822063fb30d726a">get_reuse_address</a> () const noexcept</td></tr>
+<tr class="memdesc:a3fe176f51955f4696822063fb30d726a pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询地址重用  <br /></td></tr>
+<tr class="memitem:af311eb5e4b8693da9b1d1e16d0b10d13 pub_methods_classneforce_1_1socket__base" id="r_af311eb5e4b8693da9b1d1e16d0b10d13"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#af311eb5e4b8693da9b1d1e16d0b10d13">set_reuse_address</a> (bool enable=true) noexcept</td></tr>
+<tr class="memdesc:af311eb5e4b8693da9b1d1e16d0b10d13 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置地址重用  <br /></td></tr>
+<tr class="memitem:aa5bb48b1079264d9664fe804212faa37 pub_methods_classneforce_1_1socket__base" id="r_aa5bb48b1079264d9664fe804212faa37"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#aa5bb48b1079264d9664fe804212faa37">get_reuse_port</a> () const noexcept</td></tr>
+<tr class="memdesc:aa5bb48b1079264d9664fe804212faa37 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询端口重用  <br /></td></tr>
+<tr class="memitem:ad2cd6c991e1b7689ecffadc57ec44df5 pub_methods_classneforce_1_1socket__base" id="r_ad2cd6c991e1b7689ecffadc57ec44df5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ad2cd6c991e1b7689ecffadc57ec44df5">set_reuse_port</a> (bool enable=true) noexcept</td></tr>
+<tr class="memdesc:ad2cd6c991e1b7689ecffadc57ec44df5 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置端口重用  <br /></td></tr>
+<tr class="memitem:af49df530dda2a79b2c71300f8288bba7 pub_methods_classneforce_1_1socket__base" id="r_af49df530dda2a79b2c71300f8288bba7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#af49df530dda2a79b2c71300f8288bba7">get_keep_alive</a> () const noexcept</td></tr>
+<tr class="memdesc:af49df530dda2a79b2c71300f8288bba7 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询 TCP KeepAlive  <br /></td></tr>
+<tr class="memitem:ab55494ddb7435ace44483bf2a13d1b19 pub_methods_classneforce_1_1socket__base" id="r_ab55494ddb7435ace44483bf2a13d1b19"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ab55494ddb7435ace44483bf2a13d1b19">set_keep_alive</a> (bool enable=true) noexcept</td></tr>
+<tr class="memdesc:ab55494ddb7435ace44483bf2a13d1b19 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 TCP KeepAlive  <br /></td></tr>
+<tr class="memitem:a21579daf2fbc2531ab85713ed529e487 pub_methods_classneforce_1_1socket__base" id="r_a21579daf2fbc2531ab85713ed529e487"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a21579daf2fbc2531ab85713ed529e487">get_tcp_nodelay</a> () const noexcept</td></tr>
+<tr class="memdesc:a21579daf2fbc2531ab85713ed529e487 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询 Nagle 算法  <br /></td></tr>
+<tr class="memitem:a82ea11bfa98bbbd2ad2d9feeffd44782 pub_methods_classneforce_1_1socket__base" id="r_a82ea11bfa98bbbd2ad2d9feeffd44782"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a82ea11bfa98bbbd2ad2d9feeffd44782">set_tcp_nodelay</a> (bool enable=true) noexcept</td></tr>
+<tr class="memdesc:a82ea11bfa98bbbd2ad2d9feeffd44782 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置禁用 Nagle 算法  <br /></td></tr>
+<tr class="memitem:a520522c4fdfcdc32ab604032228b959f pub_methods_classneforce_1_1socket__base" id="r_a520522c4fdfcdc32ab604032228b959f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a520522c4fdfcdc32ab604032228b959f">get_receive_buffer_size</a> () const noexcept</td></tr>
+<tr class="memdesc:a520522c4fdfcdc32ab604032228b959f pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询接收缓冲区大小  <br /></td></tr>
+<tr class="memitem:a2b3e9bc783b3e3469bb213604220deed pub_methods_classneforce_1_1socket__base" id="r_a2b3e9bc783b3e3469bb213604220deed"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a2b3e9bc783b3e3469bb213604220deed">set_receive_buffer_size</a> (int size) noexcept</td></tr>
+<tr class="memdesc:a2b3e9bc783b3e3469bb213604220deed pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置接收缓冲区大小  <br /></td></tr>
+<tr class="memitem:a91af69f055fd07c06ce5e03f7714dfcc pub_methods_classneforce_1_1socket__base" id="r_a91af69f055fd07c06ce5e03f7714dfcc"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a91af69f055fd07c06ce5e03f7714dfcc">get_send_buffer_size</a> () const noexcept</td></tr>
+<tr class="memdesc:a91af69f055fd07c06ce5e03f7714dfcc pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询发送缓冲区大小  <br /></td></tr>
+<tr class="memitem:a5b90babf7b270d141fdeeab138550374 pub_methods_classneforce_1_1socket__base" id="r_a5b90babf7b270d141fdeeab138550374"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a5b90babf7b270d141fdeeab138550374">set_send_buffer_size</a> (int size) noexcept</td></tr>
+<tr class="memdesc:a5b90babf7b270d141fdeeab138550374 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置发送缓冲区大小  <br /></td></tr>
+<tr class="memitem:a67995540ea809991a0b57c04be823fc6 pub_methods_classneforce_1_1socket__base" id="r_a67995540ea809991a0b57c04be823fc6"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a67995540ea809991a0b57c04be823fc6">get_send_timeout</a> () const noexcept</td></tr>
+<tr class="memdesc:a67995540ea809991a0b57c04be823fc6 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取发送超时时间  <br /></td></tr>
+<tr class="memitem:a21e4ba35840c0cc904beaaf005a846b1 pub_methods_classneforce_1_1socket__base" id="r_a21e4ba35840c0cc904beaaf005a846b1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a21e4ba35840c0cc904beaaf005a846b1">set_send_timeout</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout) noexcept</td></tr>
+<tr class="memdesc:a21e4ba35840c0cc904beaaf005a846b1 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置发送超时时间  <br /></td></tr>
+<tr class="memitem:acbd2aa324a89474bde619a624e3c9844 pub_methods_classneforce_1_1socket__base" id="r_acbd2aa324a89474bde619a624e3c9844"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#acbd2aa324a89474bde619a624e3c9844">get_receive_timeout</a> () const noexcept</td></tr>
+<tr class="memdesc:acbd2aa324a89474bde619a624e3c9844 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取接收超时时间  <br /></td></tr>
+<tr class="memitem:a3e028a27cad5bca645c4d8f645751dfa pub_methods_classneforce_1_1socket__base" id="r_a3e028a27cad5bca645c4d8f645751dfa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a3e028a27cad5bca645c4d8f645751dfa">set_receive_timeout</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout) noexcept</td></tr>
+<tr class="memdesc:a3e028a27cad5bca645c4d8f645751dfa pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置接收超时时间  <br /></td></tr>
+<tr class="memitem:abaa18d7f634b115ad1989ec023c0bf32 pub_methods_classneforce_1_1socket__base" id="r_abaa18d7f634b115ad1989ec023c0bf32"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#abaa18d7f634b115ad1989ec023c0bf32">local_endpoint</a> () const</td></tr>
+<tr class="memdesc:abaa18d7f634b115ad1989ec023c0bf32 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取本地端点地址  <br /></td></tr>
+<tr class="memitem:ae1a4b45ff284ba83fac92aa5dc4a9adb pub_methods_classneforce_1_1socket__base" id="r_ae1a4b45ff284ba83fac92aa5dc4a9adb"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ae1a4b45ff284ba83fac92aa5dc4a9adb">remote_endpoint</a> () const</td></tr>
+<tr class="memdesc:ae1a4b45ff284ba83fac92aa5dc4a9adb pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取远程端点地址  <br /></td></tr>
+<tr class="memitem:ae7a4566c2df82eb0ba3fff8b5fc7df46 pub_methods_classneforce_1_1socket__base" id="r_ae7a4566c2df82eb0ba3fff8b5fc7df46"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ae7a4566c2df82eb0ba3fff8b5fc7df46">bind</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;endpoint)</td></tr>
+<tr class="memdesc:ae7a4566c2df82eb0ba3fff8b5fc7df46 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定 socket 到本地地址  <br /></td></tr>
+<tr class="memitem:aada611fdaa46fb9f055ef566be7fbd05 pub_methods_classneforce_1_1socket__base" id="r_aada611fdaa46fb9f055ef566be7fbd05"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#aada611fdaa46fb9f055ef566be7fbd05">listen</a> (int backlog)</td></tr>
+<tr class="memdesc:aada611fdaa46fb9f055ef566be7fbd05 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始监听连接  <br /></td></tr>
+<tr class="memitem:ad2ed90398249a4c85783df561aa53e83 pub_methods_classneforce_1_1socket__base" id="r_ad2ed90398249a4c85783df561aa53e83"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#ad2ed90398249a4c85783df561aa53e83">release</a> () noexcept</td></tr>
+<tr class="memdesc:ad2ed90398249a4c85783df561aa53e83 pub_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放 socket 所有权  <br /></td></tr>
+<tr class="inherit_header pub_methods_classneforce_1_1stream"><td colspan="2">Public 成员函数 继承自 <a class="el" href="classneforce_1_1stream.html">neforce::stream</a></td></tr>
+<tr class="memitem:afcdd767ffc3cfda52723b70bb6ad8e6a pub_methods_classneforce_1_1stream" id="r_afcdd767ffc3cfda52723b70bb6ad8e6a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1stream.html#afcdd767ffc3cfda52723b70bb6ad8e6a">bind_reactor</a> (<a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ctx) noexcept</td></tr>
+<tr class="memdesc:afcdd767ffc3cfda52723b70bb6ad8e6a pub_methods_classneforce_1_1stream"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定所属 reactor  <br /></td></tr>
+<tr class="memitem:aba1e2fac2fe4894e12ae8a6739ffff54 pub_methods_classneforce_1_1stream" id="r_aba1e2fac2fe4894e12ae8a6739ffff54"><td class="memItemLeft"><a class="el" href="classneforce_1_1reactor.html">reactor</a> *&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1stream.html#aba1e2fac2fe4894e12ae8a6739ffff54">get_reactor</a> () const noexcept</td></tr>
+<tr class="memdesc:aba1e2fac2fe4894e12ae8a6739ffff54 pub_methods_classneforce_1_1stream"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取所属 reactor  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
+额外继承的成员函数</h2></td></tr>
+<tr class="inherit_header pub_static_methods_classneforce_1_1socket__base"><td colspan="2">静态 Public 成员函数 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
+<tr class="memitem:a93213518244a4ced639f11db2b16a5d6 pub_static_methods_classneforce_1_1socket__base" id="r_a93213518244a4ced639f11db2b16a5d6"><td class="memItemLeft">static <a class="el" href="classneforce_1_1socket__base.html#a4b09afc94111cd02a8979962e3ceec0f">state</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a93213518244a4ced639f11db2b16a5d6">to_state</a> (<a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> raw, bool udp=false) noexcept</td></tr>
+<tr class="memdesc:a93213518244a4ced639f11db2b16a5d6 pub_static_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">将平台相关的原始状态码归一化为统一枚举  <br /></td></tr>
+<tr class="memitem:a60e36639f89ee4aef7c9c0b4146052cd pub_static_methods_classneforce_1_1socket__base" id="r_a60e36639f89ee4aef7c9c0b4146052cd"><td class="memItemLeft">static <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a60e36639f89ee4aef7c9c0b4146052cd">state_name</a> (<a class="el" href="classneforce_1_1socket__base.html#a4b09afc94111cd02a8979962e3ceec0f">state</a> st) noexcept</td></tr>
+<tr class="memdesc:a60e36639f89ee4aef7c9c0b4146052cd pub_static_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">将统一状态枚举转换为名称字符串  <br /></td></tr>
+<tr class="memitem:a9ecd15aca397ace821e12abd6e951a1a pub_static_methods_classneforce_1_1socket__base" id="r_a9ecd15aca397ace821e12abd6e951a1a"><td class="memItemLeft">static <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a9ecd15aca397ace821e12abd6e951a1a">state_name</a> (<a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> raw, bool udp) noexcept</td></tr>
+<tr class="memdesc:a9ecd15aca397ace821e12abd6e951a1a pub_static_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">将平台原始状态码直接转换为名称  <br /></td></tr>
+<tr class="memitem:a3451466fa1a95f6fbda4cd39b2f8cdf5 pub_static_methods_classneforce_1_1socket__base" id="r_a3451466fa1a95f6fbda4cd39b2f8cdf5"><td class="memItemLeft">static <a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1socket__base_1_1diag__entry.html">diag_entry</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1socket__base.html#a3451466fa1a95f6fbda4cd39b2f8cdf5">enumerate_sockets</a> (<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a> family, <a class="el" href="classneforce_1_1socket__base.html#a8cbdda2bb8a0e190c258eb25bb445992">protocol</a> proto)</td></tr>
+<tr class="memdesc:a3451466fa1a95f6fbda4cd39b2f8cdf5 pub_static_methods_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">枚举指定地址族与协议的套接字表  <br /></td></tr>
+<tr class="inherit_header pub_static_attribs_classneforce_1_1ftp__socket"><td colspan="2">静态 Public 属性 继承自 <a class="el" href="classneforce_1_1ftp__socket.html">neforce::ftp_socket</a></td></tr>
+<tr class="memitem:ae9b2d70146470e4253513927e5d59f94 pub_static_attribs_classneforce_1_1ftp__socket" id="r_ae9b2d70146470e4253513927e5d59f94"><td class="memItemLeft">
+static constexpr auto&#160;</td><td class="memItemRight"><b>max_line_length</b></td></tr>
+<tr class="memdesc:ae9b2d70146470e4253513927e5d59f94 pub_static_attribs_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">单行最大字节数 <br /></td></tr>
+<tr class="memitem:aafc5140924c2cdf0babf97cf1a748001 pub_static_attribs_classneforce_1_1ftp__socket" id="r_aafc5140924c2cdf0babf97cf1a748001"><td class="memItemLeft">
+static constexpr size_t&#160;</td><td class="memItemRight"><b>max_response_lines</b></td></tr>
+<tr class="memdesc:aafc5140924c2cdf0babf97cf1a748001 pub_static_attribs_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">单条回复最大行数 <br /></td></tr>
+<tr class="inherit_header pub_static_attribs_classneforce_1_1socket__base"><td colspan="2">静态 Public 属性 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
+<tr class="memitem:aac239511f1efda7c70753fa254b391ea pub_static_attribs_classneforce_1_1socket__base" id="r_aac239511f1efda7c70753fa254b391ea"><td class="memItemLeft">
+static constexpr int&#160;</td><td class="memItemRight"><b>max_backlog</b></td></tr>
+<tr class="memdesc:aac239511f1efda7c70753fa254b391ea pub_static_attribs_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大连接队列数常量 <br /></td></tr>
+<tr class="inherit_header pro_methods_classneforce_1_1ftp__socket"><td colspan="2">Protected 成员函数 继承自 <a class="el" href="classneforce_1_1ftp__socket.html">neforce::ftp_socket</a></td></tr>
+<tr class="memitem:a054ddb6d7daaa8d781cc0c092f12b13b pro_methods_classneforce_1_1ftp__socket" id="r_a054ddb6d7daaa8d781cc0c092f12b13b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ftp__socket.html#a054ddb6d7daaa8d781cc0c092f12b13b">ftp_socket</a> (<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd) noexcept</td></tr>
+<tr class="memdesc:a054ddb6d7daaa8d781cc0c092f12b13b pro_methods_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">从原生句柄构造  <br /></td></tr>
+<tr class="memitem:a34bb0e8a4a5a64773b216021d034c557 pro_methods_classneforce_1_1ftp__socket" id="r_a34bb0e8a4a5a64773b216021d034c557"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ftp__socket.html#a34bb0e8a4a5a64773b216021d034c557">ctrl_read_line</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;out)</td></tr>
+<tr class="memdesc:a34bb0e8a4a5a64773b216021d034c557 pro_methods_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取一行控制文本  <br /></td></tr>
+<tr class="memitem:aa1dc76a464bc72f0f719b0da097a5959 pro_methods_classneforce_1_1ftp__socket" id="r_aa1dc76a464bc72f0f719b0da097a5959"><td class="memItemLeft"><a class="el" href="structneforce_1_1ftp__response.html">ftp_response</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ftp__socket.html#aa1dc76a464bc72f0f719b0da097a5959">read_response</a> (size_t max_lines=<a class="el" href="classneforce_1_1ftp__socket.html#aafc5140924c2cdf0babf97cf1a748001">max_response_lines</a>)</td></tr>
+<tr class="memdesc:aa1dc76a464bc72f0f719b0da097a5959 pro_methods_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取一条完整回复  <br /></td></tr>
+<tr class="memitem:af683be6cf155976dea97355023b59c22 pro_methods_classneforce_1_1ftp__socket" id="r_af683be6cf155976dea97355023b59c22"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ftp__socket.html#af683be6cf155976dea97355023b59c22">send_response</a> (int code, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;msg)</td></tr>
+<tr class="memdesc:af683be6cf155976dea97355023b59c22 pro_methods_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送单行回复  <br /></td></tr>
+<tr class="memitem:acfb3f2083ab939a9e6ae8bd71d5988dd pro_methods_classneforce_1_1ftp__socket" id="r_acfb3f2083ab939a9e6ae8bd71d5988dd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ftp__socket.html#acfb3f2083ab939a9e6ae8bd71d5988dd">send_response</a> (const <a class="el" href="structneforce_1_1ftp__response.html">ftp_response</a> &amp;resp)</td></tr>
+<tr class="memdesc:acfb3f2083ab939a9e6ae8bd71d5988dd pro_methods_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送单行回复  <br /></td></tr>
+<tr class="memitem:a5ad69754e90b219cae0146e8fc1dec06 pro_methods_classneforce_1_1ftp__socket" id="r_a5ad69754e90b219cae0146e8fc1dec06"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ftp__socket.html#a5ad69754e90b219cae0146e8fc1dec06">send_multiline_response</a> (int code, const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;lines)</td></tr>
+<tr class="memdesc:a5ad69754e90b219cae0146e8fc1dec06 pro_methods_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送多行回复  <br /></td></tr>
+<tr class="memitem:a0ecf088ef6741b3a732dd9bb3478c1ce pro_methods_classneforce_1_1ftp__socket" id="r_a0ecf088ef6741b3a732dd9bb3478c1ce"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>drop_control_tls</b> () noexcept</td></tr>
+<tr class="memdesc:a0ecf088ef6741b3a732dd9bb3478c1ce pro_methods_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">清除控制连接 TLS 并保留数据连接 TLS 配置 <br /></td></tr>
+<tr class="inherit_header pro_attribs_classneforce_1_1ftp__socket"><td colspan="2">Protected 属性 继承自 <a class="el" href="classneforce_1_1ftp__socket.html">neforce::ftp_socket</a></td></tr>
+<tr class="memitem:a3407d16e1f4c7c6528f02ff6c02c6453 pro_attribs_classneforce_1_1ftp__socket" id="r_a3407d16e1f4c7c6528f02ff6c02c6453"><td class="memItemLeft">
+bool&#160;</td><td class="memItemRight"><b>tls_active_</b></td></tr>
+<tr class="memdesc:a3407d16e1f4c7c6528f02ff6c02c6453 pro_attribs_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">控制连接是否已启用 TLS <br /></td></tr>
+<tr class="memitem:a65bbbcaf9a1e9c8c90681404046c56d7 pro_attribs_classneforce_1_1ftp__socket" id="r_a65bbbcaf9a1e9c8c90681404046c56d7"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1ssl__stream.html">ssl_stream</a>&#160;</td><td class="memItemRight"><b>ctrl_ssl_</b></td></tr>
+<tr class="memdesc:a65bbbcaf9a1e9c8c90681404046c56d7 pro_attribs_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">控制连接 TLS 流 <br /></td></tr>
+<tr class="memitem:a55fdb123eb164f195d02f1829d7993bb pro_attribs_classneforce_1_1ftp__socket" id="r_a55fdb123eb164f195d02f1829d7993bb"><td class="memItemLeft">
+const <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> *&#160;</td><td class="memItemRight"><b>ssl_ctx_</b></td></tr>
+<tr class="memdesc:a55fdb123eb164f195d02f1829d7993bb pro_attribs_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前 TLS 上下文，不持有所有权 <br /></td></tr>
+<tr class="memitem:a700bcf9c5f5f97bfcb89a07d67ffeb01 pro_attribs_classneforce_1_1ftp__socket" id="r_a700bcf9c5f5f97bfcb89a07d67ffeb01"><td class="memItemLeft">
+bool&#160;</td><td class="memItemRight"><b>data_tls_</b></td></tr>
+<tr class="memdesc:a700bcf9c5f5f97bfcb89a07d67ffeb01 pro_attribs_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">数据连接是否启用 TLS <br /></td></tr>
+<tr class="memitem:a9919ccefb88249593909c89314d90256 pro_attribs_classneforce_1_1ftp__socket" id="r_a9919ccefb88249593909c89314d90256"><td class="memItemLeft">
+char&#160;</td><td class="memItemRight"><b>buffer_</b> [max_line_length.bytes()]</td></tr>
+<tr class="memdesc:a9919ccefb88249593909c89314d90256 pro_attribs_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">控制连接读取缓冲 <br /></td></tr>
+<tr class="memitem:a2bd4faf6958ce1d47fd9a9bddca969e1 pro_attribs_classneforce_1_1ftp__socket" id="r_a2bd4faf6958ce1d47fd9a9bddca969e1"><td class="memItemLeft">
+size_t&#160;</td><td class="memItemRight"><b>buffer_pos_</b></td></tr>
+<tr class="memdesc:a2bd4faf6958ce1d47fd9a9bddca969e1 pro_attribs_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前缓冲读位置 <br /></td></tr>
+<tr class="memitem:a899e001f943f2068ec8d0e55a8ce54bb pro_attribs_classneforce_1_1ftp__socket" id="r_a899e001f943f2068ec8d0e55a8ce54bb"><td class="memItemLeft">
+size_t&#160;</td><td class="memItemRight"><b>buffer_size_</b></td></tr>
+<tr class="memdesc:a899e001f943f2068ec8d0e55a8ce54bb pro_attribs_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前缓冲有效长度 <br /></td></tr>
+<tr class="memitem:aed80b74aeedde42ef9493e4373566de8 pro_attribs_classneforce_1_1ftp__socket" id="r_aed80b74aeedde42ef9493e4373566de8"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1byte__size.html">byte_size</a>&#160;</td><td class="memItemRight"><b>max_line_length_</b></td></tr>
+<tr class="memdesc:aed80b74aeedde42ef9493e4373566de8 pro_attribs_classneforce_1_1ftp__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前行长度上限 <br /></td></tr>
+<tr class="inherit_header pro_attribs_classneforce_1_1ip__socket"><td colspan="2">Protected 属性 继承自 <a class="el" href="classneforce_1_1ip__socket.html">neforce::ip_socket</a></td></tr>
+<tr class="memitem:ad112f248857893cb5b44a5d2acea8893 pro_attribs_classneforce_1_1ip__socket" id="r_ad112f248857893cb5b44a5d2acea8893"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a>&#160;</td><td class="memItemRight"><b>family_</b></td></tr>
+<tr class="memdesc:ad112f248857893cb5b44a5d2acea8893 pro_attribs_classneforce_1_1ip__socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">地址族 <br /></td></tr>
+<tr class="inherit_header pro_attribs_classneforce_1_1socket__base"><td colspan="2">Protected 属性 继承自 <a class="el" href="classneforce_1_1socket__base.html">neforce::socket_base</a></td></tr>
+<tr class="memitem:a03cd7eb62ba553b016a8742768b75050 pro_attribs_classneforce_1_1socket__base" id="r_a03cd7eb62ba553b016a8742768b75050"><td class="memItemLeft">
+<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a>&#160;</td><td class="memItemRight"><b>fd_</b></td></tr>
+<tr class="memdesc:a03cd7eb62ba553b016a8742768b75050 pro_attribs_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Socket 句柄 <br /></td></tr>
+<tr class="memitem:ad636c7b9448f24dcea9ae92e3b27c263 pro_attribs_classneforce_1_1socket__base" id="r_ad636c7b9448f24dcea9ae92e3b27c263"><td class="memItemLeft">
+bool&#160;</td><td class="memItemRight"><b>nonblocking_</b></td></tr>
+<tr class="memdesc:ad636c7b9448f24dcea9ae92e3b27c263 pro_attribs_classneforce_1_1socket__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">非阻塞模式状态跟踪 <br /></td></tr>
+<tr class="inherit_header pro_attribs_classneforce_1_1stream"><td colspan="2">Protected 属性 继承自 <a class="el" href="classneforce_1_1stream.html">neforce::stream</a></td></tr>
+<tr class="memitem:a97d884f6b26279f1e5ee3bb172629e65 pro_attribs_classneforce_1_1stream" id="r_a97d884f6b26279f1e5ee3bb172629e65"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1reactor.html">reactor</a> *&#160;</td><td class="memItemRight"><b>reactor_</b></td></tr>
+<tr class="memdesc:a97d884f6b26279f1e5ee3bb172629e65 pro_attribs_classneforce_1_1stream"><td class="mdescLeft">&#160;</td><td class="mdescRight">所属事件循环 <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>FTP 服务端控制会话 </p>
+<p>本类内置常用 RFC 959 命令分派，并把所有路径限制在 <span class="tt"><a class="el" href="structneforce_1_1ftp__session_1_1config.html#aa3ab0f3f4a014f72af1223ac6f68a972" title="虚拟根目录；为空时使用当前工作目录">config::root</a></span> 之下：</p><ul>
+<li>认证：USER/PASS/ACCT、匿名登录与自定义认证回调</li>
+<li>目录：PWD/CWD/CDUP/MKD/RMD/LIST/NLST/MLSD/MLST</li>
+<li>文件：RETR/STOR/APPE/REST/SIZE/MDTM/DELE/RNFR/RNTO</li>
+<li>传输：TYPE A/I、PASV/EPSV/PORT/EPRT、AUTH TLS/PBSZ/PROT/CCC、客户端证书</li>
+</ul>
+<dl class="section warning"><dt>警告</dt><dd>生产环境应设置 <span class="tt">require_tls</span> 或仅允许显式 TLS 后再放行 USER/PASS </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="ftp__session_8hpp_source.html">ftp_session.hpp</a> 第 <a class="el" href="ftp__session_8hpp_source.html#l00036">36</a> 行定义.</p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">成员类型定义说明</h2>
+<a id="a7b0e00a857905ac7f681fb0dd54a6d00" name="a7b0e00a857905ac7f681fb0dd54a6d00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b0e00a857905ac7f681fb0dd54a6d00">&#9670;&#160;</a></span>authenticator_handler</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a7b0e00a857905ac7f681fb0dd54a6d00">neforce::ftp_session::authenticator_handler</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>认证回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">username</td><td>用户名 </td></tr>
+    <tr><td class="paramname">password</td><td>口令 </td></tr>
+    <tr><td class="paramname">reason</td><td>失败原因，输出参数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>凭据有效返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="ftp__session_8hpp_source.html">ftp_session.hpp</a> 第 <a class="el" href="ftp__session_8hpp_source.html#l00064">64</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="ae00fcd4d77b4b5ce7eb12181ffbc1940" name="ae00fcd4d77b4b5ce7eb12181ffbc1940"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae00fcd4d77b4b5ce7eb12181ffbc1940">&#9670;&#160;</a></span>ftp_session()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::ftp_session::ftp_session </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>sock</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从已接受的 TCP socket 构造会话 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sock</td><td>TCP socket </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ae00fcd4d77b4b5ce7eb12181ffbc1940">ftp_session()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ae00fcd4d77b4b5ce7eb12181ffbc1940">ftp_session()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a7064dda0541a73151d1f47fe5bcf3d63" name="a7064dda0541a73151d1f47fe5bcf3d63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7064dda0541a73151d1f47fe5bcf3d63">&#9670;&#160;</a></span>accept_data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1ftp__data__channel.html">ftp_data_channel</a> &gt; neforce::ftp_session::accept_data </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>接受被动模式数据连接 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timeout</td><td>超时时间 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>数据通道，超时返回空 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a7064dda0541a73151d1f47fe5bcf3d63">accept_data()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a7064dda0541a73151d1f47fe5bcf3d63">accept_data()</a>.</p>
+
+</div>
+</div>
+<a id="a43b556ccdee344541d6a8cf543cd5c43" name="a43b556ccdee344541d6a8cf543cd5c43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43b556ccdee344541d6a8cf543cd5c43">&#9670;&#160;</a></span>accept_tls()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_session::accept_tls </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>执行服务端 TLS 握手 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ctx</td><td>TLS 上下文 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1ssl__exception.html" title="SSL操作异常">ssl_exception</a></td><td>握手失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a43b556ccdee344541d6a8cf543cd5c43">accept_tls()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a43b556ccdee344541d6a8cf543cd5c43">accept_tls()</a>.</p>
+
+</div>
+</div>
+<a id="a1300986270052069c7e73c66ce568bec" name="a1300986270052069c7e73c66ce568bec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1300986270052069c7e73c66ce568bec">&#9670;&#160;</a></span>current_directory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp; neforce::ftp_session::current_directory </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>当前虚拟工作目录 </p>
+<dl class="section return"><dt>返回</dt><dd>绝对虚拟路径 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a1300986270052069c7e73c66ce568bec">current_directory()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a1300986270052069c7e73c66ce568bec">current_directory()</a>.</p>
+
+</div>
+</div>
+<a id="a9df293532d4cd6c154884bd85e1a41f2" name="a9df293532d4cd6c154884bd85e1a41f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9df293532d4cd6c154884bd85e1a41f2">&#9670;&#160;</a></span>data_session_reused()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::ftp_session::data_session_reused </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>最近一次数据连接是否复用了控制连接 TLS 会话 </p>
+<dl class="section return"><dt>返回</dt><dd>复用返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a9df293532d4cd6c154884bd85e1a41f2">data_session_reused()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a9df293532d4cd6c154884bd85e1a41f2">data_session_reused()</a>.</p>
+
+</div>
+</div>
+<a id="afe119c531856f4ccd43c454b3ce60fb2" name="afe119c531856f4ccd43c454b3ce60fb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe119c531856f4ccd43c454b3ce60fb2">&#9670;&#160;</a></span>enter_passive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1ports.html">ports</a> neforce::ftp_session::enter_passive </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_family</a></td>          <td class="paramname"><span class="paramname"><em>family</em></span><span class="paramdefsep"> = </span><span class="paramdefval">ip_family::inet4</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>进入被动模式并打开监听器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">family</td><td>监听地址族 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>监听端口 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1socket__exception.html" title="Socket 操作异常类">socket_exception</a></td><td>绑定失败时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structftp__exception.html" title="FTP 操作异常类">ftp_exception</a></td><td>配置禁止被动模式时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#afe119c531856f4ccd43c454b3ce60fb2">enter_passive()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#afe119c531856f4ccd43c454b3ce60fb2">enter_passive()</a>.</p>
+
+</div>
+</div>
+<a id="ab131b6dca341c32960a0afe7f96133a1" name="ab131b6dca341c32960a0afe7f96133a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab131b6dca341c32960a0afe7f96133a1">&#9670;&#160;</a></span>get_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1ftp__session_1_1config.html">config</a> &amp; neforce::ftp_session::get_config </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取会话配置 </p>
+<dl class="section return"><dt>返回</dt><dd>当前配置 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ab131b6dca341c32960a0afe7f96133a1">get_config()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ab131b6dca341c32960a0afe7f96133a1">get_config()</a>.</p>
+
+</div>
+</div>
+<a id="a6d4d28f075614571dcd0bf4d5caf5791" name="a6d4d28f075614571dcd0bf4d5caf5791"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d4d28f075614571dcd0bf4d5caf5791">&#9670;&#160;</a></span>is_authenticated()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::ftp_session::is_authenticated </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否已认证 </p>
+<dl class="section return"><dt>返回</dt><dd>已登录返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a152fc0c161c08d8a3fe17f3515db926f" name="a152fc0c161c08d8a3fe17f3515db926f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a152fc0c161c08d8a3fe17f3515db926f">&#9670;&#160;</a></span>open_active()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1ftp__data__channel.html">ftp_data_channel</a> neforce::ftp_session::open_active </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>argument</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>extended</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>建立主动模式数据连接 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">argument</td><td>PORT 或 EPRT 参数 </td></tr>
+    <tr><td class="paramname">extended</td><td>true 表示 EPRT </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已连接的数据通道 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structftp__exception.html" title="FTP 操作异常类">ftp_exception</a></td><td>地址与控制连接对端不一致、未启用主动模式或连接失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a152fc0c161c08d8a3fe17f3515db926f">open_active()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a152fc0c161c08d8a3fe17f3515db926f">open_active()</a>.</p>
+
+</div>
+</div>
+<a id="a452896832f2e9d879c7172c79222321a" name="a452896832f2e9d879c7172c79222321a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a452896832f2e9d879c7172c79222321a">&#9670;&#160;</a></span>read_command()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1ftp__command.html">ftp_command</a> neforce::ftp_session::read_command </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取一条命令 </p>
+<dl class="section return"><dt>返回</dt><dd>解析后的命令 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structftp__exception.html" title="FTP 操作异常类">ftp_exception</a></td><td>连接关闭、命令为空或格式非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a452896832f2e9d879c7172c79222321a">read_command()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a452896832f2e9d879c7172c79222321a">read_command()</a>.</p>
+
+</div>
+</div>
+<a id="a25bb3328637a6a71e8a379cca0661e65" name="a25bb3328637a6a71e8a379cca0661e65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25bb3328637a6a71e8a379cca0661e65">&#9670;&#160;</a></span>reply() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_session::reply </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1ftp__response.html">ftp_response</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>发送单行回复 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">response</td><td>回复对象 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a00998a6a5652e3dbc4c327e79e8ba88c">reply()</a>.</p>
+
+</div>
+</div>
+<a id="a00998a6a5652e3dbc4c327e79e8ba88c" name="a00998a6a5652e3dbc4c327e79e8ba88c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00998a6a5652e3dbc4c327e79e8ba88c">&#9670;&#160;</a></span>reply() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_session::reply </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>code</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>message</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>发送单行回复 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">code</td><td>回复码 </td></tr>
+    <tr><td class="paramname">message</td><td>回复文本 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a00998a6a5652e3dbc4c327e79e8ba88c">reply()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a25bb3328637a6a71e8a379cca0661e65">reply()</a> , 以及 <a class="el" href="#a00998a6a5652e3dbc4c327e79e8ba88c">reply()</a>.</p>
+
+</div>
+</div>
+<a id="a9daf516d974f6b4be56a5627145b4a77" name="a9daf516d974f6b4be56a5627145b4a77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9daf516d974f6b4be56a5627145b4a77">&#9670;&#160;</a></span>reply_epsv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_session::reply_epsv </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>发送 EPSV 回复 </p>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structftp__exception.html" title="FTP 操作异常类">ftp_exception</a></td><td>未进入被动模式时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a9daf516d974f6b4be56a5627145b4a77">reply_epsv()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a9daf516d974f6b4be56a5627145b4a77">reply_epsv()</a>.</p>
+
+</div>
+</div>
+<a id="a2ead3e693ad2bf87cca83d6b47f28401" name="a2ead3e693ad2bf87cca83d6b47f28401"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ead3e693ad2bf87cca83d6b47f28401">&#9670;&#160;</a></span>reply_multiline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_session::reply_multiline </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>code</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lines</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>发送多行回复 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">code</td><td>回复码 </td></tr>
+    <tr><td class="paramname">lines</td><td>至少两行 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a2ead3e693ad2bf87cca83d6b47f28401">reply_multiline()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a2ead3e693ad2bf87cca83d6b47f28401">reply_multiline()</a>.</p>
+
+</div>
+</div>
+<a id="afdc600f8c5f5de41a1be3ddd90b3ac88" name="afdc600f8c5f5de41a1be3ddd90b3ac88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdc600f8c5f5de41a1be3ddd90b3ac88">&#9670;&#160;</a></span>reply_pasv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_session::reply_pasv </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>发送 PASV 回复 </p>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structftp__exception.html" title="FTP 操作异常类">ftp_exception</a></td><td>未进入被动模式或地址不是 IPv4 时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#afdc600f8c5f5de41a1be3ddd90b3ac88">reply_pasv()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#afdc600f8c5f5de41a1be3ddd90b3ac88">reply_pasv()</a>.</p>
+
+</div>
+</div>
+<a id="a2f441c4818ed672f10e445191b494499" name="a2f441c4818ed672f10e445191b494499"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f441c4818ed672f10e445191b494499">&#9670;&#160;</a></span>requires_data_tls()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::ftp_session::requires_data_tls </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否要求数据连接 TLS </p>
+<dl class="section return"><dt>返回</dt><dd>配置值 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a2f441c4818ed672f10e445191b494499">requires_data_tls()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a2f441c4818ed672f10e445191b494499">requires_data_tls()</a>.</p>
+
+</div>
+</div>
+<a id="a1e7fa395ad8db6e747b97aee32312086" name="a1e7fa395ad8db6e747b97aee32312086"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e7fa395ad8db6e747b97aee32312086">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_session::run </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>运行命令循环直到客户端退出或连接关闭 </p>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structftp__exception.html" title="FTP 操作异常类">ftp_exception</a></td><td>根目录无效时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a1e7fa395ad8db6e747b97aee32312086">run()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a1e7fa395ad8db6e747b97aee32312086">run()</a>.</p>
+
+</div>
+</div>
+<a id="a40db625e0b6321b1de522a95204d5b0e" name="a40db625e0b6321b1de522a95204d5b0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40db625e0b6321b1de522a95204d5b0e">&#9670;&#160;</a></span>set_authenticator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_session::set_authenticator </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a7b0e00a857905ac7f681fb0dd54a6d00">authenticator_handler</a></td>          <td class="paramname"><span class="paramname"><em>auth</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置认证回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">auth</td><td>认证回调，为空时仅允许匿名登录 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a40db625e0b6321b1de522a95204d5b0e">set_authenticator()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a40db625e0b6321b1de522a95204d5b0e">set_authenticator()</a>.</p>
+
+</div>
+</div>
+<a id="a7f7468a0fd8c403cd241f7df64150b14" name="a7f7468a0fd8c403cd241f7df64150b14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f7468a0fd8c403cd241f7df64150b14">&#9670;&#160;</a></span>set_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_session::set_config </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1ftp__session_1_1config.html">config</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置会话配置 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cfg</td><td>配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a7f7468a0fd8c403cd241f7df64150b14">set_config()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a7f7468a0fd8c403cd241f7df64150b14">set_config()</a>.</p>
+
+</div>
+</div>
+<a id="a9fb564120ed9cec97b0010a5b4c0c6ee" name="a9fb564120ed9cec97b0010a5b4c0c6ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fb564120ed9cec97b0010a5b4c0c6ee">&#9670;&#160;</a></span>set_data_protection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_session::set_data_protection </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ftp__constants_8hpp.html#aa7898b634bd8a16d2b8b7e03bcd56237">data_protection</a></td>          <td class="paramname"><span class="paramname"><em>level</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>校验并使用客户端提供的数据连接保护级别 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">level</td><td>PROT C 或 PROT P </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structftp__exception.html" title="FTP 操作异常类">ftp_exception</a></td><td>控制连接未启用 TLS 时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a9fb564120ed9cec97b0010a5b4c0c6ee">set_data_protection()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a9fb564120ed9cec97b0010a5b4c0c6ee">set_data_protection()</a>.</p>
+
+</div>
+</div>
+<a id="aac867dd56cb92916e1dc4340b8917472" name="aac867dd56cb92916e1dc4340b8917472"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac867dd56cb92916e1dc4340b8917472">&#9670;&#160;</a></span>set_tls_context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_session::set_tls_context </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置显式/隐式 TLS 上下文 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ctx</td><td>TLS 上下文 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#aac867dd56cb92916e1dc4340b8917472">set_tls_context()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aac867dd56cb92916e1dc4340b8917472">set_tls_context()</a>.</p>
+
+</div>
+</div>
+<a id="ae0199733f6d505aa28d6f4fbc035d916" name="ae0199733f6d505aa28d6f4fbc035d916"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0199733f6d505aa28d6f4fbc035d916">&#9670;&#160;</a></span>start_data_tls()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_session::start_data_tls </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ftp__data__channel.html">ftp_data_channel</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>channel</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>在数据连接上执行服务端 TLS 握手 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">channel</td><td>数据通道 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structftp__exception.html" title="FTP 操作异常类">ftp_exception</a></td><td>控制连接未启用 TLS 时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1ssl__exception.html" title="SSL操作异常">ssl_exception</a></td><td>握手失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ae0199733f6d505aa28d6f4fbc035d916">start_data_tls()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ae0199733f6d505aa28d6f4fbc035d916">start_data_tls()</a>.</p>
+
+</div>
+</div>
+<a id="a9391edea772430f59add46da81223f95" name="a9391edea772430f59add46da81223f95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9391edea772430f59add46da81223f95">&#9670;&#160;</a></span>start_implicit_tls()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ftp_session::start_implicit_tls </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>以隐式 TLS 启动会话 </p>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structftp__exception.html" title="FTP 操作异常类">ftp_exception</a></td><td>未设置 TLS 上下文时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1ssl__exception.html" title="SSL操作异常">ssl_exception</a></td><td>握手失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a9391edea772430f59add46da81223f95">start_implicit_tls()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a9391edea772430f59add46da81223f95">start_implicit_tls()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="ftp__session_8hpp_source.html">ftp_session.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1ftp__session.html">ftp_session</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

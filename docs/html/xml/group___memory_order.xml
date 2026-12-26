@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___memory_order" kind="group">
     <compoundname>MemoryOrder</compoundname>
     <title>原子内存序</title>
@@ -64,7 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" line="163" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" bodystart="163" bodyend="170"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" line="162" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" bodystart="162" bodyend="169"/>
       </memberdef>
       <memberdef kind="enum" id="group___memory_order_1gab929dd7161018c9091d124d0ac6c6ffc" prot="public" static="no" strong="yes">
         <type>int64_t</type>
@@ -147,15 +147,14 @@
         </briefdescription>
         <detaileddescription>
 <para>用于扩展memory_order的功能，支持硬件锁消除（HLE）等高级特性。</para>
-<para><xrefsect id="deprecated_1_deprecated000001"><xreftitle>弃用</xreftitle><xrefdescription><para>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE 和RTM）已在后续处理器中被弃用或默认禁用。使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE 功能，并在运行时做好fallback 处理。</para>
-</xrefdescription></xrefsect></para>
-<para><simplesect kind="see"><para><ulink url="https://www.intel.com/content/www/us/en/docs/cpp-compiler/developer-guide-reference/2021-8/intel-transactional-synchronization-extensions.html">https://www.intel.com/content/www/us/en/docs/cpp-compiler/developer-guide-reference/2021-8/intel-transactional-synchronization-extensions.html</ulink> </para>
+<para><xrefsect id="deprecated_1_deprecated000002"><xreftitle>弃用</xreftitle><xrefdescription><para>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE和RTM）已在后续处理器中被弃用或默认禁用。 使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE功能，并在运行时做好fallback 处理。 </para>
+</xrefdescription></xrefsect><simplesect kind="see"><para><ulink url="https://www.intel.com/content/www/us/en/support/articles/000059422/processors.html">https://www.intel.com/content/www/us/en/support/articles/000059422/processors.html</ulink> </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" line="201" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" bodystart="201" bodyend="210"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" line="197" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" bodystart="197" bodyend="206"/>
       </memberdef>
       <memberdef kind="enum" id="group___memory_order_1ga70f7c11acf5775a627a045a3ef2e9bb3" prot="public" static="no" strong="yes">
         <type>uint32_t</type>
@@ -219,14 +218,14 @@
 <para>RTM事务状态标志位定义 </para>
         </briefdescription>
         <detaileddescription>
-<para><xrefsect id="deprecated_1_deprecated000004"><xreftitle>弃用</xreftitle><xrefdescription><para>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE 和RTM）已在后续处理器中被弃用或默认禁用。使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE 功能，并在运行时做好fallback 处理。 </para>
-</xrefdescription></xrefsect><simplesect kind="see"><para><ulink url="https://www.intel.com/content/www/us/en/docs/cpp-compiler/developer-guide-reference/2021-8/intel-transactional-synchronization-extensions.html">https://www.intel.com/content/www/us/en/docs/cpp-compiler/developer-guide-reference/2021-8/intel-transactional-synchronization-extensions.html</ulink> </para>
+<para><xrefsect id="deprecated_1_deprecated000005"><xreftitle>弃用</xreftitle><xrefdescription><para>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE和RTM）已在后续处理器中被弃用或默认禁用。 使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE功能，并在运行时做好fallback 处理。 </para>
+</xrefdescription></xrefsect><simplesect kind="see"><para><ulink url="https://www.intel.com/content/www/us/en/support/articles/000059422/processors.html">https://www.intel.com/content/www/us/en/support/articles/000059422/processors.html</ulink> </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" line="249" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" bodystart="249" bodyend="256"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" line="244" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" bodystart="244" bodyend="251"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="var">
@@ -236,7 +235,6 @@
         <argsstring></argsstring>
         <name>memory_order_relaxed</name>
         <qualifiedname>neforce::memory_order_relaxed</qualifiedname>
-        <initializer>= memory_order::relaxed</initializer>
         <briefdescription>
 <para>宽松内存顺序常量 </para>
         </briefdescription>
@@ -244,36 +242,40 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" line="173" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" bodystart="173" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" line="172" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" bodystart="172" bodyend="-1"/>
         <referencedby refid="classneforce_1_1hazard__pointer__domain_1ae6bded5a5c5d730616a2f0048da781c2" compoundref="hazard__ptr_8hpp" startline="302" endline="320">neforce::hazard_pointer_domain::acquire_record</referencedby>
-        <referencedby refid="structneforce_1_1exception__ptr_1_1ecb_1a94c693ef395cc792b3c02db07b310475" compoundref="exception__ptr_8hpp" startline="142" endline="142">neforce::exception_ptr::ecb::add_ref</referencedby>
+        <referencedby refid="structneforce_1_1exception__ptr_1_1ecb_1a94c693ef395cc792b3c02db07b310475" compoundref="exception__ptr_8hpp" startline="210" endline="210">neforce::exception_ptr::ecb::add_ref</referencedby>
         <referencedby refid="classneforce_1_1tree__barrier_1a8e86b8282173c7b192d5925899e94f36" compoundref="barrier_8hpp" startline="150" endline="168">neforce::tree_barrier&lt; CmplFunc &gt;::arrive</referencedby>
         <referencedby refid="classneforce_1_1tree__barrier_1a7937b4b1d8b5be5505a4a2c383eee8e8" compoundref="barrier_8hpp" startline="187" endline="190">neforce::tree_barrier&lt; CmplFunc &gt;::arrive_and_drop</referencedby>
-        <referencedby refid="group___atomic_operations_1gac15a7695340937c57942947daf0fbd45" compoundref="atomic__base_8hpp" startline="1219" endline="1226">neforce::atomic_add_fetch_any</referencedby>
-        <referencedby refid="group___atomic_operations_1gadcbfa52c73f3136a571ed7d092d03ba7" compoundref="atomic__base_8hpp" startline="1158" endline="1172">neforce::atomic_exchange_any</referencedby>
-        <referencedby refid="group___atomic_operations_1ga802d30a13b4490df6848798d2b5675ed" compoundref="atomic__base_8hpp" startline="1183" endline="1190">neforce::atomic_fetch_add_any</referencedby>
-        <referencedby refid="group___atomic_operations_1ga2f23f6b3077f1340caea966727f82fac" compoundref="atomic__base_8hpp" startline="1201" endline="1208">neforce::atomic_fetch_sub_any</referencedby>
+        <referencedby refid="group___atomic_operations_1gac15a7695340937c57942947daf0fbd45" compoundref="atomic__base_8hpp" startline="1241" endline="1248">neforce::atomic_add_fetch_any</referencedby>
+        <referencedby refid="group___atomic_operations_1gadcbfa52c73f3136a571ed7d092d03ba7" compoundref="atomic__base_8hpp" startline="1180" endline="1194">neforce::atomic_exchange_any</referencedby>
+        <referencedby refid="group___atomic_operations_1ga802d30a13b4490df6848798d2b5675ed" compoundref="atomic__base_8hpp" startline="1205" endline="1212">neforce::atomic_fetch_add_any</referencedby>
+        <referencedby refid="group___atomic_operations_1ga2f23f6b3077f1340caea966727f82fac" compoundref="atomic__base_8hpp" startline="1223" endline="1230">neforce::atomic_fetch_sub_any</referencedby>
         <referencedby refid="group___atomic_operations_1ga0c7523469d181e016485d0bc47adc56a" compoundref="atomic__base_8hpp" startline="83" endline="91">neforce::atomic_signal_fence</referencedby>
-        <referencedby refid="group___atomic_operations_1gadc536e7355d5d3a50d9fbb8c5101d9db" compoundref="atomic__base_8hpp" startline="1110" endline="1119">neforce::atomic_store_any</referencedby>
-        <referencedby refid="group___atomic_operations_1ga9c2e4eb7edd02e7ddc8aace43d21ac5c" compoundref="atomic__base_8hpp" startline="1237" endline="1244">neforce::atomic_sub_fetch_any</referencedby>
+        <referencedby refid="group___atomic_operations_1gadc536e7355d5d3a50d9fbb8c5101d9db" compoundref="atomic__base_8hpp" startline="1132" endline="1141">neforce::atomic_store_any</referencedby>
+        <referencedby refid="group___atomic_operations_1ga9c2e4eb7edd02e7ddc8aace43d21ac5c" compoundref="atomic__base_8hpp" startline="1259" endline="1266">neforce::atomic_sub_fetch_any</referencedby>
         <referencedby refid="group___atomic_operations_1gae9656f9aa30f60a6ffe54121d4a6fcd7" compoundref="atomic__base_8hpp" startline="45" endline="71">neforce::atomic_thread_fence</referencedby>
         <referencedby refid="classneforce_1_1once__flag_1a6b72113ff3b073878b5fc971d6fe1026" compoundref="call__once_8hpp" startline="69" endline="100">neforce::once_flag::call_once</referencedby>
-        <referencedby refid="classneforce_1_1cancellation__token_1afa9cbab67af530c744ea36450c759add" compoundref="generator_8hpp" startline="97" endline="102">neforce::cancellation_token::cancellation_token</referencedby>
-        <referencedby refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="273" endline="289">neforce::cmpexch_failure_order</referencedby>
-        <referencedby refid="classneforce_1_1strand_1a146903a9919ec228d346d771177eb74e" compoundref="strand_8hpp" startline="93" endline="102">neforce::strand::dispatch</referencedby>
-        <referencedby refid="group___thread_pool_1gac0f18cc77f10e8256399e872c945265d">neforce::get_current_task_group</referencedby>
-        <referencedby refid="structneforce_1_1task__group_1a63fbf4a1b83c6c8ef78b366920055f4e" compoundref="thread__pool_8hpp" startline="52" endline="52">neforce::task_group::increment</referencedby>
-        <referencedby refid="classneforce_1_1lock__free__queue_1a1ad4fee33d192832a72c2298547238e2" compoundref="lock__free__queue_8hpp" startline="719" endline="723">neforce::lock_free_queue&lt; T &gt;::lock_free_queue</referencedby>
-        <referencedby refid="classneforce_1_1cancellation__token_1a8812668c7baeb3034b78cff6cad37187" compoundref="generator_8hpp" startline="109" endline="120">neforce::cancellation_token::operator=</referencedby>
+        <referencedby refid="structneforce_1_1http_1_1proxy__cancel__token_1a2da48511e1b37446f3c8b9f393ae9aca" compoundref="reverse__proxy_8hpp" startline="40" endline="40">neforce::http::proxy_cancel_token::cancel</referencedby>
+        <referencedby refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="268" endline="284">neforce::cmpexch_failure_order</referencedby>
+        <referencedby refid="group___thread_1gac0f18cc77f10e8256399e872c945265d">neforce::get_current_task_group</referencedby>
+        <referencedby refid="structneforce_1_1task__group_1a63fbf4a1b83c6c8ef78b366920055f4e" compoundref="thread__pool_8hpp" startline="57" endline="57">neforce::task_group::increment</referencedby>
+        <referencedby refid="structneforce_1_1http_1_1proxy__cancel__token_1a7bafbe4e61d5a5d02c8c895f2ad63678" compoundref="reverse__proxy_8hpp" startline="45" endline="45">neforce::http::proxy_cancel_token::is_cancelled</referencedby>
+        <referencedby refid="classneforce_1_1lock__free__queue_1a2e9744125633a56153f59ab879cdda43" compoundref="lock__free__queue_8hpp" startline="453" endline="457">neforce::lock_free_queue&lt; T, Traits &gt;::lock_free_queue</referencedby>
+        <referencedby refid="classneforce_1_1lock__free__queue_1a7623a306c22b003e3c68cb3271ca878b" compoundref="lock__free__queue_8hpp" startline="469" endline="476">neforce::lock_free_queue&lt; T, Traits &gt;::lock_free_queue</referencedby>
+        <referencedby refid="classneforce_1_1lock__free__queue_1a7d20be764b8a41636cc6bdb41f06af7a" compoundref="lock__free__queue_8hpp" startline="531" endline="554">neforce::lock_free_queue&lt; T, Traits &gt;::lock_free_queue</referencedby>
         <referencedby refid="classneforce_1_1hazard__pointer_1a57aeda371f04b47fcc6a4c5e8af2f4df" compoundref="hazard__ptr_8hpp" startline="434" endline="448">neforce::hazard_pointer::protect</referencedby>
-        <referencedby refid="classneforce_1_1local__queue_1a477c781e7b5e354340e5251bb6938232" compoundref="thread__pool_8hpp" startline="178" endline="182">neforce::local_queue::push_back</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1a15a8b109fd94a52ba0ba65959ee7dc9d" compoundref="atomic__base_8hpp" startline="1334" endline="1346">neforce::atomic_flag::test</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1ac2c7d2157d6649d63c9fc6ab29f258fb" compoundref="atomic__base_8hpp" startline="1351" endline="1364">neforce::atomic_flag::test</referencedby>
+        <referencedby refid="classneforce_1_1local__queue_1a477c781e7b5e354340e5251bb6938232" compoundref="thread__pool_8hpp" startline="183" endline="187">neforce::local_queue::push_back</referencedby>
+        <referencedby refid="classneforce_1_1channel_1a3a480a58755e52e7b8bf36d943508378" compoundref="channel_8hpp" startline="724" endline="767">neforce::channel&lt; T &gt;::register_writer</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1a15a8b109fd94a52ba0ba65959ee7dc9d" compoundref="atomic__base_8hpp" startline="1356" endline="1368">neforce::atomic_flag::test</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1ac2c7d2157d6649d63c9fc6ab29f258fb" compoundref="atomic__base_8hpp" startline="1373" endline="1386">neforce::atomic_flag::test</referencedby>
         <referencedby refid="structneforce_1_1hazard__pointer__record_1a295354daab00a8a8e5cf211a6aecba9c" compoundref="hazard__ptr_8hpp" startline="51" endline="54">neforce::hazard_pointer_record::try_acquire</referencedby>
+        <referencedby refid="classneforce_1_1lock__free__queue_1a279906c4355dc62332f374f1bcef83e1" compoundref="lock__free__queue_8hpp" startline="796" endline="828">neforce::lock_free_queue&lt; T, Traits &gt;::try_dequeue</referencedby>
+        <referencedby refid="classneforce_1_1lock__free__queue_1a07fcc22f32bbb6cd0c909ad50326761d" compoundref="lock__free__queue_8hpp" startline="858" endline="898">neforce::lock_free_queue&lt; T, Traits &gt;::try_dequeue_bulk</referencedby>
         <referencedby refid="classneforce_1_1hazard__pointer_1a657c9a1da59e96544336363f71989187" compoundref="hazard__ptr_8hpp" startline="458" endline="473">neforce::hazard_pointer::try_protect</referencedby>
-        <referencedby refid="classneforce_1_1io__context_1_1work_1a07cf87c5235b787aef1c98b7f2027e6c" compoundref="io__context_8hpp" startline="354" endline="357">neforce::io_context::work::work</referencedby>
-        <referencedby refid="classneforce_1_1lock__free__queue_1ad2f8d7e56fd68ceec5e6f36445afd6a6" compoundref="lock__free__queue_8hpp" startline="732" endline="763">neforce::lock_free_queue&lt; T &gt;::~lock_free_queue</referencedby>
-        <referencedby refid="classneforce_1_1io__context_1_1work_1ad4c5ea2cbb3639a7ce980032f6c56b13" compoundref="io__context_8hpp" startline="362" endline="362">neforce::io_context::work::~work</referencedby>
+        <referencedby refid="classneforce_1_1channel_1a7b8ecd5e83a5799f654e6a9719ba7832" compoundref="channel_8hpp" startline="493" endline="514">neforce::channel&lt; T &gt;::try_write</referencedby>
+        <referencedby refid="classneforce_1_1channel_1ac20990ae649359037c3d42c58a2b5ca9" compoundref="channel_8hpp" startline="521" endline="559">neforce::channel&lt; T &gt;::write</referencedby>
+        <referencedby refid="classneforce_1_1lock__free__queue_1aa3f333ac246a6a845f54738d20b50164" compoundref="lock__free__queue_8hpp" startline="485" endline="521">neforce::lock_free_queue&lt; T, Traits &gt;::~lock_free_queue</referencedby>
       </memberdef>
       <memberdef kind="variable" id="group___memory_order_1ga704329d5e6c677b3bfc060b5c00d94b9" prot="public" static="no" constexpr="yes" mutable="no">
         <type>auto</type>
@@ -281,7 +283,6 @@
         <argsstring></argsstring>
         <name>memory_order_consume</name>
         <qualifiedname>neforce::memory_order_consume</qualifiedname>
-        <initializer>= memory_order::consume</initializer>
         <briefdescription>
 <para>数据依赖内存顺序常量 </para>
         </briefdescription>
@@ -289,14 +290,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" line="175" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" bodystart="175" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" line="174" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" bodystart="174" bodyend="-1"/>
         <referencedby refid="group___atomic_operations_1gae9656f9aa30f60a6ffe54121d4a6fcd7" compoundref="atomic__base_8hpp" startline="45" endline="71">neforce::atomic_thread_fence</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1a166a97ef3b0a7ac22a9efd440bff37fd" compoundref="atomic__base_8hpp" startline="1401" endline="1418">neforce::atomic_flag::clear</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1ac4b43a165fcf262e26c2ecebfb6f943a" compoundref="atomic__base_8hpp" startline="1423" endline="1440">neforce::atomic_flag::clear</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1accda5b23ff95642417ca972e2c4cd383" compoundref="atomic__base_8hpp" startline="1651" endline="1663">neforce::atomic_base&lt; char &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a56fb206d811769b3c1f9dcd3179d1433" compoundref="atomic__base_8hpp" startline="1668" endline="1680">neforce::atomic_base&lt; char &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7bb415ec516d975aa7e810d0c3d226ae" compoundref="atomic__base_8hpp" startline="2107" endline="2128">neforce::atomic_base&lt; T * &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aaa2cdc6b521690619cdd3885316d9070" compoundref="atomic__base_8hpp" startline="2082" endline="2102">neforce::atomic_base&lt; T * &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1a166a97ef3b0a7ac22a9efd440bff37fd" compoundref="atomic__base_8hpp" startline="1423" endline="1440">neforce::atomic_flag::clear</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1ac4b43a165fcf262e26c2ecebfb6f943a" compoundref="atomic__base_8hpp" startline="1445" endline="1462">neforce::atomic_flag::clear</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1accda5b23ff95642417ca972e2c4cd383" compoundref="atomic__base_8hpp" startline="1666" endline="1678">neforce::atomic_base&lt; char &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a56fb206d811769b3c1f9dcd3179d1433" compoundref="atomic__base_8hpp" startline="1683" endline="1695">neforce::atomic_base&lt; char &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7bb415ec516d975aa7e810d0c3d226ae" compoundref="atomic__base_8hpp" startline="2115" endline="2136">neforce::atomic_base&lt; T * &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aaa2cdc6b521690619cdd3885316d9070" compoundref="atomic__base_8hpp" startline="2090" endline="2110">neforce::atomic_base&lt; T * &gt;::store</referencedby>
       </memberdef>
       <memberdef kind="variable" id="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" prot="public" static="no" constexpr="yes" mutable="no">
         <type>auto</type>
@@ -304,7 +305,6 @@
         <argsstring></argsstring>
         <name>memory_order_acquire</name>
         <qualifiedname>neforce::memory_order_acquire</qualifiedname>
-        <initializer>= memory_order::acquire</initializer>
         <briefdescription>
 <para>获取内存顺序常量 </para>
         </briefdescription>
@@ -312,55 +312,60 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" line="177" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" bodystart="177" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" line="176" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" bodystart="176" bodyend="-1"/>
         <referencedby refid="classneforce_1_1hazard__pointer__domain_1ae6bded5a5c5d730616a2f0048da781c2" compoundref="hazard__ptr_8hpp" startline="302" endline="320">neforce::hazard_pointer_domain::acquire_record</referencedby>
-        <referencedby refid="classneforce_1_1timer__scheduler_1a3694eeedc09a5de9fadbbdb4249bd9eb" compoundref="timer_8hpp" startline="188" endline="214">neforce::timer_scheduler&lt; Clock &gt;::add_task</referencedby>
-        <referencedby refid="group___atomic_operations_1gae9de058c5e8b4c3eeeba88b55b655abd" compoundref="atomic__base_8hpp" startline="507" endline="518">neforce::atomic_load</referencedby>
-        <referencedby refid="group___atomic_operations_1ga200568b48ab0edf93f5e944c02b9ab90" compoundref="atomic__base_8hpp" startline="1130" endline="1146">neforce::atomic_load_any</referencedby>
+        <referencedby refid="group___atomic_operations_1gae9de058c5e8b4c3eeeba88b55b655abd" compoundref="atomic__base_8hpp" startline="524" endline="535">neforce::atomic_load</referencedby>
+        <referencedby refid="group___atomic_operations_1ga200568b48ab0edf93f5e944c02b9ab90" compoundref="atomic__base_8hpp" startline="1152" endline="1168">neforce::atomic_load_any</referencedby>
         <referencedby refid="group___atomic_operations_1gae9656f9aa30f60a6ffe54121d4a6fcd7" compoundref="atomic__base_8hpp" startline="45" endline="71">neforce::atomic_thread_fence</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1a43003d55d4f44d0eafc9e55ed10c891f" compoundref="virtual__thread_8hpp" startline="731" endline="731">neforce::virtual_thread_task&lt; T &gt;::await_ready</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1a6ca9b24af2d206c22e1abd9347a39f41" compoundref="virtual__thread_8hpp" startline="445" endline="447">neforce::virtual_thread_task&lt; void &gt;::await_ready</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1a79e11346581120336f9bae834766c0ed" compoundref="virtual__thread_8hpp" startline="736" endline="745">neforce::virtual_thread_task&lt; T &gt;::await_suspend</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1a0f0515033525fae140de72172c0f22d5" compoundref="virtual__thread_8hpp" startline="454" endline="463">neforce::virtual_thread_task&lt; void &gt;::await_suspend</referencedby>
         <referencedby refid="classneforce_1_1once__flag_1a6b72113ff3b073878b5fc971d6fe1026" compoundref="call__once_8hpp" startline="69" endline="100">neforce::once_flag::call_once</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1a166a97ef3b0a7ac22a9efd440bff37fd" compoundref="atomic__base_8hpp" startline="1401" endline="1418">neforce::atomic_flag::clear</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1ac4b43a165fcf262e26c2ecebfb6f943a" compoundref="atomic__base_8hpp" startline="1423" endline="1440">neforce::atomic_flag::clear</referencedby>
-        <referencedby refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="273" endline="289">neforce::cmpexch_failure_order</referencedby>
-        <referencedby refid="classneforce_1_1strand_1a146903a9919ec228d346d771177eb74e" compoundref="strand_8hpp" startline="93" endline="102">neforce::strand::dispatch</referencedby>
-        <referencedby refid="classneforce_1_1lock__free__queue_1ad5a9a9d125950b922bf74014b505ece2" compoundref="lock__free__queue_8hpp" startline="841" endline="848">neforce::lock_free_queue&lt; T &gt;::empty</referencedby>
-        <referencedby refid="group___thread_pool_1gac0f18cc77f10e8256399e872c945265d">neforce::get_current_task_group</referencedby>
+        <referencedby refid="structneforce_1_1task__info_1a5e1b950cd6cf9aeb0cdd785be4e8f725" compoundref="thread__pool_8hpp" startline="327" endline="327">neforce::task_info::cancelled</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1a166a97ef3b0a7ac22a9efd440bff37fd" compoundref="atomic__base_8hpp" startline="1423" endline="1440">neforce::atomic_flag::clear</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1ac4b43a165fcf262e26c2ecebfb6f943a" compoundref="atomic__base_8hpp" startline="1445" endline="1462">neforce::atomic_flag::clear</referencedby>
+        <referencedby refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="268" endline="284">neforce::cmpexch_failure_order</referencedby>
+        <referencedby refid="classneforce_1_1task_1ad9d0f187ac854c4ff8f3a1cb7c6b2078" compoundref="task_8hpp" startline="449" endline="451">neforce::task&lt; T &gt;::done</referencedby>
+        <referencedby refid="classneforce_1_1logger_1aa70fe05b7d235cc328a0708fad5f5f56" compoundref="logger_8hpp" startline="200" endline="200">neforce::logger::effective_level</referencedby>
+        <referencedby refid="group___thread_1gac0f18cc77f10e8256399e872c945265d">neforce::get_current_task_group</referencedby>
         <referencedby refid="structneforce_1_1hazard__pointer__record_1af748b4af975362f743f27d5510b189aa" compoundref="hazard__ptr_8hpp" startline="74" endline="74">neforce::hazard_pointer_record::get_protected</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1a97fe6af22ede724f813ca02c249bbaf7" compoundref="virtual__thread_8hpp" startline="764" endline="773">neforce::virtual_thread_task&lt; T &gt;::get_result</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1a8ec89e444fd0d82075cbaea3c08d4193" compoundref="virtual__thread_8hpp" startline="480" endline="488">neforce::virtual_thread_task&lt; void &gt;::get_result</referencedby>
-        <referencedby refid="classneforce_1_1logger_1aef1de33e629444452c772c1575d202a8" compoundref="logger_8hpp" startline="165" endline="165">neforce::logger::is_async</referencedby>
-        <referencedby refid="classneforce_1_1cancellation__token_1a6b3209af93994159cba4794b0c7a97c3" compoundref="generator_8hpp" startline="140" endline="142">neforce::cancellation_token::is_cancelled</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1a7ad781705ddadee703f5675dd49af843" compoundref="virtual__thread_8hpp" startline="778" endline="780">neforce::virtual_thread_task&lt; T &gt;::is_done</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1a62bb26a25c2a2212f7e4ad7926606ecd" compoundref="virtual__thread_8hpp" startline="493" endline="495">neforce::virtual_thread_task&lt; void &gt;::is_done</referencedby>
-        <referencedby refid="structneforce_1_1task__info_1a21b7a2acd7f1401a05471b1a7bcd5773" compoundref="thread__pool_8hpp" startline="265" endline="268">neforce::task_info::is_finished</referencedby>
-        <referencedby refid="classneforce_1_1sysinfo_1a1418893ac721e5769ff0f19749af785a" compoundref="sysinfo_8hpp" startline="284" endline="284">neforce::sysinfo::is_initialized</referencedby>
+        <referencedby refid="classneforce_1_1logger_1aef1de33e629444452c772c1575d202a8" compoundref="logger_8hpp" startline="238" endline="238">neforce::logger::is_async</referencedby>
+        <referencedby refid="classneforce_1_1channel_1a38b396a73521135ecc7b636f2d2ee7e3" compoundref="channel_8hpp" startline="656" endline="656">neforce::channel&lt; T &gt;::is_closed</referencedby>
+        <referencedby refid="structneforce_1_1task__info_1a21b7a2acd7f1401a05471b1a7bcd5773" compoundref="thread__pool_8hpp" startline="314" endline="317">neforce::task_info::is_finished</referencedby>
+        <referencedby refid="classneforce_1_1sysinfo_1a1418893ac721e5769ff0f19749af785a" compoundref="sysinfo_8hpp" startline="507" endline="507">neforce::sysinfo::is_initialized</referencedby>
         <referencedby refid="classneforce_1_1database__pool_1a3f1d433eb85f77774f7ba2c9c7659c86" compoundref="database__pool_8hpp" startline="220" endline="220">neforce::database_pool::is_running</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a91a1bbb2883b0356b75f161ea4aeb34b" compoundref="atomic__base_8hpp" startline="2135" endline="2154">neforce::atomic_base&lt; T * &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a4b0a664bc53cdd050b903b49a3b3dadf" compoundref="atomic__base_8hpp" startline="2159" endline="2178">neforce::atomic_base&lt; T * &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1aaca57193c45ba69bdda1453ff6c6e1c2" compoundref="virtual__thread_8hpp" startline="708" endline="725">neforce::virtual_thread_task&lt; T &gt;::operator=</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1a17524588bdde154bebfe9016e53dadb2" compoundref="virtual__thread_8hpp" startline="422" endline="439">neforce::virtual_thread_task&lt; void &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1logger_1a9b0b91555a373dc80e200cc2cbeaa6bb" compoundref="logger_8hpp" startline="195" endline="195">neforce::logger::level</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a91a1bbb2883b0356b75f161ea4aeb34b" compoundref="atomic__base_8hpp" startline="2143" endline="2162">neforce::atomic_base&lt; T * &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a4b0a664bc53cdd050b903b49a3b3dadf" compoundref="atomic__base_8hpp" startline="2167" endline="2186">neforce::atomic_base&lt; T * &gt;::load</referencedby>
+        <referencedby refid="classneforce_1_1notification_1a848a3799e1e3e2eea5abc26b92f47745" compoundref="notification_8hpp" startline="61" endline="61">neforce::notification::notified</referencedby>
+        <referencedby refid="classneforce_1_1task_1a2a8ad571414e37e67134caee5dfb427f" compoundref="task_8hpp" startline="438" endline="443">neforce::task&lt; T &gt;::on</referencedby>
+        <referencedby refid="classneforce_1_1task_3_01void_01_4_1a5cf42b3ca5bc686ea9a733758dd25e6f" compoundref="task_8hpp" startline="766" endline="771">neforce::task&lt; void &gt;::on</referencedby>
+        <referencedby refid="classneforce_1_1logger_1aec5191bb161ad0ad4637e4d516d3e800" compoundref="logger_8hpp" startline="184" endline="184">neforce::logger::parent</referencedby>
         <referencedby refid="classneforce_1_1hazard__pointer_1a57aeda371f04b47fcc6a4c5e8af2f4df" compoundref="hazard__ptr_8hpp" startline="434" endline="448">neforce::hazard_pointer::protect</referencedby>
-        <referencedby refid="structneforce_1_1exception__ptr_1_1ecb_1a674d95c98527cf82b11c6b01de7150e2" compoundref="exception__ptr_8hpp" startline="148" endline="152">neforce::exception_ptr::ecb::release</referencedby>
-        <referencedby refid="classneforce_1_1local__queue_1a62bddf2fa482efb1326996f5e4db0c47" compoundref="thread__pool_8hpp" startline="144" endline="151">neforce::local_queue::remain_size</referencedby>
-        <referencedby refid="classneforce_1_1local__queue_1a5208c66ea317d82341e3c05fd9dcce08" compoundref="thread__pool_8hpp" startline="157" endline="162">neforce::local_queue::size</referencedby>
-        <referencedby refid="classneforce_1_1lock__free__queue_1aec1f4b4b3201c5ca8b43deae86f1779a" compoundref="lock__free__queue_8hpp" startline="855" endline="861">neforce::lock_free_queue&lt; T &gt;::size</referencedby>
-        <referencedby refid="classneforce_1_1io__context_1afe7e01b9c81432059a2a2ade572e6921" compoundref="io__context_8hpp" startline="161" endline="161">neforce::io_context::stopped</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1accda5b23ff95642417ca972e2c4cd383" compoundref="atomic__base_8hpp" startline="1651" endline="1663">neforce::atomic_base&lt; char &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a56fb206d811769b3c1f9dcd3179d1433" compoundref="atomic__base_8hpp" startline="1668" endline="1680">neforce::atomic_base&lt; char &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7bb415ec516d975aa7e810d0c3d226ae" compoundref="atomic__base_8hpp" startline="2107" endline="2128">neforce::atomic_base&lt; T * &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aaa2cdc6b521690619cdd3885316d9070" compoundref="atomic__base_8hpp" startline="2082" endline="2102">neforce::atomic_base&lt; T * &gt;::store</referencedby>
+        <referencedby refid="classneforce_1_1channel_1a096c8dde9767ab01c4bdc83213bd9130" compoundref="channel_8hpp" startline="591" endline="614">neforce::channel&lt; T &gt;::read</referencedby>
+        <referencedby refid="classneforce_1_1channel_1a3a480a58755e52e7b8bf36d943508378" compoundref="channel_8hpp" startline="724" endline="767">neforce::channel&lt; T &gt;::register_writer</referencedby>
+        <referencedby refid="structneforce_1_1exception__ptr_1_1ecb_1a674d95c98527cf82b11c6b01de7150e2" compoundref="exception__ptr_8hpp" startline="216" endline="220">neforce::exception_ptr::ecb::release</referencedby>
+        <referencedby refid="classneforce_1_1local__queue_1a62bddf2fa482efb1326996f5e4db0c47" compoundref="thread__pool_8hpp" startline="149" endline="156">neforce::local_queue::remain_size</referencedby>
+        <referencedby refid="classneforce_1_1log__sink_1a40f707cb6305b81f8bc526b3ab02513a" compoundref="log__sink_8hpp" startline="117" endline="120">neforce::log_sink::should_auto_flush</referencedby>
+        <referencedby refid="classneforce_1_1logger_1aad84e03b07d477473f7545bc6585632f" compoundref="logger_8hpp" startline="207" endline="209">neforce::logger::should_log</referencedby>
+        <referencedby refid="classneforce_1_1channel_1af140a5871fc486ef653dd96b5680ab6a" compoundref="channel_8hpp" startline="661" endline="661">neforce::channel&lt; T &gt;::size</referencedby>
+        <referencedby refid="classneforce_1_1local__queue_1a5208c66ea317d82341e3c05fd9dcce08" compoundref="thread__pool_8hpp" startline="162" endline="167">neforce::local_queue::size</referencedby>
+        <referencedby refid="classneforce_1_1lock__free__queue_1aca4f6c83d893cc2ebd07ae3a01c40778" compoundref="lock__free__queue_8hpp" startline="931" endline="937">neforce::lock_free_queue&lt; T, Traits &gt;::size_approx</referencedby>
+        <referencedby refid="classneforce_1_1task_1a2a56b693c27a9404fce4416b1f6dba66" compoundref="task_8hpp" startline="428" endline="430">neforce::task&lt; T &gt;::started</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1accda5b23ff95642417ca972e2c4cd383" compoundref="atomic__base_8hpp" startline="1666" endline="1678">neforce::atomic_base&lt; char &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a56fb206d811769b3c1f9dcd3179d1433" compoundref="atomic__base_8hpp" startline="1683" endline="1695">neforce::atomic_base&lt; char &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7bb415ec516d975aa7e810d0c3d226ae" compoundref="atomic__base_8hpp" startline="2115" endline="2136">neforce::atomic_base&lt; T * &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aaa2cdc6b521690619cdd3885316d9070" compoundref="atomic__base_8hpp" startline="2090" endline="2110">neforce::atomic_base&lt; T * &gt;::store</referencedby>
         <referencedby refid="structneforce_1_1hazard__pointer__record_1a295354daab00a8a8e5cf211a6aecba9c" compoundref="hazard__ptr_8hpp" startline="51" endline="54">neforce::hazard_pointer_record::try_acquire</referencedby>
-        <referencedby refid="classneforce_1_1lock__free__queue_1a293fe7ba4a32e78dc3ad20511bd67949" compoundref="lock__free__queue_8hpp" startline="790" endline="820">neforce::lock_free_queue&lt; T &gt;::try_pop</referencedby>
+        <referencedby refid="classneforce_1_1lock__free__queue_1a279906c4355dc62332f374f1bcef83e1" compoundref="lock__free__queue_8hpp" startline="796" endline="828">neforce::lock_free_queue&lt; T, Traits &gt;::try_dequeue</referencedby>
+        <referencedby refid="classneforce_1_1lock__free__queue_1a66a59d3dc86dafee2ec57b8b093735dd" compoundref="lock__free__queue_8hpp" startline="742" endline="770">neforce::lock_free_queue&lt; T, Traits &gt;::try_dequeue</referencedby>
+        <referencedby refid="classneforce_1_1lock__free__queue_1a07fcc22f32bbb6cd0c909ad50326761d" compoundref="lock__free__queue_8hpp" startline="858" endline="898">neforce::lock_free_queue&lt; T, Traits &gt;::try_dequeue_bulk</referencedby>
+        <referencedby refid="classneforce_1_1lock__free__queue_1ac141d808959d2afc73fe5290bc5d7b04" compoundref="lock__free__queue_8hpp" startline="838" endline="847">neforce::lock_free_queue&lt; T, Traits &gt;::try_dequeue_bulk</referencedby>
+        <referencedby refid="classneforce_1_1lock__free__queue_1a61a80ee741ddbd974d94c3341b256bbe" compoundref="lock__free__queue_8hpp" startline="779" endline="786">neforce::lock_free_queue&lt; T, Traits &gt;::try_dequeue_non_interleaved</referencedby>
         <referencedby refid="classneforce_1_1hazard__pointer_1a657c9a1da59e96544336363f71989187" compoundref="hazard__ptr_8hpp" startline="458" endline="473">neforce::hazard_pointer::try_protect</referencedby>
         <referencedby refid="classneforce_1_1latch_1a704e8a2341429590cdb7ef266eccbcc2" compoundref="latch_8hpp" startline="83" endline="85">neforce::latch::try_wait</referencedby>
-        <referencedby refid="structneforce_1_1task__group_1a6c8b7ee5ddd6f15ba277ca04c51e6402" compoundref="thread__pool_8hpp" startline="68" endline="74">neforce::task_group::wait</referencedby>
+        <referencedby refid="classneforce_1_1channel_1a7b8ecd5e83a5799f654e6a9719ba7832" compoundref="channel_8hpp" startline="493" endline="514">neforce::channel&lt; T &gt;::try_write</referencedby>
+        <referencedby refid="structneforce_1_1task__group_1a6c8b7ee5ddd6f15ba277ca04c51e6402" compoundref="thread__pool_8hpp" startline="73" endline="79">neforce::task_group::wait</referencedby>
         <referencedby refid="classneforce_1_1tree__barrier_1ac0602e7b2ca559e91977ab448d5f574c" compoundref="barrier_8hpp" startline="176" endline="180">neforce::tree_barrier&lt; CmplFunc &gt;::wait</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1a41bd47e82dc7a008331072c63991f2e2" compoundref="virtual__thread_8hpp" startline="682" endline="693">neforce::virtual_thread_task&lt; T &gt;::~virtual_thread_task</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1ae30022307eeda0346ef4a72562c3628e" compoundref="virtual__thread_8hpp" startline="396" endline="407">neforce::virtual_thread_task&lt; void &gt;::~virtual_thread_task</referencedby>
+        <referencedby refid="group___coroutine_1gad9733952c75ab4fe7c3580812c743c46" compoundref="compose_8hpp" startline="320" endline="342">neforce::when_any</referencedby>
+        <referencedby refid="classneforce_1_1channel_1ac20990ae649359037c3d42c58a2b5ca9" compoundref="channel_8hpp" startline="521" endline="559">neforce::channel&lt; T &gt;::write</referencedby>
       </memberdef>
       <memberdef kind="variable" id="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" prot="public" static="no" constexpr="yes" mutable="no">
         <type>auto</type>
@@ -368,7 +373,6 @@
         <argsstring></argsstring>
         <name>memory_order_release</name>
         <qualifiedname>neforce::memory_order_release</qualifiedname>
-        <initializer>= memory_order::release</initializer>
         <briefdescription>
 <para>释放内存顺序常量 </para>
         </briefdescription>
@@ -376,40 +380,35 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" line="179" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" bodystart="179" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" line="178" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" bodystart="178" bodyend="-1"/>
         <referencedby refid="classneforce_1_1hazard__pointer__domain_1ae6bded5a5c5d730616a2f0048da781c2" compoundref="hazard__ptr_8hpp" startline="302" endline="320">neforce::hazard_pointer_domain::acquire_record</referencedby>
         <referencedby refid="classneforce_1_1tree__barrier_1a8e86b8282173c7b192d5925899e94f36" compoundref="barrier_8hpp" startline="150" endline="168">neforce::tree_barrier&lt; CmplFunc &gt;::arrive</referencedby>
-        <referencedby refid="group___atomic_operations_1ga15f6f4dee6e5d0076f3eaa85799bc279" compoundref="atomic__base_8hpp" startline="485" endline="496">neforce::atomic_store</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1a79e11346581120336f9bae834766c0ed" compoundref="virtual__thread_8hpp" startline="736" endline="745">neforce::virtual_thread_task&lt; T &gt;::await_suspend</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1a0f0515033525fae140de72172c0f22d5" compoundref="virtual__thread_8hpp" startline="454" endline="463">neforce::virtual_thread_task&lt; void &gt;::await_suspend</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1_1promise__type_1ad96759272509eb21339ef3ac659c918c" compoundref="virtual__thread_8hpp" startline="599" endline="617">neforce::virtual_thread_task&lt; T &gt;::promise_type::await_transform</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1_1promise__type_1adeb18cadf0231ec8d8912447ef674bb3" compoundref="virtual__thread_8hpp" startline="579" endline="593">neforce::virtual_thread_task&lt; T &gt;::promise_type::await_transform</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1_1promise__type_1a60c2e26f7ce02ae7b87d23b5b68fb34a" compoundref="virtual__thread_8hpp" startline="321" endline="339">neforce::virtual_thread_task&lt; void &gt;::promise_type::await_transform</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1_1promise__type_1a39715ad3fb87985f4f563982471772a4" compoundref="virtual__thread_8hpp" startline="300" endline="314">neforce::virtual_thread_task&lt; void &gt;::promise_type::await_transform</referencedby>
+        <referencedby refid="group___atomic_operations_1ga15f6f4dee6e5d0076f3eaa85799bc279" compoundref="atomic__base_8hpp" startline="496" endline="507">neforce::atomic_store</referencedby>
         <referencedby refid="classneforce_1_1once__flag_1a6b72113ff3b073878b5fc971d6fe1026" compoundref="call__once_8hpp" startline="69" endline="100">neforce::once_flag::call_once</referencedby>
-        <referencedby refid="classneforce_1_1cancellation__token_1a439e5b0c5d98a4d14174d36e23e7b60f" compoundref="generator_8hpp" startline="130" endline="134">neforce::cancellation_token::cancel</referencedby>
-        <referencedby refid="classneforce_1_1timer__scheduler_1ad423b4129b0c27e750bd7148a1f04176" compoundref="timer_8hpp" startline="223" endline="259">neforce::timer_scheduler&lt; Clock &gt;::cancel</referencedby>
-        <referencedby refid="classneforce_1_1timer__scheduler_1a25c551949474b0ab40af1796c145a34a" compoundref="timer_8hpp" startline="264" endline="274">neforce::timer_scheduler&lt; Clock &gt;::cancel_all</referencedby>
-        <referencedby refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="273" endline="289">neforce::cmpexch_failure_order</referencedby>
+        <referencedby refid="structneforce_1_1task__info_1ae165e0ab76a3852b24b59d12ea1544c0" compoundref="thread__pool_8hpp" startline="322" endline="322">neforce::task_info::cancel</referencedby>
+        <referencedby refid="classneforce_1_1channel_1a2ab046b8bec66a5cc2840f28a53cd955" compoundref="channel_8hpp" startline="619" endline="651">neforce::channel&lt; T &gt;::close</referencedby>
+        <referencedby refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="268" endline="284">neforce::cmpexch_failure_order</referencedby>
+        <referencedby refid="group___lock_free_queue_1gabbb5b181820e560c0081c4a4c03d64e9" compoundref="lock__free__queue_8hpp" startline="2916" endline="2919">neforce::consumer_token::consumer_token</referencedby>
         <referencedby refid="classneforce_1_1latch_1afd1402035622af45e87fd7377fa18615" compoundref="latch_8hpp" startline="70" endline="75">neforce::latch::count_down</referencedby>
-        <referencedby refid="structneforce_1_1task__group_1a6199976b9507942c4bc0ed0e62b08a77" compoundref="thread__pool_8hpp" startline="59" endline="63">neforce::task_group::decrement</referencedby>
-        <referencedby refid="classneforce_1_1strand_1a146903a9919ec228d346d771177eb74e" compoundref="strand_8hpp" startline="93" endline="102">neforce::strand::dispatch</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1_1promise__type_1a6d8e9b64add12696cee451a6ae9b7689" compoundref="virtual__thread_8hpp" startline="547" endline="574">neforce::virtual_thread_task&lt; T &gt;::promise_type::final_suspend</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1_1promise__type_1af2afdfbdfcf107d87789306fc9b12f7e" compoundref="virtual__thread_8hpp" startline="267" endline="294">neforce::virtual_thread_task&lt; void &gt;::promise_type::final_suspend</referencedby>
-        <referencedby refid="group___thread_pool_1gac0f18cc77f10e8256399e872c945265d">neforce::get_current_task_group</referencedby>
-        <referencedby refid="group___memory_order_1ga71dd5a8debd3ba14f2bdcb5d7d0bb427" compoundref="memory__order_8hpp" startline="297" endline="304">neforce::is_valid_cmpexch_failure_order</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a502e1ae4dbead44d2a89f074a483373c" compoundref="atomic__base_8hpp" startline="1687" endline="1697">neforce::atomic_base&lt; char &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a3d5f0457cf33ecacb59eb410bbda8316" compoundref="atomic__base_8hpp" startline="1702" endline="1712">neforce::atomic_base&lt; char &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a91a1bbb2883b0356b75f161ea4aeb34b" compoundref="atomic__base_8hpp" startline="2135" endline="2154">neforce::atomic_base&lt; T * &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a4b0a664bc53cdd050b903b49a3b3dadf" compoundref="atomic__base_8hpp" startline="2159" endline="2178">neforce::atomic_base&lt; T * &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1task__group_1a6199976b9507942c4bc0ed0e62b08a77" compoundref="thread__pool_8hpp" startline="64" endline="68">neforce::task_group::decrement</referencedby>
+        <referencedby refid="group___thread_1gac0f18cc77f10e8256399e872c945265d">neforce::get_current_task_group</referencedby>
+        <referencedby refid="group___memory_order_1ga71dd5a8debd3ba14f2bdcb5d7d0bb427" compoundref="memory__order_8hpp" startline="292" endline="299">neforce::is_valid_cmpexch_failure_order</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a502e1ae4dbead44d2a89f074a483373c" compoundref="atomic__base_8hpp" startline="1702" endline="1712">neforce::atomic_base&lt; char &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a3d5f0457cf33ecacb59eb410bbda8316" compoundref="atomic__base_8hpp" startline="1717" endline="1727">neforce::atomic_base&lt; char &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a91a1bbb2883b0356b75f161ea4aeb34b" compoundref="atomic__base_8hpp" startline="2143" endline="2162">neforce::atomic_base&lt; T * &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a4b0a664bc53cdd050b903b49a3b3dadf" compoundref="atomic__base_8hpp" startline="2167" endline="2186">neforce::atomic_base&lt; T * &gt;::load</referencedby>
         <referencedby refid="structneforce_1_1hazard__pointer__record_1af727ccc2eeef7314197224f7eaf0dab0" compoundref="hazard__ptr_8hpp" startline="68" endline="68">neforce::hazard_pointer_record::protect</referencedby>
-        <referencedby refid="classneforce_1_1local__queue_1a477c781e7b5e354340e5251bb6938232" compoundref="thread__pool_8hpp" startline="178" endline="182">neforce::local_queue::push_back</referencedby>
-        <referencedby refid="classneforce_1_1atomic__semaphore_1a6e9f215c8e084092af1432309b6d3e22" compoundref="semaphore_8hpp" startline="99" endline="104">neforce::atomic_semaphore&lt; 1 &gt;::release</referencedby>
+        <referencedby refid="classneforce_1_1local__queue_1a477c781e7b5e354340e5251bb6938232" compoundref="thread__pool_8hpp" startline="183" endline="187">neforce::local_queue::push_back</referencedby>
+        <referencedby refid="classneforce_1_1atomic__semaphore_1a6e9f215c8e084092af1432309b6d3e22" compoundref="semaphore_8hpp" startline="101" endline="106">neforce::atomic_semaphore&lt; 1 &gt;::release</referencedby>
         <referencedby refid="structneforce_1_1hazard__pointer__record_1ace7fade2f615219dc5bea4d4a8a9840c" compoundref="hazard__ptr_8hpp" startline="59" endline="62">neforce::hazard_pointer_record::release</referencedby>
-        <referencedby refid="classneforce_1_1io__context_1aa0a7fd498aac1151d83e9fc49b24629b" compoundref="io__context_8hpp" startline="166" endline="166">neforce::io_context::restart</referencedby>
-        <referencedby refid="classneforce_1_1logger_1a7ab5ece5ae210ab66caadaa5f0b20609" compoundref="logger_8hpp" startline="193" endline="193">neforce::logger::set_auto_flush</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7bb415ec516d975aa7e810d0c3d226ae" compoundref="atomic__base_8hpp" startline="2107" endline="2128">neforce::atomic_base&lt; T * &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aaa2cdc6b521690619cdd3885316d9070" compoundref="atomic__base_8hpp" startline="2082" endline="2102">neforce::atomic_base&lt; T * &gt;::store</referencedby>
+        <referencedby refid="classneforce_1_1logger_1a7ab5ece5ae210ab66caadaa5f0b20609" compoundref="logger_8hpp" startline="266" endline="273">neforce::logger::set_auto_flush</referencedby>
+        <referencedby refid="classneforce_1_1log__sink_1a38e0cb3009f5cb19d39dffb1d318ba04" compoundref="log__sink_8hpp" startline="111" endline="111">neforce::log_sink::set_flush_interval</referencedby>
+        <referencedby refid="group___coroutine_1gaf022a4d6d87a0f0dfdf6d32a9475b9a4" compoundref="await_8hpp" startline="26" endline="42">neforce::start_await</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7bb415ec516d975aa7e810d0c3d226ae" compoundref="atomic__base_8hpp" startline="2115" endline="2136">neforce::atomic_base&lt; T * &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aaa2cdc6b521690619cdd3885316d9070" compoundref="atomic__base_8hpp" startline="2090" endline="2110">neforce::atomic_base&lt; T * &gt;::store</referencedby>
+        <referencedby refid="classneforce_1_1task_1ac0629d40b563023161b25d7a3ebfe4f0" compoundref="task_8hpp" startline="1030" endline="1070">neforce::task&lt; T &gt;::try_sync_wait</referencedby>
+        <referencedby refid="classneforce_1_1channel_1ac20990ae649359037c3d42c58a2b5ca9" compoundref="channel_8hpp" startline="521" endline="559">neforce::channel&lt; T &gt;::write</referencedby>
+        <referencedby refid="classneforce_1_1producer__token_1ae982cdb77545d7afc6c88802ccab4b0c" compoundref="lock__free__queue_8hpp" startline="298" endline="303">neforce::producer_token::~producer_token</referencedby>
       </memberdef>
       <memberdef kind="variable" id="group___memory_order_1ga5a6b1c9c84d82e43a71b7c218f656883" prot="public" static="no" constexpr="yes" mutable="no">
         <type>auto</type>
@@ -417,7 +416,6 @@
         <argsstring></argsstring>
         <name>memory_order_acq_rel</name>
         <qualifiedname>neforce::memory_order_acq_rel</qualifiedname>
-        <initializer>= memory_order::acq_rel</initializer>
         <briefdescription>
 <para>获取-释放内存顺序常量 </para>
         </briefdescription>
@@ -425,24 +423,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" line="181" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" bodystart="181" bodyend="-1"/>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1a79e11346581120336f9bae834766c0ed" compoundref="virtual__thread_8hpp" startline="736" endline="745">neforce::virtual_thread_task&lt; T &gt;::await_suspend</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1a0f0515033525fae140de72172c0f22d5" compoundref="virtual__thread_8hpp" startline="454" endline="463">neforce::virtual_thread_task&lt; void &gt;::await_suspend</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1a166a97ef3b0a7ac22a9efd440bff37fd" compoundref="atomic__base_8hpp" startline="1401" endline="1418">neforce::atomic_flag::clear</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1ac4b43a165fcf262e26c2ecebfb6f943a" compoundref="atomic__base_8hpp" startline="1423" endline="1440">neforce::atomic_flag::clear</referencedby>
-        <referencedby refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="273" endline="289">neforce::cmpexch_failure_order</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1_1promise__type_1a6d8e9b64add12696cee451a6ae9b7689" compoundref="virtual__thread_8hpp" startline="547" endline="574">neforce::virtual_thread_task&lt; T &gt;::promise_type::final_suspend</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1_1promise__type_1af2afdfbdfcf107d87789306fc9b12f7e" compoundref="virtual__thread_8hpp" startline="267" endline="294">neforce::virtual_thread_task&lt; void &gt;::promise_type::final_suspend</referencedby>
-        <referencedby refid="group___memory_order_1ga71dd5a8debd3ba14f2bdcb5d7d0bb427" compoundref="memory__order_8hpp" startline="297" endline="304">neforce::is_valid_cmpexch_failure_order</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a502e1ae4dbead44d2a89f074a483373c" compoundref="atomic__base_8hpp" startline="1687" endline="1697">neforce::atomic_base&lt; char &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a3d5f0457cf33ecacb59eb410bbda8316" compoundref="atomic__base_8hpp" startline="1702" endline="1712">neforce::atomic_base&lt; char &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a91a1bbb2883b0356b75f161ea4aeb34b" compoundref="atomic__base_8hpp" startline="2135" endline="2154">neforce::atomic_base&lt; T * &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a4b0a664bc53cdd050b903b49a3b3dadf" compoundref="atomic__base_8hpp" startline="2159" endline="2178">neforce::atomic_base&lt; T * &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1exception__ptr_1_1ecb_1a674d95c98527cf82b11c6b01de7150e2" compoundref="exception__ptr_8hpp" startline="148" endline="152">neforce::exception_ptr::ecb::release</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1accda5b23ff95642417ca972e2c4cd383" compoundref="atomic__base_8hpp" startline="1651" endline="1663">neforce::atomic_base&lt; char &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a56fb206d811769b3c1f9dcd3179d1433" compoundref="atomic__base_8hpp" startline="1668" endline="1680">neforce::atomic_base&lt; char &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7bb415ec516d975aa7e810d0c3d226ae" compoundref="atomic__base_8hpp" startline="2107" endline="2128">neforce::atomic_base&lt; T * &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aaa2cdc6b521690619cdd3885316d9070" compoundref="atomic__base_8hpp" startline="2082" endline="2102">neforce::atomic_base&lt; T * &gt;::store</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" line="180" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" bodystart="180" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1sleep__awaiter_1a8fae4c6f141a8c97b533b6729c2c21f3" compoundref="timer_8hpp" startline="115" endline="135">neforce::sleep_awaiter::await_suspend</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1a166a97ef3b0a7ac22a9efd440bff37fd" compoundref="atomic__base_8hpp" startline="1423" endline="1440">neforce::atomic_flag::clear</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1ac4b43a165fcf262e26c2ecebfb6f943a" compoundref="atomic__base_8hpp" startline="1445" endline="1462">neforce::atomic_flag::clear</referencedby>
+        <referencedby refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="268" endline="284">neforce::cmpexch_failure_order</referencedby>
+        <referencedby refid="classneforce_1_1task_1aa7f6a3b9550bcc79330cb14fbcb7d372" compoundref="task_8hpp" startline="488" endline="502">neforce::task&lt; T &gt;::get</referencedby>
+        <referencedby refid="group___memory_order_1ga71dd5a8debd3ba14f2bdcb5d7d0bb427" compoundref="memory__order_8hpp" startline="292" endline="299">neforce::is_valid_cmpexch_failure_order</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a502e1ae4dbead44d2a89f074a483373c" compoundref="atomic__base_8hpp" startline="1702" endline="1712">neforce::atomic_base&lt; char &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a3d5f0457cf33ecacb59eb410bbda8316" compoundref="atomic__base_8hpp" startline="1717" endline="1727">neforce::atomic_base&lt; char &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a91a1bbb2883b0356b75f161ea4aeb34b" compoundref="atomic__base_8hpp" startline="2143" endline="2162">neforce::atomic_base&lt; T * &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a4b0a664bc53cdd050b903b49a3b3dadf" compoundref="atomic__base_8hpp" startline="2167" endline="2186">neforce::atomic_base&lt; T * &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1exception__ptr_1_1ecb_1a674d95c98527cf82b11c6b01de7150e2" compoundref="exception__ptr_8hpp" startline="216" endline="220">neforce::exception_ptr::ecb::release</referencedby>
+        <referencedby refid="classneforce_1_1logger_1a7ab5ece5ae210ab66caadaa5f0b20609" compoundref="logger_8hpp" startline="266" endline="273">neforce::logger::set_auto_flush</referencedby>
+        <referencedby refid="group___coroutine_1gaf022a4d6d87a0f0dfdf6d32a9475b9a4" compoundref="await_8hpp" startline="26" endline="42">neforce::start_await</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1accda5b23ff95642417ca972e2c4cd383" compoundref="atomic__base_8hpp" startline="1666" endline="1678">neforce::atomic_base&lt; char &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a56fb206d811769b3c1f9dcd3179d1433" compoundref="atomic__base_8hpp" startline="1683" endline="1695">neforce::atomic_base&lt; char &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7bb415ec516d975aa7e810d0c3d226ae" compoundref="atomic__base_8hpp" startline="2115" endline="2136">neforce::atomic_base&lt; T * &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aaa2cdc6b521690619cdd3885316d9070" compoundref="atomic__base_8hpp" startline="2090" endline="2110">neforce::atomic_base&lt; T * &gt;::store</referencedby>
       </memberdef>
       <memberdef kind="variable" id="group___memory_order_1ga0f58a89872a7e9d14332b2722c26f037" prot="public" static="no" constexpr="yes" mutable="no">
         <type>auto</type>
@@ -450,7 +448,6 @@
         <argsstring></argsstring>
         <name>memory_order_seq_cst</name>
         <qualifiedname>neforce::memory_order_seq_cst</qualifiedname>
-        <initializer>= memory_order::seq_cst</initializer>
         <briefdescription>
 <para>顺序一致性内存顺序常量 </para>
         </briefdescription>
@@ -458,168 +455,169 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" line="183" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" bodystart="183" bodyend="-1"/>
-        <referencedby refid="group___atomic_operations_1gabb221e34eb57f5c5301f200bfe969b3d" compoundref="atomic__base_8hpp" startline="1073" endline="1099">neforce::atomic_cmpexch_strong_any</referencedby>
-        <referencedby refid="group___atomic_operations_1ga675158fb0b26507d61701769f2140def" compoundref="atomic__base_8hpp" startline="557" endline="683">neforce::atomic_cmpexch_weak</referencedby>
-        <referencedby refid="group___atomic_operations_1ga6cad024ecadd245ada1fd627a79cd991" compoundref="atomic__base_8hpp" startline="952" endline="1059">neforce::atomic_cmpexch_weak_any</referencedby>
-        <referencedby refid="group___atomic_operations_1gac4c722ee7b31e06003e12f2cbce47a2b" compoundref="atomic__base_8hpp" startline="530" endline="542">neforce::atomic_exchange</referencedby>
-        <referencedby refid="group___atomic_operations_1gaccabd3150a80669efa7545bbf7f0cc92" compoundref="atomic__base_8hpp" startline="733" endline="745">neforce::atomic_fetch_add</referencedby>
-        <referencedby refid="group___atomic_operations_1ga25687c70fb46f42b3edce052a266e15f" compoundref="atomic__base_8hpp" startline="777" endline="789">neforce::atomic_fetch_and</referencedby>
-        <referencedby refid="group___atomic_operations_1ga5bef9fbc65069566766b0687a6f90ad7" compoundref="atomic__base_8hpp" startline="801" endline="813">neforce::atomic_fetch_or</referencedby>
-        <referencedby refid="group___atomic_operations_1ga34b95bb9e3b30ea638e41093581f18d1" compoundref="atomic__base_8hpp" startline="825" endline="837">neforce::atomic_fetch_xor</referencedby>
-        <referencedby refid="group___atomic_operations_1gae9de058c5e8b4c3eeeba88b55b655abd" compoundref="atomic__base_8hpp" startline="507" endline="518">neforce::atomic_load</referencedby>
-        <referencedby refid="group___atomic_operations_1ga200568b48ab0edf93f5e944c02b9ab90" compoundref="atomic__base_8hpp" startline="1130" endline="1146">neforce::atomic_load_any</referencedby>
-        <referencedby refid="group___atomic_operations_1ga15f6f4dee6e5d0076f3eaa85799bc279" compoundref="atomic__base_8hpp" startline="485" endline="496">neforce::atomic_store</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" line="182" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" bodystart="182" bodyend="-1"/>
+        <referencedby refid="group___atomic_operations_1gabb221e34eb57f5c5301f200bfe969b3d" compoundref="atomic__base_8hpp" startline="1095" endline="1121">neforce::atomic_cmpexch_strong_any</referencedby>
+        <referencedby refid="group___atomic_operations_1ga675158fb0b26507d61701769f2140def" compoundref="atomic__base_8hpp" startline="579" endline="705">neforce::atomic_cmpexch_weak</referencedby>
+        <referencedby refid="group___atomic_operations_1ga6cad024ecadd245ada1fd627a79cd991" compoundref="atomic__base_8hpp" startline="974" endline="1081">neforce::atomic_cmpexch_weak_any</referencedby>
+        <referencedby refid="group___atomic_operations_1gac4c722ee7b31e06003e12f2cbce47a2b" compoundref="atomic__base_8hpp" startline="552" endline="564">neforce::atomic_exchange</referencedby>
+        <referencedby refid="group___atomic_operations_1gaccabd3150a80669efa7545bbf7f0cc92" compoundref="atomic__base_8hpp" startline="755" endline="767">neforce::atomic_fetch_add</referencedby>
+        <referencedby refid="group___atomic_operations_1ga25687c70fb46f42b3edce052a266e15f" compoundref="atomic__base_8hpp" startline="799" endline="811">neforce::atomic_fetch_and</referencedby>
+        <referencedby refid="group___atomic_operations_1ga5bef9fbc65069566766b0687a6f90ad7" compoundref="atomic__base_8hpp" startline="823" endline="835">neforce::atomic_fetch_or</referencedby>
+        <referencedby refid="group___atomic_operations_1ga34b95bb9e3b30ea638e41093581f18d1" compoundref="atomic__base_8hpp" startline="847" endline="859">neforce::atomic_fetch_xor</referencedby>
+        <referencedby refid="group___atomic_operations_1gae9de058c5e8b4c3eeeba88b55b655abd" compoundref="atomic__base_8hpp" startline="524" endline="535">neforce::atomic_load</referencedby>
+        <referencedby refid="group___atomic_operations_1ga200568b48ab0edf93f5e944c02b9ab90" compoundref="atomic__base_8hpp" startline="1152" endline="1168">neforce::atomic_load_any</referencedby>
+        <referencedby refid="group___atomic_operations_1ga15f6f4dee6e5d0076f3eaa85799bc279" compoundref="atomic__base_8hpp" startline="496" endline="507">neforce::atomic_store</referencedby>
         <referencedby refid="group___atomic_operations_1gae9656f9aa30f60a6ffe54121d4a6fcd7" compoundref="atomic__base_8hpp" startline="45" endline="71">neforce::atomic_thread_fence</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1a166a97ef3b0a7ac22a9efd440bff37fd" compoundref="atomic__base_8hpp" startline="1401" endline="1418">neforce::atomic_flag::clear</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1ac4b43a165fcf262e26c2ecebfb6f943a" compoundref="atomic__base_8hpp" startline="1423" endline="1440">neforce::atomic_flag::clear</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1a38df5dfeb4d1e31185514fbb93ebba5f" compoundref="atomic_8hpp" startline="232" endline="234">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1ae2794effa0206ac507b3453ab5ba1b98" compoundref="atomic_8hpp" startline="239" endline="241">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a4cab4030cf912570f701f98157b005b4" compoundref="atomic_8hpp" startline="459" endline="462">neforce::atomic&lt; bool &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a55863dba5bfec6799bb7685df3aa4ae0" compoundref="atomic_8hpp" startline="467" endline="470">neforce::atomic&lt; bool &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1aaccb5c3242719c8675904661f6eb4473" compoundref="shared__ptr_8hpp" startline="1299" endline="1302">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1a166a97ef3b0a7ac22a9efd440bff37fd" compoundref="atomic__base_8hpp" startline="1423" endline="1440">neforce::atomic_flag::clear</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1ac4b43a165fcf262e26c2ecebfb6f943a" compoundref="atomic__base_8hpp" startline="1445" endline="1462">neforce::atomic_flag::clear</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1a38df5dfeb4d1e31185514fbb93ebba5f" compoundref="atomic_8hpp" startline="225" endline="227">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1ae2794effa0206ac507b3453ab5ba1b98" compoundref="atomic_8hpp" startline="232" endline="234">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a4cab4030cf912570f701f98157b005b4" compoundref="atomic_8hpp" startline="447" endline="450">neforce::atomic&lt; bool &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a55863dba5bfec6799bb7685df3aa4ae0" compoundref="atomic_8hpp" startline="455" endline="458">neforce::atomic&lt; bool &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1aaccb5c3242719c8675904661f6eb4473" compoundref="shared__ptr_8hpp" startline="1302" endline="1305">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::compare_exchange_strong</referencedby>
         <referencedby refid="structneforce_1_1atomic_3_01weak__ptr_3_01_t_01_4_01_4_1a968726465f39fbe994eed0354d3d17df" compoundref="weak__ptr_8hpp" startline="566" endline="569">neforce::atomic&lt; weak_ptr&lt; T &gt; &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a71b267891e409f864c109e2cb13ca5c4" compoundref="atomic__base_8hpp" startline="1804" endline="1807">neforce::atomic_base&lt; char &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a892e673dc9e12d06d28b55e6541489c5" compoundref="atomic__base_8hpp" startline="1812" endline="1815">neforce::atomic_base&lt; char &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7ce3f1b049f8ee6d86a63c3cc6047344" compoundref="atomic__base_8hpp" startline="2297" endline="2300">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a00e42567d7ef9cc1f35be311819031fa" compoundref="atomic__base_8hpp" startline="2305" endline="2308">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a8d7c9a80c5b20f08085fdf41ada619c8" compoundref="atomic__base_8hpp" startline="2545" endline="2547">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1ab4dc281274ceff192d1e517646413af9" compoundref="atomic__base_8hpp" startline="2552" endline="2555">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a69278b935258902965c7119f2756365d" compoundref="atomic__base_8hpp" startline="3189" endline="3191">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a362bdcdcea3ef5aadb7fe9de295c8ffa" compoundref="atomic__base_8hpp" startline="3386" endline="3388">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1ac7ff0b0997cb5aa51054d11761337c06" compoundref="atomic__base_8hpp" startline="2781" endline="2783">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1aace6173c44f8b252f760e9fc2378d65e" compoundref="atomic__base_8hpp" startline="2929" endline="2931">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1a0f8cdb645844580b0644e9387e17d923" compoundref="atomic_8hpp" startline="189" endline="191">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1a43e938f99b8993c1474297860f8b319b" compoundref="atomic_8hpp" startline="196" endline="198">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a177d046788c3423d999d1dea6a157e5e" compoundref="atomic_8hpp" startline="419" endline="421">neforce::atomic&lt; bool &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a681dce4738d009dd96134e48e4fa439c" compoundref="atomic_8hpp" startline="426" endline="429">neforce::atomic&lt; bool &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1aad00214b601c79b8ac195eca33398f92" compoundref="shared__ptr_8hpp" startline="1314" endline="1317">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a71b267891e409f864c109e2cb13ca5c4" compoundref="atomic__base_8hpp" startline="1819" endline="1822">neforce::atomic_base&lt; char &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a892e673dc9e12d06d28b55e6541489c5" compoundref="atomic__base_8hpp" startline="1827" endline="1830">neforce::atomic_base&lt; char &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7ce3f1b049f8ee6d86a63c3cc6047344" compoundref="atomic__base_8hpp" startline="2305" endline="2308">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a00e42567d7ef9cc1f35be311819031fa" compoundref="atomic__base_8hpp" startline="2313" endline="2316">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a8d7c9a80c5b20f08085fdf41ada619c8" compoundref="atomic__base_8hpp" startline="2546" endline="2548">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1ab4dc281274ceff192d1e517646413af9" compoundref="atomic__base_8hpp" startline="2553" endline="2556">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a69278b935258902965c7119f2756365d" compoundref="atomic__base_8hpp" startline="3190" endline="3192">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a362bdcdcea3ef5aadb7fe9de295c8ffa" compoundref="atomic__base_8hpp" startline="3387" endline="3389">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1ac7ff0b0997cb5aa51054d11761337c06" compoundref="atomic__base_8hpp" startline="2782" endline="2784">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1aace6173c44f8b252f760e9fc2378d65e" compoundref="atomic__base_8hpp" startline="2930" endline="2932">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1a0f8cdb645844580b0644e9387e17d923" compoundref="atomic_8hpp" startline="182" endline="184">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1a43e938f99b8993c1474297860f8b319b" compoundref="atomic_8hpp" startline="189" endline="191">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a177d046788c3423d999d1dea6a157e5e" compoundref="atomic_8hpp" startline="407" endline="409">neforce::atomic&lt; bool &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a681dce4738d009dd96134e48e4fa439c" compoundref="atomic_8hpp" startline="414" endline="417">neforce::atomic&lt; bool &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1aad00214b601c79b8ac195eca33398f92" compoundref="shared__ptr_8hpp" startline="1317" endline="1320">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::compare_exchange_weak</referencedby>
         <referencedby refid="structneforce_1_1atomic_3_01weak__ptr_3_01_t_01_4_01_4_1a0d3619bd6c9998bae73a65f200c28e23" compoundref="weak__ptr_8hpp" startline="581" endline="584">neforce::atomic&lt; weak_ptr&lt; T &gt; &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1ad73ddadd382e109d263e5884c278bf8c" compoundref="atomic__base_8hpp" startline="1761" endline="1764">neforce::atomic_base&lt; char &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1ad628f5b469baa52a4c1d8fc14b5549f3" compoundref="atomic__base_8hpp" startline="1769" endline="1772">neforce::atomic_base&lt; char &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aa89f1cd25b419830ed412c39e3c474fd" compoundref="atomic__base_8hpp" startline="2250" endline="2253">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aecf97cd0677b977bea1d783899ed4f49" compoundref="atomic__base_8hpp" startline="2258" endline="2261">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a113ba7b60f53d67a69c8af61eba55b32" compoundref="atomic__base_8hpp" startline="2530" endline="2532">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1ad7f52503bd4384b2884312b6f0c96214" compoundref="atomic__base_8hpp" startline="2537" endline="2540">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a97dee500100dc2302505cd48be53f5fe" compoundref="atomic__base_8hpp" startline="3178" endline="3180">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a00a5245bbc33eb7b22c7eefee8c3b2d2" compoundref="atomic__base_8hpp" startline="3375" endline="3377">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a4e9c09826b7184c15b5bf173801f47de" compoundref="atomic__base_8hpp" startline="2770" endline="2772">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1ad634965a3de2c8112999281e08e9be20" compoundref="atomic__base_8hpp" startline="2918" endline="2920">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1ac6c4bc3849c88bd2892668df810e38aa" compoundref="atomic_8hpp" startline="148" endline="150">neforce::atomic&lt; T &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1a9a7e4e8428bb601a53f18691d81706b6" compoundref="atomic_8hpp" startline="155" endline="157">neforce::atomic&lt; T &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a8c29ac7e412d4499dde7bc461df71afd" compoundref="atomic_8hpp" startline="380" endline="382">neforce::atomic&lt; bool &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a3a09b69e2a069b2069e8f33d34a159ae" compoundref="atomic_8hpp" startline="387" endline="389">neforce::atomic&lt; bool &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1a07796375e630eb3b74ff6a9fa6c66658" compoundref="shared__ptr_8hpp" startline="1284" endline="1287">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1ad73ddadd382e109d263e5884c278bf8c" compoundref="atomic__base_8hpp" startline="1776" endline="1779">neforce::atomic_base&lt; char &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1ad628f5b469baa52a4c1d8fc14b5549f3" compoundref="atomic__base_8hpp" startline="1784" endline="1787">neforce::atomic_base&lt; char &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aa89f1cd25b419830ed412c39e3c474fd" compoundref="atomic__base_8hpp" startline="2258" endline="2261">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aecf97cd0677b977bea1d783899ed4f49" compoundref="atomic__base_8hpp" startline="2266" endline="2269">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a113ba7b60f53d67a69c8af61eba55b32" compoundref="atomic__base_8hpp" startline="2531" endline="2533">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1ad7f52503bd4384b2884312b6f0c96214" compoundref="atomic__base_8hpp" startline="2538" endline="2541">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a97dee500100dc2302505cd48be53f5fe" compoundref="atomic__base_8hpp" startline="3179" endline="3181">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a00a5245bbc33eb7b22c7eefee8c3b2d2" compoundref="atomic__base_8hpp" startline="3376" endline="3378">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a4e9c09826b7184c15b5bf173801f47de" compoundref="atomic__base_8hpp" startline="2771" endline="2773">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1ad634965a3de2c8112999281e08e9be20" compoundref="atomic__base_8hpp" startline="2919" endline="2921">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1ac6c4bc3849c88bd2892668df810e38aa" compoundref="atomic_8hpp" startline="141" endline="143">neforce::atomic&lt; T &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1a9a7e4e8428bb601a53f18691d81706b6" compoundref="atomic_8hpp" startline="148" endline="150">neforce::atomic&lt; T &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a8c29ac7e412d4499dde7bc461df71afd" compoundref="atomic_8hpp" startline="368" endline="370">neforce::atomic&lt; bool &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a3a09b69e2a069b2069e8f33d34a159ae" compoundref="atomic_8hpp" startline="375" endline="377">neforce::atomic&lt; bool &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1a07796375e630eb3b74ff6a9fa6c66658" compoundref="shared__ptr_8hpp" startline="1287" endline="1290">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::exchange</referencedby>
         <referencedby refid="structneforce_1_1atomic_3_01weak__ptr_3_01_t_01_4_01_4_1a07c14e9bba1534f8e1f740cdbab30104" compoundref="weak__ptr_8hpp" startline="551" endline="554">neforce::atomic&lt; weak_ptr&lt; T &gt; &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a969512acd3dbec5c39e3d9f8158c533a" compoundref="atomic__base_8hpp" startline="1720" endline="1722">neforce::atomic_base&lt; char &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a7b1edf5ee4379c9317a2ec149c2474d2" compoundref="atomic__base_8hpp" startline="1727" endline="1730">neforce::atomic_base&lt; char &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aa39f2bf2b93d4e8524f0e082636ae6fb" compoundref="atomic__base_8hpp" startline="2186" endline="2198">neforce::atomic_base&lt; T * &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a1d6739112da3480f1848e269bc95b58f" compoundref="atomic__base_8hpp" startline="2203" endline="2215">neforce::atomic_base&lt; T * &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a5539054e89e9b58b64fc3c13bb5478d4" compoundref="atomic__base_8hpp" startline="2484" endline="2486">neforce::atomic_float_base&lt; Float &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1ae5e39b55fdaae3f50336866985ca1859" compoundref="atomic__base_8hpp" startline="2491" endline="2493">neforce::atomic_float_base&lt; Float &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a334ad92b0985064873542bc8d3f9c2ca" compoundref="atomic__base_8hpp" startline="3141" endline="3143">neforce::atomic_ref_base&lt; Float, false, true &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a53fd01bb37a5f038e15b7f770a10c47d" compoundref="atomic__base_8hpp" startline="3338" endline="3340">neforce::atomic_ref_base&lt; T *, false, false &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a2892a78079c8582973cf5cb6c28a0038" compoundref="atomic__base_8hpp" startline="2734" endline="2736">neforce::atomic_ref_base&lt; T, false, false &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1a6e258d4bb5a912e1a55736350956209a" compoundref="atomic__base_8hpp" startline="2882" endline="2884">neforce::atomic_ref_base&lt; T, true, false &gt;::exchange</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a83f83ed983c2b372384d043693551f83" compoundref="atomic__base_8hpp" startline="1842" endline="1845">neforce::atomic_base&lt; char &gt;::fetch_add</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a50cea373bf987347e6f0fa2feb4171f1" compoundref="atomic__base_8hpp" startline="1850" endline="1853">neforce::atomic_base&lt; char &gt;::fetch_add</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a18d1a7d85fa0e3254ad0d347c21a2a76" compoundref="atomic__base_8hpp" startline="2335" endline="2341">neforce::atomic_base&lt; T * &gt;::fetch_add</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7fde22fd2fc25d92695dc3bdf06a099c" compoundref="atomic__base_8hpp" startline="2346" endline="2352">neforce::atomic_base&lt; T * &gt;::fetch_add</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1aa398ffcf4827ac1f6e6e6b3af0ed0487" compoundref="atomic__base_8hpp" startline="2582" endline="2584">neforce::atomic_float_base&lt; Float &gt;::fetch_add</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a7fce54727c2c51b405ba6a701c4e7845" compoundref="atomic__base_8hpp" startline="2589" endline="2591">neforce::atomic_float_base&lt; Float &gt;::fetch_add</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a8900e5f786c211dfa7e9da1a9062c222" compoundref="atomic__base_8hpp" startline="3218" endline="3220">neforce::atomic_ref_base&lt; Float, false, true &gt;::fetch_add</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a3dbf9df22a5ff6e1fe395d3e35988594" compoundref="atomic__base_8hpp" startline="3415" endline="3420">neforce::atomic_ref_base&lt; T *, false, false &gt;::fetch_add</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1ac18afa444a08538e874b66569a29fc70" compoundref="atomic__base_8hpp" startline="2958" endline="2960">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_add</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a6e0eb66d63303733c772d9e22aa68261" compoundref="atomic__base_8hpp" startline="1880" endline="1883">neforce::atomic_base&lt; char &gt;::fetch_and</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1ada21b99ecac07758568f0e8cb7eca27d" compoundref="atomic__base_8hpp" startline="1888" endline="1891">neforce::atomic_base&lt; char &gt;::fetch_and</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1a73957195374d9709ed18c0fe5baa27b9" compoundref="atomic__base_8hpp" startline="2978" endline="2980">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_and</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a322cdcab905a18a6de6963398e166a24" compoundref="atomic__base_8hpp" startline="1899" endline="1901">neforce::atomic_base&lt; char &gt;::fetch_or</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a49217544f6e6f8fe1ab7c548e1f5161a" compoundref="atomic__base_8hpp" startline="1906" endline="1909">neforce::atomic_base&lt; char &gt;::fetch_or</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1af34d55e4a51cf83132d1fc3e7da62780" compoundref="atomic__base_8hpp" startline="2988" endline="2990">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_or</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a8f76944e622bade472f5b0e143308a32" compoundref="atomic__base_8hpp" startline="1861" endline="1864">neforce::atomic_base&lt; char &gt;::fetch_sub</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a11641878061ade078109e3ad401bbb50" compoundref="atomic__base_8hpp" startline="1869" endline="1872">neforce::atomic_base&lt; char &gt;::fetch_sub</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a85e1d0b672a46f784440ec60849029f1" compoundref="atomic__base_8hpp" startline="2360" endline="2366">neforce::atomic_base&lt; T * &gt;::fetch_sub</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a0900b3a9ac3d6bf13bb45cfa1a77cd26" compoundref="atomic__base_8hpp" startline="2371" endline="2377">neforce::atomic_base&lt; T * &gt;::fetch_sub</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a8016b653e1a26ae0c4c43797cd6f2115" compoundref="atomic__base_8hpp" startline="2599" endline="2601">neforce::atomic_float_base&lt; Float &gt;::fetch_sub</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a96cf7ffbe46c0513bc23d5aef0358e87" compoundref="atomic__base_8hpp" startline="2606" endline="2608">neforce::atomic_float_base&lt; Float &gt;::fetch_sub</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1aee34db8f58ea22a3d517ce00e988c191" compoundref="atomic__base_8hpp" startline="3228" endline="3230">neforce::atomic_ref_base&lt; Float, false, true &gt;::fetch_sub</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1abe0d1d4c4d74bd67ece646d41bcb441e" compoundref="atomic__base_8hpp" startline="3428" endline="3433">neforce::atomic_ref_base&lt; T *, false, false &gt;::fetch_sub</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1ae85721af43f734aa7b4e91eecc0ec804" compoundref="atomic__base_8hpp" startline="2968" endline="2970">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_sub</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a05de12a7e9c259cccbfec589a65a3bbd" compoundref="atomic__base_8hpp" startline="1917" endline="1920">neforce::atomic_base&lt; char &gt;::fetch_xor</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a838939dd09f82d2cbceae64d0f80f234" compoundref="atomic__base_8hpp" startline="1925" endline="1928">neforce::atomic_base&lt; char &gt;::fetch_xor</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1a421b15bfeca98f53986a003d96ccd624" compoundref="atomic__base_8hpp" startline="2998" endline="3000">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_xor</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1a42ff4a30975e48ba29fbef4889101ce0" compoundref="atomic_8hpp" startline="131" endline="133">neforce::atomic&lt; T &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1a0b59839feeb971695459354ccacff4f8" compoundref="atomic_8hpp" startline="138" endline="140">neforce::atomic&lt; T &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a2de95000bf32f847cd4fd0be4c180ab6" compoundref="atomic_8hpp" startline="365" endline="365">neforce::atomic&lt; bool &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a56646056bbc9ce60b5c480131873f7d8" compoundref="atomic_8hpp" startline="370" endline="372">neforce::atomic&lt; bool &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1a3c7f5663a59290242ce52d61b2fd6eec" compoundref="shared__ptr_8hpp" startline="1254" endline="1254">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a969512acd3dbec5c39e3d9f8158c533a" compoundref="atomic__base_8hpp" startline="1735" endline="1737">neforce::atomic_base&lt; char &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a7b1edf5ee4379c9317a2ec149c2474d2" compoundref="atomic__base_8hpp" startline="1742" endline="1745">neforce::atomic_base&lt; char &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aa39f2bf2b93d4e8524f0e082636ae6fb" compoundref="atomic__base_8hpp" startline="2194" endline="2206">neforce::atomic_base&lt; T * &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a1d6739112da3480f1848e269bc95b58f" compoundref="atomic__base_8hpp" startline="2211" endline="2223">neforce::atomic_base&lt; T * &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a5539054e89e9b58b64fc3c13bb5478d4" compoundref="atomic__base_8hpp" startline="2485" endline="2487">neforce::atomic_float_base&lt; Float &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1ae5e39b55fdaae3f50336866985ca1859" compoundref="atomic__base_8hpp" startline="2492" endline="2494">neforce::atomic_float_base&lt; Float &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a334ad92b0985064873542bc8d3f9c2ca" compoundref="atomic__base_8hpp" startline="3142" endline="3144">neforce::atomic_ref_base&lt; Float, false, true &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a53fd01bb37a5f038e15b7f770a10c47d" compoundref="atomic__base_8hpp" startline="3339" endline="3341">neforce::atomic_ref_base&lt; T *, false, false &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a2892a78079c8582973cf5cb6c28a0038" compoundref="atomic__base_8hpp" startline="2735" endline="2737">neforce::atomic_ref_base&lt; T, false, false &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1a6e258d4bb5a912e1a55736350956209a" compoundref="atomic__base_8hpp" startline="2883" endline="2885">neforce::atomic_ref_base&lt; T, true, false &gt;::exchange</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a83f83ed983c2b372384d043693551f83" compoundref="atomic__base_8hpp" startline="1857" endline="1860">neforce::atomic_base&lt; char &gt;::fetch_add</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a50cea373bf987347e6f0fa2feb4171f1" compoundref="atomic__base_8hpp" startline="1865" endline="1868">neforce::atomic_base&lt; char &gt;::fetch_add</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a18d1a7d85fa0e3254ad0d347c21a2a76" compoundref="atomic__base_8hpp" startline="2343" endline="2349">neforce::atomic_base&lt; T * &gt;::fetch_add</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7fde22fd2fc25d92695dc3bdf06a099c" compoundref="atomic__base_8hpp" startline="2354" endline="2360">neforce::atomic_base&lt; T * &gt;::fetch_add</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1aa398ffcf4827ac1f6e6e6b3af0ed0487" compoundref="atomic__base_8hpp" startline="2583" endline="2585">neforce::atomic_float_base&lt; Float &gt;::fetch_add</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a7fce54727c2c51b405ba6a701c4e7845" compoundref="atomic__base_8hpp" startline="2590" endline="2592">neforce::atomic_float_base&lt; Float &gt;::fetch_add</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a8900e5f786c211dfa7e9da1a9062c222" compoundref="atomic__base_8hpp" startline="3219" endline="3221">neforce::atomic_ref_base&lt; Float, false, true &gt;::fetch_add</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a3dbf9df22a5ff6e1fe395d3e35988594" compoundref="atomic__base_8hpp" startline="3416" endline="3421">neforce::atomic_ref_base&lt; T *, false, false &gt;::fetch_add</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1ac18afa444a08538e874b66569a29fc70" compoundref="atomic__base_8hpp" startline="2959" endline="2961">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_add</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a6e0eb66d63303733c772d9e22aa68261" compoundref="atomic__base_8hpp" startline="1895" endline="1898">neforce::atomic_base&lt; char &gt;::fetch_and</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1ada21b99ecac07758568f0e8cb7eca27d" compoundref="atomic__base_8hpp" startline="1903" endline="1906">neforce::atomic_base&lt; char &gt;::fetch_and</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1a73957195374d9709ed18c0fe5baa27b9" compoundref="atomic__base_8hpp" startline="2979" endline="2981">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_and</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a322cdcab905a18a6de6963398e166a24" compoundref="atomic__base_8hpp" startline="1914" endline="1916">neforce::atomic_base&lt; char &gt;::fetch_or</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a49217544f6e6f8fe1ab7c548e1f5161a" compoundref="atomic__base_8hpp" startline="1921" endline="1924">neforce::atomic_base&lt; char &gt;::fetch_or</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1af34d55e4a51cf83132d1fc3e7da62780" compoundref="atomic__base_8hpp" startline="2989" endline="2991">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_or</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a8f76944e622bade472f5b0e143308a32" compoundref="atomic__base_8hpp" startline="1876" endline="1879">neforce::atomic_base&lt; char &gt;::fetch_sub</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a11641878061ade078109e3ad401bbb50" compoundref="atomic__base_8hpp" startline="1884" endline="1887">neforce::atomic_base&lt; char &gt;::fetch_sub</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a85e1d0b672a46f784440ec60849029f1" compoundref="atomic__base_8hpp" startline="2368" endline="2374">neforce::atomic_base&lt; T * &gt;::fetch_sub</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a0900b3a9ac3d6bf13bb45cfa1a77cd26" compoundref="atomic__base_8hpp" startline="2379" endline="2385">neforce::atomic_base&lt; T * &gt;::fetch_sub</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a8016b653e1a26ae0c4c43797cd6f2115" compoundref="atomic__base_8hpp" startline="2600" endline="2602">neforce::atomic_float_base&lt; Float &gt;::fetch_sub</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a96cf7ffbe46c0513bc23d5aef0358e87" compoundref="atomic__base_8hpp" startline="2607" endline="2609">neforce::atomic_float_base&lt; Float &gt;::fetch_sub</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1aee34db8f58ea22a3d517ce00e988c191" compoundref="atomic__base_8hpp" startline="3229" endline="3231">neforce::atomic_ref_base&lt; Float, false, true &gt;::fetch_sub</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1abe0d1d4c4d74bd67ece646d41bcb441e" compoundref="atomic__base_8hpp" startline="3429" endline="3434">neforce::atomic_ref_base&lt; T *, false, false &gt;::fetch_sub</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1ae85721af43f734aa7b4e91eecc0ec804" compoundref="atomic__base_8hpp" startline="2969" endline="2971">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_sub</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a05de12a7e9c259cccbfec589a65a3bbd" compoundref="atomic__base_8hpp" startline="1932" endline="1935">neforce::atomic_base&lt; char &gt;::fetch_xor</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a838939dd09f82d2cbceae64d0f80f234" compoundref="atomic__base_8hpp" startline="1940" endline="1943">neforce::atomic_base&lt; char &gt;::fetch_xor</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1a421b15bfeca98f53986a003d96ccd624" compoundref="atomic__base_8hpp" startline="2999" endline="3001">neforce::atomic_ref_base&lt; T, true, false &gt;::fetch_xor</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1a42ff4a30975e48ba29fbef4889101ce0" compoundref="atomic_8hpp" startline="124" endline="126">neforce::atomic&lt; T &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1a0b59839feeb971695459354ccacff4f8" compoundref="atomic_8hpp" startline="131" endline="133">neforce::atomic&lt; T &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a2de95000bf32f847cd4fd0be4c180ab6" compoundref="atomic_8hpp" startline="353" endline="353">neforce::atomic&lt; bool &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a56646056bbc9ce60b5c480131873f7d8" compoundref="atomic_8hpp" startline="358" endline="360">neforce::atomic&lt; bool &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1a3c7f5663a59290242ce52d61b2fd6eec" compoundref="shared__ptr_8hpp" startline="1257" endline="1257">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::load</referencedby>
         <referencedby refid="structneforce_1_1atomic_3_01weak__ptr_3_01_t_01_4_01_4_1abe0f0cba13726f2602f08cdde633c7f0" compoundref="weak__ptr_8hpp" startline="526" endline="526">neforce::atomic&lt; weak_ptr&lt; T &gt; &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a502e1ae4dbead44d2a89f074a483373c" compoundref="atomic__base_8hpp" startline="1687" endline="1697">neforce::atomic_base&lt; char &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a3d5f0457cf33ecacb59eb410bbda8316" compoundref="atomic__base_8hpp" startline="1702" endline="1712">neforce::atomic_base&lt; char &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a91a1bbb2883b0356b75f161ea4aeb34b" compoundref="atomic__base_8hpp" startline="2135" endline="2154">neforce::atomic_base&lt; T * &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a4b0a664bc53cdd050b903b49a3b3dadf" compoundref="atomic__base_8hpp" startline="2159" endline="2178">neforce::atomic_base&lt; T * &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a427270a24c380d905e205f7b5b165ae1" compoundref="atomic__base_8hpp" startline="2460" endline="2462">neforce::atomic_float_base&lt; Float &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1ad3107c0526c515ea866f5286bd4faf0a" compoundref="atomic__base_8hpp" startline="2467" endline="2469">neforce::atomic_float_base&lt; Float &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a6941ca39eddcc607c588d8e7dc9ec1fe" compoundref="atomic__base_8hpp" startline="3131" endline="3133">neforce::atomic_ref_base&lt; Float, false, true &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a64a10c800f589e8f1a078b892eb6e1c2" compoundref="atomic__base_8hpp" startline="3330" endline="3330">neforce::atomic_ref_base&lt; T *, false, false &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a57aea768c6127fd9c7428535310c0d7a" compoundref="atomic__base_8hpp" startline="2726" endline="2726">neforce::atomic_ref_base&lt; T, false, false &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1ae3dafaf0a9bdd4417ae3c767625d7716" compoundref="atomic__base_8hpp" startline="2874" endline="2874">neforce::atomic_ref_base&lt; T, true, false &gt;::load</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1a69e4d6c75e1b5066948c41660f63be57" compoundref="shared__ptr_8hpp" startline="1259" endline="1259">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::operator value_type</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a502e1ae4dbead44d2a89f074a483373c" compoundref="atomic__base_8hpp" startline="1702" endline="1712">neforce::atomic_base&lt; char &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a3d5f0457cf33ecacb59eb410bbda8316" compoundref="atomic__base_8hpp" startline="1717" endline="1727">neforce::atomic_base&lt; char &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a91a1bbb2883b0356b75f161ea4aeb34b" compoundref="atomic__base_8hpp" startline="2143" endline="2162">neforce::atomic_base&lt; T * &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a4b0a664bc53cdd050b903b49a3b3dadf" compoundref="atomic__base_8hpp" startline="2167" endline="2186">neforce::atomic_base&lt; T * &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a427270a24c380d905e205f7b5b165ae1" compoundref="atomic__base_8hpp" startline="2461" endline="2463">neforce::atomic_float_base&lt; Float &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1ad3107c0526c515ea866f5286bd4faf0a" compoundref="atomic__base_8hpp" startline="2468" endline="2470">neforce::atomic_float_base&lt; Float &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a6941ca39eddcc607c588d8e7dc9ec1fe" compoundref="atomic__base_8hpp" startline="3132" endline="3134">neforce::atomic_ref_base&lt; Float, false, true &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a64a10c800f589e8f1a078b892eb6e1c2" compoundref="atomic__base_8hpp" startline="3331" endline="3331">neforce::atomic_ref_base&lt; T *, false, false &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a57aea768c6127fd9c7428535310c0d7a" compoundref="atomic__base_8hpp" startline="2727" endline="2727">neforce::atomic_ref_base&lt; T, false, false &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1ae3dafaf0a9bdd4417ae3c767625d7716" compoundref="atomic__base_8hpp" startline="2875" endline="2875">neforce::atomic_ref_base&lt; T, true, false &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1a69e4d6c75e1b5066948c41660f63be57" compoundref="shared__ptr_8hpp" startline="1262" endline="1262">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::operator value_type</referencedby>
         <referencedby refid="structneforce_1_1atomic_3_01weak__ptr_3_01_t_01_4_01_4_1a6f59f8bd95ae3d55b390029a41001e36" compoundref="weak__ptr_8hpp" startline="531" endline="531">neforce::atomic&lt; weak_ptr&lt; T &gt; &gt;::operator value_type</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a9221be07c1f49334547864a89e123896" compoundref="atomic__base_8hpp" startline="1588" endline="1590">neforce::atomic_base&lt; char &gt;::operator&amp;=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a2017d5a374fd4e1c544ab51a55cfb9c6" compoundref="atomic__base_8hpp" startline="1595" endline="1597">neforce::atomic_base&lt; char &gt;::operator&amp;=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a9be37c8bfd5f5cc0efd1b976f90fa84e" compoundref="atomic__base_8hpp" startline="1533" endline="1533">neforce::atomic_base&lt; char &gt;::operator++</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1aab59b49a255d1a142db6868039001797" compoundref="atomic__base_8hpp" startline="1538" endline="1538">neforce::atomic_base&lt; char &gt;::operator++</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1abe353197a3d91e1672a748f0b05d6a1d" compoundref="atomic__base_8hpp" startline="1556" endline="1558">neforce::atomic_base&lt; char &gt;::operator+=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a53c51835183a9731688bb74e5306603e" compoundref="atomic__base_8hpp" startline="1563" endline="1565">neforce::atomic_base&lt; char &gt;::operator+=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1ac582517d71484416f29949502afd2b0c" compoundref="atomic__base_8hpp" startline="2615" endline="2617">neforce::atomic_float_base&lt; Float &gt;::operator+=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a4533bb9b9f67a49ce1312483367d41fc" compoundref="atomic__base_8hpp" startline="2622" endline="2624">neforce::atomic_float_base&lt; Float &gt;::operator+=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a9fe77f0326d8e3d77564168dde1a391c" compoundref="atomic__base_8hpp" startline="3237" endline="3239">neforce::atomic_ref_base&lt; Float, false, true &gt;::operator+=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1ac64f5992c72026799c5fef7b10426846" compoundref="atomic__base_8hpp" startline="1544" endline="1544">neforce::atomic_base&lt; char &gt;::operator--</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a30a2c13b2b83c766c374403aead06d36" compoundref="atomic__base_8hpp" startline="1549" endline="1549">neforce::atomic_base&lt; char &gt;::operator--</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a330cb969bf87805c606537bd6c559985" compoundref="atomic__base_8hpp" startline="1572" endline="1574">neforce::atomic_base&lt; char &gt;::operator-=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1aba603c86b6f72742bfe45332260e7b63" compoundref="atomic__base_8hpp" startline="1579" endline="1581">neforce::atomic_base&lt; char &gt;::operator-=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a53d4bb77c14d00e0d2e3efa55b2d8b99" compoundref="atomic__base_8hpp" startline="2631" endline="2633">neforce::atomic_float_base&lt; Float &gt;::operator-=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a608e1ea80acd5749a8787a91e40dbe9e" compoundref="atomic__base_8hpp" startline="2638" endline="2640">neforce::atomic_float_base&lt; Float &gt;::operator-=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1ad86a1f237c4aa68725c8a4e04b3e0db0" compoundref="atomic__base_8hpp" startline="3246" endline="3248">neforce::atomic_ref_base&lt; Float, false, true &gt;::operator-=</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1a34c5d3f5a864d9005065a1bffb161aa8" compoundref="shared__ptr_8hpp" startline="1271" endline="1271">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::operator=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a9221be07c1f49334547864a89e123896" compoundref="atomic__base_8hpp" startline="1610" endline="1612">neforce::atomic_base&lt; char &gt;::operator&amp;=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a2017d5a374fd4e1c544ab51a55cfb9c6" compoundref="atomic__base_8hpp" startline="1617" endline="1619">neforce::atomic_base&lt; char &gt;::operator&amp;=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a9be37c8bfd5f5cc0efd1b976f90fa84e" compoundref="atomic__base_8hpp" startline="1555" endline="1555">neforce::atomic_base&lt; char &gt;::operator++</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1aab59b49a255d1a142db6868039001797" compoundref="atomic__base_8hpp" startline="1560" endline="1560">neforce::atomic_base&lt; char &gt;::operator++</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1abe353197a3d91e1672a748f0b05d6a1d" compoundref="atomic__base_8hpp" startline="1578" endline="1580">neforce::atomic_base&lt; char &gt;::operator+=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a53c51835183a9731688bb74e5306603e" compoundref="atomic__base_8hpp" startline="1585" endline="1587">neforce::atomic_base&lt; char &gt;::operator+=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1ac582517d71484416f29949502afd2b0c" compoundref="atomic__base_8hpp" startline="2616" endline="2618">neforce::atomic_float_base&lt; Float &gt;::operator+=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a4533bb9b9f67a49ce1312483367d41fc" compoundref="atomic__base_8hpp" startline="2623" endline="2625">neforce::atomic_float_base&lt; Float &gt;::operator+=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a9fe77f0326d8e3d77564168dde1a391c" compoundref="atomic__base_8hpp" startline="3238" endline="3240">neforce::atomic_ref_base&lt; Float, false, true &gt;::operator+=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1ac64f5992c72026799c5fef7b10426846" compoundref="atomic__base_8hpp" startline="1566" endline="1566">neforce::atomic_base&lt; char &gt;::operator--</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a30a2c13b2b83c766c374403aead06d36" compoundref="atomic__base_8hpp" startline="1571" endline="1571">neforce::atomic_base&lt; char &gt;::operator--</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a330cb969bf87805c606537bd6c559985" compoundref="atomic__base_8hpp" startline="1594" endline="1596">neforce::atomic_base&lt; char &gt;::operator-=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1aba603c86b6f72742bfe45332260e7b63" compoundref="atomic__base_8hpp" startline="1601" endline="1603">neforce::atomic_base&lt; char &gt;::operator-=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a53d4bb77c14d00e0d2e3efa55b2d8b99" compoundref="atomic__base_8hpp" startline="2632" endline="2634">neforce::atomic_float_base&lt; Float &gt;::operator-=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a608e1ea80acd5749a8787a91e40dbe9e" compoundref="atomic__base_8hpp" startline="2639" endline="2641">neforce::atomic_float_base&lt; Float &gt;::operator-=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1ad86a1f237c4aa68725c8a4e04b3e0db0" compoundref="atomic__base_8hpp" startline="3247" endline="3249">neforce::atomic_ref_base&lt; Float, false, true &gt;::operator-=</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1a34c5d3f5a864d9005065a1bffb161aa8" compoundref="shared__ptr_8hpp" startline="1274" endline="1274">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::operator=</referencedby>
         <referencedby refid="structneforce_1_1atomic_3_01weak__ptr_3_01_t_01_4_01_4_1ad8143e6384e12be3aff57f3c8cf54c2c" compoundref="weak__ptr_8hpp" startline="543" endline="543">neforce::atomic&lt; weak_ptr&lt; T &gt; &gt;::operator=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1adf2e667a11af528dbad0e2037876aad2" compoundref="atomic__base_8hpp" startline="1620" endline="1622">neforce::atomic_base&lt; char &gt;::operator^=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a8f6c9a2a7f6686806b0c20dd0d5a6348" compoundref="atomic__base_8hpp" startline="1627" endline="1629">neforce::atomic_base&lt; char &gt;::operator^=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1ad165b73a365ebbbafb00b93161095546" compoundref="atomic__base_8hpp" startline="1604" endline="1606">neforce::atomic_base&lt; char &gt;::operator|=</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1ab9cbdbeec14fe88cd5411e8dae917dde" compoundref="atomic__base_8hpp" startline="1611" endline="1613">neforce::atomic_base&lt; char &gt;::operator|=</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1aebadcc5a77c578cc5428a713118d52ec" compoundref="atomic_8hpp" startline="115" endline="117">neforce::atomic&lt; T &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1a59606e3a2fbbbc57c64f71acde6cc7c1" compoundref="atomic_8hpp" startline="122" endline="124">neforce::atomic&lt; T &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a0ce8e136ead485cd8dc230048d94ecd5" compoundref="atomic_8hpp" startline="351" endline="351">neforce::atomic&lt; bool &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a49ec280775153f39643ed4046540b616" compoundref="atomic_8hpp" startline="356" endline="358">neforce::atomic&lt; bool &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1ab56d3ea07d9d11b571faa9edd40aee0e" compoundref="shared__ptr_8hpp" startline="1266" endline="1266">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1adf2e667a11af528dbad0e2037876aad2" compoundref="atomic__base_8hpp" startline="1642" endline="1644">neforce::atomic_base&lt; char &gt;::operator^=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a8f6c9a2a7f6686806b0c20dd0d5a6348" compoundref="atomic__base_8hpp" startline="1649" endline="1651">neforce::atomic_base&lt; char &gt;::operator^=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1ad165b73a365ebbbafb00b93161095546" compoundref="atomic__base_8hpp" startline="1626" endline="1628">neforce::atomic_base&lt; char &gt;::operator|=</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1ab9cbdbeec14fe88cd5411e8dae917dde" compoundref="atomic__base_8hpp" startline="1633" endline="1635">neforce::atomic_base&lt; char &gt;::operator|=</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1aebadcc5a77c578cc5428a713118d52ec" compoundref="atomic_8hpp" startline="108" endline="110">neforce::atomic&lt; T &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1a59606e3a2fbbbc57c64f71acde6cc7c1" compoundref="atomic_8hpp" startline="115" endline="117">neforce::atomic&lt; T &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a0ce8e136ead485cd8dc230048d94ecd5" compoundref="atomic_8hpp" startline="339" endline="339">neforce::atomic&lt; bool &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1a49ec280775153f39643ed4046540b616" compoundref="atomic_8hpp" startline="344" endline="346">neforce::atomic&lt; bool &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1ab56d3ea07d9d11b571faa9edd40aee0e" compoundref="shared__ptr_8hpp" startline="1269" endline="1269">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::store</referencedby>
         <referencedby refid="structneforce_1_1atomic_3_01weak__ptr_3_01_t_01_4_01_4_1a45a8c7b9614926a0c865e3ea0c3760c7" compoundref="weak__ptr_8hpp" startline="538" endline="538">neforce::atomic&lt; weak_ptr&lt; T &gt; &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1accda5b23ff95642417ca972e2c4cd383" compoundref="atomic__base_8hpp" startline="1651" endline="1663">neforce::atomic_base&lt; char &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a56fb206d811769b3c1f9dcd3179d1433" compoundref="atomic__base_8hpp" startline="1668" endline="1680">neforce::atomic_base&lt; char &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7bb415ec516d975aa7e810d0c3d226ae" compoundref="atomic__base_8hpp" startline="2107" endline="2128">neforce::atomic_base&lt; T * &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aaa2cdc6b521690619cdd3885316d9070" compoundref="atomic__base_8hpp" startline="2082" endline="2102">neforce::atomic_base&lt; T * &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a3b7d781b217ff0d9e3f751987b2d3d1c" compoundref="atomic__base_8hpp" startline="2446" endline="2448">neforce::atomic_float_base&lt; Float &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a987ecbb64a97704863cd4a7e04896952" compoundref="atomic__base_8hpp" startline="2453" endline="2455">neforce::atomic_float_base&lt; Float &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a022f691e4cd8a9ca2b69a450652a64d5" compoundref="atomic__base_8hpp" startline="3122" endline="3124">neforce::atomic_ref_base&lt; Float, false, true &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1ae26e1836f396e8f6fb6cc221e5c18a43" compoundref="atomic__base_8hpp" startline="3321" endline="3323">neforce::atomic_ref_base&lt; T *, false, false &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1ae85a508f8c95de6726958e1c965e1d47" compoundref="atomic__base_8hpp" startline="2717" endline="2719">neforce::atomic_ref_base&lt; T, false, false &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1a692e7b7a3a9d2c0a6e818b2187f71bbd" compoundref="atomic__base_8hpp" startline="2865" endline="2867">neforce::atomic_ref_base&lt; T, true, false &gt;::store</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1a15a8b109fd94a52ba0ba65959ee7dc9d" compoundref="atomic__base_8hpp" startline="1334" endline="1346">neforce::atomic_flag::test</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1ac2c7d2157d6649d63c9fc6ab29f258fb" compoundref="atomic__base_8hpp" startline="1351" endline="1364">neforce::atomic_flag::test</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1ab6a55de1a9ef8570ab510374c51be246" compoundref="atomic__base_8hpp" startline="1302" endline="1312">neforce::atomic_flag::test_and_set</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1a4327b678ba127f845f25b14294786311" compoundref="atomic__base_8hpp" startline="1317" endline="1327">neforce::atomic_flag::test_and_set</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1acb8659be9987dfb4f9fc532d21c28c4c" compoundref="atomic_8hpp" startline="477" endline="477">neforce::atomic&lt; bool &gt;::wait</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1a728e009dae0a23dbc76a7aa91d23ddd5" compoundref="shared__ptr_8hpp" startline="1322" endline="1322">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::wait</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1accda5b23ff95642417ca972e2c4cd383" compoundref="atomic__base_8hpp" startline="1666" endline="1678">neforce::atomic_base&lt; char &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a56fb206d811769b3c1f9dcd3179d1433" compoundref="atomic__base_8hpp" startline="1683" endline="1695">neforce::atomic_base&lt; char &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7bb415ec516d975aa7e810d0c3d226ae" compoundref="atomic__base_8hpp" startline="2115" endline="2136">neforce::atomic_base&lt; T * &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aaa2cdc6b521690619cdd3885316d9070" compoundref="atomic__base_8hpp" startline="2090" endline="2110">neforce::atomic_base&lt; T * &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a3b7d781b217ff0d9e3f751987b2d3d1c" compoundref="atomic__base_8hpp" startline="2447" endline="2449">neforce::atomic_float_base&lt; Float &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a987ecbb64a97704863cd4a7e04896952" compoundref="atomic__base_8hpp" startline="2454" endline="2456">neforce::atomic_float_base&lt; Float &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a022f691e4cd8a9ca2b69a450652a64d5" compoundref="atomic__base_8hpp" startline="3123" endline="3125">neforce::atomic_ref_base&lt; Float, false, true &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1ae26e1836f396e8f6fb6cc221e5c18a43" compoundref="atomic__base_8hpp" startline="3322" endline="3324">neforce::atomic_ref_base&lt; T *, false, false &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1ae85a508f8c95de6726958e1c965e1d47" compoundref="atomic__base_8hpp" startline="2718" endline="2720">neforce::atomic_ref_base&lt; T, false, false &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1a692e7b7a3a9d2c0a6e818b2187f71bbd" compoundref="atomic__base_8hpp" startline="2866" endline="2868">neforce::atomic_ref_base&lt; T, true, false &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1a15a8b109fd94a52ba0ba65959ee7dc9d" compoundref="atomic__base_8hpp" startline="1356" endline="1368">neforce::atomic_flag::test</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1ac2c7d2157d6649d63c9fc6ab29f258fb" compoundref="atomic__base_8hpp" startline="1373" endline="1386">neforce::atomic_flag::test</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1ab6a55de1a9ef8570ab510374c51be246" compoundref="atomic__base_8hpp" startline="1324" endline="1334">neforce::atomic_flag::test_and_set</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1a4327b678ba127f845f25b14294786311" compoundref="atomic__base_8hpp" startline="1339" endline="1349">neforce::atomic_flag::test_and_set</referencedby>
+        <referencedby refid="classneforce_1_1task_1ac0629d40b563023161b25d7a3ebfe4f0" compoundref="task_8hpp" startline="1030" endline="1070">neforce::task&lt; T &gt;::try_sync_wait</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01bool_01_4_1acb8659be9987dfb4f9fc532d21c28c4c" compoundref="atomic_8hpp" startline="465" endline="465">neforce::atomic&lt; bool &gt;::wait</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1a728e009dae0a23dbc76a7aa91d23ddd5" compoundref="shared__ptr_8hpp" startline="1325" endline="1325">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::wait</referencedby>
         <referencedby refid="structneforce_1_1atomic_3_01weak__ptr_3_01_t_01_4_01_4_1a834ae8fdb289e04b96147452ba0bf9e3" compoundref="weak__ptr_8hpp" startline="589" endline="589">neforce::atomic&lt; weak_ptr&lt; T &gt; &gt;::wait</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a71f47269447cf6470b9541c9440cfc4d" compoundref="atomic__base_8hpp" startline="1822" endline="1824">neforce::atomic_base&lt; char &gt;::wait</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1ae69e1954db0e650ed44813e7f4fddc8b" compoundref="atomic__base_8hpp" startline="2315" endline="2317">neforce::atomic_base&lt; T * &gt;::wait</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1aee990461f66c14bf4d73702710f3cdf6" compoundref="atomic__base_8hpp" startline="1371" endline="1375">neforce::atomic_flag::wait</referencedby>
-        <referencedby refid="structneforce_1_1atomic__flag_1a5502d6062b757f4616c6f9f69d409b5c" compoundref="atomic__base_8hpp" startline="1380" endline="1385">neforce::atomic_flag::wait</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1aef9506b918e88d9b1ef61f4ebe067b6c" compoundref="atomic__base_8hpp" startline="2562" endline="2564">neforce::atomic_float_base&lt; Float &gt;::wait</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1abb1b0ed8d33e834780d09a1f5b56fd38" compoundref="atomic__base_8hpp" startline="3198" endline="3200">neforce::atomic_ref_base&lt; Float, false, true &gt;::wait</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a2c3717fa664c60d463bd2ce95d12f3ac" compoundref="atomic__base_8hpp" startline="3395" endline="3397">neforce::atomic_ref_base&lt; T *, false, false &gt;::wait</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a8b08895f6dcd902c36428475d1878273" compoundref="atomic__base_8hpp" startline="2790" endline="2792">neforce::atomic_ref_base&lt; T, false, false &gt;::wait</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1ac694e5a804df06aed575ccf91fb5af08" compoundref="atomic__base_8hpp" startline="2938" endline="2940">neforce::atomic_ref_base&lt; T, true, false &gt;::wait</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a71f47269447cf6470b9541c9440cfc4d" compoundref="atomic__base_8hpp" startline="1837" endline="1839">neforce::atomic_base&lt; char &gt;::wait</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1ae69e1954db0e650ed44813e7f4fddc8b" compoundref="atomic__base_8hpp" startline="2323" endline="2325">neforce::atomic_base&lt; T * &gt;::wait</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1aee990461f66c14bf4d73702710f3cdf6" compoundref="atomic__base_8hpp" startline="1393" endline="1397">neforce::atomic_flag::wait</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1a5502d6062b757f4616c6f9f69d409b5c" compoundref="atomic__base_8hpp" startline="1402" endline="1407">neforce::atomic_flag::wait</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1aef9506b918e88d9b1ef61f4ebe067b6c" compoundref="atomic__base_8hpp" startline="2563" endline="2565">neforce::atomic_float_base&lt; Float &gt;::wait</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1abb1b0ed8d33e834780d09a1f5b56fd38" compoundref="atomic__base_8hpp" startline="3199" endline="3201">neforce::atomic_ref_base&lt; Float, false, true &gt;::wait</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a2c3717fa664c60d463bd2ce95d12f3ac" compoundref="atomic__base_8hpp" startline="3396" endline="3398">neforce::atomic_ref_base&lt; T *, false, false &gt;::wait</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a8b08895f6dcd902c36428475d1878273" compoundref="atomic__base_8hpp" startline="2791" endline="2793">neforce::atomic_ref_base&lt; T, false, false &gt;::wait</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1ac694e5a804df06aed575ccf91fb5af08" compoundref="atomic__base_8hpp" startline="2939" endline="2941">neforce::atomic_ref_base&lt; T, true, false &gt;::wait</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
@@ -660,15 +658,17 @@
 </parameterlist>
 <simplesect kind="return"><para>组合后的内存顺序 </para>
 </simplesect>
-<simplesect kind="note"><para>用于将内存顺序与修饰符组合使用 </para>
+<simplesect kind="note"><para>用于将内存顺序与修饰符组合使用</para>
 </simplesect>
-<xrefsect id="deprecated_1_deprecated000002"><xreftitle>弃用</xreftitle><xrefdescription><para>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE 和RTM）已在后续处理器中被弃用或默认禁用。使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE 功能，并在运行时做好fallback 处理。 </para>
-</xrefdescription></xrefsect></para>
+<xrefsect id="deprecated_1_deprecated000003"><xreftitle>弃用</xreftitle><xrefdescription><para>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE和RTM）已在后续处理器中被弃用或默认禁用。 使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE功能，并在运行时做好fallback 处理。 </para>
+</xrefdescription></xrefsect><simplesect kind="see"><para><ulink url="https://www.intel.com/content/www/us/en/support/articles/000059422/processors.html">https://www.intel.com/content/www/us/en/support/articles/000059422/processors.html</ulink> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" line="222" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" bodystart="222" bodyend="224"/>
-        <references refid="group___math_functions_1gab94dbdf460bf3c861b16565e98837f1d" compoundref="math_8hpp" startline="358" endline="369">neforce::mod</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" line="218" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" bodystart="218" bodyend="220"/>
+        <references refid="group___math_functions_1gab94dbdf460bf3c861b16565e98837f1d" compoundref="math_8hpp" startline="308" endline="319">neforce::mod</references>
       </memberdef>
       <memberdef kind="function" id="group___memory_order_1ga3d0b2b44fde876fc12a03a142142dafa" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>memory_order</type>
@@ -707,15 +707,17 @@
 </parameterlist>
 <simplesect kind="return"><para>提取后的内存顺序 </para>
 </simplesect>
-<simplesect kind="note"><para>用于从组合值中提取特定的内存顺序或修饰符 </para>
+<simplesect kind="note"><para>用于从组合值中提取特定的内存顺序或修饰符</para>
 </simplesect>
-<xrefsect id="deprecated_1_deprecated000003"><xreftitle>弃用</xreftitle><xrefdescription><para>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE 和RTM）已在后续处理器中被弃用或默认禁用。使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE 功能，并在运行时做好fallback 处理。 </para>
-</xrefdescription></xrefsect></para>
+<xrefsect id="deprecated_1_deprecated000004"><xreftitle>弃用</xreftitle><xrefdescription><para>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE和RTM）已在后续处理器中被弃用或默认禁用。 使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE功能，并在运行时做好fallback 处理。 </para>
+</xrefdescription></xrefsect><simplesect kind="see"><para><ulink url="https://www.intel.com/content/www/us/en/support/articles/000059422/processors.html">https://www.intel.com/content/www/us/en/support/articles/000059422/processors.html</ulink> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" line="236" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" bodystart="236" bodyend="238"/>
-        <references refid="group___math_functions_1gab94dbdf460bf3c861b16565e98837f1d" compoundref="math_8hpp" startline="358" endline="369">neforce::mod</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" line="232" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" bodystart="232" bodyend="234"/>
+        <references refid="group___math_functions_1gab94dbdf460bf3c861b16565e98837f1d" compoundref="math_8hpp" startline="308" endline="319">neforce::mod</references>
       </memberdef>
       <memberdef kind="function" id="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>memory_order</type>
@@ -742,41 +744,41 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" line="273" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" bodystart="273" bodyend="289"/>
-        <references refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="273" endline="289">neforce::cmpexch_failure_order</references>
-        <references refid="group___memory_order_1ga5a6b1c9c84d82e43a71b7c218f656883" compoundref="memory__order_8hpp" startline="181">neforce::memory_order_acq_rel</references>
-        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="177">neforce::memory_order_acquire</references>
-        <references refid="group___memory_order_1ggab929dd7161018c9091d124d0ac6c6ffca20cf99181cfd78cead0f8ae1994c17c8" compoundref="memory__order_8hpp" startline="203">memory_order_mask</references>
-        <references refid="group___memory_order_1ggab929dd7161018c9091d124d0ac6c6ffca834c94b6d984318439c48a75a9d20fb2" compoundref="memory__order_8hpp" startline="204">memory_order_modifier_mask</references>
-        <references refid="group___memory_order_1gaf2fa121cd3849278f261b2c04fdf90a8" compoundref="memory__order_8hpp" startline="173">neforce::memory_order_relaxed</references>
-        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="179">neforce::memory_order_release</references>
-        <referencedby refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="273" endline="289">neforce::cmpexch_failure_order</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1a38df5dfeb4d1e31185514fbb93ebba5f" compoundref="atomic_8hpp" startline="232" endline="234">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1ae2794effa0206ac507b3453ab5ba1b98" compoundref="atomic_8hpp" startline="239" endline="241">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1aaccb5c3242719c8675904661f6eb4473" compoundref="shared__ptr_8hpp" startline="1299" endline="1302">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::compare_exchange_strong</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" line="268" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" bodystart="268" bodyend="284"/>
+        <references refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="268" endline="284">neforce::cmpexch_failure_order</references>
+        <references refid="group___memory_order_1ga5a6b1c9c84d82e43a71b7c218f656883" compoundref="memory__order_8hpp" startline="180">neforce::memory_order_acq_rel</references>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
+        <references refid="group___memory_order_1ggab929dd7161018c9091d124d0ac6c6ffca20cf99181cfd78cead0f8ae1994c17c8" compoundref="memory__order_8hpp" startline="199">memory_order_mask</references>
+        <references refid="group___memory_order_1ggab929dd7161018c9091d124d0ac6c6ffca834c94b6d984318439c48a75a9d20fb2" compoundref="memory__order_8hpp" startline="200">memory_order_modifier_mask</references>
+        <references refid="group___memory_order_1gaf2fa121cd3849278f261b2c04fdf90a8" compoundref="memory__order_8hpp" startline="172">neforce::memory_order_relaxed</references>
+        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="178">neforce::memory_order_release</references>
+        <referencedby refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="268" endline="284">neforce::cmpexch_failure_order</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1a38df5dfeb4d1e31185514fbb93ebba5f" compoundref="atomic_8hpp" startline="225" endline="227">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1ae2794effa0206ac507b3453ab5ba1b98" compoundref="atomic_8hpp" startline="232" endline="234">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic_3_01shared__ptr_3_01_t_01_4_01_4_1aaccb5c3242719c8675904661f6eb4473" compoundref="shared__ptr_8hpp" startline="1302" endline="1305">neforce::atomic&lt; shared_ptr&lt; T &gt; &gt;::compare_exchange_strong</referencedby>
         <referencedby refid="structneforce_1_1atomic_3_01weak__ptr_3_01_t_01_4_01_4_1a968726465f39fbe994eed0354d3d17df" compoundref="weak__ptr_8hpp" startline="566" endline="569">neforce::atomic&lt; weak_ptr&lt; T &gt; &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a71b267891e409f864c109e2cb13ca5c4" compoundref="atomic__base_8hpp" startline="1804" endline="1807">neforce::atomic_base&lt; char &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1a892e673dc9e12d06d28b55e6541489c5" compoundref="atomic__base_8hpp" startline="1812" endline="1815">neforce::atomic_base&lt; char &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7ce3f1b049f8ee6d86a63c3cc6047344" compoundref="atomic__base_8hpp" startline="2297" endline="2300">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a00e42567d7ef9cc1f35be311819031fa" compoundref="atomic__base_8hpp" startline="2305" endline="2308">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a8d7c9a80c5b20f08085fdf41ada619c8" compoundref="atomic__base_8hpp" startline="2545" endline="2547">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1ab4dc281274ceff192d1e517646413af9" compoundref="atomic__base_8hpp" startline="2552" endline="2555">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a69278b935258902965c7119f2756365d" compoundref="atomic__base_8hpp" startline="3189" endline="3191">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a362bdcdcea3ef5aadb7fe9de295c8ffa" compoundref="atomic__base_8hpp" startline="3386" endline="3388">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1ac7ff0b0997cb5aa51054d11761337c06" compoundref="atomic__base_8hpp" startline="2781" endline="2783">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1aace6173c44f8b252f760e9fc2378d65e" compoundref="atomic__base_8hpp" startline="2929" endline="2931">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1a0f8cdb645844580b0644e9387e17d923" compoundref="atomic_8hpp" startline="189" endline="191">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1a43e938f99b8993c1474297860f8b319b" compoundref="atomic_8hpp" startline="196" endline="198">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1ad73ddadd382e109d263e5884c278bf8c" compoundref="atomic__base_8hpp" startline="1761" endline="1764">neforce::atomic_base&lt; char &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_1ad628f5b469baa52a4c1d8fc14b5549f3" compoundref="atomic__base_8hpp" startline="1769" endline="1772">neforce::atomic_base&lt; char &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aa89f1cd25b419830ed412c39e3c474fd" compoundref="atomic__base_8hpp" startline="2250" endline="2253">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aecf97cd0677b977bea1d783899ed4f49" compoundref="atomic__base_8hpp" startline="2258" endline="2261">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1a113ba7b60f53d67a69c8af61eba55b32" compoundref="atomic__base_8hpp" startline="2530" endline="2532">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__float__base_1ad7f52503bd4384b2884312b6f0c96214" compoundref="atomic__base_8hpp" startline="2537" endline="2540">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a97dee500100dc2302505cd48be53f5fe" compoundref="atomic__base_8hpp" startline="3178" endline="3180">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a00a5245bbc33eb7b22c7eefee8c3b2d2" compoundref="atomic__base_8hpp" startline="3375" endline="3377">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a4e9c09826b7184c15b5bf173801f47de" compoundref="atomic__base_8hpp" startline="2770" endline="2772">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1ad634965a3de2c8112999281e08e9be20" compoundref="atomic__base_8hpp" startline="2918" endline="2920">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a71b267891e409f864c109e2cb13ca5c4" compoundref="atomic__base_8hpp" startline="1819" endline="1822">neforce::atomic_base&lt; char &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a892e673dc9e12d06d28b55e6541489c5" compoundref="atomic__base_8hpp" startline="1827" endline="1830">neforce::atomic_base&lt; char &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7ce3f1b049f8ee6d86a63c3cc6047344" compoundref="atomic__base_8hpp" startline="2305" endline="2308">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a00e42567d7ef9cc1f35be311819031fa" compoundref="atomic__base_8hpp" startline="2313" endline="2316">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a8d7c9a80c5b20f08085fdf41ada619c8" compoundref="atomic__base_8hpp" startline="2546" endline="2548">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1ab4dc281274ceff192d1e517646413af9" compoundref="atomic__base_8hpp" startline="2553" endline="2556">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a69278b935258902965c7119f2756365d" compoundref="atomic__base_8hpp" startline="3190" endline="3192">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a362bdcdcea3ef5aadb7fe9de295c8ffa" compoundref="atomic__base_8hpp" startline="3387" endline="3389">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1ac7ff0b0997cb5aa51054d11761337c06" compoundref="atomic__base_8hpp" startline="2782" endline="2784">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1aace6173c44f8b252f760e9fc2378d65e" compoundref="atomic__base_8hpp" startline="2930" endline="2932">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1a0f8cdb645844580b0644e9387e17d923" compoundref="atomic_8hpp" startline="182" endline="184">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1a43e938f99b8993c1474297860f8b319b" compoundref="atomic_8hpp" startline="189" endline="191">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1ad73ddadd382e109d263e5884c278bf8c" compoundref="atomic__base_8hpp" startline="1776" endline="1779">neforce::atomic_base&lt; char &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1ad628f5b469baa52a4c1d8fc14b5549f3" compoundref="atomic__base_8hpp" startline="1784" endline="1787">neforce::atomic_base&lt; char &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aa89f1cd25b419830ed412c39e3c474fd" compoundref="atomic__base_8hpp" startline="2258" endline="2261">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aecf97cd0677b977bea1d783899ed4f49" compoundref="atomic__base_8hpp" startline="2266" endline="2269">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1a113ba7b60f53d67a69c8af61eba55b32" compoundref="atomic__base_8hpp" startline="2531" endline="2533">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__float__base_1ad7f52503bd4384b2884312b6f0c96214" compoundref="atomic__base_8hpp" startline="2538" endline="2541">neforce::atomic_float_base&lt; Float &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a97dee500100dc2302505cd48be53f5fe" compoundref="atomic__base_8hpp" startline="3179" endline="3181">neforce::atomic_ref_base&lt; Float, false, true &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a00a5245bbc33eb7b22c7eefee8c3b2d2" compoundref="atomic__base_8hpp" startline="3376" endline="3378">neforce::atomic_ref_base&lt; T *, false, false &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a4e9c09826b7184c15b5bf173801f47de" compoundref="atomic__base_8hpp" startline="2771" endline="2773">neforce::atomic_ref_base&lt; T, false, false &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1ad634965a3de2c8112999281e08e9be20" compoundref="atomic__base_8hpp" startline="2919" endline="2921">neforce::atomic_ref_base&lt; T, true, false &gt;::compare_exchange_weak</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___memory_order_1ga71dd5a8debd3ba14f2bdcb5d7d0bb427" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -809,33 +811,33 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" line="297" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/memory_order.hpp" bodystart="297" bodyend="304"/>
-        <references refid="group___memory_order_1ga71dd5a8debd3ba14f2bdcb5d7d0bb427" compoundref="memory__order_8hpp" startline="297" endline="304">neforce::is_valid_cmpexch_failure_order</references>
-        <references refid="group___memory_order_1ga5a6b1c9c84d82e43a71b7c218f656883" compoundref="memory__order_8hpp" startline="181">neforce::memory_order_acq_rel</references>
-        <references refid="group___memory_order_1ggab929dd7161018c9091d124d0ac6c6ffca20cf99181cfd78cead0f8ae1994c17c8" compoundref="memory__order_8hpp" startline="203">memory_order_mask</references>
-        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="179">neforce::memory_order_release</references>
-        <referencedby refid="group___atomic_operations_1ga220f1c58eb3de4b40cd0f564b668d722" compoundref="atomic__base_8hpp" startline="698" endline="721">neforce::atomic_cmpexch_strong</referencedby>
-        <referencedby refid="group___atomic_operations_1gabb221e34eb57f5c5301f200bfe969b3d" compoundref="atomic__base_8hpp" startline="1073" endline="1099">neforce::atomic_cmpexch_strong_any</referencedby>
-        <referencedby refid="group___atomic_operations_1ga675158fb0b26507d61701769f2140def" compoundref="atomic__base_8hpp" startline="557" endline="683">neforce::atomic_cmpexch_weak</referencedby>
-        <referencedby refid="group___atomic_operations_1ga6cad024ecadd245ada1fd627a79cd991" compoundref="atomic__base_8hpp" startline="952" endline="1059">neforce::atomic_cmpexch_weak_any</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1ab005c56f37fde27ee1e4b30bc0778cc4" compoundref="atomic_8hpp" startline="208" endline="213">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1afc202dd104f0ce9c3a6e3e2b5cd98801" compoundref="atomic_8hpp" startline="218" endline="223">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1ac3b4cb97d9a1101c14ea09dadbc8f529" compoundref="atomic__base_8hpp" startline="2271" endline="2277">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1ad7cd9245cf7805eb5e582f6487c3fddd" compoundref="atomic__base_8hpp" startline="2282" endline="2288">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1ad245cbf7b70f7d822077642659613d22" compoundref="atomic_8hpp" startline="167" endline="171">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic_1ad5d0f6700002e0ba64d104d74b86edcd" compoundref="atomic_8hpp" startline="176" endline="180">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1afc31182a3c15be5acf11c41a4b0b7bb1" compoundref="atomic__base_8hpp" startline="2225" endline="2230">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a997e0296ec4782e6653f621709f625dc" compoundref="atomic__base_8hpp" startline="2235" endline="2241">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
-        <referencedby refid="group___memory_order_1ga71dd5a8debd3ba14f2bdcb5d7d0bb427" compoundref="memory__order_8hpp" startline="297" endline="304">neforce::is_valid_cmpexch_failure_order</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" line="292" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/memory_order.hpp" bodystart="292" bodyend="299"/>
+        <references refid="group___memory_order_1ga71dd5a8debd3ba14f2bdcb5d7d0bb427" compoundref="memory__order_8hpp" startline="292" endline="299">neforce::is_valid_cmpexch_failure_order</references>
+        <references refid="group___memory_order_1ga5a6b1c9c84d82e43a71b7c218f656883" compoundref="memory__order_8hpp" startline="180">neforce::memory_order_acq_rel</references>
+        <references refid="group___memory_order_1ggab929dd7161018c9091d124d0ac6c6ffca20cf99181cfd78cead0f8ae1994c17c8" compoundref="memory__order_8hpp" startline="199">memory_order_mask</references>
+        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="178">neforce::memory_order_release</references>
+        <referencedby refid="group___atomic_operations_1ga220f1c58eb3de4b40cd0f564b668d722" compoundref="atomic__base_8hpp" startline="720" endline="743">neforce::atomic_cmpexch_strong</referencedby>
+        <referencedby refid="group___atomic_operations_1gabb221e34eb57f5c5301f200bfe969b3d" compoundref="atomic__base_8hpp" startline="1095" endline="1121">neforce::atomic_cmpexch_strong_any</referencedby>
+        <referencedby refid="group___atomic_operations_1ga675158fb0b26507d61701769f2140def" compoundref="atomic__base_8hpp" startline="579" endline="705">neforce::atomic_cmpexch_weak</referencedby>
+        <referencedby refid="group___atomic_operations_1ga6cad024ecadd245ada1fd627a79cd991" compoundref="atomic__base_8hpp" startline="974" endline="1081">neforce::atomic_cmpexch_weak_any</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1ab005c56f37fde27ee1e4b30bc0778cc4" compoundref="atomic_8hpp" startline="201" endline="206">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1afc202dd104f0ce9c3a6e3e2b5cd98801" compoundref="atomic_8hpp" startline="211" endline="216">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1ac3b4cb97d9a1101c14ea09dadbc8f529" compoundref="atomic__base_8hpp" startline="2279" endline="2285">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1ad7cd9245cf7805eb5e582f6487c3fddd" compoundref="atomic__base_8hpp" startline="2290" endline="2296">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1ad245cbf7b70f7d822077642659613d22" compoundref="atomic_8hpp" startline="160" endline="164">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1ad5d0f6700002e0ba64d104d74b86edcd" compoundref="atomic_8hpp" startline="169" endline="173">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1afc31182a3c15be5acf11c41a4b0b7bb1" compoundref="atomic__base_8hpp" startline="2233" endline="2238">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a997e0296ec4782e6653f621709f625dc" compoundref="atomic__base_8hpp" startline="2243" endline="2249">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="group___memory_order_1ga71dd5a8debd3ba14f2bdcb5d7d0bb427" compoundref="memory__order_8hpp" startline="292" endline="299">neforce::is_valid_cmpexch_failure_order</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>原子内存顺序行为 </para>
     </briefdescription>
     <detaileddescription>
-<sect1 id="group___s_m_t_p_1standards">
+<sect1 id="group___a_e_s128_1standards">
 <title>遵循的国际标准</title><para>本实现严格遵循以下并发编程与内存模型相关标准规范：</para>
-<para><bold>硬件架构规范（内存屏障与指令集参考）：</bold><itemizedlist>
+<para><bold>硬件架构规范：</bold><itemizedlist>
 <listitem><para>**Intel® 64 and IA-32 Architectures Software Developer&apos;s Manual**：x86/x64 内存排序 <ulink url="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html">https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html</ulink></para>
 </listitem><listitem><para>**ARM Architecture Reference Manual (Armv8-A)**：ARM 弱内存序模型 <ulink url="https://developer.arm.com/documentation/ddi0487/latest/">https://developer.arm.com/documentation/ddi0487/latest/</ulink></para>
 </listitem></itemizedlist>
@@ -860,7 +862,7 @@
 <row>
 <entry thead="no"><para>consume  </para>
 </entry><entry thead="no"><para>1  </para>
-</entry><entry thead="no"><para>数据依赖：依赖该值的操作不会被重排到前面（通常由编译器优化为 acquire）  </para>
+</entry><entry thead="no"><para>数据依赖：依赖该值的操作不会被重排到该操作之前  </para>
 </entry></row>
 <row>
 <entry thead="no"><para>acquire  </para>
@@ -1073,7 +1075,7 @@
 </table>
 </para>
 </sect1>
-<sect1 id="group___h_t_t_p_1implementation_details">
+<sect1 id="group___a_e_s128_1implementation_details">
 <title>实现细节</title><para><table rows="6" cols="2"><row>
 <entry thead="yes"><para>特性  </para>
 </entry><entry thead="yes"><para>规范参数  </para>
@@ -1120,7 +1122,7 @@
 </simplesect>
 <simplesect kind="see"><para><ulink url="https://en.cppreference.com/w/cpp/atomic/memory_order">https://en.cppreference.com/w/cpp/atomic/memory_order</ulink> </para>
 </simplesect>
-<simplesect kind="see"><para><ulink url="https://www.intel.com/content/www/us/en/docs/programmable/683364/current/transactional-synchronization-extensions.html">https://www.intel.com/content/www/us/en/docs/programmable/683364/current/transactional-synchronization-extensions.html</ulink> </para>
+<simplesect kind="see"><para><ulink url="https://www.intel.com/content/www/us/en/support/articles/000059422/processors.html">https://www.intel.com/content/www/us/en/support/articles/000059422/processors.html</ulink> </para>
 </simplesect>
 <simplesect kind="see"><para><ulink url="https://developer.arm.com/documentation/100941/0101/Memory-ordering">https://developer.arm.com/documentation/100941/0101/Memory-ordering</ulink> </para>
 </simplesect>

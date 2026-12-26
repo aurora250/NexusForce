@@ -1,0 +1,230 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: highlight.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('highlight_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">highlight.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="highlight_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_TUI_DOM_HIGHLIGHT_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_TUI_DOM_HIGHLIGHT_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="vector_8hpp.html">NeForce/core/container/vector.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="string__view_8hpp.html">NeForce/core/string/string_view.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_TUI__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="};">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gaf1b3400a7bf0cfa880ac729ec138d8a8">   25</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___t_u_i.html#gaf1b3400a7bf0cfa880ac729ec138d8a8">syntax_class</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8aac7938d40cfc2307e2bf325d28e7884e">   26</a></span>    <a class="code hl_enumvalue" href="group___mermaid.html#gga6c0e45957647c2eb16136d0214fe5748aac7938d40cfc2307e2bf325d28e7884e">plain</a> = 0,   </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8ad7df5b64df1181ef1d62d646a13aa860">   27</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8ad7df5b64df1181ef1d62d646a13aa860">keyword</a>,     </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8ab45cffe084dd3d20d928bee85e7b0f21">   28</a></span>    <a class="code hl_typedef" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>,      </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a06d4cd63bde972fc66a0aed41d2f5c51">   29</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a06d4cd63bde972fc66a0aed41d2f5c51">comment</a>,     </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8ab1bc248a7ff2b2e95569f56de68615df">   30</a></span>    number,      </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8ac1c425268e68385d1ab5074c17a94f14">   31</a></span>    function,    </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">   32</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a>,        </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8ae04aa5104d082e4a51d241391941ba26">   33</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8ae04aa5104d082e4a51d241391941ba26">variable</a>,    </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a11d8c28a64490a987612f2332502467f">   34</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a11d8c28a64490a987612f2332502467f">op</a>,          </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a9ac6d441030eb0844ffb83ba4f100c94">   35</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a9ac6d441030eb0844ffb83ba4f100c94">punctuation</a>, </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a617ac08757d38a5a7ed91c224f0e90a0">   36</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a617ac08757d38a5a7ed91c224f0e90a0">constant</a>,    </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>};</div>
+</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="};">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1syntax__run.html">   42</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1syntax__run.html">syntax_run</a> {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1syntax__run.html#a6db4a536515cc52b47b7e891cc2f1857">   43</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1syntax__run.html#a6db4a536515cc52b47b7e891cc2f1857">begin</a> = 0;                       </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1syntax__run.html#a3e47d0d3c53afbc391df0b24e94ea847">   44</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1syntax__run.html#a3e47d0d3c53afbc391df0b24e94ea847">end</a> = 0;                         </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1syntax__run.html#a35627d27924e8ac269e1f5e60c6c95e5">   45</a></span>    <a class="code hl_enumeration" href="group___t_u_i.html#gaf1b3400a7bf0cfa880ac729ec138d8a8">syntax_class</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1syntax__run.html#a35627d27924e8ac269e1f5e60c6c95e5">cls</a> = <a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8aac7938d40cfc2307e2bf325d28e7884e">syntax_class::plain</a>; </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>};</div>
+</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
+<div class="foldopen" id="foldopen00051" data-start="{" data-end="};">
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1highlight__state.html">   51</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1highlight__state.html">highlight_state</a> {</div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="};">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1highlight__state.html#a3749a4b4289e7963848c3cad5d48e2e1">   55</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="structneforce_1_1tui_1_1highlight__state.html#a3749a4b4289e7963848c3cad5d48e2e1">mode</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1highlight__state.html#a3749a4b4289e7963848c3cad5d48e2e1afea087517c26fadd409bd4b9dc642555">   56</a></span>        <a class="code hl_function" href="group___random_generators.html#ga8023589606de5276d38a7c03cb1f2020">normal</a>,         </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1highlight__state.html#a3749a4b4289e7963848c3cad5d48e2e1afa82c98dfe01cc0a2f98ae800d402408">   57</a></span>        block_comment,  </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1highlight__state.html#a3749a4b4289e7963848c3cad5d48e2e1af4b7efc048a2f9294b1a770077e5a916">   58</a></span>        string_literal, </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    };</div>
+</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1highlight__state.html#aeb34272cfc73948559732763ec8ef30e">   61</a></span>    <a class="code hl_enumeration" href="structneforce_1_1tui_1_1highlight__state.html#a3749a4b4289e7963848c3cad5d48e2e1">mode</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1highlight__state.html#aeb34272cfc73948559732763ec8ef30e">current</a> = <a class="code hl_enumvalue" href="structneforce_1_1tui_1_1highlight__state.html#a3749a4b4289e7963848c3cad5d48e2e1afea087517c26fadd409bd4b9dc642555">mode::normal</a>; </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1highlight__state.html#a4cf62dd5f0aedb0412471561c89fcf5f">   62</a></span>    <span class="keywordtype">char</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1highlight__state.html#a4cf62dd5f0aedb0412471561c89fcf5f">quote</a> = 0;              </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1highlight__state.html#aa94c48e3df0a3b5bb6e15ab495da7f97">   63</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1highlight__state.html#aa94c48e3df0a3b5bb6e15ab495da7f97">escaped</a> = <span class="keyword">false</span>;        </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>};</div>
+</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="foldopen" id="foldopen00069" data-start="{" data-end="};">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1highlighter.html">   69</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1tui_1_1highlighter.html">highlighter</a> {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1highlighter.html#a9befec616d67cd1005b630411ed5210c">   74</a></span>    <span class="keyword">virtual</span> <a class="code hl_function" href="classneforce_1_1tui_1_1highlighter.html#a9befec616d67cd1005b630411ed5210c">~highlighter</a>();</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1highlighter.html#a864ea5e5875a70de117cb8cfbb661285">   83</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1highlighter.html#a864ea5e5875a70de117cb8cfbb661285">highlight_line</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> line, <a class="code hl_struct" href="structneforce_1_1tui_1_1highlight__state.html">highlight_state</a>&amp; <a class="code hl_class" href="classneforce_1_1tui_1_1state.html">state</a>, <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;syntax_run&gt;</a>&amp; out) <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>};</div>
+</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga4c3f02b750299dc137ba3d2f1cfb4cd9">   91</a></span>NEFORCE_API <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1tui_1_1highlighter.html">highlighter</a>* <a class="code hl_function" href="group___t_u_i.html#ga4c3f02b750299dc137ba3d2f1cfb4cd9">find_highlighter</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> language);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga7d9109a841c0b8483444c938df08f6e7">   97</a></span>NEFORCE_API <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___t_u_i.html#ga7d9109a841c0b8483444c938df08f6e7">highlighter_count</a>() noexcept;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga8b104246d730787caad33671ed70d4fc">  104</a></span>NEFORCE_API <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="group___t_u_i.html#ga8b104246d730787caad33671ed70d4fc">highlighter_language</a>(<span class="keywordtype">size_t</span> index);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1highlighter_html"><div class="ttname"><a href="classneforce_1_1tui_1_1highlighter.html">neforce::tui::highlighter</a></div><div class="ttdoc">语言高亮器</div><div class="ttdef"><b>定义</b> <a href="#l00069">highlight.hpp:69</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1highlighter_html_a864ea5e5875a70de117cb8cfbb661285"><div class="ttname"><a href="classneforce_1_1tui_1_1highlighter.html#a864ea5e5875a70de117cb8cfbb661285">neforce::tui::highlighter::highlight_line</a></div><div class="ttdeci">virtual void highlight_line(string_view line, highlight_state &amp;state, vector&lt; syntax_run &gt; &amp;out) const =0</div><div class="ttdoc">高亮一行</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1highlighter_html_a9befec616d67cd1005b630411ed5210c"><div class="ttname"><a href="classneforce_1_1tui_1_1highlighter.html#a9befec616d67cd1005b630411ed5210c">neforce::tui::highlighter::~highlighter</a></div><div class="ttdeci">virtual ~highlighter()</div><div class="ttdoc">析构高亮器</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1state_html"><div class="ttname"><a href="classneforce_1_1tui_1_1state.html">neforce::tui::state</a></div><div class="ttdoc">响应式状态变量</div><div class="ttdef"><b>定义</b> <a href="state_8hpp_source.html#l00035">state.hpp:35</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___mermaid_html_gga6c0e45957647c2eb16136d0214fe5748aac7938d40cfc2307e2bf325d28e7884e"><div class="ttname"><a href="group___mermaid.html#gga6c0e45957647c2eb16136d0214fe5748aac7938d40cfc2307e2bf325d28e7884e">neforce::mermaid_role::plain</a></div><div class="ttdeci">@ plain</div><div class="ttdoc">无样式</div><div class="ttdef"><b>定义</b> <a href="mermaid_8hpp_source.html#l00027">mermaid.hpp:27</a></div></div>
+<div class="ttc" id="agroup___random_generators_html_ga8023589606de5276d38a7c03cb1f2020"><div class="ttname"><a href="group___random_generators.html#ga8023589606de5276d38a7c03cb1f2020">neforce::normal</a></div><div class="ttdeci">constexpr double normal(Engine &amp;engine, const double mean=0.0, const double stddev=1.0) noexcept</div><div class="ttdoc">生成服从正态分布的随机浮点数</div><div class="ttdef"><b>定义</b> <a href="distribution_8hpp_source.html#l00125">distribution.hpp:125</a></div></div>
+<div class="ttc" id="agroup___string_html_ga2c7973e279b318f9dca5bbf87ca7705f"><div class="ttname"><a href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">neforce::string</a></div><div class="ttdeci">basic_string&lt; char &gt; string</div><div class="ttdoc">字符字符串</div><div class="ttdef"><b>定义</b> <a href="string_8hpp_source.html#l00022">string.hpp:22</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga4c3f02b750299dc137ba3d2f1cfb4cd9"><div class="ttname"><a href="group___t_u_i.html#ga4c3f02b750299dc137ba3d2f1cfb4cd9">neforce::tui::find_highlighter</a></div><div class="ttdeci">const highlighter * find_highlighter(string_view language)</div><div class="ttdoc">按语言名查找高亮器</div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga7d9109a841c0b8483444c938df08f6e7"><div class="ttname"><a href="group___t_u_i.html#ga7d9109a841c0b8483444c938df08f6e7">neforce::tui::highlighter_count</a></div><div class="ttdeci">size_t highlighter_count() noexcept</div><div class="ttdoc">支持的语言数量</div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga8b104246d730787caad33671ed70d4fc"><div class="ttname"><a href="group___t_u_i.html#ga8b104246d730787caad33671ed70d4fc">neforce::tui::highlighter_language</a></div><div class="ttdeci">string_view highlighter_language(size_t index)</div><div class="ttdoc">按索引获取支持的语言名</div></div>
+<div class="ttc" id="agroup___t_u_i_html_gaf1b3400a7bf0cfa880ac729ec138d8a8"><div class="ttname"><a href="group___t_u_i.html#gaf1b3400a7bf0cfa880ac729ec138d8a8">neforce::tui::syntax_class</a></div><div class="ttdeci">syntax_class</div><div class="ttdoc">语法记号分类</div><div class="ttdef"><b>定义</b> <a href="#l00025">highlight.hpp:25</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggaf1b3400a7bf0cfa880ac729ec138d8a8a06d4cd63bde972fc66a0aed41d2f5c51"><div class="ttname"><a href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a06d4cd63bde972fc66a0aed41d2f5c51">neforce::tui::syntax_class::comment</a></div><div class="ttdeci">@ comment</div><div class="ttdoc">注释</div><div class="ttdef"><b>定义</b> <a href="#l00029">highlight.hpp:29</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggaf1b3400a7bf0cfa880ac729ec138d8a8a11d8c28a64490a987612f2332502467f"><div class="ttname"><a href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a11d8c28a64490a987612f2332502467f">neforce::tui::syntax_class::op</a></div><div class="ttdeci">@ op</div><div class="ttdoc">运算符</div><div class="ttdef"><b>定义</b> <a href="#l00034">highlight.hpp:34</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a"><div class="ttname"><a href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">neforce::tui::syntax_class::type</a></div><div class="ttdeci">@ type</div><div class="ttdoc">类型/类名</div><div class="ttdef"><b>定义</b> <a href="#l00032">highlight.hpp:32</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggaf1b3400a7bf0cfa880ac729ec138d8a8a617ac08757d38a5a7ed91c224f0e90a0"><div class="ttname"><a href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a617ac08757d38a5a7ed91c224f0e90a0">neforce::tui::syntax_class::constant</a></div><div class="ttdeci">@ constant</div><div class="ttdoc">常量/字面量</div><div class="ttdef"><b>定义</b> <a href="#l00036">highlight.hpp:36</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggaf1b3400a7bf0cfa880ac729ec138d8a8a9ac6d441030eb0844ffb83ba4f100c94"><div class="ttname"><a href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a9ac6d441030eb0844ffb83ba4f100c94">neforce::tui::syntax_class::punctuation</a></div><div class="ttdeci">@ punctuation</div><div class="ttdoc">标点</div><div class="ttdef"><b>定义</b> <a href="#l00035">highlight.hpp:35</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggaf1b3400a7bf0cfa880ac729ec138d8a8aac7938d40cfc2307e2bf325d28e7884e"><div class="ttname"><a href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8aac7938d40cfc2307e2bf325d28e7884e">neforce::tui::syntax_class::plain</a></div><div class="ttdeci">@ plain</div><div class="ttdoc">普通文本</div><div class="ttdef"><b>定义</b> <a href="#l00026">highlight.hpp:26</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggaf1b3400a7bf0cfa880ac729ec138d8a8ad7df5b64df1181ef1d62d646a13aa860"><div class="ttname"><a href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8ad7df5b64df1181ef1d62d646a13aa860">neforce::tui::syntax_class::keyword</a></div><div class="ttdeci">@ keyword</div><div class="ttdoc">关键字</div><div class="ttdef"><b>定义</b> <a href="#l00027">highlight.hpp:27</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggaf1b3400a7bf0cfa880ac729ec138d8a8ae04aa5104d082e4a51d241391941ba26"><div class="ttname"><a href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8ae04aa5104d082e4a51d241391941ba26">neforce::tui::syntax_class::variable</a></div><div class="ttdeci">@ variable</div><div class="ttdoc">变量/属性</div><div class="ttdef"><b>定义</b> <a href="#l00033">highlight.hpp:33</a></div></div>
+<div class="ttc" id="astring__view_8hpp_html"><div class="ttname"><a href="string__view_8hpp.html">string_view.hpp</a></div><div class="ttdoc">字符串视图类型别名和实用函数</div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1highlight__state_html"><div class="ttname"><a href="structneforce_1_1tui_1_1highlight__state.html">neforce::tui::highlight_state</a></div><div class="ttdoc">跨行词法状态</div><div class="ttdef"><b>定义</b> <a href="#l00051">highlight.hpp:51</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1highlight__state_html_a3749a4b4289e7963848c3cad5d48e2e1"><div class="ttname"><a href="structneforce_1_1tui_1_1highlight__state.html#a3749a4b4289e7963848c3cad5d48e2e1">neforce::tui::highlight_state::mode</a></div><div class="ttdeci">mode</div><div class="ttdoc">词法模式</div><div class="ttdef"><b>定义</b> <a href="#l00055">highlight.hpp:55</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1highlight__state_html_a3749a4b4289e7963848c3cad5d48e2e1afea087517c26fadd409bd4b9dc642555"><div class="ttname"><a href="structneforce_1_1tui_1_1highlight__state.html#a3749a4b4289e7963848c3cad5d48e2e1afea087517c26fadd409bd4b9dc642555">neforce::tui::highlight_state::mode::normal</a></div><div class="ttdeci">@ normal</div><div class="ttdoc">普通状态</div><div class="ttdef"><b>定义</b> <a href="#l00056">highlight.hpp:56</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1highlight__state_html_a4cf62dd5f0aedb0412471561c89fcf5f"><div class="ttname"><a href="structneforce_1_1tui_1_1highlight__state.html#a4cf62dd5f0aedb0412471561c89fcf5f">neforce::tui::highlight_state::quote</a></div><div class="ttdeci">char quote</div><div class="ttdoc">字符串引号</div><div class="ttdef"><b>定义</b> <a href="#l00062">highlight.hpp:62</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1highlight__state_html_aa94c48e3df0a3b5bb6e15ab495da7f97"><div class="ttname"><a href="structneforce_1_1tui_1_1highlight__state.html#aa94c48e3df0a3b5bb6e15ab495da7f97">neforce::tui::highlight_state::escaped</a></div><div class="ttdeci">bool escaped</div><div class="ttdoc">上一行是否以转义符结尾</div><div class="ttdef"><b>定义</b> <a href="#l00063">highlight.hpp:63</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1highlight__state_html_aeb34272cfc73948559732763ec8ef30e"><div class="ttname"><a href="structneforce_1_1tui_1_1highlight__state.html#aeb34272cfc73948559732763ec8ef30e">neforce::tui::highlight_state::current</a></div><div class="ttdeci">mode current</div><div class="ttdoc">当前状态</div><div class="ttdef"><b>定义</b> <a href="#l00061">highlight.hpp:61</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1syntax__run_html"><div class="ttname"><a href="structneforce_1_1tui_1_1syntax__run.html">neforce::tui::syntax_run</a></div><div class="ttdoc">一段同色记号</div><div class="ttdef"><b>定义</b> <a href="#l00042">highlight.hpp:42</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1syntax__run_html_a35627d27924e8ac269e1f5e60c6c95e5"><div class="ttname"><a href="structneforce_1_1tui_1_1syntax__run.html#a35627d27924e8ac269e1f5e60c6c95e5">neforce::tui::syntax_run::cls</a></div><div class="ttdeci">syntax_class cls</div><div class="ttdoc">分类</div><div class="ttdef"><b>定义</b> <a href="#l00045">highlight.hpp:45</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1syntax__run_html_a3e47d0d3c53afbc391df0b24e94ea847"><div class="ttname"><a href="structneforce_1_1tui_1_1syntax__run.html#a3e47d0d3c53afbc391df0b24e94ea847">neforce::tui::syntax_run::end</a></div><div class="ttdeci">size_t end</div><div class="ttdoc">结束字节偏移（不含）</div><div class="ttdef"><b>定义</b> <a href="#l00044">highlight.hpp:44</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1syntax__run_html_a6db4a536515cc52b47b7e891cc2f1857"><div class="ttname"><a href="structneforce_1_1tui_1_1syntax__run.html#a6db4a536515cc52b47b7e891cc2f1857">neforce::tui::syntax_run::begin</a></div><div class="ttdeci">size_t begin</div><div class="ttdoc">起始字节偏移</div><div class="ttdef"><b>定义</b> <a href="#l00043">highlight.hpp:43</a></div></div>
+<div class="ttc" id="avector_8hpp_html"><div class="ttname"><a href="vector_8hpp.html">vector.hpp</a></div><div class="ttdoc">动态大小数组容器</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>dom</b></li><li class="navelem"><a href="highlight_8hpp.html">highlight.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

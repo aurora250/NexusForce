@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1stack__allocator" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>neforce::stack_allocator</compoundname>
+    <derivedcompoundref refid="classneforce_1_1virtual__stack__allocator" prot="public" virt="non-virtual">neforce::virtual_stack_allocator</derivedcompoundref>
+    <includes refid="async_2coroutine_2fiber_2stack_8hpp" local="no">stack.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1stack__allocator_1a63a89fef8a17a3fecb37e0e696561772" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual neforce::stack_allocator::~stack_allocator</definition>
+        <argsstring>()=default</argsstring>
+        <name>~stack_allocator</name>
+        <qualifiedname>neforce::stack_allocator::~stack_allocator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/stack.hpp" line="35" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1stack__allocator_1a9dd56310069364f889d3f02cddfa121b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structneforce_1_1stack__block" kindref="compound">stack_block</ref></type>
+        <definition>virtual stack_block neforce::stack_allocator::allocate</definition>
+        <argsstring>(size_t minimum)=0</argsstring>
+        <name>allocate</name>
+        <qualifiedname>neforce::stack_allocator::allocate</qualifiedname>
+        <reimplementedby refid="classneforce_1_1virtual__stack__allocator_1ad324b5583dbe05a5471822f4e2ff03ac">allocate</reimplementedby>
+        <param>
+          <type>size_t</type>
+          <declname>minimum</declname>
+        </param>
+        <briefdescription>
+<para>分配一段至少 minimum 字节的栈 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>minimum</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最小可写区大小 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>栈块 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/stack.hpp" line="42" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1stack__allocator_1adde9d57db1fda210fe055837e3f06ad4" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void neforce::stack_allocator::release</definition>
+        <argsstring>(stack_block block) noexcept=0</argsstring>
+        <name>release</name>
+        <qualifiedname>neforce::stack_allocator::release</qualifiedname>
+        <reimplementedby refid="classneforce_1_1virtual__stack__allocator_1a257a80f68c624cd5766f0438bd2bae01">release</reimplementedby>
+        <param>
+          <type><ref refid="structneforce_1_1stack__block" kindref="compound">stack_block</ref></type>
+          <declname>block</declname>
+        </param>
+        <briefdescription>
+<para>释放栈块 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>block</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>栈块 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/stack.hpp" line="48" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>栈分配器接口 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>neforce::stack_allocator</label>
+        <link refid="classneforce_1_1stack__allocator"/>
+      </node>
+      <node id="2">
+        <label>neforce::virtual_stack_allocator</label>
+        <link refid="classneforce_1_1virtual__stack__allocator"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/stack.hpp" line="33" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/stack.hpp" bodystart="33" bodyend="49"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1stack__allocator_1a9dd56310069364f889d3f02cddfa121b" prot="public" virt="pure-virtual"><scope>neforce::stack_allocator</scope><name>allocate</name></member>
+      <member refid="classneforce_1_1stack__allocator_1adde9d57db1fda210fe055837e3f06ad4" prot="public" virt="pure-virtual"><scope>neforce::stack_allocator</scope><name>release</name></member>
+      <member refid="classneforce_1_1stack__allocator_1a63a89fef8a17a3fecb37e0e696561772" prot="public" virt="virtual"><scope>neforce::stack_allocator</scope><name>~stack_allocator</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,700 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::http::grpc_client_stream类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1grpc__client__stream.html','','classneforce_1_1http_1_1grpc__client__stream-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::http::grpc_client_stream类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p2.html">HTTP/2</a> &raquo; <a class="el" href="group__g_r_p_c.html">gRPC</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>gRPC 客户端流式调用  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="grpc_8hpp_source.html">grpc.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a768c2dc0c966c9b984fb958828b02416" id="r_a768c2dc0c966c9b984fb958828b02416"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a768c2dc0c966c9b984fb958828b02416">grpc_client_stream</a> (<a class="el" href="classneforce_1_1http_1_1http2__client.html">http2_client</a> &amp;client, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> method)</td></tr>
+<tr class="memdesc:a768c2dc0c966c9b984fb958828b02416"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造客户端流式调用  <br /></td></tr>
+<tr class="memitem:a7a8dfed439fbe275ff225c4b69a869fe" id="r_a7a8dfed439fbe275ff225c4b69a869fe"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7a8dfed439fbe275ff225c4b69a869fe">~grpc_client_stream</a> ()</td></tr>
+<tr class="memdesc:a7a8dfed439fbe275ff225c4b69a869fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数  <br /></td></tr>
+<tr class="memitem:a780adc071369c4d133ee06aa45be42e8" id="r_a780adc071369c4d133ee06aa45be42e8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a780adc071369c4d133ee06aa45be42e8">set_header</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;name, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> value)</td></tr>
+<tr class="memdesc:a780adc071369c4d133ee06aa45be42e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加自定义请求头  <br /></td></tr>
+<tr class="memitem:a605df0ee9712afff46a16a13b6a61776" id="r_a605df0ee9712afff46a16a13b6a61776"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a605df0ee9712afff46a16a13b6a61776">set_request_compression</a> (<a class="el" href="group__g_r_p_c.html#gaf47818c717c6781014bf8e31002f86c1">grpc_compression</a> compression)</td></tr>
+<tr class="memdesc:a605df0ee9712afff46a16a13b6a61776"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置请求消息压缩算法  <br /></td></tr>
+<tr class="memitem:ab691323a710541b26c4e43a14a3edda6" id="r_ab691323a710541b26c4e43a14a3edda6"><td class="memItemLeft"><a class="el" href="group__g_r_p_c.html#gaf47818c717c6781014bf8e31002f86c1">grpc_compression</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab691323a710541b26c4e43a14a3edda6">request_compression</a> () const noexcept</td></tr>
+<tr class="memdesc:ab691323a710541b26c4e43a14a3edda6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取请求消息压缩算法  <br /></td></tr>
+<tr class="memitem:a672e3a6ad5732106b1ad32fc45659a1f" id="r_a672e3a6ad5732106b1ad32fc45659a1f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a672e3a6ad5732106b1ad32fc45659a1f">start</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;host, <a class="el" href="structneforce_1_1ports.html">ports</a> port, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;scheme=&quot;http&quot;, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout=<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(0))</td></tr>
+<tr class="memdesc:a672e3a6ad5732106b1ad32fc45659a1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">启动调用并发送 gRPC 请求头  <br /></td></tr>
+<tr class="memitem:a9ed6e7ce1fb94f19d2b9606709b28d4d" id="r_a9ed6e7ce1fb94f19d2b9606709b28d4d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9ed6e7ce1fb94f19d2b9606709b28d4d">send</a> (const <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;message)</td></tr>
+<tr class="memdesc:a9ed6e7ce1fb94f19d2b9606709b28d4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送一条请求消息  <br /></td></tr>
+<tr class="memitem:a3368966169c15d0bbf3955445fc0952f" id="r_a3368966169c15d0bbf3955445fc0952f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3368966169c15d0bbf3955445fc0952f">finish</a> ()</td></tr>
+<tr class="memdesc:a3368966169c15d0bbf3955445fc0952f"><td class="mdescLeft">&#160;</td><td class="mdescRight">结束请求发送  <br /></td></tr>
+<tr class="memitem:af6893026c603fd1c6ea0c387c3cbbfd0" id="r_af6893026c603fd1c6ea0c387c3cbbfd0"><td class="memItemLeft"><a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a>&#160;</td><td class="memItemRight"><a class="el" href="#af6893026c603fd1c6ea0c387c3cbbfd0">receive</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout=<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(0))</td></tr>
+<tr class="memdesc:af6893026c603fd1c6ea0c387c3cbbfd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">等待并解析唯一一条响应消息  <br /></td></tr>
+<tr class="memitem:a2a76a0f2205e15bed6c094f16a67c645" id="r_a2a76a0f2205e15bed6c094f16a67c645"><td class="memItemLeft"><a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2a76a0f2205e15bed6c094f16a67c645">finish_and_receive</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout=<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(0))</td></tr>
+<tr class="memdesc:a2a76a0f2205e15bed6c094f16a67c645"><td class="mdescLeft">&#160;</td><td class="mdescRight">结束发送并等待响应  <br /></td></tr>
+<tr class="memitem:a9b6b6802ad638db4b4f11449b0e8d20e" id="r_a9b6b6802ad638db4b4f11449b0e8d20e"><td class="memItemLeft"><a class="el" href="group__g_r_p_c.html#ga378303fcd24ae4ab20722b9fc6ba3e94">grpc_status</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9b6b6802ad638db4b4f11449b0e8d20e">status</a> () const noexcept</td></tr>
+<tr class="memdesc:a9b6b6802ad638db4b4f11449b0e8d20e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取 gRPC 状态  <br /></td></tr>
+<tr class="memitem:a8ff412b1cb5f7127f52d6cff3bd1ac48" id="r_a8ff412b1cb5f7127f52d6cff3bd1ac48"><td class="memItemLeft">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8ff412b1cb5f7127f52d6cff3bd1ac48">status_message</a> () const noexcept</td></tr>
+<tr class="memdesc:a8ff412b1cb5f7127f52d6cff3bd1ac48"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取 gRPC 状态说明  <br /></td></tr>
+<tr class="memitem:a227e0191ef4b25b5796974dcd7709cf5" id="r_a227e0191ef4b25b5796974dcd7709cf5"><td class="memItemLeft">const <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a227e0191ef4b25b5796974dcd7709cf5">response_message</a> () const noexcept</td></tr>
+<tr class="memdesc:a227e0191ef4b25b5796974dcd7709cf5"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取解压后的响应消息  <br /></td></tr>
+<tr class="memitem:a5c05dd6ea4b6645ccca74ce54d35bc48" id="r_a5c05dd6ea4b6645ccca74ce54d35bc48"><td class="memItemLeft">const <a class="el" href="structneforce_1_1http_1_1http2__client__response.html">http2_client_response</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a5c05dd6ea4b6645ccca74ce54d35bc48">response</a> () const noexcept</td></tr>
+<tr class="memdesc:a5c05dd6ea4b6645ccca74ce54d35bc48"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取原始 HTTP/2 响应  <br /></td></tr>
+<tr class="memitem:a927c9c5af0e41712d202409d17465eb7" id="r_a927c9c5af0e41712d202409d17465eb7"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a927c9c5af0e41712d202409d17465eb7">stream_id</a> () const noexcept</td></tr>
+<tr class="memdesc:a927c9c5af0e41712d202409d17465eb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取底层流 ID  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>gRPC 客户端流式调用 </p>
+<p>使用示例： </p><div class="fragment"><div class="line"><a class="code hl_function" href="#a768c2dc0c966c9b984fb958828b02416">grpc_client_stream</a> call(client, <span class="stringliteral">&quot;/test.Service/Collect&quot;</span>);</div>
+<div class="line">call.start(<span class="stringliteral">&quot;127.0.0.1&quot;</span>, <a class="code hl_function" href="structneforce_1_1ports.html#a789c965359ed369ce0e688981473899f">ports</a>(8443), <span class="stringliteral">&quot;https&quot;</span>, <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(5000));</div>
+<div class="line">call.send(message1);</div>
+<div class="line">call.send(message2);</div>
+<div class="line"><span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> <a class="code hl_function" href="#a5c05dd6ea4b6645ccca74ce54d35bc48">response</a> = call.finish_and_receive();</div>
+<div class="ttc" id="aclassneforce_1_1http_1_1grpc__client__stream_html_a5c05dd6ea4b6645ccca74ce54d35bc48"><div class="ttname"><a href="#a5c05dd6ea4b6645ccca74ce54d35bc48">neforce::http::grpc_client_stream::response</a></div><div class="ttdeci">const http2_client_response &amp; response() const noexcept</div><div class="ttdoc">获取原始 HTTP/2 响应</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1grpc__client__stream_html_a768c2dc0c966c9b984fb958828b02416"><div class="ttname"><a href="#a768c2dc0c966c9b984fb958828b02416">neforce::http::grpc_client_stream::grpc_client_stream</a></div><div class="ttdeci">grpc_client_stream(http2_client &amp;client, string method)</div><div class="ttdoc">构造客户端流式调用</div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1grpc__message_html"><div class="ttname"><a href="structneforce_1_1http_1_1grpc__message.html">neforce::http::grpc_message</a></div><div class="ttdoc">gRPC 消息帧</div><div class="ttdef"><b>定义</b> <a href="grpc_8hpp_source.html#l00177">grpc.hpp:177</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html_a789c965359ed369ce0e688981473899f"><div class="ttname"><a href="structneforce_1_1ports.html#a789c965359ed369ce0e688981473899f">neforce::ports::ports</a></div><div class="ttdeci">constexpr ports() noexcept=default</div><div class="ttdoc">默认构造函数</div></div>
+</div><!-- fragment --> 
+<p class="definition">在文件 <a class="el" href="grpc_8hpp_source.html">grpc.hpp</a> 第 <a class="el" href="grpc_8hpp_source.html#l00954">954</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a768c2dc0c966c9b984fb958828b02416" name="a768c2dc0c966c9b984fb958828b02416"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a768c2dc0c966c9b984fb958828b02416">&#9670;&#160;</a></span>grpc_client_stream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::http::grpc_client_stream::grpc_client_stream </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1http_1_1http2__client.html">http2_client</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>client</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>method</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>构造客户端流式调用 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">client</td><td>所属 HTTP/2 客户端 </td></tr>
+    <tr><td class="paramname">method</td><td>gRPC 方法路径，如 "/pkg.Service/Method" </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a7a8dfed439fbe275ff225c4b69a869fe">~grpc_client_stream()</a>.</p>
+
+</div>
+</div>
+<a id="a7a8dfed439fbe275ff225c4b69a869fe" name="a7a8dfed439fbe275ff225c4b69a869fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a8dfed439fbe275ff225c4b69a869fe">&#9670;&#160;</a></span>~grpc_client_stream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::http::grpc_client_stream::~grpc_client_stream </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>析构函数 </p>
+<p>未完成的调用会取消底层流。 </p>
+
+<p class="reference">引用了 <a class="el" href="#a768c2dc0c966c9b984fb958828b02416">grpc_client_stream()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a3368966169c15d0bbf3955445fc0952f" name="a3368966169c15d0bbf3955445fc0952f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3368966169c15d0bbf3955445fc0952f">&#9670;&#160;</a></span>finish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::grpc_client_stream::finish </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>结束请求发送 </p>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1grpc__exception.html" title="携带 gRPC 状态码的异常">grpc_exception</a></td><td>协议错误、流重置、GOAWAY 或超时时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a3368966169c15d0bbf3955445fc0952f">finish()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a3368966169c15d0bbf3955445fc0952f">finish()</a>.</p>
+
+</div>
+</div>
+<a id="a2a76a0f2205e15bed6c094f16a67c645" name="a2a76a0f2205e15bed6c094f16a67c645"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a76a0f2205e15bed6c094f16a67c645">&#9670;&#160;</a></span>finish_and_receive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> neforce::http::grpc_client_stream::finish_and_receive </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(0)</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>结束发送并等待响应 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timeout</td><td>响应超时，0 表示使用 <a class="el" href="#a672e3a6ad5732106b1ad32fc45659a1f" title="启动调用并发送 gRPC 请求头">start()</a> 指定的超时 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已解压的响应消息 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a2a76a0f2205e15bed6c094f16a67c645">finish_and_receive()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a2a76a0f2205e15bed6c094f16a67c645">finish_and_receive()</a>.</p>
+
+</div>
+</div>
+<a id="af6893026c603fd1c6ea0c387c3cbbfd0" name="af6893026c603fd1c6ea0c387c3cbbfd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6893026c603fd1c6ea0c387c3cbbfd0">&#9670;&#160;</a></span>receive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> neforce::http::grpc_client_stream::receive </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(0)</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>等待并解析唯一一条响应消息 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timeout</td><td>响应超时，0 表示使用 <a class="el" href="#a672e3a6ad5732106b1ad32fc45659a1f" title="启动调用并发送 gRPC 请求头">start()</a> 指定的超时 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已解压的响应消息 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1grpc__exception.html" title="携带 gRPC 状态码的异常">grpc_exception</a></td><td>非 OK grpc-status、缺少响应、协议错误或超时时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#af6893026c603fd1c6ea0c387c3cbbfd0">receive()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af6893026c603fd1c6ea0c387c3cbbfd0">receive()</a>.</p>
+
+</div>
+</div>
+<a id="ab691323a710541b26c4e43a14a3edda6" name="ab691323a710541b26c4e43a14a3edda6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab691323a710541b26c4e43a14a3edda6">&#9670;&#160;</a></span>request_compression()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__g_r_p_c.html#gaf47818c717c6781014bf8e31002f86c1">grpc_compression</a> neforce::http::grpc_client_stream::request_compression </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取请求消息压缩算法 </p>
+<dl class="section return"><dt>返回</dt><dd>压缩算法 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ab691323a710541b26c4e43a14a3edda6">request_compression()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ab691323a710541b26c4e43a14a3edda6">request_compression()</a>.</p>
+
+</div>
+</div>
+<a id="a5c05dd6ea4b6645ccca74ce54d35bc48" name="a5c05dd6ea4b6645ccca74ce54d35bc48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c05dd6ea4b6645ccca74ce54d35bc48">&#9670;&#160;</a></span>response()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1http_1_1http2__client__response.html">http2_client_response</a> &amp; neforce::http::grpc_client_stream::response </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取原始 HTTP/2 响应 </p>
+<dl class="section return"><dt>返回</dt><dd>响应对象 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a5c05dd6ea4b6645ccca74ce54d35bc48">response()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a5c05dd6ea4b6645ccca74ce54d35bc48">response()</a>.</p>
+
+</div>
+</div>
+<a id="a227e0191ef4b25b5796974dcd7709cf5" name="a227e0191ef4b25b5796974dcd7709cf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a227e0191ef4b25b5796974dcd7709cf5">&#9670;&#160;</a></span>response_message()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp; neforce::http::grpc_client_stream::response_message </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取解压后的响应消息 </p>
+<dl class="section return"><dt>返回</dt><dd>响应消息 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a227e0191ef4b25b5796974dcd7709cf5">response_message()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a227e0191ef4b25b5796974dcd7709cf5">response_message()</a>.</p>
+
+</div>
+</div>
+<a id="a9ed6e7ce1fb94f19d2b9606709b28d4d" name="a9ed6e7ce1fb94f19d2b9606709b28d4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ed6e7ce1fb94f19d2b9606709b28d4d">&#9670;&#160;</a></span>send()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::grpc_client_stream::send </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>message</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>发送一条请求消息 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>消息，未压缩时按 request_compression 自动压缩 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1grpc__exception.html" title="携带 gRPC 状态码的异常">grpc_exception</a></td><td>协议错误、流重置、GOAWAY 或超时时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a9ed6e7ce1fb94f19d2b9606709b28d4d">send()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a9ed6e7ce1fb94f19d2b9606709b28d4d">send()</a>.</p>
+
+</div>
+</div>
+<a id="a780adc071369c4d133ee06aa45be42e8" name="a780adc071369c4d133ee06aa45be42e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a780adc071369c4d133ee06aa45be42e8">&#9670;&#160;</a></span>set_header()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::grpc_client_stream::set_header </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>添加自定义请求头 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>头名称 </td></tr>
+    <tr><td class="paramname">value</td><td>头值 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a780adc071369c4d133ee06aa45be42e8">set_header()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a780adc071369c4d133ee06aa45be42e8">set_header()</a>.</p>
+
+</div>
+</div>
+<a id="a605df0ee9712afff46a16a13b6a61776" name="a605df0ee9712afff46a16a13b6a61776"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a605df0ee9712afff46a16a13b6a61776">&#9670;&#160;</a></span>set_request_compression()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::grpc_client_stream::set_request_compression </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__g_r_p_c.html#gaf47818c717c6781014bf8e31002f86c1">grpc_compression</a></td>          <td class="paramname"><span class="paramname"><em>compression</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置请求消息压缩算法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">compression</td><td>压缩算法，默认 identity </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a605df0ee9712afff46a16a13b6a61776">set_request_compression()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a605df0ee9712afff46a16a13b6a61776">set_request_compression()</a>.</p>
+
+</div>
+</div>
+<a id="a672e3a6ad5732106b1ad32fc45659a1f" name="a672e3a6ad5732106b1ad32fc45659a1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a672e3a6ad5732106b1ad32fc45659a1f">&#9670;&#160;</a></span>start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::grpc_client_stream::start </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>host</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1ports.html">ports</a></td>          <td class="paramname"><span class="paramname"><em>port</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>scheme</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;http&quot;</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(0)</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>启动调用并发送 gRPC 请求头 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">host</td><td>服务端主机 </td></tr>
+    <tr><td class="paramname">port</td><td>服务端端口 </td></tr>
+    <tr><td class="paramname">scheme</td><td>传输协议 </td></tr>
+    <tr><td class="paramname">timeout</td><td>单次操作超时，0 表示使用客户端默认接收超时 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1grpc__exception.html" title="携带 gRPC 状态码的异常">grpc_exception</a></td><td>客户端忙、连接或 HTTP/2 协议错误时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>明文连接必须是已升级的 h2c 连接，否则底层会拒绝流式请求 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a672e3a6ad5732106b1ad32fc45659a1f">start()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a672e3a6ad5732106b1ad32fc45659a1f">start()</a>.</p>
+
+</div>
+</div>
+<a id="a9b6b6802ad638db4b4f11449b0e8d20e" name="a9b6b6802ad638db4b4f11449b0e8d20e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b6b6802ad638db4b4f11449b0e8d20e">&#9670;&#160;</a></span>status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__g_r_p_c.html#ga378303fcd24ae4ab20722b9fc6ba3e94">grpc_status</a> neforce::http::grpc_client_stream::status </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取 gRPC 状态 </p>
+<dl class="section return"><dt>返回</dt><dd>最近一次响应的 grpc-status </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a9b6b6802ad638db4b4f11449b0e8d20e">status()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a9b6b6802ad638db4b4f11449b0e8d20e">status()</a>.</p>
+
+</div>
+</div>
+<a id="a8ff412b1cb5f7127f52d6cff3bd1ac48" name="a8ff412b1cb5f7127f52d6cff3bd1ac48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ff412b1cb5f7127f52d6cff3bd1ac48">&#9670;&#160;</a></span>status_message()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp; neforce::http::grpc_client_stream::status_message </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取 gRPC 状态说明 </p>
+<dl class="section return"><dt>返回</dt><dd>grpc-message 解码后的文本 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a8ff412b1cb5f7127f52d6cff3bd1ac48">status_message()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a8ff412b1cb5f7127f52d6cff3bd1ac48">status_message()</a>.</p>
+
+</div>
+</div>
+<a id="a927c9c5af0e41712d202409d17465eb7" name="a927c9c5af0e41712d202409d17465eb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a927c9c5af0e41712d202409d17465eb7">&#9670;&#160;</a></span>stream_id()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> neforce::http::grpc_client_stream::stream_id </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取底层流 ID </p>
+<dl class="section return"><dt>返回</dt><dd>流 ID </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a927c9c5af0e41712d202409d17465eb7">stream_id()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a927c9c5af0e41712d202409d17465eb7">stream_id()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="grpc_8hpp_source.html">grpc.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1grpc__client__stream.html">grpc_client_stream</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

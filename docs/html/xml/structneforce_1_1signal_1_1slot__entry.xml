@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1signal_1_1slot__entry" kind="struct" language="C++" prot="private">
     <compoundname>neforce::signal::slot_entry</compoundname>
     <sectiondef kind="public-type">
       <memberdef kind="typedef" id="structneforce_1_1signal_1_1slot__entry_1af3ab603185c687c5ad7ffaa2352b33da" prot="public" static="no">
-        <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; <ref refid="group___signals_1ga1fd16db4b1ba97d66aab90c0e91bb6c4" kindref="member">callback_result</ref>(Types...)&gt;</type>
+        <type>function&lt; <ref refid="group___signals_1ga1fd16db4b1ba97d66aab90c0e91bb6c4" kindref="member">callback_result</ref>(Types...)&gt;</type>
         <definition>using neforce::signal&lt; Types &gt;::slot_entry::callback_type = function&lt;callback_result(Types...)&gt;</definition>
         <argsstring></argsstring>
         <name>callback_type</name>
@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="303" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" bodystart="303" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="304" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" bodystart="304" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="305" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" bodystart="305" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="306" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" bodystart="306" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1signal_1_1slot__entry_1a9864981f306508546ff6a25092f83090" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; bool &gt;</type>
@@ -48,7 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="306" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" bodystart="306" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="307" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" bodystart="307" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1signal_1_1slot__entry_1afb13d3ee92d2f6ea64c2af3ef85394ad" prot="public" static="no" mutable="no">
         <type>int</type>
@@ -57,13 +57,13 @@
         <name>priority</name>
         <qualifiedname>neforce::signal::slot_entry::priority</qualifiedname>
         <briefdescription>
-<para>优先级（值越大优先级越高） </para>
+<para>优先级 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="307" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" bodystart="307" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="308" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" bodystart="308" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -92,7 +92,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="309" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" bodystart="309" bodyend="312"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="310" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" bodystart="310" bodyend="313"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -102,24 +102,17 @@
     </detaileddescription>
     <collaborationgraph>
       <node id="2">
-        <label>neforce::function&lt; callback_result(Types...)&gt;</label>
-        <link refid="classneforce_1_1function"/>
-      </node>
-      <node id="3">
         <label>neforce::shared_ptr&lt; bool &gt;</label>
         <link refid="classneforce_1_1shared__ptr"/>
       </node>
       <node id="1">
         <label>neforce::signal&lt; Types &gt;::slot_entry</label>
         <childnode refid="2" relation="usage">
-          <edgelabel>callback</edgelabel>
-        </childnode>
-        <childnode refid="3" relation="usage">
           <edgelabel>connected_flag</edgelabel>
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="302" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" bodystart="302" bodyend="313"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="303" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" bodystart="303" bodyend="314"/>
     <listofallmembers>
       <member refid="structneforce_1_1signal_1_1slot__entry_1af5c97545b714df33cb35b57015a2685e" prot="public" virt="non-virtual"><scope>neforce::signal::slot_entry</scope><name>callback</name></member>
       <member refid="structneforce_1_1signal_1_1slot__entry_1af3ab603185c687c5ad7ffaa2352b33da" prot="public" virt="non-virtual"><scope>neforce::signal::slot_entry</scope><name>callback_type</name></member>

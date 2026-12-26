@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1http_1_1http2__framer.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1http2__framer.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -94,13 +115,22 @@ $(function(){initNavTree('classneforce_1_1http_1_1http2__framer.html','',''); })
 <div class="contents">
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classneforce_1_1http_1_1http2__framer.html">neforce::http::http2_framer</a>,包括所有继承而来的类成员</p>
-</div><!-- contents -->
+<table class="directory">
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html#ad1776497f1b169a07bfbe58cf9c8ce35">decode_frames</a>(const byte_t *data, size_t len, frame_callback cb)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html">neforce::http::http2_framer</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html#aff6c4901d7bc549b21796340b60b414e">error</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html">neforce::http::http2_framer</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html#a3672a3a7971e09e33bc53336275cf8e9">has_error</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html">neforce::http::http2_framer</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html#a282aa5a752a64c4cc6c07b14124caa4c">max_frame_size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html">neforce::http::http2_framer</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html#a878fdc93fc8f7218a72386e97abda33a">parse_data_payload</a>(http2_flag flags, const byte_t *payload, size_t len, byte_vector &amp;data, uint8_t &amp;pad_length, http2_error &amp;error)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html">neforce::http::http2_framer</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html#a9a60fb61d0edb2418cfa0ca7b2aba8f0">parse_headers_payload</a>(http2_flag flags, const byte_t *payload, size_t len, http2_headers_payload &amp;out, http2_error &amp;error)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html">neforce::http::http2_framer</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html#a51d43d0f71268f2cf72a8f2c552f92d5">reset_error</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html">neforce::http::http2_framer</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html#a0f6b5fc968ffba09d41216762627b8d6">set_max_frame_size</a>(byte_size size) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http2__framer.html">neforce::http::http2_framer</a></td><td class="entry"></td></tr>
+</table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

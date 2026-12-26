@@ -1,10 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1zlib__compressor" kind="class" language="C++" prot="public">
     <compoundname>neforce::zlib_compressor</compoundname>
     <includes refid="zlib__compress_8hpp" local="no">zlib_compress.hpp</includes>
-    <innerclass refid="structneforce_1_1zlib__compressor_1_1compressor__stream__deleter" prot="private">neforce::zlib_compressor::compressor_stream_deleter</innerclass>
-    <innerclass refid="structneforce_1_1zlib__compressor_1_1decompressor__stream__deleter" prot="private">neforce::zlib_compressor::decompressor_stream_deleter</innerclass>
     <innerclass refid="classneforce_1_1zlib__compressor_1_1stream__compressor" prot="public">neforce::zlib_compressor::stream_compressor</innerclass>
     <innerclass refid="classneforce_1_1zlib__compressor_1_1stream__decompressor" prot="public">neforce::zlib_compressor::stream_decompressor</innerclass>
     <sectiondef kind="private-static-func">
@@ -19,7 +17,7 @@
           <declname>data</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>size</declname>
         </param>
         <param>
@@ -94,7 +92,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="136" column="25"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="114" column="25"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1a8b07da5530f7caa0dbd8d7fe54daa148" prot="private" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
@@ -107,11 +105,11 @@
           <declname>data</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>size</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>estimated_original_size</declname>
         </param>
         <param>
@@ -170,7 +168,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="150" column="25"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="128" column="25"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -277,15 +275,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="169" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="169" bodyend="178"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="147" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="147" bodyend="156"/>
         <references refid="group___type_erasure_functions_1ga95ec604cbbeaea30e64f01a8790b5a92" compoundref="type__erase_8hpp" startline="30" endline="32">neforce::begin</references>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
         <references refid="group___compression_1ggad65e73e47b2159d5e7dbab0bf7af8e70a6637b88286cba926cc1bb0ef49f9d2e8" compoundref="zlib__compress_8hpp" startline="64">default_level</references>
         <references refid="group___compression_1gga41c5646f4cd8aa1f2670dc479d44ecfba631738167a29f3283fb2afb8be36482d" compoundref="zlib__compress_8hpp" startline="75">default_strategy</references>
         <references refid="group___iterator_operation_1ga81cd39ae0fbc7198eef37acc9ff10950" compoundref="iterator_8hpp" startline="201" endline="218">neforce::distance</references>
         <references refid="group___type_erasure_functions_1ga79793088dcb7b92aa900ebaef2c77aad" compoundref="type__erase_8hpp" startline="41" endline="43">neforce::end</references>
-        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="805" endline="813">neforce::format</references>
-        <references refid="group___iterator_category_checks_1ga0c4aa3f96d893f09341249c3018c0b6d" compoundref="concepts_8hpp" startline="621">neforce::is_ranges_cot_iter_v</references>
+        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="1256" endline="1261">neforce::format</references>
+        <references refid="group___iterator_category_checks_1ga0c4aa3f96d893f09341249c3018c0b6d" compoundref="concepts_8hpp" startline="633">neforce::is_ranges_cot_iter_v</references>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d" compoundref="log__formatter_8hpp" startline="29">level</references>
         <references refid="group___compression_1gga1de2655b7d87272a330ca4f143da4f32a7a990d405d2c6fb93aa8fbb0ec1a3b23" compoundref="zlib__compress_8hpp" startline="89">zlib</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1ad7a1b840b8b8bd14fdf3cee4c3da368e" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -365,11 +364,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="190" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="190" bodyend="195"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="168" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="168" bodyend="173"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
         <references refid="group___compression_1ggad65e73e47b2159d5e7dbab0bf7af8e70a6637b88286cba926cc1bb0ef49f9d2e8" compoundref="zlib__compress_8hpp" startline="64">default_level</references>
         <references refid="group___compression_1gga41c5646f4cd8aa1f2670dc479d44ecfba631738167a29f3283fb2afb8be36482d" compoundref="zlib__compress_8hpp" startline="75">default_strategy</references>
-        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="805" endline="813">neforce::format</references>
+        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="1256" endline="1261">neforce::format</references>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d" compoundref="log__formatter_8hpp" startline="29">level</references>
         <references refid="group___compression_1gga1de2655b7d87272a330ca4f143da4f32a7a990d405d2c6fb93aa8fbb0ec1a3b23" compoundref="zlib__compress_8hpp" startline="89">zlib</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1a47810c4d650c51ef42e67331914fd636" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -463,11 +463,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="211" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="211" bodyend="218"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="189" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="189" bodyend="196"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
         <references refid="group___compression_1ggad65e73e47b2159d5e7dbab0bf7af8e70a6637b88286cba926cc1bb0ef49f9d2e8" compoundref="zlib__compress_8hpp" startline="64">default_level</references>
         <references refid="group___compression_1gga41c5646f4cd8aa1f2670dc479d44ecfba631738167a29f3283fb2afb8be36482d" compoundref="zlib__compress_8hpp" startline="75">default_strategy</references>
-        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="805" endline="813">neforce::format</references>
+        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="1256" endline="1261">neforce::format</references>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d" compoundref="log__formatter_8hpp" startline="29">level</references>
         <references refid="group___compression_1gga1de2655b7d87272a330ca4f143da4f32a7a990d405d2c6fb93aa8fbb0ec1a3b23" compoundref="zlib__compress_8hpp" startline="89">zlib</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1ac0bc7c8d01716c947bd9c784d44756bc" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -490,7 +491,7 @@
           <declname>end</declname>
         </param>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>estimated_original_size</declname>
           <defval>0</defval>
         </param>
@@ -560,13 +561,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="231" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="231" bodyend="242"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="209" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="209" bodyend="220"/>
         <references refid="group___type_erasure_functions_1ga95ec604cbbeaea30e64f01a8790b5a92" compoundref="type__erase_8hpp" startline="30" endline="32">neforce::begin</references>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
         <references refid="group___iterator_operation_1ga81cd39ae0fbc7198eef37acc9ff10950" compoundref="iterator_8hpp" startline="201" endline="218">neforce::distance</references>
         <references refid="group___type_erasure_functions_1ga79793088dcb7b92aa900ebaef2c77aad" compoundref="type__erase_8hpp" startline="41" endline="43">neforce::end</references>
-        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="805" endline="813">neforce::format</references>
-        <references refid="group___iterator_category_checks_1ga0c4aa3f96d893f09341249c3018c0b6d" compoundref="concepts_8hpp" startline="621">neforce::is_ranges_cot_iter_v</references>
+        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="1256" endline="1261">neforce::format</references>
+        <references refid="group___iterator_category_checks_1ga0c4aa3f96d893f09341249c3018c0b6d" compoundref="concepts_8hpp" startline="633">neforce::is_ranges_cot_iter_v</references>
         <references refid="group___compression_1gga1de2655b7d87272a330ca4f143da4f32a7a990d405d2c6fb93aa8fbb0ec1a3b23" compoundref="zlib__compress_8hpp" startline="89">zlib</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1zlib__compressor_1a015651d34ab21cb938a4569cc720f2fd" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -580,7 +581,7 @@
           <declname>data</declname>
         </param>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>estimated_original_size</declname>
           <defval>0</defval>
         </param>
@@ -633,9 +634,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="252" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="252" bodyend="255"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="230" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="230" bodyend="233"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
-        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="805" endline="813">neforce::format</references>
+        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="1256" endline="1261">neforce::format</references>
         <references refid="group___compression_1gga1de2655b7d87272a330ca4f143da4f32a7a990d405d2c6fb93aa8fbb0ec1a3b23" compoundref="zlib__compress_8hpp" startline="89">zlib</references>
       </memberdef>
     </sectiondef>
@@ -645,7 +646,7 @@
     <detaileddescription>
 <para>提供静态方法和流式处理类，用于数据的压缩和解压缩。 支持多种数据类型输入，包括迭代器范围、字符串视图、字节向量等。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="102" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="102" bodyend="465"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="102" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="102" bodyend="445"/>
     <listofallmembers>
       <member refid="classneforce_1_1zlib__compressor_1a44aa5ed18e33cf8d565a6ca560ea1862" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor</scope><name>compress</name></member>
       <member refid="classneforce_1_1zlib__compressor_1ad7a1b840b8b8bd14fdf3cee4c3da368e" prot="public" virt="non-virtual"><scope>neforce::zlib_compressor</scope><name>compress</name></member>

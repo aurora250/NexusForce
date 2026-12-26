@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__state" kind="struct" language="C++" prot="private">
+    <compoundname>neforce::http::grpc_metrics_interceptor::metrics_state</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__state_1a31a53662f1349ee873f42a4f2db397c2" prot="public" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::http::grpc_metrics_interceptor::metrics_state::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>neforce::http::grpc_metrics_interceptor::metrics_state::mutex_</qualifiedname>
+        <briefdescription>
+<para>保护以下计数器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="390" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="390" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__state_1a12dde7c5e417514db18f35085a50b2e2" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::http::grpc_metrics_interceptor::metrics_state::calls</definition>
+        <argsstring></argsstring>
+        <name>calls</name>
+        <qualifiedname>neforce::http::grpc_metrics_interceptor::metrics_state::calls</qualifiedname>
+        <briefdescription>
+<para>调用总数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="391" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="391" bodyend="391"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__state_1aaca6e56aa4be4ca08f9f45083e1d8980" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::http::grpc_metrics_interceptor::metrics_state::failures</definition>
+        <argsstring></argsstring>
+        <name>failures</name>
+        <qualifiedname>neforce::http::grpc_metrics_interceptor::metrics_state::failures</qualifiedname>
+        <briefdescription>
+<para>失败调用数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="392" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="392" bodyend="392"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__state_1aa848dd296f631ed700a005bcd94134e2" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1ga991a5fa6fe1226d6faaf0decaac398d8" kindref="member">microseconds</ref></type>
+        <definition>microseconds neforce::http::grpc_metrics_interceptor::metrics_state::total_microseconds</definition>
+        <argsstring></argsstring>
+        <name>total_microseconds</name>
+        <qualifiedname>neforce::http::grpc_metrics_interceptor::metrics_state::total_microseconds</qualifiedname>
+        <briefdescription>
+<para>累计耗时 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="393" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="393" bodyend="393"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>neforce::duration&lt; int64_t, micro &gt;</label>
+        <link refid="structneforce_1_1duration"/>
+      </node>
+      <node id="1">
+        <label>neforce::http::grpc_metrics_interceptor::metrics_state</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>mutex_</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>total_microseconds</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::mutex</label>
+        <link refid="classneforce_1_1mutex"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="389" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="389" bodyend="394"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__state_1a12dde7c5e417514db18f35085a50b2e2" prot="public" virt="non-virtual"><scope>neforce::http::grpc_metrics_interceptor::metrics_state</scope><name>calls</name></member>
+      <member refid="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__state_1aaca6e56aa4be4ca08f9f45083e1d8980" prot="public" virt="non-virtual"><scope>neforce::http::grpc_metrics_interceptor::metrics_state</scope><name>failures</name></member>
+      <member refid="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__state_1a31a53662f1349ee873f42a4f2db397c2" prot="public" virt="non-virtual"><scope>neforce::http::grpc_metrics_interceptor::metrics_state</scope><name>mutex_</name></member>
+      <member refid="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__state_1aa848dd296f631ed700a005bcd94134e2" prot="public" virt="non-virtual"><scope>neforce::http::grpc_metrics_interceptor::metrics_state</scope><name>total_microseconds</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

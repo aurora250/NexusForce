@@ -1,0 +1,372 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::http::http3_session类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1http3__session.html','','classneforce_1_1http_1_1http3__session-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::http::http3_session类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p3.html">HTTP/3</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>HTTP/3 连接级流与消息状态  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="http3__protocol_8hpp_source.html">http3_protocol.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a344a4f3ccbdd9bec6dc328d9741db397" id="r_a344a4f3ccbdd9bec6dc328d9741db397"><td class="memItemLeft"><a id="a344a4f3ccbdd9bec6dc328d9741db397" name="a344a4f3ccbdd9bec6dc328d9741db397"></a>
+&#160;</td><td class="memItemRight"><b>http3_session</b> (<a class="el" href="structneforce_1_1http_1_1http3__settings.html">http3_settings</a> settings={})</td></tr>
+<tr class="memdesc:a344a4f3ccbdd9bec6dc328d9741db397"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建使用静态 QPACK 的服务端消息会话 <br /></td></tr>
+<tr class="memitem:ac3ae107c95389bd44c39ea1f40d2a9cb" id="r_ac3ae107c95389bd44c39ea1f40d2a9cb"><td class="memItemLeft"><a id="ac3ae107c95389bd44c39ea1f40d2a9cb" name="ac3ae107c95389bd44c39ea1f40d2a9cb"></a>
+&#160;</td><td class="memItemRight"><b>~http3_session</b> ()</td></tr>
+<tr class="memdesc:ac3ae107c95389bd44c39ea1f40d2a9cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">销毁会话及其对端流状态 <br /></td></tr>
+<tr class="memitem:a215b57a9ca785f215c8f31ba7bfe6a6e" id="r_a215b57a9ca785f215c8f31ba7bfe6a6e"><td class="memItemLeft">const <a class="el" href="structneforce_1_1http_1_1http3__settings.html">http3_settings</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a215b57a9ca785f215c8f31ba7bfe6a6e">settings</a> () const noexcept</td></tr>
+<tr class="memdesc:a215b57a9ca785f215c8f31ba7bfe6a6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">取得本端 SETTINGS  <br /></td></tr>
+<tr class="memitem:a97df1d169321af040ce7fd07547dc816" id="r_a97df1d169321af040ce7fd07547dc816"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a97df1d169321af040ce7fd07547dc816">make_control_stream</a> () const</td></tr>
+<tr class="memdesc:a97df1d169321af040ce7fd07547dc816"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成本端控制流内容  <br /></td></tr>
+<tr class="memitem:aa5c13e419db51313f3451ae6f31d129d" id="r_aa5c13e419db51313f3451ae6f31d129d"><td class="memItemLeft"><a class="el" href="structneforce_1_1http_1_1http3__encoded__request.html">http3_encoded_request</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa5c13e419db51313f3451ae6f31d129d">encode_request</a> (<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> stream_id, const <a class="el" href="structneforce_1_1http_1_1http3__request__head.html">http3_request_head</a> &amp;head, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> body)</td></tr>
+<tr class="memdesc:aa5c13e419db51313f3451ae6f31d129d"><td class="mdescLeft">&#160;</td><td class="mdescRight">编码请求  <br /></td></tr>
+<tr class="memitem:a0d4f03c2bfd3ceb3299cdce866073156" id="r_a0d4f03c2bfd3ceb3299cdce866073156"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0d4f03c2bfd3ceb3299cdce866073156">feed_stream</a> (<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> stream_id, const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *data, size_t len, bool fin, bool unidirectional, <a class="el" href="group___h_t_t_p3.html#ga60970e0db5a69fc0d5bb0bcb7d48054e">http3_error</a> &amp;error)</td></tr>
+<tr class="memdesc:a0d4f03c2bfd3ceb3299cdce866073156"><td class="mdescLeft">&#160;</td><td class="mdescRight">输入 QUIC 流数据  <br /></td></tr>
+<tr class="memitem:afb9d8b26f10967bc21b5b7b894d52829" id="r_afb9d8b26f10967bc21b5b7b894d52829"><td class="memItemLeft"><a id="afb9d8b26f10967bc21b5b7b894d52829" name="afb9d8b26f10967bc21b5b7b894d52829"></a>
+bool&#160;</td><td class="memItemRight"><b>reset_peer_stream</b> (<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> stream_id, <a class="el" href="group___h_t_t_p3.html#ga60970e0db5a69fc0d5bb0bcb7d48054e">http3_error</a> &amp;error)</td></tr>
+<tr class="memdesc:afb9d8b26f10967bc21b5b7b894d52829"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理对端流重置；关键单向流重置返回连接级错误 <br /></td></tr>
+<tr class="memitem:a1a458043383ec178388c5b6b6909f1cd" id="r_a1a458043383ec178388c5b6b6909f1cd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1a458043383ec178388c5b6b6909f1cd">register_local_critical_stream</a> (<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> stream_id)</td></tr>
+<tr class="memdesc:a1a458043383ec178388c5b6b6909f1cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">登记本地发起的关键单向流，检测对端关闭  <br /></td></tr>
+<tr class="memitem:a3dc28bc00d70f60df2e8108b3afebd25" id="r_a3dc28bc00d70f60df2e8108b3afebd25"><td class="memItemLeft"><a id="a3dc28bc00d70f60df2e8108b3afebd25" name="a3dc28bc00d70f60df2e8108b3afebd25"></a>
+bool&#160;</td><td class="memItemRight"><b>settings_received</b> () const noexcept</td></tr>
+<tr class="memdesc:a3dc28bc00d70f60df2e8108b3afebd25"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询是否已接收有效的对端 SETTINGS <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>HTTP/3 连接级流与消息状态 </p>
+
+<p class="definition">在文件 <a class="el" href="http3__protocol_8hpp_source.html">http3_protocol.hpp</a> 第 <a class="el" href="http3__protocol_8hpp_source.html#l00318">318</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="aa5c13e419db51313f3451ae6f31d129d" name="aa5c13e419db51313f3451ae6f31d129d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5c13e419db51313f3451ae6f31d129d">&#9670;&#160;</a></span>encode_request()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1http3__encoded__request.html">http3_encoded_request</a> neforce::http::http3_session::encode_request </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1http_1_1http3__request__head.html">http3_request_head</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>head</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>body</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>编码请求 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>请求流 ID </td></tr>
+    <tr><td class="paramname">head</td><td>请求头 </td></tr>
+    <tr><td class="paramname">body</td><td>正文 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>编码结果 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aa5c13e419db51313f3451ae6f31d129d">encode_request()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa5c13e419db51313f3451ae6f31d129d">encode_request()</a>.</p>
+
+</div>
+</div>
+<a id="a0d4f03c2bfd3ceb3299cdce866073156" name="a0d4f03c2bfd3ceb3299cdce866073156"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d4f03c2bfd3ceb3299cdce866073156">&#9670;&#160;</a></span>feed_stream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::http3_session::feed_stream </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>fin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>unidirectional</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p3.html#ga60970e0db5a69fc0d5bb0bcb7d48054e">http3_error</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>error</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>输入 QUIC 流数据 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>流 ID </td></tr>
+    <tr><td class="paramname">data</td><td>数据 </td></tr>
+    <tr><td class="paramname">len</td><td>长度 </td></tr>
+    <tr><td class="paramname">fin</td><td>是否 FIN </td></tr>
+    <tr><td class="paramname">unidirectional</td><td>是否单向流 </td></tr>
+    <tr><td class="paramname">error</td><td>输出错误 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a> , 以及 <a class="el" href="#a0d4f03c2bfd3ceb3299cdce866073156">feed_stream()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a0d4f03c2bfd3ceb3299cdce866073156">feed_stream()</a>.</p>
+
+</div>
+</div>
+<a id="a97df1d169321af040ce7fd07547dc816" name="a97df1d169321af040ce7fd07547dc816"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97df1d169321af040ce7fd07547dc816">&#9670;&#160;</a></span>make_control_stream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::http::http3_session::make_control_stream </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成本端控制流内容 </p>
+<dl class="section return"><dt>返回</dt><dd>SETTINGS 帧字节 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a97df1d169321af040ce7fd07547dc816">make_control_stream()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a97df1d169321af040ce7fd07547dc816">make_control_stream()</a>.</p>
+
+</div>
+</div>
+<a id="a1a458043383ec178388c5b6b6909f1cd" name="a1a458043383ec178388c5b6b6909f1cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a458043383ec178388c5b6b6909f1cd">&#9670;&#160;</a></span>register_local_critical_stream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::http3_session::register_local_critical_stream </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>登记本地发起的关键单向流，检测对端关闭 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>本地关键流 ID </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a1a458043383ec178388c5b6b6909f1cd">register_local_critical_stream()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a1a458043383ec178388c5b6b6909f1cd">register_local_critical_stream()</a>.</p>
+
+</div>
+</div>
+<a id="a215b57a9ca785f215c8f31ba7bfe6a6e" name="a215b57a9ca785f215c8f31ba7bfe6a6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a215b57a9ca785f215c8f31ba7bfe6a6e">&#9670;&#160;</a></span>settings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1http_1_1http3__settings.html">http3_settings</a> &amp; neforce::http::http3_session::settings </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>取得本端 SETTINGS </p>
+<dl class="section return"><dt>返回</dt><dd>设置 </dd></dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a344a4f3ccbdd9bec6dc328d9741db397">http3_session()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="http3__protocol_8hpp_source.html">http3_protocol.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1http3__session.html">http3_session</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

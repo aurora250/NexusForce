@@ -1,0 +1,801 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1x509__cert" kind="class" language="C++" prot="public">
+    <compoundname>neforce::x509_cert</compoundname>
+    <includes refid="x509_8hpp" local="no">x509.hpp</includes>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1x509__cert_1a8c16d59b7e08807ff98bd4ecfcc370e0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>struct</type>
+        <definition>friend struct x509_cert_access</definition>
+        <argsstring></argsstring>
+        <name>x509_cert_access</name>
+        <qualifiedname>neforce::x509_cert::x509_cert_access</qualifiedname>
+        <param>
+          <type>x509_cert_access</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="249" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" bodystart="249" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1x509__cert_1aca9d2cefdade46f46a4a355830088d1f" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; const impl &gt;</type>
+        <definition>shared_ptr&lt;const impl&gt; neforce::x509_cert::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>neforce::x509_cert::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="252" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" bodystart="252" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a2b866cafb31b804cc99b75fb76d68699" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::x509_cert::x509_cert</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>x509_cert</name>
+        <qualifiedname>neforce::x509_cert::x509_cert</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="83" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a9228a5f560aaefbd6430cf925bcef4fd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_cert::is_valid</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_valid</name>
+        <qualifiedname>neforce::x509_cert::is_valid</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="99" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1ad14b071b3e790e8bc554dac42e1462ef" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::x509_cert::der</definition>
+        <argsstring>() const</argsstring>
+        <name>der</name>
+        <qualifiedname>neforce::x509_cert::der</qualifiedname>
+        <briefdescription>
+<para>导出 DER 编码 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="104" column="18"/>
+        <references refid="classneforce_1_1x509__cert_1ad14b071b3e790e8bc554dac42e1462ef">der</references>
+        <referencedby refid="classneforce_1_1x509__cert_1ad14b071b3e790e8bc554dac42e1462ef">der</referencedby>
+        <referencedby refid="classneforce_1_1x509__cert_1ac2af0bdb36b71ad2d56b3bfd0020a6dc">parse</referencedby>
+        <referencedby refid="classneforce_1_1x509__cert_1a98f3ea8b864c03054c22710b572224a8">verify_signature</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a44de488630718f2fc7d6973ffc58421e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::x509_cert::pem</definition>
+        <argsstring>() const</argsstring>
+        <name>pem</name>
+        <qualifiedname>neforce::x509_cert::pem</qualifiedname>
+        <briefdescription>
+<para>导出 PEM 编码 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="109" column="13"/>
+        <references refid="classneforce_1_1x509__cert_1a44de488630718f2fc7d6973ffc58421e">pem</references>
+        <referencedby refid="classneforce_1_1x509__cert_1ad8e7445343ac5841c3248b63dde34242">parse_pem</referencedby>
+        <referencedby refid="classneforce_1_1x509__cert_1a44de488630718f2fc7d6973ffc58421e">pem</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1ad8c72960663c0ecb10caf3c700f1576a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::x509_cert::raw</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>raw</name>
+        <qualifiedname>neforce::x509_cert::raw</qualifiedname>
+        <briefdescription>
+<para>获取原始 DER 视图 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="114" column="22"/>
+        <references refid="classneforce_1_1x509__cert_1ad8c72960663c0ecb10caf3c700f1576a">raw</references>
+        <referencedby refid="classneforce_1_1x509__cert_1ad8c72960663c0ecb10caf3c700f1576a">raw</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1af93ba86b490a346b4ecfc2be2d03e55c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::x509_cert::version</definition>
+        <argsstring>() const</argsstring>
+        <name>version</name>
+        <qualifiedname>neforce::x509_cert::version</qualifiedname>
+        <briefdescription>
+<para>获取证书版本 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="119" column="15"/>
+        <references refid="classneforce_1_1x509__cert_1af93ba86b490a346b4ecfc2be2d03e55c">version</references>
+        <referencedby refid="classneforce_1_1x509__cert_1af93ba86b490a346b4ecfc2be2d03e55c">version</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a0bc59185735ee0735fe44b0657332b12" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::x509_cert::serial_number</definition>
+        <argsstring>() const</argsstring>
+        <name>serial_number</name>
+        <qualifiedname>neforce::x509_cert::serial_number</qualifiedname>
+        <briefdescription>
+<para>获取序列号的十六进制字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="124" column="13"/>
+        <references refid="classneforce_1_1x509__cert_1a0bc59185735ee0735fe44b0657332b12">serial_number</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a0bc59185735ee0735fe44b0657332b12">serial_number</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1aa55193997053ab1775a9acd2bf173991" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1x509__name" kindref="compound">x509_name</ref></type>
+        <definition>x509_name neforce::x509_cert::subject</definition>
+        <argsstring>() const</argsstring>
+        <name>subject</name>
+        <qualifiedname>neforce::x509_cert::subject</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="126" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a4501cd6a43303de07d67766e6df565ea" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1x509__name" kindref="compound">x509_name</ref></type>
+        <definition>x509_name neforce::x509_cert::issuer</definition>
+        <argsstring>() const</argsstring>
+        <name>issuer</name>
+        <qualifiedname>neforce::x509_cert::issuer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="127" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a46ff8ad14d39a21680b53d147dfddd5b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+        <definition>system_clock::time_point neforce::x509_cert::not_before</definition>
+        <argsstring>() const</argsstring>
+        <name>not_before</name>
+        <qualifiedname>neforce::x509_cert::not_before</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="129" column="31"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1aafc94bc73ea6f2db36432b7c1b568bd8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+        <definition>system_clock::time_point neforce::x509_cert::not_after</definition>
+        <argsstring>() const</argsstring>
+        <name>not_after</name>
+        <qualifiedname>neforce::x509_cert::not_after</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="130" column="31"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a64136dd0cb30a9a8c5e698809f3cefcf" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1public__key" kindref="compound">public_key</ref></type>
+        <definition>public_key neforce::x509_cert::subject_public_key</definition>
+        <argsstring>() const</argsstring>
+        <name>subject_public_key</name>
+        <qualifiedname>neforce::x509_cert::subject_public_key</qualifiedname>
+        <briefdescription>
+<para>获取 SubjectPublicKeyInfo 解析出的公钥 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="135" column="17"/>
+        <references refid="classneforce_1_1x509__cert_1a64136dd0cb30a9a8c5e698809f3cefcf">subject_public_key</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a64136dd0cb30a9a8c5e698809f3cefcf">subject_public_key</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a3d23c125034ec89bcddc4ceb8a7a0e92" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::x509_cert::subject_public_key_info</definition>
+        <argsstring>() const</argsstring>
+        <name>subject_public_key_info</name>
+        <qualifiedname>neforce::x509_cert::subject_public_key_info</qualifiedname>
+        <briefdescription>
+<para>获取 SubjectPublicKeyInfo 的 DER 编码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>公钥信息的完整 DER 编码 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="141" column="18"/>
+        <references refid="classneforce_1_1x509__cert_1a3d23c125034ec89bcddc4ceb8a7a0e92">subject_public_key_info</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a3d23c125034ec89bcddc4ceb8a7a0e92">subject_public_key_info</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1aed147f2d4c62f50db05245e30cb8ea2f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___crypto_1ga978915431a6b31aed365b0087ac9854c" kindref="member">signature_algorithm</ref> &gt;</type>
+        <definition>optional&lt; signature_algorithm &gt; neforce::x509_cert::certificate_signature_algorithm</definition>
+        <argsstring>() const</argsstring>
+        <name>certificate_signature_algorithm</name>
+        <qualifiedname>neforce::x509_cert::certificate_signature_algorithm</qualifiedname>
+        <briefdescription>
+<para>获取证书签名算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>证书外层签名算法，证书无效或签名算法不受支持时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="147" column="15"/>
+        <references refid="classneforce_1_1x509__cert_1aed147f2d4c62f50db05245e30cb8ea2f">certificate_signature_algorithm</references>
+        <referencedby refid="classneforce_1_1x509__cert_1aed147f2d4c62f50db05245e30cb8ea2f">certificate_signature_algorithm</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1ab4dd26ba52e8a6bbfa8229fc1feada94" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_cert::has_subject_alt_name</definition>
+        <argsstring>() const</argsstring>
+        <name>has_subject_alt_name</name>
+        <qualifiedname>neforce::x509_cert::has_subject_alt_name</qualifiedname>
+        <briefdescription>
+<para>是否包含 subjectAltName 扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>主机名校验只使用 SAN 中的 dNSName，不存在 commonName 回退 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="153" column="11"/>
+        <references refid="classneforce_1_1x509__cert_1ab4dd26ba52e8a6bbfa8229fc1feada94">has_subject_alt_name</references>
+        <referencedby refid="classneforce_1_1x509__cert_1ab4dd26ba52e8a6bbfa8229fc1feada94">has_subject_alt_name</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a9980e56a4a438e7941ec3acd4b20f525" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_cert::has_key_usage</definition>
+        <argsstring>() const</argsstring>
+        <name>has_key_usage</name>
+        <qualifiedname>neforce::x509_cert::has_key_usage</qualifiedname>
+        <briefdescription>
+<para>是否包含 keyUsage 扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="158" column="11"/>
+        <references refid="classneforce_1_1x509__cert_1a9980e56a4a438e7941ec3acd4b20f525">has_key_usage</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a9980e56a4a438e7941ec3acd4b20f525">has_key_usage</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a7d0d805699e435c5944df05ddc763b02" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_cert::key_cert_sign</definition>
+        <argsstring>() const</argsstring>
+        <name>key_cert_sign</name>
+        <qualifiedname>neforce::x509_cert::key_cert_sign</qualifiedname>
+        <briefdescription>
+<para>keyUsage 是否允许证书签名（keyCertSign） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="163" column="11"/>
+        <references refid="classneforce_1_1x509__cert_1a7d0d805699e435c5944df05ddc763b02">key_cert_sign</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a7d0d805699e435c5944df05ddc763b02">key_cert_sign</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a7972db3332175bd1911dee20c348627e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_cert::has_path_len_constraint</definition>
+        <argsstring>() const</argsstring>
+        <name>has_path_len_constraint</name>
+        <qualifiedname>neforce::x509_cert::has_path_len_constraint</qualifiedname>
+        <briefdescription>
+<para>basicConstraints 是否包含 pathLenConstraint </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="168" column="11"/>
+        <references refid="classneforce_1_1x509__cert_1a7972db3332175bd1911dee20c348627e">has_path_len_constraint</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a7972db3332175bd1911dee20c348627e">has_path_len_constraint</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a5e4e640d618450c56c4850202a6567e2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::x509_cert::path_len_constraint</definition>
+        <argsstring>() const</argsstring>
+        <name>path_len_constraint</name>
+        <qualifiedname>neforce::x509_cert::path_len_constraint</qualifiedname>
+        <briefdescription>
+<para>获取 pathLenConstraint </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>未设置时返回 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="174" column="15"/>
+        <references refid="classneforce_1_1x509__cert_1a5e4e640d618450c56c4850202a6567e2">path_len_constraint</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a5e4e640d618450c56c4850202a6567e2">path_len_constraint</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a0e7728654ea3bf1267b098d7f06b2a5e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_cert::has_unknown_critical_extension</definition>
+        <argsstring>() const</argsstring>
+        <name>has_unknown_critical_extension</name>
+        <qualifiedname>neforce::x509_cert::has_unknown_critical_extension</qualifiedname>
+        <briefdescription>
+<para>是否包含无法识别的 critical 扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>校验证书链时应拒绝此类证书 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="180" column="11"/>
+        <references refid="classneforce_1_1x509__cert_1a0e7728654ea3bf1267b098d7f06b2a5e">has_unknown_critical_extension</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a0e7728654ea3bf1267b098d7f06b2a5e">has_unknown_critical_extension</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a376e5e0cec8981b8dfb819276ce183ed" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>vector&lt; string &gt; neforce::x509_cert::dns_names</definition>
+        <argsstring>() const</argsstring>
+        <name>dns_names</name>
+        <qualifiedname>neforce::x509_cert::dns_names</qualifiedname>
+        <briefdescription>
+<para>获取 subjectAltName 中的 DNS 名称 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="185" column="13"/>
+        <references refid="classneforce_1_1x509__cert_1a376e5e0cec8981b8dfb819276ce183ed">dns_names</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a376e5e0cec8981b8dfb819276ce183ed">dns_names</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a5b1405b0b282674de0b6f867398e97ff" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>vector&lt; string &gt; neforce::x509_cert::ip_addresses</definition>
+        <argsstring>() const</argsstring>
+        <name>ip_addresses</name>
+        <qualifiedname>neforce::x509_cert::ip_addresses</qualifiedname>
+        <briefdescription>
+<para>获取 subjectAltName 中的 IP 地址 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>规范化文本形式 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="191" column="13"/>
+        <references refid="classneforce_1_1x509__cert_1a5b1405b0b282674de0b6f867398e97ff">ip_addresses</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a5b1405b0b282674de0b6f867398e97ff">ip_addresses</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1aa57fdb06199e96dd205055781e63c74b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>vector&lt; string &gt; neforce::x509_cert::email_addresses</definition>
+        <argsstring>() const</argsstring>
+        <name>email_addresses</name>
+        <qualifiedname>neforce::x509_cert::email_addresses</qualifiedname>
+        <briefdescription>
+<para>获取 subjectAltName 中的 rfc822Name 邮箱地址 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="196" column="13"/>
+        <references refid="classneforce_1_1x509__cert_1aa57fdb06199e96dd205055781e63c74b">email_addresses</references>
+        <referencedby refid="classneforce_1_1x509__cert_1aa57fdb06199e96dd205055781e63c74b">email_addresses</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a1e409f44eedb34d83346ecb504a6fb39" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>vector&lt; string &gt; neforce::x509_cert::uri_names</definition>
+        <argsstring>() const</argsstring>
+        <name>uri_names</name>
+        <qualifiedname>neforce::x509_cert::uri_names</qualifiedname>
+        <briefdescription>
+<para>获取 subjectAltName 中的 URI </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="201" column="13"/>
+        <references refid="classneforce_1_1x509__cert_1a1e409f44eedb34d83346ecb504a6fb39">uri_names</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a1e409f44eedb34d83346ecb504a6fb39">uri_names</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a9e2262489d0f016e7294ff9abcef455a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_cert::has_extended_key_usage</definition>
+        <argsstring>() const</argsstring>
+        <name>has_extended_key_usage</name>
+        <qualifiedname>neforce::x509_cert::has_extended_key_usage</qualifiedname>
+        <briefdescription>
+<para>是否包含 extendedKeyUsage 扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="206" column="11"/>
+        <references refid="classneforce_1_1x509__cert_1a9e2262489d0f016e7294ff9abcef455a">has_extended_key_usage</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a9e2262489d0f016e7294ff9abcef455a">has_extended_key_usage</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a9ad0bf89ffc503a5c1e5292d24a341aa" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_cert::permits_purpose</definition>
+        <argsstring>(x509_purpose purpose) const</argsstring>
+        <name>permits_purpose</name>
+        <qualifiedname>neforce::x509_cert::permits_purpose</qualifiedname>
+        <param>
+          <type><ref refid="group___crypto_1ga5f3f75a5419b94c7c2250db5d3a8c3a1" kindref="member">x509_purpose</ref></type>
+          <declname>purpose</declname>
+        </param>
+        <briefdescription>
+<para>判断 extendedKeyUsage 是否允许指定用途 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>purpose</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>用途 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>未携带 EKU、包含 anyExtendedKeyUsage 或包含对应用途时返回 true </para>
+</simplesect>
+<simplesect kind="note"><para>未携带 EKU 表示不限制用途，anyExtendedKeyUsage 等价于不限制用途 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="214" column="11"/>
+        <references refid="classneforce_1_1x509__cert_1a9ad0bf89ffc503a5c1e5292d24a341aa">permits_purpose</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a9ad0bf89ffc503a5c1e5292d24a341aa">permits_purpose</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a1ea2c87142a966acb3ffcbe9056ad2b6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_cert::has_name_constraints</definition>
+        <argsstring>() const</argsstring>
+        <name>has_name_constraints</name>
+        <qualifiedname>neforce::x509_cert::has_name_constraints</qualifiedname>
+        <briefdescription>
+<para>是否包含 nameConstraints 扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="219" column="11"/>
+        <references refid="classneforce_1_1x509__cert_1a1ea2c87142a966acb3ffcbe9056ad2b6">has_name_constraints</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a1ea2c87142a966acb3ffcbe9056ad2b6">has_name_constraints</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a7e906364200e9febb99b42df79b58d62" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_cert::permits_certificate</definition>
+        <argsstring>(const x509_cert &amp;subordinate) const</argsstring>
+        <name>permits_certificate</name>
+        <qualifiedname>neforce::x509_cert::permits_certificate</qualifiedname>
+        <param>
+          <type>const x509_cert &amp;</type>
+          <declname>subordinate</declname>
+        </param>
+        <briefdescription>
+<para>判断本证书的 nameConstraints 是否允许 subordinate 的全部名称 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>subordinate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>链中位于本证书之下的证书 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>subordinate 的 SAN 与 CN 回退名称均满足约束时返回 true</para>
+</simplesect>
+支持 DNS、IP、rfc822Name 与 URI 约束。 空的 permittedSubtrees 类型不限制该类型名称，excludedSubtrees 始终生效。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="229" column="11"/>
+        <references refid="classneforce_1_1x509__cert_1a7e906364200e9febb99b42df79b58d62">permits_certificate</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a7e906364200e9febb99b42df79b58d62">permits_certificate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a567c03d59c8a0c1249b045244539e8be" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_cert::is_ca</definition>
+        <argsstring>() const</argsstring>
+        <name>is_ca</name>
+        <qualifiedname>neforce::x509_cert::is_ca</qualifiedname>
+        <briefdescription>
+<para>是否为 CA </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="234" column="11"/>
+        <references refid="classneforce_1_1x509__cert_1a567c03d59c8a0c1249b045244539e8be">is_ca</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a567c03d59c8a0c1249b045244539e8be">is_ca</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a26fb96f0506ee599102cd2baef6d02f4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_cert::is_self_signed</definition>
+        <argsstring>() const</argsstring>
+        <name>is_self_signed</name>
+        <qualifiedname>neforce::x509_cert::is_self_signed</qualifiedname>
+        <briefdescription>
+<para>是否自签名 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="239" column="11"/>
+        <references refid="classneforce_1_1x509__cert_1a26fb96f0506ee599102cd2baef6d02f4">is_self_signed</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a26fb96f0506ee599102cd2baef6d02f4">is_self_signed</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a98f3ea8b864c03054c22710b572224a8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_cert::verify_signature</definition>
+        <argsstring>(const x509_cert &amp;issuer) const</argsstring>
+        <name>verify_signature</name>
+        <qualifiedname>neforce::x509_cert::verify_signature</qualifiedname>
+        <param>
+          <type>const x509_cert &amp;</type>
+          <declname>issuer</declname>
+        </param>
+        <briefdescription>
+<para>用签发者公钥验证本证书签名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>issuer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>签发者证书 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>验证通过返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="246" column="11"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1x509__cert_1ad14b071b3e790e8bc554dac42e1462ef">der</references>
+        <references refid="classneforce_1_1x509__cert_1a98f3ea8b864c03054c22710b572224a8">verify_signature</references>
+        <referencedby refid="classneforce_1_1x509__cert_1a98f3ea8b864c03054c22710b572224a8">verify_signature</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1ac2af0bdb36b71ad2d56b3bfd0020a6dc" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; x509_cert &gt;</type>
+        <definition>static optional&lt; x509_cert &gt; neforce::x509_cert::parse</definition>
+        <argsstring>(const_byte_view der)</argsstring>
+        <name>parse</name>
+        <qualifiedname>neforce::x509_cert::parse</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>der</declname>
+        </param>
+        <briefdescription>
+<para>解析 DER 编码的证书 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>der</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DER 数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>证书，结构非法时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="90" column="22"/>
+        <references refid="classneforce_1_1x509__cert_1ad14b071b3e790e8bc554dac42e1462ef">der</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1ad8e7445343ac5841c3248b63dde34242" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; x509_cert &gt;</type>
+        <definition>static optional&lt; x509_cert &gt; neforce::x509_cert::parse_pem</definition>
+        <argsstring>(string_view pem)</argsstring>
+        <name>parse_pem</name>
+        <qualifiedname>neforce::x509_cert::parse_pem</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>pem</declname>
+        </param>
+        <briefdescription>
+<para>解析 PEM 编码的证书 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>PEM 文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>证书，解码失败或分块标签不是 CERTIFICATE 时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="97" column="22"/>
+        <references refid="classneforce_1_1x509__cert_1a44de488630718f2fc7d6973ffc58421e">pem</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1aece1df721c547fb61ab367b074f950e2" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::x509_cert::parse_extension</definition>
+        <argsstring>(const asn1_element &amp;extension, impl *data)</argsstring>
+        <name>parse_extension</name>
+        <qualifiedname>neforce::x509_cert::parse_extension</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1asn1__element" kindref="compound">asn1_element</ref> &amp;</type>
+          <declname>extension</declname>
+        </param>
+        <param>
+          <type>impl *</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="254" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a04becc1bfdec5b6a9e73beea60312a07" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::x509_cert::parse_extensions</definition>
+        <argsstring>(const asn1_element &amp;wrapper, impl *data)</argsstring>
+        <name>parse_extensions</name>
+        <qualifiedname>neforce::x509_cert::parse_extensions</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1asn1__element" kindref="compound">asn1_element</ref> &amp;</type>
+          <declname>wrapper</declname>
+        </param>
+        <param>
+          <type>impl *</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="255" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__cert_1a9fbfce9e870ecbe6fb17154ab9e10017" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; x509_cert::impl &gt;</type>
+        <definition>static unique_ptr&lt; x509_cert::impl &gt; neforce::x509_cert::parse_certificate</definition>
+        <argsstring>(const_byte_view der)</argsstring>
+        <name>parse_certificate</name>
+        <qualifiedname>neforce::x509_cert::parse_certificate</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>der</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="256" column="23"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>不可变 X.509 证书 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="81" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" bodystart="81" bodyend="257"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1x509__cert_1aed147f2d4c62f50db05245e30cb8ea2f" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>certificate_signature_algorithm</name></member>
+      <member refid="classneforce_1_1x509__cert_1ad14b071b3e790e8bc554dac42e1462ef" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>der</name></member>
+      <member refid="classneforce_1_1x509__cert_1a376e5e0cec8981b8dfb819276ce183ed" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>dns_names</name></member>
+      <member refid="classneforce_1_1x509__cert_1aa57fdb06199e96dd205055781e63c74b" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>email_addresses</name></member>
+      <member refid="classneforce_1_1x509__cert_1a9e2262489d0f016e7294ff9abcef455a" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>has_extended_key_usage</name></member>
+      <member refid="classneforce_1_1x509__cert_1a9980e56a4a438e7941ec3acd4b20f525" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>has_key_usage</name></member>
+      <member refid="classneforce_1_1x509__cert_1a1ea2c87142a966acb3ffcbe9056ad2b6" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>has_name_constraints</name></member>
+      <member refid="classneforce_1_1x509__cert_1a7972db3332175bd1911dee20c348627e" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>has_path_len_constraint</name></member>
+      <member refid="classneforce_1_1x509__cert_1ab4dd26ba52e8a6bbfa8229fc1feada94" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>has_subject_alt_name</name></member>
+      <member refid="classneforce_1_1x509__cert_1a0e7728654ea3bf1267b098d7f06b2a5e" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>has_unknown_critical_extension</name></member>
+      <member refid="classneforce_1_1x509__cert_1aca9d2cefdade46f46a4a355830088d1f" prot="private" virt="non-virtual"><scope>neforce::x509_cert</scope><name>impl_</name></member>
+      <member refid="classneforce_1_1x509__cert_1a5b1405b0b282674de0b6f867398e97ff" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>ip_addresses</name></member>
+      <member refid="classneforce_1_1x509__cert_1a567c03d59c8a0c1249b045244539e8be" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>is_ca</name></member>
+      <member refid="classneforce_1_1x509__cert_1a26fb96f0506ee599102cd2baef6d02f4" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>is_self_signed</name></member>
+      <member refid="classneforce_1_1x509__cert_1a9228a5f560aaefbd6430cf925bcef4fd" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>is_valid</name></member>
+      <member refid="classneforce_1_1x509__cert_1a4501cd6a43303de07d67766e6df565ea" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>issuer</name></member>
+      <member refid="classneforce_1_1x509__cert_1a7d0d805699e435c5944df05ddc763b02" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>key_cert_sign</name></member>
+      <member refid="classneforce_1_1x509__cert_1aafc94bc73ea6f2db36432b7c1b568bd8" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>not_after</name></member>
+      <member refid="classneforce_1_1x509__cert_1a46ff8ad14d39a21680b53d147dfddd5b" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>not_before</name></member>
+      <member refid="classneforce_1_1x509__cert_1ac2af0bdb36b71ad2d56b3bfd0020a6dc" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>parse</name></member>
+      <member refid="classneforce_1_1x509__cert_1a9fbfce9e870ecbe6fb17154ab9e10017" prot="private" virt="non-virtual"><scope>neforce::x509_cert</scope><name>parse_certificate</name></member>
+      <member refid="classneforce_1_1x509__cert_1aece1df721c547fb61ab367b074f950e2" prot="private" virt="non-virtual"><scope>neforce::x509_cert</scope><name>parse_extension</name></member>
+      <member refid="classneforce_1_1x509__cert_1a04becc1bfdec5b6a9e73beea60312a07" prot="private" virt="non-virtual"><scope>neforce::x509_cert</scope><name>parse_extensions</name></member>
+      <member refid="classneforce_1_1x509__cert_1ad8e7445343ac5841c3248b63dde34242" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>parse_pem</name></member>
+      <member refid="classneforce_1_1x509__cert_1a5e4e640d618450c56c4850202a6567e2" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>path_len_constraint</name></member>
+      <member refid="classneforce_1_1x509__cert_1a44de488630718f2fc7d6973ffc58421e" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>pem</name></member>
+      <member refid="classneforce_1_1x509__cert_1a7e906364200e9febb99b42df79b58d62" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>permits_certificate</name></member>
+      <member refid="classneforce_1_1x509__cert_1a9ad0bf89ffc503a5c1e5292d24a341aa" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>permits_purpose</name></member>
+      <member refid="classneforce_1_1x509__cert_1ad8c72960663c0ecb10caf3c700f1576a" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>raw</name></member>
+      <member refid="classneforce_1_1x509__cert_1a0bc59185735ee0735fe44b0657332b12" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>serial_number</name></member>
+      <member refid="classneforce_1_1x509__cert_1aa55193997053ab1775a9acd2bf173991" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>subject</name></member>
+      <member refid="classneforce_1_1x509__cert_1a64136dd0cb30a9a8c5e698809f3cefcf" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>subject_public_key</name></member>
+      <member refid="classneforce_1_1x509__cert_1a3d23c125034ec89bcddc4ceb8a7a0e92" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>subject_public_key_info</name></member>
+      <member refid="classneforce_1_1x509__cert_1a1e409f44eedb34d83346ecb504a6fb39" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>uri_names</name></member>
+      <member refid="classneforce_1_1x509__cert_1a98f3ea8b864c03054c22710b572224a8" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>verify_signature</name></member>
+      <member refid="classneforce_1_1x509__cert_1af93ba86b490a346b4ecfc2be2d03e55c" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>version</name></member>
+      <member refid="classneforce_1_1x509__cert_1a2b866cafb31b804cc99b75fb76d68699" prot="public" virt="non-virtual"><scope>neforce::x509_cert</scope><name>x509_cert</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

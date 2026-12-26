@@ -1,0 +1,240 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: headless.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('headless_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">headless.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="headless_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_TUI_HEADLESS_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_TUI_HEADLESS_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="reactor_8hpp.html">NeForce/core/async/execution/reactor.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="serial__executor_8hpp.html">NeForce/core/async/execution/serial_executor.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="unique__ptr_8hpp.html">NeForce/core/memory/unique_ptr.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="component_8hpp.html">NeForce/tui/component/component.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="input__parser_8hpp.html">NeForce/tui/input_parser.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="reconciler_8hpp.html">NeForce/tui/reconciler.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>NEFORCE_BEGIN_TUI__</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">class </span>recorder;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="foldopen" id="foldopen00049" data-start="{" data-end="};">
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html">   49</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a6a20949eba0d29715973bdfd3f34c0ad">headless</a> {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#a6a20949eba0d29715973bdfd3f34c0ad">   57</a></span>    <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a6a20949eba0d29715973bdfd3f34c0ad">headless</a>(<a class="code hl_class" href="classneforce_1_1tui_1_1component__base.html">component_base</a>* root, <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#aaf706a2bbb7cb89bde21847a488752e1">width</a>, <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a5180a752d6395c3b82170bdb0874b41a">height</a>);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a6a20949eba0d29715973bdfd3f34c0ad">~headless</a>();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a6a20949eba0d29715973bdfd3f34c0ad">headless</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a6a20949eba0d29715973bdfd3f34c0ad">headless</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a6a20949eba0d29715973bdfd3f34c0ad">headless</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a6a20949eba0d29715973bdfd3f34c0ad">headless</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a6a20949eba0d29715973bdfd3f34c0ad">headless</a>(<a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a6a20949eba0d29715973bdfd3f34c0ad">headless</a>&amp;&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a6a20949eba0d29715973bdfd3f34c0ad">headless</a>&amp; operator=(<a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a6a20949eba0d29715973bdfd3f34c0ad">headless</a>&amp;&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#a626b6b6474e16208cb3be1a6a2ff8979">   70</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a626b6b6474e16208cb3be1a6a2ff8979">set_theme</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1theme.html">theme</a>&amp; t);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#a756c4eb0618195b339e28e6b93b1f2e7">   77</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a756c4eb0618195b339e28e6b93b1f2e7">resize</a>(<span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#aaf706a2bbb7cb89bde21847a488752e1">width</a>, <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a5180a752d6395c3b82170bdb0874b41a">height</a>);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#a5c816a0ee5ed28d11aea434a6b457be3">   85</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a5c816a0ee5ed28d11aea434a6b457be3">feed</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> bytes);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#ac48dd8cd05fb5c24fca26f3eb516eeba">   91</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#ac48dd8cd05fb5c24fca26f3eb516eeba">feed_key</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1key__event.html">key_event</a>&amp; e);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#abc1b4ab34d6a4dc349bfd675294a2b87">   98</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#abc1b4ab34d6a4dc349bfd675294a2b87">pump</a>(<span class="keywordtype">size_t</span> max_rounds = 32);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#a23d4ab6c2551f5c59401959d81a5e5af">  103</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a23d4ab6c2551f5c59401959d81a5e5af">render</a>();</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#a75add747813af6f26d76e7b47e4c3023">  108</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a75add747813af6f26d76e7b47e4c3023">tick</a>();</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#ae1d3cfbcaf23bb76f633772b2086b9cb">  114</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#ae1d3cfbcaf23bb76f633772b2086b9cb">plaintext</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#a7011ce0fa840e62ad5dc81bbe899b0b9">  120</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a7011ce0fa840e62ad5dc81bbe899b0b9">ansi</a>() const noexcept { <span class="keywordflow">return</span> ansi_; }</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#a6caddeac74dd2fa2b56a28ebc5ed67bf">  126</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1tui_1_1screen.html">screen</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a6caddeac74dd2fa2b56a28ebc5ed67bf">frame</a>() const noexcept;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#ab34b1e83d93751ec9804eefe59c1229f">  132</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1tui_1_1reconciler.html">reconciler</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#ab34b1e83d93751ec9804eefe59c1229f">pipeline</a>() noexcept { <span class="keywordflow">return</span> *reconciler_; }</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#aa82b1fc937a687a10cf941f71494b580">  138</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1tui_1_1reconciler.html">reconciler</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#aa82b1fc937a687a10cf941f71494b580">pipeline</a>() const noexcept { <span class="keywordflow">return</span> *reconciler_; }</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#ae753d4eac07d84940b76a31f0987e2bf">  144</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#ae753d4eac07d84940b76a31f0987e2bf">set_recorder</a>(<a class="code hl_class" href="classneforce_1_1tui_1_1recorder.html">recorder</a>* rec) <span class="keyword">noexcept</span> { recorder_ = rec; }</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#a31629a115d8dc0401b8b83626aff00f2">  151</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1reactor.html">reactor</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a31629a115d8dc0401b8b83626aff00f2">context</a>() noexcept { <span class="keywordflow">return</span> ctx_; }</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#a8cd4e2232949db593385cf528a52192c">  157</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1serial__executor.html">serial_executor</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a8cd4e2232949db593385cf528a52192c">executor</a>() noexcept { <span class="keywordflow">return</span> strand_; }</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#aaf706a2bbb7cb89bde21847a488752e1">  163</a></span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#aaf706a2bbb7cb89bde21847a488752e1">width</a>() const noexcept { <span class="keywordflow">return</span> width_; }</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1headless.html#a5180a752d6395c3b82170bdb0874b41a">  169</a></span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1headless.html#a5180a752d6395c3b82170bdb0874b41a">height</a>() const noexcept { <span class="keywordflow">return</span> height_; }</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <a class="code hl_class" href="classneforce_1_1reactor.html">reactor</a> ctx_;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <a class="code hl_class" href="classneforce_1_1serial__executor.html">serial_executor</a> strand_{ctx_};</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;reconciler&gt;</a> reconciler_;</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    input_parser parser_;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keywordtype">string</span> ansi_;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    component_base* root_;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    recorder* recorder_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordtype">int</span> width_;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <span class="keywordtype">int</span> height_;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>};</div>
+</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span> <span class="comment">// TUI</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_HEADLESS_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1reactor_html"><div class="ttname"><a href="classneforce_1_1reactor.html">neforce::reactor</a></div><div class="ttdoc">统一异步操作核心</div><div class="ttdef"><b>定义</b> <a href="reactor_8hpp_source.html#l00108">reactor.hpp:108</a></div></div>
+<div class="ttc" id="aclassneforce_1_1serial__executor_html"><div class="ttname"><a href="classneforce_1_1serial__executor.html">neforce::serial_executor</a></div><div class="ttdoc">串行执行器</div><div class="ttdef"><b>定义</b> <a href="serial__executor_8hpp_source.html#l00039">serial_executor.hpp:39</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1component__base_html"><div class="ttname"><a href="classneforce_1_1tui_1_1component__base.html">neforce::tui::component_base</a></div><div class="ttdoc">组件基类</div><div class="ttdef"><b>定义</b> <a href="component_8hpp_source.html#l00038">component.hpp:38</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_a23d4ab6c2551f5c59401959d81a5e5af"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#a23d4ab6c2551f5c59401959d81a5e5af">neforce::tui::headless::render</a></div><div class="ttdeci">void render()</div><div class="ttdoc">立即渲染一帧</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_a31629a115d8dc0401b8b83626aff00f2"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#a31629a115d8dc0401b8b83626aff00f2">neforce::tui::headless::context</a></div><div class="ttdeci">reactor &amp; context() noexcept</div><div class="ttdoc">获取事件循环上下文</div><div class="ttdef"><b>定义</b> <a href="#l00151">headless.hpp:151</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_a5180a752d6395c3b82170bdb0874b41a"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#a5180a752d6395c3b82170bdb0874b41a">neforce::tui::headless::height</a></div><div class="ttdeci">int height() const noexcept</div><div class="ttdoc">获取终端高度</div><div class="ttdef"><b>定义</b> <a href="#l00169">headless.hpp:169</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_a5c816a0ee5ed28d11aea434a6b457be3"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#a5c816a0ee5ed28d11aea434a6b457be3">neforce::tui::headless::feed</a></div><div class="ttdeci">void feed(string_view bytes)</div><div class="ttdoc">注入原始输入字节</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_a626b6b6474e16208cb3be1a6a2ff8979"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#a626b6b6474e16208cb3be1a6a2ff8979">neforce::tui::headless::set_theme</a></div><div class="ttdeci">void set_theme(const theme &amp;t)</div><div class="ttdoc">设置主题</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_a6a20949eba0d29715973bdfd3f34c0ad"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#a6a20949eba0d29715973bdfd3f34c0ad">neforce::tui::headless::headless</a></div><div class="ttdeci">headless(component_base *root, int width, int height)</div><div class="ttdoc">构造并挂载根组件</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_a6caddeac74dd2fa2b56a28ebc5ed67bf"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#a6caddeac74dd2fa2b56a28ebc5ed67bf">neforce::tui::headless::frame</a></div><div class="ttdeci">const screen &amp; frame() const noexcept</div><div class="ttdoc">获取帧缓冲</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_a7011ce0fa840e62ad5dc81bbe899b0b9"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#a7011ce0fa840e62ad5dc81bbe899b0b9">neforce::tui::headless::ansi</a></div><div class="ttdeci">const string &amp; ansi() const noexcept</div><div class="ttdoc">获取最近一帧的 ANSI 输出</div><div class="ttdef"><b>定义</b> <a href="#l00120">headless.hpp:120</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_a756c4eb0618195b339e28e6b93b1f2e7"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#a756c4eb0618195b339e28e6b93b1f2e7">neforce::tui::headless::resize</a></div><div class="ttdeci">void resize(int width, int height)</div><div class="ttdoc">改变终端尺寸</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_a75add747813af6f26d76e7b47e4c3023"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#a75add747813af6f26d76e7b47e4c3023">neforce::tui::headless::tick</a></div><div class="ttdeci">void tick()</div><div class="ttdoc">处理排队更新并渲染一帧</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_a8cd4e2232949db593385cf528a52192c"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#a8cd4e2232949db593385cf528a52192c">neforce::tui::headless::executor</a></div><div class="ttdeci">serial_executor &amp; executor() noexcept</div><div class="ttdoc">获取串行执行器</div><div class="ttdef"><b>定义</b> <a href="#l00157">headless.hpp:157</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_aa82b1fc937a687a10cf941f71494b580"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#aa82b1fc937a687a10cf941f71494b580">neforce::tui::headless::pipeline</a></div><div class="ttdeci">const reconciler &amp; pipeline() const noexcept</div><div class="ttdoc">获取渲染管线</div><div class="ttdef"><b>定义</b> <a href="#l00138">headless.hpp:138</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_aaf706a2bbb7cb89bde21847a488752e1"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#aaf706a2bbb7cb89bde21847a488752e1">neforce::tui::headless::width</a></div><div class="ttdeci">int width() const noexcept</div><div class="ttdoc">获取终端宽度</div><div class="ttdef"><b>定义</b> <a href="#l00163">headless.hpp:163</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_ab34b1e83d93751ec9804eefe59c1229f"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#ab34b1e83d93751ec9804eefe59c1229f">neforce::tui::headless::pipeline</a></div><div class="ttdeci">reconciler &amp; pipeline() noexcept</div><div class="ttdoc">获取渲染管线</div><div class="ttdef"><b>定义</b> <a href="#l00132">headless.hpp:132</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_abc1b4ab34d6a4dc349bfd675294a2b87"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#abc1b4ab34d6a4dc349bfd675294a2b87">neforce::tui::headless::pump</a></div><div class="ttdeci">size_t pump(size_t max_rounds=32)</div><div class="ttdoc">处理排队中的状态更新</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_ac48dd8cd05fb5c24fca26f3eb516eeba"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#ac48dd8cd05fb5c24fca26f3eb516eeba">neforce::tui::headless::feed_key</a></div><div class="ttdeci">void feed_key(const key_event &amp;e)</div><div class="ttdoc">投递一个键盘事件</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_ae1d3cfbcaf23bb76f633772b2086b9cb"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#ae1d3cfbcaf23bb76f633772b2086b9cb">neforce::tui::headless::plaintext</a></div><div class="ttdeci">string plaintext() const</div><div class="ttdoc">获取最近一帧的纯文本</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1headless_html_ae753d4eac07d84940b76a31f0987e2bf"><div class="ttname"><a href="classneforce_1_1tui_1_1headless.html#ae753d4eac07d84940b76a31f0987e2bf">neforce::tui::headless::set_recorder</a></div><div class="ttdeci">void set_recorder(recorder *rec) noexcept</div><div class="ttdoc">绑定录制器</div><div class="ttdef"><b>定义</b> <a href="#l00144">headless.hpp:144</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></div><div class="ttdoc">差分渲染引擎</div><div class="ttdef"><b>定义</b> <a href="reconciler_8hpp_source.html#l00036">reconciler.hpp:36</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1recorder_html"><div class="ttname"><a href="classneforce_1_1tui_1_1recorder.html">neforce::tui::recorder</a></div><div class="ttdoc">会话录制器</div><div class="ttdef"><b>定义</b> <a href="recorder_8hpp_source.html#l00053">recorder.hpp:53</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1screen_html"><div class="ttname"><a href="classneforce_1_1tui_1_1screen.html">neforce::tui::screen</a></div><div class="ttdoc">终端屏幕帧缓冲</div><div class="ttdef"><b>定义</b> <a href="screen_8hpp_source.html#l00366">screen.hpp:366</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="acomponent_8hpp_html"><div class="ttname"><a href="component_8hpp.html">component.hpp</a></div><div class="ttdoc">TUI组件基类</div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="ainput__parser_8hpp_html"><div class="ttname"><a href="input__parser_8hpp.html">input_parser.hpp</a></div><div class="ttdoc">终端输入序列解析器</div></div>
+<div class="ttc" id="areactor_8hpp_html"><div class="ttname"><a href="reactor_8hpp.html">reactor.hpp</a></div><div class="ttdoc">统一异步操作核心</div></div>
+<div class="ttc" id="areconciler_8hpp_html"><div class="ttname"><a href="reconciler_8hpp.html">reconciler.hpp</a></div><div class="ttdoc">差分渲染引擎</div></div>
+<div class="ttc" id="aserial__executor_8hpp_html"><div class="ttname"><a href="serial__executor_8hpp.html">serial_executor.hpp</a></div><div class="ttdoc">串行执行器</div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__event_html"><div class="ttname"><a href="structneforce_1_1tui_1_1key__event.html">neforce::tui::key_event</a></div><div class="ttdoc">键盘事件</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00056">events.hpp:56</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1theme_html"><div class="ttname"><a href="structneforce_1_1tui_1_1theme.html">neforce::tui::theme</a></div><div class="ttdoc">主题</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00183">style.hpp:183</a></div></div>
+<div class="ttc" id="aunique__ptr_8hpp_html"><div class="ttname"><a href="unique__ptr_8hpp.html">unique_ptr.hpp</a></div><div class="ttdoc">独占智能指针</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><a href="headless_8hpp.html">headless.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

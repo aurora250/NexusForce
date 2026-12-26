@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: SMTP</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___s_m_t_p.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___s_m_t_p.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,190 +114,1148 @@ $(function(){initNavTree('group___s_m_t_p.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>SMTP协议实现  
+<p>简单邮件传输协议  
 <a href="#details">更多...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
 <tr class="memitem:neforce_3A_3Asmtp_5Fmessage" id="r_neforce_3A_3Asmtp_5Fmessage"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1smtp__message.html">neforce::smtp_message</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SMTP邮件消息结构  <a href="structneforce_1_1smtp__message.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Astarttls_5Fresult" id="r_neforce_3A_3Astarttls_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1starttls__result.html">neforce::starttls_result</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">STARTTLS 升级结果  <a href="structneforce_1_1starttls__result.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Fclient" id="r_neforce_3A_3Asmtp_5Fclient"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1smtp__client.html">neforce::smtp_client</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SMTP 客户端  <a href="classneforce_1_1smtp__client.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Fmailbox" id="r_neforce_3A_3Asmtp_5Fmailbox"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1smtp__mailbox.html">neforce::smtp_mailbox</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">邮件地址与可选显示名  <a href="structneforce_1_1smtp__mailbox.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Fmail_5Fgroup" id="r_neforce_3A_3Asmtp_5Fmail_5Fgroup"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1smtp__mail__group.html">neforce::smtp_mail_group</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">RFC 5322 邮件组地址  <a href="structneforce_1_1smtp__mail__group.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Fheader_5Fless" id="r_neforce_3A_3Asmtp_5Fheader_5Fless"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1smtp__header__less.html">neforce::smtp_header_less</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">邮件头字段名的大小写不敏感比较器  <a href="structneforce_1_1smtp__header__less.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Fattachment" id="r_neforce_3A_3Asmtp_5Fattachment"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1smtp__attachment.html">neforce::smtp_attachment</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">MIME 附件或内嵌资源  <a href="structneforce_1_1smtp__attachment.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Fmime_5Fmessage" id="r_neforce_3A_3Asmtp_5Fmime_5Fmessage"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1smtp__mime__message.html">neforce::smtp_mime_message</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">RFC 5322/MIME 邮件消息  <a href="classneforce_1_1smtp__mime__message.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Fbounce" id="r_neforce_3A_3Asmtp_5Fbounce"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1smtp__bounce.html">neforce::smtp_bounce</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">投递失败退信元数据  <a href="structneforce_1_1smtp__bounce.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Fqueue" id="r_neforce_3A_3Asmtp_5Fqueue"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1smtp__queue.html">neforce::smtp_queue</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SMTP 投递队列  <a href="classneforce_1_1smtp__queue.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Frelay" id="r_neforce_3A_3Asmtp_5Frelay"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1smtp__relay.html">neforce::smtp_relay</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SMTP 多级中继  <a href="classneforce_1_1smtp__relay.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aspf_5Fresult" id="r_neforce_3A_3Aspf_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1spf__result.html">neforce::spf_result</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SPF 检查结果  <a href="structneforce_1_1spf__result.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aspf_5Foptions" id="r_neforce_3A_3Aspf_5Foptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1spf__options.html">neforce::spf_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SPF 检查选项  <a href="structneforce_1_1spf__options.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aspf_5Fchecker" id="r_neforce_3A_3Aspf_5Fchecker"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1spf__checker.html">neforce::spf_checker</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SPF 检查器  <a href="classneforce_1_1spf__checker.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adkim_5Fresult" id="r_neforce_3A_3Adkim_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dkim__result.html">neforce::dkim_result</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 验证结果  <a href="structneforce_1_1dkim__result.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adkim_5Fverifier" id="r_neforce_3A_3Adkim_5Fverifier"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dkim__verifier.html">neforce::dkim_verifier</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 验证器  <a href="classneforce_1_1dkim__verifier.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adkim_5Fsigning_5Foptions" id="r_neforce_3A_3Adkim_5Fsigning_5Foptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dkim__signing__options.html">neforce::dkim_signing_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 签名选项  <a href="structneforce_1_1dkim__signing__options.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adkim_5Fsigner" id="r_neforce_3A_3Adkim_5Fsigner"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dkim__signer.html">neforce::dkim_signer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 签名器  <a href="classneforce_1_1dkim__signer.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Ffo_5Foptions" id="r_neforce_3A_3Admarc_5Ffo_5Foptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__fo__options.html">neforce::dmarc_fo_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC fo= 失败报告选项  <a href="structneforce_1_1dmarc__fo__options.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Foptions" id="r_neforce_3A_3Admarc_5Foptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__options.html">neforce::dmarc_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 评估选项  <a href="structneforce_1_1dmarc__options.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Fresult" id="r_neforce_3A_3Admarc_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__result.html">neforce::dmarc_result</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 评估结果  <a href="structneforce_1_1dmarc__result.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Freport_5Fdkim_5Fauth" id="r_neforce_3A_3Admarc_5Freport_5Fdkim_5Fauth"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__report__dkim__auth.html">neforce::dmarc_report_dkim_auth</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 聚合报告中的 DKIM 认证结果  <a href="structneforce_1_1dmarc__report__dkim__auth.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Freport_5Fspf_5Fauth" id="r_neforce_3A_3Admarc_5Freport_5Fspf_5Fauth"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__report__spf__auth.html">neforce::dmarc_report_spf_auth</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 聚合报告中的 SPF 认证结果  <a href="structneforce_1_1dmarc__report__spf__auth.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Freport_5Frecord" id="r_neforce_3A_3Admarc_5Freport_5Frecord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__report__record.html">neforce::dmarc_report_record</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 聚合报告中的单条消息聚合记录  <a href="structneforce_1_1dmarc__report__record.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Faggregate_5Freport" id="r_neforce_3A_3Admarc_5Faggregate_5Freport"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__aggregate__report.html">neforce::dmarc_aggregate_report</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 聚合反馈报告  <a href="structneforce_1_1dmarc__aggregate__report.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Fevaluator" id="r_neforce_3A_3Admarc_5Fevaluator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dmarc__evaluator.html">neforce::dmarc_evaluator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 评估器  <a href="classneforce_1_1dmarc__evaluator.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aspam_5Ffilter" id="r_neforce_3A_3Aspam_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1spam__filter.html">neforce::spam_filter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">基于规则的可配置反垃圾过滤器  <a href="classneforce_1_1spam__filter.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Fserver_5Fmetrics" id="r_neforce_3A_3Asmtp_5Fserver_5Fmetrics"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1smtp__server__metrics.html">neforce::smtp_server_metrics</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SMTP 服务器运行指标快照  <a href="structneforce_1_1smtp__server__metrics.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Fserver" id="r_neforce_3A_3Asmtp_5Fserver"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1smtp__server.html">neforce::smtp_server</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SMTP 服务端  <a href="classneforce_1_1smtp__server.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Fscram_5Fcredentials" id="r_neforce_3A_3Asmtp_5Fscram_5Fcredentials"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1smtp__scram__credentials.html">neforce::smtp_scram_credentials</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SCRAM-SHA-256 服务端凭据  <a href="structneforce_1_1smtp__scram__credentials.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Ftransaction" id="r_neforce_3A_3Asmtp_5Ftransaction"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1smtp__transaction.html">neforce::smtp_transaction</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">一次 SMTP 邮件事务  <a href="structneforce_1_1smtp__transaction.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asmtp_5Fsession" id="r_neforce_3A_3Asmtp_5Fsession"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1smtp__session.html">neforce::smtp_session</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SMTP 服务端会话  <a href="classneforce_1_1smtp__session.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Asmtp_5Fsocket" id="r_neforce_3A_3Asmtp_5Fsocket"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1smtp__socket.html">neforce::smtp_socket</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SMTP Socket类  <a href="classneforce_1_1smtp__socket.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SMTP 共享传输基类  <a href="classneforce_1_1smtp__socket.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Amta_5Fsts_5Fpolicy" id="r_neforce_3A_3Amta_5Fsts_5Fpolicy"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1mta__sts__policy.html">neforce::mta_sts_policy</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">MTA-STS 策略  <a href="structneforce_1_1mta__sts__policy.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Amta_5Fsts_5Ftxt_5Frecord" id="r_neforce_3A_3Amta_5Fsts_5Ftxt_5Frecord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1mta__sts__txt__record.html">neforce::mta_sts_txt_record</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">_mta-sts.&lt;domain&gt; TXT 记录中的版本与策略标识  <a href="structneforce_1_1mta__sts__txt__record.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Amta_5Fsts_5Fhttp_5Fresponse" id="r_neforce_3A_3Amta_5Fsts_5Fhttp_5Fresponse"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1mta__sts__http__response.html">neforce::mta_sts_http_response</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">注入式 HTTP 结果  <a href="structneforce_1_1mta__sts__http__response.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Amta_5Fsts_5Fresult" id="r_neforce_3A_3Amta_5Fsts_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1mta__sts__result.html">neforce::mta_sts_result</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">MTA-STS 策略结果  <a href="structneforce_1_1mta__sts__result.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Amta_5Fsts_5Fresolver" id="r_neforce_3A_3Amta_5Fsts_5Fresolver"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1mta__sts__resolver.html">neforce::mta_sts_resolver</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">MTA-STS 策略解析器与内存缓存  <a href="classneforce_1_1mta__sts__resolver.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adane_5Ftlsa_5Frecord" id="r_neforce_3A_3Adane_5Ftlsa_5Frecord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dane__tlsa__record.html">neforce::dane_tlsa_record</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TLSA 记录  <a href="structneforce_1_1dane__tlsa__record.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adane_5Fpolicy" id="r_neforce_3A_3Adane_5Fpolicy"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dane__policy.html">neforce::dane_policy</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DANE 校验结果  <a href="structneforce_1_1dane__policy.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adane_5Fchecker" id="r_neforce_3A_3Adane_5Fchecker"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dane__checker.html">neforce::dane_checker</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DANE TLSA 证书检查器  <a href="classneforce_1_1dane__checker.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:smtp_5Fresponse" id="r_smtp_5Fresponse"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsmtp__response.html">smtp_response</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SMTP 响应  <a href="structsmtp__response.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+类型定义</h2></td></tr>
+<tr class="memitem:ga220baec833cce54f342825807f0bcb9f" id="r_ga220baec833cce54f342825807f0bcb9f"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga220baec833cce54f342825807f0bcb9f">neforce::spf_record_provider</a></td></tr>
+<tr class="memdesc:ga220baec833cce54f342825807f0bcb9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">SPF 记录查询回调  <br /></td></tr>
+<tr class="memitem:ga6cb5d4c003fe6dc245339ed861954c0d" id="r_ga6cb5d4c003fe6dc245339ed861954c0d"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga6cb5d4c003fe6dc245339ed861954c0d">neforce::dkim_key_provider</a></td></tr>
+<tr class="memdesc:ga6cb5d4c003fe6dc245339ed861954c0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 公钥记录查询回调  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:gab25e5c9846a257da45a85ef108a896b7" id="r_gab25e5c9846a257da45a85ef108a896b7"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gab25e5c9846a257da45a85ef108a896b7">neforce::auth_method</a> { <br />
+&#160;&#160;<a class="el" href="#ggab25e5c9846a257da45a85ef108a896b7a334c4a4c42fdb79d7ebc3e73b517e6f8">auth_method::none</a>
+, <a class="el" href="#ggab25e5c9846a257da45a85ef108a896b7aac7938d40cfc2307e2bf325d28e7884e">auth_method::plain</a>
+, <a class="el" href="#ggab25e5c9846a257da45a85ef108a896b7ad56b699830e77ba53855679cb1d252da">auth_method::login</a>
+, <a class="el" href="#ggab25e5c9846a257da45a85ef108a896b7a0e6377abfd55d6ca1bd2b599fc6ffa60">auth_method::scram_sha256</a>
+, <br />
+&#160;&#160;<a class="el" href="#ggab25e5c9846a257da45a85ef108a896b7a7e17dd23f910e0fdd7d650e4b3c8f1e3">auth_method::oauthbearer</a>
+, <a class="el" href="#ggab25e5c9846a257da45a85ef108a896b7a94564733fec7007f6bb7404209117cae">auth_method::xoauth2</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:gab25e5c9846a257da45a85ef108a896b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">SMTP 认证方式  <a href="#gab25e5c9846a257da45a85ef108a896b7">更多...</a><br /></td></tr>
+<tr class="memitem:ga372dfd509772e29c32860a2efa1c5ffa" id="r_ga372dfd509772e29c32860a2efa1c5ffa"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga372dfd509772e29c32860a2efa1c5ffa">neforce::tls_mode</a> { <br />
+&#160;&#160;<a class="el" href="#gga372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8">tls_mode::none</a>
+, <a class="el" href="#gga372dfd509772e29c32860a2efa1c5ffaacd1fed5e3277af3a9210b25059d86ff9">tls_mode::implicit</a>
+, <a class="el" href="#gga372dfd509772e29c32860a2efa1c5ffaac9c45ac5595e1bb329ad8e26396d93c5">tls_mode::explicit_</a>
+, <a class="el" href="#gga372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8">tls_mode::none</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga372dfd509772e29c32860a2efa1c5ffaacd1fed5e3277af3a9210b25059d86ff9">tls_mode::implicit</a>
+, <a class="el" href="#gga372dfd509772e29c32860a2efa1c5ffaa637dd61b00a5ae25ea8d50639f100e7a">tls_mode::starttls</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga372dfd509772e29c32860a2efa1c5ffa"><td class="mdescLeft">&#160;</td><td class="mdescRight">TLS连接模式  <a href="#ga372dfd509772e29c32860a2efa1c5ffa">更多...</a><br /></td></tr>
+<tr class="memitem:ga60f12325c277507ee3927408b860b2ef" id="r_ga60f12325c277507ee3927408b860b2ef"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga60f12325c277507ee3927408b860b2ef">neforce::spf_status</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="#gga60f12325c277507ee3927408b860b2efa334c4a4c42fdb79d7ebc3e73b517e6f8">spf_status::none</a>
+, <a class="el" href="#gga60f12325c277507ee3927408b860b2efa5da248ea6840aca1ae2b417b17982a89">spf_status::neutral</a>
+, <a class="el" href="#gga60f12325c277507ee3927408b860b2efa1a1dc91c907325c69271ddf0c944bc72">spf_status::pass</a>
+, <a class="el" href="#gga60f12325c277507ee3927408b860b2efae11185b6e35c1b767174dc988aa0f179">spf_status::fail</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga60f12325c277507ee3927408b860b2efaed02227be063a0620edafdc631565cef">spf_status::softfail</a>
+, <a class="el" href="#gga60f12325c277507ee3927408b860b2efaaa55126724fd1ef8e94cf2a81ae9d8f9">spf_status::temperror</a>
+, <a class="el" href="#gga60f12325c277507ee3927408b860b2efa13057a1595ca4dc549b1bdd4a98705c0">spf_status::permerror</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga60f12325c277507ee3927408b860b2ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">SPF 检查结果状态  <a href="#ga60f12325c277507ee3927408b860b2ef">更多...</a><br /></td></tr>
+<tr class="memitem:ga8df3083f3ab3ceaa47cf3158ff227df1" id="r_ga8df3083f3ab3ceaa47cf3158ff227df1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga8df3083f3ab3ceaa47cf3158ff227df1">neforce::dkim_status</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="#gga8df3083f3ab3ceaa47cf3158ff227df1a334c4a4c42fdb79d7ebc3e73b517e6f8">dkim_status::none</a>
+, <a class="el" href="#gga8df3083f3ab3ceaa47cf3158ff227df1a1a1dc91c907325c69271ddf0c944bc72">dkim_status::pass</a>
+, <a class="el" href="#gga8df3083f3ab3ceaa47cf3158ff227df1ae11185b6e35c1b767174dc988aa0f179">dkim_status::fail</a>
+, <a class="el" href="#gga8df3083f3ab3ceaa47cf3158ff227df1aaa55126724fd1ef8e94cf2a81ae9d8f9">dkim_status::temperror</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga8df3083f3ab3ceaa47cf3158ff227df1a13057a1595ca4dc549b1bdd4a98705c0">dkim_status::permerror</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga8df3083f3ab3ceaa47cf3158ff227df1"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 验证结果状态  <a href="#ga8df3083f3ab3ceaa47cf3158ff227df1">更多...</a><br /></td></tr>
+<tr class="memitem:ga2a51913bf222578379b4adbce39a89fd" id="r_ga2a51913bf222578379b4adbce39a89fd"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga2a51913bf222578379b4adbce39a89fd">neforce::dkim_canonicalization</a> : uint8_t { <a class="el" href="#gga2a51913bf222578379b4adbce39a89fda8dbdda48fb8748d6746f1965824e966a">dkim_canonicalization::simple</a>
+, <a class="el" href="#gga2a51913bf222578379b4adbce39a89fda81f32be24a2a62fc472cc43edc97e65b">dkim_canonicalization::relaxed</a>
+ }</td></tr>
+<tr class="memdesc:ga2a51913bf222578379b4adbce39a89fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 规范化算法  <a href="#ga2a51913bf222578379b4adbce39a89fd">更多...</a><br /></td></tr>
+<tr class="memitem:gaaef8dc7570cb70e53f8abbe774685d62" id="r_gaaef8dc7570cb70e53f8abbe774685d62"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gaaef8dc7570cb70e53f8abbe774685d62">neforce::dmarc_policy</a> : uint8_t { <a class="el" href="#ggaaef8dc7570cb70e53f8abbe774685d62a334c4a4c42fdb79d7ebc3e73b517e6f8">dmarc_policy::none</a>
+, <a class="el" href="#ggaaef8dc7570cb70e53f8abbe774685d62a9a05c48bfca44f5680d1897c28c744c2">dmarc_policy::quarantine</a>
+, <a class="el" href="#ggaaef8dc7570cb70e53f8abbe774685d62a6bfaf02d9f3b165809fb7f056665a6bd">dmarc_policy::reject</a>
+ }</td></tr>
+<tr class="memdesc:gaaef8dc7570cb70e53f8abbe774685d62"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 处置策略  <a href="#gaaef8dc7570cb70e53f8abbe774685d62">更多...</a><br /></td></tr>
+<tr class="memitem:ga35513e1a8c38b825c0aaa2a6e305c74e" id="r_ga35513e1a8c38b825c0aaa2a6e305c74e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga35513e1a8c38b825c0aaa2a6e305c74e">neforce::dmarc_alignment_mode</a> : uint8_t { <a class="el" href="#gga35513e1a8c38b825c0aaa2a6e305c74ea81f32be24a2a62fc472cc43edc97e65b">dmarc_alignment_mode::relaxed</a>
+, <a class="el" href="#gga35513e1a8c38b825c0aaa2a6e305c74ea2133fd717402a7966ee88d06f9e0b792">dmarc_alignment_mode::strict</a>
+ }</td></tr>
+<tr class="memdesc:ga35513e1a8c38b825c0aaa2a6e305c74e"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 对齐模式  <a href="#ga35513e1a8c38b825c0aaa2a6e305c74e">更多...</a><br /></td></tr>
+<tr class="memitem:gae1fd57923546404b9dcecc18014f29f4" id="r_gae1fd57923546404b9dcecc18014f29f4"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gae1fd57923546404b9dcecc18014f29f4">neforce::mta_sts_mode</a> : uint8_t { <a class="el" href="#ggae1fd57923546404b9dcecc18014f29f4a334c4a4c42fdb79d7ebc3e73b517e6f8">mta_sts_mode::none</a>
+, <a class="el" href="#ggae1fd57923546404b9dcecc18014f29f4aae2b1fca515949e5d54fb22b8ed95575">mta_sts_mode::testing</a>
+, <a class="el" href="#ggae1fd57923546404b9dcecc18014f29f4a99c25911a5c787824b7a197b11b9fcfe">mta_sts_mode::enforce</a>
+ }</td></tr>
+<tr class="memdesc:gae1fd57923546404b9dcecc18014f29f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">MTA-STS 策略模式  <a href="#gae1fd57923546404b9dcecc18014f29f4">更多...</a><br /></td></tr>
+<tr class="memitem:ga5f8c4abdb5eb4e4015c081f817908630" id="r_ga5f8c4abdb5eb4e4015c081f817908630"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga5f8c4abdb5eb4e4015c081f817908630">neforce::mta_sts_status</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="#gga5f8c4abdb5eb4e4015c081f817908630a444bcb3a3fcf8389296c49467f27e1d6">mta_sts_status::ok</a>
+, <a class="el" href="#gga5f8c4abdb5eb4e4015c081f817908630ad127767c98ad4b2df5e1ced8f906ee09">mta_sts_status::no_record</a>
+, <a class="el" href="#gga5f8c4abdb5eb4e4015c081f817908630a11511a7f531c8b4ab42e5d1791944770">mta_sts_status::invalid_record</a>
+, <a class="el" href="#gga5f8c4abdb5eb4e4015c081f817908630a25b125de547b09f70657f60cd6cb43c5">mta_sts_status::dns_error</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga5f8c4abdb5eb4e4015c081f817908630aee7e5eb725cc692b8cc6ca05fe7dabaf">mta_sts_status::fetch_error</a>
+, <a class="el" href="#gga5f8c4abdb5eb4e4015c081f817908630aa2760037c04e2b18c556ad7e7008d684">mta_sts_status::insecure_redirect</a>
+, <a class="el" href="#gga5f8c4abdb5eb4e4015c081f817908630a7a45a1d1bfe36a2c1205fbd1b450d80a">mta_sts_status::too_large</a>
+, <a class="el" href="#gga5f8c4abdb5eb4e4015c081f817908630a90272dda245ae1fb3cf197e91a8689dc">mta_sts_status::timeout</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga5f8c4abdb5eb4e4015c081f817908630a1715293699ab902da03374aa9b6d4da1">mta_sts_status::invalid_policy</a>
+, <a class="el" href="#gga5f8c4abdb5eb4e4015c081f817908630a512ee28f590e614883da65ee3a5c5d73">mta_sts_status::too_many_redirects</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga5f8c4abdb5eb4e4015c081f817908630"><td class="mdescLeft">&#160;</td><td class="mdescRight">MTA-STS 策略结果状态  <a href="#ga5f8c4abdb5eb4e4015c081f817908630">更多...</a><br /></td></tr>
+<tr class="memitem:ga27ff9bcf634e64a7568b7740272bfb39" id="r_ga27ff9bcf634e64a7568b7740272bfb39"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga27ff9bcf634e64a7568b7740272bfb39">neforce::dane_status</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="#gga27ff9bcf634e64a7568b7740272bfb39a334c4a4c42fdb79d7ebc3e73b517e6f8">dane_status::none</a>
+, <a class="el" href="#gga27ff9bcf634e64a7568b7740272bfb39ac7a6002549b0ff54324ecce62cd9ab6d">dane_status::insecure</a>
+, <a class="el" href="#gga27ff9bcf634e64a7568b7740272bfb39a9f7d0ee82b6a6ca7ddeae841f3253059">dane_status::valid</a>
+, <a class="el" href="#gga27ff9bcf634e64a7568b7740272bfb39afedb2d84cafe20862cb4399751a8a7e3">dane_status::invalid</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga27ff9bcf634e64a7568b7740272bfb39aaa55126724fd1ef8e94cf2a81ae9d8f9">dane_status::temperror</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga27ff9bcf634e64a7568b7740272bfb39"><td class="mdescLeft">&#160;</td><td class="mdescRight">DANE TLSA 校验结果状态  <a href="#ga27ff9bcf634e64a7568b7740272bfb39">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga5bbb5a51d4ff9e82393d2482045f19cc" id="r_ga5bbb5a51d4ff9e82393d2482045f19cc"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga5bbb5a51d4ff9e82393d2482045f19cc">neforce::encode_rfc2047</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> charset=&quot;UTF-8&quot;)</td></tr>
+<tr class="memdesc:ga5bbb5a51d4ff9e82393d2482045f19cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">将文本编码为 RFC 2047 encoded-word  <br /></td></tr>
+<tr class="memitem:ga09d2e38387727f51ce7749dd85b61272" id="r_ga09d2e38387727f51ce7749dd85b61272"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga09d2e38387727f51ce7749dd85b61272">neforce::decode_rfc2047</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text)</td></tr>
+<tr class="memdesc:ga09d2e38387727f51ce7749dd85b61272"><td class="mdescLeft">&#160;</td><td class="mdescRight">解码 RFC 2047 encoded-word  <br /></td></tr>
+<tr class="memitem:ga5eade3648ef66dff65a9d358f5376637" id="r_ga5eade3648ef66dff65a9d358f5376637"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga5eade3648ef66dff65a9d358f5376637">neforce::encode_rfc2231</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text)</td></tr>
+<tr class="memdesc:ga5eade3648ef66dff65a9d358f5376637"><td class="mdescLeft">&#160;</td><td class="mdescRight">将文本编码为 RFC 2231 扩展参数值  <br /></td></tr>
+<tr class="memitem:ga36adfde0fac8b1c5948034fb9a9b7aed" id="r_ga36adfde0fac8b1c5948034fb9a9b7aed"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga36adfde0fac8b1c5948034fb9a9b7aed">neforce::quote_printable_encode</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text)</td></tr>
+<tr class="memdesc:ga36adfde0fac8b1c5948034fb9a9b7aed"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用 quoted-printable 编码正文  <br /></td></tr>
+<tr class="memitem:gae80c7d3662ef12c556a900f0eb5ad65a" id="r_gae80c7d3662ef12c556a900f0eb5ad65a"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gae80c7d3662ef12c556a900f0eb5ad65a">neforce::quote_printable_decode</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text)</td></tr>
+<tr class="memdesc:gae80c7d3662ef12c556a900f0eb5ad65a"><td class="mdescLeft">&#160;</td><td class="mdescRight">解码 quoted-printable 文本  <br /></td></tr>
+<tr class="memitem:gab765fc669ad3c4911643bdf612d90c7f" id="r_gab765fc669ad3c4911643bdf612d90c7f"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab765fc669ad3c4911643bdf612d90c7f">neforce::fold_header</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> name, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> value, size_t limit=78)</td></tr>
+<tr class="memdesc:gab765fc669ad3c4911643bdf612d90c7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">按 RFC 5322 折行一个头部字段  <br /></td></tr>
+<tr class="memitem:gaa4da87f29d3970f68e9a07b2b4db198f" id="r_gaa4da87f29d3970f68e9a07b2b4db198f"><td class="memItemLeft"><a class="el" href="structneforce_1_1dkim__result.html">dkim_result</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaa4da87f29d3970f68e9a07b2b4db198f">neforce::verify_dkim</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> raw_message, dns::dns_resolver &amp;resolver)</td></tr>
+<tr class="memdesc:gaa4da87f29d3970f68e9a07b2b4db198f"><td class="mdescLeft">&#160;</td><td class="mdescRight">验证邮件的 DKIM 签名  <br /></td></tr>
+<tr class="memitem:ga8f50deb116296296f7c1f8c0f2242770" id="r_ga8f50deb116296296f7c1f8c0f2242770"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga8f50deb116296296f7c1f8c0f2242770">neforce::sign_dkim</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> raw_message, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> private_key_pem, const <a class="el" href="structneforce_1_1dkim__signing__options.html">dkim_signing_options</a> &amp;options)</td></tr>
+<tr class="memdesc:ga8f50deb116296296f7c1f8c0f2242770"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用 PEM 私钥为邮件签名  <br /></td></tr>
+<tr class="memitem:gaed6970556dc50e32c1b99c567e9c6e9c" id="r_gaed6970556dc50e32c1b99c567e9c6e9c"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaed6970556dc50e32c1b99c567e9c6e9c">neforce::build_dmarc_aggregate_report_xml</a> (const <a class="el" href="structneforce_1_1dmarc__aggregate__report.html">dmarc_aggregate_report</a> &amp;report)</td></tr>
+<tr class="memdesc:gaed6970556dc50e32c1b99c567e9c6e9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造 DMARC 聚合报告 XML  <br /></td></tr>
+<tr class="memitem:ga2fb363c55d968f9e5494de9c4d861168" id="r_ga2fb363c55d968f9e5494de9c4d861168"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga2fb363c55d968f9e5494de9c4d861168">neforce::permits</a> (const <a class="el" href="structneforce_1_1mta__sts__policy.html">mta_sts_policy</a> &amp;policy, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> mx_host)</td></tr>
+<tr class="memdesc:ga2fb363c55d968f9e5494de9c4d861168"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 MX 主机是否被 MTA-STS 策略允许  <br /></td></tr>
+<tr class="memitem:ga22ccebe136e41a68d1efc365f0f985a4" id="r_ga22ccebe136e41a68d1efc365f0f985a4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga22ccebe136e41a68d1efc365f0f985a4">neforce::smtp_header_less::operator()</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;lhs, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;rhs) const noexcept</td></tr>
+<tr class="memdesc:ga22ccebe136e41a68d1efc365f0f985a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">忽略大小写比较两个头字段名  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>SMTP协议实现 </p>
-<p>支持明文、STARTTLS和隐式TLS连接与多种认证方式。</p>
-<h1 class="doxsection"><a class="anchor" id="standards"></a>
-遵循的国际标准</h1>
-<p>本实现严格遵循以下电子邮件传输与安全相关标准规范：</p>
-<p><b>SMTP 核心协议规范：</b></p><ul>
-<li>**IETF STD 10 / RFC 5321**：简单邮件传输协议（SMTP） <a href="https://www.rfc-editor.org/rfc/rfc5321.html">https://www.rfc-editor.org/rfc/rfc5321.html</a></li>
-<li>**IETF RFC 5322**：Internet 消息格式（邮件头部与正文格式） <a href="https://www.rfc-editor.org/rfc/rfc5322.html">https://www.rfc-editor.org/rfc/rfc5322.html</a></li>
+<div class="textblock"><p>简单邮件传输协议 </p>
+<h1 class="doxsection"><a class="anchor" id="smtp_standards"></a>
+对齐的国际标准</h1>
+<ul>
+<li>**RFC 5321 / STD 10**：SMTP 核心协议 <a href="https://www.rfc-editor.org/rfc/rfc5321.html">https://www.rfc-editor.org/rfc/rfc5321.html</a></li>
+<li>**RFC 5322**：Internet 消息格式 <a href="https://www.rfc-editor.org/rfc/rfc5322.html">https://www.rfc-editor.org/rfc/rfc5322.html</a></li>
+<li>**RFC 1869**：ESMTP EHLO 扩展 <a href="https://www.rfc-editor.org/rfc/rfc1869.html">https://www.rfc-editor.org/rfc/rfc1869.html</a></li>
+<li>**RFC 1870**：SIZE 扩展 <a href="https://www.rfc-editor.org/rfc/rfc1870.html">https://www.rfc-editor.org/rfc/rfc1870.html</a></li>
+<li>**RFC 2920**：SMTP PIPELINING <a href="https://www.rfc-editor.org/rfc/rfc2920.html">https://www.rfc-editor.org/rfc/rfc2920.html</a></li>
+<li>**RFC 3030**：CHUNKING/BDAT <a href="https://www.rfc-editor.org/rfc/rfc3030.html">https://www.rfc-editor.org/rfc/rfc3030.html</a></li>
+<li>**RFC 3461 / RFC 3464**：DSN <a href="https://www.rfc-editor.org/rfc/rfc3461.html">https://www.rfc-editor.org/rfc/rfc3461.html</a></li>
+<li>**RFC 6531 / RFC 6532**：SMTPUTF8 与国际化邮件头 <a href="https://www.rfc-editor.org/rfc/rfc6531.html">https://www.rfc-editor.org/rfc/rfc6531.html</a></li>
+<li>**RFC 3207**：STARTTLS 扩展 <a href="https://www.rfc-editor.org/rfc/rfc3207.html">https://www.rfc-editor.org/rfc/rfc3207.html</a></li>
+<li>**RFC 4954 / RFC 4616**：AUTH 与 SASL PLAIN <a href="https://www.rfc-editor.org/rfc/rfc4954.html">https://www.rfc-editor.org/rfc/rfc4954.html</a></li>
+<li>**RFC 5802 / RFC 7677**：SCRAM-SHA-256 SASL 机制 <a href="https://www.rfc-editor.org/rfc/rfc5802.html">https://www.rfc-editor.org/rfc/rfc5802.html</a></li>
+<li>**RFC 7628**：OAUTHBEARER SASL 机制 <a href="https://www.rfc-editor.org/rfc/rfc7628.html">https://www.rfc-editor.org/rfc/rfc7628.html</a></li>
+<li>**RFC 2034 / RFC 3463**：增强状态码 <a href="https://www.rfc-editor.org/rfc/rfc2034.html">https://www.rfc-editor.org/rfc/rfc2034.html</a></li>
+<li>**RFC 8314**：邮件协议 TLS 使用建议 <a href="https://www.rfc-editor.org/rfc/rfc8314.html">https://www.rfc-editor.org/rfc/rfc8314.html</a></li>
 </ul>
-<p><b>SMTP 扩展标准：</b></p><ul>
-<li>**IETF RFC 1869**：SMTP 服务扩展（ESMTP，EHLO 命令） <a href="https://www.rfc-editor.org/rfc/rfc1869.html">https://www.rfc-editor.org/rfc/rfc1869.html</a></li>
-<li>**IETF RFC 1870**：SMTP 消息大小声明扩展（SIZE） <a href="https://www.rfc-editor.org/rfc/rfc1870.html">https://www.rfc-editor.org/rfc/rfc1870.html</a></li>
-<li>**IETF RFC 3461**：SMTP 投递状态通知扩展（DSN） <a href="https://www.rfc-editor.org/rfc/rfc3461.html">https://www.rfc-editor.org/rfc/rfc3461.html</a></li>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">类型定义说明</h2>
+<a id="ga6cb5d4c003fe6dc245339ed861954c0d" name="ga6cb5d4c003fe6dc245339ed861954c0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6cb5d4c003fe6dc245339ed861954c0d">&#9670;&#160;</a></span>dkim_key_provider</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ga6cb5d4c003fe6dc245339ed861954c0d">neforce::dkim_key_provider</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>DKIM 公钥记录查询回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>"&lt;selector&gt;._domainkey.&lt;domain&gt;" 公钥 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>该名称的 TXT 记录，多条记录以 '\n' 分隔 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a> 第 <a class="el" href="smtp__security_8hpp_source.html#l00183">183</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga220baec833cce54f342825807f0bcb9f" name="ga220baec833cce54f342825807f0bcb9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga220baec833cce54f342825807f0bcb9f">&#9670;&#160;</a></span>spf_record_provider</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ga220baec833cce54f342825807f0bcb9f">neforce::spf_record_provider</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>SPF 记录查询回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>查询域名 </td></tr>
+    <tr><td class="paramname">type</td><td>记录类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>返回值按记录类型解释：<ul>
+<li>TXT：所有 TXT 记录以 '\n' 分隔</li>
+<li>A/AAAA：所有地址以 '\n' 分隔</li>
+<li>MX：所有 "优先级 主机名" 记录以 '\n' 分隔</li>
+<li>PTR：所有主机名以 '\n' 分隔 </li>
 </ul>
-<p><b>SMTP 安全标准：</b></p><ul>
-<li>**IETF RFC 3207**：SMTP 服务的 TLS 扩展（STARTTLS） <a href="https://www.rfc-editor.org/rfc/rfc3207.html">https://www.rfc-editor.org/rfc/rfc3207.html</a></li>
-<li>**IETF RFC 8314**：邮件协议的 TLS 使用建议（隐式 TLS） <a href="https://www.rfc-editor.org/rfc/rfc8314.html">https://www.rfc-editor.org/rfc/rfc8314.html</a></li>
-</ul>
-<p><b>SMTP 认证标准：</b></p><ul>
-<li>**IETF RFC 4954**：SMTP 服务认证（AUTH 扩展，PLAIN/LOGIN） <a href="https://www.rfc-editor.org/rfc/rfc4954.html">https://www.rfc-editor.org/rfc/rfc4954.html</a></li>
-<li>**IETF RFC 4616**：PLAIN SASL 机制 <a href="https://www.rfc-editor.org/rfc/rfc4616.html">https://www.rfc-editor.org/rfc/rfc4616.html</a></li>
-</ul>
-<p><b>邮件格式与 MIME 标准：</b></p><ul>
-<li>**IETF RFC 2045**：MIME 第一部分：Internet 消息体格式 <a href="https://www.rfc-editor.org/rfc/rfc2045.html">https://www.rfc-editor.org/rfc/rfc2045.html</a></li>
-<li>**IETF RFC 2046**：MIME 第二部分：媒体类型 <a href="https://www.rfc-editor.org/rfc/rfc2046.html">https://www.rfc-editor.org/rfc/rfc2046.html</a></li>
-<li>**IETF RFC 2047**：MIME 第三部分：非 ASCII 文本头扩展 <a href="https://www.rfc-editor.org/rfc/rfc2047.html">https://www.rfc-editor.org/rfc/rfc2047.html</a></li>
-</ul>
-<h1 class="doxsection"><a class="anchor" id="smtp_session"></a>
-SMTP 会话流程</h1>
-<p>根据 RFC 5321 §3.1，SMTP 会话的基本流程：</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">步骤  </th><th class="markdownTableHeadNone">客户端命令  </th><th class="markdownTableHeadNone">服务器响应码  </th><th class="markdownTableHeadNone">说明  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">220  </td><td class="markdownTableBodyNone">服务器就绪  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone">EHLO domain  </td><td class="markdownTableBodyNone">250  </td><td class="markdownTableBodyNone">扩展问候（ESMTP）  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">3  </td><td class="markdownTableBodyNone">STARTTLS  </td><td class="markdownTableBodyNone">220  </td><td class="markdownTableBodyNone">升级到 TLS（可选）  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">4  </td><td class="markdownTableBodyNone">AUTH LOGIN  </td><td class="markdownTableBodyNone">334/235  </td><td class="markdownTableBodyNone">认证（可选）  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">5  </td><td class="markdownTableBodyNone">MAIL FROM:  </td><td class="markdownTableBodyNone">250  </td><td class="markdownTableBodyNone">设置发件人  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">6  </td><td class="markdownTableBodyNone">RCPT TO:  </td><td class="markdownTableBodyNone">250  </td><td class="markdownTableBodyNone">设置收件人（可多次）  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">7  </td><td class="markdownTableBodyNone">DATA  </td><td class="markdownTableBodyNone">354  </td><td class="markdownTableBodyNone">开始发送邮件正文  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">8  </td><td class="markdownTableBodyNone">.  </td><td class="markdownTableBodyNone">250  </td><td class="markdownTableBodyNone">邮件正文结束  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">9  </td><td class="markdownTableBodyNone">QUIT  </td><td class="markdownTableBodyNone">221  </td><td class="markdownTableBodyNone">断开连接  </td></tr>
+</dd></dl>
+
+<p class="definition">在文件 <a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a> 第 <a class="el" href="smtp__security_8hpp_source.html#l00078">78</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">枚举类型说明</h2>
+<a id="gab25e5c9846a257da45a85ef108a896b7" name="gab25e5c9846a257da45a85ef108a896b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab25e5c9846a257da45a85ef108a896b7">&#9670;&#160;</a></span>auth_method</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gab25e5c9846a257da45a85ef108a896b7">neforce::auth_method</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="smtp_response_codes"></a>
-SMTP 响应码分类</h1>
-<p>根据 RFC 5321 §4.2，SMTP 响应码按百位数字分类：</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">类别  </th><th class="markdownTableHeadNone">响应码范围  </th><th class="markdownTableHeadNone">含义  </th><th class="markdownTableHeadNone">典型响应码  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">2xx  </td><td class="markdownTableBodyNone">200 – 299  </td><td class="markdownTableBodyNone">命令成功  </td><td class="markdownTableBodyNone">220 (就绪), 250 (OK), 235 (认证成功)  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">3xx  </td><td class="markdownTableBodyNone">300 – 399  </td><td class="markdownTableBodyNone">命令待处理  </td><td class="markdownTableBodyNone">334 (等待认证凭据), 354 (开始数据)  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">4xx  </td><td class="markdownTableBodyNone">400 – 499  </td><td class="markdownTableBodyNone">临时失败（可重试）  </td><td class="markdownTableBodyNone">450 (邮箱不可用)  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">5xx  </td><td class="markdownTableBodyNone">500 – 599  </td><td class="markdownTableBodyNone">永久失败  </td><td class="markdownTableBodyNone">550 (邮箱不存在), 554 (事务失败)  </td></tr>
+</div><div class="memdoc">
+
+<p>SMTP 认证方式 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggab25e5c9846a257da45a85ef108a896b7a334c4a4c42fdb79d7ebc3e73b517e6f8" name="ggab25e5c9846a257da45a85ef108a896b7a334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>无认证 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab25e5c9846a257da45a85ef108a896b7aac7938d40cfc2307e2bf325d28e7884e" name="ggab25e5c9846a257da45a85ef108a896b7aac7938d40cfc2307e2bf325d28e7884e"></a>plain&#160;</td><td class="fielddoc"><p>SASL PLAIN 认证 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab25e5c9846a257da45a85ef108a896b7ad56b699830e77ba53855679cb1d252da" name="ggab25e5c9846a257da45a85ef108a896b7ad56b699830e77ba53855679cb1d252da"></a>login&#160;</td><td class="fielddoc"><p>SASL LOGIN 认证 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab25e5c9846a257da45a85ef108a896b7a0e6377abfd55d6ca1bd2b599fc6ffa60" name="ggab25e5c9846a257da45a85ef108a896b7a0e6377abfd55d6ca1bd2b599fc6ffa60"></a>scram_sha256&#160;</td><td class="fielddoc"><p>SCRAM-SHA-256 认证，password 为明文口令 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab25e5c9846a257da45a85ef108a896b7a7e17dd23f910e0fdd7d650e4b3c8f1e3" name="ggab25e5c9846a257da45a85ef108a896b7a7e17dd23f910e0fdd7d650e4b3c8f1e3"></a>oauthbearer&#160;</td><td class="fielddoc"><p>OAUTHBEARER 认证，password 为 bearer token </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab25e5c9846a257da45a85ef108a896b7a94564733fec7007f6bb7404209117cae" name="ggab25e5c9846a257da45a85ef108a896b7a94564733fec7007f6bb7404209117cae"></a>xoauth2&#160;</td><td class="fielddoc"><p>XOAUTH2 认证，password 为 bearer token </p>
+</td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="tls_modes"></a>
-TLS 连接模式</h1>
-<p>根据 RFC 3207 和 RFC 8314，SMTP 支持三种 TLS 模式：</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">模式  </th><th class="markdownTableHeadNone">TLS 时机  </th><th class="markdownTableHeadNone">端口  </th><th class="markdownTableHeadNone">安全性  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">不加密  </td><td class="markdownTableBodyNone">25  </td><td class="markdownTableBodyNone">最低（明文传输）  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">starttls  </td><td class="markdownTableBodyNone">先明文，后升级  </td><td class="markdownTableBodyNone">587  </td><td class="markdownTableBodyNone">中等（存在降级攻击风险）  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">implicit  </td><td class="markdownTableBodyNone">连接即 TLS  </td><td class="markdownTableBodyNone">465  </td><td class="markdownTableBodyNone">最高（始终加密）  </td></tr>
+
+<p class="definition">在文件 <a class="el" href="smtp__client_8hpp_source.html">smtp_client.hpp</a> 第 <a class="el" href="smtp__client_8hpp_source.html#l00079">79</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga27ff9bcf634e64a7568b7740272bfb39" name="ga27ff9bcf634e64a7568b7740272bfb39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga27ff9bcf634e64a7568b7740272bfb39">&#9670;&#160;</a></span>dane_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga27ff9bcf634e64a7568b7740272bfb39">neforce::dane_status</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="auth_methods"></a>
-SMTP 认证方式</h1>
-<p>根据 RFC 4954，本实现支持以下认证方式：</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">方式  </th><th class="markdownTableHeadNone">RFC 引用  </th><th class="markdownTableHeadNone">说明  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">无认证  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">plain  </td><td class="markdownTableBodyNone">RFC 4616  </td><td class="markdownTableBodyNone">用户名和密码 Base64 编码传输（需 TLS）  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">login  </td><td class="markdownTableBodyNone">RFC 4954  </td><td class="markdownTableBodyNone">用户名和密码分两步 Base64 编码传输（需 TLS）  </td></tr>
+</div><div class="memdoc">
+
+<p>DANE TLSA 校验结果状态 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga27ff9bcf634e64a7568b7740272bfb39a334c4a4c42fdb79d7ebc3e73b517e6f8" name="gga27ff9bcf634e64a7568b7740272bfb39a334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>没有 TLSA 记录 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga27ff9bcf634e64a7568b7740272bfb39ac7a6002549b0ff54324ecce62cd9ab6d" name="gga27ff9bcf634e64a7568b7740272bfb39ac7a6002549b0ff54324ecce62cd9ab6d"></a>insecure&#160;</td><td class="fielddoc"><p>有 TLSA 记录，但没有可用于 SMTP 的 DANE-EE(usage 3) 记录 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga27ff9bcf634e64a7568b7740272bfb39a9f7d0ee82b6a6ca7ddeae841f3253059" name="gga27ff9bcf634e64a7568b7740272bfb39a9f7d0ee82b6a6ca7ddeae841f3253059"></a>valid&#160;</td><td class="fielddoc"><p>至少一条 TLSA 记录与证书匹配 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga27ff9bcf634e64a7568b7740272bfb39afedb2d84cafe20862cb4399751a8a7e3" name="gga27ff9bcf634e64a7568b7740272bfb39afedb2d84cafe20862cb4399751a8a7e3"></a>invalid&#160;</td><td class="fielddoc"><p>TLSA 记录存在但均不匹配，或记录格式非法 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga27ff9bcf634e64a7568b7740272bfb39aaa55126724fd1ef8e94cf2a81ae9d8f9" name="gga27ff9bcf634e64a7568b7740272bfb39aaa55126724fd1ef8e94cf2a81ae9d8f9"></a>temperror&#160;</td><td class="fielddoc"><p>临时性 DNS 故障 </p>
+</td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="email_format"></a>
-邮件格式说明</h1>
-<p>根据 RFC 5322 和 RFC 2045，邮件格式规范：</p>
-<p>**邮件头字段**： </p><table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">字段  </th><th class="markdownTableHeadNone">RFC 引用  </th><th class="markdownTableHeadNone">说明  </th><th class="markdownTableHeadNone">是否必需  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">From  </td><td class="markdownTableBodyNone">§3.4  </td><td class="markdownTableBodyNone">发件人地址  </td><td class="markdownTableBodyNone">是  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">To  </td><td class="markdownTableBodyNone">§3.4  </td><td class="markdownTableBodyNone">收件人地址  </td><td class="markdownTableBodyNone">是  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Cc  </td><td class="markdownTableBodyNone">§3.4  </td><td class="markdownTableBodyNone">抄送地址  </td><td class="markdownTableBodyNone">否  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Bcc  </td><td class="markdownTableBodyNone">§3.4  </td><td class="markdownTableBodyNone">密送地址（不显示）  </td><td class="markdownTableBodyNone">否  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Subject  </td><td class="markdownTableBodyNone">§3.6.5  </td><td class="markdownTableBodyNone">邮件主题  </td><td class="markdownTableBodyNone">否  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Date  </td><td class="markdownTableBodyNone">§3.6.1  </td><td class="markdownTableBodyNone">发送日期  </td><td class="markdownTableBodyNone">否（自动生成）  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Content-Type  </td><td class="markdownTableBodyNone">RFC 2045  </td><td class="markdownTableBodyNone">内容类型（text/plain 或 text/html）  </td><td class="markdownTableBodyNone">是  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">MIME-Version  </td><td class="markdownTableBodyNone">RFC 2045  </td><td class="markdownTableBodyNone">MIME 版本（固定 1.0）  </td><td class="markdownTableBodyNone">是  </td></tr>
+
+<p class="definition">在文件 <a class="el" href="smtp__transport__policy_8hpp_source.html">smtp_transport_policy.hpp</a> 第 <a class="el" href="smtp__transport__policy_8hpp_source.html#l00275">275</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga2a51913bf222578379b4adbce39a89fd" name="ga2a51913bf222578379b4adbce39a89fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2a51913bf222578379b4adbce39a89fd">&#9670;&#160;</a></span>dkim_canonicalization</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga2a51913bf222578379b4adbce39a89fd">neforce::dkim_canonicalization</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
 </table>
-<p>**正文编码规则**：</p><ul>
-<li>以 <span class="tt">\r\n.\r\n</span> 作为邮件正文结束标记</li>
-<li>正文中以 <span class="tt">.</span> 开头的行需要额外转义一个 <span class="tt">.</span></li>
-<li>Bcc 收件人不在邮件头中显示，但同样通过 RCPT TO 发送</li>
-</ul>
-<h1 class="doxsection"><a class="anchor" id="usage_examples"></a>
-使用示例</h1>
-<p>基本 SMTP 连接与邮件发送： </p><div class="fragment"><div class="line">smtp_socket smtp;</div>
-<div class="line"> </div>
-<div class="line"><span class="comment">// 连接到 SMTP 服务器（IP 地址）</span></div>
-<div class="line"><span class="keyword">auto</span> addr = <a class="code hl_function" href="classneforce_1_1ip__address.html#a97ab60c5c74caa7679adc3220a206044">ip_address::parse</a>(<span class="stringliteral">&quot;192.168.1.100&quot;</span>, ports::smtp);</div>
-<div class="line">smtp.connect(*addr, <span class="stringliteral">&quot;example.com&quot;</span>, <a class="code hl_enumvalue" href="classneforce_1_1smtp__socket.html#a1c56b165196193c28697bcddb22523caa334c4a4c42fdb79d7ebc3e73b517e6f8">smtp_socket::tls_mode::none</a>);</div>
-<div class="line"> </div>
-<div class="line"><span class="comment">// 构建邮件</span></div>
-<div class="line">smtp_message msg;</div>
-<div class="line">msg.from = <span class="stringliteral">&quot;sender@example.com&quot;</span>;</div>
-<div class="line">msg.to = {<span class="stringliteral">&quot;recipient@example.com&quot;</span>};</div>
-<div class="line">msg.subject = <span class="stringliteral">&quot;Test Email&quot;</span>;</div>
-<div class="line">msg.body = <span class="stringliteral">&quot;Hello, this is a test email!&quot;</span>;</div>
-<div class="line"> </div>
-<div class="line"><span class="comment">// 发送邮件</span></div>
-<div class="line">smtp.send(msg);</div>
-<div class="line">smtp.disconnect();</div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html_a97ab60c5c74caa7679adc3220a206044"><div class="ttname"><a href="classneforce_1_1ip__address.html#a97ab60c5c74caa7679adc3220a206044">neforce::ip_address::parse</a></div><div class="ttdeci">static optional&lt; ip_address &gt; parse(const string &amp;host, ports port=ports{}) noexcept</div><div class="ttdoc">从字符串解析IP地址</div></div>
-<div class="ttc" id="aclassneforce_1_1smtp__socket_html_a1c56b165196193c28697bcddb22523caa334c4a4c42fdb79d7ebc3e73b517e6f8"><div class="ttname"><a href="classneforce_1_1smtp__socket.html#a1c56b165196193c28697bcddb22523caa334c4a4c42fdb79d7ebc3e73b517e6f8">neforce::smtp_socket::tls_mode::none</a></div><div class="ttdeci">@ none</div><div class="ttdoc">明文连接</div><div class="ttdef"><b>定义</b> <a href="smtp__socket_8hpp_source.html#l00258">smtp_socket.hpp:258</a></div></div>
-</div><!-- fragment --><p>使用 STARTTLS 和认证： </p><div class="fragment"><div class="line">ssl_context ctx(<a class="code hl_enumvalue" href="group___s_s_l.html#gga8cd1056eb4f34705dee4f99bbaf1374aae30c722b632bcb61025edd98637bb510">ssl_method::TLS_CLIENT</a>);</div>
-<div class="line">ctx.load_verify_locations(<span class="stringliteral">&quot;ca-bundle.crt&quot;</span>);</div>
-<div class="line"> </div>
-<div class="line">smtp_socket smtp;</div>
-<div class="line">smtp.connect(<span class="stringliteral">&quot;smtp.qq.com&quot;</span>, 587, <span class="stringliteral">&quot;example.com&quot;</span>,</div>
-<div class="line">             <a class="code hl_enumvalue" href="classneforce_1_1smtp__socket.html#a1c56b165196193c28697bcddb22523caa637dd61b00a5ae25ea8d50639f100e7a">smtp_socket::tls_mode::starttls</a>, <span class="keyword">nullptr</span>, &amp;ctx);</div>
-<div class="line"> </div>
-<div class="line">smtp.authenticate(<span class="stringliteral">&quot;username@qq.com&quot;</span>, <span class="stringliteral">&quot;password&quot;</span>,</div>
-<div class="line">                  <a class="code hl_enumvalue" href="classneforce_1_1smtp__socket.html#a12fb3c05e73748be054496cdef21f2f3ad56b699830e77ba53855679cb1d252da">smtp_socket::auth_method::login</a>);</div>
-<div class="line"> </div>
-<div class="line">smtp_message msg;</div>
-<div class="line">msg.from = <span class="stringliteral">&quot;sender@qq.com&quot;</span>;</div>
-<div class="line">msg.to = {<span class="stringliteral">&quot;recipient@example.com&quot;</span>};</div>
-<div class="line">msg.subject = <span class="stringliteral">&quot;Encrypted Email&quot;</span>;</div>
-<div class="line">msg.body = <span class="stringliteral">&quot;&lt;h1&gt;Hello&lt;/h1&gt;&lt;p&gt;This is HTML email.&lt;/p&gt;&quot;</span>;</div>
-<div class="line">msg.is_html = <span class="keyword">true</span>;</div>
-<div class="line"> </div>
-<div class="line">smtp.send(msg);</div>
-<div class="line">smtp.disconnect();</div>
-<div class="ttc" id="aclassneforce_1_1smtp__socket_html_a12fb3c05e73748be054496cdef21f2f3ad56b699830e77ba53855679cb1d252da"><div class="ttname"><a href="classneforce_1_1smtp__socket.html#a12fb3c05e73748be054496cdef21f2f3ad56b699830e77ba53855679cb1d252da">neforce::smtp_socket::auth_method::login</a></div><div class="ttdeci">@ login</div><div class="ttdoc">LOGIN认证</div><div class="ttdef"><b>定义</b> <a href="smtp__socket_8hpp_source.html#l00250">smtp_socket.hpp:250</a></div></div>
-<div class="ttc" id="aclassneforce_1_1smtp__socket_html_a1c56b165196193c28697bcddb22523caa637dd61b00a5ae25ea8d50639f100e7a"><div class="ttname"><a href="classneforce_1_1smtp__socket.html#a1c56b165196193c28697bcddb22523caa637dd61b00a5ae25ea8d50639f100e7a">neforce::smtp_socket::tls_mode::starttls</a></div><div class="ttdeci">@ starttls</div><div class="ttdoc">STARTTLS（从明文升级到TLS）</div><div class="ttdef"><b>定义</b> <a href="smtp__socket_8hpp_source.html#l00260">smtp_socket.hpp:260</a></div></div>
-<div class="ttc" id="agroup___s_s_l_html_gga8cd1056eb4f34705dee4f99bbaf1374aae30c722b632bcb61025edd98637bb510"><div class="ttname"><a href="group___s_s_l.html#gga8cd1056eb4f34705dee4f99bbaf1374aae30c722b632bcb61025edd98637bb510">neforce::ssl_method::TLS_CLIENT</a></div><div class="ttdeci">@ TLS_CLIENT</div><div class="ttdoc">TLS客户端端</div><div class="ttdef"><b>定义</b> <a href="ssl__context_8hpp_source.html#l00032">ssl_context.hpp:32</a></div></div>
-</div><!-- fragment --><dl class="section note"><dt>注解</dt><dd>SMTP 协议使用 TCP 端口 25（明文）、587（STARTTLS）或 465（隐式 TLS）。 现代邮件服务推荐使用 STARTTLS（端口 587）或隐式 TLS（端口 465）。</dd></dl>
-<dl class="section warning"><dt>警告</dt><dd>明文 SMTP 传输的所有数据都是可见的， 仅应在受控网络环境中使用。生产环境强烈建议使用 STARTTLS 或隐式 TLS。 PLAIN/LOGIN 认证方式在无 TLS 保护时等同于明文密码传输。</dd></dl>
-<dl class="section see"><dt>参见</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc5321.html">https://www.rfc-editor.org/rfc/rfc5321.html</a> </dd>
-<dd>
-<a href="https://www.rfc-editor.org/rfc/rfc3207.html">https://www.rfc-editor.org/rfc/rfc3207.html</a> </dd>
-<dd>
-<a href="https://www.rfc-editor.org/rfc/rfc4954.html">https://www.rfc-editor.org/rfc/rfc4954.html</a> </dd>
-<dd>
-<a href="https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol">https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol</a> </dd></dl>
-</div></div><!-- contents -->
+</div><div class="memdoc">
+
+<p>DKIM 规范化算法 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga2a51913bf222578379b4adbce39a89fda8dbdda48fb8748d6746f1965824e966a" name="gga2a51913bf222578379b4adbce39a89fda8dbdda48fb8748d6746f1965824e966a"></a>simple&#160;</td><td class="fielddoc"><p>不做任何修改 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2a51913bf222578379b4adbce39a89fda81f32be24a2a62fc472cc43edc97e65b" name="gga2a51913bf222578379b4adbce39a89fda81f32be24a2a62fc472cc43edc97e65b"></a>relaxed&#160;</td><td class="fielddoc"><p>折叠空白、折叠头与正文末尾空行 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a> 第 <a class="el" href="smtp__security_8hpp_source.html#l00240">240</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga8df3083f3ab3ceaa47cf3158ff227df1" name="ga8df3083f3ab3ceaa47cf3158ff227df1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8df3083f3ab3ceaa47cf3158ff227df1">&#9670;&#160;</a></span>dkim_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga8df3083f3ab3ceaa47cf3158ff227df1">neforce::dkim_status</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>DKIM 验证结果状态 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga8df3083f3ab3ceaa47cf3158ff227df1a334c4a4c42fdb79d7ebc3e73b517e6f8" name="gga8df3083f3ab3ceaa47cf3158ff227df1a334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>邮件中没有 DKIM-Signature </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8df3083f3ab3ceaa47cf3158ff227df1a1a1dc91c907325c69271ddf0c944bc72" name="gga8df3083f3ab3ceaa47cf3158ff227df1a1a1dc91c907325c69271ddf0c944bc72"></a>pass&#160;</td><td class="fielddoc"><p>至少一个签名验证通过 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8df3083f3ab3ceaa47cf3158ff227df1ae11185b6e35c1b767174dc988aa0f179" name="gga8df3083f3ab3ceaa47cf3158ff227df1ae11185b6e35c1b767174dc988aa0f179"></a>fail&#160;</td><td class="fielddoc"><p>签名验证失败 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8df3083f3ab3ceaa47cf3158ff227df1aaa55126724fd1ef8e94cf2a81ae9d8f9" name="gga8df3083f3ab3ceaa47cf3158ff227df1aaa55126724fd1ef8e94cf2a81ae9d8f9"></a>temperror&#160;</td><td class="fielddoc"><p>临时性 DNS 错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga8df3083f3ab3ceaa47cf3158ff227df1a13057a1595ca4dc549b1bdd4a98705c0" name="gga8df3083f3ab3ceaa47cf3158ff227df1a13057a1595ca4dc549b1bdd4a98705c0"></a>permerror&#160;</td><td class="fielddoc"><p>签名或密钥记录语法错误、不支持的算法 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a> 第 <a class="el" href="smtp__security_8hpp_source.html#l00159">159</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga35513e1a8c38b825c0aaa2a6e305c74e" name="ga35513e1a8c38b825c0aaa2a6e305c74e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga35513e1a8c38b825c0aaa2a6e305c74e">&#9670;&#160;</a></span>dmarc_alignment_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga35513e1a8c38b825c0aaa2a6e305c74e">neforce::dmarc_alignment_mode</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>DMARC 对齐模式 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga35513e1a8c38b825c0aaa2a6e305c74ea81f32be24a2a62fc472cc43edc97e65b" name="gga35513e1a8c38b825c0aaa2a6e305c74ea81f32be24a2a62fc472cc43edc97e65b"></a>relaxed&#160;</td><td class="fielddoc"><p>组织域对齐 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga35513e1a8c38b825c0aaa2a6e305c74ea2133fd717402a7966ee88d06f9e0b792" name="gga35513e1a8c38b825c0aaa2a6e305c74ea2133fd717402a7966ee88d06f9e0b792"></a>strict&#160;</td><td class="fielddoc"><p>精确域名对齐 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a> 第 <a class="el" href="smtp__security_8hpp_source.html#l00347">347</a> 行定义.</p>
+
+</div>
+</div>
+<a id="gaaef8dc7570cb70e53f8abbe774685d62" name="gaaef8dc7570cb70e53f8abbe774685d62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaef8dc7570cb70e53f8abbe774685d62">&#9670;&#160;</a></span>dmarc_policy</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gaaef8dc7570cb70e53f8abbe774685d62">neforce::dmarc_policy</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>DMARC 处置策略 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggaaef8dc7570cb70e53f8abbe774685d62a334c4a4c42fdb79d7ebc3e73b517e6f8" name="ggaaef8dc7570cb70e53f8abbe774685d62a334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>仅监控 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaaef8dc7570cb70e53f8abbe774685d62a9a05c48bfca44f5680d1897c28c744c2" name="ggaaef8dc7570cb70e53f8abbe774685d62a9a05c48bfca44f5680d1897c28c744c2"></a>quarantine&#160;</td><td class="fielddoc"><p>隔离 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaaef8dc7570cb70e53f8abbe774685d62a6bfaf02d9f3b165809fb7f056665a6bd" name="ggaaef8dc7570cb70e53f8abbe774685d62a6bfaf02d9f3b165809fb7f056665a6bd"></a>reject&#160;</td><td class="fielddoc"><p>拒绝 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a> 第 <a class="el" href="smtp__security_8hpp_source.html#l00337">337</a> 行定义.</p>
+
+</div>
+</div>
+<a id="gae1fd57923546404b9dcecc18014f29f4" name="gae1fd57923546404b9dcecc18014f29f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae1fd57923546404b9dcecc18014f29f4">&#9670;&#160;</a></span>mta_sts_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gae1fd57923546404b9dcecc18014f29f4">neforce::mta_sts_mode</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>MTA-STS 策略模式 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggae1fd57923546404b9dcecc18014f29f4a334c4a4c42fdb79d7ebc3e73b517e6f8" name="ggae1fd57923546404b9dcecc18014f29f4a334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>不要求 TLS </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae1fd57923546404b9dcecc18014f29f4aae2b1fca515949e5d54fb22b8ed95575" name="ggae1fd57923546404b9dcecc18014f29f4aae2b1fca515949e5d54fb22b8ed95575"></a>testing&#160;</td><td class="fielddoc"><p>报告不合规投递但不阻断 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae1fd57923546404b9dcecc18014f29f4a99c25911a5c787824b7a197b11b9fcfe" name="ggae1fd57923546404b9dcecc18014f29f4a99c25911a5c787824b7a197b11b9fcfe"></a>enforce&#160;</td><td class="fielddoc"><p>强制要求合规 TLS </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="smtp__transport__policy_8hpp_source.html">smtp_transport_policy.hpp</a> 第 <a class="el" href="smtp__transport__policy_8hpp_source.html#l00041">41</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga5f8c4abdb5eb4e4015c081f817908630" name="ga5f8c4abdb5eb4e4015c081f817908630"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5f8c4abdb5eb4e4015c081f817908630">&#9670;&#160;</a></span>mta_sts_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga5f8c4abdb5eb4e4015c081f817908630">neforce::mta_sts_status</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>MTA-STS 策略结果状态 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga5f8c4abdb5eb4e4015c081f817908630a444bcb3a3fcf8389296c49467f27e1d6" name="gga5f8c4abdb5eb4e4015c081f817908630a444bcb3a3fcf8389296c49467f27e1d6"></a>ok&#160;</td><td class="fielddoc"><p>成功取得并解析策略 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5f8c4abdb5eb4e4015c081f817908630ad127767c98ad4b2df5e1ced8f906ee09" name="gga5f8c4abdb5eb4e4015c081f817908630ad127767c98ad4b2df5e1ced8f906ee09"></a>no_record&#160;</td><td class="fielddoc"><p><span class="tt">_mta-sts</span> TXT 记录不存在 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5f8c4abdb5eb4e4015c081f817908630a11511a7f531c8b4ab42e5d1791944770" name="gga5f8c4abdb5eb4e4015c081f817908630a11511a7f531c8b4ab42e5d1791944770"></a>invalid_record&#160;</td><td class="fielddoc"><p>TXT 记录存在但版本或 id 非法 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5f8c4abdb5eb4e4015c081f817908630a25b125de547b09f70657f60cd6cb43c5" name="gga5f8c4abdb5eb4e4015c081f817908630a25b125de547b09f70657f60cd6cb43c5"></a>dns_error&#160;</td><td class="fielddoc"><p>DNS 查询失败 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5f8c4abdb5eb4e4015c081f817908630aee7e5eb725cc692b8cc6ca05fe7dabaf" name="gga5f8c4abdb5eb4e4015c081f817908630aee7e5eb725cc692b8cc6ca05fe7dabaf"></a>fetch_error&#160;</td><td class="fielddoc"><p>HTTPS 请求失败或返回非 2xx </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5f8c4abdb5eb4e4015c081f817908630aa2760037c04e2b18c556ad7e7008d684" name="gga5f8c4abdb5eb4e4015c081f817908630aa2760037c04e2b18c556ad7e7008d684"></a>insecure_redirect&#160;</td><td class="fielddoc"><p>重定向目标不是 HTTPS </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5f8c4abdb5eb4e4015c081f817908630a7a45a1d1bfe36a2c1205fbd1b450d80a" name="gga5f8c4abdb5eb4e4015c081f817908630a7a45a1d1bfe36a2c1205fbd1b450d80a"></a>too_large&#160;</td><td class="fielddoc"><p>策略正文超过大小上限 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5f8c4abdb5eb4e4015c081f817908630a90272dda245ae1fb3cf197e91a8689dc" name="gga5f8c4abdb5eb4e4015c081f817908630a90272dda245ae1fb3cf197e91a8689dc"></a>timeout&#160;</td><td class="fielddoc"><p>HTTPS 请求超时 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5f8c4abdb5eb4e4015c081f817908630a1715293699ab902da03374aa9b6d4da1" name="gga5f8c4abdb5eb4e4015c081f817908630a1715293699ab902da03374aa9b6d4da1"></a>invalid_policy&#160;</td><td class="fielddoc"><p>策略正文缺少必需字段或字段非法 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5f8c4abdb5eb4e4015c081f817908630a512ee28f590e614883da65ee3a5c5d73" name="gga5f8c4abdb5eb4e4015c081f817908630a512ee28f590e614883da65ee3a5c5d73"></a>too_many_redirects&#160;</td><td class="fielddoc"><p>重定向次数超过上限 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="smtp__transport__policy_8hpp_source.html">smtp_transport_policy.hpp</a> 第 <a class="el" href="smtp__transport__policy_8hpp_source.html#l00090">90</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga60f12325c277507ee3927408b860b2ef" name="ga60f12325c277507ee3927408b860b2ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga60f12325c277507ee3927408b860b2ef">&#9670;&#160;</a></span>spf_status</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga60f12325c277507ee3927408b860b2ef">neforce::spf_status</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>SPF 检查结果状态 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga60f12325c277507ee3927408b860b2efa334c4a4c42fdb79d7ebc3e73b517e6f8" name="gga60f12325c277507ee3927408b860b2efa334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>未找到 SPF 记录或无法提取域名 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga60f12325c277507ee3927408b860b2efa5da248ea6840aca1ae2b417b17982a89" name="gga60f12325c277507ee3927408b860b2efa5da248ea6840aca1ae2b417b17982a89"></a>neutral&#160;</td><td class="fielddoc"><p>发布者未明确声明是否授权 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga60f12325c277507ee3927408b860b2efa1a1dc91c907325c69271ddf0c944bc72" name="gga60f12325c277507ee3927408b860b2efa1a1dc91c907325c69271ddf0c944bc72"></a>pass&#160;</td><td class="fielddoc"><p>客户端地址被授权 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga60f12325c277507ee3927408b860b2efae11185b6e35c1b767174dc988aa0f179" name="gga60f12325c277507ee3927408b860b2efae11185b6e35c1b767174dc988aa0f179"></a>fail&#160;</td><td class="fielddoc"><p>客户端地址未被授权 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga60f12325c277507ee3927408b860b2efaed02227be063a0620edafdc631565cef" name="gga60f12325c277507ee3927408b860b2efaed02227be063a0620edafdc631565cef"></a>softfail&#160;</td><td class="fielddoc"><p>客户端地址很可能未被授权 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga60f12325c277507ee3927408b860b2efaaa55126724fd1ef8e94cf2a81ae9d8f9" name="gga60f12325c277507ee3927408b860b2efaaa55126724fd1ef8e94cf2a81ae9d8f9"></a>temperror&#160;</td><td class="fielddoc"><p>临时性 DNS 错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga60f12325c277507ee3927408b860b2efa13057a1595ca4dc549b1bdd4a98705c0" name="gga60f12325c277507ee3927408b860b2efa13057a1595ca4dc549b1bdd4a98705c0"></a>permerror&#160;</td><td class="fielddoc"><p>记录语法错误或处理限制被触发 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a> 第 <a class="el" href="smtp__security_8hpp_source.html#l00035">35</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga372dfd509772e29c32860a2efa1c5ffa" name="ga372dfd509772e29c32860a2efa1c5ffa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga372dfd509772e29c32860a2efa1c5ffa">&#9670;&#160;</a></span>tls_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffa">neforce::tls_mode</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>TLS连接模式 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8" name="gga372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>明文 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga372dfd509772e29c32860a2efa1c5ffaacd1fed5e3277af3a9210b25059d86ff9" name="gga372dfd509772e29c32860a2efa1c5ffaacd1fed5e3277af3a9210b25059d86ff9"></a>implicit&#160;</td><td class="fielddoc"><p>隐式 TLS </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga372dfd509772e29c32860a2efa1c5ffaac9c45ac5595e1bb329ad8e26396d93c5" name="gga372dfd509772e29c32860a2efa1c5ffaac9c45ac5595e1bb329ad8e26396d93c5"></a>explicit_&#160;</td><td class="fielddoc"><p>显式 TLS </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8" name="gga372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>明文连接 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga372dfd509772e29c32860a2efa1c5ffaacd1fed5e3277af3a9210b25059d86ff9" name="gga372dfd509772e29c32860a2efa1c5ffaacd1fed5e3277af3a9210b25059d86ff9"></a>implicit&#160;</td><td class="fielddoc"><p>隐式TLS </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga372dfd509772e29c32860a2efa1c5ffaa637dd61b00a5ae25ea8d50639f100e7a" name="gga372dfd509772e29c32860a2efa1c5ffaa637dd61b00a5ae25ea8d50639f100e7a"></a>starttls&#160;</td><td class="fielddoc"><p>STARTTLS </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="smtp__client_8hpp_source.html">smtp_client.hpp</a> 第 <a class="el" href="smtp__client_8hpp_source.html#l00092">92</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="gaed6970556dc50e32c1b99c567e9c6e9c" name="gaed6970556dc50e32c1b99c567e9c6e9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaed6970556dc50e32c1b99c567e9c6e9c">&#9670;&#160;</a></span>build_dmarc_aggregate_report_xml()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::build_dmarc_aggregate_report_xml </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1dmarc__aggregate__report.html">dmarc_aggregate_report</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>report</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>构造 DMARC 聚合报告 XML </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">report</td><td>报告内容 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>UTF-8 编码的 XML 文本 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#gaed6970556dc50e32c1b99c567e9c6e9c">build_dmarc_aggregate_report_xml()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#gaed6970556dc50e32c1b99c567e9c6e9c">build_dmarc_aggregate_report_xml()</a>.</p>
+
+</div>
+</div>
+<a id="ga09d2e38387727f51ce7749dd85b61272" name="ga09d2e38387727f51ce7749dd85b61272"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga09d2e38387727f51ce7749dd85b61272">&#9670;&#160;</a></span>decode_rfc2047()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::decode_rfc2047 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解码 RFC 2047 encoded-word </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>可能包含 encoded-word 的头部文本 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>解码后的 UTF-8 文本 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structsmtp__mime__exception.html" title="SMTP MIME 消息构造或解析异常">smtp_mime_exception</a></td><td>遇到非法 <a class="el" href="structneforce_1_1base64.html" title="Base64编解码结构体">base64</a> 或非法 Q 编码转义时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ga09d2e38387727f51ce7749dd85b61272">decode_rfc2047()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga09d2e38387727f51ce7749dd85b61272">decode_rfc2047()</a>.</p>
+
+</div>
+</div>
+<a id="ga5bbb5a51d4ff9e82393d2482045f19cc" name="ga5bbb5a51d4ff9e82393d2482045f19cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5bbb5a51d4ff9e82393d2482045f19cc">&#9670;&#160;</a></span>encode_rfc2047()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::encode_rfc2047 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>charset</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;UTF-8&quot;</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>将文本编码为 RFC 2047 encoded-word </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>待编码文本；纯可打印 ASCII 原样返回 </td></tr>
+    <tr><td class="paramname">charset</td><td>字符集名称，默认 UTF-8；编码结果使用 <a class="el" href="structneforce_1_1base64.html" title="Base64编解码结构体">base64</a> 的 B 编码 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>一个或多个以空格分隔的 encoded-word </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structsmtp__mime__exception.html" title="SMTP MIME 消息构造或解析异常">smtp_mime_exception</a></td><td>文本或字符集名称包含 CR/LF/控制字符，或字符集名称不是合法 MIME token 时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ga5bbb5a51d4ff9e82393d2482045f19cc">encode_rfc2047()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga5bbb5a51d4ff9e82393d2482045f19cc">encode_rfc2047()</a>.</p>
+
+</div>
+</div>
+<a id="ga5eade3648ef66dff65a9d358f5376637" name="ga5eade3648ef66dff65a9d358f5376637"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5eade3648ef66dff65a9d358f5376637">&#9670;&#160;</a></span>encode_rfc2231()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::encode_rfc2231 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>将文本编码为 RFC 2231 扩展参数值 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>待编码文本 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>形如 UTF-8''E4B8AD 的扩展参数值 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>仅保留 RFC 5987 attr-char，其余字节编码为一个大写十六进制百分号序列 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga5eade3648ef66dff65a9d358f5376637">encode_rfc2231()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga5eade3648ef66dff65a9d358f5376637">encode_rfc2231()</a>.</p>
+
+</div>
+</div>
+<a id="gab765fc669ad3c4911643bdf612d90c7f" name="gab765fc669ad3c4911643bdf612d90c7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab765fc669ad3c4911643bdf612d90c7f">&#9670;&#160;</a></span>fold_header()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::fold_header </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>limit</em></span><span class="paramdefsep"> = </span><span class="paramdefval">78</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>按 RFC 5322 折行一个头部字段 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>头部字段名 </td></tr>
+    <tr><td class="paramname">value</td><td>头部字段值 </td></tr>
+    <tr><td class="paramname">limit</td><td>单行最大长度，默认 78 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>折行后的字段文本，行间使用 CRLF + 空格，末尾不带 CRLF </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structsmtp__mime__exception.html" title="SMTP MIME 消息构造或解析异常">smtp_mime_exception</a></td><td>字段名不是合法 token，或字段值包含 CR/LF/控制字符时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#gab765fc669ad3c4911643bdf612d90c7f">fold_header()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#gab765fc669ad3c4911643bdf612d90c7f">fold_header()</a>.</p>
+
+</div>
+</div>
+<a id="ga22ccebe136e41a68d1efc365f0f985a4" name="ga22ccebe136e41a68d1efc365f0f985a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga22ccebe136e41a68d1efc365f0f985a4">&#9670;&#160;</a></span>operator()()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::smtp_header_less::operator() </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>忽略大小写比较两个头字段名 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lhs</td><td>左侧字段名 </td></tr>
+    <tr><td class="paramname">rhs</td><td>右侧字段名 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>lhs 忽略大小写后小于 rhs 时返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="smtp__mime_8hpp_source.html">smtp_mime.hpp</a> 第 <a class="el" href="smtp__mime_8hpp_source.html#l00071">71</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="smtp__mime_8hpp_source.html#l00071">operator()()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="smtp__mime_8hpp_source.html#l00071">operator()()</a>.</p>
+
+</div>
+</div>
+<a id="ga2fb363c55d968f9e5494de9c4d861168" name="ga2fb363c55d968f9e5494de9c4d861168"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2fb363c55d968f9e5494de9c4d861168">&#9670;&#160;</a></span>permits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::permits </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1mta__sts__policy.html">mta_sts_policy</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>policy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>mx_host</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断 MX 主机是否被 MTA-STS 策略允许 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">policy</td><td>已解析的策略 </td></tr>
+    <tr><td class="paramname">mx_host</td><td>待检查的 MX 主机名 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>精确匹配或通配匹配成功时返回 true </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>通配模式 <span class="tt">*.example.com</span> 只匹配一个最左标签 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga2fb363c55d968f9e5494de9c4d861168">permits()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga2fb363c55d968f9e5494de9c4d861168">permits()</a>.</p>
+
+</div>
+</div>
+<a id="gae80c7d3662ef12c556a900f0eb5ad65a" name="gae80c7d3662ef12c556a900f0eb5ad65a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae80c7d3662ef12c556a900f0eb5ad65a">&#9670;&#160;</a></span>quote_printable_decode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::quote_printable_decode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解码 quoted-printable 文本 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>待解码文本 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>解码后的文本；硬换行统一为 CRLF，软换行被移除 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structsmtp__mime__exception.html" title="SMTP MIME 消息构造或解析异常">smtp_mime_exception</a></td><td>遇到非法 <span class="tt">=</span> 转义时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#gae80c7d3662ef12c556a900f0eb5ad65a">quote_printable_decode()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#gae80c7d3662ef12c556a900f0eb5ad65a">quote_printable_decode()</a>.</p>
+
+</div>
+</div>
+<a id="ga36adfde0fac8b1c5948034fb9a9b7aed" name="ga36adfde0fac8b1c5948034fb9a9b7aed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga36adfde0fac8b1c5948034fb9a9b7aed">&#9670;&#160;</a></span>quote_printable_encode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::quote_printable_encode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用 quoted-printable 编码正文 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>待编码文本 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>quoted-printable 文本，行尾为 CRLF，每行不超过 76 个字符 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga36adfde0fac8b1c5948034fb9a9b7aed">quote_printable_encode()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga36adfde0fac8b1c5948034fb9a9b7aed">quote_printable_encode()</a>.</p>
+
+</div>
+</div>
+<a id="ga8f50deb116296296f7c1f8c0f2242770" name="ga8f50deb116296296f7c1f8c0f2242770"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8f50deb116296296f7c1f8c0f2242770">&#9670;&#160;</a></span>sign_dkim()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::sign_dkim </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>raw_message</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>private_key_pem</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1dkim__signing__options.html">dkim_signing_options</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>使用 PEM 私钥为邮件签名 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">raw_message</td><td>原始邮件 </td></tr>
+    <tr><td class="paramname">private_key_pem</td><td>PEM 编码的 RSA 或 Ed25519 私钥 </td></tr>
+    <tr><td class="paramname">options</td><td>签名选项 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>在邮件头部插入 DKIM-Signature 后的完整邮件 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>私钥不可用或签名参数非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ga8f50deb116296296f7c1f8c0f2242770">sign_dkim()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga8f50deb116296296f7c1f8c0f2242770">sign_dkim()</a>.</p>
+
+</div>
+</div>
+<a id="gaa4da87f29d3970f68e9a07b2b4db198f" name="gaa4da87f29d3970f68e9a07b2b4db198f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa4da87f29d3970f68e9a07b2b4db198f">&#9670;&#160;</a></span>verify_dkim()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1dkim__result.html">dkim_result</a> neforce::verify_dkim </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>raw_message</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">dns::dns_resolver &amp;</td>          <td class="paramname"><span class="paramname"><em>resolver</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>验证邮件的 DKIM 签名 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">raw_message</td><td>原始邮件 </td></tr>
+    <tr><td class="paramname">resolver</td><td>DNS 解析器 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>DKIM 验证结果 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#gaa4da87f29d3970f68e9a07b2b4db198f">verify_dkim()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#gaa4da87f29d3970f68e9a07b2b4db198f">verify_dkim()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
@@ -289,7 +1268,7 @@ SMTP 认证方式</h1>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

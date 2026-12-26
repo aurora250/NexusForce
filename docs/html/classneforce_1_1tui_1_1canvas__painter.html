@@ -1,0 +1,702 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::tui::canvas_painter类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1tui_1_1canvas__painter.html','','classneforce_1_1tui_1_1canvas__painter-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::tui::canvas_painter类 参考<div class="ingroups"><a class="el" href="group___t_u_i.html">TUI</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>画布绘制上下文  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="canvas_8hpp_source.html">canvas.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ad5614eca8a545ff2b10cbc11cda22acf" id="r_ad5614eca8a545ff2b10cbc11cda22acf"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad5614eca8a545ff2b10cbc11cda22acf">width</a> () const noexcept</td></tr>
+<tr class="memdesc:ad5614eca8a545ff2b10cbc11cda22acf"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取画布宽度  <br /></td></tr>
+<tr class="memitem:a1c1f4eb9758d8cc5554a998757397aea" id="r_a1c1f4eb9758d8cc5554a998757397aea"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a1c1f4eb9758d8cc5554a998757397aea">height</a> () const noexcept</td></tr>
+<tr class="memdesc:a1c1f4eb9758d8cc5554a998757397aea"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取画布高度  <br /></td></tr>
+<tr class="memitem:a02b43de16031d3ec36bfb3e45be5217d" id="r_a02b43de16031d3ec36bfb3e45be5217d"><td class="memItemLeft">const <a class="el" href="structneforce_1_1tui_1_1theme.html">theme</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a02b43de16031d3ec36bfb3e45be5217d">theme_ref</a> () const noexcept</td></tr>
+<tr class="memdesc:a02b43de16031d3ec36bfb3e45be5217d"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前主题  <br /></td></tr>
+<tr class="memitem:a29dd7fed090a244106241b94e7be5cf0" id="r_a29dd7fed090a244106241b94e7be5cf0"><td class="memItemLeft">const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a29dd7fed090a244106241b94e7be5cf0">base_style</a> () const noexcept</td></tr>
+<tr class="memdesc:a29dd7fed090a244106241b94e7be5cf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取画布基础样式  <br /></td></tr>
+<tr class="memitem:abbd8f746c4c242902fb87747aca33366" id="r_abbd8f746c4c242902fb87747aca33366"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#abbd8f746c4c242902fb87747aca33366">contains</a> (int x, int y) const noexcept</td></tr>
+<tr class="memdesc:abbd8f746c4c242902fb87747aca33366"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断局部坐标是否位于可绘制区域内  <br /></td></tr>
+<tr class="memitem:a5f61211a4ae409b9cddff870282efac9" id="r_a5f61211a4ae409b9cddff870282efac9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5f61211a4ae409b9cddff870282efac9">put</a> (int x, int y, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> glyph, const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;over={})</td></tr>
+<tr class="memdesc:a5f61211a4ae409b9cddff870282efac9"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入一个字符  <br /></td></tr>
+<tr class="memitem:a0dec3c20bc86a1f7ab27d02c5bcb5756" id="r_a0dec3c20bc86a1f7ab27d02c5bcb5756"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0dec3c20bc86a1f7ab27d02c5bcb5756">put</a> (int x, int y, const <a class="el" href="classneforce_1_1codepoint.html">codepoint</a> &amp;cp, const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;over={})</td></tr>
+<tr class="memdesc:a0dec3c20bc86a1f7ab27d02c5bcb5756"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入一个码点  <br /></td></tr>
+<tr class="memitem:a1825a92e2d2a2e87d7307f4b693c09ed" id="r_a1825a92e2d2a2e87d7307f4b693c09ed"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1825a92e2d2a2e87d7307f4b693c09ed">fill</a> (int x, int y, int w, int h, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> glyph, const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;over={})</td></tr>
+<tr class="memdesc:a1825a92e2d2a2e87d7307f4b693c09ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">用同一个字符填充矩形  <br /></td></tr>
+<tr class="memitem:a04532266874a18f4b9b40a208e1fe847" id="r_a04532266874a18f4b9b40a208e1fe847"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a04532266874a18f4b9b40a208e1fe847">hline</a> (int x, int y, int w, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> glyph, const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;over={})</td></tr>
+<tr class="memdesc:a04532266874a18f4b9b40a208e1fe847"><td class="mdescLeft">&#160;</td><td class="mdescRight">绘制水平线  <br /></td></tr>
+<tr class="memitem:a4d53a831a2d308281075419697366aae" id="r_a4d53a831a2d308281075419697366aae"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4d53a831a2d308281075419697366aae">vline</a> (int x, int y, int h, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> glyph, const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;over={})</td></tr>
+<tr class="memdesc:a4d53a831a2d308281075419697366aae"><td class="mdescLeft">&#160;</td><td class="mdescRight">绘制垂直线  <br /></td></tr>
+<tr class="memitem:a734ce7d28f6a840809ea69e402738cb0" id="r_a734ce7d28f6a840809ea69e402738cb0"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a734ce7d28f6a840809ea69e402738cb0">text</a> (int x, int y, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content, const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;over={})</td></tr>
+<tr class="memdesc:a734ce7d28f6a840809ea69e402738cb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">绘制 UTF-8 文本  <br /></td></tr>
+<tr class="memitem:ac6bb38f608efd6d35880597e40e4df81" id="r_ac6bb38f608efd6d35880597e40e4df81"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ac6bb38f608efd6d35880597e40e4df81">text_right</a> (int x, int y, int w, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content, const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;over={})</td></tr>
+<tr class="memdesc:ac6bb38f608efd6d35880597e40e4df81"><td class="mdescLeft">&#160;</td><td class="mdescRight">在给定宽度内右对齐绘制文本  <br /></td></tr>
+<tr class="memitem:af9cad04c5616b3fe554ad6cbf73918c9" id="r_af9cad04c5616b3fe554ad6cbf73918c9"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af9cad04c5616b3fe554ad6cbf73918c9">available_width</a> (int x) const noexcept</td></tr>
+<tr class="memdesc:af9cad04c5616b3fe554ad6cbf73918c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算自给定列起可写入的列数  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>画布绘制上下文 </p>
+<p>回调内使用局部坐标：&lt;tt&gt;(0, 0) 是画布元素左上角，<span class="tt">(<a class="el" href="#ad5614eca8a545ff2b10cbc11cda22acf" title="获取画布宽度">width()</a>-1, <a class="el" href="#a1c1f4eb9758d8cc5554a998757397aea" title="获取画布高度">height()</a>-1)</span> 是右下角。 写入越界、被裁剪或落在终端之外的字符会被静默丢弃。</p>
+<p>局部坐标以终端字符列为单位，宽字符按 <span class="tt"><a class="el" href="classneforce_1_1codepoint.html#a8dafa73182b19d1ff87edc262a5fafb7" title="获取码点在终端中的显示宽度">codepoint::display_width()</a></span> 占据后续列。 所有写入会自动与画布元素的基础样式合并，因此回调只需给出差异化样式。</p>
+<dl class="section note"><dt>注解</dt><dd>上下文只在下一次绘制调用前有效，回调返回后不得保存其引用。 </dd></dl>
+<dl class="section warning"><dt>警告</dt><dd>绘制回调在渲染阶段执行，禁止在其中修改状态或触发重渲染。 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="canvas_8hpp_source.html">canvas.hpp</a> 第 <a class="el" href="canvas_8hpp_source.html#l00039">39</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="af9cad04c5616b3fe554ad6cbf73918c9" name="af9cad04c5616b3fe554ad6cbf73918c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9cad04c5616b3fe554ad6cbf73918c9">&#9670;&#160;</a></span>available_width()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int neforce::tui::canvas_painter::available_width </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>计算自给定列起可写入的列数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>起始列 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>可写入列数，越界时为 0 </dd></dl>
+
+</div>
+</div>
+<a id="a29dd7fed090a244106241b94e7be5cf0" name="a29dd7fed090a244106241b94e7be5cf0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29dd7fed090a244106241b94e7be5cf0">&#9670;&#160;</a></span>base_style()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp; neforce::tui::canvas_painter::base_style </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取画布基础样式 </p>
+<dl class="section return"><dt>返回</dt><dd>元素样式引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="canvas_8hpp_source.html">canvas.hpp</a> 第 <a class="el" href="canvas_8hpp_source.html#l00070">70</a> 行定义.</p>
+
+</div>
+</div>
+<a id="abbd8f746c4c242902fb87747aca33366" name="abbd8f746c4c242902fb87747aca33366"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbd8f746c4c242902fb87747aca33366">&#9670;&#160;</a></span>contains()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::canvas_painter::contains </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断局部坐标是否位于可绘制区域内 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>列坐标 </td></tr>
+    <tr><td class="paramname">y</td><td>行坐标 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>可绘制返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a1825a92e2d2a2e87d7307f4b693c09ed" name="a1825a92e2d2a2e87d7307f4b693c09ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1825a92e2d2a2e87d7307f4b693c09ed">&#9670;&#160;</a></span>fill()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::canvas_painter::fill </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>h</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>glyph</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>over</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>用同一个字符填充矩形 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>起始列 </td></tr>
+    <tr><td class="paramname">y</td><td>起始行 </td></tr>
+    <tr><td class="paramname">w</td><td>宽度 </td></tr>
+    <tr><td class="paramname">h</td><td>高度 </td></tr>
+    <tr><td class="paramname">glyph</td><td>UTF-8 字符 </td></tr>
+    <tr><td class="paramname">over</td><td>覆盖样式 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1c1f4eb9758d8cc5554a998757397aea" name="a1c1f4eb9758d8cc5554a998757397aea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c1f4eb9758d8cc5554a998757397aea">&#9670;&#160;</a></span>height()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int neforce::tui::canvas_painter::height </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取画布高度 </p>
+<dl class="section return"><dt>返回</dt><dd>行数 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="canvas_8hpp_source.html">canvas.hpp</a> 第 <a class="el" href="canvas_8hpp_source.html#l00056">56</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a04532266874a18f4b9b40a208e1fe847" name="a04532266874a18f4b9b40a208e1fe847"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04532266874a18f4b9b40a208e1fe847">&#9670;&#160;</a></span>hline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::canvas_painter::hline </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>glyph</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>over</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>绘制水平线 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>起始列 </td></tr>
+    <tr><td class="paramname">y</td><td>行坐标 </td></tr>
+    <tr><td class="paramname">w</td><td>长度 </td></tr>
+    <tr><td class="paramname">glyph</td><td>UTF-8 字符 </td></tr>
+    <tr><td class="paramname">over</td><td>覆盖样式 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0dec3c20bc86a1f7ab27d02c5bcb5756" name="a0dec3c20bc86a1f7ab27d02c5bcb5756"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0dec3c20bc86a1f7ab27d02c5bcb5756">&#9670;&#160;</a></span>put() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::canvas_painter::put </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1codepoint.html">codepoint</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>cp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>over</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>写入一个码点 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>列坐标 </td></tr>
+    <tr><td class="paramname">y</td><td>行坐标 </td></tr>
+    <tr><td class="paramname">cp</td><td>码点 </td></tr>
+    <tr><td class="paramname">over</td><td>覆盖样式 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5f61211a4ae409b9cddff870282efac9" name="a5f61211a4ae409b9cddff870282efac9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f61211a4ae409b9cddff870282efac9">&#9670;&#160;</a></span>put() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::canvas_painter::put </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>glyph</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>over</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>写入一个字符 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>列坐标 </td></tr>
+    <tr><td class="paramname">y</td><td>行坐标 </td></tr>
+    <tr><td class="paramname">glyph</td><td>UTF-8 字符串，只写入第一个码点 </td></tr>
+    <tr><td class="paramname">over</td><td>覆盖样式 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a734ce7d28f6a840809ea69e402738cb0" name="a734ce7d28f6a840809ea69e402738cb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a734ce7d28f6a840809ea69e402738cb0">&#9670;&#160;</a></span>text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int neforce::tui::canvas_painter::text </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>content</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>over</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>绘制 UTF-8 文本 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>起始列 </td></tr>
+    <tr><td class="paramname">y</td><td>行坐标 </td></tr>
+    <tr><td class="paramname">content</td><td>文本 </td></tr>
+    <tr><td class="paramname">over</td><td>覆盖样式 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>实际推进的列数</dd></dl>
+<p>文本不会换行，超出画布右边界时截断。 </p>
+
+</div>
+</div>
+<a id="ac6bb38f608efd6d35880597e40e4df81" name="ac6bb38f608efd6d35880597e40e4df81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6bb38f608efd6d35880597e40e4df81">&#9670;&#160;</a></span>text_right()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int neforce::tui::canvas_painter::text_right </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>content</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>over</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>在给定宽度内右对齐绘制文本 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>区域起始列 </td></tr>
+    <tr><td class="paramname">y</td><td>行坐标 </td></tr>
+    <tr><td class="paramname">w</td><td>区域宽度 </td></tr>
+    <tr><td class="paramname">content</td><td>文本 </td></tr>
+    <tr><td class="paramname">over</td><td>覆盖样式 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>文本起始列，未绘制时返回 x </dd></dl>
+
+</div>
+</div>
+<a id="a02b43de16031d3ec36bfb3e45be5217d" name="a02b43de16031d3ec36bfb3e45be5217d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02b43de16031d3ec36bfb3e45be5217d">&#9670;&#160;</a></span>theme_ref()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1tui_1_1theme.html">theme</a> &amp; neforce::tui::canvas_painter::theme_ref </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前主题 </p>
+<dl class="section return"><dt>返回</dt><dd>主题引用</dd></dl>
+<p>画布不自动使用主题颜色，回调可据此解析角色色。 </p>
+
+<p class="definition">在文件 <a class="el" href="canvas_8hpp_source.html">canvas.hpp</a> 第 <a class="el" href="canvas_8hpp_source.html#l00064">64</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a4d53a831a2d308281075419697366aae" name="a4d53a831a2d308281075419697366aae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d53a831a2d308281075419697366aae">&#9670;&#160;</a></span>vline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::canvas_painter::vline </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>h</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>glyph</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>over</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>绘制垂直线 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>列坐标 </td></tr>
+    <tr><td class="paramname">y</td><td>起始行 </td></tr>
+    <tr><td class="paramname">h</td><td>长度 </td></tr>
+    <tr><td class="paramname">glyph</td><td>UTF-8 字符 </td></tr>
+    <tr><td class="paramname">over</td><td>覆盖样式 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad5614eca8a545ff2b10cbc11cda22acf" name="ad5614eca8a545ff2b10cbc11cda22acf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5614eca8a545ff2b10cbc11cda22acf">&#9670;&#160;</a></span>width()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int neforce::tui::canvas_painter::width </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取画布宽度 </p>
+<dl class="section return"><dt>返回</dt><dd>列数 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="canvas_8hpp_source.html">canvas.hpp</a> 第 <a class="el" href="canvas_8hpp_source.html#l00050">50</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="canvas_8hpp_source.html">canvas.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><a href="classneforce_1_1tui_1_1canvas__painter.html">canvas_painter</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

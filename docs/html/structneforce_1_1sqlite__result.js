@@ -1,8 +1,8 @@
 var structneforce_1_1sqlite__result =
 [
     [ "sqlite_result", "structneforce_1_1sqlite__result.html#a4e3c494cf806f51439f78a7bbc22e9bb", null ],
-    [ "sqlite_result", "structneforce_1_1sqlite__result.html#aa1701d0e6300b0917332bc93000ce97c", null ],
-    [ "sqlite_result", "structneforce_1_1sqlite__result.html#a9f0f5d99f32b80f622e89e52ee0a5d8c", null ],
+    [ "sqlite_result", "structneforce_1_1sqlite__result.html#a0b503a4232d43e1e9fd889515a5b3c26", null ],
+    [ "sqlite_result", "structneforce_1_1sqlite__result.html#a0fada678eacf8f9dd0bb644ccedfb4ad", null ],
     [ "~sqlite_result", "structneforce_1_1sqlite__result.html#a87a1fb8d553b17ad1e1c493c1c9c0ca7", null ],
     [ "column_count", "structneforce_1_1sqlite__result.html#a072437ecb92a697a4ccd5f30525b815b", null ],
     [ "column_metadata", "structneforce_1_1sqlite__result.html#a84d469fb36ef6a572dd7399aa5ea1ed5", null ],

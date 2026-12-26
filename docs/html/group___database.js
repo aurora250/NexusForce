@@ -52,10 +52,10 @@ var group___database =
       [ "rollback", "structneforce_1_1sql__connect__base.html#a5086b129f6620c26ec736934d49e88c6", null ]
     ] ],
     [ "neforce::db_type", "group___database.html#ga7451fab9155dbad9bd8877f7761573f1", [
-      [ "neforce::db_type::MYSQL", "group___database.html#gga7451fab9155dbad9bd8877f7761573f1a14498b83dd1667a0c78f4fdaf5afbf4b", null ],
-      [ "neforce::db_type::SQLITE3", "group___database.html#gga7451fab9155dbad9bd8877f7761573f1ab776ca42daf1c2920f5952c8b78c9fff", null ],
-      [ "neforce::db_type::REDIS", "group___database.html#gga7451fab9155dbad9bd8877f7761573f1a5fae8295948da8c244681d7128882023", null ],
-      [ "neforce::db_type::POSTGRESQL", "group___database.html#gga7451fab9155dbad9bd8877f7761573f1a3efccad6e4b6b2044be88d6b86505a5b", null ]
+      [ "neforce::db_type::mysql", "group___database.html#gga7451fab9155dbad9bd8877f7761573f1a81c3b080dad537de7e10e0987a4bf52e", null ],
+      [ "neforce::db_type::sqlite3", "group___database.html#gga7451fab9155dbad9bd8877f7761573f1adc2deb24fc9870948771494ee05bd813", null ],
+      [ "neforce::db_type::redis", "group___database.html#gga7451fab9155dbad9bd8877f7761573f1a86a1b907d54bf7010394bf316e183e67", null ],
+      [ "neforce::db_type::postgresql", "group___database.html#gga7451fab9155dbad9bd8877f7761573f1ae4728f444b24839e3f80adf3829bcba9", null ]
     ] ],
     [ "neforce::make_transaction", "group___database.html#ga64674a00729fc9f6eef40486cf2f1419", null ]
 ];

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::http::reverse_proxy_filter类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1http_1_1reverse__proxy__filter.html','','classneforce_1_1http_1_1reverse__proxy__filter-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1reverse__proxy__filter.html','','classneforce_1_1http_1_1reverse__proxy__filter-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,7 +110,7 @@ $(function(){initNavTree('classneforce_1_1http_1_1reverse__proxy__filter.html','
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::http::reverse_proxy_filter类 参考<span class="mlabels"><span class="mlabel final">final</span></span><div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::http::reverse_proxy_filter类 参考<span class="mlabels"><span class="mlabel final">final</span></span><div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p_filter.html">HTTP 过滤器</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -100,85 +121,194 @@ $(function(){initNavTree('classneforce_1_1http_1_1reverse__proxy__filter.html','
 <div class="dynheader">
 类 neforce::http::reverse_proxy_filter 继承关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1http_1_1reverse__proxy__filter__inherit__graph.svg" width="156" height="144"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1http_1_1reverse__proxy__filter__inherit__graph.svg" width="156" height="235"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:stats" id="r_stats"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1reverse__proxy__filter_1_1stats.html">stats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向代理连接池统计  <a href="structneforce_1_1http_1_1reverse__proxy__filter_1_1stats.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
-<tr class="memitem:a2f0176f01db531c0b12161ce6cfdff51" id="r_a2f0176f01db531c0b12161ce6cfdff51"><td class="memItemLeft"><a id="a2f0176f01db531c0b12161ce6cfdff51" name="a2f0176f01db531c0b12161ce6cfdff51"></a>
-using&#160;</td><td class="memItemRight"><b>header_rewrite_cb</b> = <a class="el" href="classneforce_1_1function.html">function</a>&lt;void(<a class="el" href="classneforce_1_1unordered__map.html">unordered_map</a>&lt;<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&gt;&amp;)&gt;</td></tr>
-<tr class="memdesc:a2f0176f01db531c0b12161ce6cfdff51"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求头重写回调 <br /></td></tr>
-<tr class="memitem:aaca4b6fb57bcf96e1622c7766312e648" id="r_aaca4b6fb57bcf96e1622c7766312e648"><td class="memItemLeft"><a id="aaca4b6fb57bcf96e1622c7766312e648" name="aaca4b6fb57bcf96e1622c7766312e648"></a>
-using&#160;</td><td class="memItemRight"><b>backend_selector_cb</b> = <a class="el" href="classneforce_1_1function.html">function</a>&lt;<a class="el" href="structneforce_1_1http_1_1proxy__backend.html">proxy_backend</a>(const <a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a>&amp;)&gt;</td></tr>
-<tr class="memdesc:aaca4b6fb57bcf96e1622c7766312e648"><td class="mdescLeft">&#160;</td><td class="mdescRight">后端选择回调 <br /></td></tr>
+<tr class="memitem:a87469fba0a2954b3008be07085feb15c" id="r_a87469fba0a2954b3008be07085feb15c"><td class="memItemLeft"><a id="a87469fba0a2954b3008be07085feb15c" name="a87469fba0a2954b3008be07085feb15c"></a>
+using&#160;</td><td class="memItemRight"><b>header_rewrite_callback</b></td></tr>
+<tr class="memdesc:a87469fba0a2954b3008be07085feb15c"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求头重写回调 <br /></td></tr>
+<tr class="memitem:a574074ea9c98c51b1c98a3a8a59966c5" id="r_a574074ea9c98c51b1c98a3a8a59966c5"><td class="memItemLeft"><a id="a574074ea9c98c51b1c98a3a8a59966c5" name="a574074ea9c98c51b1c98a3a8a59966c5"></a>
+using&#160;</td><td class="memItemRight"><b>backend_selector_callback</b></td></tr>
+<tr class="memdesc:a574074ea9c98c51b1c98a3a8a59966c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">后端选择回调 <br /></td></tr>
+<tr class="memitem:a6c3bf61a540216cf1071c9a7712b92da" id="r_a6c3bf61a540216cf1071c9a7712b92da"><td class="memItemLeft"><a id="a6c3bf61a540216cf1071c9a7712b92da" name="a6c3bf61a540216cf1071c9a7712b92da"></a>
+using&#160;</td><td class="memItemRight"><b>direct_backend_callback</b></td></tr>
+<tr class="memdesc:a6c3bf61a540216cf1071c9a7712b92da"><td class="mdescLeft">&#160;</td><td class="mdescRight">同进程后端处理回调，返回前必须填充 response <br /></td></tr>
+<tr class="memitem:aee2dfdc97f4e29d34074c2e7abe5d68a" id="r_aee2dfdc97f4e29d34074c2e7abe5d68a"><td class="memItemLeft"><a id="aee2dfdc97f4e29d34074c2e7abe5d68a" name="aee2dfdc97f4e29d34074c2e7abe5d68a"></a>
+using&#160;</td><td class="memItemRight"><b>cancel_check</b></td></tr>
+<tr class="memdesc:aee2dfdc97f4e29d34074c2e7abe5d68a"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消检查回调，返回 true 表示当前请求应放弃 <br /></td></tr>
+<tr class="inherit_header pub_types_classneforce_1_1http_1_1async__filter"><td colspan="2">Public 类型 继承自 <a class="el" href="classneforce_1_1http_1_1async__filter.html">neforce::http::async_filter</a></td></tr>
+<tr class="memitem:a4a31f7d015b5974f33f23f529bda9415 pub_types_classneforce_1_1http_1_1async__filter" id="r_a4a31f7d015b5974f33f23f529bda9415"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1async__filter.html#a4a31f7d015b5974f33f23f529bda9415">next_callback</a></td></tr>
+<tr class="memdesc:a4a31f7d015b5974f33f23f529bda9415 pub_types_classneforce_1_1http_1_1async__filter"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步继续回调  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a68abd380953227eb3bb1ee44131551c5" id="r_a68abd380953227eb3bb1ee44131551c5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a68abd380953227eb3bb1ee44131551c5">reverse_proxy_filter</a> (<a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;ctx)</td></tr>
-<tr class="memdesc:a68abd380953227eb3bb1ee44131551c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
-<tr class="memitem:a2b90090474c451c2cd822e536f667631" id="r_a2b90090474c451c2cd822e536f667631"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2b90090474c451c2cd822e536f667631">reverse_proxy_filter</a> (<a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;ctx, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> host, <a class="el" href="structneforce_1_1ports.html">ports</a> port, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> scheme=&quot;http&quot;)</td></tr>
-<tr class="memdesc:a2b90090474c451c2cd822e536f667631"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数（单后端）  <br /></td></tr>
+<tr class="memitem:a1922fa897758e068cc0eb6ad1ebd346a" id="r_a1922fa897758e068cc0eb6ad1ebd346a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1922fa897758e068cc0eb6ad1ebd346a">reverse_proxy_filter</a> (<a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ctx)</td></tr>
+<tr class="memdesc:a1922fa897758e068cc0eb6ad1ebd346a"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:a3de01eb8c9a3b0e783c6ccd5937d095a" id="r_a3de01eb8c9a3b0e783c6ccd5937d095a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3de01eb8c9a3b0e783c6ccd5937d095a">reverse_proxy_filter</a> (<a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ctx, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> host, <a class="el" href="structneforce_1_1ports.html">ports</a> port, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> scheme=&quot;http&quot;)</td></tr>
+<tr class="memdesc:a3de01eb8c9a3b0e783c6ccd5937d095a"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:a83ddc1b409ae6fb15e665d55489eafcd" id="r_a83ddc1b409ae6fb15e665d55489eafcd"><td class="memItemLeft"><a id="a83ddc1b409ae6fb15e665d55489eafcd" name="a83ddc1b409ae6fb15e665d55489eafcd"></a>
+&#160;</td><td class="memItemRight"><b>~reverse_proxy_filter</b> () noexcept override</td></tr>
+<tr class="memdesc:a83ddc1b409ae6fb15e665d55489eafcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构过滤器并关闭空闲异步后端连接 <br /></td></tr>
 <tr class="memitem:a5f35de2c9db7067d92bbe95418e4299e" id="r_a5f35de2c9db7067d92bbe95418e4299e"><td class="memItemLeft"><a id="a5f35de2c9db7067d92bbe95418e4299e" name="a5f35de2c9db7067d92bbe95418e4299e"></a>
 void&#160;</td><td class="memItemRight"><b>add_backend</b> (<a class="el" href="structneforce_1_1http_1_1proxy__backend.html">proxy_backend</a> backend)</td></tr>
 <tr class="memdesc:a5f35de2c9db7067d92bbe95418e4299e"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加后端服务器 <br /></td></tr>
 <tr class="memitem:a89c38e172304e6d8e5b89c06b9de0899" id="r_a89c38e172304e6d8e5b89c06b9de0899"><td class="memItemLeft"><a id="a89c38e172304e6d8e5b89c06b9de0899" name="a89c38e172304e6d8e5b89c06b9de0899"></a>
 void&#160;</td><td class="memItemRight"><b>set_path_prefix</b> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> prefix)</td></tr>
-<tr class="memdesc:a89c38e172304e6d8e5b89c06b9de0899"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置路径前缀匹配（仅代理匹配路径） <br /></td></tr>
-<tr class="memitem:aa25c1266f7c4b7f5e35b7038d40a1dbb" id="r_aa25c1266f7c4b7f5e35b7038d40a1dbb"><td class="memItemLeft"><a id="aa25c1266f7c4b7f5e35b7038d40a1dbb" name="aa25c1266f7c4b7f5e35b7038d40a1dbb"></a>
-void&#160;</td><td class="memItemRight"><b>set_backend_selector</b> (<a class="el" href="#aaca4b6fb57bcf96e1622c7766312e648">backend_selector_cb</a> selector)</td></tr>
-<tr class="memdesc:aa25c1266f7c4b7f5e35b7038d40a1dbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置自定义后端选择器 <br /></td></tr>
-<tr class="memitem:a177bf671a9b6c0fb27254d2960912685" id="r_a177bf671a9b6c0fb27254d2960912685"><td class="memItemLeft"><a id="a177bf671a9b6c0fb27254d2960912685" name="a177bf671a9b6c0fb27254d2960912685"></a>
-void&#160;</td><td class="memItemRight"><b>set_header_rewrite</b> (<a class="el" href="#a2f0176f01db531c0b12161ce6cfdff51">header_rewrite_cb</a> cb)</td></tr>
-<tr class="memdesc:a177bf671a9b6c0fb27254d2960912685"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置请求头重写回调 <br /></td></tr>
+<tr class="memdesc:a89c38e172304e6d8e5b89c06b9de0899"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置路径前缀匹配 <br /></td></tr>
+<tr class="memitem:a099e8ad85611aced21ce07e11c587712" id="r_a099e8ad85611aced21ce07e11c587712"><td class="memItemLeft"><a id="a099e8ad85611aced21ce07e11c587712" name="a099e8ad85611aced21ce07e11c587712"></a>
+void&#160;</td><td class="memItemRight"><b>set_backend_selector</b> (<a class="el" href="#a574074ea9c98c51b1c98a3a8a59966c5">backend_selector_callback</a> selector)</td></tr>
+<tr class="memdesc:a099e8ad85611aced21ce07e11c587712"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置自定义后端选择器 <br /></td></tr>
+<tr class="memitem:a035c1cb4b49a40873434caa87617ab81" id="r_a035c1cb4b49a40873434caa87617ab81"><td class="memItemLeft"><a id="a035c1cb4b49a40873434caa87617ab81" name="a035c1cb4b49a40873434caa87617ab81"></a>
+void&#160;</td><td class="memItemRight"><b>set_header_rewrite</b> (<a class="el" href="#a87469fba0a2954b3008be07085feb15c">header_rewrite_callback</a> rewriter)</td></tr>
+<tr class="memdesc:a035c1cb4b49a40873434caa87617ab81"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置请求头重写回调 <br /></td></tr>
 <tr class="memitem:a90e81bfbf32e2708b9ce540d5cb0aad7" id="r_a90e81bfbf32e2708b9ce540d5cb0aad7"><td class="memItemLeft"><a id="a90e81bfbf32e2708b9ce540d5cb0aad7" name="a90e81bfbf32e2708b9ce540d5cb0aad7"></a>
 void&#160;</td><td class="memItemRight"><b>add_skip_response_header</b> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> header)</td></tr>
 <tr class="memdesc:a90e81bfbf32e2708b9ce540d5cb0aad7"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加不透传的响应头 <br /></td></tr>
+<tr class="memitem:abd229094867d97a3c1a12ef4d0e32c3f" id="r_abd229094867d97a3c1a12ef4d0e32c3f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abd229094867d97a3c1a12ef4d0e32c3f">set_response_transform</a> (<a class="el" href="structneforce_1_1http_1_1proxy__response__transform.html">proxy_response_transform</a> transform)</td></tr>
+<tr class="memdesc:abd229094867d97a3c1a12ef4d0e32c3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置响应转换配置  <br /></td></tr>
+<tr class="memitem:aa46c3fb574e896009dd6c5e261812687" id="r_aa46c3fb574e896009dd6c5e261812687"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa46c3fb574e896009dd6c5e261812687">set_cancel_check</a> (<a class="el" href="#aee2dfdc97f4e29d34074c2e7abe5d68a">cancel_check</a> check)</td></tr>
+<tr class="memdesc:aa46c3fb574e896009dd6c5e261812687"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置过滤器级取消检查回调  <br /></td></tr>
+<tr class="memitem:a2c7c9f4637b3acd6121c73bcececc542" id="r_a2c7c9f4637b3acd6121c73bcececc542"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2c7c9f4637b3acd6121c73bcececc542">set_load_balancer</a> (<a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="classneforce_1_1http_1_1load__balancer.html">load_balancer</a> &gt; balancer)</td></tr>
+<tr class="memdesc:a2c7c9f4637b3acd6121c73bcececc542"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置负载均衡健康状态来源  <br /></td></tr>
+<tr class="memitem:a26125f13f0955bbfce2604fccf75debb" id="r_a26125f13f0955bbfce2604fccf75debb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a26125f13f0955bbfce2604fccf75debb">apply_connect_policy</a> (<a class="el" href="classneforce_1_1http_1_1http__server.html">http_server</a> &amp;server) const</td></tr>
+<tr class="memdesc:a26125f13f0955bbfce2604fccf75debb"><td class="mdescLeft">&#160;</td><td class="mdescRight">把本过滤器的 CONNECT 策略应用到 HTTP 服务器  <br /></td></tr>
+<tr class="memitem:ace160f3778f5baaea7b22abc6b95a030" id="r_ace160f3778f5baaea7b22abc6b95a030"><td class="memItemLeft"><a class="el" href="structneforce_1_1http_1_1proxy__response__transform.html">proxy_response_transform</a>&#160;</td><td class="memItemRight"><a class="el" href="#ace160f3778f5baaea7b22abc6b95a030">response_transform_config</a> () const</td></tr>
+<tr class="memdesc:ace160f3778f5baaea7b22abc6b95a030"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取响应转换配置  <br /></td></tr>
+<tr class="memitem:a47829a7ee3e9cf29698d2587d13939ed" id="r_a47829a7ee3e9cf29698d2587d13939ed"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a47829a7ee3e9cf29698d2587d13939ed">is_connect_target_allowed</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> target) const</td></tr>
+<tr class="memdesc:a47829a7ee3e9cf29698d2587d13939ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 CONNECT 目标是否被允许  <br /></td></tr>
+<tr class="memitem:a92bab7ac39425c43d76c67778916c4ec" id="r_a92bab7ac39425c43d76c67778916c4ec"><td class="memItemLeft"><a id="a92bab7ac39425c43d76c67778916c4ec" name="a92bab7ac39425c43d76c67778916c4ec"></a>
+void&#160;</td><td class="memItemRight"><b>close_idle_connections</b> ()</td></tr>
+<tr class="memdesc:a92bab7ac39425c43d76c67778916c4ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭并清空所有后端空闲连接 <br /></td></tr>
+<tr class="memitem:aa289999e56dcbe1b8f463586a178d588" id="r_aa289999e56dcbe1b8f463586a178d588"><td class="memItemLeft"><a class="el" href="structneforce_1_1http_1_1reverse__proxy__filter_1_1stats.html">stats</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa289999e56dcbe1b8f463586a178d588">stats_collect</a> () const</td></tr>
+<tr class="memdesc:aa289999e56dcbe1b8f463586a178d588"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取连接池统计  <br /></td></tr>
 <tr class="memitem:a22ccb6edcd2dbf3a3046df128e9ce811" id="r_a22ccb6edcd2dbf3a3046df128e9ce811"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a22ccb6edcd2dbf3a3046df128e9ce811">pre_filter</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response) override</td></tr>
 <tr class="memdesc:a22ccb6edcd2dbf3a3046df128e9ce811"><td class="mdescLeft">&#160;</td><td class="mdescRight">预处理方法  <br /></td></tr>
+<tr class="memitem:a754cc5f72694421c31204ed64baa625d" id="r_a754cc5f72694421c31204ed64baa625d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a754cc5f72694421c31204ed64baa625d">pre_filter_async</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response, <a class="el" href="group___h_t_t_p.html#ga45ebb6f6bb00bc04fe1e9d9e1ce370ba">http_context</a> &amp;ctx, <a class="el" href="classneforce_1_1http_1_1async__filter.html#a4a31f7d015b5974f33f23f529bda9415">next_callback</a> next) override</td></tr>
+<tr class="memdesc:a754cc5f72694421c31204ed64baa625d"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步预处理  <br /></td></tr>
 <tr class="memitem:a502e18c3efb6d195151e173bead14999" id="r_a502e18c3efb6d195151e173bead14999"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a502e18c3efb6d195151e173bead14999">do_filter</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response) override</td></tr>
 <tr class="memdesc:a502e18c3efb6d195151e173bead14999"><td class="mdescLeft">&#160;</td><td class="mdescRight">核心过滤方法  <br /></td></tr>
 <tr class="memitem:a2616fd75d1b24dc4115e39ed4b5e5c5c" id="r_a2616fd75d1b24dc4115e39ed4b5e5c5c"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2616fd75d1b24dc4115e39ed4b5e5c5c">name</a> () const override</td></tr>
 <tr class="memdesc:a2616fd75d1b24dc4115e39ed4b5e5c5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取过滤器名称  <br /></td></tr>
-<tr class="inherit_header pub_methods_classneforce_1_1http_1_1http__filter"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classneforce_1_1http_1_1http__filter')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="classneforce_1_1http_1_1http__filter.html">neforce::http::http_filter</a></td></tr>
-<tr class="memitem:a14ac82a85eee7e20c9d912f97b50535f inherit pub_methods_classneforce_1_1http_1_1http__filter" id="r_a14ac82a85eee7e20c9d912f97b50535f"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__filter.html#a14ac82a85eee7e20c9d912f97b50535f">post_filter</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response)</td></tr>
-<tr class="memdesc:a14ac82a85eee7e20c9d912f97b50535f inherit pub_methods_classneforce_1_1http_1_1http__filter"><td class="mdescLeft">&#160;</td><td class="mdescRight">后处理方法  <br /></td></tr>
+<tr class="inherit_header pub_methods_classneforce_1_1http_1_1async__filter"><td colspan="2">Public 成员函数 继承自 <a class="el" href="classneforce_1_1http_1_1async__filter.html">neforce::http::async_filter</a></td></tr>
+<tr class="memitem:a70b9cd8f4d576f9345208e4b1bc9ced2 pub_methods_classneforce_1_1http_1_1async__filter" id="r_a70b9cd8f4d576f9345208e4b1bc9ced2"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1async__filter.html#a70b9cd8f4d576f9345208e4b1bc9ced2">post_filter_async</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response, <a class="el" href="group___h_t_t_p.html#ga45ebb6f6bb00bc04fe1e9d9e1ce370ba">http_context</a> &amp;ctx, <a class="el" href="classneforce_1_1http_1_1async__filter.html#a4a31f7d015b5974f33f23f529bda9415">next_callback</a> next)</td></tr>
+<tr class="memdesc:a70b9cd8f4d576f9345208e4b1bc9ced2 pub_methods_classneforce_1_1http_1_1async__filter"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步后过滤  <br /></td></tr>
+<tr class="inherit_header pub_methods_classneforce_1_1http_1_1http__filter"><td colspan="2">Public 成员函数 继承自 <a class="el" href="classneforce_1_1http_1_1http__filter.html">neforce::http::http_filter</a></td></tr>
+<tr class="memitem:a14ac82a85eee7e20c9d912f97b50535f pub_methods_classneforce_1_1http_1_1http__filter" id="r_a14ac82a85eee7e20c9d912f97b50535f"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__filter.html#a14ac82a85eee7e20c9d912f97b50535f">post_filter</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response)</td></tr>
+<tr class="memdesc:a14ac82a85eee7e20c9d912f97b50535f pub_methods_classneforce_1_1http_1_1http__filter"><td class="mdescLeft">&#160;</td><td class="mdescRight">后处理方法  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a922e527c88314e860a87089865acc3ae" id="r_a922e527c88314e860a87089865acc3ae"><td class="memItemLeft"><a id="a922e527c88314e860a87089865acc3ae" name="a922e527c88314e860a87089865acc3ae"></a>
+static const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;&#160;</td><td class="memItemRight"><b>cancel_token_context_key</b> ()</td></tr>
+<tr class="memdesc:a922e527c88314e860a87089865acc3ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求上下文中保存取消令牌的键 <br /></td></tr>
+<tr class="memitem:a75ad2da3a34600f2a7a0eb97a81e81c2" id="r_a75ad2da3a34600f2a7a0eb97a81e81c2"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a75ad2da3a34600f2a7a0eb97a81e81c2">attach_cancel_token</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="structneforce_1_1http_1_1proxy__cancel__token.html">proxy_cancel_token</a> &gt; token)</td></tr>
+<tr class="memdesc:a75ad2da3a34600f2a7a0eb97a81e81c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">把取消令牌绑定到请求上下文  <br /></td></tr>
+<tr class="memitem:a8b12dbb3bf1fd5cf0f9b92092df96c3a" id="r_a8b12dbb3bf1fd5cf0f9b92092df96c3a"><td class="memItemLeft">static <a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="structneforce_1_1http_1_1proxy__cancel__token.html">proxy_cancel_token</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8b12dbb3bf1fd5cf0f9b92092df96c3a">request_cancel_token</a> (const <a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request)</td></tr>
+<tr class="memdesc:a8b12dbb3bf1fd5cf0f9b92092df96c3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">从请求上下文取出取消令牌  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
 <tr class="memitem:aac110bc16afbd375825669d11fc96000" id="r_aac110bc16afbd375825669d11fc96000"><td class="memItemLeft"><a id="aac110bc16afbd375825669d11fc96000" name="aac110bc16afbd375825669d11fc96000"></a>
-<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>connect_timeout</b> {5000}</td></tr>
-<tr class="memdesc:aac110bc16afbd375825669d11fc96000"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接超时（毫秒） <br /></td></tr>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>connect_timeout</b></td></tr>
+<tr class="memdesc:aac110bc16afbd375825669d11fc96000"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接超时 <br /></td></tr>
 <tr class="memitem:acc9e13be3dc5764d2b6df6df9248e772" id="r_acc9e13be3dc5764d2b6df6df9248e772"><td class="memItemLeft"><a id="acc9e13be3dc5764d2b6df6df9248e772" name="acc9e13be3dc5764d2b6df6df9248e772"></a>
-<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>send_timeout</b> {5000}</td></tr>
-<tr class="memdesc:acc9e13be3dc5764d2b6df6df9248e772"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送超时（毫秒） <br /></td></tr>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>send_timeout</b></td></tr>
+<tr class="memdesc:acc9e13be3dc5764d2b6df6df9248e772"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送超时 <br /></td></tr>
 <tr class="memitem:af7c1bab86e287041824d7899c5152e58" id="r_af7c1bab86e287041824d7899c5152e58"><td class="memItemLeft"><a id="af7c1bab86e287041824d7899c5152e58" name="af7c1bab86e287041824d7899c5152e58"></a>
-<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>receive_timeout</b> {30000}</td></tr>
-<tr class="memdesc:af7c1bab86e287041824d7899c5152e58"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收超时（毫秒） <br /></td></tr>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>receive_timeout</b></td></tr>
+<tr class="memdesc:af7c1bab86e287041824d7899c5152e58"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收超时 <br /></td></tr>
+<tr class="memitem:ae9e31be7211343741d0433e3fcaf8140" id="r_ae9e31be7211343741d0433e3fcaf8140"><td class="memItemLeft"><a id="ae9e31be7211343741d0433e3fcaf8140" name="ae9e31be7211343741d0433e3fcaf8140"></a>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>pool_wait_timeout</b></td></tr>
+<tr class="memdesc:ae9e31be7211343741d0433e3fcaf8140"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接池排队等待超时，0 表示不限制 <br /></td></tr>
+<tr class="memitem:a3b185821d2bad7b216256d711a353084" id="r_a3b185821d2bad7b216256d711a353084"><td class="memItemLeft"><a id="a3b185821d2bad7b216256d711a353084" name="a3b185821d2bad7b216256d711a353084"></a>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>idle_timeout</b></td></tr>
+<tr class="memdesc:a3b185821d2bad7b216256d711a353084"><td class="mdescLeft">&#160;</td><td class="mdescRight">空闲连接淘汰时间，0 表示不淘汰 <br /></td></tr>
 <tr class="memitem:a6389f513dbae0dde615645735c0f4f01" id="r_a6389f513dbae0dde615645735c0f4f01"><td class="memItemLeft"><a id="a6389f513dbae0dde615645735c0f4f01" name="a6389f513dbae0dde615645735c0f4f01"></a>
-bool&#160;</td><td class="memItemRight"><b>follow_redirects</b> {false}</td></tr>
+bool&#160;</td><td class="memItemRight"><b>follow_redirects</b></td></tr>
 <tr class="memdesc:a6389f513dbae0dde615645735c0f4f01"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否跟随重定向 <br /></td></tr>
 <tr class="memitem:a492a5b38bfb2c4327b311da0a58e6c6e" id="r_a492a5b38bfb2c4327b311da0a58e6c6e"><td class="memItemLeft"><a id="a492a5b38bfb2c4327b311da0a58e6c6e" name="a492a5b38bfb2c4327b311da0a58e6c6e"></a>
-bool&#160;</td><td class="memItemRight"><b>passthrough_host_header</b> {false}</td></tr>
-<tr class="memdesc:a492a5b38bfb2c4327b311da0a58e6c6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否保持原始 Host 头（不过滤） <br /></td></tr>
+bool&#160;</td><td class="memItemRight"><b>passthrough_host_header</b></td></tr>
+<tr class="memdesc:a492a5b38bfb2c4327b311da0a58e6c6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否保持原始 Host 头 <br /></td></tr>
+<tr class="memitem:ab5e7b94d385dee5f0c469cd5d548448c" id="r_ab5e7b94d385dee5f0c469cd5d548448c"><td class="memItemLeft"><a id="ab5e7b94d385dee5f0c469cd5d548448c" name="ab5e7b94d385dee5f0c469cd5d548448c"></a>
+size_t&#160;</td><td class="memItemRight"><b>max_idle_connections</b></td></tr>
+<tr class="memdesc:ab5e7b94d385dee5f0c469cd5d548448c"><td class="mdescLeft">&#160;</td><td class="mdescRight">每个后端保留的最大空闲连接数 <br /></td></tr>
+<tr class="memitem:a10734f4995aafaab23fbbe5b00ae1274" id="r_a10734f4995aafaab23fbbe5b00ae1274"><td class="memItemLeft"><a id="a10734f4995aafaab23fbbe5b00ae1274" name="a10734f4995aafaab23fbbe5b00ae1274"></a>
+size_t&#160;</td><td class="memItemRight"><b>max_connections_per_backend</b></td></tr>
+<tr class="memdesc:a10734f4995aafaab23fbbe5b00ae1274"><td class="mdescLeft">&#160;</td><td class="mdescRight">每个后端最大并发连接数，0 表示不限制 <br /></td></tr>
+<tr class="memitem:a152cc604726e2a9e19ac199bef9b7bb8" id="r_a152cc604726e2a9e19ac199bef9b7bb8"><td class="memItemLeft"><a id="a152cc604726e2a9e19ac199bef9b7bb8" name="a152cc604726e2a9e19ac199bef9b7bb8"></a>
+size_t&#160;</td><td class="memItemRight"><b>max_queue_per_backend</b></td></tr>
+<tr class="memdesc:a152cc604726e2a9e19ac199bef9b7bb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">每个后端超过并发上限时的最大排队数，0 表示不限制 <br /></td></tr>
+<tr class="memitem:a590d3b5df16ef546fec62647015586b8" id="r_a590d3b5df16ef546fec62647015586b8"><td class="memItemLeft"><a id="a590d3b5df16ef546fec62647015586b8" name="a590d3b5df16ef546fec62647015586b8"></a>
+size_t&#160;</td><td class="memItemRight"><b>failure_threshold</b></td></tr>
+<tr class="memdesc:a590d3b5df16ef546fec62647015586b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">熔断连续失败阈值，0 表示禁用熔断 <br /></td></tr>
+<tr class="memitem:af2eec38bb7cc6111f4a39b2c8d6f7945" id="r_af2eec38bb7cc6111f4a39b2c8d6f7945"><td class="memItemLeft"><a id="af2eec38bb7cc6111f4a39b2c8d6f7945" name="af2eec38bb7cc6111f4a39b2c8d6f7945"></a>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>recovery_timeout</b></td></tr>
+<tr class="memdesc:af2eec38bb7cc6111f4a39b2c8d6f7945"><td class="mdescLeft">&#160;</td><td class="mdescRight">熔断打开到半开的冷却时长 <br /></td></tr>
+<tr class="memitem:a0ddf62ab9a0a5468edf5a36de28d4bcf" id="r_a0ddf62ab9a0a5468edf5a36de28d4bcf"><td class="memItemLeft"><a id="a0ddf62ab9a0a5468edf5a36de28d4bcf" name="a0ddf62ab9a0a5468edf5a36de28d4bcf"></a>
+size_t&#160;</td><td class="memItemRight"><b>half_open_max_requests</b></td></tr>
+<tr class="memdesc:a0ddf62ab9a0a5468edf5a36de28d4bcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">半开状态允许的探测请求数 <br /></td></tr>
+<tr class="memitem:adc13fd0645e932c7045644c9e30d737a" id="r_adc13fd0645e932c7045644c9e30d737a"><td class="memItemLeft"><a id="adc13fd0645e932c7045644c9e30d737a" name="adc13fd0645e932c7045644c9e30d737a"></a>
+size_t&#160;</td><td class="memItemRight"><b>max_h2c_upgrades</b></td></tr>
+<tr class="memdesc:adc13fd0645e932c7045644c9e30d737a"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大 h2c 升级连接数 <br /></td></tr>
+<tr class="memitem:a407bedac34b499bef685c9dad86689d2" id="r_a407bedac34b499bef685c9dad86689d2"><td class="memItemLeft"><a id="a407bedac34b499bef685c9dad86689d2" name="a407bedac34b499bef685c9dad86689d2"></a>
+bool&#160;</td><td class="memItemRight"><b>verify_backend_ssl</b></td></tr>
+<tr class="memdesc:a407bedac34b499bef685c9dad86689d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否校验 HTTPS 后端证书 <br /></td></tr>
+<tr class="memitem:a3c1c7ec1fa62098d8b9ce9650246fa50" id="r_a3c1c7ec1fa62098d8b9ce9650246fa50"><td class="memItemLeft"><a id="a3c1c7ec1fa62098d8b9ce9650246fa50" name="a3c1c7ec1fa62098d8b9ce9650246fa50"></a>
+bool&#160;</td><td class="memItemRight"><b>raw_response_passthrough</b></td></tr>
+<tr class="memdesc:a3c1c7ec1fa62098d8b9ce9650246fa50"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否直接透传后端原始响应 <br /></td></tr>
+<tr class="memitem:a25412ab52d513b41e460a0e9a778b9bd" id="r_a25412ab52d513b41e460a0e9a778b9bd"><td class="memItemLeft"><a id="a25412ab52d513b41e460a0e9a778b9bd" name="a25412ab52d513b41e460a0e9a778b9bd"></a>
+bool&#160;</td><td class="memItemRight"><b>enable_thread_local_clients</b></td></tr>
+<tr class="memdesc:a25412ab52d513b41e460a0e9a778b9bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">前端 worker 线程本地复用后端连接 <br /></td></tr>
+<tr class="memitem:ae1fca984f7db482fa13ac201aa3b9106" id="r_ae1fca984f7db482fa13ac201aa3b9106"><td class="memItemLeft"><a id="ae1fca984f7db482fa13ac201aa3b9106" name="ae1fca984f7db482fa13ac201aa3b9106"></a>
+bool&#160;</td><td class="memItemRight"><b>enable_async_backend</b></td></tr>
+<tr class="memdesc:ae1fca984f7db482fa13ac201aa3b9106"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否为 <a class="el" href="classneforce_1_1http_1_1async__filter.html" title="异步过滤器基类">async_filter</a> 提供事件驱动后端 <br /></td></tr>
+<tr class="memitem:ac2feb1c578e4127f6717929a69b53d41" id="r_ac2feb1c578e4127f6717929a69b53d41"><td class="memItemLeft"><a id="ac2feb1c578e4127f6717929a69b53d41" name="ac2feb1c578e4127f6717929a69b53d41"></a>
+size_t&#160;</td><td class="memItemRight"><b>async_max_idle_connections</b></td></tr>
+<tr class="memdesc:ac2feb1c578e4127f6717929a69b53d41"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步后端连接池空闲连接上限 <br /></td></tr>
+<tr class="memitem:ad1c0fc35b9a5b0dc261bd6d5dda026cb" id="r_ad1c0fc35b9a5b0dc261bd6d5dda026cb"><td class="memItemLeft"><a id="ad1c0fc35b9a5b0dc261bd6d5dda026cb" name="ad1c0fc35b9a5b0dc261bd6d5dda026cb"></a>
+bool&#160;</td><td class="memItemRight"><b>trust_forwarded_headers</b></td></tr>
+<tr class="memdesc:ad1c0fc35b9a5b0dc261bd6d5dda026cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否信任入站 X-Forwarded-For <br /></td></tr>
+<tr class="memitem:ad482585dfc39514ee01043ab903afbeb" id="r_ad482585dfc39514ee01043ab903afbeb"><td class="memItemLeft"><a id="ad482585dfc39514ee01043ab903afbeb" name="ad482585dfc39514ee01043ab903afbeb"></a>
+<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>via_pseudonym</b></td></tr>
+<tr class="memdesc:ad482585dfc39514ee01043ab903afbeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Via 头中使用的 pseudonym <br /></td></tr>
+<tr class="memitem:ae9c636aa2a803495656de2f66aebc638" id="r_ae9c636aa2a803495656de2f66aebc638"><td class="memItemLeft"><a id="ae9c636aa2a803495656de2f66aebc638" name="ae9c636aa2a803495656de2f66aebc638"></a>
+bool&#160;</td><td class="memItemRight"><b>enable_connect_tunnel</b></td></tr>
+<tr class="memdesc:ae9c636aa2a803495656de2f66aebc638"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否允许 CONNECT 隧道 <br /></td></tr>
+<tr class="memitem:af8c08b90b05429145d5681c17a338eb9" id="r_af8c08b90b05429145d5681c17a338eb9"><td class="memItemLeft"><a id="af8c08b90b05429145d5681c17a338eb9" name="af8c08b90b05429145d5681c17a338eb9"></a>
+<a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><b>connect_targets</b></td></tr>
+<tr class="memdesc:af8c08b90b05429145d5681c17a338eb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">CONNECT 目标白名单 <br /></td></tr>
+<tr class="memitem:a50692955501e430ee30644aba526027b" id="r_a50692955501e430ee30644aba526027b"><td class="memItemLeft"><a id="a50692955501e430ee30644aba526027b" name="a50692955501e430ee30644aba526027b"></a>
+<a class="el" href="#a6c3bf61a540216cf1071c9a7712b92da">direct_backend_callback</a>&#160;</td><td class="memItemRight"><b>direct_backend</b></td></tr>
+<tr class="memdesc:a50692955501e430ee30644aba526027b"><td class="mdescLeft">&#160;</td><td class="mdescRight">同进程直接后端，为空时走远程代理 <br /></td></tr>
+<tr class="memitem:a2a2bd2db59fe42527c737170488277d2" id="r_a2a2bd2db59fe42527c737170488277d2"><td class="memItemLeft"><a id="a2a2bd2db59fe42527c737170488277d2" name="a2a2bd2db59fe42527c737170488277d2"></a>
+<a class="el" href="classneforce_1_1byte__size.html">byte_size</a>&#160;</td><td class="memItemRight"><b>async_max_response_size</b></td></tr>
+<tr class="memdesc:a2a2bd2db59fe42527c737170488277d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步后端响应最大字节数 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>HTTP反向代理过滤器 </p>
 <p>将匹配的请求转发到后端服务器，并将响应返回给客户端。 支持请求头重写、响应头过滤、超时控制。</p>
-<p>使用示例： </p><div class="fragment"><div class="line"><a class="code hl_function" href="#a68abd380953227eb3bb1ee44131551c5">reverse_proxy_filter</a> proxy;</div>
-<div class="line">proxy.<a class="code hl_function" href="#a5f35de2c9db7067d92bbe95418e4299e">add_backend</a>({<span class="stringliteral">&quot;api-backend&quot;</span>, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a>(8080)});</div>
+<p>使用示例： </p><div class="fragment"><div class="line"><a class="code hl_function" href="#a1922fa897758e068cc0eb6ad1ebd346a">reverse_proxy_filter</a> proxy;</div>
+<div class="line">proxy.<a class="code hl_function" href="#a5f35de2c9db7067d92bbe95418e4299e">add_backend</a>({<span class="stringliteral">&quot;api-backend&quot;</span>, <a class="code hl_function" href="structneforce_1_1ports.html#a789c965359ed369ce0e688981473899f">ports</a>(8080)});</div>
 <div class="line">proxy.<a class="code hl_function" href="#a89c38e172304e6d8e5b89c06b9de0899">set_path_prefix</a>(<span class="stringliteral">&quot;/api&quot;</span>);  <span class="comment">// 仅代理 /api/ * 路径</span></div>
 <div class="line">router.use(<a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;reverse_proxy_filter&gt;</a>(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(proxy)));</div>
-<div class="ttc" id="aclassneforce_1_1http_1_1reverse__proxy__filter_html_a5f35de2c9db7067d92bbe95418e4299e"><div class="ttname"><a href="#a5f35de2c9db7067d92bbe95418e4299e">neforce::http::reverse_proxy_filter::add_backend</a></div><div class="ttdeci">void add_backend(proxy_backend backend)</div><div class="ttdoc">添加后端服务器</div><div class="ttdef"><b>定义</b> <a href="reverse__proxy_8hpp_source.html#l00089">reverse_proxy.hpp:89</a></div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1reverse__proxy__filter_html_a68abd380953227eb3bb1ee44131551c5"><div class="ttname"><a href="#a68abd380953227eb3bb1ee44131551c5">neforce::http::reverse_proxy_filter::reverse_proxy_filter</a></div><div class="ttdeci">reverse_proxy_filter(io_context &amp;ctx)</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="reverse__proxy_8hpp_source.html#l00074">reverse_proxy.hpp:74</a></div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1reverse__proxy__filter_html_a89c38e172304e6d8e5b89c06b9de0899"><div class="ttname"><a href="#a89c38e172304e6d8e5b89c06b9de0899">neforce::http::reverse_proxy_filter::set_path_prefix</a></div><div class="ttdeci">void set_path_prefix(string prefix)</div><div class="ttdoc">设置路径前缀匹配（仅代理匹配路径）</div><div class="ttdef"><b>定义</b> <a href="reverse__proxy_8hpp_source.html#l00097">reverse_proxy.hpp:97</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
-<div class="ttc" id="agroup___unique_pointer_html_ga86ab9db93326b3badc11a15d1c0e3007"><div class="ttname"><a href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">neforce::make_unique</a></div><div class="ttdeci">constexpr unique_ptr&lt; T &gt; make_unique(Args &amp;&amp;... args)</div><div class="ttdoc">创建unique_ptr</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00973">unique_ptr.hpp:973</a></div></div>
-<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00124">ports.hpp:124</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1reverse__proxy__filter_html_a1922fa897758e068cc0eb6ad1ebd346a"><div class="ttname"><a href="#a1922fa897758e068cc0eb6ad1ebd346a">neforce::http::reverse_proxy_filter::reverse_proxy_filter</a></div><div class="ttdeci">reverse_proxy_filter(reactor &amp;ctx)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1reverse__proxy__filter_html_a5f35de2c9db7067d92bbe95418e4299e"><div class="ttname"><a href="#a5f35de2c9db7067d92bbe95418e4299e">neforce::http::reverse_proxy_filter::add_backend</a></div><div class="ttdeci">void add_backend(proxy_backend backend)</div><div class="ttdoc">添加后端服务器</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1reverse__proxy__filter_html_a89c38e172304e6d8e5b89c06b9de0899"><div class="ttname"><a href="#a89c38e172304e6d8e5b89c06b9de0899">neforce::http::reverse_proxy_filter::set_path_prefix</a></div><div class="ttdeci">void set_path_prefix(string prefix)</div><div class="ttdoc">设置路径前缀匹配</div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="agroup___unique_pointer_html_ga86ab9db93326b3badc11a15d1c0e3007"><div class="ttname"><a href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">neforce::make_unique</a></div><div class="ttdeci">constexpr unique_ptr&lt; T &gt; make_unique(Args &amp;&amp;... args)</div><div class="ttdoc">创建unique_ptr</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00976">unique_ptr.hpp:976</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html_a789c965359ed369ce0e688981473899f"><div class="ttname"><a href="structneforce_1_1ports.html#a789c965359ed369ce0e688981473899f">neforce::ports::ports</a></div><div class="ttdeci">constexpr ports() noexcept=default</div><div class="ttdoc">默认构造函数</div></div>
 </div><!-- fragment --> 
-<p class="definition">在文件 <a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a> 第 <a class="el" href="reverse__proxy_8hpp_source.html#l00052">52</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a> 第 <a class="el" href="reverse__proxy_8hpp_source.html#l00251">251</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
-<a id="a68abd380953227eb3bb1ee44131551c5" name="a68abd380953227eb3bb1ee44131551c5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a68abd380953227eb3bb1ee44131551c5">&#9670;&#160;</a></span>reverse_proxy_filter() <span class="overload">[1/2]</span></h2>
+<a id="a1922fa897758e068cc0eb6ad1ebd346a" name="a1922fa897758e068cc0eb6ad1ebd346a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1922fa897758e068cc0eb6ad1ebd346a">&#9670;&#160;</a></span>reverse_proxy_filter() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -189,13 +319,13 @@ bool&#160;</td><td class="memItemRight"><b>passthrough_host_header</b> {false}</
         <tr>
           <td class="memname">neforce::http::reverse_proxy_filter::reverse_proxy_filter </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -208,23 +338,18 @@ bool&#160;</td><td class="memItemRight"><b>passthrough_host_header</b> {false}</
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a> 第 <a class="el" href="reverse__proxy_8hpp_source.html#l00074">74</a> 行定义.</p>
-
 </div>
 </div>
-<a id="a2b90090474c451c2cd822e536f667631" name="a2b90090474c451c2cd822e536f667631"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2b90090474c451c2cd822e536f667631">&#9670;&#160;</a></span>reverse_proxy_filter() <span class="overload">[2/2]</span></h2>
+<a id="a3de01eb8c9a3b0e783c6ccd5937d095a" name="a3de01eb8c9a3b0e783c6ccd5937d095a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3de01eb8c9a3b0e783c6ccd5937d095a">&#9670;&#160;</a></span>reverse_proxy_filter() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">neforce::http::reverse_proxy_filter::reverse_proxy_filter </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>, </td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -242,28 +367,93 @@ bool&#160;</td><td class="memItemRight"><b>passthrough_host_header</b> {false}</
           <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>scheme</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;http&quot;</span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>构造函数（单后端） </p>
+<p>构造函数 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">ctx</td><td>异步 I/O 执行上下文 </td></tr>
+    <tr><td class="paramname">host</td><td>主机名或IP地址 </td></tr>
+    <tr><td class="paramname">port</td><td>端口 </td></tr>
+    <tr><td class="paramname">scheme</td><td>协议 </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a> 第 <a class="el" href="reverse__proxy_8hpp_source.html#l00081">81</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="reverse__proxy_8hpp_source.html#l00089">add_backend()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
-
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a26125f13f0955bbfce2604fccf75debb" name="a26125f13f0955bbfce2604fccf75debb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26125f13f0955bbfce2604fccf75debb">&#9670;&#160;</a></span>apply_connect_policy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::reverse_proxy_filter::apply_connect_policy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1http_1_1http__server.html">http_server</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>server</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>把本过滤器的 CONNECT 策略应用到 HTTP 服务器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">server</td><td>目标服务器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a26125f13f0955bbfce2604fccf75debb">apply_connect_policy()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a26125f13f0955bbfce2604fccf75debb">apply_connect_policy()</a>.</p>
+
+</div>
+</div>
+<a id="a75ad2da3a34600f2a7a0eb97a81e81c2" name="a75ad2da3a34600f2a7a0eb97a81e81c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75ad2da3a34600f2a7a0eb97a81e81c2">&#9670;&#160;</a></span>attach_cancel_token()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::reverse_proxy_filter::attach_cancel_token </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="structneforce_1_1http_1_1proxy__cancel__token.html">proxy_cancel_token</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>token</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>把取消令牌绑定到请求上下文 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>目标请求 </td></tr>
+    <tr><td class="paramname">token</td><td>取消令牌 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a75ad2da3a34600f2a7a0eb97a81e81c2">attach_cancel_token()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a75ad2da3a34600f2a7a0eb97a81e81c2">attach_cancel_token()</a>.</p>
+
+</div>
+</div>
 <a id="a502e18c3efb6d195151e173bead14999" name="a502e18c3efb6d195151e173bead14999"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a502e18c3efb6d195151e173bead14999">&#9670;&#160;</a></span>do_filter()</h2>
 
@@ -295,15 +485,56 @@ bool&#160;</td><td class="memItemRight"><b>passthrough_host_header</b> {false}</
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">request</td><td>HTTP请求 </td></tr>
-    <tr><td class="paramname">response</td><td>HTTP响应</td></tr>
+    <tr><td class="paramname">response</td><td>HTTP响应 </td></tr>
   </table>
   </dd>
 </dl>
-<p>执行实际的过滤逻辑。通常由具体处理器实现， 中间件过滤器可能不实现此方法。 </p>
 
 <p>实现了 <a class="el" href="classneforce_1_1http_1_1http__filter.html#a354b28748f728effc3a651e7c9fa96a6">neforce::http::http_filter</a>.</p>
 
-<p class="definition">在文件 <a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a> 第 <a class="el" href="reverse__proxy_8hpp_source.html#l00127">127</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a> 第 <a class="el" href="reverse__proxy_8hpp_source.html#l00435">435</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="reverse__proxy_8hpp_source.html#l00435">do_filter()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="reverse__proxy_8hpp_source.html#l00435">do_filter()</a>.</p>
+
+</div>
+</div>
+<a id="a47829a7ee3e9cf29698d2587d13939ed" name="a47829a7ee3e9cf29698d2587d13939ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47829a7ee3e9cf29698d2587d13939ed">&#9670;&#160;</a></span>is_connect_target_allowed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::reverse_proxy_filter::is_connect_target_allowed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>target</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断 CONNECT 目标是否被允许 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">target</td><td>CONNECT 请求目标 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>命中白名单返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a47829a7ee3e9cf29698d2587d13939ed">is_connect_target_allowed()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a47829a7ee3e9cf29698d2587d13939ed">is_connect_target_allowed()</a>.</p>
 
 </div>
 </div>
@@ -335,7 +566,7 @@ bool&#160;</td><td class="memItemRight"><b>passthrough_host_header</b> {false}</
 
 <p>重载 <a class="el" href="classneforce_1_1http_1_1http__filter.html#a16dc9ccb76e7dccf41f4ae732ea01afe">neforce::http::http_filter</a> .</p>
 
-<p class="definition">在文件 <a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a> 第 <a class="el" href="reverse__proxy_8hpp_source.html#l00128">128</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="reverse__proxy_8hpp_source.html">reverse_proxy.hpp</a> 第 <a class="el" href="reverse__proxy_8hpp_source.html#l00436">436</a> 行定义.</p>
 
 </div>
 </div>
@@ -374,10 +605,261 @@ bool&#160;</td><td class="memItemRight"><b>passthrough_host_header</b> {false}</
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>返回false表示中断后续处理</dd></dl>
-<p>在请求处理前调用，可以检查请求、修改请求或提前返回响应。 </p>
+<dl class="section return"><dt>返回</dt><dd>返回false表示中断后续处理 </dd></dl>
 
 <p>重载 <a class="el" href="classneforce_1_1http_1_1http__filter.html#a66c5af31a812075314a85ef38b9d55eb">neforce::http::http_filter</a> .</p>
+
+<p class="reference">引用了 <a class="el" href="#a22ccb6edcd2dbf3a3046df128e9ce811">pre_filter()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a22ccb6edcd2dbf3a3046df128e9ce811">pre_filter()</a>.</p>
+
+</div>
+</div>
+<a id="a754cc5f72694421c31204ed64baa625d" name="a754cc5f72694421c31204ed64baa625d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a754cc5f72694421c31204ed64baa625d">&#9670;&#160;</a></span>pre_filter_async()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::reverse_proxy_filter::pre_filter_async </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#ga45ebb6f6bb00bc04fe1e9d9e1ce370ba">http_context</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1http_1_1async__filter.html#a4a31f7d015b5974f33f23f529bda9415">next_callback</a></td>          <td class="paramname"><span class="paramname"><em>next</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>异步预处理 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>HTTP请求 </td></tr>
+    <tr><td class="paramname">response</td><td>HTTP响应 </td></tr>
+    <tr><td class="paramname">ctx</td><td>请求上下文 </td></tr>
+    <tr><td class="paramname">next</td><td>完成回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>重载 <a class="el" href="classneforce_1_1http_1_1async__filter.html#a0720e78d3018aadf2e65bc65e1d2fa21">neforce::http::async_filter</a> .</p>
+
+<p class="reference">引用了 <a class="el" href="iterator_8hpp_source.html#l00157">neforce::next()</a> , 以及 <a class="el" href="#a754cc5f72694421c31204ed64baa625d">pre_filter_async()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a754cc5f72694421c31204ed64baa625d">pre_filter_async()</a>.</p>
+
+</div>
+</div>
+<a id="a8b12dbb3bf1fd5cf0f9b92092df96c3a" name="a8b12dbb3bf1fd5cf0f9b92092df96c3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b12dbb3bf1fd5cf0f9b92092df96c3a">&#9670;&#160;</a></span>request_cancel_token()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="structneforce_1_1http_1_1proxy__cancel__token.html">proxy_cancel_token</a> &gt; neforce::http::reverse_proxy_filter::request_cancel_token </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从请求上下文取出取消令牌 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>请求 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>未绑定返回空 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a8b12dbb3bf1fd5cf0f9b92092df96c3a">request_cancel_token()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a8b12dbb3bf1fd5cf0f9b92092df96c3a">request_cancel_token()</a>.</p>
+
+</div>
+</div>
+<a id="ace160f3778f5baaea7b22abc6b95a030" name="ace160f3778f5baaea7b22abc6b95a030"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace160f3778f5baaea7b22abc6b95a030">&#9670;&#160;</a></span>response_transform_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1proxy__response__transform.html">proxy_response_transform</a> neforce::http::reverse_proxy_filter::response_transform_config </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取响应转换配置 </p>
+<dl class="section return"><dt>返回</dt><dd>当前配置的副本 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ace160f3778f5baaea7b22abc6b95a030">response_transform_config()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ace160f3778f5baaea7b22abc6b95a030">response_transform_config()</a>.</p>
+
+</div>
+</div>
+<a id="aa46c3fb574e896009dd6c5e261812687" name="aa46c3fb574e896009dd6c5e261812687"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa46c3fb574e896009dd6c5e261812687">&#9670;&#160;</a></span>set_cancel_check()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::reverse_proxy_filter::set_cancel_check </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#aee2dfdc97f4e29d34074c2e7abe5d68a">cancel_check</a></td>          <td class="paramname"><span class="paramname"><em>check</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置过滤器级取消检查回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">check</td><td>返回 true 时放弃等待/请求，在线程间调用时回调必须自行保证线程安全 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#aa46c3fb574e896009dd6c5e261812687">set_cancel_check()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa46c3fb574e896009dd6c5e261812687">set_cancel_check()</a>.</p>
+
+</div>
+</div>
+<a id="a2c7c9f4637b3acd6121c73bcececc542" name="a2c7c9f4637b3acd6121c73bcececc542"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c7c9f4637b3acd6121c73bcececc542">&#9670;&#160;</a></span>set_load_balancer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::reverse_proxy_filter::set_load_balancer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="classneforce_1_1http_1_1load__balancer.html">load_balancer</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>balancer</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置负载均衡健康状态来源 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">balancer</td><td>负载均衡器，为空表示不使用外部健康状态 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>选择后端时会跳过 balancer 标记为不健康的后端 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a2c7c9f4637b3acd6121c73bcececc542">set_load_balancer()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a2c7c9f4637b3acd6121c73bcececc542">set_load_balancer()</a>.</p>
+
+</div>
+</div>
+<a id="abd229094867d97a3c1a12ef4d0e32c3f" name="abd229094867d97a3c1a12ef4d0e32c3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd229094867d97a3c1a12ef4d0e32c3f">&#9670;&#160;</a></span>set_response_transform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::reverse_proxy_filter::set_response_transform </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1http_1_1proxy__response__transform.html">proxy_response_transform</a></td>          <td class="paramname"><span class="paramname"><em>transform</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置响应转换配置 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">transform</td><td>转换配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>启用任一转换项后，raw_response_passthrough 会被忽略 </dd></dl>
+<dl class="section warning"><dt>警告</dt><dd>转换需要解析响应头部与正文，无法在原始字节透传模式下进行 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#abd229094867d97a3c1a12ef4d0e32c3f">set_response_transform()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00988">neforce::transform()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#abd229094867d97a3c1a12ef4d0e32c3f">set_response_transform()</a>.</p>
+
+</div>
+</div>
+<a id="aa289999e56dcbe1b8f463586a178d588" name="aa289999e56dcbe1b8f463586a178d588"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa289999e56dcbe1b8f463586a178d588">&#9670;&#160;</a></span>stats_collect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1reverse__proxy__filter_1_1stats.html">stats</a> neforce::http::reverse_proxy_filter::stats_collect </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取连接池统计 </p>
+<dl class="section return"><dt>返回</dt><dd>请求数、新建后端连接数、等待次数与排队拒绝次数 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aa289999e56dcbe1b8f463586a178d588">stats_collect()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa289999e56dcbe1b8f463586a178d588">stats_collect()</a>.</p>
 
 </div>
 </div>
@@ -398,7 +880,7 @@ bool&#160;</td><td class="memItemRight"><b>passthrough_host_header</b> {false}</
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1reverse__proxy__filter.html">reverse_proxy_filter</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

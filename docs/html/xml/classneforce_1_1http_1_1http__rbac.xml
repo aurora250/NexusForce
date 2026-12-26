@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http__rbac" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::http_rbac</compoundname>
+    <includes refid="http__auth_8hpp" local="no">http_auth.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__rbac_1a129b7a3adb4ee92a4e4979c8f156e070" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &gt;</type>
+        <definition>flat_unordered_map&lt;string, vector&lt;string&gt; &gt; neforce::http::http_rbac::permissions_</definition>
+        <argsstring></argsstring>
+        <name>permissions_</name>
+        <qualifiedname>neforce::http::http_rbac::permissions_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="218" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" bodystart="218" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__rbac_1af260414ce1e57b64e3683544c5087973" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_rbac::grant</definition>
+        <argsstring>(const string &amp;role, const string &amp;permission)</argsstring>
+        <name>grant</name>
+        <qualifiedname>neforce::http::http_rbac::grant</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>role</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>permission</declname>
+        </param>
+        <briefdescription>
+<para>授予角色权限 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>role</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>角色 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>permission</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>权限，<computeroutput>*</computeroutput> 表示通配 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="226" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__rbac_1a694d7e4ae061392da91bcff6b74ab05c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_rbac::allowed</definition>
+        <argsstring>(const vector&lt; string &gt; &amp;roles, string_view permission) const</argsstring>
+        <name>allowed</name>
+        <qualifiedname>neforce::http::http_rbac::allowed</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &amp;</type>
+          <declname>roles</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>permission</declname>
+        </param>
+        <briefdescription>
+<para>判断角色集合是否拥有权限 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>roles</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>角色集合 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>permission</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>权限 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>允许返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="234" column="11"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>角色到权限的访问控制 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="216" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" bodystart="216" bodyend="235"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http__rbac_1a694d7e4ae061392da91bcff6b74ab05c" prot="public" virt="non-virtual"><scope>neforce::http::http_rbac</scope><name>allowed</name></member>
+      <member refid="classneforce_1_1http_1_1http__rbac_1af260414ce1e57b64e3683544c5087973" prot="public" virt="non-virtual"><scope>neforce::http::http_rbac</scope><name>grant</name></member>
+      <member refid="classneforce_1_1http_1_1http__rbac_1a129b7a3adb4ee92a4e4979c8f156e070" prot="private" virt="non-virtual"><scope>neforce::http::http_rbac</scope><name>permissions_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: multipart_parser.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('multipart__parser_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('multipart__parser_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -99,60 +120,108 @@ $(function(){initNavTree('multipart__parser_8hpp_source.html','',''); });
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="unordered__map_8hpp.html">NeForce/core/container/unordered_map.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="string_8hpp.html">NeForce/core/string/string.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="byte__size_8hpp.html">NeForce/core/utility/byte_size.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_HTTP__</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
-<div class="foldopen" id="foldopen00024" data-start="{" data-end="};">
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1multipart__field.html">   24</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1http_1_1multipart__field.html">multipart_field</a> {</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1multipart__field.html#a27c02ad1cf07c4a291455ca9d5c3a299">   25</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1multipart__field.html#a27c02ad1cf07c4a291455ca9d5c3a299">name</a>;                           </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1multipart__field.html#a1bfbce7d0d0199e4aaace3eb34a91715">   26</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1multipart__field.html#a1bfbce7d0d0199e4aaace3eb34a91715">filename</a>;                       </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1multipart__field.html#aef196c4c62372a5f92d1318af3374358">   27</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1multipart__field.html#aef196c4c62372a5f92d1318af3374358">content_type</a>;                   </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1multipart__field.html#a05d272b256019c09852482715bc15046">   28</a></span>    <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_variable" href="structneforce_1_1http_1_1multipart__field.html#a05d272b256019c09852482715bc15046">data</a>;                      </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1multipart__field.html#a608bdf032d29b4bd2adf351592099b72">   29</a></span>    <a class="code hl_class" href="classneforce_1_1unordered__map.html">unordered_map&lt;string, string&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1multipart__field.html#a608bdf032d29b4bd2adf351592099b72">headers</a>; </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_file() const noexcept { <span class="keywordflow">return</span> !<a class="code hl_variable" href="structneforce_1_1http_1_1multipart__field.html#a1bfbce7d0d0199e4aaace3eb34a91715">filename</a>.empty(); }</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>};</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="optional_8hpp.html">NeForce/core/utility/optional.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_HTTP__</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="};">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">   25</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">multipart_error</a> {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa334c4a4c42fdb79d7ebc3e73b517e6f8">   26</a></span>    <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>,                 </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aab261c32bbfbe77f311bd660180904b2e">   27</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aab261c32bbfbe77f311bd660180904b2e">missing_content_type</a>, </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa054d8e8492ebe6973612f6aae0b2ece0">   28</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa054d8e8492ebe6973612f6aae0b2ece0">missing_boundary</a>,     </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa9d7e571061f94c0de9acc8fc78f4aa11">   29</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa9d7e571061f94c0de9acc8fc78f4aa11">invalid_boundary</a>,     </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aaa0ad2a0b0a7c1888f2b2bec2b63ef5a2">   30</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aaa0ad2a0b0a7c1888f2b2bec2b63ef5a2">malformed_body</a>,       </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa30a45fc2fd40ce7ef222f272cd89c2d8">   31</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa30a45fc2fd40ce7ef222f272cd89c2d8">missing_disposition</a>,  </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aab06d1db11321396efb70c5c483b11923">   32</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aab06d1db11321396efb70c5c483b11923">missing_name</a>,         </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa935ac13ecfe02907cd50a8d4d0636342">   33</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa935ac13ecfe02907cd50a8d4d0636342">too_many_parts</a>,       </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aaf62e1b73110ffb3297bef6d93dddf019">   34</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aaf62e1b73110ffb3297bef6d93dddf019">part_too_large</a>,       </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa91bea70b0239116f3209aae4562f6350">   35</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa91bea70b0239116f3209aae4562f6350">total_too_large</a>,      </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa7ca3e288ec9dd83266d521342930d948">   36</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa7ca3e288ec9dd83266d521342930d948">headers_too_large</a>,    </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>};</div>
 </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
-<div class="foldopen" id="foldopen00041" data-start="{" data-end="};">
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html">   41</a></span><span class="keyword">class </span>NEFORCE_API multipart_parser {</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#a6ca30de399171b61e3a86ded2341f382">   44</a></span>    <a class="code hl_class" href="classneforce_1_1byte__size.html">byte_size</a> <a class="code hl_variable" href="classneforce_1_1http_1_1multipart__parser.html#a6ca30de399171b61e3a86ded2341f382">max_field_size</a>{10_MB};</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#aeccc3b961e2d3cc3481cbdba85e0d807">   46</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="classneforce_1_1http_1_1multipart__parser.html#aeccc3b961e2d3cc3481cbdba85e0d807">max_fields</a>{256};</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#a8107e14e70184ae0135fea725839e240">   48</a></span>    <a class="code hl_class" href="classneforce_1_1byte__size.html">byte_size</a> <a class="code hl_variable" href="classneforce_1_1http_1_1multipart__parser.html#a8107e14e70184ae0135fea725839e240">max_total_size</a>{100_MB};</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_class" href="classneforce_1_1http_1_1multipart__parser.html">multipart_parser</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#af889d800f8237469d8593f9ba586e634">   58</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;multipart_field&gt;</a> <a class="code hl_function" href="classneforce_1_1http_1_1multipart__parser.html#af889d800f8237469d8593f9ba586e634">parse</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> body, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> boundary);</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#aa0d9ce1595c7ccedfc965264a8f8e72e">   65</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="classneforce_1_1http_1_1multipart__parser.html#aa0d9ce1595c7ccedfc965264a8f8e72e">extract_boundary</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content_type);</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>};</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">string</span> multipart_error_message(multipart_error error);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="};">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html">   56</a></span><span class="keyword">class </span>NEFORCE_API multipart_parser {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00062" data-start="{" data-end="};">
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1multipart__parser_1_1field.html">   62</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1http_1_1multipart__parser_1_1field.html">field</a> {</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1multipart__parser_1_1field.html#a68c1ac9baeeea624700ae2b29c81351b">   63</a></span>        <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1multipart__parser_1_1field.html#a68c1ac9baeeea624700ae2b29c81351b">name</a>;                           </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1multipart__parser_1_1field.html#a87ba965f1c134386951a65d7b79494b0">   64</a></span>        <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1multipart__parser_1_1field.html#a87ba965f1c134386951a65d7b79494b0">filename</a>;                       </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1multipart__parser_1_1field.html#a4914e3b79e5190d110a4911ca7cc8757">   65</a></span>        <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1multipart__parser_1_1field.html#a4914e3b79e5190d110a4911ca7cc8757">content_type</a>;                   </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1multipart__parser_1_1field.html#a7796b49718c0e92f8c2445402e0872da">   66</a></span>        <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_variable" href="structneforce_1_1http_1_1multipart__parser_1_1field.html#a7796b49718c0e92f8c2445402e0872da">data</a>;                      </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1multipart__parser_1_1field.html#aaf230fe4daef5e3a5773ad44b7839765">   67</a></span>        <a class="code hl_class" href="classneforce_1_1unordered__map.html">unordered_map&lt;string, string&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1multipart__parser_1_1field.html#aaf230fe4daef5e3a5773ad44b7839765">headers</a>; </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_file() const noexcept { <span class="keywordflow">return</span> !<a class="code hl_variable" href="structneforce_1_1http_1_1multipart__parser_1_1field.html#a87ba965f1c134386951a65d7b79494b0">filename</a>.<a class="code hl_function" href="classneforce_1_1basic__string.html#a6b3909ac25e4def09e6eec5e55a81e2a">empty</a>(); }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    };</div>
 </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> <span class="comment">// HTTP</span></div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>NEFORCE_END_HTTP__</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_HTTP_MULTIPART_PARSER_HPP__</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#a6ca30de399171b61e3a86ded2341f382">   73</a></span>    <a class="code hl_class" href="classneforce_1_1byte__size.html">byte_size</a> <a class="code hl_variable" href="classneforce_1_1http_1_1multipart__parser.html#a6ca30de399171b61e3a86ded2341f382">max_field_size</a>{10_MB};  </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#aeccc3b961e2d3cc3481cbdba85e0d807">   74</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="classneforce_1_1http_1_1multipart__parser.html#aeccc3b961e2d3cc3481cbdba85e0d807">max_fields</a>{256};           </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#a8107e14e70184ae0135fea725839e240">   75</a></span>    <a class="code hl_class" href="classneforce_1_1byte__size.html">byte_size</a> <a class="code hl_variable" href="classneforce_1_1http_1_1multipart__parser.html#a8107e14e70184ae0135fea725839e240">max_total_size</a>{100_MB}; </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#a175a0b803746cc896afd036588e5d491">   76</a></span>    <a class="code hl_class" href="classneforce_1_1byte__size.html">byte_size</a> <a class="code hl_variable" href="classneforce_1_1http_1_1multipart__parser.html#a175a0b803746cc896afd036588e5d491">max_header_size</a>{16_KB}; </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <a class="code hl_class" href="classneforce_1_1http_1_1multipart__parser.html">multipart_parser</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#a441a593b3209b865020cad94a2981344">   89</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1multipart__parser.html#a441a593b3209b865020cad94a2981344">parse</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content_type, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> body, <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;field&gt;</a>&amp; fields,</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>                                 <a class="code hl_enumeration" href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">multipart_error</a>&amp; error) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#a8072097bb5f7089dbfb671d9812ecd78">   99</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;field&gt;</a> <a class="code hl_function" href="classneforce_1_1http_1_1multipart__parser.html#a8072097bb5f7089dbfb671d9812ecd78">parse</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> body, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> boundary, <a class="code hl_enumeration" href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">multipart_error</a>&amp; error) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#aade18822326a3210798cdf96c4edf8e4">  108</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1multipart__parser.html#aade18822326a3210798cdf96c4edf8e4">extract_boundary</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content_type, <span class="keywordtype">string</span>&amp; boundary, <a class="code hl_enumeration" href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">multipart_error</a>&amp; error);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#a0ecf8b3313415a649036e86c7bd6cfae">  115</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1multipart__parser.html#a0ecf8b3313415a649036e86c7bd6cfae">is_valid_boundary</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> boundary) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1multipart__parser.html#a7f07d8ce57eb1f372c5f76e547d2435f">  122</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1http_1_1multipart__parser.html#a7f07d8ce57eb1f372c5f76e547d2435f">normalize_filename</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> filename);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>};</div>
+</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> <span class="comment">// HTTP</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>NEFORCE_END_HTTP__</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_HTTP_MULTIPART_PARSER_HPP__</span></div>
 <div class="ttc" id="abyte__size_8hpp_html"><div class="ttname"><a href="byte__size_8hpp.html">byte_size.hpp</a></div><div class="ttdoc">字节大小表示和转换工具</div></div>
+<div class="ttc" id="aclassneforce_1_1basic__string_html_a6b3909ac25e4def09e6eec5e55a81e2a"><div class="ttname"><a href="classneforce_1_1basic__string.html#a6b3909ac25e4def09e6eec5e55a81e2a">neforce::basic_string::empty</a></div><div class="ttdeci">constexpr bool empty() const noexcept</div><div class="ttdoc">检查是否为空</div><div class="ttdef"><b>定义</b> <a href="basic__string_8hpp_source.html#l01074">basic_string.hpp:1074</a></div></div>
 <div class="ttc" id="aclassneforce_1_1byte__size_html"><div class="ttname"><a href="classneforce_1_1byte__size.html">neforce::byte_size</a></div><div class="ttdoc">字节大小类</div><div class="ttdef"><b>定义</b> <a href="byte__size_8hpp_source.html#l00146">byte_size.hpp:146</a></div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html">neforce::http::multipart_parser</a></div><div class="ttdoc">multipart/form-data 解析器</div><div class="ttdef"><b>定义</b> <a href="#l00041">multipart_parser.hpp:41</a></div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_a6ca30de399171b61e3a86ded2341f382"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#a6ca30de399171b61e3a86ded2341f382">neforce::http::multipart_parser::max_field_size</a></div><div class="ttdeci">byte_size max_field_size</div><div class="ttdoc">最大单字段大小</div><div class="ttdef"><b>定义</b> <a href="#l00044">multipart_parser.hpp:44</a></div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_a8107e14e70184ae0135fea725839e240"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#a8107e14e70184ae0135fea725839e240">neforce::http::multipart_parser::max_total_size</a></div><div class="ttdeci">byte_size max_total_size</div><div class="ttdoc">最大总请求体大小</div><div class="ttdef"><b>定义</b> <a href="#l00048">multipart_parser.hpp:48</a></div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_aa0d9ce1595c7ccedfc965264a8f8e72e"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#aa0d9ce1595c7ccedfc965264a8f8e72e">neforce::http::multipart_parser::extract_boundary</a></div><div class="ttdeci">static string_view extract_boundary(string_view content_type)</div><div class="ttdoc">从Content-Type头提取boundary</div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_aeccc3b961e2d3cc3481cbdba85e0d807"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#aeccc3b961e2d3cc3481cbdba85e0d807">neforce::http::multipart_parser::max_fields</a></div><div class="ttdeci">size_t max_fields</div><div class="ttdoc">最大字段数</div><div class="ttdef"><b>定义</b> <a href="#l00046">multipart_parser.hpp:46</a></div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_af889d800f8237469d8593f9ba586e634"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#af889d800f8237469d8593f9ba586e634">neforce::http::multipart_parser::parse</a></div><div class="ttdeci">vector&lt; multipart_field &gt; parse(string_view body, string_view boundary)</div><div class="ttdoc">解析multipart请求体</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html">neforce::http::multipart_parser</a></div><div class="ttdoc">multipart/form-data 解析器</div><div class="ttdef"><b>定义</b> <a href="#l00056">multipart_parser.hpp:56</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_a0ecf8b3313415a649036e86c7bd6cfae"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#a0ecf8b3313415a649036e86c7bd6cfae">neforce::http::multipart_parser::is_valid_boundary</a></div><div class="ttdeci">static bool is_valid_boundary(string_view boundary) noexcept</div><div class="ttdoc">校验 boundary 是否符合 RFC 2046</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_a175a0b803746cc896afd036588e5d491"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#a175a0b803746cc896afd036588e5d491">neforce::http::multipart_parser::max_header_size</a></div><div class="ttdeci">byte_size max_header_size</div><div class="ttdoc">最大单 part 头部大小</div><div class="ttdef"><b>定义</b> <a href="#l00076">multipart_parser.hpp:76</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_a441a593b3209b865020cad94a2981344"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#a441a593b3209b865020cad94a2981344">neforce::http::multipart_parser::parse</a></div><div class="ttdeci">bool parse(string_view content_type, string_view body, vector&lt; field &gt; &amp;fields, multipart_error &amp;error) const</div><div class="ttdoc">严格解析 multipart 请求</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_a6ca30de399171b61e3a86ded2341f382"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#a6ca30de399171b61e3a86ded2341f382">neforce::http::multipart_parser::max_field_size</a></div><div class="ttdeci">byte_size max_field_size</div><div class="ttdoc">最大单字段大小</div><div class="ttdef"><b>定义</b> <a href="#l00073">multipart_parser.hpp:73</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_a7f07d8ce57eb1f372c5f76e547d2435f"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#a7f07d8ce57eb1f372c5f76e547d2435f">neforce::http::multipart_parser::normalize_filename</a></div><div class="ttdeci">static string normalize_filename(string_view filename)</div><div class="ttdoc">把客户端提供的文件名归一化为安全的 basename</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_a8072097bb5f7089dbfb671d9812ecd78"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#a8072097bb5f7089dbfb671d9812ecd78">neforce::http::multipart_parser::parse</a></div><div class="ttdeci">vector&lt; field &gt; parse(string_view body, string_view boundary, multipart_error &amp;error) const</div><div class="ttdoc">严格解析 multipart 请求</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_a8107e14e70184ae0135fea725839e240"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#a8107e14e70184ae0135fea725839e240">neforce::http::multipart_parser::max_total_size</a></div><div class="ttdeci">byte_size max_total_size</div><div class="ttdoc">最大总请求体大小</div><div class="ttdef"><b>定义</b> <a href="#l00075">multipart_parser.hpp:75</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_aade18822326a3210798cdf96c4edf8e4"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#aade18822326a3210798cdf96c4edf8e4">neforce::http::multipart_parser::extract_boundary</a></div><div class="ttdeci">static bool extract_boundary(string_view content_type, string &amp;boundary, multipart_error &amp;error)</div><div class="ttdoc">从 Content-Type 头严格提取并校验 boundary</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_aeccc3b961e2d3cc3481cbdba85e0d807"><div class="ttname"><a href="classneforce_1_1http_1_1multipart__parser.html#aeccc3b961e2d3cc3481cbdba85e0d807">neforce::http::multipart_parser::max_fields</a></div><div class="ttdeci">size_t max_fields</div><div class="ttdoc">最大字段数</div><div class="ttdef"><b>定义</b> <a href="#l00074">multipart_parser.hpp:74</a></div></div>
 <div class="ttc" id="aclassneforce_1_1unordered__map_html"><div class="ttname"><a href="classneforce_1_1unordered__map.html">neforce::unordered_map</a></div><div class="ttdoc">无序映射容器</div><div class="ttdef"><b>定义</b> <a href="unordered__map_8hpp_source.html#l00038">unordered_map.hpp:38</a></div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00167">vector.hpp:167</a></div></div>
-<div class="ttc" id="agroup___container_html_ga334b1ea628395ee46f944d7eacc50543"><div class="ttname"><a href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">neforce::byte_vector</a></div><div class="ttdeci">vector&lt; byte_t &gt; byte_vector</div><div class="ttdoc">字节向量类型别名</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l01235">vector.hpp:1235</a></div></div>
-<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00022">string_view.hpp:22</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="agroup___container_html_ga334b1ea628395ee46f944d7eacc50543"><div class="ttname"><a href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">neforce::byte_vector</a></div><div class="ttdeci">vector&lt; byte_t &gt; byte_vector</div><div class="ttdoc">字节向量类型别名</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l01599">vector.hpp:1599</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_ga193f37a18c778ceb7dbff16598179a4a"><div class="ttname"><a href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">neforce::http::multipart_error</a></div><div class="ttdeci">multipart_error</div><div class="ttdoc">multipart/form-data 解析错误类别</div><div class="ttdef"><b>定义</b> <a href="#l00025">multipart_parser.hpp:25</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gga193f37a18c778ceb7dbff16598179a4aa054d8e8492ebe6973612f6aae0b2ece0"><div class="ttname"><a href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa054d8e8492ebe6973612f6aae0b2ece0">neforce::http::multipart_error::missing_boundary</a></div><div class="ttdeci">@ missing_boundary</div><div class="ttdoc">Content-Type 缺少 boundary 参数</div><div class="ttdef"><b>定义</b> <a href="#l00028">multipart_parser.hpp:28</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gga193f37a18c778ceb7dbff16598179a4aa30a45fc2fd40ce7ef222f272cd89c2d8"><div class="ttname"><a href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa30a45fc2fd40ce7ef222f272cd89c2d8">neforce::http::multipart_error::missing_disposition</a></div><div class="ttdeci">@ missing_disposition</div><div class="ttdoc">part 缺少 Content-Disposition 头</div><div class="ttdef"><b>定义</b> <a href="#l00031">multipart_parser.hpp:31</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gga193f37a18c778ceb7dbff16598179a4aa7ca3e288ec9dd83266d521342930d948"><div class="ttname"><a href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa7ca3e288ec9dd83266d521342930d948">neforce::http::multipart_error::headers_too_large</a></div><div class="ttdeci">@ headers_too_large</div><div class="ttdoc">part 头部超过 max_header_size</div><div class="ttdef"><b>定义</b> <a href="#l00036">multipart_parser.hpp:36</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gga193f37a18c778ceb7dbff16598179a4aa91bea70b0239116f3209aae4562f6350"><div class="ttname"><a href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa91bea70b0239116f3209aae4562f6350">neforce::http::multipart_error::total_too_large</a></div><div class="ttdeci">@ total_too_large</div><div class="ttdoc">累计正文超过 max_total_size</div><div class="ttdef"><b>定义</b> <a href="#l00035">multipart_parser.hpp:35</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gga193f37a18c778ceb7dbff16598179a4aa935ac13ecfe02907cd50a8d4d0636342"><div class="ttname"><a href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa935ac13ecfe02907cd50a8d4d0636342">neforce::http::multipart_error::too_many_parts</a></div><div class="ttdeci">@ too_many_parts</div><div class="ttdoc">part 数量超过 max_fields</div><div class="ttdef"><b>定义</b> <a href="#l00033">multipart_parser.hpp:33</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gga193f37a18c778ceb7dbff16598179a4aa9d7e571061f94c0de9acc8fc78f4aa11"><div class="ttname"><a href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa9d7e571061f94c0de9acc8fc78f4aa11">neforce::http::multipart_error::invalid_boundary</a></div><div class="ttdeci">@ invalid_boundary</div><div class="ttdoc">boundary 长度不在 1-70 字节或含非法字符</div><div class="ttdef"><b>定义</b> <a href="#l00029">multipart_parser.hpp:29</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gga193f37a18c778ceb7dbff16598179a4aaa0ad2a0b0a7c1888f2b2bec2b63ef5a2"><div class="ttname"><a href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aaa0ad2a0b0a7c1888f2b2bec2b63ef5a2">neforce::http::multipart_error::malformed_body</a></div><div class="ttdeci">@ malformed_body</div><div class="ttdoc">报文结构非法</div><div class="ttdef"><b>定义</b> <a href="#l00030">multipart_parser.hpp:30</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gga193f37a18c778ceb7dbff16598179a4aab06d1db11321396efb70c5c483b11923"><div class="ttname"><a href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aab06d1db11321396efb70c5c483b11923">neforce::http::multipart_error::missing_name</a></div><div class="ttdeci">@ missing_name</div><div class="ttdoc">Content-Disposition 缺少 name 参数</div><div class="ttdef"><b>定义</b> <a href="#l00032">multipart_parser.hpp:32</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gga193f37a18c778ceb7dbff16598179a4aab261c32bbfbe77f311bd660180904b2e"><div class="ttname"><a href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aab261c32bbfbe77f311bd660180904b2e">neforce::http::multipart_error::missing_content_type</a></div><div class="ttdeci">@ missing_content_type</div><div class="ttdoc">Content-Type 不是 multipart/form-data 或缺少该头</div><div class="ttdef"><b>定义</b> <a href="#l00027">multipart_parser.hpp:27</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gga193f37a18c778ceb7dbff16598179a4aaf62e1b73110ffb3297bef6d93dddf019"><div class="ttname"><a href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aaf62e1b73110ffb3297bef6d93dddf019">neforce::http::multipart_error::part_too_large</a></div><div class="ttdeci">@ part_too_large</div><div class="ttdoc">单个 part 正文超过 max_field_size</div><div class="ttdef"><b>定义</b> <a href="#l00034">multipart_parser.hpp:34</a></div></div>
+<div class="ttc" id="agroup___none_html_gae83f5d6b9256e35bb2781ebb286996d3"><div class="ttname"><a href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">neforce::none</a></div><div class="ttdeci">constexpr none_t none</div><div class="ttdoc">默认空表示</div><div class="ttdef"><b>定义</b> <a href="none_8hpp_source.html#l00074">none.hpp:74</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="aoptional_8hpp_html"><div class="ttname"><a href="optional_8hpp.html">optional.hpp</a></div><div class="ttdoc">可选值类型</div></div>
 <div class="ttc" id="astring_8hpp_html"><div class="ttname"><a href="string_8hpp.html">string.hpp</a></div><div class="ttdoc">字符串类型别名和实用函数</div></div>
-<div class="ttc" id="astructneforce_1_1http_1_1multipart__field_html"><div class="ttname"><a href="structneforce_1_1http_1_1multipart__field.html">neforce::http::multipart_field</a></div><div class="ttdoc">multipart/form-data 单个字段</div><div class="ttdef"><b>定义</b> <a href="#l00024">multipart_parser.hpp:24</a></div></div>
-<div class="ttc" id="astructneforce_1_1http_1_1multipart__field_html_a05d272b256019c09852482715bc15046"><div class="ttname"><a href="structneforce_1_1http_1_1multipart__field.html#a05d272b256019c09852482715bc15046">neforce::http::multipart_field::data</a></div><div class="ttdeci">byte_vector data</div><div class="ttdoc">字段数据</div><div class="ttdef"><b>定义</b> <a href="#l00028">multipart_parser.hpp:28</a></div></div>
-<div class="ttc" id="astructneforce_1_1http_1_1multipart__field_html_a1bfbce7d0d0199e4aaace3eb34a91715"><div class="ttname"><a href="structneforce_1_1http_1_1multipart__field.html#a1bfbce7d0d0199e4aaace3eb34a91715">neforce::http::multipart_field::filename</a></div><div class="ttdeci">string filename</div><div class="ttdoc">上传文件名</div><div class="ttdef"><b>定义</b> <a href="#l00026">multipart_parser.hpp:26</a></div></div>
-<div class="ttc" id="astructneforce_1_1http_1_1multipart__field_html_a27c02ad1cf07c4a291455ca9d5c3a299"><div class="ttname"><a href="structneforce_1_1http_1_1multipart__field.html#a27c02ad1cf07c4a291455ca9d5c3a299">neforce::http::multipart_field::name</a></div><div class="ttdeci">string name</div><div class="ttdoc">表单字段名</div><div class="ttdef"><b>定义</b> <a href="#l00025">multipart_parser.hpp:25</a></div></div>
-<div class="ttc" id="astructneforce_1_1http_1_1multipart__field_html_a608bdf032d29b4bd2adf351592099b72"><div class="ttname"><a href="structneforce_1_1http_1_1multipart__field.html#a608bdf032d29b4bd2adf351592099b72">neforce::http::multipart_field::headers</a></div><div class="ttdeci">unordered_map&lt; string, string &gt; headers</div><div class="ttdoc">字段头部</div><div class="ttdef"><b>定义</b> <a href="#l00029">multipart_parser.hpp:29</a></div></div>
-<div class="ttc" id="astructneforce_1_1http_1_1multipart__field_html_aef196c4c62372a5f92d1318af3374358"><div class="ttname"><a href="structneforce_1_1http_1_1multipart__field.html#aef196c4c62372a5f92d1318af3374358">neforce::http::multipart_field::content_type</a></div><div class="ttdeci">string content_type</div><div class="ttdoc">字段的Content-Type</div><div class="ttdef"><b>定义</b> <a href="#l00027">multipart_parser.hpp:27</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1multipart__parser_1_1field_html"><div class="ttname"><a href="structneforce_1_1http_1_1multipart__parser_1_1field.html">neforce::http::multipart_parser::field</a></div><div class="ttdoc">multipart/form-data 字段</div><div class="ttdef"><b>定义</b> <a href="#l00062">multipart_parser.hpp:62</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1multipart__parser_1_1field_html_a4914e3b79e5190d110a4911ca7cc8757"><div class="ttname"><a href="structneforce_1_1http_1_1multipart__parser_1_1field.html#a4914e3b79e5190d110a4911ca7cc8757">neforce::http::multipart_parser::field::content_type</a></div><div class="ttdeci">string content_type</div><div class="ttdoc">字段的 Content-Type</div><div class="ttdef"><b>定义</b> <a href="#l00065">multipart_parser.hpp:65</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1multipart__parser_1_1field_html_a68c1ac9baeeea624700ae2b29c81351b"><div class="ttname"><a href="structneforce_1_1http_1_1multipart__parser_1_1field.html#a68c1ac9baeeea624700ae2b29c81351b">neforce::http::multipart_parser::field::name</a></div><div class="ttdeci">string name</div><div class="ttdoc">表单字段名</div><div class="ttdef"><b>定义</b> <a href="#l00063">multipart_parser.hpp:63</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1multipart__parser_1_1field_html_a7796b49718c0e92f8c2445402e0872da"><div class="ttname"><a href="structneforce_1_1http_1_1multipart__parser_1_1field.html#a7796b49718c0e92f8c2445402e0872da">neforce::http::multipart_parser::field::data</a></div><div class="ttdeci">byte_vector data</div><div class="ttdoc">字段数据</div><div class="ttdef"><b>定义</b> <a href="#l00066">multipart_parser.hpp:66</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1multipart__parser_1_1field_html_a87ba965f1c134386951a65d7b79494b0"><div class="ttname"><a href="structneforce_1_1http_1_1multipart__parser_1_1field.html#a87ba965f1c134386951a65d7b79494b0">neforce::http::multipart_parser::field::filename</a></div><div class="ttdeci">string filename</div><div class="ttdoc">上传文件名</div><div class="ttdef"><b>定义</b> <a href="#l00064">multipart_parser.hpp:64</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1multipart__parser_1_1field_html_aaf230fe4daef5e3a5773ad44b7839765"><div class="ttname"><a href="structneforce_1_1http_1_1multipart__parser_1_1field.html#aaf230fe4daef5e3a5773ad44b7839765">neforce::http::multipart_parser::field::headers</a></div><div class="ttdeci">unordered_map&lt; string, string &gt; headers</div><div class="ttdoc">字段头部</div><div class="ttdef"><b>定义</b> <a href="#l00067">multipart_parser.hpp:67</a></div></div>
 <div class="ttc" id="aunordered__map_8hpp_html"><div class="ttname"><a href="unordered__map_8hpp.html">unordered_map.hpp</a></div><div class="ttdoc">无序映射容器</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
@@ -161,7 +230,7 @@ $(function(){initNavTree('multipart__parser_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="multipart__parser_8hpp.html">multipart_parser.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

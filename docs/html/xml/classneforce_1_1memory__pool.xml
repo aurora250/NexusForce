@@ -1,0 +1,1624 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1memory__pool" kind="class" language="C++" prot="public">
+    <compoundname>neforce::memory_pool</compoundname>
+    <includes refid="memory__pool_8hpp" local="no">memory_pool.hpp</includes>
+    <innerclass refid="structneforce_1_1memory__pool_1_1spinlock" prot="public">neforce::memory_pool::spinlock</innerclass>
+    <innerclass refid="structneforce_1_1memory__pool_1_1map__entry" prot="public">neforce::memory_pool::map_entry</innerclass>
+    <innerclass refid="structneforce_1_1memory__pool_1_1span__header" prot="public">neforce::memory_pool::span_header</innerclass>
+    <innerclass refid="structneforce_1_1memory__pool_1_1class__state" prot="public">neforce::memory_pool::class_state</innerclass>
+    <innerclass refid="structneforce_1_1memory__pool_1_1options" prot="public">neforce::memory_pool::options</innerclass>
+    <innerclass refid="structneforce_1_1memory__pool_1_1class__statistics" prot="public">neforce::memory_pool::class_statistics</innerclass>
+    <innerclass refid="structneforce_1_1memory__pool_1_1statistics" prot="public">neforce::memory_pool::statistics</innerclass>
+    <innerclass refid="structneforce_1_1memory__pool_1_1region__header" prot="private">neforce::memory_pool::region_header</innerclass>
+    <innerclass refid="structneforce_1_1memory__pool_1_1region__cache__entry" prot="private">neforce::memory_pool::region_cache_entry</innerclass>
+    <innerclass refid="structneforce_1_1memory__pool_1_1class__cache" prot="private">neforce::memory_pool::class_cache</innerclass>
+    <innerclass refid="structneforce_1_1memory__pool_1_1thread__cache" prot="private">neforce::memory_pool::thread_cache</innerclass>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1af12e56e0006d562876ab420279ad69c4" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::class_count</definition>
+        <argsstring></argsstring>
+        <name>class_count</name>
+        <qualifiedname>neforce::memory_pool::class_count</qualifiedname>
+        <briefdescription>
+<para>尺寸类数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="87" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="87" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1memory__pool_1a7fc634261473a0ab9ef72e6017697206" compoundref="memory__pool_8hpp" startline="325" endline="333">size_to_class</referencedby>
+        <referencedby refid="classneforce_1_1memory__pool_1aa96754debda23c3fe9e0c2ac9de78f83" compoundref="memory__pool_8hpp" startline="214" endline="234">try_allocate</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a1f4b11095a165d0afb9cdd8b2bed9990" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::thread_region_slots</definition>
+        <argsstring></argsstring>
+        <name>thread_region_slots</name>
+        <qualifiedname>neforce::memory_pool::thread_region_slots</qualifiedname>
+        <briefdescription>
+<para>每个线程保留的大对象区域槽位数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="92" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="92" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1ac301aa3b41094f1de6e98bb0fa93ee7e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::small_max</definition>
+        <argsstring></argsstring>
+        <name>small_max</name>
+        <qualifiedname>neforce::memory_pool::small_max</qualifiedname>
+        <briefdescription>
+<para>小对象尺寸上限（16 KiB） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="97" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="97" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1memory__pool_1a7fc634261473a0ab9ef72e6017697206" compoundref="memory__pool_8hpp" startline="325" endline="333">size_to_class</referencedby>
+        <referencedby refid="classneforce_1_1memory__pool_1aa96754debda23c3fe9e0c2ac9de78f83" compoundref="memory__pool_8hpp" startline="214" endline="234">try_allocate</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a48e48067698a6ebe7f91a22da980e92d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::lookup_max</definition>
+        <argsstring></argsstring>
+        <name>lookup_max</name>
+        <qualifiedname>neforce::memory_pool::lookup_max</qualifiedname>
+        <briefdescription>
+<para>直接查表覆盖的请求上限（1 KiB） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="102" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="102" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1memory__pool_1a7fc634261473a0ab9ef72e6017697206" compoundref="memory__pool_8hpp" startline="325" endline="333">size_to_class</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a5a0ac9bbb8f5acec9954e738d8255f19" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::min_align</definition>
+        <argsstring></argsstring>
+        <name>min_align</name>
+        <qualifiedname>neforce::memory_pool::min_align</qualifiedname>
+        <briefdescription>
+<para>分配器保证的最小对齐（字节） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="107" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="107" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1memory__pool_1a937d18c4cce11e6153c96e0aa117bc69" compoundref="memory__pool_8hpp" startline="200" endline="206">allocate</referencedby>
+        <referencedby refid="classneforce_1_1memory__pool_1a66a122cf50874383097d2c6468cf350a">reallocate</referencedby>
+        <referencedby refid="classneforce_1_1memory__pool_1aa96754debda23c3fe9e0c2ac9de78f83" compoundref="memory__pool_8hpp" startline="214" endline="234">try_allocate</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a1900f4bb0982fe93aff4e6a9870627a7" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::region_cache_slots</definition>
+        <argsstring></argsstring>
+        <name>region_cache_slots</name>
+        <qualifiedname>neforce::memory_pool::region_cache_slots</qualifiedname>
+        <briefdescription>
+<para>大对象区域缓存槽位数上限 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="112" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="112" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1abe88418bf498010c954adef63b898686" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::memory_pool::free_block_magic</definition>
+        <argsstring></argsstring>
+        <name>free_block_magic</name>
+        <qualifiedname>neforce::memory_pool::free_block_magic</qualifiedname>
+        <briefdescription>
+<para>空闲块标记 &quot;NFREEDBL&quot; </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="336" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="336" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a906e8f41ad99ea0d63cd7323fc97d791" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::memory_pool::small_class_by_16[65]</definition>
+        <argsstring>[65]</argsstring>
+        <name>small_class_by_16</name>
+        <qualifiedname>neforce::memory_pool::small_class_by_16</qualifiedname>
+        <briefdescription>
+<para>小对象请求尺寸表 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="422" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="422" bodyend="426"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1ad756f60f9d2c2bc9fdd66fe53ebed3d2" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::memory_pool::small_class_by_128[120]</definition>
+        <argsstring>[120]</argsstring>
+        <name>small_class_by_128</name>
+        <qualifiedname>neforce::memory_pool::small_class_by_128</qualifiedname>
+        <briefdescription>
+<para>1 KiB 以上小对象请求尺寸表 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="431" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="431" bodyend="437"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1ac923ffcd3f18df645f1dd5275c06bfb2" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::memory_pool::id_</definition>
+        <argsstring></argsstring>
+        <name>id_</name>
+        <qualifiedname>neforce::memory_pool::id_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="439" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="439" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1ab9779486a3bdb3a7a7b8aaae036266e7" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::memory_pool::alive_</definition>
+        <argsstring></argsstring>
+        <name>alive_</name>
+        <qualifiedname>neforce::memory_pool::alive_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="440" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="440" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a069d2f4ef19ccb7219ac916f2f65d3d1" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1memory__pool_1_1options" kindref="compound">options</ref></type>
+        <definition>options neforce::memory_pool::options_</definition>
+        <argsstring></argsstring>
+        <name>options_</name>
+        <qualifiedname>neforce::memory_pool::options_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="441" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="441" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a7f7acf0b18535c45dd8b177a7aaf7e50" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1memory__pool_1_1class__state" kindref="compound">class_state</ref></type>
+        <definition>class_state neforce::memory_pool::classes_[class_count]</definition>
+        <argsstring>[class_count]</argsstring>
+        <name>classes_</name>
+        <qualifiedname>neforce::memory_pool::classes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="442" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="442" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a736115e0afb181e127a53c106a497f44" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1memory__pool_1_1span__header" kindref="compound">span_header</ref> *</type>
+        <definition>span_header* neforce::memory_pool::all_spans_</definition>
+        <argsstring></argsstring>
+        <name>all_spans_</name>
+        <qualifiedname>neforce::memory_pool::all_spans_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="443" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="443" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a45476d11480983cbf01953aa618d9c9e" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1memory__pool_1_1spinlock" kindref="compound">spinlock</ref></type>
+        <definition>spinlock neforce::memory_pool::registry_lock_</definition>
+        <argsstring></argsstring>
+        <name>registry_lock_</name>
+        <qualifiedname>neforce::memory_pool::registry_lock_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="444" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="444" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a59ebd34142c9d6f88562f4061910f515" prot="private" static="no" mutable="no">
+        <type>region_header *</type>
+        <definition>region_header* neforce::memory_pool::all_regions_</definition>
+        <argsstring></argsstring>
+        <name>all_regions_</name>
+        <qualifiedname>neforce::memory_pool::all_regions_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="445" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="445" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1ab755b076c53155f3bb398ae65a2d4d6a" prot="private" static="no" mutable="no">
+        <type>region_cache_entry</type>
+        <definition>region_cache_entry neforce::memory_pool::region_cache_[region_cache_slots]</definition>
+        <argsstring>[region_cache_slots]</argsstring>
+        <name>region_cache_</name>
+        <qualifiedname>neforce::memory_pool::region_cache_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="446" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="446" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a4d070c0d88bb70b936d7541e3ee94b34" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::region_cache_count_</definition>
+        <argsstring></argsstring>
+        <name>region_cache_count_</name>
+        <qualifiedname>neforce::memory_pool::region_cache_count_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="447" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="447" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a1279443b83df56a4fddde0f15d34800a" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1memory__pool_1_1spinlock" kindref="compound">spinlock</ref></type>
+        <definition>spinlock neforce::memory_pool::region_lock_</definition>
+        <argsstring></argsstring>
+        <name>region_lock_</name>
+        <qualifiedname>neforce::memory_pool::region_lock_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="448" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="448" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1af13415e7427fb17fe8411216be9d7a3e" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::registry_slot_</definition>
+        <argsstring></argsstring>
+        <name>registry_slot_</name>
+        <qualifiedname>neforce::memory_pool::registry_slot_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="449" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="449" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1af04c9acfc3d514fac6c600d3271ff150" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::memory_pool::os_mapped_bytes_</definition>
+        <argsstring></argsstring>
+        <name>os_mapped_bytes_</name>
+        <qualifiedname>neforce::memory_pool::os_mapped_bytes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="450" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="450" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1acf117ea55449a2f702f17797ffab2257" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::memory_pool::peak_mapped_bytes_</definition>
+        <argsstring></argsstring>
+        <name>peak_mapped_bytes_</name>
+        <qualifiedname>neforce::memory_pool::peak_mapped_bytes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="451" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="451" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a8dd3acff05b657f48ef8388ecdf4ac4d" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::memory_pool::small_mapped_bytes_</definition>
+        <argsstring></argsstring>
+        <name>small_mapped_bytes_</name>
+        <qualifiedname>neforce::memory_pool::small_mapped_bytes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="452" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="452" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a494013e9e3c5da619cf4545e5c7374f1" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::memory_pool::large_mapped_bytes_</definition>
+        <argsstring></argsstring>
+        <name>large_mapped_bytes_</name>
+        <qualifiedname>neforce::memory_pool::large_mapped_bytes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="453" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="453" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a63aa79ad584fc02c13ae123249c9a724" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::memory_pool::active_bytes_</definition>
+        <argsstring></argsstring>
+        <name>active_bytes_</name>
+        <qualifiedname>neforce::memory_pool::active_bytes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="454" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="454" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a9d38bbec89e756aec7bd62edf262bca3" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::memory_pool::empty_bytes_</definition>
+        <argsstring></argsstring>
+        <name>empty_bytes_</name>
+        <qualifiedname>neforce::memory_pool::empty_bytes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="455" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="455" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1af1b9a8e11370be0af611cff5878ab366" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::memory_pool::peak_active_bytes_</definition>
+        <argsstring></argsstring>
+        <name>peak_active_bytes_</name>
+        <qualifiedname>neforce::memory_pool::peak_active_bytes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="456" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="456" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a0eb63e4db63bad7a8e7a87be061bb25e" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::memory_pool::os_map_calls_</definition>
+        <argsstring></argsstring>
+        <name>os_map_calls_</name>
+        <qualifiedname>neforce::memory_pool::os_map_calls_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="457" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="457" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a528319259dc4ffc063a54098fead3532" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::memory_pool::os_unmap_calls_</definition>
+        <argsstring></argsstring>
+        <name>os_unmap_calls_</name>
+        <qualifiedname>neforce::memory_pool::os_unmap_calls_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="458" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="458" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a98b18eebb1d1fca899f2bf3d89bca80b" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::memory_pool::foreign_releases_</definition>
+        <argsstring></argsstring>
+        <name>foreign_releases_</name>
+        <qualifiedname>neforce::memory_pool::foreign_releases_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="459" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="459" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1memory__pool_1a50ecb06ea1474786df5f78b70a622e69" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::memory_pool::double_free_releases_</definition>
+        <argsstring></argsstring>
+        <name>double_free_releases_</name>
+        <qualifiedname>neforce::memory_pool::double_free_releases_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="460" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="460" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a2e69553f0bdddba5babacb952d1f7354" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::memory_pool::memory_pool</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>memory_pool</name>
+        <qualifiedname>neforce::memory_pool::memory_pool</qualifiedname>
+        <briefdescription>
+<para>默认构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>使用默认配置构造内存池，构造过程不进行任何内存映射。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="174" column="5"/>
+        <referencedby refid="classneforce_1_1memory__pool_1ab80abbfff124a481c89c05451e67a46d">memory_pool</referencedby>
+        <referencedby refid="classneforce_1_1memory__pool_1a770101240842db9e8d76d7f6dba51b3d">~memory_pool</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1ab80abbfff124a481c89c05451e67a46d" prot="public" static="no" const="no" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::memory_pool::memory_pool</definition>
+        <argsstring>(const options &amp;opts) noexcept</argsstring>
+        <name>memory_pool</name>
+        <qualifiedname>neforce::memory_pool::memory_pool</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1memory__pool_1_1options" kindref="compound">options</ref> &amp;</type>
+          <declname>opts</declname>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>opts</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>内存池配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="180" column="14"/>
+        <references refid="classneforce_1_1memory__pool_1a2e69553f0bdddba5babacb952d1f7354">memory_pool</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a770101240842db9e8d76d7f6dba51b3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::memory_pool::~memory_pool</definition>
+        <argsstring>()</argsstring>
+        <name>~memory_pool</name>
+        <qualifiedname>neforce::memory_pool::~memory_pool</qualifiedname>
+        <briefdescription>
+<para>析构函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>析构前必须确保所有已分配内存均已释放，且没有线程正在使用本实例 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="186" column="5"/>
+        <references refid="classneforce_1_1memory__pool_1a2e69553f0bdddba5babacb952d1f7354">memory_pool</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1ac4cff6b3789b7d791c5384569d2b7b5e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::memory_pool::memory_pool</definition>
+        <argsstring>(const memory_pool &amp;)=delete</argsstring>
+        <name>memory_pool</name>
+        <qualifiedname>neforce::memory_pool::memory_pool</qualifiedname>
+        <param>
+          <type>const memory_pool &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="188" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1accf55e9e77edf596c6b32ba000ddbc5d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1memory__pool_1a2e69553f0bdddba5babacb952d1f7354" kindref="member">memory_pool</ref> &amp;</type>
+        <definition>memory_pool &amp; neforce::memory_pool::operator=</definition>
+        <argsstring>(const memory_pool &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::memory_pool::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1memory__pool_1a2e69553f0bdddba5babacb952d1f7354" kindref="member">memory_pool</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="189" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1adf9e3400984b92670a3622030683ba89" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::memory_pool::memory_pool</definition>
+        <argsstring>(memory_pool &amp;&amp;)=delete</argsstring>
+        <name>memory_pool</name>
+        <qualifiedname>neforce::memory_pool::memory_pool</qualifiedname>
+        <param>
+          <type>memory_pool &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="190" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a29c6e73f215e908a3c5605cf38f8a080" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1memory__pool_1a2e69553f0bdddba5babacb952d1f7354" kindref="member">memory_pool</ref> &amp;</type>
+        <definition>memory_pool &amp; neforce::memory_pool::operator=</definition>
+        <argsstring>(memory_pool &amp;&amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::memory_pool::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1memory__pool_1a2e69553f0bdddba5babacb952d1f7354" kindref="member">memory_pool</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="191" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a937d18c4cce11e6153c96e0aa117bc69" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * neforce::memory_pool::allocate</definition>
+        <argsstring>(size_t bytes, size_t align=min_align)</argsstring>
+        <name>allocate</name>
+        <qualifiedname>neforce::memory_pool::allocate</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>align</declname>
+          <defval><ref refid="classneforce_1_1memory__pool_1a5a0ac9bbb8f5acec9954e738d8255f19" kindref="member">min_align</ref></defval>
+        </param>
+        <briefdescription>
+<para>分配内存 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求字节数，为 0 时按 1 字节处理 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>align</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>对齐要求 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>已分配内存指针 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1allocate__exception" kindref="compound">allocate_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当操作系统拒绝提供内存时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="200" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="200" bodyend="206"/>
+        <references refid="classneforce_1_1memory__pool_1a937d18c4cce11e6153c96e0aa117bc69" compoundref="memory__pool_8hpp" startline="200" endline="206">allocate</references>
+        <references refid="group___logging_1gga74035bba10d32b5f917afed3aac51aaba14511f2f5564650d129ca7cabc333278" compoundref="log__event_8hpp" startline="111">block</references>
+        <references refid="classneforce_1_1memory__pool_1a5a0ac9bbb8f5acec9954e738d8255f19" compoundref="memory__pool_8hpp" startline="107">min_align</references>
+        <references refid="classneforce_1_1memory__pool_1aa96754debda23c3fe9e0c2ac9de78f83" compoundref="memory__pool_8hpp" startline="214" endline="234">try_allocate</references>
+        <referencedby refid="classneforce_1_1memory__pool_1a937d18c4cce11e6153c96e0aa117bc69" compoundref="memory__pool_8hpp" startline="200" endline="206">allocate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1aa96754debda23c3fe9e0c2ac9de78f83" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * neforce::memory_pool::try_allocate</definition>
+        <argsstring>(size_t bytes, size_t align=min_align) noexcept</argsstring>
+        <name>try_allocate</name>
+        <qualifiedname>neforce::memory_pool::try_allocate</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>align</declname>
+          <defval><ref refid="classneforce_1_1memory__pool_1a5a0ac9bbb8f5acec9954e738d8255f19" kindref="member">min_align</ref></defval>
+        </param>
+        <briefdescription>
+<para>分配内存（不抛出异常） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求字节数，为 0 时按 1 字节处理 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>align</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>对齐要求 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>已分配内存指针，失败时返回 nullptr </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="214" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="214" bodyend="234"/>
+        <references refid="group___logging_1gga74035bba10d32b5f917afed3aac51aaba14511f2f5564650d129ca7cabc333278" compoundref="log__event_8hpp" startline="111">block</references>
+        <references refid="classneforce_1_1memory__pool_1af12e56e0006d562876ab420279ad69c4" compoundref="memory__pool_8hpp" startline="87">class_count</references>
+        <references refid="classneforce_1_1memory__pool_1a5a0ac9bbb8f5acec9954e738d8255f19" compoundref="memory__pool_8hpp" startline="107">min_align</references>
+        <references refid="classneforce_1_1memory__pool_1a7fc634261473a0ab9ef72e6017697206" compoundref="memory__pool_8hpp" startline="325" endline="333">size_to_class</references>
+        <references refid="classneforce_1_1memory__pool_1ac301aa3b41094f1de6e98bb0fa93ee7e" compoundref="memory__pool_8hpp" startline="97">small_max</references>
+        <referencedby refid="classneforce_1_1memory__pool_1a937d18c4cce11e6153c96e0aa117bc69" compoundref="memory__pool_8hpp" startline="200" endline="206">allocate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a8ec65475c46b2ec16352e4caf84f51a7" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::memory_pool::deallocate</definition>
+        <argsstring>(void *ptr, size_t bytes=0) noexcept</argsstring>
+        <name>deallocate</name>
+        <qualifiedname>neforce::memory_pool::deallocate</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>ptr</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>bytes</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>释放内存 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ptr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待释放指针，可为 nullptr </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配时的请求字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="241" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a66a122cf50874383097d2c6468cf350a" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * neforce::memory_pool::reallocate</definition>
+        <argsstring>(void *ptr, size_t bytes, size_t align=min_align)</argsstring>
+        <name>reallocate</name>
+        <qualifiedname>neforce::memory_pool::reallocate</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>ptr</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>align</declname>
+          <defval><ref refid="classneforce_1_1memory__pool_1a5a0ac9bbb8f5acec9954e738d8255f19" kindref="member">min_align</ref></defval>
+        </param>
+        <briefdescription>
+<para>调整内存大小 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ptr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待调整指针，可为 nullptr </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新的请求字节数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>align</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>对齐要求 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>调整后的内存指针 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1allocate__exception" kindref="compound">allocate_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当需要重新分配且操作系统拒绝提供内存时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="251" column="11"/>
+        <references refid="classneforce_1_1memory__pool_1a5a0ac9bbb8f5acec9954e738d8255f19" compoundref="memory__pool_8hpp" startline="107">min_align</references>
+        <references refid="classneforce_1_1memory__pool_1a66a122cf50874383097d2c6468cf350a">reallocate</references>
+        <referencedby refid="classneforce_1_1memory__pool_1a66a122cf50874383097d2c6468cf350a">reallocate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a2ace3e4d2d2cd32043bad674fcc95891" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::usable_size</definition>
+        <argsstring>(const void *ptr) const noexcept</argsstring>
+        <name>usable_size</name>
+        <qualifiedname>neforce::memory_pool::usable_size</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>ptr</declname>
+        </param>
+        <briefdescription>
+<para>查询指针指向内存的可用字节数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ptr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已分配指针 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>可用字节数，指针不属于本实例时返回 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="258" column="13"/>
+        <references refid="classneforce_1_1memory__pool_1a2ace3e4d2d2cd32043bad674fcc95891">usable_size</references>
+        <referencedby refid="classneforce_1_1memory__pool_1a2ace3e4d2d2cd32043bad674fcc95891">usable_size</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a07ee3d05cd7b00f720e71c6df75cd700" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::memory_pool::owns</definition>
+        <argsstring>(const void *ptr) const noexcept</argsstring>
+        <name>owns</name>
+        <qualifiedname>neforce::memory_pool::owns</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>ptr</declname>
+        </param>
+        <briefdescription>
+<para>判断指针是否属于本实例 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ptr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待判定指针 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>属于本实例返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="265" column="11"/>
+        <references refid="classneforce_1_1memory__pool_1a07ee3d05cd7b00f720e71c6df75cd700">owns</references>
+        <referencedby refid="classneforce_1_1memory__pool_1a07ee3d05cd7b00f720e71c6df75cd700">owns</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a4fad5d033fc498016d53684c85e152bb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::foreign_release_count</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>foreign_release_count</name>
+        <qualifiedname>neforce::memory_pool::foreign_release_count</qualifiedname>
+        <briefdescription>
+<para>查询外来指针的释放次数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>自本实例构造以来收到的不属于本池的指针释放次数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="271" column="13"/>
+        <references refid="classneforce_1_1memory__pool_1a4fad5d033fc498016d53684c85e152bb">foreign_release_count</references>
+        <referencedby refid="classneforce_1_1memory__pool_1a4fad5d033fc498016d53684c85e152bb">foreign_release_count</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a10335cb29d42889c6495ea0686423b8e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::double_free_count</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>double_free_count</name>
+        <qualifiedname>neforce::memory_pool::double_free_count</qualifiedname>
+        <briefdescription>
+<para>查询重复释放的检测次数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>自本实例构造以来检测到的重复释放次数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="277" column="13"/>
+        <references refid="classneforce_1_1memory__pool_1a10335cb29d42889c6495ea0686423b8e">double_free_count</references>
+        <referencedby refid="classneforce_1_1memory__pool_1a10335cb29d42889c6495ea0686423b8e">double_free_count</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a518aee95027142e7f1b92842d8799fa5" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::memory_pool::flush_thread_cache</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>flush_thread_cache</name>
+        <qualifiedname>neforce::memory_pool::flush_thread_cache</qualifiedname>
+        <briefdescription>
+<para>归还当前线程的缓存 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="282" column="10"/>
+        <references refid="classneforce_1_1memory__pool_1a518aee95027142e7f1b92842d8799fa5">flush_thread_cache</references>
+        <referencedby refid="classneforce_1_1memory__pool_1a518aee95027142e7f1b92842d8799fa5">flush_thread_cache</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a985b855406f71f4f6b359bda8d9267ae" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::memory_pool::purge</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>purge</name>
+        <qualifiedname>neforce::memory_pool::purge</qualifiedname>
+        <briefdescription>
+<para>归还所有可归还内存 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="287" column="10"/>
+        <references refid="classneforce_1_1memory__pool_1a985b855406f71f4f6b359bda8d9267ae">purge</references>
+        <referencedby refid="classneforce_1_1memory__pool_1a985b855406f71f4f6b359bda8d9267ae">purge</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1aa168225b81fc961da89d9cb02a121f6b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structneforce_1_1memory__pool_1_1statistics" kindref="compound">statistics</ref></type>
+        <definition>statistics neforce::memory_pool::stats</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>stats</name>
+        <qualifiedname>neforce::memory_pool::stats</qualifiedname>
+        <briefdescription>
+<para>收集统计信息 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>统计信息快照 </para>
+</simplesect>
+<simplesect kind="note"><para>结果为近似快照 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="294" column="17"/>
+        <references refid="classneforce_1_1memory__pool_1aa168225b81fc961da89d9cb02a121f6b">stats</references>
+        <referencedby refid="classneforce_1_1memory__pool_1aa168225b81fc961da89d9cb02a121f6b">stats</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a01526fcc89248c5000b945cf6c058799" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::memory_pool::verify</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>verify</name>
+        <qualifiedname>neforce::memory_pool::verify</qualifiedname>
+        <briefdescription>
+<para>校验内存池内部一致性 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>一致返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="300" column="11"/>
+        <references refid="classneforce_1_1memory__pool_1a01526fcc89248c5000b945cf6c058799">verify</references>
+        <referencedby refid="classneforce_1_1memory__pool_1a01526fcc89248c5000b945cf6c058799">verify</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1aedc9a718354b69e6bc9c2236b1d14fa0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::memory_pool::id</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>id</name>
+        <qualifiedname>neforce::memory_pool::id</qualifiedname>
+        <briefdescription>
+<para>查询本实例标识 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="305" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a62eb09cef250223c8918041d002c8fbd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1memory__pool_1_1options" kindref="compound">options</ref> &amp;</type>
+        <definition>const options &amp; neforce::memory_pool::config</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>config</name>
+        <qualifiedname>neforce::memory_pool::config</qualifiedname>
+        <briefdescription>
+<para>查询配置 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>配置引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="311" column="20"/>
+        <references refid="classneforce_1_1memory__pool_1a62eb09cef250223c8918041d002c8fbd">config</references>
+        <referencedby refid="classneforce_1_1memory__pool_1a62eb09cef250223c8918041d002c8fbd">config</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a4e1dd1c6a5d4b8e98c055e942237e864" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>static size_t neforce::memory_pool::block_size</definition>
+        <argsstring>(size_t class_index) noexcept</argsstring>
+        <name>block_size</name>
+        <qualifiedname>neforce::memory_pool::block_size</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>class_index</declname>
+        </param>
+        <briefdescription>
+<para>查询尺寸类对应的块大小 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>class_index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>尺寸类下标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>块大小（字节），下标越界时返回 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="318" column="20"/>
+        <references refid="classneforce_1_1memory__pool_1a4e1dd1c6a5d4b8e98c055e942237e864">block_size</references>
+        <referencedby refid="classneforce_1_1memory__pool_1a4e1dd1c6a5d4b8e98c055e942237e864">block_size</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a7fc634261473a0ab9ef72e6017697206" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>static size_t neforce::memory_pool::size_to_class</definition>
+        <argsstring>(size_t bytes) noexcept</argsstring>
+        <name>size_to_class</name>
+        <qualifiedname>neforce::memory_pool::size_to_class</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>bytes</declname>
+        </param>
+        <briefdescription>
+<para>查询请求字节数对应的尺寸类 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>尺寸类下标，超过小对象上限时返回 class_count </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="325" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="325" bodyend="333"/>
+        <references refid="classneforce_1_1memory__pool_1af12e56e0006d562876ab420279ad69c4" compoundref="memory__pool_8hpp" startline="87">class_count</references>
+        <references refid="classneforce_1_1memory__pool_1a48e48067698a6ebe7f91a22da980e92d" compoundref="memory__pool_8hpp" startline="102">lookup_max</references>
+        <references refid="classneforce_1_1memory__pool_1a7fc634261473a0ab9ef72e6017697206" compoundref="memory__pool_8hpp" startline="325" endline="333">size_to_class</references>
+        <references refid="classneforce_1_1memory__pool_1ac301aa3b41094f1de6e98bb0fa93ee7e" compoundref="memory__pool_8hpp" startline="97">small_max</references>
+        <referencedby refid="classneforce_1_1memory__pool_1a7fc634261473a0ab9ef72e6017697206" compoundref="memory__pool_8hpp" startline="325" endline="333">size_to_class</referencedby>
+        <referencedby refid="classneforce_1_1memory__pool_1aa96754debda23c3fe9e0c2ac9de78f83" compoundref="memory__pool_8hpp" startline="214" endline="234">try_allocate</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a3689ec4a44d0072c49450a9da719979e" prot="private" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::memory_pool::mark_block_free</definition>
+        <argsstring>(void *block) noexcept</argsstring>
+        <name>mark_block_free</name>
+        <qualifiedname>neforce::memory_pool::mark_block_free</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>block</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="338" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="338" bodyend="340"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1af1c24e4d6730f7c8ca84f7e500584600" prot="private" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::memory_pool::mark_block_live</definition>
+        <argsstring>(void *block) noexcept</argsstring>
+        <name>mark_block_live</name>
+        <qualifiedname>neforce::memory_pool::mark_block_live</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>block</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="342" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="342" bodyend="344"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a61347332d5f2f004d9f632df018c69ce" prot="private" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::memory_pool::block_is_free</definition>
+        <argsstring>(const void *block) noexcept</argsstring>
+        <name>block_is_free</name>
+        <qualifiedname>neforce::memory_pool::block_is_free</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>block</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="346" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="346" bodyend="348"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1af01d2681852586a185569e88daa32ceb" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>thread_cache &amp;</type>
+        <definition>static thread_cache &amp; neforce::memory_pool::current_cache</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>current_cache</name>
+        <qualifiedname>neforce::memory_pool::current_cache</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="415" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a73d217e05d876635f02b172765bd9d80" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::memory_pool::release_thread_cache</definition>
+        <argsstring>(thread_cache &amp;cache) noexcept</argsstring>
+        <name>release_thread_cache</name>
+        <qualifiedname>neforce::memory_pool::release_thread_cache</qualifiedname>
+        <param>
+          <type>thread_cache &amp;</type>
+          <declname>cache</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="416" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a20088a1432866d43defbedf21e0bd6dc" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1memory__pool_1a2e69553f0bdddba5babacb952d1f7354" kindref="member">memory_pool</ref> *</type>
+        <definition>static memory_pool * neforce::memory_pool::pool_for_id</definition>
+        <argsstring>(uint32_t id) noexcept</argsstring>
+        <name>pool_for_id</name>
+        <qualifiedname>neforce::memory_pool::pool_for_id</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="417" column="24"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a5dc321890409358f33505d7a4b6a085e" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::memory_pool::initialize</definition>
+        <argsstring>(const options &amp;opts) noexcept</argsstring>
+        <name>initialize</name>
+        <qualifiedname>neforce::memory_pool::initialize</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1memory__pool_1_1options" kindref="compound">options</ref> &amp;</type>
+          <declname>opts</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="399" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a5a6973a9b0bd376f8a1ae2a1c61471cd" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::memory_pool::release_all</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>release_all</name>
+        <qualifiedname>neforce::memory_pool::release_all</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="400" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1afe353e14acc27afe7e9d02279331039e" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::memory_pool::bind_cache</definition>
+        <argsstring>(thread_cache &amp;cache) noexcept</argsstring>
+        <name>bind_cache</name>
+        <qualifiedname>neforce::memory_pool::bind_cache</qualifiedname>
+        <param>
+          <type>thread_cache &amp;</type>
+          <declname>cache</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="401" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1aa6c233da87d41bee4ac24bba2bf77cc1" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::memory_pool::cache_trim</definition>
+        <argsstring>(thread_cache &amp;cache, size_t class_index) noexcept</argsstring>
+        <name>cache_trim</name>
+        <qualifiedname>neforce::memory_pool::cache_trim</qualifiedname>
+        <param>
+          <type>thread_cache &amp;</type>
+          <declname>cache</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>class_index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="402" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a9135269bfd4527ecbc02c262724d1b14" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::memory_pool::thread_region_fits</definition>
+        <argsstring>(size_t need) const noexcept</argsstring>
+        <name>thread_region_fits</name>
+        <qualifiedname>neforce::memory_pool::thread_region_fits</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>need</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="403" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a232fe65eaf038b37f4f2f7dd5553bcc3" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * neforce::memory_pool::refill</definition>
+        <argsstring>(thread_cache &amp;cache, size_t class_index) noexcept</argsstring>
+        <name>refill</name>
+        <qualifiedname>neforce::memory_pool::refill</qualifiedname>
+        <param>
+          <type>thread_cache &amp;</type>
+          <declname>cache</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>class_index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="404" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a5fe3e60877e51c99e768b5d5bd2d5dd6" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::return_blocks</definition>
+        <argsstring>(size_t class_index, void *head, size_t count) noexcept</argsstring>
+        <name>return_blocks</name>
+        <qualifiedname>neforce::memory_pool::return_blocks</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>class_index</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>head</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="405" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a677264c2f09432041bed07d2e9e7d197" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structneforce_1_1memory__pool_1_1span__header" kindref="compound">span_header</ref> *</type>
+        <definition>span_header * neforce::memory_pool::create_span</definition>
+        <argsstring>(size_t class_index) noexcept</argsstring>
+        <name>create_span</name>
+        <qualifiedname>neforce::memory_pool::create_span</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>class_index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="406" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1ab48d8b92f0e2e422c9c8095ed7adc141" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::memory_pool::destroy_span</definition>
+        <argsstring>(span_header *span) noexcept</argsstring>
+        <name>destroy_span</name>
+        <qualifiedname>neforce::memory_pool::destroy_span</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1memory__pool_1_1span__header" kindref="compound">span_header</ref> *</type>
+          <declname>span</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="407" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a4135f8c7d8bc631927fc70cc20e808fe" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * neforce::memory_pool::allocate_large</definition>
+        <argsstring>(size_t bytes, size_t align) noexcept</argsstring>
+        <name>allocate_large</name>
+        <qualifiedname>neforce::memory_pool::allocate_large</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>align</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="408" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a27430fcf11697e6e0e7b111e76a0b200" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::memory_pool::deallocate_large</definition>
+        <argsstring>(region_header *region) noexcept</argsstring>
+        <name>deallocate_large</name>
+        <qualifiedname>neforce::memory_pool::deallocate_large</qualifiedname>
+        <param>
+          <type>region_header *</type>
+          <declname>region</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="409" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1abfce4d1be37352c820ac80e25e142545" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>region_header *</type>
+        <definition>region_header * neforce::memory_pool::take_region_locked</definition>
+        <argsstring>(size_t need) noexcept</argsstring>
+        <name>take_region_locked</name>
+        <qualifiedname>neforce::memory_pool::take_region_locked</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>need</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="410" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a4e89f948cd9de09c1595ffca0bb7b008" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::memory_pool::keep_region_locked</definition>
+        <argsstring>(region_header *region, region_header *&amp;evicted) noexcept</argsstring>
+        <name>keep_region_locked</name>
+        <qualifiedname>neforce::memory_pool::keep_region_locked</qualifiedname>
+        <param>
+          <type>region_header *</type>
+          <declname>region</declname>
+        </param>
+        <param>
+          <type>region_header *&amp;</type>
+          <declname>evicted</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="411" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1ae8faa6faf6dcede46ad6962ca2b5c47a" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::memory_pool::return_region</definition>
+        <argsstring>(region_header *region) noexcept</argsstring>
+        <name>return_region</name>
+        <qualifiedname>neforce::memory_pool::return_region</qualifiedname>
+        <param>
+          <type>region_header *</type>
+          <declname>region</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="412" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1a0f05a978ae5dcd21ac81ebd3f5223127" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::memory_pool::release_region</definition>
+        <argsstring>(region_header *region) noexcept</argsstring>
+        <name>release_region</name>
+        <qualifiedname>neforce::memory_pool::release_region</qualifiedname>
+        <param>
+          <type>region_header *</type>
+          <declname>region</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="413" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1memory__pool_1ac96567ba4c8432f8ea7a9550e950c828" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * neforce::memory_pool::allocate_small</definition>
+        <argsstring>(thread_cache &amp;cache, size_t class_index) noexcept</argsstring>
+        <name>allocate_small</name>
+        <qualifiedname>neforce::memory_pool::allocate_small</qualifiedname>
+        <param>
+          <type>thread_cache &amp;</type>
+          <declname>cache</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>class_index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="414" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>高性能内存池 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>线程本地缓存、按尺寸类组织的中央 span 堆、操作系统虚拟内存层三层结构的内存池 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="31" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="31" bodyend="461"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1memory__pool_1a63aa79ad584fc02c13ae123249c9a724" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>active_bytes_</name></member>
+      <member refid="classneforce_1_1memory__pool_1ab9779486a3bdb3a7a7b8aaae036266e7" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>alive_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a59ebd34142c9d6f88562f4061910f515" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>all_regions_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a736115e0afb181e127a53c106a497f44" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>all_spans_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a937d18c4cce11e6153c96e0aa117bc69" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>allocate</name></member>
+      <member refid="classneforce_1_1memory__pool_1a4135f8c7d8bc631927fc70cc20e808fe" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>allocate_large</name></member>
+      <member refid="classneforce_1_1memory__pool_1ac96567ba4c8432f8ea7a9550e950c828" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>allocate_small</name></member>
+      <member refid="classneforce_1_1memory__pool_1afe353e14acc27afe7e9d02279331039e" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>bind_cache</name></member>
+      <member refid="classneforce_1_1memory__pool_1a61347332d5f2f004d9f632df018c69ce" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>block_is_free</name></member>
+      <member refid="classneforce_1_1memory__pool_1a4e1dd1c6a5d4b8e98c055e942237e864" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>block_size</name></member>
+      <member refid="classneforce_1_1memory__pool_1aa6c233da87d41bee4ac24bba2bf77cc1" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>cache_trim</name></member>
+      <member refid="classneforce_1_1memory__pool_1af12e56e0006d562876ab420279ad69c4" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>class_count</name></member>
+      <member refid="classneforce_1_1memory__pool_1a7f7acf0b18535c45dd8b177a7aaf7e50" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>classes_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a62eb09cef250223c8918041d002c8fbd" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>config</name></member>
+      <member refid="classneforce_1_1memory__pool_1a677264c2f09432041bed07d2e9e7d197" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>create_span</name></member>
+      <member refid="classneforce_1_1memory__pool_1af01d2681852586a185569e88daa32ceb" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>current_cache</name></member>
+      <member refid="classneforce_1_1memory__pool_1a8ec65475c46b2ec16352e4caf84f51a7" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>deallocate</name></member>
+      <member refid="classneforce_1_1memory__pool_1a27430fcf11697e6e0e7b111e76a0b200" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>deallocate_large</name></member>
+      <member refid="classneforce_1_1memory__pool_1ab48d8b92f0e2e422c9c8095ed7adc141" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>destroy_span</name></member>
+      <member refid="classneforce_1_1memory__pool_1a10335cb29d42889c6495ea0686423b8e" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>double_free_count</name></member>
+      <member refid="classneforce_1_1memory__pool_1a50ecb06ea1474786df5f78b70a622e69" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>double_free_releases_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a9d38bbec89e756aec7bd62edf262bca3" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>empty_bytes_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a518aee95027142e7f1b92842d8799fa5" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>flush_thread_cache</name></member>
+      <member refid="classneforce_1_1memory__pool_1a4fad5d033fc498016d53684c85e152bb" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>foreign_release_count</name></member>
+      <member refid="classneforce_1_1memory__pool_1a98b18eebb1d1fca899f2bf3d89bca80b" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>foreign_releases_</name></member>
+      <member refid="classneforce_1_1memory__pool_1abe88418bf498010c954adef63b898686" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>free_block_magic</name></member>
+      <member refid="classneforce_1_1memory__pool_1aedc9a718354b69e6bc9c2236b1d14fa0" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>id</name></member>
+      <member refid="classneforce_1_1memory__pool_1ac923ffcd3f18df645f1dd5275c06bfb2" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>id_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a5dc321890409358f33505d7a4b6a085e" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>initialize</name></member>
+      <member refid="classneforce_1_1memory__pool_1a4e89f948cd9de09c1595ffca0bb7b008" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>keep_region_locked</name></member>
+      <member refid="classneforce_1_1memory__pool_1a494013e9e3c5da619cf4545e5c7374f1" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>large_mapped_bytes_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a48e48067698a6ebe7f91a22da980e92d" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>lookup_max</name></member>
+      <member refid="classneforce_1_1memory__pool_1a3689ec4a44d0072c49450a9da719979e" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>mark_block_free</name></member>
+      <member refid="classneforce_1_1memory__pool_1af1c24e4d6730f7c8ca84f7e500584600" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>mark_block_live</name></member>
+      <member refid="classneforce_1_1memory__pool_1a2e69553f0bdddba5babacb952d1f7354" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>memory_pool</name></member>
+      <member refid="classneforce_1_1memory__pool_1ab80abbfff124a481c89c05451e67a46d" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>memory_pool</name></member>
+      <member refid="classneforce_1_1memory__pool_1ac4cff6b3789b7d791c5384569d2b7b5e" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>memory_pool</name></member>
+      <member refid="classneforce_1_1memory__pool_1adf9e3400984b92670a3622030683ba89" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>memory_pool</name></member>
+      <member refid="classneforce_1_1memory__pool_1a5a0ac9bbb8f5acec9954e738d8255f19" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>min_align</name></member>
+      <member refid="classneforce_1_1memory__pool_1accf55e9e77edf596c6b32ba000ddbc5d" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1memory__pool_1a29c6e73f215e908a3c5605cf38f8a080" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1memory__pool_1a069d2f4ef19ccb7219ac916f2f65d3d1" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>options_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a0eb63e4db63bad7a8e7a87be061bb25e" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>os_map_calls_</name></member>
+      <member refid="classneforce_1_1memory__pool_1af04c9acfc3d514fac6c600d3271ff150" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>os_mapped_bytes_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a528319259dc4ffc063a54098fead3532" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>os_unmap_calls_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a07ee3d05cd7b00f720e71c6df75cd700" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>owns</name></member>
+      <member refid="classneforce_1_1memory__pool_1af1b9a8e11370be0af611cff5878ab366" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>peak_active_bytes_</name></member>
+      <member refid="classneforce_1_1memory__pool_1acf117ea55449a2f702f17797ffab2257" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>peak_mapped_bytes_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a20088a1432866d43defbedf21e0bd6dc" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>pool_for_id</name></member>
+      <member refid="classneforce_1_1memory__pool_1a985b855406f71f4f6b359bda8d9267ae" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>purge</name></member>
+      <member refid="classneforce_1_1memory__pool_1a66a122cf50874383097d2c6468cf350a" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>reallocate</name></member>
+      <member refid="classneforce_1_1memory__pool_1a232fe65eaf038b37f4f2f7dd5553bcc3" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>refill</name></member>
+      <member refid="classneforce_1_1memory__pool_1ab755b076c53155f3bb398ae65a2d4d6a" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>region_cache_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a4d070c0d88bb70b936d7541e3ee94b34" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>region_cache_count_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a1900f4bb0982fe93aff4e6a9870627a7" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>region_cache_slots</name></member>
+      <member refid="classneforce_1_1memory__pool_1a1279443b83df56a4fddde0f15d34800a" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>region_lock_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a45476d11480983cbf01953aa618d9c9e" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>registry_lock_</name></member>
+      <member refid="classneforce_1_1memory__pool_1af13415e7427fb17fe8411216be9d7a3e" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>registry_slot_</name></member>
+      <member refid="classneforce_1_1memory__pool_1a5a6973a9b0bd376f8a1ae2a1c61471cd" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>release_all</name></member>
+      <member refid="classneforce_1_1memory__pool_1a0f05a978ae5dcd21ac81ebd3f5223127" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>release_region</name></member>
+      <member refid="classneforce_1_1memory__pool_1a73d217e05d876635f02b172765bd9d80" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>release_thread_cache</name></member>
+      <member refid="classneforce_1_1memory__pool_1a5fe3e60877e51c99e768b5d5bd2d5dd6" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>return_blocks</name></member>
+      <member refid="classneforce_1_1memory__pool_1ae8faa6faf6dcede46ad6962ca2b5c47a" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>return_region</name></member>
+      <member refid="classneforce_1_1memory__pool_1a7fc634261473a0ab9ef72e6017697206" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>size_to_class</name></member>
+      <member refid="classneforce_1_1memory__pool_1ad756f60f9d2c2bc9fdd66fe53ebed3d2" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>small_class_by_128</name></member>
+      <member refid="classneforce_1_1memory__pool_1a906e8f41ad99ea0d63cd7323fc97d791" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>small_class_by_16</name></member>
+      <member refid="classneforce_1_1memory__pool_1a8dd3acff05b657f48ef8388ecdf4ac4d" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>small_mapped_bytes_</name></member>
+      <member refid="classneforce_1_1memory__pool_1ac301aa3b41094f1de6e98bb0fa93ee7e" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>small_max</name></member>
+      <member refid="classneforce_1_1memory__pool_1aa168225b81fc961da89d9cb02a121f6b" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>stats</name></member>
+      <member refid="classneforce_1_1memory__pool_1abfce4d1be37352c820ac80e25e142545" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>take_region_locked</name></member>
+      <member refid="classneforce_1_1memory__pool_1a9135269bfd4527ecbc02c262724d1b14" prot="private" virt="non-virtual"><scope>neforce::memory_pool</scope><name>thread_region_fits</name></member>
+      <member refid="classneforce_1_1memory__pool_1a1f4b11095a165d0afb9cdd8b2bed9990" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>thread_region_slots</name></member>
+      <member refid="classneforce_1_1memory__pool_1aa96754debda23c3fe9e0c2ac9de78f83" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>try_allocate</name></member>
+      <member refid="classneforce_1_1memory__pool_1a2ace3e4d2d2cd32043bad674fcc95891" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>usable_size</name></member>
+      <member refid="classneforce_1_1memory__pool_1a01526fcc89248c5000b945cf6c058799" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>verify</name></member>
+      <member refid="classneforce_1_1memory__pool_1a770101240842db9e8d76d7f6dba51b3d" prot="public" virt="non-virtual"><scope>neforce::memory_pool</scope><name>~memory_pool</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

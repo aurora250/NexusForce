@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: NexusForce</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('index.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,40 +114,102 @@ $(function(){initNavTree('index.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__m_a_i_n_p_a_g_e"></a></p>
-<p><a href="https://vcpkg.io"><img src="https://img.shields.io/badge/vcpkg-Enabled-0A7FAA?style=flat-square&amp;logo=vcpkg&amp;logoColor=white" alt="vcpkg" class="inline"/></a> <a href="https://cmake.org"><img src="https://img.shields.io/badge/CMake-3.19+-064C8B?style=flat-square&amp;logo=cmake&amp;logoColor=white" alt="CMake" class="inline"/></a> <a href="https://isocpp.org"><img src="https://img.shields.io/badge/C++-14/17/20-00599C?style=flat-square&amp;logo=cplusplus&amp;logoColor=white" alt="C++" class="inline"/></a> <a href="https://github.com/aurora250/NexusForce/actions/workflows/codeql.yml"><img src="https://github.com/aurora250/NexusForce/workflows/CodeQL%20Analysis/badge.svg" alt="CodeQL" style="pointer-events: none;" class="inline"/></a> <a href="https://clang.llvm.org/docs/ClangFormat.html"><img src="https://img.shields.io/badge/Clang--Format-19.0-blue?style=flat-square&amp;logo=llvm&amp;logoColor=white" alt="Clang Format" class="inline"/></a> <a href="https://clang.llvm.org/extra/clang-tidy/"><img src="https://img.shields.io/badge/Clang--Tidy-Passed-brightgreen?style=flat-square&amp;logo=llvm&amp;logoColor=white" alt="Clang Tidy" class="inline"/></a> <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"><img src="https://img.shields.io/badge/C%2B%2B%20Core%20Guidelines-Checked-00599C?style=flat-square&amp;logo=cplusplus&amp;logoColor=white" alt="C++ Core Guidelines" class="inline"/></a> <a href="https://valgrind.org"><img src="https://img.shields.io/badge/Valgrind-Passed-2E8B57?style=flat-square&amp;logo=valgrind&amp;logoColor=white" alt="Valgrind" class="inline"/></a> <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-F9A825?style=flat-square" alt="License" class="inline"/></a> <a href="https://nexusforce.org.cn"><img src="https://img.shields.io/badge/Docs-Website-1565C0?style=flat-square&amp;logo=readthedocs&amp;logoColor=white" alt="Docs" class="inline"/></a> <a href="https://github.com/aurora250/NexusForce/pulls"><img src="https://img.shields.io/badge/PRs-Welcome-4CAF50?style=flat-square&amp;logo=git&amp;logoColor=white" alt="PRs Welcome" class="inline"/></a></p>
+<p><a href="https://vcpkg.io"><img src="https://img.shields.io/badge/vcpkg-Enabled-0A7FAA?style=flat-square&amp;logo=vcpkg&amp;logoColor=white" alt="vcpkg" class="inline"/></a> <a href="https://cmake.org"><img src="https://img.shields.io/badge/CMake-3.21+-064C8B?style=flat-square&amp;logo=cmake&amp;logoColor=white" alt="CMake" class="inline"/></a> <a href="https://isocpp.org"><img src="https://img.shields.io/badge/C++-14/17/20-00599C?style=flat-square&amp;logo=cplusplus&amp;logoColor=white" alt="C++" class="inline"/></a> <a href="https://github.com/aurora250/NexusForce/actions/workflows/codeql.yml"><img src="https://github.com/aurora250/NexusForce/workflows/CodeQL%20Analysis/badge.svg" alt="CodeQL" style="pointer-events: none;" class="inline"/></a> <a href="https://clang.llvm.org/docs/ClangFormat.html"><img src="https://img.shields.io/badge/Clang--Format-19.0-blue?style=flat-square&amp;logo=llvm&amp;logoColor=white" alt="Clang Format" class="inline"/></a> <a href="https://clang.llvm.org/extra/clang-tidy/"><img src="https://img.shields.io/badge/Clang--Tidy-Passed-brightgreen?style=flat-square&amp;logo=llvm&amp;logoColor=white" alt="Clang Tidy" class="inline"/></a> <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"><img src="https://img.shields.io/badge/C%2B%2B%20Core%20Guidelines-Checked-00599C?style=flat-square&amp;logo=cplusplus&amp;logoColor=white" alt="C++ Core Guidelines" class="inline"/></a> <a href="https://valgrind.org"><img src="https://img.shields.io/badge/Valgrind-Passed-2E8B57?style=flat-square&amp;logo=valgrind&amp;logoColor=white" alt="Valgrind" class="inline"/></a> <a href="https://github.com/the-shop/mitnc/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square" alt="License" class="inline"/></a> <a href="https://nexusforce.org.cn"><img src="https://img.shields.io/badge/Docs-Website-1565C0?style=flat-square&amp;logo=readthedocs&amp;logoColor=white" alt="Docs" class="inline"/></a> <a href="https://github.com/aurora250/NexusForce/pulls"><img src="https://img.shields.io/badge/PRs-Welcome-4CAF50?style=flat-square&amp;logo=git&amp;logoColor=white" alt="PRs Welcome" class="inline"/></a></p>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 📖 项目简介</h1>
 <p>本项目旨在建立**功能健全、风格统一、可读性强、社区共建、跨平台兼容**的工业级现代 C++ 开发库。通过清晰的架构设计、规范的代码实现、丰富的设计模式应用， 为项目开发提供实用的工具集，同时也为学习者提供理解底层原理的实践载体，建立从学习到生产的连接点。</p>
+<p>v1.0.0 开始承诺：**次版本号更新保持 API 兼容，主版本号更新包含不兼容变更**</p>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 🖥️ 支持环境</h1>
+<p>所有支持组合均为 **64 位**，支持 **C++14 / 17 / 20**。</p>
+<blockquote class="doxtable">
+<p>建议使用 C++17 及以上获得最佳的性能体验；使用 C++ 20 体验 NexusForce 高度集成的高性能协程架构。 </p>
+</blockquote>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">项目  </th><th class="markdownTableHeadNone">详情  </th></tr>
+<th class="markdownTableHeadNone">操作系统  </th><th class="markdownTableHeadNone">MSVC  </th><th class="markdownTableHeadNone">Clang  </th><th class="markdownTableHeadNone">GCC  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">操作系统  </td><td class="markdownTableBodyNone">🪟 WINDOWS / 🐧 LINUX  </td></tr>
+<td class="markdownTableBodyNone"><b>Windows</b>  </td><td class="markdownTableBodyNone">x86_64 · ARM64  </td><td class="markdownTableBodyNone">x86_64 · ARM64  </td><td class="markdownTableBodyNone">—  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">架构  </td><td class="markdownTableBodyNone">X86 / ARM / RISC-V (LINUX) / LOONGARCH (LINUX)  </td></tr>
+<td class="markdownTableBodyNone"><b>Linux</b>  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">x86_64 · ARM64 · RISC-V · LoongArch  </td><td class="markdownTableBodyNone">x86_64 · ARM64 · RISC-V · LoongArch  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">位宽  </td><td class="markdownTableBodyNone">64位  </td></tr>
+<td class="markdownTableBodyNone"><b>macOS</b>  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">x86_64 · ARM64  </td><td class="markdownTableBodyNone">—  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">编译器  </td><td class="markdownTableBodyNone">MSVC (Windows) / ClangCL (Windows) / Clang (Windows, Linux) / GCC (Linux)  </td></tr>
+<td class="markdownTableBodyNone"><b>FreeBSD</b>  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">x86_64 · ARM64  </td><td class="markdownTableBodyNone">x86_64 · ARM64  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+组合清单</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">#  </th><th class="markdownTableHeadNone">操作系统  </th><th class="markdownTableHeadNone">编译器  </th><th class="markdownTableHeadNone">架构  </th><th class="markdownTableHeadNone">Target Triple  </th><th class="markdownTableHeadNone">支持等级  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">C++ 标准  </td><td class="markdownTableBodyNone">14 / 17 / 20  </td></tr>
+<td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">Windows  </td><td class="markdownTableBodyNone">MSVC  </td><td class="markdownTableBodyNone">x86_64  </td><td class="markdownTableBodyNone"><span class="tt">x86_64-pc-windows-msvc</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone">Windows  </td><td class="markdownTableBodyNone">MSVC  </td><td class="markdownTableBodyNone">ARM64  </td><td class="markdownTableBodyNone"><span class="tt">aarch64-pc-windows-msvc</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">3  </td><td class="markdownTableBodyNone">Windows  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyNone">x86_64  </td><td class="markdownTableBodyNone"><span class="tt">x86_64-pc-windows-msvc</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">4  </td><td class="markdownTableBodyNone">Windows  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyNone">ARM64  </td><td class="markdownTableBodyNone"><span class="tt">aarch64-pc-windows-msvc</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">5  </td><td class="markdownTableBodyNone">Linux  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyNone">x86_64  </td><td class="markdownTableBodyNone"><span class="tt">x86_64-unknown-linux-gnu</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">6  </td><td class="markdownTableBodyNone">Linux  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyNone">ARM64  </td><td class="markdownTableBodyNone"><span class="tt">aarch64-unknown-linux-gnu</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">7  </td><td class="markdownTableBodyNone">Linux  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyNone">RISC-V  </td><td class="markdownTableBodyNone"><span class="tt">riscv64-unknown-linux-gnu</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">8  </td><td class="markdownTableBodyNone">Linux  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyNone">LoongArch  </td><td class="markdownTableBodyNone"><span class="tt">loongarch64-unknown-linux-gnu</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">9  </td><td class="markdownTableBodyNone">Linux  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyNone">x86_64  </td><td class="markdownTableBodyNone"><span class="tt">x86_64-unknown-linux-gnu</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">10  </td><td class="markdownTableBodyNone">Linux  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyNone">ARM64  </td><td class="markdownTableBodyNone"><span class="tt">aarch64-unknown-linux-gnu</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">11  </td><td class="markdownTableBodyNone">Linux  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyNone">RISC-V  </td><td class="markdownTableBodyNone"><span class="tt">riscv64-unknown-linux-gnu</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">12  </td><td class="markdownTableBodyNone">Linux  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyNone">LoongArch  </td><td class="markdownTableBodyNone"><span class="tt">loongarch64-unknown-linux-gnu</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">13  </td><td class="markdownTableBodyNone">macOS  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyNone">ARM64  </td><td class="markdownTableBodyNone"><span class="tt">arm64-apple-darwin25.5</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">14  </td><td class="markdownTableBodyNone">macOS  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyNone">x86_64  </td><td class="markdownTableBodyNone"><span class="tt">x86_64-apple-darwin25.5</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">15  </td><td class="markdownTableBodyNone">FreeBSD  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyNone">x86_64  </td><td class="markdownTableBodyNone"><span class="tt">x86_64-unknown-freebsd</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">16  </td><td class="markdownTableBodyNone">FreeBSD  </td><td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyNone">ARM64  </td><td class="markdownTableBodyNone"><span class="tt">aarch64-unknown-freebsd</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">17  </td><td class="markdownTableBodyNone">FreeBSD  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyNone">x86_64  </td><td class="markdownTableBodyNone"><span class="tt">x86_64-unknown-freebsd</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">18  </td><td class="markdownTableBodyNone">FreeBSD  </td><td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyNone">ARM64  </td><td class="markdownTableBodyNone"><span class="tt">aarch64-unknown-freebsd</span>  </td><td class="markdownTableBodyNone">Tier 1  </td></tr>
+</table>
+<blockquote class="doxtable">
+<p>¹ Windows 上 Clang 指 **ClangCL**。</p>
+<p>² RISC-V / LoongArch 需 GCC ≥ 13 或 Clang ≥ 17；FreeBSD GCC 建议 ≥ 13。</p>
+<p>³ FreeBSD 的 Clang 链接 libc++，GCC 链接 libstdc++，ABI 不通用，不要在同一进程中混用二者的二进制。 </p>
+</blockquote>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+支持等级</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">等级  </th><th class="markdownTableHeadNone">含义  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Tier 1  </td><td class="markdownTableBodyNone">CI 保证  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Tier 2  </td><td class="markdownTableBodyNone">发布前验证  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Tier 3  </td><td class="markdownTableBodyNone">自行编译  </td></tr>
 </table>
 <blockquote class="doxtable">
 <p>本库欢迎开发者进行更多环境的兼容性开发，欢迎您进行贡献。 </p>
 </blockquote>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 ✨ 工程质量</h1>
 <p>NexusForce 严格遵循现代 C++ 工程最佳实践，通过多层次自动化检查确保代码健壮性与可读性。</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">指标  </th><th class="markdownTableHeadNone">状态  </th><th class="markdownTableHeadNone">说明  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">📊 <b>代码规模</b>  </td><td class="markdownTableBodyNone">18万+ 行  </td><td class="markdownTableBodyNone">核心库源码与头文件 11万+ 行，测试代码 6万+ 行  </td></tr>
+<td class="markdownTableBodyNone">📊 <b>代码规模</b>  </td><td class="markdownTableBodyNone">38万+ 行  </td><td class="markdownTableBodyNone">源码与头文件 25万+ 行，测试代码 13万+ 行  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">🔒 <b>CodeQL 安全分析</b>  </td><td class="markdownTableBodyNone"><b>0 漏洞</b>  </td><td class="markdownTableBodyNone">全规则集  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -134,16 +217,18 @@ $(function(){initNavTree('index.html','',''); });
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">🎨 <b>Clang-Format 代码风格</b>  </td><td class="markdownTableBodyNone"><b>强制统一</b>  </td><td class="markdownTableBodyNone">配置严格，格式统一  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">💧 <b>动态内存检查</b>  </td><td class="markdownTableBodyNone"><b>0 泄漏</b>  </td><td class="markdownTableBodyNone">全量测试  </td></tr>
+<td class="markdownTableBodyNone">💧 <b>valgrind 内存检查</b>  </td><td class="markdownTableBodyNone"><b>0 泄漏</b>  </td><td class="markdownTableBodyNone">全量测试  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">🧪 <b>Sanitizer 检查</b>  </td><td class="markdownTableBodyNone"><b>已接入</b>  </td><td class="markdownTableBodyNone">ASan / UBSan / TSan 独立 CI 矩阵  </td></tr>
 </table>
 <blockquote class="doxtable">
-<p><a href=".clang-tidy"><span class="tt">.clang-tidy</span></a> 包含约 60 项显式豁免，<a href=".clang-format"><span class="tt">.clang-format</span></a> 包含多项风格定制。 每一项均针对底层系统编程的固有需求，遵循"默认严格，按需放开"原则。 </p>
+<p><a href="https://github.com/aurora250/NexusForce/blob/dev/.clang-tidy"><span class="tt">.clang-tidy</span></a> 包含约 60 项显式豁免，<a href="https://github.com/aurora250/NexusForce/blob/dev/.clang-format"><span class="tt">.clang-format</span></a> 包含多项风格定制。 每一项均针对底层系统编程的固有需求，遵循"默认严格，按需放开"原则。 </p>
 </blockquote>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 📡 标准合规</h1>
 <p>NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，确保行为可预测、互操作性强且安全可靠。以下为关键组件的标准映射：</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 🌐 网络协议与互联网标准</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -165,7 +250,7 @@ $(function(){initNavTree('index.html','',''); });
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>UUID 生成</b>  </td><td class="markdownTableBodyNone"><a href="https://www.rfc-editor.org/rfc/rfc4122">RFC 4122</a>, <a href="https://www.rfc-editor.org/rfc/rfc9562">RFC 9562</a>  </td><td class="markdownTableBodyNone">UUID v4（随机）与 v7（时间有序）生成规范  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 📁 配置文件格式</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -179,7 +264,7 @@ $(function(){initNavTree('index.html','',''); });
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>SQL</b>  </td><td class="markdownTableBodyNone"><a href="https://www.iso.org/standard/16663.html">ISO/IEC 9075</a> (SQL-92 及后续版本)  </td><td class="markdownTableBodyNone">生成符合 ANSI SQL 与支持数据库方言的语句  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 🔐 密码学与安全算法</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -187,17 +272,45 @@ $(function(){initNavTree('index.html','',''); });
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>AES-256 加密</b>  </td><td class="markdownTableBodyNone"><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf">NIST FIPS 197</a>, <a href="https://www.iso.org/standard/54531.html">ISO/IEC 18033-3</a>  </td><td class="markdownTableBodyNone">高级加密标准，支持 ECB/CBC/GCM 模式（<a href="https://csrc.nist.gov/pubs/sp/800/38/a/final">NIST SP 800-38A</a> / <a href="https://csrc.nist.gov/pubs/sp/800/38/d/final">SP 800-38D</a>）  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><b>ChaCha20-Poly1305 AEAD</b>  </td><td class="markdownTableBodyNone"><a href="https://www.rfc-editor.org/rfc/rfc8439.html">IETF RFC 8439</a>  </td><td class="markdownTableBodyNone">ChaCha20 流密码 + Poly1305 认证器，AEAD 认证加密，支持关联数据（AAD）  </td></tr>
+<td class="markdownTableBodyNone"><b>AES-128/192/256-GCM</b>  </td><td class="markdownTableBodyNone"><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf">NIST FIPS 197</a>, <a href="https://csrc.nist.gov/pubs/sp/800/38/d/final">NIST SP 800-38D</a>  </td><td class="markdownTableBodyNone">面向 TLS 记录的 AEAD；x86_64 使用 AES-NI + PCLMUL，aarch64 使用 ARMv8 Crypto Extensions，其余架构使用常数时间标量实现  </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>ChaCha20-Poly1305 AEAD</b>  </td><td class="markdownTableBodyNone"><a href="https://www.rfc-editor.org/rfc/rfc8439.html">IETF RFC 8439</a>  </td><td class="markdownTableBodyNone">ChaCha20 流密码 + Poly1305 认证器，AEAD 认证加密，支持关联数据（AAD）  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>SHA-256 哈希</b>  </td><td class="markdownTableBodyNone"><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">NIST FIPS 180-4</a>, <a href="https://www.rfc-editor.org/rfc/rfc6234">RFC 6234</a>  </td><td class="markdownTableBodyNone">安全哈希算法（SHA-2 家族），256 位输出  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>SHA-384 哈希</b>  </td><td class="markdownTableBodyNone"><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">NIST FIPS 180-4</a>, <a href="https://www.rfc-editor.org/rfc/rfc6234">RFC 6234</a>  </td><td class="markdownTableBodyNone">安全哈希算法（SHA-2 家族），384 位输出，供 TLS 1.2/1.3 套件使用  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>SHA-512 哈希</b>  </td><td class="markdownTableBodyNone"><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">NIST FIPS 180-4</a>, <a href="https://www.rfc-editor.org/rfc/rfc6234">RFC 6234</a>  </td><td class="markdownTableBodyNone">安全哈希算法（SHA-2 家族），512 位输出，面向 64 位平台  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>BLAKE2b / BLAKE2s</b>  </td><td class="markdownTableBodyNone"><a href="https://www.rfc-editor.org/rfc/rfc7693.html">IETF RFC 7693</a>  </td><td class="markdownTableBodyNone">可变长度输出（1-64 / 1-32 字节），支持密钥化，12 / 10 轮  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>BLAKE3</b>  </td><td class="markdownTableBodyNone"><a href="https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf">BLAKE3 规范</a>  </td><td class="markdownTableBodyNone">Merkle 树哈希、可扩展输出、密钥化与密钥派生模式，AVX2 八路并行压缩  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>HKDF</b>  </td><td class="markdownTableBodyNone"><a href="https://www.rfc-editor.org/rfc/rfc5869.html">IETF RFC 5869</a>  </td><td class="markdownTableBodyNone">基于 HMAC-SHA256 / SHA-384 / SHA-512 的提取-扩展密钥派生  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>RSA</b>  </td><td class="markdownTableBodyNone"><a href="https://www.rfc-editor.org/rfc/rfc8017.html">IETF RFC 8017</a>  </td><td class="markdownTableBodyNone">RSASSA-PKCS1-v1_5 / RSASSA-PSS 签名验签、CRT 加速与 RSA blinding、PKCS#1 / PKCS#8 解析、Miller-Rabin 密钥生成  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>ECDSA / ECDH</b>  </td><td class="markdownTableBodyNone"><a href="https://www.secg.org/sec2-v2.pdf">SEC 2</a>, <a href="https://www.rfc-editor.org/rfc/rfc6979.html">IETF RFC 6979</a>  </td><td class="markdownTableBodyNone">P-256 / P-384 / P-521、RFC 6979 确定性 ECDSA、ECDH 共享密钥与压缩点解析  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Ed25519 / X25519</b>  </td><td class="markdownTableBodyNone"><a href="https://www.rfc-editor.org/rfc/rfc8032.html">IETF RFC 8032</a>, <a href="https://www.rfc-editor.org/rfc/rfc7748.html">IETF RFC 7748</a>  </td><td class="markdownTableBodyNone">爱德华兹曲线签名与蒙哥马利曲线密钥交换  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>X.509</b>  </td><td class="markdownTableBodyNone"><a href="https://www.rfc-editor.org/rfc/rfc5280.html">IETF RFC 5280</a>, <a href="https://www.rfc-editor.org/rfc/rfc6125.html">IETF RFC 6125</a>  </td><td class="markdownTableBodyNone">证书解析、SAN/CN 主机名校验、证书链验证与系统根证书  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>ASN.1 DER / PEM</b>  </td><td class="markdownTableBodyNone"><a href="https://www.itu.int/rec/T-REC-X.690">ITU-T X.690</a>, <a href="https://www.rfc-editor.org/rfc/rfc7468.html">IETF RFC 7468</a>  </td><td class="markdownTableBodyNone">严格 DER 读写（context 标签、深度/长度上限）与 PEM 编解码  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>bcrypt</b>  </td><td class="markdownTableBodyNone"><a href="https://www.usenix.org/legacy/events/usenix99/provos/provos_html/">Provos &amp; Mazières (1999)</a>  </td><td class="markdownTableBodyNone">自适应口令哈希，<span class="tt">$2b$</span> 格式，cost 4-31，常数时间校验  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>SHA-1 哈希</b>  </td><td class="markdownTableBodyNone"><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">NIST FIPS 180-4</a> (历史兼容)  </td><td class="markdownTableBodyNone">⚠️ 已标注安全警告（<a href="https://shattered.io/">SHAttered</a> 碰撞攻击）  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>MD5 哈希</b>  </td><td class="markdownTableBodyNone"><a href="https://www.rfc-editor.org/rfc/rfc1321">RFC 1321</a> (历史兼容)  </td><td class="markdownTableBodyNone">⚠️ 已标注安全警告，仅用于非安全校验场景  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>百分号编码</b>  </td><td class="markdownTableBodyNone"><a href="https://www.rfc-editor.org/rfc/rfc3986.html#section-2.1">RFC 3986 §2.1</a>, <a href="https://url.spec.whatwg.org/">WHATWG URL</a>  </td><td class="markdownTableBodyNone">URI 分量百分号编码与 <span class="tt">application/x-www-form-urlencoded</span>（空格转 <span class="tt">+</span>）变体  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Base32 编码</b>  </td><td class="markdownTableBodyNone"><a href="https://www.rfc-editor.org/rfc/rfc4648.html#section-6">RFC 4648 §6</a>, <a href="https://www.rfc-editor.org/rfc/rfc4648.html#section-7">RFC 4648 §7</a>  </td><td class="markdownTableBodyNone">标准与 base32hex 编解码，大小写不敏感且兼容省略填充  </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>Base64 编码</b>  </td><td class="markdownTableBodyNone"><a href="https://www.rfc-editor.org/rfc/rfc4648.html#section-4">RFC 4648 §4</a>, <a href="https://www.rfc-editor.org/rfc/rfc4648.html#section-5">RFC 4648 §5</a>  </td><td class="markdownTableBodyNone">标准与 URL 安全 Base64 编解码，严格填充规则与非法字符检测  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 🔤 字符编码与国际化</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -209,7 +322,7 @@ $(function(){initNavTree('index.html','',''); });
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>字节大小单位</b>  </td><td class="markdownTableBodyNone"><a href="https://www.iso.org/standard/31898.html">IEC 80000-13:2008</a>, <a href="https://standards.ieee.org/ieee/1541/10790/">IEEE 1541-2021</a>, <a href="https://www.bipm.org/en/publications/si-brochure">BIPM SI Brochure (9th Ed.)</a>  </td><td class="markdownTableBodyNone">二进制前缀 (KiB/MiB/GiB) 与十进制前缀 (kB/MB/GB)  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 📐 数据结构与算法</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -227,7 +340,7 @@ $(function(){initNavTree('index.html','',''); });
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>布隆过滤器</b>  </td><td class="markdownTableBodyNone"><a href="https://doi.org/10.1145/362686.362692">Bloom (1970)</a>, <a href="https://doi.org/10.1080/15427951.2004.10129096">Broder &amp; Mitzenmacher (2004)</a>, <a href="https://doi.org/10.1002/rsa.20208">Kirsch &amp; Mitzenmacher (2006)</a>  </td><td class="markdownTableBodyNone">双哈希优化的概率性集合成员查询结构，O(k) 插入/查询，支持最优参数 (m, k) 推导与误报率估算  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 ⚙️ 系统、并发与命令行</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -239,7 +352,7 @@ $(function(){initNavTree('index.html','',''); });
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>日期与时间</b>  </td><td class="markdownTableBodyNone"><a href="https://www.iso.org/standard/70907.html">ISO 8601-1:2019</a>, <a href="https://www.rfc-editor.org/rfc/rfc3339">RFC 3339</a>, <a href="https://pubs.opengroup.org/onlinepubs/9699919799/">POSIX 时间戳</a>  </td><td class="markdownTableBodyNone">公历计算、儒略日转换与 Unix 纪元处理  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 🎨 图形、色彩与数学</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -257,85 +370,114 @@ $(function(){initNavTree('index.html','',''); });
 <p>所有涉及上述标准的组 (group)，均在其注释中标注了具体的标准章节号与官方链接，开发者可随时溯源验证。 </p>
 </blockquote>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 🚀 特性</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 🔄 并发与异步 (Async)</h2>
 <ul>
-<li><b><span class="tt">thread_pool</span></b> - 基于 NUMA 感知任务窃取与多策略定制的高性能线程池，性能测试详见 线程池性能测试记录</li>
-<li><b><span class="tt">io_context</span></b> - 异步 I/O 执行上下文，统一事件循环、定时器与取消模型</li>
-<li><b><span class="tt">cancellation_slot</span></b> - 支持 <span class="tt">async_connect</span> / <span class="tt">async_read</span> / <span class="tt">async_write</span> 可中断异步 I/O</li>
-<li><b><span class="tt">timer_scheduler</span>/<span class="tt">basic_timer</span></b> - 基于红黑树的定时任务调度，支持任务取消标志</li>
-<li><b><span class="tt">async_stream</span></b> - 异步流抽象接口，统一读写协议</li>
-<li><b><span class="tt">async_read()</span> / <span class="tt">async_write()</span></b> - 自由函数组合器，基于 <span class="tt">shared_from_this</span> 自动处理部分读写重试</li>
+<li><b><span class="tt">thread_pool</span></b> - 基于 NUMA 感知任务窃取与多策略定制的高性能线程池，性能测试详见 <a href="https://github.com/aurora250/NexusForce/blob/dev/benchmark/async/thread_pool/PERFORMANCE.md">线程池性能测试记录</a></li>
+<li><b><span class="tt">reactor</span></b> - 异步 I/O 执行上下文，支持 readiness/completion 双后端，统一事件循环、定时器与取消模型</li>
+<li><b><span class="tt">cancellation_slot</span></b> - 可中断的协程 I/O</li>
+<li><b><span class="tt">heap_timer</span></b> - 最小堆定时器</li>
+<li><b><span class="tt">stream</span></b> - 完成契约接口，每次 <span class="tt">async_read_some</span> / <span class="tt">async_write_some</span> 恰好一次完成，<span class="tt">read_into</span> 支持注册缓冲零拷贝读</li>
+<li><b><span class="tt">async_read()</span> / <span class="tt">async_write()</span></b> - 协程组合器，持续读写直到填满或写完，并提供 scatter-gather 与 <span class="tt">dynamic_buffer</span> 重载</li>
 <li><b><span class="tt">thread_pool_executor</span></b> - 将 <span class="tt">thread_pool::submit_task()</span> 适配为标准 executor 接口</li>
 <li><b><span class="tt">generator</span>/<span class="tt">task</span></b> - 协程原语和任务生成器</li>
-<li><b><span class="tt">virtual_thread</span></b> - C#风格的轻量级协程</li>
+<li><b><span class="tt">fiber</span></b> - 有栈协程原语 <span class="tt">context</span> / <span class="tt">virtual_stack_allocator</span> / <span class="tt">task</span></li>
 <li><b><span class="tt">connection</span>/<span class="tt">signal</span>/<span class="tt">signal_base</span></b> - 观察者模式的信号槽，<span class="tt">signal_base</span> 提供类型擦除基类支持反射驱动的动态连接</li>
 <li><b><span class="tt">call_once</span></b> - 基于FUTEX的多线程单次调用实现</li>
-<li><b>停止令牌</b> - 可取消的异步操作 <span class="tt">stop_token</span>/<span class="tt">stop_source</span>/<span class="tt">stop_callback</span></li>
+<li><b>异步取消</b> - <span class="tt">cancellation_source</span>/<span class="tt">cancellation_signal</span>/<span class="tt">cancellation_slot</span>/<span class="tt">cancellation_state</span>，取消沿任务链自动继承</li>
 <li><b>同步原语</b> - 互斥锁 <span class="tt">mutex</span>、读写锁 <span class="tt">shared_mutex</span>、信号量 <span class="tt">semaphore</span>/<span class="tt">atomic_semaphore</span>、线程屏障 <span class="tt">barrier</span>与闩锁 <span class="tt">latch</span></li>
 <li><b>原子操作</b> - 原子类型 <span class="tt">atomic</span>、原子FUTEX <span class="tt">atomic_futex</span>、全局原子操作函数体系</li>
-<li><b>多策略线程</b> - 通用线程 <span class="tt">thread</span>、携带停止令牌的作用域线程 <span class="tt">scope_thread</span>、手动开启的惰性线程 <span class="tt">lazy_thread</span></li>
+<li><b>多策略线程</b> - 通用线程 <span class="tt">thread</span>、携带取消槽的作用域线程 <span class="tt">scope_thread</span>、手动开启的惰性线程 <span class="tt">lazy_thread</span></li>
 <li><b>基本异步模型</b> - <span class="tt">async</span> 及其配套的 <span class="tt">future</span>/<span class="tt">promise</span>/<span class="tt">packaged_task</span> 结构</li>
 <li><b>危险指针</b> - 无锁数据结构的内存管理 <span class="tt">hazard_ptr</span>/<span class="tt">hazard_pointer_domain</span></li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 📦 容器 (Container)</h2>
 <ul>
 <li><b>标准容器</b> - <span class="tt">array</span>/<span class="tt">vector</span>/<span class="tt">list</span>/<span class="tt">deque</span>/<span class="tt">map</span>/<span class="tt">set</span>/<span class="tt">unordered_map</span>/<span class="tt">unordered_set</span>/<span class="tt">sparse_map</span>/<span class="tt">sparse_set</span>/<span class="tt">flat_unordered_map</span>/<span class="tt">flat_unordered_set</span> 等</li>
-<li><b><span class="tt">rb_tree</span></b> - 自平衡二叉搜索树实现</li>
+<li><b><span class="tt">rb_tree</span></b> - 自平衡二叉搜索树，性能测试详见 <a href="https://github.com/aurora250/NexusForce/blob/dev/benchmark/container/rb_tree/PERFORMANCE.md">红黑树性能测试记录</a></li>
 <li><b><span class="tt">hashtable</span></b> - 链地址法哈希表</li>
-<li><b><span class="tt">flat_hashtable</span></b> - SwissTable 开放寻址平坦哈希表，H2 预过滤 + SIMD 批量探测</li>
+<li><b><span class="tt">flat_hashtable</span></b> - 高性能 SwissTable 开放寻址平坦哈希表，H2 预过滤 + SIMD 批量探测，性能测试详见 <a href="https://github.com/aurora250/NexusForce/blob/dev/benchmark/container/hashtable/PERFORMANCE.md">平坦哈希表性能测试记录</a></li>
 <li><b><span class="tt">bloom_filter</span></b> - 概率性数据结构</li>
 <li><b><span class="tt">lru_cache</span>/<span class="tt">ttl_cache</span></b> - 基于最近最少使用/过期时间的缓存策略</li>
 <li><b><span class="tt">buffer_chain</span></b> - 零拷贝链式缓冲区，支持 writev 聚合输出</li>
 <li><b><span class="tt">sparse_vector</span></b> - 基于排序扁平数组的关联容器，O(log n) 二分查找，O(1) 缓存友好迭代</li>
 <li><b><span class="tt">bitmap</span>/<span class="tt">bitset</span></b> - 高效位操作容器</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 🔐 加密与安全 (Encrypt)</h2>
 <ul>
 <li><b><span class="tt"><a class="el" href="group___a_e_s256.html" title="AES-256对称加密算法实现">AES-256</a></span></b> - 高级加密标准实现</li>
+<li><b><span class="tt">AES_GCM</span></b> - AES-128/192/256-GCM，x86_64 AES-NI/PCLMUL、aarch64 ARMv8 Crypto Extensions 与常数时间标量路径</li>
 <li><b><span class="tt"><a class="el" href="group___cha_cha20_poly1305.html" title="ChaCha20-Poly1305 AEAD 认证加密算法实现">ChaCha20-Poly1305</a></span></b> - ChaCha20-Poly1305 AEAD 认证加密，支持 AAD</li>
-<li><b><span class="tt"><a class="el" href="group___s_h_a1.html" title="SHA-1安全哈希算法实现">SHA-1</a></span>/<span class="tt"><a class="el" href="group___s_h_a256.html" title="SHA-256安全哈希算法实现。">SHA-256</a></span></b> - 安全哈希算法</li>
-<li><b><span class="tt"><a class="el" href="group___m_d5.html" title="MD5消息摘要算法的实现">MD5</a></span></b> - 消息摘要算法</li>
-<li><b><span class="tt">base64</span></b> - 二进制数据编码</li>
+<li><b><span class="tt">RSA</span></b> - PKCS#1 v1.5 / PSS 签名，CRT + blinding，密钥生成</li>
+<li><b><span class="tt">EC</span></b> - P-256/384/521 ECDSA（RFC 6979）与 ECDH</li>
+<li><b><span class="tt">Ed25519</span>/<span class="tt">X25519</span></b> - 爱德华兹签名与蒙哥马利密钥交换</li>
+<li><b><span class="tt">X509</span></b> - 证书解析、主机名匹配与证书链验证</li>
+<li><b><span class="tt">Bigint</span></b> - 常数时间 Montgomery 模运算</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+🧮 哈希 (Hash)</h2>
+<ul>
+<li><b><span class="tt">hash</span>/<span class="tt">hash_combine</span></b> - 面向容器的哈希函数对象、组合工具与可哈希性 traits</li>
+<li><b><span class="tt">FNV-1a</span>/<span class="tt">DJB2</span>/<span class="tt">MurmurHash3</span>/<span class="tt">XXH32</span>/<span class="tt">XXH64</span>/<span class="tt">XXH3</span>/<span class="tt">wyhash</span>/<span class="tt">CityHash64</span></b> - 非加密哈希算法</li>
+<li><b><span class="tt"><a class="el" href="group___s_h_a1.html" title="SHA-1安全哈希算法实现">SHA-1</a></span>/<span class="tt"><a class="el" href="group___s_h_a256.html" title="SHA-256安全哈希算法实现。">SHA-256</a></span>/<span class="tt">SHA384</span>/<span class="tt"><a class="el" href="group___s_h_a512.html" title="SHA-512安全哈希算法实现">SHA-512</a></span></b> - 密码学摘要</li>
+<li><b><span class="tt">BLAKE2b</span>/<span class="tt">BLAKE2s</span></b> - RFC 7693 BLAKE2，可变长度输出与密钥化哈希</li>
+<li><b><span class="tt"><a class="el" href="group___b_l_a_k_e3.html" title="BLAKE3 密码学哈希与可扩展输出函数">BLAKE3</a></span></b> - Merkle 树哈希，支持 XOF、密钥化与密钥派生；AVX2 八路分块压缩</li>
+<li><b><span class="tt"><a class="el" href="group___m_d5.html" title="MD5消息摘要算法的实现">MD5</a></span></b> - 消息摘要算法（历史兼容，仅限非安全场景）</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
+🔑 密钥派生 (KDF)</h2>
+<ul>
+<li><b><span class="tt"><a class="el" href="group___h_k_d_f.html" title="基于 HMAC 的密钥派生函数">HKDF</a></span>/<span class="tt">HKDF_SHA384</span>/<span class="tt">HKDF_SHA512</span></b> - RFC 5869 提取-扩展密钥派生</li>
+<li><b><span class="tt">bcrypt</span></b> - 自适应口令哈希，<span class="tt">$2b$</span> 输出与常数时间校验</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+🔤 编码 (Encoding)</h2>
+<ul>
+<li><b><span class="tt">percent</span></b> - RFC 3986 百分号编码与 form-urlencoded 变体</li>
+<li><b><span class="tt">base32</span></b> - RFC 4648 标准与 base32hex 编解码</li>
+<li><b><span class="tt">base64</span></b> - 二进制与文本互转，支持标准与 URL 安全变体</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
 📁 文件系统 (File)</h2>
 <ul>
 <li><b>路径/文件操作</b> - 路径/文件系统操作 <span class="tt">path</span>/<span class="tt">path_tree</span>/<span class="tt">file</span>/<span class="tt">file_async</span>/<span class="tt">file_diff</span>/<span class="tt">file_locker</span>/<span class="tt">file_mapper</span></li>
-<li><b><span class="tt">file_async</span></b> - 基于 <span class="tt">io_context</span> 与 <span class="tt">io_uring</span> 的异步文件 I/O，支持指定偏移量与取消槽</li>
+<li><b><span class="tt">file_async</span></b> - 基于 <span class="tt">reactor</span> 与 I/O 队列的协程异步文件 I/O</li>
 <li><b><span class="tt">file_watcher</span></b> - 实时文件系统变更监控</li>
 <li><b>配置文件解析</b> - JSON/TOML/YAML/INI/ENV 值系统、格式解析与流式构建</li>
 <li><b><span class="tt">temp_file</span></b> - 安全的临时文件管理</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
-🌐 网络库 (Network)</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
+🌐 高性能网络库 (Network)</h2>
+<p>HTTP/1.1 530.1k QPS、HTTP/2 1.018M QPS / 3.89 GiB/s、64 KiB 大响应 7.39 GiB/s、 WebSocket 流水线 910k messages/s、gRPC 流式 918k messages/s、TLS 1.3 keep-alive 338.0k QPS、 反向代理 158k–175k QPS、同进程 direct-backend 达直连 99.3。 覆盖 HTTP/1.1、HTTP/2、WebSocket、gRPC、TLS 与反向代理六类真实协议路径的端到端实测。</p>
+<p>HTTP/HTTPS/WS/WSS/gRPC 性能测试详见 <a href="https://github.com/aurora250/NexusForce/blob/dev/benchmark/network/http/PERFORMANCE.md">HTTP/HTTPS 性能测试记录</a></p>
 <ul>
 <li><b>HTTP/1.1 服务器</b> - 完整协议实现：<span class="tt">http_server</span> / <span class="tt">http_router</span> / <span class="tt">http_filter</span> 中间件链</li>
-<li><b>HTTP/2 支持</b> - 帧层与 HPACK 头部压缩（RFC 7540/7541），9 种帧类型，流状态机，流量控制，TLS+ALPN 协商</li>
+<li><b>HTTP/2 支持</b> - 帧层与 HPACK 头部压缩（RFC 7540/7541），10 种帧类型，流状态机，流量控制，TLS+ALPN 协商</li>
 <li><b>Radix Tree 路由</b> - 基于压缩前缀树的 O(k) 路由匹配，支持静态路径、:param 参数、* 通配符、正则回退</li>
-<li><b>HTTP 高级特性</b> - Range 请求（206 单/多范围）、gzip/deflate 响应压缩、Chunked 分块传输、CONNECT 隧道</li>
+<li><b>HTTP 高级特性</b> - Range 请求、gzip/deflate/br 响应压缩、&lt;tt&gt;.br</li>
+</ul>
+<p>/<span class="tt">.gz</span> 预压缩静态资源、Chunked 分块传输、CONNECT 隧道</p><ul>
 <li><b><span class="tt">multipart_parser</span> / <span class="tt">chunked_reader</span></b> - 多部分表单解析与分块传输读取</li>
 <li><b>会话管理</b> - 可插拔 session_store（内存/Redis），CSRF Double-Submit Cookie 防护，Session Fixation 防护</li>
 <li><b>安全中间件</b> - <span class="tt">csrf_filter</span> CSRF 防护、<span class="tt">http_security</span> 安全响应头、<span class="tt">http_cache</span> HTTP 缓存策略</li>
 <li><b>WebSocket</b> - RFC 6455/7692 全双工通信 <span class="tt">websocket_session</span> / <span class="tt">websocket_server</span>，事件驱动零线程模式</li>
 <li><b>WebSocket 压缩</b> - permessage-deflate（RFC 7692），窗口比特位协商与上下文接管控制</li>
-<li><b>HTTP 客户端</b> - <span class="tt">http_client</span> scheme 感知模式（https 自动 SSL），请求/响应处理</li>
-<li><b>TCP/UDP 套接字</b> - 高性能网络通信 <span class="tt">tcp_socket</span> / <span class="tt">udp_socket</span>，支持 <span class="tt">async_connect()</span> / <span class="tt">async_read()</span> / <span class="tt">async_write()</span> 异步操作</li>
+<li><b>HTTP 客户端</b> - <span class="tt">http_client</span> scheme 感知模式（https 自动 SSL），请求/响应处理，连接复用 + 重试退避</li>
+<li><b>TCP/UDP 套接字</b> - 高性能网络通信 <span class="tt">tcp_socket</span> / <span class="tt">udp_socket</span>，提供无上下文参数的协程操作</li>
 <li><b>SSL/TLS</b> - 加密网络传输 <span class="tt">ssl_context</span> / <span class="tt">ssl_stream</span>，SNI 多证书管理 <span class="tt">sni_manager</span>，ALPN 协议协商</li>
-<li><b><span class="tt">dns_client</span></b> - 域名解析，per-operation 异步状态对象架构，completion-token 异步 API（回调/取消槽/future/awaitable）</li>
-<li><b><span class="tt">io_context</span></b> - 统一事件循环（Linux epoll 边缘触发 + min-heap 定时器），异步 I/O 回调驱动，取消模型</li>
+<li><b><span class="tt">dns_resolver</span></b> - 域名解析，per-operation 异步状态对象架构，completion-token 异步 API</li>
+<li><b><span class="tt">reactor</span></b> - 统一事件循环（Linux epoll readiness + io_uring completion + min-heap 定时器），协程 I/O 与取消模型</li>
 <li><b><span class="tt">async_filter</span></b> - 异步 pre/post 过滤链框架</li>
-<li><b><span class="tt">byte_cursor</span></b> - 无拷贝字节级协议解析游标，带边界检查与位级缓冲</li>
 <li><b><span class="tt">load_balancer</span></b> - 连接池 + 轮询负载均衡</li>
 <li><b>FTP</b> - FTP 服务器与客户端</li>
 <li><b>ICMP/SMTP</b> - ICMP 和 SMTP 协议操作</li>
 <li><b><span class="tt">arp</span>/<span class="tt">mac_address</span>/<span class="tt">ip_address</span>/<span class="tt">ports</span>/<span class="tt">url</span></b> - 网络编程工具</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
 🗄️ 数据库 (DB)</h2>
 <ul>
 <li><b><span class="tt">database_pool</span></b> - 数据库连接复用与管理，支持 <span class="tt">warm_up()</span> 预热 / <span class="tt">active_count()</span> 活跃查询 / <span class="tt">get_tb_connect_for()</span> 自定义超时</li>
@@ -353,7 +495,7 @@ $(function(){initNavTree('index.html','',''); });
 <li><b>结果集封装</b> - 统一结果访问接口</li>
 <li><b>DB 属性注解</b> - <span class="tt">PROP_PRIMARY_KEY</span> / <span class="tt">PROP_AUTO_INC</span> / <span class="tt">PROP_UNIQUE</span> / <span class="tt">PROP_INDEX</span> / <span class="tt">PROP_FOREIGN_KEY</span>，反射系统与 ORM 共享元数据</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 📝 日志系统 (Logging)</h2>
 <ul>
 <li><b><span class="tt">log_sink</span></b> - 可扩展的日志输出目标</li>
@@ -361,33 +503,32 @@ $(function(){initNavTree('index.html','',''); });
 <li><b><span class="tt">log_formatter</span></b> - 自定义日志格式</li>
 <li><b><span class="tt">logger</span></b> - 线程池驱动的异步日志，支持 <span class="tt">block</span>/<span class="tt">discard</span>/<span class="tt">overrun_oldest</span> 三种溢出策略，有界环形队列、自动 drain 调度</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
 🔤 字符串处理 (String)</h2>
 <ul>
-<li><b>PCRE2 正则表达式</b> - 支持 JIT 的高效正则匹配 <span class="tt">regex</span>/<span class="tt">match_result</span>/<span class="tt">regex_iterator</span>/<span class="tt">regex_token_iterator</span>，支持拷贝</li>
+<li><b>正则表达式</b> - 正则匹配 <span class="tt">regex</span>/<span class="tt">match_result</span>/<span class="tt">regex_iterator</span>/<span class="tt">regex_token_iterator</span></li>
 <li><b>Unicode 支持</b> - UTF 转换系统、码点操作类 <span class="tt">codepoint</span>、UTF-8 码点迭代器 <span class="tt">utf8_iterator</span> / <span class="tt">utf8_view</span></li>
-<li><b><span class="tt">formatter</span>/<span class="tt">format</span></b> - 类型安全的格式化输出，支持位置参数 <span class="tt">{0}</span> <span class="tt">{1}</span> 和命名参数 <span class="tt">format_named()</span></li>
+<li><b><span class="tt">formatter</span>/<span class="tt">format</span></b> - 高性能的类型安全格式化输出，支持位置参数 <span class="tt">{0}</span> <span class="tt">{1}</span> 和命名参数 <span class="tt">format_named()</span>，性能测试详见 <a href="https://github.com/aurora250/NexusForce/blob/dev/benchmark/string/format/PERFORMANCE.md">格式化性能测试记录</a></li>
 <li><b><span class="tt">string_view</span></b> - 大量使用字符串视图优化操作</li>
-<li><b>数值转换</b> - 可扩展的字符串与数值互转体系</li>
-<li><b>Boyer-Moore-Horspool</b> - 窄字符子串搜索加速</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 ⚙️ 系统接口 (System)</h2>
 <ul>
-<li><b><span class="tt">process</span></b> - 进程创建与控制</li>
-<li><b><span class="tt">pipe</span></b> - 管道创建与管理</li>
-<li><b><span class="tt">dynamic_library</span></b> - 运行时库加载</li>
+<li><b><span class="tt"><a class="el" href="classprocess.html" title="进程管理类">process</a></span></b> - 进程创建与控制</li>
+<li><b><span class="tt"><a class="el" href="classpipe.html" title="匿名管道类">pipe</a></span></b> - 管道创建与管理</li>
+<li><b><span class="tt"><a class="el" href="classdynamic__library.html" title="动态链接库加载器">dynamic_library</a></span></b> - 运行时库加载</li>
 <li><b><span class="tt">console</span></b> - 高集成度的终端交互</li>
-<li><b><span class="tt">cmdline</span></b> - 进程参数分析与操作</li>
+<li><b><span class="tt"><a class="el" href="classcmdline.html" title="命令行参数解析器">cmdline</a></span></b> - 进程参数分析与操作</li>
 <li><b><span class="tt">stacktrace</span></b> - 异常调试</li>
-<li><b><span class="tt">share_memory</span></b> - 跨进程共享内存</li>
-<li><b><span class="tt">locale</span></b> - 本地化设置与解析</li>
+<li><b><span class="tt"><a class="el" href="classshare__memory.html" title="共享内存管理类">share_memory</a></span></b> - 跨进程共享内存</li>
+<li><b><span class="tt"><a class="el" href="classlocale.html" title="区域设置管理类">locale</a></span></b> - 本地化设置与解析</li>
 <li><b><span class="tt">sysinfo</span></b> - 硬件与 OS 信息</li>
 <li><b><span class="tt">environment</span></b> - 环境变量操作</li>
 <li><b><span class="tt">system_signal_manager</span></b> - 系统信号控制</li>
 <li><b><span class="tt">system_event</span></b> - 系统事件管理</li>
+<li><b><span class="tt">io_queue</span></b> - Linux 异步 I/O 队列</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 ⏰ 时间处理 (Time)</h2>
 <ul>
 <li><b><span class="tt">steady_clock</span> / <span class="tt">system_clock</span></b> - 多种时钟源高精度时钟</li>
@@ -395,14 +536,14 @@ $(function(){initNavTree('index.html','',''); });
 <li><b><span class="tt">date</span> / <span class="tt">time</span> / <span class="tt">datetime</span> / <span class="tt">timestamp</span></b> - 日历操作</li>
 <li><b><span class="tt">scoped_click</span></b> - 代码块执行时间测量</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 🛠️ 工具库 (Utility)</h2>
 <ul>
 <li><b>字面类型包装类</b> - 字面类型的高级封装</li>
 <li><b><span class="tt">optional</span></b> - 可选值处理</li>
 <li><b><span class="tt">variant</span></b> - 类型安全联合体</li>
 <li><b><span class="tt">expected</span></b> - 错误状态处理</li>
-<li><b><span class="tt">any</span></b> - 类型擦除容器</li>
+<li><b><span class="tt"><a class="el" href="classany.html" title="任意类型容器">any</a></span></b> - 类型擦除容器</li>
 <li><b><span class="tt">pair</span>/<span class="tt">tuple</span></b> - 编译期键值对/元组</li>
 <li><b><span class="tt">color</span></b> - RGB 颜色操作</li>
 <li><b><span class="tt">scope_exit</span> / <span class="tt">scope_fail</span> / <span class="tt">scope_success</span></b> - 作用域守卫</li>
@@ -411,10 +552,10 @@ $(function(){initNavTree('index.html','',''); });
 <li><b><span class="tt">uuid</span></b> - UUID v4/v7 生成器</li>
 <li><b><span class="tt">compressed_pair</span></b> - EBCO内存优化</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
 🔍 反射系统 (Reflection)</h2>
 <ul>
-<li><b><span class="tt">NFRS</span></b> - 预编译代码生成器，扫描 <span class="tt">NEFORCE_REFLECT_*</span> 标记自动生成类型注册代码，支持增量扫描</li>
+<li><b><span class="tt">NexusRsvp</span></b> - 预编译代码生成器，扫描 <span class="tt">NEFORCE_REFLECT_*</span> 标记自动生成类型注册代码，支持增量扫描</li>
 <li><b><span class="tt">registry</span></b> - 全局类型反射注册表，支持名称/type_id 双重查找、线程安全注册、动态信号槽连接 <span class="tt">connect_signal_to_slot()</span></li>
 <li><b><span class="tt">meta_type</span></b> - 运行时类型元数据：基类列表、属性/函数映射、构造/克隆工厂、枚举/容器信息、信号名称列表、动态属性注册 <span class="tt">add_property()</span></li>
 <li><b><span class="tt">meta_property</span></b> - 属性反射描述符，支持注解标志、变更通知信号</li>
@@ -424,22 +565,38 @@ $(function(){initNavTree('index.html','',''); });
 <li><b>JSON 序列化器</b> - 反射驱动的对象↔JSON 序列化与反序列化，递归处理嵌套类型与容器</li>
 <li><b>二进制序列化器</b> - 大端格式（Magic "NEBF" + 类型表 + 数据段），属性注解控制序列化行为</li>
 <li><b>类型识别</b> - 基于 type_name 特化 + 编译器函数签名的 hash-based type_id，非侵入式类型注册</li>
-<li><b>反射宏</b> - <span class="tt"><a class="el" href="group___reflection.html#ga8e300ceae3db692c23e28487a0d79756" title="标记类需要反射注册">NEFORCE_REFLECT_OBJ</a></span> / <span class="tt">PROP</span> / <span class="tt">FUNC</span> / <span class="tt">SIGNAL</span> / <span class="tt">ENUM</span> / <span class="tt">ENUM_VAL</span> 类体内标记，供 NFRS 扫描器识别</li>
+<li><b>反射宏</b> - <span class="tt"><a class="el" href="group___reflection.html#ga8e300ceae3db692c23e28487a0d79756" title="标记类需要反射注册">NEFORCE_REFLECT_OBJ</a></span> / <span class="tt"><a class="el" href="group___reflection.html#ga9f2f247e3f218411a3a72ba60ba83367" title="标记成员属性">NEFORCE_REFLECT_PROP</a></span> / <span class="tt"><a class="el" href="group___reflection.html#gab4945e6e33ddcbaae53515e967721cd5" title="标记带注解的成员属性">NEFORCE_REFLECT_PROP_ATTR</a></span> / <span class="tt"><a class="el" href="group___reflection.html#ga70162fcbdc111236a5b5c3656407b80c" title="标记成员函数">NEFORCE_REFLECT_FUNC</a></span> / <span class="tt"><a class="el" href="group___reflection.html#ga77c72595fbb38db93a3f8723f95b78b3" title="标记信号成员">NEFORCE_REFLECT_SIGNAL</a></span> / <span class="tt"><a class="el" href="group___reflection.html#ga1762d432f7ea30c46083a2f992dccf05" title="标记枚举类型需要反射注册">NEFORCE_REFLECT_ENUM</a></span> / <span class="tt"><a class="el" href="group___reflection.html#ga7df1cbdc6536deab37a43b7fec1276d0" title="标记枚举值条目">NEFORCE_REFLECT_ENUM_VAL</a></span> 类体内标记，供 NexusRsvp 扫描器识别</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
-🖥️ 终端UI框架 (TUI)</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
+🖥️ 高性能终端UI框架 (TUI)</h2>
+<p>40 行全帧渲染 ASCII 3.6 µs / CJK 12.6 µs / 富文本 19.3 µs（240×40）， 帧差量空闲 5.3 µs、单行变化仅多 0.1–0.14 µs，布局命中 60 ns、单点脏 65 ns， virtual_list 每可见行 0.42 µs 且与数据量无关， 最重组合约 0.047 ms/帧，相对 60 fps 有约 350 倍余量。</p>
+<p>TUI 渲染性能测试详见 <a href="https://github.com/aurora250/NexusForce/blob/dev/benchmark/tui/PERFORMANCE.md">TUI 性能测试记录</a></p>
 <ul>
 <li><b><span class="tt">application</span></b> - 应用入口，Builder 模式配置（主题/FPS/标题），驱动事件循环与动画计时器</li>
 <li><b><span class="tt">reconciler</span></b> - 声明式渲染引擎，Cell 级终端帧差分与增量 ANSI 输出，焦点链遍历，鼠标命中测试与滚动条交互</li>
 <li><b><span class="tt">screen</span></b> - 终端帧缓冲，逐 Cell 差分生成最小 ANSI 转义序列</li>
-<li><b><span class="tt">input_driver</span></b> - 跨平台终端输入驱动，解析 ANSI/鼠标/UTF-8 序列</li>
+<li><b><span class="tt">input_driver</span></b> - 跨平台终端输入驱动，监听 stdin 并分发按键/鼠标/粘贴事件</li>
+<li><b><span class="tt">input_parser</span></b> - 无 I/O 的输入解析状态机，识别 ASCII/UTF-8、控制键、CSI/SS3、带修饰键序列、Alt+字符、SGR 鼠标与括号粘贴</li>
+<li><b><span class="tt">headless</span></b> - 无终端驱动：固定尺寸、帧输出回收到内存、字节级输入注入，作为快照测试与离屏渲染底座</li>
+<li><b><span class="tt">log_view</span></b> - 对话记录：变高消息、流式合并、贴底跟随与「N 条新消息」提示</li>
+<li><b><span class="tt">composer</span></b> - 输入编排：多行编辑器 + 补全弹层 + 提示行，提交/换行/中断语义</li>
+<li><b><span class="tt">tool_runner</span></b> - 工具执行组件：PTY/管道子进程 + 逐帧合并输出 + 环形裁剪 + 状态回写</li>
+<li><b><span class="tt">pty</span> / <span class="tt">process_watcher</span></b> - 伪终端封装与异步子进程监视器</li>
+<li><b>剪贴板 / 鼠标选择</b> - OSC 52 写入与读取，<span class="tt">text_area</span> 拖拽选区、<span class="tt">log_view</span> 点击选中复制、<span class="tt">composer</span> 单行上下键浏览提交历史</li>
 <li><b><span class="tt">element</span></b> - 不可变虚拟元素树，14+ 节点类型，装饰器链式组合，完整 Flexbox + Gridbox 网格布局</li>
-<li><b><span class="tt">style</span> / <span class="tt">theme</span></b> - 样式系统 + 语义化主题，预置暗色主题</li>
+<li><b>主题角色</b> - 81 个语义颜色角色 + 六套调色板（雾蓝/樱）+ 用户主题 JSON + 按终端背景自动明暗</li>
+<li><b>动效原语</b> - 共享帧时钟、扫光（shimmer）、平滑揭示（reveal）、旋转动画帧集</li>
+<li><b>富文本</b> - Markdown 表格/引用悬挂缩进/链接 OSC-8/图片占位、流式增量渲染、<span class="tt">$…$</span> 与 <span class="tt">$$…$$</span> 数学公式</li>
+<li><b>语法高亮</b> - 20 种语言的表驱动高亮，代码块按语言自动着色</li>
+<li><b>LaTeX</b> - TeX 子集排版为多行 Unicode（分数/根式/上下标/矩阵/cases/大运算符上下限）</li>
+<li><b>Mermaid</b> - flowchart / sequence / state / class / ER / gitGraph / pie / mindmap / timeline / gantt / journey / quadrant / requirement 子集渲染为框线字符图，Markdown 围栏自动接入</li>
+<li><b>终端协议</b> - 终端画像探测、OSC 11 背景查询、通知（OSC 9/777/99/BEL）、光标形状、焦点事件、Kitty 键盘开关</li>
+<li><b>图像协议</b> - PNG 解码（8 位 RGB/RGBA）与 Kitty / iTerm2 / Sixel 编码</li>
+<li><b>键盘与焦点</b> - Kitty <span class="tt">CSI-u</span> 与 modifyOtherKeys 解析（含按下/重复/释放）、窗口焦点事件、根组件按键预览</li>
+<li><b>选区跟随</b> - 拖选即复制、滚动后选区平移、<span class="tt">selection_text()</span> 取文本</li>
 <li><b><span class="tt">state&lt;T&gt;</span></b> - 响应式状态管理，写操作自动脏标记 + strand 合并调度重渲染</li>
-<li><b><span class="tt">component_base</span> / <span class="tt">component&lt;P&gt;</span></b> - 组件基类，焦点管理、上下文注入（<span class="tt">provide_context</span>/<span class="tt">context</span>，沿父链查找）、响应式状态工厂</li>
-<li><b><span class="tt">animator</span> / <span class="tt">easing</span></b> - 属性动画器 + 缓动函数</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
 🧬 类型与特性 (TypeInfo)</h2>
 <ul>
 <li><b>类型萃取</b> - 完备的编译期类型判断</li>
@@ -447,7 +604,7 @@ $(function(){initNavTree('index.html','',''); });
 <li><b><span class="tt">check_type</span></b> - 运行时可读的类型名</li>
 <li><b>CRTP 静态多态</b> - 全局统一的零开销接口</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
 💾 内存管理 (Memory)</h2>
 <ul>
 <li><b><span class="tt">shared_ptr</span>、<span class="tt">unique_ptr</span>、<span class="tt">weak_ptr</span></b> - 智能指针结构</li>
@@ -457,28 +614,40 @@ $(function(){initNavTree('index.html','',''); });
 <li><b>构造/析构工具</b> - 对象生命周期管理</li>
 <li><b><span class="tt">trace_allocator</span> ** - 调试用内存监控</b></li>
 <li><b>**<span class="tt">standard_allocator</span></b> - 基于编译器特性的策略特化分配器</li>
+<li><b><span class="tt">memory_pool</span> / <span class="tt">pool_allocator</span></b> - 高性能内存池：零块头 span + 尺寸类 + 线程本地缓存，大对象直接映射操作系统内存，性能测试详见 <a href="https://github.com/aurora250/NexusForce/blob/dev/benchmark/memory/PERFORMANCE.md">内存池性能测试记录</a></li>
+<li><b><span class="tt">byte_reader</span> / <span class="tt">byte_writer</span></b> - 对称的字节读写，带边界检查、端序转换、字节视图与位级缓冲</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
+分配器模型</h3>
+<ul>
+<li>库容器（<span class="tt">basic_string</span>、<span class="tt">vector</span> 等）默认经 C 运行时分配：<span class="tt">standard_allocator</span> 不会自行路由到内存池</li>
+<li>需要内存池时按容器显式使用 <span class="tt">pool_allocator</span>，它是内存池唯一的分配器入口</li>
+<li>显式打开 <span class="tt">NEXUSFORCE_MEMORY_POOL_GLOBAL_OVERRIDE</span> 并让每个会跨模块传递所有权的 C++ 模块链接 <span class="tt">NexusForceMemoryPoolOverrideStatic</span> 以使全进程使用全局内存池；此时默认分配器经被覆盖的全局 <span class="tt">operator new</span> / <span class="tt">delete</span> 进入内存池</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
 📦 压缩 (Compress)</h2>
 <ul>
-<li><b>lz4 压缩</b> - <span class="tt">lz4_compressor</span> 高速数据压缩/解压</li>
+<li><b>lz4 压缩</b> - <span class="tt"><a class="el" href="classlz4__compressor.html" title="LZ4压缩解压缩工具类">lz4_compressor</a></span> 高速数据压缩/解压</li>
 <li><b>zlib 压缩</b> - <span class="tt">zlib_compressor</span> 多策略通用数据压缩/解压</li>
+<li><b>Brotli 压缩</b> - HTTP <span class="tt">compress_filter</span> 通过 vcpkg Brotli 支持 <span class="tt">br</span>，并提供 gzip/deflate 回退</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
 🔌 插件系统 (Plugin)</h2>
 <ul>
 <li><b>动态插件管理</b> - <span class="tt">plugin_manager</span> 运行时加载卸载插件</li>
 <li><b>插件接口</b> - 标准化插件开发</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
 ❗ 异常处理 (Exception)</h2>
 <ul>
 <li><b>异常指针</b> - <span class="tt">exception_ptr</span> 跨线程异常传递</li>
 <li><b>终止处理</b> - 多状态程序终止方式与对应回调</li>
 <li><b>异常/错误码系统</b> - 自定义的异常与错误码体系</li>
 <li><b>断点处理</b> - 调试断点触发与处理</li>
+<li><b>崩溃转储</b> - <span class="tt">crash_dump</span> 崩溃捕获：Windows 写 minidump（&lt;tt&gt;.dmp</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
+<p>），Linux / FreeBSD x86-64 与 AArch64 写 ELF core（&lt;tt&gt;.core）</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
 📐 算法库 (Algorithm)</h2>
 <ul>
 <li><b>标准算法</b> - 基于迭代器系统的范围迭代算法</li>
@@ -486,30 +655,36 @@ $(function(){initNavTree('index.html','',''); });
 <li><b>数值算法</b> - 数值计算与累加</li>
 <li><b>堆算法</b> - 堆操作与优先级队列</li>
 <li><b>范围操作</b> - ranges 支持</li>
+<li><b>链式查询 (C++20)</b> - 由 <span class="tt">ranges::from(container)</span> 构造 LINQ / Stream 风格惰性链，例如 <span class="tt">ranges::from(container).filter(...).transform(...).take(...).to_vector()</span>，示例见 <a href="https://github.com/aurora250/NexusForce/blob/dev/examples/iterator/query_example.cpp">链式查询示例</a></li>
 <li><b>哈希算法</b> - 多种哈希函数实现</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
 📊 数学库 (Math)</h2>
 <ul>
 <li><b>数学常量</b> - 常用数学常数</li>
 <li><b>数学函数</b> - 超越函数与数值计算</li>
-<li><b>随机数生成</b> - LC、梅森旋转、硬件噪声算法 <span class="tt">random_lcd</span> / <span class="tt">random_mt</span> / <span class="tt">secret</span></li>
+<li><b>随机数生成</b> - LC、梅森旋转、PCG、异或移位旋转、位宽适配与硬件噪声算法</li>
+<li><b>随机数分布</b> - 均匀、伯努利、正态、指数、对数均匀与泊松分布，引擎符合标准库 UniformRandomBitGenerator 概念</li>
 <li><b>128位数学计算</b> - 128位有符号/无符号数值操作 <span class="tt">int128_t</span> / <span class="tt">uint128_t</span></li>
 </ul>
+<blockquote class="doxtable">
+<p>AI Agent 请阅读 <a href="https://github.com/aurora250/NexusForce/blob/dev/docs/ai/README.md">AI Agent 文档</a> 获取快速索引并分析 NexusForce 组件的方案 </p>
+</blockquote>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
 ❓ 常见问题</h1>
 <p>关于 NexusForce 的定位、设计理念、功能选型等，参见 <a href="https://github.com/aurora250/NexusForce/blob/dev/Q%26A.md">Q&amp;A</a>。</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
 ⚖️ 协议</h1>
-<p>本项目基于 <a href="https://github.com/aurora250/NexusForce/blob/dev/LICENSE">MIT 开源协议</a> 发布。</p>
+<p>本项目基于 <a href="https://github.com/aurora250/NexusForce/blob/dev/LICENSE">MIT + NO CLAUDE 许可协议（MITNC-1.0）</a> 发布。</p>
+<p>本项目包含的第三方代码与链接依赖的版权声明与许可证全文，参见 <a href="https://github.com/aurora250/NexusForce/blob/dev/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES</a>。 分发二进制形式时请随附该文件：MITNC-1.0 协议本身不覆盖移植代码与链接库的署名要求。</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
 📝 更新日志</h1>
 <p>详细更新记录参见 <a href="https://github.com/aurora250/NexusForce/blob/dev/CHANGELOG.md">CHANGELOG</a>。</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
 👥 贡献者</h1>
 <p>感谢所有为本项目做出贡献的开发者！参见 <a href="https://github.com/aurora250/NexusForce/blob/dev/CONTRIBUTORS.md">CONTRIBUTORS</a>。</p>
 <hr  />
@@ -521,7 +696,7 @@ $(function(){initNavTree('index.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

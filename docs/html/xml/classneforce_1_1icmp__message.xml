@@ -1,0 +1,1098 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1icmp__message" kind="class" language="C++" prot="public">
+    <compoundname>neforce::icmp_message</compoundname>
+    <includes refid="icmp__message_8hpp" local="no">icmp_message.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1icmp__message_1ac22ef4db17120e4ec548c46d1c3d232f" prot="private" static="no" mutable="no">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::icmp_message::raw_</definition>
+        <argsstring></argsstring>
+        <name>raw_</name>
+        <qualifiedname>neforce::icmp_message::raw_</qualifiedname>
+        <briefdescription>
+<para>完整 ICMP 报文 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="468" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" bodystart="468" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a6dbdbc43de930defdfdaf7e54344c859" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::icmp_message::icmp_message</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>icmp_message</name>
+        <qualifiedname>neforce::icmp_message::icmp_message</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="242" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a24b798927b9152ac5b2c7958289d028b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>icmp_type</type>
+        <definition>icmp_type neforce::icmp_message::type</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>type</name>
+        <qualifiedname>neforce::icmp_message::type</qualifiedname>
+        <briefdescription>
+<para>获取消息类型 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>类型 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="352" column="16"/>
+        <referencedby refid="classneforce_1_1icmp__message_1abc96db8c254d6bf06a035a70b7475d5f">make_address_mask</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::icmp_message::code</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>code</name>
+        <qualifiedname>neforce::icmp_message::code</qualifiedname>
+        <briefdescription>
+<para>获取消息代码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Code </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="358" column="14"/>
+        <references refid="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9">code</references>
+        <referencedby refid="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9">code</referencedby>
+        <referencedby refid="classneforce_1_1icmp__message_1a8a32aebffa389f809add0801bd037be0">make_destination_unreachable</referencedby>
+        <referencedby refid="classneforce_1_1icmp__message_1a4847d12d794779626fb35d0ae33d5b55">make_parameter_problem</referencedby>
+        <referencedby refid="classneforce_1_1icmp__message_1abb975fd5be59eecf4e22b89d98128265">make_redirect</referencedby>
+        <referencedby refid="classneforce_1_1icmp__message_1a4942e91429bd7f4f3b0c15ff485c6571">make_time_exceeded</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1ae949474d3f128c05ce98f2c6e7e2f3a2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+        <definition>uint16_t neforce::icmp_message::checksum</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>checksum</name>
+        <qualifiedname>neforce::icmp_message::checksum</qualifiedname>
+        <briefdescription>
+<para>获取校验和（网络序转主机序） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>校验和 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="364" column="15"/>
+        <references refid="classneforce_1_1icmp__message_1ae949474d3f128c05ce98f2c6e7e2f3a2">checksum</references>
+        <referencedby refid="classneforce_1_1icmp__message_1ae949474d3f128c05ce98f2c6e7e2f3a2">checksum</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1acae9b8e186b4c672994381dd4e950d18" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref> &amp;</type>
+        <definition>const byte_vector &amp; neforce::icmp_message::raw</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>raw</name>
+        <qualifiedname>neforce::icmp_message::raw</qualifiedname>
+        <briefdescription>
+<para>获取原始 ICMP 字节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>原始字节 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="370" column="24"/>
+        <references refid="classneforce_1_1icmp__message_1acae9b8e186b4c672994381dd4e950d18">raw</references>
+        <referencedby refid="classneforce_1_1icmp__message_1acae9b8e186b4c672994381dd4e950d18">raw</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a55758b85a06e08c8a10f42d24d9fb045" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> &gt;</type>
+        <definition>memory_view&lt; const byte_t &gt; neforce::icmp_message::rest_of_header</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>rest_of_header</name>
+        <qualifiedname>neforce::icmp_message::rest_of_header</qualifiedname>
+        <briefdescription>
+<para>获取第 5-8 字节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>4 字节视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="376" column="18"/>
+        <references refid="classneforce_1_1icmp__message_1a55758b85a06e08c8a10f42d24d9fb045">rest_of_header</references>
+        <referencedby refid="classneforce_1_1icmp__message_1a55758b85a06e08c8a10f42d24d9fb045">rest_of_header</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1aec1bae9e44037e062ece2abb5a6cb4d4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> &gt;</type>
+        <definition>memory_view&lt; const byte_t &gt; neforce::icmp_message::payload</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>payload</name>
+        <qualifiedname>neforce::icmp_message::payload</qualifiedname>
+        <briefdescription>
+<para>获取第 9 字节之后的数据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>载荷视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="382" column="18"/>
+        <references refid="classneforce_1_1icmp__message_1aec1bae9e44037e062ece2abb5a6cb4d4">payload</references>
+        <referencedby refid="classneforce_1_1icmp__message_1aec1bae9e44037e062ece2abb5a6cb4d4">payload</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1ad1ba68b5b95b227224097bd6e0846b7f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> &gt;</type>
+        <definition>memory_view&lt; const byte_t &gt; neforce::icmp_message::original_datagram</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>original_datagram</name>
+        <qualifiedname>neforce::icmp_message::original_datagram</qualifiedname>
+        <briefdescription>
+<para>获取原始 IP 报文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>原始报文视图，非错误消息或长度非法时为空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="388" column="18"/>
+        <references refid="classneforce_1_1icmp__message_1ad1ba68b5b95b227224097bd6e0846b7f">original_datagram</references>
+        <referencedby refid="classneforce_1_1icmp__message_1ad1ba68b5b95b227224097bd6e0846b7f">original_datagram</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1aa2d27f5f7bc8767a22a17dc9fe952b8b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::icmp_message::has_extension</definition>
+        <argsstring>() const</argsstring>
+        <name>has_extension</name>
+        <qualifiedname>neforce::icmp_message::has_extension</qualifiedname>
+        <briefdescription>
+<para>是否带有 RFC 4884 扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>有合法扩展返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="394" column="11"/>
+        <references refid="classneforce_1_1icmp__message_1aa2d27f5f7bc8767a22a17dc9fe952b8b">has_extension</references>
+        <referencedby refid="classneforce_1_1icmp__message_1aa2d27f5f7bc8767a22a17dc9fe952b8b">has_extension</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a2b4ac78b9a722181f8e12d883c284dfe" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1icmp__extension" kindref="compound">icmp_extension</ref> &gt;</type>
+        <definition>optional&lt; icmp_extension &gt; neforce::icmp_message::extension</definition>
+        <argsstring>() const</argsstring>
+        <name>extension</name>
+        <qualifiedname>neforce::icmp_message::extension</qualifiedname>
+        <briefdescription>
+<para>获取 RFC 4884 扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>扩展，不存在或非法时为空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="400" column="15"/>
+        <references refid="classneforce_1_1icmp__message_1a2b4ac78b9a722181f8e12d883c284dfe">extension</references>
+        <referencedby refid="classneforce_1_1icmp__message_1a2b4ac78b9a722181f8e12d883c284dfe">extension</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1acfd51f18329b71d7214bcf7efc4945b5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::icmp_message::verify_checksum</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>verify_checksum</name>
+        <qualifiedname>neforce::icmp_message::verify_checksum</qualifiedname>
+        <briefdescription>
+<para>校验 ICMP Checksum </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>通过返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="406" column="11"/>
+        <references refid="classneforce_1_1icmp__message_1acfd51f18329b71d7214bcf7efc4945b5">verify_checksum</references>
+        <referencedby refid="classneforce_1_1icmp__message_1acfd51f18329b71d7214bcf7efc4945b5">verify_checksum</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a7254b2975239ad7d147755d957fccac5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::icmp_message::is_valid</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_valid</name>
+        <qualifiedname>neforce::icmp_message::is_valid</qualifiedname>
+        <briefdescription>
+<para>按 RFC 792/IANA 校验语法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>合法返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="412" column="11"/>
+        <references refid="classneforce_1_1icmp__message_1a7254b2975239ad7d147755d957fccac5">is_valid</references>
+        <referencedby refid="classneforce_1_1icmp__message_1a7254b2975239ad7d147755d957fccac5">is_valid</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1ad61a39cba83ae29efe6abccc406d8920" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::icmp_message::update_checksum</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>update_checksum</name>
+        <qualifiedname>neforce::icmp_message::update_checksum</qualifiedname>
+        <briefdescription>
+<para>重新计算并写入 Checksum </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="417" column="10"/>
+        <references refid="classneforce_1_1icmp__message_1ad61a39cba83ae29efe6abccc406d8920">update_checksum</references>
+        <referencedby refid="classneforce_1_1icmp__message_1ad61a39cba83ae29efe6abccc406d8920">update_checksum</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a47d54ca9ed34d2835b6ffb222adef590" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1icmp__echo" kindref="compound">icmp_echo</ref> &gt;</type>
+        <definition>optional&lt; icmp_echo &gt; neforce::icmp_message::echo</definition>
+        <argsstring>() const</argsstring>
+        <name>echo</name>
+        <qualifiedname>neforce::icmp_message::echo</qualifiedname>
+        <briefdescription>
+<para>获取 Echo 结构 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Echo 数据，类型不是 0/8 或长度不足时为空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="423" column="15"/>
+        <references refid="classneforce_1_1icmp__message_1a47d54ca9ed34d2835b6ffb222adef590">echo</references>
+        <referencedby refid="classneforce_1_1icmp__message_1a47d54ca9ed34d2835b6ffb222adef590">echo</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a6527ccc00eb857efc294d28af74bba27" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1icmp__destination__unreachable" kindref="compound">icmp_destination_unreachable</ref> &gt;</type>
+        <definition>optional&lt; icmp_destination_unreachable &gt; neforce::icmp_message::destination_unreachable</definition>
+        <argsstring>() const</argsstring>
+        <name>destination_unreachable</name>
+        <qualifiedname>neforce::icmp_message::destination_unreachable</qualifiedname>
+        <briefdescription>
+<para>获取 Destination Unreachable 结构 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Destination Unreachable 结构，类型不匹配或长度不足时为空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="429" column="15"/>
+        <references refid="classneforce_1_1icmp__message_1a6527ccc00eb857efc294d28af74bba27">destination_unreachable</references>
+        <referencedby refid="classneforce_1_1icmp__message_1a6527ccc00eb857efc294d28af74bba27">destination_unreachable</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a46e876c8c1f96c0abe848e55530574b3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1icmp__redirect" kindref="compound">icmp_redirect</ref> &gt;</type>
+        <definition>optional&lt; icmp_redirect &gt; neforce::icmp_message::redirect</definition>
+        <argsstring>() const</argsstring>
+        <name>redirect</name>
+        <qualifiedname>neforce::icmp_message::redirect</qualifiedname>
+        <briefdescription>
+<para>获取 Redirect 结构 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Redirect 结构，类型不匹配或长度不足时为空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="435" column="15"/>
+        <references refid="classneforce_1_1icmp__message_1a46e876c8c1f96c0abe848e55530574b3">redirect</references>
+        <referencedby refid="classneforce_1_1icmp__message_1a46e876c8c1f96c0abe848e55530574b3">redirect</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a3efd29d477e09c87aad6723c2751962a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1icmp__time__exceeded" kindref="compound">icmp_time_exceeded</ref> &gt;</type>
+        <definition>optional&lt; icmp_time_exceeded &gt; neforce::icmp_message::time_exceeded</definition>
+        <argsstring>() const</argsstring>
+        <name>time_exceeded</name>
+        <qualifiedname>neforce::icmp_message::time_exceeded</qualifiedname>
+        <briefdescription>
+<para>获取 Time Exceeded 结构 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Time Exceeded 结构，类型不匹配或长度不足时为空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="441" column="15"/>
+        <references refid="classneforce_1_1icmp__message_1a3efd29d477e09c87aad6723c2751962a">time_exceeded</references>
+        <referencedby refid="classneforce_1_1icmp__message_1a3efd29d477e09c87aad6723c2751962a">time_exceeded</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a8e160d5bbef43274a084adf1f3c798bd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1icmp__parameter__problem" kindref="compound">icmp_parameter_problem</ref> &gt;</type>
+        <definition>optional&lt; icmp_parameter_problem &gt; neforce::icmp_message::parameter_problem</definition>
+        <argsstring>() const</argsstring>
+        <name>parameter_problem</name>
+        <qualifiedname>neforce::icmp_message::parameter_problem</qualifiedname>
+        <briefdescription>
+<para>获取 Parameter Problem 结构 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Parameter Problem 结构，类型不匹配或长度不足时为空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="447" column="15"/>
+        <references refid="classneforce_1_1icmp__message_1a8e160d5bbef43274a084adf1f3c798bd">parameter_problem</references>
+        <referencedby refid="classneforce_1_1icmp__message_1a8e160d5bbef43274a084adf1f3c798bd">parameter_problem</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a71b332d431aed3287264bdec354d5d00" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1icmp__timestamp" kindref="compound">icmp_timestamp</ref> &gt;</type>
+        <definition>optional&lt; icmp_timestamp &gt; neforce::icmp_message::timestamp</definition>
+        <argsstring>() const</argsstring>
+        <name>timestamp</name>
+        <qualifiedname>neforce::icmp_message::timestamp</qualifiedname>
+        <briefdescription>
+<para>获取 Timestamp 结构 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Timestamp 结构，类型不是 13/14 或长度不足时为空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="453" column="15"/>
+        <references refid="classneforce_1_1icmp__message_1a71b332d431aed3287264bdec354d5d00">timestamp</references>
+        <referencedby refid="classneforce_1_1icmp__message_1a71b332d431aed3287264bdec354d5d00">timestamp</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a37923ad4fb2316cdb518536301e00df2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1icmp__address__mask" kindref="compound">icmp_address_mask</ref> &gt;</type>
+        <definition>optional&lt; icmp_address_mask &gt; neforce::icmp_message::address_mask</definition>
+        <argsstring>() const</argsstring>
+        <name>address_mask</name>
+        <qualifiedname>neforce::icmp_message::address_mask</qualifiedname>
+        <briefdescription>
+<para>获取 Address Mask 结构 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Address Mask 结构，类型不是 17/18 或长度不足时为空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="459" column="15"/>
+        <references refid="classneforce_1_1icmp__message_1a37923ad4fb2316cdb518536301e00df2">address_mask</references>
+        <referencedby refid="classneforce_1_1icmp__message_1a37923ad4fb2316cdb518536301e00df2">address_mask</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1ad23352202db18ccce9a68744db25706c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::icmp_message::serialize</definition>
+        <argsstring>() const</argsstring>
+        <name>serialize</name>
+        <qualifiedname>neforce::icmp_message::serialize</qualifiedname>
+        <briefdescription>
+<para>序列化为字节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>ICMP 字节 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="465" column="18"/>
+        <references refid="classneforce_1_1icmp__message_1ad23352202db18ccce9a68744db25706c">serialize</references>
+        <referencedby refid="classneforce_1_1icmp__message_1ad23352202db18ccce9a68744db25706c">serialize</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a97912c42afeae23c117d4434b1aff257" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>icmp_message</type>
+        <definition>static icmp_message neforce::icmp_message::parse</definition>
+        <argsstring>(memory_view&lt; const byte_t &gt; data)</argsstring>
+        <name>parse</name>
+        <qualifiedname>neforce::icmp_message::parse</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> &gt;</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>解析 ICMP 报文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>从 ICMP Type 开始的字节 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析结果 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structicmp__exception" kindref="compound">icmp_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>长度不足 8 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="250" column="26"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1ae7b130f9acb46f8402848538017f8aec" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>icmp_message</type>
+        <definition>static icmp_message neforce::icmp_message::make_echo_request</definition>
+        <argsstring>(uint16_t identifier, uint16_t sequence, memory_view&lt; const byte_t &gt; data={})</argsstring>
+        <name>make_echo_request</name>
+        <qualifiedname>neforce::icmp_message::make_echo_request</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>identifier</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>sequence</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> &gt;</type>
+          <declname>data</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>构造 Echo Request </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>identifier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标识符 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sequence</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列号 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Echo 数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ICMP 报文 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="259" column="26"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a6ea9728121e77ad395bbd9b20505886c" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>icmp_message</type>
+        <definition>static icmp_message neforce::icmp_message::make_echo_reply</definition>
+        <argsstring>(uint16_t identifier, uint16_t sequence, memory_view&lt; const byte_t &gt; data={})</argsstring>
+        <name>make_echo_reply</name>
+        <qualifiedname>neforce::icmp_message::make_echo_reply</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>identifier</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>sequence</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> &gt;</type>
+          <declname>data</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>构造 Echo Reply </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>identifier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标识符 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sequence</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列号 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Echo 数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ICMP 报文 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="269" column="26"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a8a32aebffa389f809add0801bd037be0" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>icmp_message</type>
+        <definition>static icmp_message neforce::icmp_message::make_destination_unreachable</definition>
+        <argsstring>(uint8_t code, memory_view&lt; const byte_t &gt; original, uint16_t next_hop_mtu=0)</argsstring>
+        <name>make_destination_unreachable</name>
+        <qualifiedname>neforce::icmp_message::make_destination_unreachable</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>code</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> &gt;</type>
+          <declname>original</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>next_hop_mtu</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>构造 Destination Unreachable </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>code</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Code </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>original</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始 IP 报文（至少 IP 头 + 8 字节） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>next_hop_mtu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Code 4 的下一跳 MTU </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ICMP 报文 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structicmp__exception" kindref="compound">icmp_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始报文过短时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="280" column="26"/>
+        <references refid="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9">code</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a4942e91429bd7f4f3b0c15ff485c6571" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>icmp_message</type>
+        <definition>static icmp_message neforce::icmp_message::make_time_exceeded</definition>
+        <argsstring>(uint8_t code, memory_view&lt; const byte_t &gt; original)</argsstring>
+        <name>make_time_exceeded</name>
+        <qualifiedname>neforce::icmp_message::make_time_exceeded</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>code</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> &gt;</type>
+          <declname>original</declname>
+        </param>
+        <briefdescription>
+<para>构造 Time Exceeded </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>code</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Code </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>original</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始 IP 报文 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ICMP 报文 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structicmp__exception" kindref="compound">icmp_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始报文过短时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="290" column="26"/>
+        <references refid="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9">code</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a4847d12d794779626fb35d0ae33d5b55" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>icmp_message</type>
+        <definition>static icmp_message neforce::icmp_message::make_parameter_problem</definition>
+        <argsstring>(uint8_t code, uint8_t pointer, memory_view&lt; const byte_t &gt; original)</argsstring>
+        <name>make_parameter_problem</name>
+        <qualifiedname>neforce::icmp_message::make_parameter_problem</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>code</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>pointer</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> &gt;</type>
+          <declname>original</declname>
+        </param>
+        <briefdescription>
+<para>构造 Parameter Problem </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>code</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Code </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pointer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>错误字节偏移 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>original</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始 IP 报文 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ICMP 报文 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structicmp__exception" kindref="compound">icmp_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始报文过短时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="300" column="26"/>
+        <references refid="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9">code</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1abb975fd5be59eecf4e22b89d98128265" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>icmp_message</type>
+        <definition>static icmp_message neforce::icmp_message::make_redirect</definition>
+        <argsstring>(uint8_t code, const ip_address &amp;gateway, memory_view&lt; const byte_t &gt; original)</argsstring>
+        <name>make_redirect</name>
+        <qualifiedname>neforce::icmp_message::make_redirect</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>code</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &amp;</type>
+          <declname>gateway</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> &gt;</type>
+          <declname>original</declname>
+        </param>
+        <briefdescription>
+<para>构造 Redirect </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>code</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Code </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>gateway</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新网关 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>original</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始 IP 报文 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ICMP 报文 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structicmp__exception" kindref="compound">icmp_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>网关无效或原始报文过短时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="311" column="26"/>
+        <references refid="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9">code</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1a2fe508e5f2a9f3c4bcad53f04effdb06" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>icmp_message</type>
+        <definition>static icmp_message neforce::icmp_message::make_timestamp_request</definition>
+        <argsstring>(uint16_t identifier, uint16_t sequence, uint32_t originate=0)</argsstring>
+        <name>make_timestamp_request</name>
+        <qualifiedname>neforce::icmp_message::make_timestamp_request</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>identifier</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>sequence</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>originate</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>构造 Timestamp Request </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>identifier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标识符 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sequence</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列号 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>originate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发起时间戳 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ICMP 报文 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="321" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1aef85ebdcf1f27d623ee206939b0b2772" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>icmp_message</type>
+        <definition>static icmp_message neforce::icmp_message::make_timestamp_reply</definition>
+        <argsstring>(uint16_t identifier, uint16_t sequence, uint32_t originate, uint32_t receive, uint32_t transmit)</argsstring>
+        <name>make_timestamp_reply</name>
+        <qualifiedname>neforce::icmp_message::make_timestamp_reply</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>identifier</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>sequence</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>originate</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>receive</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>transmit</declname>
+        </param>
+        <briefdescription>
+<para>构造 Timestamp Reply </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>identifier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标识符 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sequence</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列号 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>originate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发起时间戳 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>receive</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>接收时间戳 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>transmit</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送时间戳 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ICMP 报文 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="333" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__message_1abc96db8c254d6bf06a035a70b7475d5f" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>icmp_message</type>
+        <definition>static icmp_message neforce::icmp_message::make_address_mask</definition>
+        <argsstring>(icmp_type type, uint16_t identifier, uint16_t sequence, uint32_t mask)</argsstring>
+        <name>make_address_mask</name>
+        <qualifiedname>neforce::icmp_message::make_address_mask</qualifiedname>
+        <param>
+          <type>icmp_type</type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>identifier</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>sequence</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>mask</declname>
+        </param>
+        <briefdescription>
+<para>构造 Address Mask Request/Reply </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>类型（17 请求 / 18 应答） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>identifier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标识符 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sequence</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列号 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mask</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>地址掩码（主机序） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ICMP 报文 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structicmp__exception" kindref="compound">icmp_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>类型不是 17/18 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="345" column="26"/>
+        <references refid="classneforce_1_1icmp__message_1a24b798927b9152ac5b2c7958289d028b">type</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>ICMPv4 报文 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="240" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" bodystart="240" bodyend="469"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1icmp__message_1a37923ad4fb2316cdb518536301e00df2" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>address_mask</name></member>
+      <member refid="classneforce_1_1icmp__message_1ae949474d3f128c05ce98f2c6e7e2f3a2" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>checksum</name></member>
+      <member refid="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>code</name></member>
+      <member refid="classneforce_1_1icmp__message_1a6527ccc00eb857efc294d28af74bba27" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>destination_unreachable</name></member>
+      <member refid="classneforce_1_1icmp__message_1a47d54ca9ed34d2835b6ffb222adef590" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>echo</name></member>
+      <member refid="classneforce_1_1icmp__message_1a2b4ac78b9a722181f8e12d883c284dfe" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>extension</name></member>
+      <member refid="classneforce_1_1icmp__message_1aa2d27f5f7bc8767a22a17dc9fe952b8b" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>has_extension</name></member>
+      <member refid="classneforce_1_1icmp__message_1a6dbdbc43de930defdfdaf7e54344c859" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>icmp_message</name></member>
+      <member refid="classneforce_1_1icmp__message_1a7254b2975239ad7d147755d957fccac5" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>is_valid</name></member>
+      <member refid="classneforce_1_1icmp__message_1abc96db8c254d6bf06a035a70b7475d5f" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>make_address_mask</name></member>
+      <member refid="classneforce_1_1icmp__message_1a8a32aebffa389f809add0801bd037be0" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>make_destination_unreachable</name></member>
+      <member refid="classneforce_1_1icmp__message_1a6ea9728121e77ad395bbd9b20505886c" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>make_echo_reply</name></member>
+      <member refid="classneforce_1_1icmp__message_1ae7b130f9acb46f8402848538017f8aec" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>make_echo_request</name></member>
+      <member refid="classneforce_1_1icmp__message_1a4847d12d794779626fb35d0ae33d5b55" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>make_parameter_problem</name></member>
+      <member refid="classneforce_1_1icmp__message_1abb975fd5be59eecf4e22b89d98128265" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>make_redirect</name></member>
+      <member refid="classneforce_1_1icmp__message_1a4942e91429bd7f4f3b0c15ff485c6571" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>make_time_exceeded</name></member>
+      <member refid="classneforce_1_1icmp__message_1aef85ebdcf1f27d623ee206939b0b2772" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>make_timestamp_reply</name></member>
+      <member refid="classneforce_1_1icmp__message_1a2fe508e5f2a9f3c4bcad53f04effdb06" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>make_timestamp_request</name></member>
+      <member refid="classneforce_1_1icmp__message_1ad1ba68b5b95b227224097bd6e0846b7f" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>original_datagram</name></member>
+      <member refid="classneforce_1_1icmp__message_1a8e160d5bbef43274a084adf1f3c798bd" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>parameter_problem</name></member>
+      <member refid="classneforce_1_1icmp__message_1a97912c42afeae23c117d4434b1aff257" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>parse</name></member>
+      <member refid="classneforce_1_1icmp__message_1aec1bae9e44037e062ece2abb5a6cb4d4" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>payload</name></member>
+      <member refid="classneforce_1_1icmp__message_1acae9b8e186b4c672994381dd4e950d18" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>raw</name></member>
+      <member refid="classneforce_1_1icmp__message_1ac22ef4db17120e4ec548c46d1c3d232f" prot="private" virt="non-virtual"><scope>neforce::icmp_message</scope><name>raw_</name></member>
+      <member refid="classneforce_1_1icmp__message_1a46e876c8c1f96c0abe848e55530574b3" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>redirect</name></member>
+      <member refid="classneforce_1_1icmp__message_1a55758b85a06e08c8a10f42d24d9fb045" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>rest_of_header</name></member>
+      <member refid="classneforce_1_1icmp__message_1ad23352202db18ccce9a68744db25706c" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>serialize</name></member>
+      <member refid="classneforce_1_1icmp__message_1a3efd29d477e09c87aad6723c2751962a" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>time_exceeded</name></member>
+      <member refid="classneforce_1_1icmp__message_1a71b332d431aed3287264bdec354d5d00" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>timestamp</name></member>
+      <member refid="classneforce_1_1icmp__message_1a24b798927b9152ac5b2c7958289d028b" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>type</name></member>
+      <member refid="classneforce_1_1icmp__message_1ad61a39cba83ae29efe6abccc406d8920" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>update_checksum</name></member>
+      <member refid="classneforce_1_1icmp__message_1acfd51f18329b71d7214bcf7efc4945b5" prot="public" virt="non-virtual"><scope>neforce::icmp_message</scope><name>verify_checksum</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1dkim__verifier" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>neforce::dkim_verifier</compoundname>
+    <includes refid="smtp__security_8hpp" local="no">smtp_security.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1dkim__verifier_1a85ccdf65cf5aa15f855b563652697ed6" prot="private" static="no" mutable="no">
+        <type>dns::dns_resolver *</type>
+        <definition>dns::dns_resolver* neforce::dkim_verifier::resolver_</definition>
+        <argsstring></argsstring>
+        <name>resolver_</name>
+        <qualifiedname>neforce::dkim_verifier::resolver_</qualifiedname>
+        <briefdescription>
+<para>DNS 解析器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="198" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="198" bodyend="198"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1dkim__verifier_1a3fab537945683ac6ee76c8d52a62ac75" prot="private" static="no" mutable="no">
+        <type><ref refid="group___s_m_t_p_1ga6cb5d4c003fe6dc245339ed861954c0d" kindref="member">dkim_key_provider</ref></type>
+        <definition>dkim_key_provider neforce::dkim_verifier::provider_</definition>
+        <argsstring></argsstring>
+        <name>provider_</name>
+        <qualifiedname>neforce::dkim_verifier::provider_</qualifiedname>
+        <briefdescription>
+<para>公钥记录查询回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="199" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="199" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1dkim__verifier_1a26e25c7ff57c5a34dcc6b66b1b76ea00" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>optional&lt; string &gt; neforce::dkim_verifier::lookup_key</definition>
+        <argsstring>(string_view name) const</argsstring>
+        <name>lookup_key</name>
+        <qualifiedname>neforce::dkim_verifier::lookup_key</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="201" column="15"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1dkim__verifier_1ab31a6f593a1f2a9bb025640a9b606cf6" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dkim_verifier::dkim_verifier</definition>
+        <argsstring>(dns::dns_resolver &amp;resolver)</argsstring>
+        <name>dkim_verifier</name>
+        <qualifiedname>neforce::dkim_verifier::dkim_verifier</qualifiedname>
+        <param>
+          <type>dns::dns_resolver &amp;</type>
+          <declname>resolver</declname>
+        </param>
+        <briefdescription>
+<para>构造使用 DNS 解析器的验证器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resolver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNS 解析器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="208" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dkim__verifier_1ad7e7e7d06e5bbb320dbf759cf34f83b6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dkim_verifier::dkim_verifier</definition>
+        <argsstring>(dns::dns_resolver &amp;resolver, dkim_key_provider provider)</argsstring>
+        <name>dkim_verifier</name>
+        <qualifiedname>neforce::dkim_verifier::dkim_verifier</qualifiedname>
+        <param>
+          <type>dns::dns_resolver &amp;</type>
+          <declname>resolver</declname>
+        </param>
+        <param>
+          <type><ref refid="group___s_m_t_p_1ga6cb5d4c003fe6dc245339ed861954c0d" kindref="member">dkim_key_provider</ref></type>
+          <declname>provider</declname>
+        </param>
+        <briefdescription>
+<para>构造使用自定义公钥记录回调的验证器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resolver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNS 解析器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>provider</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>公钥记录查询回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="215" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dkim__verifier_1a268b74b0cbb30e064a93b067857187eb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1dkim__result" kindref="compound">dkim_result</ref></type>
+        <definition>dkim_result neforce::dkim_verifier::verify</definition>
+        <argsstring>(string_view raw_message) const</argsstring>
+        <name>verify</name>
+        <qualifiedname>neforce::dkim_verifier::verify</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>raw_message</declname>
+        </param>
+        <briefdescription>
+<para>验证邮件中的 DKIM 签名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>raw_message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始邮件 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>DKIM 验证结果 </para>
+</simplesect>
+<simplesect kind="note"><para>公钥记录或 DNS 查询抛出的异常会被转换为 temperror </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="223" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>DKIM 验证器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>解析邮件中的全部 DKIM-Signature 头， 支持 rsa-sha256/rsa-sha1/ed25519-sha256、simple/relaxed 头规范化与 simple/relaxed 正文规范化。</para>
+<para><simplesect kind="note"><para>Ed25519 公钥的 p= 可以是 32 字节原始密钥，也可以是 DER SubjectPublicKeyInfo </para>
+</simplesect>
+<simplesect kind="note"><para>rsa-sha1 仅用于验证历史邮件，产生新签名时应使用 rsa-sha256 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="196" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="196" bodyend="224"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1dkim__verifier_1ab31a6f593a1f2a9bb025640a9b606cf6" prot="public" virt="non-virtual"><scope>neforce::dkim_verifier</scope><name>dkim_verifier</name></member>
+      <member refid="classneforce_1_1dkim__verifier_1ad7e7e7d06e5bbb320dbf759cf34f83b6" prot="public" virt="non-virtual"><scope>neforce::dkim_verifier</scope><name>dkim_verifier</name></member>
+      <member refid="classneforce_1_1dkim__verifier_1a26e25c7ff57c5a34dcc6b66b1b76ea00" prot="private" virt="non-virtual"><scope>neforce::dkim_verifier</scope><name>lookup_key</name></member>
+      <member refid="classneforce_1_1dkim__verifier_1a3fab537945683ac6ee76c8d52a62ac75" prot="private" virt="non-virtual"><scope>neforce::dkim_verifier</scope><name>provider_</name></member>
+      <member refid="classneforce_1_1dkim__verifier_1a85ccdf65cf5aa15f855b563652697ed6" prot="private" virt="non-virtual"><scope>neforce::dkim_verifier</scope><name>resolver_</name></member>
+      <member refid="classneforce_1_1dkim__verifier_1a268b74b0cbb30e064a93b067857187eb" prot="public" virt="non-virtual"><scope>neforce::dkim_verifier</scope><name>verify</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

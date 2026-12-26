@@ -1,0 +1,28 @@
+var structneforce_1_1sysinfo_1_1cpu__info =
+[
+    [ "x86_info", "structneforce_1_1sysinfo_1_1cpu__info_1_1x86__info.html", "structneforce_1_1sysinfo_1_1cpu__info_1_1x86__info" ],
+    [ "arm_info", "structneforce_1_1sysinfo_1_1cpu__info_1_1arm__info.html", "structneforce_1_1sysinfo_1_1cpu__info_1_1arm__info" ],
+    [ "riscv_info", "structneforce_1_1sysinfo_1_1cpu__info_1_1riscv__info.html", "structneforce_1_1sysinfo_1_1cpu__info_1_1riscv__info" ],
+    [ "loongarch_info", "structneforce_1_1sysinfo_1_1cpu__info_1_1loongarch__info.html", "structneforce_1_1sysinfo_1_1cpu__info_1_1loongarch__info" ],
+    [ "hyperthreading", "structneforce_1_1sysinfo_1_1cpu__info.html#ac8925046c8af1c9eecccd4bcf038a4a3", null ],
+    [ "brand", "structneforce_1_1sysinfo_1_1cpu__info.html#ae154246213bcbaa3bd6e4874a2fb7887", null ],
+    [ "cores", "structneforce_1_1sysinfo_1_1cpu__info.html#a3608bc8f8083c204c41ddb2df1e4abc1", null ],
+    [ "current_mhz", "structneforce_1_1sysinfo_1_1cpu__info.html#a5cd3b0d031ffba2c167d1bf463b3a857", null ],
+    [ "ecore_count", "structneforce_1_1sysinfo_1_1cpu__info.html#a83498aa97889a03d7cc65988e1ff8520", null ],
+    [ "features", "structneforce_1_1sysinfo_1_1cpu__info.html#ae343537eac77965266ca78b4e027cc92", null ],
+    [ "l1_data_instances", "structneforce_1_1sysinfo_1_1cpu__info.html#a200ac62df0819f166857cc47659f8122", null ],
+    [ "l1_data_kib", "structneforce_1_1sysinfo_1_1cpu__info.html#a846696b03f70c9be22f6df8f0343a169", null ],
+    [ "l1_instances", "structneforce_1_1sysinfo_1_1cpu__info.html#a15f6ce318faf12abc7ff6037359e6779", null ],
+    [ "l1_instruction_instances", "structneforce_1_1sysinfo_1_1cpu__info.html#a9f874598d4a8c0acd6967490bf37720e", null ],
+    [ "l1_instruction_kib", "structneforce_1_1sysinfo_1_1cpu__info.html#a12fdf1c904916a73d6ecbd494eb29ccb", null ],
+    [ "l1_kib", "structneforce_1_1sysinfo_1_1cpu__info.html#a6d30c9706760672c46c6f3160fe6daaf", null ],
+    [ "l2_instances", "structneforce_1_1sysinfo_1_1cpu__info.html#a682d3a9ab7a229fd6d3cd334fe0293c0", null ],
+    [ "l2_kib", "structneforce_1_1sysinfo_1_1cpu__info.html#a936f1b0a8d62d69cee835882627e6b09", null ],
+    [ "l3_instances", "structneforce_1_1sysinfo_1_1cpu__info.html#a68240b2d25b12837445491bf602c9500", null ],
+    [ "l3_kib", "structneforce_1_1sysinfo_1_1cpu__info.html#a3ca7ab1a7ee2c75d70ba24d3734d9afc", null ],
+    [ "logical_processors", "structneforce_1_1sysinfo_1_1cpu__info.html#a32da48fe58a2c72a18d7d26fca0fbda0", null ],
+    [ "max_mhz", "structneforce_1_1sysinfo_1_1cpu__info.html#a31b22918e3f99e93252012f25a661ff2", null ],
+    [ "pcore_count", "structneforce_1_1sysinfo_1_1cpu__info.html#a53248929ddd49aa117f8bdd95b6d0548", null ],
+    [ "simd", "structneforce_1_1sysinfo_1_1cpu__info.html#a293a55b22c9688fe917035bf797648a0", null ],
+    [ "vendor", "structneforce_1_1sysinfo_1_1cpu__info.html#afeb8eb12bbefcd8bb30928b8bce46cb0", null ]
+];

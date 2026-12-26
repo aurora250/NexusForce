@@ -13,7 +13,7 @@ var structneforce_1_1mysql__connect =
     [ "query", "structneforce_1_1mysql__connect.html#a7dee46dc3869091019367e984b9b5f5c", null ],
     [ "reconnect", "structneforce_1_1mysql__connect.html#a8af2d738e52a8c025d070297fdfd9b96", null ],
     [ "set_character_set", "structneforce_1_1mysql__connect.html#a385aa8e9ee9d63b23481bed6199185c6", null ],
-    [ "set_options", "structneforce_1_1mysql__connect.html#a6c6bfb9c1154c2bfc6bad901f7204413", null ],
+    [ "set_options", "structneforce_1_1mysql__connect.html#aa7aa202329b581f0db2d817fea6230e1", null ],
     [ "update", "structneforce_1_1mysql__connect.html#a7f296e1ae5817e61d8719b44d56d663a", null ],
-    [ "link_", "structneforce_1_1mysql__connect.html#a8c63946838dd5fc13ecae93273145432", null ]
+    [ "link_", "structneforce_1_1mysql__connect.html#abb9193f6327ad541d35ba20a8d52837f", null ]
 ];

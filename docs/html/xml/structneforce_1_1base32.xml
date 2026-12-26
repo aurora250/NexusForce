@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1base32" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::base32</compoundname>
+    <includes refid="base32_8hpp" local="no">base32.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1base32_1aaed77261e129a551088ef114cd0fde3e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::base32::encode</definition>
+        <argsstring>(const_byte_view data)</argsstring>
+        <name>encode</name>
+        <qualifiedname>neforce::base32::encode</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>标准 Base32 编码（RFC 4648 §6） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要编码的二进制数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>大写且带填充的 Base32 字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encoding/base32.hpp" line="66" column="19"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="group___base32_1ga573df22ed8a260ba298918d01a653c65" compoundref="base32_8hpp" startline="104" endline="104">neforce::base32_encode</referencedby>
+        <referencedby refid="group___base32_1gae6522aee0bf6869ea05018b586d7f0bf" compoundref="base32_8hpp" startline="97" endline="97">neforce::base32_encode</referencedby>
+        <referencedby refid="group___base32_1gaa66ff2cd15e9b9065e4ddf8f171f8954" compoundref="base32_8hpp" startline="111" endline="113">neforce::base32_encode</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1base32_1a0f322e2e8e4e820241ca33d4d97d86ee" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::base32::decode</definition>
+        <argsstring>(string_view data)</argsstring>
+        <name>decode</name>
+        <qualifiedname>neforce::base32::decode</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>标准 Base32 解码（RFC 4648 §6） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Base32 字符串，可不带填充 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解码后的二进制数据 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当输入包含非法字符、非法长度或非法填充时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encoding/base32.hpp" line="74" column="24"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="group___base32_1gad11969331ff002ddad38e729b6c39c2c" compoundref="base32_8hpp" startline="121" endline="124">neforce::base32_decode</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1base32_1aa9021423b21a4c70a448180bd6fb1516" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::base32::encode_hex</definition>
+        <argsstring>(const_byte_view data)</argsstring>
+        <name>encode_hex</name>
+        <qualifiedname>neforce::base32::encode_hex</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>扩展十六进制 Base32 编码（RFC 4648 §7） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要编码的二进制数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>大写且带填充的 base32hex 字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encoding/base32.hpp" line="81" column="19"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="group___base32_1ga690d6484e55b3149a95a04c73cf9c29a" compoundref="base32_8hpp" startline="131" endline="131">neforce::base32_hex_encode</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1base32_1a7d5df3f5df33bd6bbc031be74a21fc06" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::base32::decode_hex</definition>
+        <argsstring>(string_view data)</argsstring>
+        <name>decode_hex</name>
+        <qualifiedname>neforce::base32::decode_hex</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>扩展十六进制 Base32 解码（RFC 4648 §7） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>base32hex 字符串，可不带填充 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解码后的二进制数据 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当输入包含非法字符、非法长度或非法填充时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encoding/base32.hpp" line="89" column="24"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="group___base32_1ga37f0c2f09ea241d9065e734d484ad4f7" compoundref="base32_8hpp" startline="139" endline="139">neforce::base32_hex_decode</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Base32编解码结构体 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>提供静态方法进行标准 Base32 与 base32hex 的编码和解码操作。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/encoding/base32.hpp" line="60" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/encoding/base32.hpp" bodystart="60" bodyend="90"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1base32_1a0f322e2e8e4e820241ca33d4d97d86ee" prot="public" virt="non-virtual"><scope>neforce::base32</scope><name>decode</name></member>
+      <member refid="structneforce_1_1base32_1a7d5df3f5df33bd6bbc031be74a21fc06" prot="public" virt="non-virtual"><scope>neforce::base32</scope><name>decode_hex</name></member>
+      <member refid="structneforce_1_1base32_1aaed77261e129a551088ef114cd0fde3e" prot="public" virt="non-virtual"><scope>neforce::base32</scope><name>encode</name></member>
+      <member refid="structneforce_1_1base32_1aa9021423b21a4c70a448180bd6fb1516" prot="public" virt="non-virtual"><scope>neforce::base32</scope><name>encode_hex</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

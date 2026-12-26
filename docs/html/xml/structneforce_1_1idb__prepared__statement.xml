@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1idb__prepared__statement" kind="struct" language="C++" prot="public" abstract="yes">
     <compoundname>neforce::idb_prepared_statement</compoundname>
     <derivedcompoundref refid="classneforce_1_1mysql__prepared__statement" prot="public" virt="non-virtual">neforce::mysql_prepared_statement</derivedcompoundref>
@@ -68,9 +68,9 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/db_interface.hpp" line="161" column="18"/>
         <references refid="structneforce_1_1idb__prepared__statement_1a83d5df06b54af73d6a24adfd91e35809">bind_param</references>
-        <referencedby refid="structneforce_1_1idb__prepared__statement_1ad874d16b23d0ab9bd5d4641c10b109ee">bind_param</referencedby>
         <referencedby refid="structneforce_1_1idb__prepared__statement_1a57a416197042b24f097827c4c2083fa4">bind_param</referencedby>
         <referencedby refid="structneforce_1_1idb__prepared__statement_1a83d5df06b54af73d6a24adfd91e35809">bind_param</referencedby>
+        <referencedby refid="structneforce_1_1idb__prepared__statement_1a587c0ee0fe98756ab8752ba5287e020f">bind_param</referencedby>
         <referencedby refid="structneforce_1_1idb__prepared__statement_1a8ebc3a7a62d00aaf5b4e19cde9581b54">bind_param</referencedby>
         <referencedby refid="structneforce_1_1idb__prepared__statement_1ad10f3350cf59857aa941288fae75df21">bind_param</referencedby>
         <referencedby refid="structneforce_1_1idb__prepared__statement_1a1d225748e5d1447d3dbb1a28ef97072e">bind_param</referencedby>
@@ -171,7 +171,7 @@
           <declname>index</declname>
         </param>
         <param>
-          <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+          <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
           <declname>value</declname>
         </param>
         <briefdescription>
@@ -211,21 +211,21 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/db/db_interface.hpp" line="166" column="18"/>
         <references refid="structneforce_1_1idb__prepared__statement_1a83d5df06b54af73d6a24adfd91e35809">bind_param</references>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1idb__prepared__statement_1ad874d16b23d0ab9bd5d4641c10b109ee" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+      <memberdef kind="function" id="structneforce_1_1idb__prepared__statement_1a587c0ee0fe98756ab8752ba5287e020f" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
         <definition>virtual bool neforce::idb_prepared_statement::bind_param</definition>
-        <argsstring>(uint32_t index, cbyte_view value)=0</argsstring>
+        <argsstring>(uint32_t index, const_byte_view value)=0</argsstring>
         <name>bind_param</name>
         <qualifiedname>neforce::idb_prepared_statement::bind_param</qualifiedname>
-        <reimplementedby refid="classneforce_1_1mysql__prepared__statement_1a97799d1181cab98135ab0673b6bea59d">bind_param</reimplementedby>
-        <reimplementedby refid="classneforce_1_1pgsql__prepared__statement_1a03f70542f44dce8f1eb81dc934cb7ee4">bind_param</reimplementedby>
-        <reimplementedby refid="classneforce_1_1sqlite__prepared__statement_1a4bfd4916f92ba0890e6b3ffd1cdff406">bind_param</reimplementedby>
+        <reimplementedby refid="classneforce_1_1mysql__prepared__statement_1a624fe475493fd14485ff0154770de4ef">bind_param</reimplementedby>
+        <reimplementedby refid="classneforce_1_1pgsql__prepared__statement_1ab98031723038b4a4df194b448dcae37b">bind_param</reimplementedby>
+        <reimplementedby refid="classneforce_1_1sqlite__prepared__statement_1a8c839019efdba6950263a3564e32b0a5">bind_param</reimplementedby>
         <param>
           <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
           <declname>index</declname>
         </param>
         <param>
-          <type><ref refid="group___memory_view_1ga533a464153c7fc34d3fa5d92854c8613" kindref="member">cbyte_view</ref></type>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
           <declname>value</declname>
         </param>
         <briefdescription>
@@ -369,7 +369,7 @@
       <member refid="structneforce_1_1idb__prepared__statement_1ad10f3350cf59857aa941288fae75df21" prot="public" virt="pure-virtual"><scope>neforce::idb_prepared_statement</scope><name>bind_param</name></member>
       <member refid="structneforce_1_1idb__prepared__statement_1a1d225748e5d1447d3dbb1a28ef97072e" prot="public" virt="pure-virtual"><scope>neforce::idb_prepared_statement</scope><name>bind_param</name></member>
       <member refid="structneforce_1_1idb__prepared__statement_1a8ebc3a7a62d00aaf5b4e19cde9581b54" prot="public" virt="pure-virtual"><scope>neforce::idb_prepared_statement</scope><name>bind_param</name></member>
-      <member refid="structneforce_1_1idb__prepared__statement_1ad874d16b23d0ab9bd5d4641c10b109ee" prot="public" virt="pure-virtual"><scope>neforce::idb_prepared_statement</scope><name>bind_param</name></member>
+      <member refid="structneforce_1_1idb__prepared__statement_1a587c0ee0fe98756ab8752ba5287e020f" prot="public" virt="pure-virtual"><scope>neforce::idb_prepared_statement</scope><name>bind_param</name></member>
       <member refid="structneforce_1_1idb__prepared__statement_1a32eebdb2af37ff60943d591aeb7eb619" prot="public" virt="pure-virtual"><scope>neforce::idb_prepared_statement</scope><name>execute</name></member>
       <member refid="structneforce_1_1idb__prepared__statement_1ab063e1a59a20303603ce84215a5f52ec" prot="public" virt="pure-virtual"><scope>neforce::idb_prepared_statement</scope><name>execute_query</name></member>
       <member refid="structneforce_1_1idb__prepared__statement_1ae4c29021b23c7291739378437e7994c6" prot="public" virt="pure-virtual"><scope>neforce::idb_prepared_statement</scope><name>get_errno</name></member>

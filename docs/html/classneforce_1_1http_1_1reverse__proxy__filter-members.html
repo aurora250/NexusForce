@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1http_1_1reverse__proxy__filter.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1reverse__proxy__filter.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,31 +116,68 @@ $(function(){initNavTree('classneforce_1_1http_1_1reverse__proxy__filter.html','
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a>,包括所有继承而来的类成员</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a5f35de2c9db7067d92bbe95418e4299e">add_backend</a>(proxy_backend backend)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a90e81bfbf32e2708b9ce540d5cb0aad7">add_skip_response_header</a>(string header)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#aaca4b6fb57bcf96e1622c7766312e648">backend_selector_cb</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a5f35de2c9db7067d92bbe95418e4299e">add_backend</a>(proxy_backend backend)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a90e81bfbf32e2708b9ce540d5cb0aad7">add_skip_response_header</a>(string header)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a26125f13f0955bbfce2604fccf75debb">apply_connect_policy</a>(http_server &amp;server) const</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#ac2feb1c578e4127f6717929a69b53d41">async_max_idle_connections</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a2a2bd2db59fe42527c737170488277d2">async_max_response_size</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a75ad2da3a34600f2a7a0eb97a81e81c2">attach_cancel_token</a>(http_request &amp;request, shared_ptr&lt; proxy_cancel_token &gt; token)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a574074ea9c98c51b1c98a3a8a59966c5">backend_selector_callback</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#aee2dfdc97f4e29d34074c2e7abe5d68a">cancel_check</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a922e527c88314e860a87089865acc3ae">cancel_token_context_key</a>()</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a92bab7ac39425c43d76c67778916c4ec">close_idle_connections</a>()</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#af8c08b90b05429145d5681c17a338eb9">connect_targets</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#aac110bc16afbd375825669d11fc96000">connect_timeout</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a50692955501e430ee30644aba526027b">direct_backend</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a6c3bf61a540216cf1071c9a7712b92da">direct_backend_callback</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a502e18c3efb6d195151e173bead14999">do_filter</a>(http_request &amp;request, http_response &amp;response) override</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#ae1fca984f7db482fa13ac201aa3b9106">enable_async_backend</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#ae9c636aa2a803495656de2f66aebc638">enable_connect_tunnel</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a25412ab52d513b41e460a0e9a778b9bd">enable_thread_local_clients</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a590d3b5df16ef546fec62647015586b8">failure_threshold</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a6389f513dbae0dde615645735c0f4f01">follow_redirects</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a2f0176f01db531c0b12161ce6cfdff51">header_rewrite_cb</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a2616fd75d1b24dc4115e39ed4b5e5c5c">name</a>() const override</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a0ddf62ab9a0a5468edf5a36de28d4bcf">half_open_max_requests</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a87469fba0a2954b3008be07085feb15c">header_rewrite_callback</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a3b185821d2bad7b216256d711a353084">idle_timeout</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a47829a7ee3e9cf29698d2587d13939ed">is_connect_target_allowed</a>(string_view target) const</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a10734f4995aafaab23fbbe5b00ae1274">max_connections_per_backend</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#adc13fd0645e932c7045644c9e30d737a">max_h2c_upgrades</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#ab5e7b94d385dee5f0c469cd5d548448c">max_idle_connections</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a152cc604726e2a9e19ac199bef9b7bb8">max_queue_per_backend</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a2616fd75d1b24dc4115e39ed4b5e5c5c">name</a>() const override</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1async__filter.html#a4a31f7d015b5974f33f23f529bda9415">next_callback</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1async__filter.html">neforce::http::async_filter</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a492a5b38bfb2c4327b311da0a58e6c6e">passthrough_host_header</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__filter.html#a14ac82a85eee7e20c9d912f97b50535f">post_filter</a>(http_request &amp;request, http_response &amp;response)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__filter.html">neforce::http::http_filter</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#ae9e31be7211343741d0433e3fcaf8140">pool_wait_timeout</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__filter.html#a14ac82a85eee7e20c9d912f97b50535f">post_filter</a>(http_request &amp;request, http_response &amp;response)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1http__filter.html">neforce::http::http_filter</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1async__filter.html#a70b9cd8f4d576f9345208e4b1bc9ced2">post_filter_async</a>(http_request &amp;request, http_response &amp;response, http_context &amp;ctx, next_callback next)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1async__filter.html">neforce::http::async_filter</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a22ccb6edcd2dbf3a3046df128e9ce811">pre_filter</a>(http_request &amp;request, http_response &amp;response) override</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a754cc5f72694421c31204ed64baa625d">pre_filter_async</a>(http_request &amp;request, http_response &amp;response, http_context &amp;ctx, next_callback next) override</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a3c1c7ec1fa62098d8b9ce9650246fa50">raw_response_passthrough</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#af7c1bab86e287041824d7899c5152e58">receive_timeout</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a68abd380953227eb3bb1ee44131551c5">reverse_proxy_filter</a>(io_context &amp;ctx)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a2b90090474c451c2cd822e536f667631">reverse_proxy_filter</a>(io_context &amp;ctx, string host, ports port, string scheme=&quot;http&quot;)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#acc9e13be3dc5764d2b6df6df9248e772">send_timeout</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#aa25c1266f7c4b7f5e35b7038d40a1dbb">set_backend_selector</a>(backend_selector_cb selector)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a177bf671a9b6c0fb27254d2960912685">set_header_rewrite</a>(header_rewrite_cb cb)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a89c38e172304e6d8e5b89c06b9de0899">set_path_prefix</a>(string prefix)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#af2eec38bb7cc6111f4a39b2c8d6f7945">recovery_timeout</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a8b12dbb3bf1fd5cf0f9b92092df96c3a">request_cancel_token</a>(const http_request &amp;request)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#ace160f3778f5baaea7b22abc6b95a030">response_transform_config</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a1922fa897758e068cc0eb6ad1ebd346a">reverse_proxy_filter</a>(reactor &amp;ctx)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a3de01eb8c9a3b0e783c6ccd5937d095a">reverse_proxy_filter</a>(reactor &amp;ctx, string host, ports port, string scheme=&quot;http&quot;)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#acc9e13be3dc5764d2b6df6df9248e772">send_timeout</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a099e8ad85611aced21ce07e11c587712">set_backend_selector</a>(backend_selector_callback selector)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#aa46c3fb574e896009dd6c5e261812687">set_cancel_check</a>(cancel_check check)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a035c1cb4b49a40873434caa87617ab81">set_header_rewrite</a>(header_rewrite_callback rewriter)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a2c7c9f4637b3acd6121c73bcececc542">set_load_balancer</a>(shared_ptr&lt; load_balancer &gt; balancer)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a89c38e172304e6d8e5b89c06b9de0899">set_path_prefix</a>(string prefix)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#abd229094867d97a3c1a12ef4d0e32c3f">set_response_transform</a>(proxy_response_transform transform)</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#aa289999e56dcbe1b8f463586a178d588">stats_collect</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#ad1c0fc35b9a5b0dc261bd6d5dda026cb">trust_forwarded_headers</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a407bedac34b499bef685c9dad86689d2">verify_backend_ssl</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#ad482585dfc39514ee01043ab903afbeb">via_pseudonym</a></td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html#a83ddc1b409ae6fb15e665d55489eafcd">~reverse_proxy_filter</a>() noexcept override</td><td class="entry"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

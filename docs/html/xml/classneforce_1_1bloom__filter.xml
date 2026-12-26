@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1bloom__filter" kind="class" language="C++" prot="public">
     <compoundname>neforce::bloom_filter</compoundname>
     <includes refid="bloom__filter_8hpp" local="no">bloom_filter.hpp</includes>
@@ -14,7 +14,7 @@
     </templateparamlist>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classneforce_1_1bloom__filter_1af2f2ef8324b1a8848b86641071dbdb8c" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bloom_filter&lt; T, Hash &gt;::m_</definition>
         <argsstring></argsstring>
         <name>m_</name>
@@ -29,7 +29,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="166" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="166" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1bloom__filter_1aca4b40dcc955ad8660a6463908bf19b7" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bloom_filter&lt; T, Hash &gt;::k_</definition>
         <argsstring></argsstring>
         <name>k_</name>
@@ -76,13 +76,13 @@
     </sectiondef>
     <sectiondef kind="private-static-func">
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1aca5b41516d69625c15e5933befa8a68e" prot="private" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>static size_t neforce::bloom_filter&lt; T, Hash &gt;::compute_m</definition>
         <argsstring>(const size_t n, const double p) noexcept</argsstring>
         <name>compute_m</name>
         <qualifiedname>neforce::bloom_filter::compute_m</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>n</declname>
         </param>
         <param>
@@ -119,17 +119,17 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="179" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="179" bodyend="186"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1a36ed3d3627555c0029d0dafcf79fb028" prot="private" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>static size_t neforce::bloom_filter&lt; T, Hash &gt;::compute_k</definition>
         <argsstring>(const size_t n, const size_t m) noexcept</argsstring>
         <name>compute_k</name>
         <qualifiedname>neforce::bloom_filter::compute_k</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>n</declname>
         </param>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>m</declname>
         </param>
         <briefdescription>
@@ -164,7 +164,7 @@
     </sectiondef>
     <sectiondef kind="private-func">
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1ab52e640745b69574ac7aca58bbc4ff41" prot="private" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="structneforce_1_1pair" kindref="compound">pair</ref>&lt; <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref>, <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &gt;</type>
+        <type><ref refid="structneforce_1_1pair" kindref="compound">pair</ref>&lt; size_t, size_t &gt;</type>
         <definition>pair&lt; size_t, size_t &gt; neforce::bloom_filter&lt; T, Hash &gt;::hash_values</definition>
         <argsstring>(const T &amp;key) const noexcept</argsstring>
         <name>hash_values</name>
@@ -195,21 +195,21 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="212" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="212" bodyend="219"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1a013797dec16c6c7b0cfe2a1a45a12337" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bloom_filter&lt; T, Hash &gt;::nth_hash</definition>
         <argsstring>(const size_t i, const size_t h1, const size_t h2) const noexcept</argsstring>
         <name>nth_hash</name>
         <qualifiedname>neforce::bloom_filter::nth_hash</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>i</declname>
         </param>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>h1</declname>
         </param>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>h2</declname>
         </param>
         <briefdescription>
@@ -341,7 +341,7 @@
         <name>bloom_filter</name>
         <qualifiedname>neforce::bloom_filter::bloom_filter</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>expected_insertions</declname>
         </param>
         <param>
@@ -391,11 +391,11 @@
         <name>bloom_filter</name>
         <qualifiedname>neforce::bloom_filter::bloom_filter</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>m</declname>
         </param>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>k</declname>
         </param>
         <briefdescription>
@@ -435,7 +435,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="272" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="272" bodyend="280"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1a844ca16f00a48acb87394b162de0f068" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bloom_filter&lt; T, Hash &gt;::capacity</definition>
         <argsstring>() const noexcept</argsstring>
         <name>capacity</name>
@@ -451,7 +451,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="288" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="288" bodyend="290"/>
-        <references refid="group___math_functions_1ga0a46a03b39d82b81e8e162795a424ec2" compoundref="math_8hpp" startline="430" endline="473">neforce::logarithm_e</references>
+        <references refid="group___math_functions_1ga27407f05535681a10ab5ef443cbd8401" compoundref="math_8hpp" startline="500" endline="538">neforce::logarithm_e</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1a82fc6d3cd688a60b81261a086be94561" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -472,7 +472,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="296" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="296" bodyend="303"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1a4f305b06e747691d506102bd94e7f47d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bloom_filter&lt; T, Hash &gt;::bit_size</definition>
         <argsstring>() const noexcept</argsstring>
         <name>bit_size</name>
@@ -490,7 +490,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="309" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="309" bodyend="309"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1af11f9740469502b684e3c484cc0a2ccc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bloom_filter&lt; T, Hash &gt;::hash_count</definition>
         <argsstring>() const noexcept</argsstring>
         <name>hash_count</name>
@@ -508,7 +508,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="315" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="315" bodyend="315"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1adef6c65523dbd6ae0bf6f11b925217b3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bloom_filter&lt; T, Hash &gt;::approximate_count</definition>
         <argsstring>() const noexcept</argsstring>
         <name>approximate_count</name>
@@ -523,8 +523,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="323" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="323" bodyend="332"/>
-        <references refid="group___math_functions_1ga0a46a03b39d82b81e8e162795a424ec2" compoundref="math_8hpp" startline="430" endline="473">neforce::logarithm_e</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="323" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="323" bodyend="333"/>
+        <references refid="group___math_functions_1ga27407f05535681a10ab5ef443cbd8401" compoundref="math_8hpp" startline="500" endline="538">neforce::logarithm_e</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1a84275fc1c4f2b1842479672088e69bd1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>double</type>
@@ -542,8 +542,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="340" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="340" bodyend="349"/>
-        <references refid="group___math_functions_1gafca00f12f0039d13fa803ebcb521848c" compoundref="math_8hpp" startline="397" endline="412">neforce::power</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="341" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="341" bodyend="350"/>
+        <references refid="group___math_functions_1gafca00f12f0039d13fa803ebcb521848c" compoundref="math_8hpp" startline="345" endline="360">neforce::power</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1a6fd081ae7dca21b0c6a7b097119702df" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -574,7 +574,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="359" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="359" bodyend="368"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="360" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="360" bodyend="369"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1ad505254f76cfe2b9207956f5591362e6" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -603,7 +603,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="376" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="376" bodyend="382"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="377" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="377" bodyend="383"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1a37508c5d822fd64607ecf45cad426ccb" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -619,8 +619,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="389" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="389" bodyend="389"/>
-        <references refid="group___shift_algorithms_1ga0e2252aa0b1e6f5f5263361835dc58a8" compoundref="shift_8hpp" startline="398" endline="406">neforce::fill</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="390" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="390" bodyend="390"/>
+        <references refid="group___shift_algorithms_1ga0e2252aa0b1e6f5f5263361835dc58a8" compoundref="shift_8hpp" startline="439" endline="447">neforce::fill</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1a2d20b386de7ed98df9286a7bcae3fb38" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bloom_filter &amp;</type>
@@ -660,8 +660,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="400" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="400" bodyend="411"/>
-        <referencedby refid="classneforce_1_1bloom__filter_1ac5396b1e4128de05e74707389fc905f0" compoundref="bloom__filter_8hpp" startline="442" endline="445">neforce::bloom_filter&lt; T, Hash &gt;::unite</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="401" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="401" bodyend="412"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1a1824933f0f8f4f49a98d210214ad432f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bloom_filter</type>
@@ -701,7 +700,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="422" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="422" bodyend="432"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="423" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="423" bodyend="433"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1ac5396b1e4128de05e74707389fc905f0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bloom_filter</type>
@@ -741,8 +740,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="442" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="442" bodyend="445"/>
-        <references refid="classneforce_1_1bloom__filter_1a2d20b386de7ed98df9286a7bcae3fb38" compoundref="bloom__filter_8hpp" startline="400" endline="411">neforce::bloom_filter&lt; T, Hash &gt;::merge</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="443" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="443" bodyend="446"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1a010d72d2909e1601f0badd697f03026b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
@@ -760,7 +758,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="453" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="453" bodyend="461"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="454" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="454" bodyend="462"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bloom__filter_1ad4ab2fa0b3b21d50c723ef9cba0b74b5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -798,8 +796,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="470" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="470" bodyend="477"/>
-        <references refid="classneforce_1_1vector_1a3b6ecc9f87fa5acf62afbfa70b2d0365" compoundref="vector_8hpp" startline="666" endline="668">neforce::vector&lt; T, Alloc &gt;::size</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="471" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="471" bodyend="478"/>
+        <references refid="classneforce_1_1vector_1a3b6ecc9f87fa5acf62afbfa70b2d0365" compoundref="vector_8hpp" startline="942" endline="944">neforce::vector&lt; T, Alloc &gt;::size</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -816,7 +814,7 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>Hash</parametername>
+<parametername><ref refid="group___hash" kindref="compound">哈希</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>哈希函数类型，默认为hash&lt;T&gt;</para>
@@ -832,7 +830,7 @@
 </listitem></itemizedlist>
 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="164" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="164" bodyend="478"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" line="164" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bloom_filter.hpp" bodystart="164" bodyend="479"/>
     <listofallmembers>
       <member refid="classneforce_1_1bloom__filter_1adef6c65523dbd6ae0bf6f11b925217b3" prot="public" virt="non-virtual"><scope>neforce::bloom_filter</scope><name>approximate_count</name></member>
       <member refid="classneforce_1_1bloom__filter_1a4f305b06e747691d506102bd94e7f47d" prot="public" virt="non-virtual"><scope>neforce::bloom_filter</scope><name>bit_size</name></member>

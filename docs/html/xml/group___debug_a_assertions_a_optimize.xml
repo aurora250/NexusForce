@@ -1,0 +1,383 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___debug_a_assertions_a_optimize" kind="group">
+    <compoundname>DebugAAssertionsAOptimize</compoundname>
+    <title>调试、断言与优化</title>
+    <innerclass refid="structneforce_1_1source__location" prot="public">neforce::source_location</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___debug_a_assertions_a_optimize_1gada10310a069c1ff44c3b724e69421c32" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::unreachable</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>unreachable</name>
+        <qualifiedname>neforce::unreachable</qualifiedname>
+        <briefdescription>
+<para>标记不可达代码路径 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>该函数用于向编译器指示当前代码路径永远不会被执行。当编译器遇到此调用时， 可以进行激进的优化，假设此后的代码永远不会运行。如果实际执行到了此函数， 将导致未定义行为（通常是程序崩溃或产生不可预测的结果）。</para>
+<para><simplesect kind="note"><para>此函数永远不会返回，调用后程序行为未定义。 </para>
+</simplesect>
+<simplesect kind="warning"><para>仅在确定代码路径绝对不可达时使用，否则会导致严重的运行时问题。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" line="70" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" bodystart="70" bodyend="76"/>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <references refid="group___performance_hints_1gab99eaaeea0b03af7fb2b2eac5333eb61" compoundref="c_09_09config_8hpp" startline="840">NEFORCE_NORETURN</references>
+        <references refid="group___debug_a_assertions_a_optimize_1gada10310a069c1ff44c3b724e69421c32" compoundref="debug_8hpp" startline="70" endline="76">neforce::unreachable</references>
+        <referencedby refid="classneforce_1_1standard__allocator_1afa26666636787d17ccaeb7348cc61140" compoundref="standard__allocator_8hpp" startline="344" endline="358">neforce::standard_allocator&lt; U &gt;::allocate</referencedby>
+        <referencedby refid="group___any_1gadbcd39ffa874eb2a399e5691539ed384" compoundref="utility_2any_8hpp" startline="465" endline="476">neforce::any_cast</referencedby>
+        <referencedby refid="group___shared_pointer_1gad4c587b912dbadc84d237239630fc303" compoundref="shared__ptr_8hpp" startline="887" endline="898">neforce::make_shared</referencedby>
+        <referencedby refid="classneforce_1_1color_1a6bd5cef0e2f2559120f6fc4b9ca76287" compoundref="color_8hpp" startline="631" endline="652">neforce::color::parse</referencedby>
+        <referencedby refid="classneforce_1_1owned__exception__wrapper_1a638fb3d95a780707e570bb88a9a4f7ef" compoundref="exception__ptr_8hpp" startline="141" endline="144">neforce::owned_exception_wrapper::rethrow</referencedby>
+        <referencedby refid="group___logging_1ga26ccc87120faa7840aaae70fcbd1fc27" compoundref="log__event_8hpp" startline="82" endline="101">neforce::to_string</referencedby>
+        <referencedby refid="group___debug_a_assertions_a_optimize_1gada10310a069c1ff44c3b724e69421c32" compoundref="debug_8hpp" startline="70" endline="76">neforce::unreachable</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___debug_a_assertions_a_optimize_1ga950af480e43d1a317f53db8545704130" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::likely</definition>
+        <argsstring>(bool x) noexcept</argsstring>
+        <name>likely</name>
+        <qualifiedname>neforce::likely</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>向编译器提示条件表达式很可能为真 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>条件表达式 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>条件表达式的值 </para>
+</simplesect>
+<simplesect kind="warning"><para>错误使用可能降低性能，仅在确实有概率偏差时使用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" line="85" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" bodystart="85" bodyend="91"/>
+        <references refid="group___debug_a_assertions_a_optimize_1ga950af480e43d1a317f53db8545704130" compoundref="debug_8hpp" startline="85" endline="91">neforce::likely</references>
+        <references refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" compoundref="c_09_09config_8hpp" startline="797">NEFORCE_ALWAYS_INLINE</references>
+        <referencedby refid="group___debug_a_assertions_a_optimize_1ga950af480e43d1a317f53db8545704130" compoundref="debug_8hpp" startline="85" endline="91">neforce::likely</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___debug_a_assertions_a_optimize_1ga4a7fea6d1ef20ed4f7d92454f276157a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::unlikely</definition>
+        <argsstring>(bool x) noexcept</argsstring>
+        <name>unlikely</name>
+        <qualifiedname>neforce::unlikely</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>向编译器提示条件表达式很可能为假 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>条件表达式 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>条件表达式的值 </para>
+</simplesect>
+<simplesect kind="warning"><para>错误使用可能降低性能，仅在确实有概率偏差时使用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" line="99" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" bodystart="99" bodyend="105"/>
+        <references refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" compoundref="c_09_09config_8hpp" startline="797">NEFORCE_ALWAYS_INLINE</references>
+        <references refid="group___debug_a_assertions_a_optimize_1ga4a7fea6d1ef20ed4f7d92454f276157a" compoundref="debug_8hpp" startline="99" endline="105">neforce::unlikely</references>
+        <referencedby refid="group___debug_a_assertions_a_optimize_1ga4a7fea6d1ef20ed4f7d92454f276157a" compoundref="debug_8hpp" startline="99" endline="105">neforce::unlikely</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___debug_a_assertions_a_optimize_1gafecd82bf49ca7a61bf972378b73139b9" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::is_constant_evaluated</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>is_constant_evaluated</name>
+        <qualifiedname>neforce::is_constant_evaluated</qualifiedname>
+        <briefdescription>
+<para>检查当前上下文是否在常量求值中 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>如果在常量求值上下文中返回true，否则返回false</para>
+</simplesect>
+用于区分编译时和运行时 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" line="114" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" bodystart="114" bodyend="116"/>
+        <references refid="group___debug_a_assertions_a_optimize_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="114" endline="116">neforce::is_constant_evaluated</references>
+        <references refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" compoundref="c_09_09config_8hpp" startline="797">NEFORCE_ALWAYS_INLINE</references>
+        <referencedby refid="group___memory_allocator_1ga0ab55333431b15a376d8315da2e6977f" compoundref="standard__allocator_8hpp" startline="174" endline="189">neforce::allocate</referencedby>
+        <referencedby refid="group___memory_allocator_1ga10afb006af757ddac0612f95343e7d23" compoundref="standard__allocator_8hpp" startline="278" endline="291">neforce::deallocate</referencedby>
+        <referencedby refid="group___debug_a_assertions_a_optimize_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="114" endline="116">neforce::is_constant_evaluated</referencedby>
+        <referencedby refid="group___memory_functions_1ga8211a331e086472eec2629de2ea7f163" compoundref="memory_2memory_8hpp" startline="177" endline="200">neforce::memory_compare</referencedby>
+        <referencedby refid="group___memory_functions_1ga5e08d60da165a1ac99e892d9efa6626f" compoundref="memory_2memory_8hpp" startline="31" endline="97">neforce::memory_copy</referencedby>
+        <referencedby refid="group___memory_functions_1ga23f3f1e1c8c0e5a34459525fccdfac03" compoundref="memory_2memory_8hpp" startline="121" endline="137">neforce::memory_copy_offset</referencedby>
+        <referencedby refid="group___memory_functions_1ga435d7aa3f981d443f484d01019e34163" compoundref="memory_2memory_8hpp" startline="376" endline="391">neforce::memory_find</referencedby>
+        <referencedby refid="group___memory_functions_1gaeb5007eb063ac03dcc5d0605d58e80c3" compoundref="memory_2memory_8hpp" startline="401" endline="429">neforce::memory_find_pattern</referencedby>
+        <referencedby refid="group___memory_functions_1gaff8a4e50848006da9520683f2cdfc2b2" compoundref="memory_2memory_8hpp" startline="243" endline="266">neforce::memory_move</referencedby>
+        <referencedby refid="group___memory_functions_1gab5ff3054f92c4812dc7271397c900065" compoundref="memory_2memory_8hpp" startline="275" endline="332">neforce::memory_set</referencedby>
+        <referencedby refid="group___memory_functions_1gac83273a48377e6a3b08b0fc155778229" compoundref="memory_2memory_8hpp" startline="341" endline="354">neforce::memory_zero</referencedby>
+        <referencedby refid="group___string_operations_1ga26365e76cb9f3308439fb0405bd8a85d" compoundref="memory_2memory_8hpp" startline="640" endline="665">neforce::string_compare</referencedby>
+        <referencedby refid="group___string_operations_1ga078b7a2e97b8bfcdbfced7b206f3014b" compoundref="memory_2memory_8hpp" startline="676" endline="709">neforce::string_compare</referencedby>
+        <referencedby refid="group___string_operations_1ga22dba016e920c04cf89f44069d45de07" compoundref="memory_2memory_8hpp" startline="842" endline="859">neforce::string_find</referencedby>
+        <referencedby refid="group___string_operations_1gabee07fc5f742f9c9633804830a11fd69" compoundref="memory_2memory_8hpp" startline="870" endline="888">neforce::string_find</referencedby>
+        <referencedby refid="group___string_operations_1gaf9eef56646ba053a75f4175b18c854bd" compoundref="memory_2memory_8hpp" startline="799" endline="812">neforce::string_length</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___debug_a_assertions_a_optimize_1ga1c62b3995928a77a9bb54c1716ce4b7c" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::is_debugger_present</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>is_debugger_present</name>
+        <qualifiedname>neforce::is_debugger_present</qualifiedname>
+        <briefdescription>
+<para>检测当前进程是否正在被调试器附加 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>如果正在调试则返回true，否则返回false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" line="122" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" declline="122" declcolumn="8"/>
+        <references refid="group___debug_a_assertions_a_optimize_1ga1c62b3995928a77a9bb54c1716ce4b7c">neforce::is_debugger_present</references>
+        <referencedby refid="group___debug_a_assertions_a_optimize_1gada91341b8a66439ae7e9902008288542" compoundref="debug_8hpp" startline="176" endline="180">neforce::breakpoint_if_debugging</referencedby>
+        <referencedby refid="group___debug_a_assertions_a_optimize_1ga1c62b3995928a77a9bb54c1716ce4b7c">neforce::is_debugger_present</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___debug_a_assertions_a_optimize_1ga2a7d9c34aa5897ad025790114d2c0447" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::debug_breakpoint</definition>
+        <argsstring>(bool condition, const char *message=nullptr) noexcept</argsstring>
+        <name>debug_breakpoint</name>
+        <qualifiedname>neforce::debug_breakpoint</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>condition</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>message</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>断言失败时触发断点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>condition</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>条件表达式 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>断言失败时的消息 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" line="129" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" declline="129" declcolumn="7"/>
+        <references refid="group___debug_a_assertions_a_optimize_1ga2a7d9c34aa5897ad025790114d2c0447">neforce::debug_breakpoint</references>
+        <referencedby refid="group___debug_a_assertions_a_optimize_1ga2a7d9c34aa5897ad025790114d2c0447">neforce::debug_breakpoint</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___debug_a_assertions_a_optimize_1ga7a79dd4e81d435a03d2f8ffc6546e788" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::assert_stacktrace</definition>
+        <argsstring>(bool condition, const char *message=nullptr) noexcept</argsstring>
+        <name>assert_stacktrace</name>
+        <qualifiedname>neforce::assert_stacktrace</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>condition</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>message</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>断言失败时触发 assert 并输出堆栈信息 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>condition</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>条件表达式 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>断言失败时的消息 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" line="136" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" declline="136" declcolumn="7"/>
+        <references refid="group___debug_a_assertions_a_optimize_1ga7a79dd4e81d435a03d2f8ffc6546e788">neforce::assert_stacktrace</references>
+        <referencedby refid="group___debug_a_assertions_a_optimize_1ga7a79dd4e81d435a03d2f8ffc6546e788">neforce::assert_stacktrace</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___debug_a_assertions_a_optimize_1ga38849e265e10a944488307a520b481ed" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::debug_stacktrace</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>debug_stacktrace</name>
+        <qualifiedname>neforce::debug_stacktrace</qualifiedname>
+        <briefdescription>
+<para>输出堆栈信息 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" line="141" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" declline="141" declcolumn="7"/>
+        <references refid="group___debug_a_assertions_a_optimize_1ga38849e265e10a944488307a520b481ed">neforce::debug_stacktrace</references>
+        <referencedby refid="group___debug_a_assertions_a_optimize_1ga38849e265e10a944488307a520b481ed">neforce::debug_stacktrace</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___debug_a_assertions_a_optimize_1gae58ae1dc4317bc26a1200c373477e381" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::breakpoint</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>breakpoint</name>
+        <qualifiedname>neforce::breakpoint</qualifiedname>
+        <briefdescription>
+<para>触发调试断点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>此函数会直接触发断点，无论是否有调试器附加。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" line="148" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" bodystart="148" bodyend="168"/>
+        <references refid="group___debug_a_assertions_a_optimize_1gae58ae1dc4317bc26a1200c373477e381" compoundref="debug_8hpp" startline="148" endline="168">neforce::breakpoint</references>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <referencedby refid="group___debug_a_assertions_a_optimize_1gae58ae1dc4317bc26a1200c373477e381" compoundref="debug_8hpp" startline="148" endline="168">neforce::breakpoint</referencedby>
+        <referencedby refid="group___debug_a_assertions_a_optimize_1gada91341b8a66439ae7e9902008288542" compoundref="debug_8hpp" startline="176" endline="180">neforce::breakpoint_if_debugging</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___debug_a_assertions_a_optimize_1gada91341b8a66439ae7e9902008288542" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::breakpoint_if_debugging</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>breakpoint_if_debugging</name>
+        <qualifiedname>neforce::breakpoint_if_debugging</qualifiedname>
+        <briefdescription>
+<para>如果正在调试则触发断点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>首先检查是否有调试器附加，如果有则触发断点。 适用于条件性断点，避免在非调试环境中意外中断。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" line="176" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" bodystart="176" bodyend="180"/>
+        <references refid="group___debug_a_assertions_a_optimize_1gae58ae1dc4317bc26a1200c373477e381" compoundref="debug_8hpp" startline="148" endline="168">neforce::breakpoint</references>
+        <references refid="group___debug_a_assertions_a_optimize_1gada91341b8a66439ae7e9902008288542" compoundref="debug_8hpp" startline="176" endline="180">neforce::breakpoint_if_debugging</references>
+        <references refid="group___debug_a_assertions_a_optimize_1ga1c62b3995928a77a9bb54c1716ce4b7c">neforce::is_debugger_present</references>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <referencedby refid="group___debug_a_assertions_a_optimize_1gada91341b8a66439ae7e9902008288542" compoundref="debug_8hpp" startline="176" endline="180">neforce::breakpoint_if_debugging</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="define">
+      <memberdef kind="define" id="group___debug_a_assertions_a_optimize_1ga2e66375a1cbe4c9de4100dc4a0dd7e6f" prot="public" static="no">
+        <name>NEFORCE_DEBUG_VERIFY</name>
+        <param><defname>CON</defname></param>
+        <param><defname>MESG</defname></param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" line="38" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group___debug_a_assertions_a_optimize_1gaeb5cd7dd15c349020f35d669e0e7dd73" prot="public" static="no">
+        <name>NEFORCE_CONSTEXPR_ASSERT</name>
+        <param><defname>COND</defname></param>
+        <briefdescription>
+<para>编译时常量断言 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>在常量求值上下文中进行断言，如果条件为false则触发不可达代码。 仅在C++20及以上版本有效。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" line="49" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/debug.hpp" bodystart="49" bodyend="54"/>
+        <referencedby refid="group___atomic_operations_1ga220f1c58eb3de4b40cd0f564b668d722" compoundref="atomic__base_8hpp" startline="720" endline="743">neforce::atomic_cmpexch_strong</referencedby>
+        <referencedby refid="group___atomic_operations_1gabb221e34eb57f5c5301f200bfe969b3d" compoundref="atomic__base_8hpp" startline="1095" endline="1121">neforce::atomic_cmpexch_strong_any</referencedby>
+        <referencedby refid="group___atomic_operations_1ga675158fb0b26507d61701769f2140def" compoundref="atomic__base_8hpp" startline="579" endline="705">neforce::atomic_cmpexch_weak</referencedby>
+        <referencedby refid="group___atomic_operations_1ga6cad024ecadd245ada1fd627a79cd991" compoundref="atomic__base_8hpp" startline="974" endline="1081">neforce::atomic_cmpexch_weak_any</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_float_00_01false_00_01true_01_4_1a756f9ddb471fe989a1087e7b20ea6ed5" compoundref="atomic__base_8hpp" startline="3089" endline="3092">neforce::atomic_ref_base&lt; Float, false, true &gt;::atomic_ref_base</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4_1a3b6db72099b62c559acbf8f5a851f126" compoundref="atomic__base_8hpp" startline="3288" endline="3291">neforce::atomic_ref_base&lt; T *, false, false &gt;::atomic_ref_base</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a2e154f9e53780f96fc911f38a79e4f36" compoundref="atomic__base_8hpp" startline="2681" endline="2684">neforce::atomic_ref_base&lt; T, false, false &gt;::atomic_ref_base</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4_1aacebe8ca2744cea50a58a0b1f939bf1f" compoundref="atomic__base_8hpp" startline="2832" endline="2835">neforce::atomic_ref_base&lt; T, true, false &gt;::atomic_ref_base</referencedby>
+        <referencedby refid="classneforce_1_1atomic__semaphore_1a7f4b6fa8a97d3b80648fb1c037fbf5df" compoundref="semaphore_8hpp" startline="79" endline="82">neforce::atomic_semaphore&lt; 1 &gt;::atomic_semaphore</referencedby>
+        <referencedby refid="classneforce_1_1memory__view_1a0ae3fe6b35a014e70aa1aa823c241277" compoundref="memory__view_8hpp" startline="331" endline="334">neforce::memory_view&lt; T &gt;::back</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1a166a97ef3b0a7ac22a9efd440bff37fd" compoundref="atomic__base_8hpp" startline="1423" endline="1440">neforce::atomic_flag::clear</referencedby>
+        <referencedby refid="structneforce_1_1atomic__flag_1ac4b43a165fcf262e26c2ecebfb6f943a" compoundref="atomic__base_8hpp" startline="1445" endline="1462">neforce::atomic_flag::clear</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1ab005c56f37fde27ee1e4b30bc0778cc4" compoundref="atomic_8hpp" startline="201" endline="206">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1afc202dd104f0ce9c3a6e3e2b5cd98801" compoundref="atomic_8hpp" startline="211" endline="216">neforce::atomic&lt; T &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1ac3b4cb97d9a1101c14ea09dadbc8f529" compoundref="atomic__base_8hpp" startline="2279" endline="2285">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1ad7cd9245cf7805eb5e582f6487c3fddd" compoundref="atomic__base_8hpp" startline="2290" endline="2296">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1ad245cbf7b70f7d822077642659613d22" compoundref="atomic_8hpp" startline="160" endline="164">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic_1ad5d0f6700002e0ba64d104d74b86edcd" compoundref="atomic_8hpp" startline="169" endline="173">neforce::atomic&lt; T &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1afc31182a3c15be5acf11c41a4b0b7bb1" compoundref="atomic__base_8hpp" startline="2233" endline="2238">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a997e0296ec4782e6653f621709f625dc" compoundref="atomic__base_8hpp" startline="2243" endline="2249">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak</referencedby>
+        <referencedby refid="classneforce_1_1memory__view_1a52f487704ce9b656967a9832cf311a17" compoundref="memory__view_8hpp" startline="393" endline="396">neforce::memory_view&lt; T &gt;::first</referencedby>
+        <referencedby refid="classneforce_1_1memory__view_1a3a61dcd9eca12356b1f5802581aeec99" compoundref="memory__view_8hpp" startline="322" endline="325">neforce::memory_view&lt; T &gt;::front</referencedby>
+        <referencedby refid="classneforce_1_1memory__view_1ada49e869732d22b2f88b71c4ead46b3e" compoundref="memory__view_8hpp" startline="415" endline="418">neforce::memory_view&lt; T &gt;::last</referencedby>
+        <referencedby refid="classneforce_1_1latch_1a76543147be07fd675cc3d3eca9e08454" compoundref="latch_8hpp" startline="53" endline="56">neforce::latch::latch</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a502e1ae4dbead44d2a89f074a483373c" compoundref="atomic__base_8hpp" startline="1702" endline="1712">neforce::atomic_base&lt; char &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a3d5f0457cf33ecacb59eb410bbda8316" compoundref="atomic__base_8hpp" startline="1717" endline="1727">neforce::atomic_base&lt; char &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a91a1bbb2883b0356b75f161ea4aeb34b" compoundref="atomic__base_8hpp" startline="2143" endline="2162">neforce::atomic_base&lt; T * &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a4b0a664bc53cdd050b903b49a3b3dadf" compoundref="atomic__base_8hpp" startline="2167" endline="2186">neforce::atomic_base&lt; T * &gt;::load</referencedby>
+        <referencedby refid="structneforce_1_1generator_1_1iterator_1a4527243d0400c7e731a571a0def74b84" compoundref="generator_8hpp" startline="164" endline="167">neforce::generator&lt; T &gt;::iterator::operator*</referencedby>
+        <referencedby refid="classneforce_1_1memory__view_1a76ef54aedc1086cbf0fc0f4540afa021" compoundref="memory__view_8hpp" startline="341" endline="344">neforce::memory_view&lt; T &gt;::operator[]</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1accda5b23ff95642417ca972e2c4cd383" compoundref="atomic__base_8hpp" startline="1666" endline="1678">neforce::atomic_base&lt; char &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_1a56fb206d811769b3c1f9dcd3179d1433" compoundref="atomic__base_8hpp" startline="1683" endline="1695">neforce::atomic_base&lt; char &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1a7bb415ec516d975aa7e810d0c3d226ae" compoundref="atomic__base_8hpp" startline="2115" endline="2136">neforce::atomic_base&lt; T * &gt;::store</referencedby>
+        <referencedby refid="structneforce_1_1atomic__base_3_01_t_01_5_01_4_1aaa2cdc6b521690619cdd3885316d9070" compoundref="atomic__base_8hpp" startline="2090" endline="2110">neforce::atomic_base&lt; T * &gt;::store</referencedby>
+        <referencedby refid="classneforce_1_1memory__view_1a03a62d7864952e7ad43d244634166da7" compoundref="memory__view_8hpp" startline="438" endline="448">neforce::memory_view&lt; T &gt;::view</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>调试、断言与优化工具 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

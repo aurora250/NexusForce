@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ranges_1_1take__sentinel" kind="class" language="C++" prot="public">
     <compoundname>neforce::ranges::take_sentinel</compoundname>
+    <includes refid="take__view_8hpp" local="no">take_view.hpp</includes>
     <templateparamlist>
       <param>
         <type>input_iterator</type>
@@ -19,14 +20,13 @@
         <argsstring></argsstring>
         <name>base_sen_</name>
         <qualifiedname>neforce::ranges::take_sentinel::base_sen_</qualifiedname>
-        <initializer>{}</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="560" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="560" bodyend="560"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" line="193" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" bodystart="193" bodyend="193"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1ranges_1_1take__sentinel_1aa4ed9e84497a3717486fb21b3215e3b7" prot="private" static="no" mutable="no">
         <type><ref refid="group___iterator_traits_1ga739b740baa4f6bb946b91b875c5c345b" kindref="member">iter_difference_t</ref>&lt; BaseIter &gt;</type>
@@ -34,14 +34,13 @@
         <argsstring></argsstring>
         <name>count_</name>
         <qualifiedname>neforce::ranges::take_sentinel::count_</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="561" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="561" bodyend="561"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" line="194" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" bodystart="194" bodyend="194"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -57,7 +56,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="546" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" line="147" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1take__sentinel_1abddab12666d6f68ee0eef9903186f5ed" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -74,12 +73,31 @@
           <declname>count</declname>
         </param>
         <briefdescription>
+<para>由底层 sentinel 与计数构造 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>base_sen</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层 range 的 sentinel </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>该 sentinel 参与比较时的剩余计数阈值，通常传 0 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="548" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="548" bodyend="550"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" line="154" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" bodystart="154" bodyend="156"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="friend">
@@ -90,7 +108,7 @@
         <name>operator==</name>
         <qualifiedname>neforce::ranges::take_sentinel::operator==</qualifiedname>
         <param>
-          <type>const take_iterator&lt; BaseIter &gt; &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1take__iterator" kindref="compound">take_iterator</ref>&lt; BaseIter &gt; &amp;</type>
           <declname>it</declname>
         </param>
         <param>
@@ -98,12 +116,33 @@
           <declname>s</declname>
         </param>
         <briefdescription>
+<para>判断迭代器是否已到达末尾 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待比较的 <ref refid="classneforce_1_1ranges_1_1take__iterator" kindref="compound">take_iterator</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待比较的 sentinel </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>剩余计数为 0 或底层迭代器等于底层 sentinel 时返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="552" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="552" bodyend="554"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" line="164" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" bodystart="164" bodyend="166"/>
       </memberdef>
       <memberdef kind="friend" id="classneforce_1_1ranges_1_1take__sentinel_1ad888569fc603dcf1e3921d9fb848ba5a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -112,7 +151,7 @@
         <name>operator!=</name>
         <qualifiedname>neforce::ranges::take_sentinel::operator!=</qualifiedname>
         <param>
-          <type>const take_iterator&lt; BaseIter &gt; &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1take__iterator" kindref="compound">take_iterator</ref>&lt; BaseIter &gt; &amp;</type>
           <declname>it</declname>
         </param>
         <param>
@@ -120,12 +159,33 @@
           <declname>s</declname>
         </param>
         <briefdescription>
+<para>判断迭代器是否未到达末尾 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待比较的 <ref refid="classneforce_1_1ranges_1_1take__iterator" kindref="compound">take_iterator</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待比较的 sentinel </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>未到达末尾时返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="555" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="555" bodyend="555"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" line="174" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" bodystart="174" bodyend="174"/>
       </memberdef>
       <memberdef kind="friend" id="classneforce_1_1ranges_1_1take__sentinel_1a31f42d0730d687445b969638f344a207" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -138,16 +198,37 @@
           <declname>s</declname>
         </param>
         <param>
-          <type>const take_iterator&lt; BaseIter &gt; &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1take__iterator" kindref="compound">take_iterator</ref>&lt; BaseIter &gt; &amp;</type>
           <declname>it</declname>
         </param>
         <briefdescription>
+<para>判断 sentinel 与迭代器是否相等（反向参数顺序） </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待比较的 sentinel </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待比较的 <ref refid="classneforce_1_1ranges_1_1take__iterator" kindref="compound">take_iterator</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>已到达末尾时返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="556" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="556" bodyend="556"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" line="182" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" bodystart="182" bodyend="182"/>
       </memberdef>
       <memberdef kind="friend" id="classneforce_1_1ranges_1_1take__sentinel_1ae9e9e003a7fb36a8fb273b2767b45243" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -160,23 +241,63 @@
           <declname>s</declname>
         </param>
         <param>
-          <type>const take_iterator&lt; BaseIter &gt; &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1take__iterator" kindref="compound">take_iterator</ref>&lt; BaseIter &gt; &amp;</type>
           <declname>it</declname>
         </param>
         <briefdescription>
+<para>判断 sentinel 与迭代器是否不相等（反向参数顺序） </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待比较的 sentinel </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待比较的 <ref refid="classneforce_1_1ranges_1_1take__iterator" kindref="compound">take_iterator</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>未到达末尾时返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="557" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="557" bodyend="557"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" line="190" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" bodystart="190" bodyend="190"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para><ref refid="classneforce_1_1ranges_1_1take__view" kindref="compound">take_view</ref> 的 sentinel </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>BaseIter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层迭代器类型，需满足 <ref refid="conceptneforce_1_1input__iterator" kindref="compound">input_iterator</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>BaseSentinel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层 sentinel 类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="544" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="544" bodyend="562"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" line="145" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/take_view.hpp" bodystart="145" bodyend="195"/>
     <listofallmembers>
       <member refid="classneforce_1_1ranges_1_1take__sentinel_1a49904e018e309646d29f331b8674851d" prot="private" virt="non-virtual"><scope>neforce::ranges::take_sentinel</scope><name>base_sen_</name></member>
       <member refid="classneforce_1_1ranges_1_1take__sentinel_1aa4ed9e84497a3717486fb21b3215e3b7" prot="private" virt="non-virtual"><scope>neforce::ranges::take_sentinel</scope><name>count_</name></member>

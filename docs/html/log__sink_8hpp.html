@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: log_sink.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('log__sink_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('log__sink_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,7 +116,12 @@ $(function(){initNavTree('log__sink_8hpp.html','',''); });
 
 <p>日志输出目标  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="unique__ptr_8hpp_source.html">NeForce/core/memory/unique_ptr.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="atomic_8hpp_source.html">NeForce/core/atomic/atomic.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="vector_8hpp_source.html">NeForce/core/container/vector.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="shared__ptr_8hpp_source.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="unique__ptr_8hpp_source.html">NeForce/core/memory/unique_ptr.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="mutex_8hpp_source.html">NeForce/core/sync/mutex.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="clocks_8hpp_source.html">NeForce/core/time/clocks.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="datetime_8hpp_source.html">NeForce/core/time/datetime.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="color_8hpp_source.html">NeForce/core/utility/color.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="log__event_8hpp_source.html">NeForce/logging/log_event.hpp</a>&quot;</code><br />
@@ -103,7 +129,7 @@ $(function(){initNavTree('log__sink_8hpp.html','',''); });
 </div><div class="textblock"><div class="dynheader">
 log_sink.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="log__sink_8hpp__incl.svg" width="3354" height="2304"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="log__sink_8hpp__incl.svg" width="4330" height="1760"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="log__sink_8hpp_source.html">浏览该文件的源代码.</a></p>
@@ -120,28 +146,28 @@ log_sink.hpp 的引用(Include)关系图:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
 <tr class="memitem:gae1f9af284e3c8dd57f067be57ac0b421" id="r_gae1f9af284e3c8dd57f067be57ac0b421"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___logging.html#gae1f9af284e3c8dd57f067be57ac0b421">neforce::syslog_facility</a> : int { <br />
-&#160;&#160;<a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421ac3c25247e1f58da6ac26e5b5b869dad0">syslog_facility::LOG_AUTH</a> = 1 &lt;&lt; 3
-, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a467eba43a2c97950c5e001f37bb93b6c">syslog_facility::LOG_CRON</a> = 9 &lt;&lt; 3
-, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421adddfb02a9895273131d1c11a65bd87af">syslog_facility::LOG_DAEMON</a> = 3 &lt;&lt; 3
-, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a42f3669d41672b549ed5d14cb6c84950">syslog_facility::LOG_KERN</a> = 0 &lt;&lt; 3
+&#160;&#160;<a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421afa53b91ccc1b78668d5af58e1ed3a485">syslog_facility::auth</a>
+, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a9d3bb895f22bf0afa958d68c2a58ded7">syslog_facility::cron</a>
+, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a1f15fcf5421eecd6ca1b61337c319495">syslog_facility::daemon</a>
+, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a50484c19f1afdaf3841a0d821ed393d2">syslog_facility::kernel</a>
 , <br />
-&#160;&#160;<a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a41b5125d8b3fec34749034ccd2d4ee90">syslog_facility::LOG_LOCAL0</a> = 16 &lt;&lt; 3
-, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a3608d8201becc662e6f4595be5a356b6">syslog_facility::LOG_LOCAL1</a> = 17 &lt;&lt; 3
-, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a1805631215f33f33822540c0d69c20d0">syslog_facility::LOG_LOCAL2</a> = 18 &lt;&lt; 3
-, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421affe3767d931eb40746e269cf26e3f9a2">syslog_facility::LOG_LOCAL3</a> = 19 &lt;&lt; 3
+&#160;&#160;<a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a5383337459a9ea598578681bcb0480db">syslog_facility::local0</a>
+, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a0b38c3f207fab673809810d9e049414c">syslog_facility::local1</a>
+, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a35e9bee79b773c9023fe5f1df96624f0">syslog_facility::local2</a>
+, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421ae1bc28e8f1beac9d97588c9447c48353">syslog_facility::local3</a>
 , <br />
-&#160;&#160;<a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a128040d81ea265c3e817f995ebd02909">syslog_facility::LOG_LOCAL4</a> = 20 &lt;&lt; 3
-, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a2a2e6a7178198d71e1463d4f1ed8fd04">syslog_facility::LOG_LOCAL5</a> = 21 &lt;&lt; 3
-, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421ae6a3079952865c1f34e3ee684b01cbd4">syslog_facility::LOG_LOCAL6</a> = 22 &lt;&lt; 3
-, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a855809328e0cdc07b575ab3cb4b3023a">syslog_facility::LOG_LOCAL7</a> = 23 &lt;&lt; 3
+&#160;&#160;<a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a9bd88603540bcee76ec0374a17bd6730">syslog_facility::local4</a>
+, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a1274d108a43d042dccf76d44de99e186">syslog_facility::local5</a>
+, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a51ba87b7504c20a3ebbce00aacf4b5e1">syslog_facility::local6</a>
+, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a1830d14f102923840362ae13e7f7f937">syslog_facility::local7</a>
 , <br />
-&#160;&#160;<a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a99680fbee9fe8fc0c6e3d0f9ea0732b6">syslog_facility::LOG_LPR</a> = 6 &lt;&lt; 3
-, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a9e67adb26f136e1cad33efc7712891d6">syslog_facility::LOG_MAIL</a> = 2 &lt;&lt; 3
-, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421aefc0221ca8b580d93db90f2a850d0e07">syslog_facility::LOG_NEWS</a> = 7 &lt;&lt; 3
-, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a5c7bd379a25f9fb8591ce63a5be5ee8c">syslog_facility::LOG_SYSLOG</a> = 5 &lt;&lt; 3
+&#160;&#160;<a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a6db6c23450f8f6dafe05759f08aa6a98">syslog_facility::lpr</a>
+, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421ab83a886a5c437ccd9ac15473fd6f1788">syslog_facility::mail</a>
+, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a508c75c8507a2ae5223dfd2faeb98122">syslog_facility::news</a>
+, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a098181024c2e968b16b5cf85107c1b7e">syslog_facility::syslog</a>
 , <br />
-&#160;&#160;<a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a36489c5bd64137a0a97d8e0bbd19d351">syslog_facility::LOG_USER</a> = 1 &lt;&lt; 3
-, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a3f29e6ef6790b2e19a70a44e7afc1b64">syslog_facility::LOG_UUCP</a> = 8 &lt;&lt; 3
+&#160;&#160;<a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421aee11cbb19052e40b07aac0ca060c23ee">syslog_facility::user</a>
+, <a class="el" href="group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a45b9cfabd8945aa221eb15c629bbf760">syslog_facility::uucp</a>
 <br />
  }</td></tr>
 <tr class="memdesc:gae1f9af284e3c8dd57f067be57ac0b421"><td class="mdescLeft">&#160;</td><td class="mdescRight">Syslog 设施类型  <a href="group___logging.html#gae1f9af284e3c8dd57f067be57ac0b421">更多...</a><br /></td></tr>
@@ -175,7 +201,7 @@ log_sink.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>logging</b></li><li class="navelem"><a href="log__sink_8hpp.html">log_sink.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,0 +1,1453 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___crypto" kind="group">
+    <compoundname>Crypto</compoundname>
+    <title>密码学</title>
+    <innerclass refid="structneforce_1_1asn1__element" prot="public">neforce::asn1_element</innerclass>
+    <innerclass refid="classneforce_1_1der__reader" prot="public">neforce::der_reader</innerclass>
+    <innerclass refid="classneforce_1_1der__writer" prot="public">neforce::der_writer</innerclass>
+    <innerclass refid="classneforce_1_1oid" prot="public">neforce::oid</innerclass>
+    <innerclass refid="classneforce_1_1bigint" prot="public">neforce::bigint</innerclass>
+    <innerclass refid="structneforce_1_1crl__extension" prot="public">neforce::crl_extension</innerclass>
+    <innerclass refid="structneforce_1_1crl__scope" prot="public">neforce::crl_scope</innerclass>
+    <innerclass refid="structneforce_1_1crl__revoked__certificate" prot="public">neforce::crl_revoked_certificate</innerclass>
+    <innerclass refid="classneforce_1_1crl" prot="public">neforce::crl</innerclass>
+    <innerclass refid="classneforce_1_1x25519" prot="public">neforce::x25519</innerclass>
+    <innerclass refid="classneforce_1_1ed25519" prot="public">neforce::ed25519</innerclass>
+    <innerclass refid="structneforce_1_1ecdsa__signature" prot="public">neforce::ecdsa_signature</innerclass>
+    <innerclass refid="classneforce_1_1ec__public__key" prot="public">neforce::ec_public_key</innerclass>
+    <innerclass refid="classneforce_1_1ec__private__key" prot="public">neforce::ec_private_key</innerclass>
+    <innerclass refid="classneforce_1_1ed448" prot="public">neforce::ed448</innerclass>
+    <innerclass refid="classneforce_1_1public__key" prot="public">neforce::public_key</innerclass>
+    <innerclass refid="classneforce_1_1private__key" prot="public">neforce::private_key</innerclass>
+    <innerclass refid="structneforce_1_1ocsp__cert__id" prot="public">neforce::ocsp_cert_id</innerclass>
+    <innerclass refid="structneforce_1_1ocsp__verify__result" prot="public">neforce::ocsp_verify_result</innerclass>
+    <innerclass refid="classneforce_1_1ocsp__request" prot="public">neforce::ocsp_request</innerclass>
+    <innerclass refid="structneforce_1_1ocsp__single__response" prot="public">neforce::ocsp_single_response</innerclass>
+    <innerclass refid="classneforce_1_1ocsp__response" prot="public">neforce::ocsp_response</innerclass>
+    <innerclass refid="structneforce_1_1pem__block" prot="public">neforce::pem_block</innerclass>
+    <innerclass refid="classneforce_1_1rsa__public__key" prot="public">neforce::rsa_public_key</innerclass>
+    <innerclass refid="classneforce_1_1rsa__private__key" prot="public">neforce::rsa_private_key</innerclass>
+    <innerclass refid="structneforce_1_1signature__traits" prot="public">neforce::signature_traits</innerclass>
+    <innerclass refid="classneforce_1_1x509__name" prot="public">neforce::x509_name</innerclass>
+    <innerclass refid="classneforce_1_1x509__cert" prot="public">neforce::x509_cert</innerclass>
+    <innerclass refid="structneforce_1_1x509__verify__result" prot="public">neforce::x509_verify_result</innerclass>
+    <innerclass refid="structneforce_1_1x509__load__statistics" prot="public">neforce::x509_load_statistics</innerclass>
+    <innerclass refid="classneforce_1_1x509__store" prot="public">neforce::x509_store</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___crypto_1gaed92ba8818c606491ae1e56c17e8b0c5" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>asn1_class</name>
+        <qualifiedname>neforce::asn1_class</qualifiedname>
+        <enumvalue id="group___crypto_1ggaed92ba8818c606491ae1e56c17e8b0c5a1c8a2a7c1511c01ee5158ec2ed99b749" prot="public">
+          <name>universal</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>通用类 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaed92ba8818c606491ae1e56c17e8b0c5a3676d55f84497cbeadfc614c1b1b62fc" prot="public">
+          <name>application</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>应用类 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaed92ba8818c606491ae1e56c17e8b0c5a5c18ef72771564b7f43c497dc507aeab" prot="public">
+          <name>context</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>上下文相关类 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaed92ba8818c606491ae1e56c17e8b0c5afe98605c4fd6e7434fb6e1db37b30ef9" prot="public">
+          <name>private_</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+<para>私有类 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>DER 标签类别 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="24" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" bodystart="24" bodyend="29"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___crypto_1ga9a526b611e00b4fed372cf23285e7e2a" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>asn1_tag</name>
+        <qualifiedname>neforce::asn1_tag</qualifiedname>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa84e2c64f38f78ba3ea5c905ab5a2da27" prot="public">
+          <name>boolean</name>
+          <initializer>= 0x01</initializer>
+          <briefdescription>
+<para>BOOLEAN </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa157db7df530023575515d366c9b672e8" prot="public">
+          <name>integer</name>
+          <initializer>= 0x02</initializer>
+          <briefdescription>
+<para>INTEGER </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aafddcd94632888c3e5c52b11777aaa89c" prot="public">
+          <name>bit_string</name>
+          <initializer>= 0x03</initializer>
+          <briefdescription>
+<para>BIT STRING </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa544e50c71af56a8e45412d59da76b2fd" prot="public">
+          <name>octet_string</name>
+          <initializer>= 0x04</initializer>
+          <briefdescription>
+<para>OCTET STRING </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa9e374dadbd88854fd5b2631a6b83a295" prot="public">
+          <name>null_value</name>
+          <initializer>= 0x05</initializer>
+          <briefdescription>
+<para>NULL </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa130f43112bb8a7a7790ebfc08ee9d6af" prot="public">
+          <name>oid</name>
+          <initializer>= 0x06</initializer>
+          <briefdescription>
+<para>OBJECT IDENTIFIER </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa4a4aacf9ffc1b0ab87fd1c2f3f0ff28e" prot="public">
+          <name>object_descriptor</name>
+          <initializer>= 0x07</initializer>
+          <briefdescription>
+<para>ObjectDescriptor </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa4bca24304861acde5770fdbe3cc2503b" prot="public">
+          <name>real</name>
+          <initializer>= 0x09</initializer>
+          <briefdescription>
+<para>REAL </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa837292cced46f73066764a6de97d6d20" prot="public">
+          <name>enumerated</name>
+          <initializer>= 0x0A</initializer>
+          <briefdescription>
+<para>ENUMERATED </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa36dc0d8d7e9a22e4714c91e46318601a" prot="public">
+          <name>utf8_string</name>
+          <initializer>= 0x0C</initializer>
+          <briefdescription>
+<para>UTF8String </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aacdebec1c7a4e078308f07a0f2a28d692" prot="public">
+          <name>relative_oid</name>
+          <initializer>= 0x0D</initializer>
+          <briefdescription>
+<para>RELATIVE-OID </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa29f860e4960eb176e604a61853da3cf1" prot="public">
+          <name>numeric_string</name>
+          <initializer>= 0x12</initializer>
+          <briefdescription>
+<para>NumericString </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa960e458f8398b2ae84bccd10ef990823" prot="public">
+          <name>printable_string</name>
+          <initializer>= 0x13</initializer>
+          <briefdescription>
+<para>PrintableString </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa510727205c72e33d1f66a4e351cc1c07" prot="public">
+          <name>t61_string</name>
+          <initializer>= 0x14</initializer>
+          <briefdescription>
+<para>TeletexString </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa35f31c441b037d9bcf2dd9f987a7ba00" prot="public">
+          <name>videotex_string</name>
+          <initializer>= 0x15</initializer>
+          <briefdescription>
+<para>VideotexString </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aaa40cad616d14981fea8c245b3f07b580" prot="public">
+          <name>ia5_string</name>
+          <initializer>= 0x16</initializer>
+          <briefdescription>
+<para>IA5String </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aaa2328b367b64e2a38c2573328fd7fbb4" prot="public">
+          <name>utc_time</name>
+          <initializer>= 0x17</initializer>
+          <briefdescription>
+<para>UTCTime </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa9bb29d757d22d808d0da3b5af33d8bb3" prot="public">
+          <name>generalized_time</name>
+          <initializer>= 0x18</initializer>
+          <briefdescription>
+<para>GeneralizedTime </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa7dfaeb5aca70af82de2007fe1cf8f083" prot="public">
+          <name>graphic_string</name>
+          <initializer>= 0x19</initializer>
+          <briefdescription>
+<para>GraphicString </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa71da02b600e7ad3a4aad2c951db5e6ef" prot="public">
+          <name>visible_string</name>
+          <initializer>= 0x1A</initializer>
+          <briefdescription>
+<para>VisibleString </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa1c8f36433e84611fadeedf8247439c1e" prot="public">
+          <name>general_string</name>
+          <initializer>= 0x1B</initializer>
+          <briefdescription>
+<para>GeneralString </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa0a29f459680c794f1f0175fe4507130e" prot="public">
+          <name>universal_string</name>
+          <initializer>= 0x1C</initializer>
+          <briefdescription>
+<para>UniversalString </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aa29eab9cc25d744b3a5f56d9ffd851855" prot="public">
+          <name>bmp_string</name>
+          <initializer>= 0x1E</initializer>
+          <briefdescription>
+<para>BMPString </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aafa1c731ead93e333a9180e16f968c01e" prot="public">
+          <name>sequence</name>
+          <initializer>= 0x30</initializer>
+          <briefdescription>
+<para>SEQUENCE </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aacdaeeeba9b4a4c5ebf042c0215a7bb0e" prot="public">
+          <name>set</name>
+          <initializer>= 0x31</initializer>
+          <briefdescription>
+<para>SET </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>单字节 DER 标签 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="35" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" bodystart="35" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___crypto_1ga8e4b306144bfd587f403b23b1c83df7d" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>digest_algorithm</name>
+        <qualifiedname>neforce::digest_algorithm</qualifiedname>
+        <enumvalue id="group___crypto_1gga8e4b306144bfd587f403b23b1c83df7dad8d8a6d2e9e1fb99302b479a8fe540d4" prot="public">
+          <name>sha256</name>
+          <briefdescription>
+<para>SHA-256，输出 32 字节 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga8e4b306144bfd587f403b23b1c83df7da23b1f23465cc48415b07c3da88c88103" prot="public">
+          <name>sha384</name>
+          <briefdescription>
+<para>SHA-384，输出 48 字节 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga8e4b306144bfd587f403b23b1c83df7da79521051c5c4526354393a974d561458" prot="public">
+          <name>sha512</name>
+          <briefdescription>
+<para>SHA-512，输出 64 字节 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga8e4b306144bfd587f403b23b1c83df7da74a89174426b40307102e165374ab8ab" prot="public">
+          <name>sha1</name>
+          <briefdescription>
+<para>SHA-1，输出 20 字节 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>摘要算法 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/digest.hpp" line="23" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/digest.hpp" bodystart="23" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___crypto_1gaaf4a105e9d877c9dd0c6433b1129092b" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>ec_curve</name>
+        <qualifiedname>neforce::ec_curve</qualifiedname>
+        <enumvalue id="group___crypto_1ggaaf4a105e9d877c9dd0c6433b1129092baaff29b18b8d18cfa0f042dd70acc687a" prot="public">
+          <name>secp256r1</name>
+          <briefdescription>
+<para>P-256 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaaf4a105e9d877c9dd0c6433b1129092ba4290385227e25096f17c82873966b2c4" prot="public">
+          <name>secp384r1</name>
+          <briefdescription>
+<para>P-384 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaaf4a105e9d877c9dd0c6433b1129092babb0cf2627e91b7a27c914a30e5964fa0" prot="public">
+          <name>secp521r1</name>
+          <briefdescription>
+<para>P-521 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>支持的 NIST 素数曲线 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ecc.hpp" line="21" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/ecc.hpp" bodystart="21" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___crypto_1ga15a5224059e5d2d16a8fe8209c35beed" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>ocsp_response_status</name>
+        <qualifiedname>neforce::ocsp_response_status</qualifiedname>
+        <enumvalue id="group___crypto_1gga15a5224059e5d2d16a8fe8209c35beeda802024b279b2158800d75b4725bc77ba" prot="public">
+          <name>successful</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>成功，携带 BasicOCSPResponse </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga15a5224059e5d2d16a8fe8209c35beeda778269e0765cdc145cb592e5abf00cad" prot="public">
+          <name>malformed_request</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>请求格式错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga15a5224059e5d2d16a8fe8209c35beeda3d9fd48f8a61d2ef1bcabffb3e2c2336" prot="public">
+          <name>internal_error</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>响应者内部错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga15a5224059e5d2d16a8fe8209c35beeda082422ff0bc9fc2f140383f048d160bb" prot="public">
+          <name>try_later</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+<para>稍后重试 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga15a5224059e5d2d16a8fe8209c35beeda256c2ac171a8db9910733a0df7e55e51" prot="public">
+          <name>sig_required</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+<para>请求需要签名 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga15a5224059e5d2d16a8fe8209c35beeda36fd540552b3b1b34e8f0bd8897cbf1e" prot="public">
+          <name>unauthorized</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+<para>请求未授权 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga15a5224059e5d2d16a8fe8209c35beedaad921d60486366258809553a3db49a4a" prot="public">
+          <name>unknown</name>
+          <initializer>= 6</initializer>
+          <briefdescription>
+<para>其他未知状态 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>OCSP 响应状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="26" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" bodystart="26" bodyend="34"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___crypto_1gacc010fbd1a51fc14b46d1202a70a4828" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>ocsp_certificate_status</name>
+        <qualifiedname>neforce::ocsp_certificate_status</qualifiedname>
+        <enumvalue id="group___crypto_1ggacc010fbd1a51fc14b46d1202a70a4828a755f85c2723bb39381c7379a604160d8" prot="public">
+          <name>good</name>
+          <briefdescription>
+<para>未吊销 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggacc010fbd1a51fc14b46d1202a70a4828a80b785d265b6419ab99251d8f4340a1d" prot="public">
+          <name>revoked</name>
+          <briefdescription>
+<para>已吊销 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggacc010fbd1a51fc14b46d1202a70a4828aad921d60486366258809553a3db49a4a" prot="public">
+          <name>unknown</name>
+          <briefdescription>
+<para>响应者不知道该证书 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>单个证书的吊销状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="40" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" bodystart="40" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___crypto_1ga5a049786ba7527834a0b1c5a1593e3cc" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>ocsp_responder_id_type</name>
+        <qualifiedname>neforce::ocsp_responder_id_type</qualifiedname>
+        <enumvalue id="group___crypto_1gga5a049786ba7527834a0b1c5a1593e3ccac95d14e59111e256196ee84121e6162f" prot="public">
+          <name>by_name</name>
+          <briefdescription>
+<para>以响应者名称标识 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga5a049786ba7527834a0b1c5a1593e3cca0c6d1d0375efd1a06a00f96f47616016" prot="public">
+          <name>by_key</name>
+          <briefdescription>
+<para>以响应者公钥散列标识 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>响应者标识类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="50" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" bodystart="50" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___crypto_1gae5520291aee653959611f50addcc1fc0" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>ocsp_verify_error</name>
+        <qualifiedname>neforce::ocsp_verify_error</qualifiedname>
+        <enumvalue id="group___crypto_1ggae5520291aee653959611f50addcc1fc0a444bcb3a3fcf8389296c49467f27e1d6" prot="public">
+          <name>ok</name>
+          <briefdescription>
+<para>验证通过 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggae5520291aee653959611f50addcc1fc0a1fbc8eef01d9698c254de2af7b755f2e" prot="public">
+          <name>not_successful</name>
+          <briefdescription>
+<para>responseStatus 不是 successful </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggae5520291aee653959611f50addcc1fc0af12018a4e7e4d82390a0dda77156caa0" prot="public">
+          <name>invalid_response</name>
+          <briefdescription>
+<para>响应结构无效 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggae5520291aee653959611f50addcc1fc0aac725862d50d716532b8a7cd0a3674d3" prot="public">
+          <name>nonce_missing</name>
+          <briefdescription>
+<para>要求绑定 nonce 但请求或响应缺少 nonce </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggae5520291aee653959611f50addcc1fc0aad68b37c4b2a4b80821434df4e10ca73" prot="public">
+          <name>nonce_mismatch</name>
+          <briefdescription>
+<para>响应 nonce 与请求不一致 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggae5520291aee653959611f50addcc1fc0adbfa03ea5df0b8979551ed84f97018e9" prot="public">
+          <name>bad_signature</name>
+          <briefdescription>
+<para>响应签名无效 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggae5520291aee653959611f50addcc1fc0aadc8369ecf6f79c351f0f5508448a5e0" prot="public">
+          <name>untrusted_responder</name>
+          <briefdescription>
+<para>响应签名有效但 responder 证书不受信任 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>OCSP 响应验证结果 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="70" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" bodystart="70" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___crypto_1ga978915431a6b31aed365b0087ac9854c" prot="public" static="no" strong="yes">
+        <type>uint16_t</type>
+        <name>signature_algorithm</name>
+        <qualifiedname>neforce::signature_algorithm</qualifiedname>
+        <enumvalue id="group___crypto_1gga978915431a6b31aed365b0087ac9854caf6a9c1c2595c853d436f69ededf425aa" prot="public">
+          <name>rsa_pkcs1_sha256</name>
+          <initializer>= 0x0401</initializer>
+          <briefdescription>
+<para>RSASSA-PKCS1-v1_5 + SHA-256 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga978915431a6b31aed365b0087ac9854cae8927e0615503996e616aad70c734de7" prot="public">
+          <name>rsa_pkcs1_sha384</name>
+          <initializer>= 0x0501</initializer>
+          <briefdescription>
+<para>RSASSA-PKCS1-v1_5 + SHA-384 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga978915431a6b31aed365b0087ac9854ca575b5742092b066e2081def2747377b6" prot="public">
+          <name>rsa_pkcs1_sha512</name>
+          <initializer>= 0x0601</initializer>
+          <briefdescription>
+<para>RSASSA-PKCS1-v1_5 + SHA-512 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga978915431a6b31aed365b0087ac9854ca365565c046ee9747570f7b2100b3ab2a" prot="public">
+          <name>ecdsa_secp256r1_sha256</name>
+          <initializer>= 0x0403</initializer>
+          <briefdescription>
+<para>ECDSA P-256 + SHA-256 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga978915431a6b31aed365b0087ac9854caafec68f6f78d689498a3b23e46421168" prot="public">
+          <name>ecdsa_secp384r1_sha384</name>
+          <initializer>= 0x0503</initializer>
+          <briefdescription>
+<para>ECDSA P-384 + SHA-384 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga978915431a6b31aed365b0087ac9854cacf0957c8a8d60fe9f8afc92594ec1231" prot="public">
+          <name>ecdsa_secp521r1_sha512</name>
+          <initializer>= 0x0603</initializer>
+          <briefdescription>
+<para>ECDSA P-521 + SHA-512 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga978915431a6b31aed365b0087ac9854ca0583824a78c8d2e2c6fc71caa03ec4d1" prot="public">
+          <name>rsa_pss_rsae_sha256</name>
+          <initializer>= 0x0804</initializer>
+          <briefdescription>
+<para>RSASSA-PSS + SHA-256 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga978915431a6b31aed365b0087ac9854cac137f8ae5d0483dfb0290b68ccc67d78" prot="public">
+          <name>rsa_pss_rsae_sha384</name>
+          <initializer>= 0x0805</initializer>
+          <briefdescription>
+<para>RSASSA-PSS + SHA-384 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga978915431a6b31aed365b0087ac9854cae56e07c2934c43d0ee00cc0620ca53d8" prot="public">
+          <name>rsa_pss_rsae_sha512</name>
+          <initializer>= 0x0806</initializer>
+          <briefdescription>
+<para>RSASSA-PSS + SHA-512 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga978915431a6b31aed365b0087ac9854ca8183aa2c95dc1385c8f58bf1917fcb0b" prot="public">
+          <name>ed25519</name>
+          <initializer>= 0x0807</initializer>
+          <briefdescription>
+<para>Ed25519 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>签名算法 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/signature.hpp" line="22" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/signature.hpp" bodystart="22" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___crypto_1ga5f3f75a5419b94c7c2250db5d3a8c3a1" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>x509_purpose</name>
+        <qualifiedname>neforce::x509_purpose</qualifiedname>
+        <enumvalue id="group___crypto_1gga5f3f75a5419b94c7c2250db5d3a8c3a1a100b8cad7cf2a56f6df78f171f97a1ec" prot="public">
+          <name>any</name>
+          <briefdescription>
+<para>不限定用途 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga5f3f75a5419b94c7c2250db5d3a8c3a1ad7794dcff83a489c749550cd8a75eaf5" prot="public">
+          <name>server_auth</name>
+          <briefdescription>
+<para>TLS 服务器认证（id-kp-serverAuth） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1gga5f3f75a5419b94c7c2250db5d3a8c3a1a15691f93b7974c5cc4e14767912b357f" prot="public">
+          <name>client_auth</name>
+          <briefdescription>
+<para>TLS 客户端认证（id-kp-clientAuth） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>证书用途 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" line="26" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509.hpp" bodystart="26" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___crypto_1gaf9f2371782c1ff81a7c32214a78be6af" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>x509_verify_error</name>
+        <qualifiedname>neforce::x509_verify_error</qualifiedname>
+        <enumvalue id="group___crypto_1ggaf9f2371782c1ff81a7c32214a78be6afa444bcb3a3fcf8389296c49467f27e1d6" prot="public">
+          <name>ok</name>
+          <briefdescription>
+<para>通过 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaf9f2371782c1ff81a7c32214a78be6afac4bfb2a0bab0e91bc7dcfbe3bbec246e" prot="public">
+          <name>expired</name>
+          <briefdescription>
+<para>已过期 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaf9f2371782c1ff81a7c32214a78be6afad9cdd348e137bf6c5e54ddc0a5b0e905" prot="public">
+          <name>not_yet_valid</name>
+          <briefdescription>
+<para>尚未生效 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaf9f2371782c1ff81a7c32214a78be6afa5d30690aa3a3a96052013566cf93cbd8" prot="public">
+          <name>untrusted_root</name>
+          <briefdescription>
+<para>无可信根 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaf9f2371782c1ff81a7c32214a78be6afadbfa03ea5df0b8979551ed84f97018e9" prot="public">
+          <name>bad_signature</name>
+          <briefdescription>
+<para>签名无效 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaf9f2371782c1ff81a7c32214a78be6afa946d24a7fc79831e09e279d8af2f25de" prot="public">
+          <name>invalid_chain</name>
+          <briefdescription>
+<para>链结构非法 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaf9f2371782c1ff81a7c32214a78be6afab5cd6b545a328c9d5acbdb8188da8e63" prot="public">
+          <name>hostname_mismatch</name>
+          <briefdescription>
+<para>主机名不匹配 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaf9f2371782c1ff81a7c32214a78be6afa14336aa41d0b74c0621ef06741aba8ad" prot="public">
+          <name>missing_basic_constraints</name>
+          <briefdescription>
+<para>CA 缺少 basicConstraints </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaf9f2371782c1ff81a7c32214a78be6afa80b785d265b6419ab99251d8f4340a1d" prot="public">
+          <name>revoked</name>
+          <briefdescription>
+<para>已吊销 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaf9f2371782c1ff81a7c32214a78be6afac90744a2574574a0e042cad9369cbc07" prot="public">
+          <name>unsupported_algorithm</name>
+          <briefdescription>
+<para>不支持的算法 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggaf9f2371782c1ff81a7c32214a78be6afad093d07d64c4b9f2e10adaf0bff4a3d0" prot="public">
+          <name>distrusted</name>
+          <briefdescription>
+<para>证书位于 distrust 列表 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>证书链校验结果 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="24" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" bodystart="24" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___crypto_1gae374ae8fe4ed217e18885cad4d22daf4" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>x509_revocation_mode</name>
+        <qualifiedname>neforce::x509_revocation_mode</qualifiedname>
+        <enumvalue id="group___crypto_1ggae374ae8fe4ed217e18885cad4d22daf4a3dee47055a8ae1742bdd650ddb7437f0" prot="public">
+          <name>best_effort</name>
+          <briefdescription>
+<para>忽略无法验证或已过期的 CRL/OCSP 响应 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___crypto_1ggae374ae8fe4ed217e18885cad4d22daf4a2133fd717402a7966ee88d06f9e0b792" prot="public">
+          <name>strict</name>
+          <briefdescription>
+<para>存在适用于该证书的吊销信息但已过期、签名无效、携带不支持的扩展、delta CRL缺少匹配的 base、或 CRL 仅覆盖部分吊销原因时校验失败 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>吊销信息不可用时的处理策略 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="53" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" bodystart="53" bodyend="56"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="group___crypto_1ga09fcd2088c680b61cf2b103f5e88d074" prot="public" static="no">
+        <type>array&lt; byte_t, 32 &gt;</type>
+        <definition>using neforce::x25519_private_key = array&lt;byte_t, 32&gt;</definition>
+        <argsstring></argsstring>
+        <name>x25519_private_key</name>
+        <qualifiedname>neforce::x25519_private_key</qualifiedname>
+        <briefdescription>
+<para>X25519 私钥 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="20" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="group___crypto_1gaaa0d6f823e414c9982e6ee878240a5ae" prot="public" static="no">
+        <type>array&lt; byte_t, 32 &gt;</type>
+        <definition>using neforce::x25519_public_key = array&lt;byte_t, 32&gt;</definition>
+        <argsstring></argsstring>
+        <name>x25519_public_key</name>
+        <qualifiedname>neforce::x25519_public_key</qualifiedname>
+        <briefdescription>
+<para>X25519 公钥 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="25" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="group___crypto_1ga1ab10b0da95d44d97ca18bc8ff2c9819" prot="public" static="no">
+        <type>array&lt; byte_t, 32 &gt;</type>
+        <definition>using neforce::ed25519_private_key = array&lt;byte_t, 32&gt;</definition>
+        <argsstring></argsstring>
+        <name>ed25519_private_key</name>
+        <qualifiedname>neforce::ed25519_private_key</qualifiedname>
+        <briefdescription>
+<para>Ed25519 私钥 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="30" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="group___crypto_1ga83dfb8caa76d95a22ecceb02452b15e4" prot="public" static="no">
+        <type>array&lt; byte_t, 32 &gt;</type>
+        <definition>using neforce::ed25519_public_key = array&lt;byte_t, 32&gt;</definition>
+        <argsstring></argsstring>
+        <name>ed25519_public_key</name>
+        <qualifiedname>neforce::ed25519_public_key</qualifiedname>
+        <briefdescription>
+<para>Ed25519 公钥 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" line="35" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/curve25519.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="group___crypto_1gab0425f300b3be5bb781d69acc666e435" prot="public" static="no">
+        <type>array&lt; byte_t, 57 &gt;</type>
+        <definition>using neforce::ed448_private_key = array&lt;byte_t, 57&gt;</definition>
+        <argsstring></argsstring>
+        <name>ed448_private_key</name>
+        <qualifiedname>neforce::ed448_private_key</qualifiedname>
+        <briefdescription>
+<para>Ed448 私钥种子 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ed448.hpp" line="22" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/ed448.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="group___crypto_1gab255818753d02f1f6697406cd78491bb" prot="public" static="no">
+        <type>array&lt; byte_t, 57 &gt;</type>
+        <definition>using neforce::ed448_public_key = array&lt;byte_t, 57&gt;</definition>
+        <argsstring></argsstring>
+        <name>ed448_public_key</name>
+        <qualifiedname>neforce::ed448_public_key</qualifiedname>
+        <briefdescription>
+<para>Ed448 公钥 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ed448.hpp" line="27" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/ed448.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="group___crypto_1ga273e2706e15f0aaa14bfa320a9746d70" prot="public" static="no">
+        <type>array&lt; byte_t, 114 &gt;</type>
+        <definition>using neforce::ed448_signature = array&lt;byte_t, 114&gt;</definition>
+        <argsstring></argsstring>
+        <name>ed448_signature</name>
+        <qualifiedname>neforce::ed448_signature</qualifiedname>
+        <briefdescription>
+<para>Ed448 签名 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ed448.hpp" line="32" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/ed448.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___crypto_1gaf841e449c9e0d8809b977d66067540d8" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::digest_size</definition>
+        <argsstring>(digest_algorithm algorithm) noexcept</argsstring>
+        <name>digest_size</name>
+        <qualifiedname>neforce::digest_size</qualifiedname>
+        <param>
+          <type>digest_algorithm</type>
+          <declname>algorithm</declname>
+        </param>
+        <briefdescription>
+<para>获取摘要输出长度 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>algorithm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>摘要算法 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>摘要字节数；未知枚举值返回 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/digest.hpp" line="35" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/digest.hpp" declline="35" declcolumn="10"/>
+        <references refid="group___crypto_1gaf841e449c9e0d8809b977d66067540d8">neforce::digest_size</references>
+        <referencedby refid="group___b_l_a_k_e2_1ga7642e0056ae896bf78a4fa8c18fd7f12" compoundref="blake2_8hpp" startline="175" endline="177">neforce::blake2b</referencedby>
+        <referencedby refid="group___b_l_a_k_e2_1ga9b35602ff1c10890e8bee5bb76a9221d" compoundref="blake2_8hpp" startline="164" endline="166">neforce::blake2b</referencedby>
+        <referencedby refid="group___b_l_a_k_e2_1gafd6369728467b6e532bbe334d34f577e" compoundref="blake2_8hpp" startline="153" endline="155">neforce::blake2b</referencedby>
+        <referencedby refid="group___b_l_a_k_e2_1ga50c27253e7eee1d91fea2909030e8460" compoundref="blake2_8hpp" startline="142" endline="144">neforce::blake2b</referencedby>
+        <referencedby refid="group___b_l_a_k_e2_1ga04174383c4e7df57514a4d189924eddd" compoundref="blake2_8hpp" startline="187" endline="190">neforce::blake2b_keyed</referencedby>
+        <referencedby refid="group___b_l_a_k_e2_1ga37d70f9274d80772bc22c1d0db81c8aa" compoundref="blake2_8hpp" startline="232" endline="234">neforce::blake2s</referencedby>
+        <referencedby refid="group___b_l_a_k_e2_1ga66ece1e8997546d8a1c4a495777edb9b" compoundref="blake2_8hpp" startline="221" endline="223">neforce::blake2s</referencedby>
+        <referencedby refid="group___b_l_a_k_e2_1ga0a5f747b418c4409885a3583eefe2d10" compoundref="blake2_8hpp" startline="210" endline="212">neforce::blake2s</referencedby>
+        <referencedby refid="group___b_l_a_k_e2_1ga2bfe11faa2982b7f12a267675aad8f8b" compoundref="blake2_8hpp" startline="199" endline="201">neforce::blake2s</referencedby>
+        <referencedby refid="group___b_l_a_k_e2_1ga55ac2f6208165bd6af15dbc08695073d" compoundref="blake2_8hpp" startline="244" endline="247">neforce::blake2s_keyed</referencedby>
+        <referencedby refid="group___crypto_1gaf841e449c9e0d8809b977d66067540d8">neforce::digest_size</referencedby>
+        <referencedby refid="structneforce_1_1_b_l_a_k_e2b_1a1895dfc18752be7060540330f5dbc087">neforce::BLAKE2b::hash</referencedby>
+        <referencedby refid="structneforce_1_1_b_l_a_k_e2s_1a4301f7b4194de950ebb760c7597e159b">neforce::BLAKE2s::hash</referencedby>
+        <referencedby refid="structneforce_1_1_b_l_a_k_e2b_1adaa39dce100e1581ea2deefaecad93da">neforce::BLAKE2b::hash_hex</referencedby>
+        <referencedby refid="structneforce_1_1_b_l_a_k_e2s_1a486376ca22bbb01df612dc44425854d8">neforce::BLAKE2s::hash_hex</referencedby>
+        <referencedby refid="structneforce_1_1_b_l_a_k_e2b_1a1255b2bbd9490fbf12313cf951922975">neforce::BLAKE2b::keyed_hash</referencedby>
+        <referencedby refid="structneforce_1_1_b_l_a_k_e2s_1a7ff677ce8692d98956ec551168f8ad52">neforce::BLAKE2s::keyed_hash</referencedby>
+        <referencedby refid="structneforce_1_1_b_l_a_k_e2b_1a0934dc10c19ac5e804b51e5e48803310">neforce::BLAKE2b::keyed_hash_hex</referencedby>
+        <referencedby refid="structneforce_1_1_b_l_a_k_e2s_1ad5882f2478cff4eb17f316cfdf91aad6">neforce::BLAKE2s::keyed_hash_hex</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___crypto_1ga5f3d65e3807c4f34a7b7c65f8f86df5e" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>string_view</type>
+        <definition>string_view neforce::digest_name</definition>
+        <argsstring>(digest_algorithm algorithm) noexcept</argsstring>
+        <name>digest_name</name>
+        <qualifiedname>neforce::digest_name</qualifiedname>
+        <param>
+          <type>digest_algorithm</type>
+          <declname>algorithm</declname>
+        </param>
+        <briefdescription>
+<para>获取摘要算法名称 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>algorithm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>摘要算法 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>小写名称字符串；未知枚举值返回 &quot;unknown&quot; </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/digest.hpp" line="42" column="15" declfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/digest.hpp" declline="42" declcolumn="15"/>
+        <references refid="group___crypto_1ga5f3d65e3807c4f34a7b7c65f8f86df5e">neforce::digest_name</references>
+        <referencedby refid="group___crypto_1ga5f3d65e3807c4f34a7b7c65f8f86df5e">neforce::digest_name</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___crypto_1ga11d40f299d5db652f60f70dcc5c5af73" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ed448_private_key</type>
+        <definition>static ed448_private_key neforce::ed448::generate_private</definition>
+        <argsstring>()</argsstring>
+        <name>generate_private</name>
+        <qualifiedname>neforce::ed448::generate_private</qualifiedname>
+        <briefdescription>
+<para>生成随机私钥种子 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>57 字节随机私钥种子 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ed448.hpp" line="65" column="31"/>
+      </memberdef>
+      <memberdef kind="function" id="group___crypto_1ga6e204348405c21934b93a44e69c87c1e" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ed448_public_key</type>
+        <definition>static ed448_public_key neforce::ed448::public_from_private</definition>
+        <argsstring>(const ed448_private_key &amp;private_key)</argsstring>
+        <name>public_from_private</name>
+        <qualifiedname>neforce::ed448::public_from_private</qualifiedname>
+        <param>
+          <type>const ed448_private_key &amp;</type>
+          <declname>private_key</declname>
+        </param>
+        <briefdescription>
+<para>从私钥种子计算公钥 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>private_key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>57 字节私钥种子 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>57 字节压缩公钥 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ed448.hpp" line="72" column="30"/>
+      </memberdef>
+      <memberdef kind="function" id="group___crypto_1gaafa1633be7e3f02c2020e1bef8715aa9" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ed448_signature</type>
+        <definition>static ed448_signature neforce::ed448::sign</definition>
+        <argsstring>(const ed448_private_key &amp;private_key, const_byte_view message)</argsstring>
+        <name>sign</name>
+        <qualifiedname>neforce::ed448::sign</qualifiedname>
+        <param>
+          <type>const ed448_private_key &amp;</type>
+          <declname>private_key</declname>
+        </param>
+        <param>
+          <type>const_byte_view</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>对消息签名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>private_key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>57 字节私钥种子 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待签名消息 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>114 字节签名（R || S） </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ed448.hpp" line="80" column="29"/>
+      </memberdef>
+      <memberdef kind="function" id="group___crypto_1ga315d4ac4dba1fa1d5829a5502e33b812" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::ed448::verify</definition>
+        <argsstring>(const ed448_public_key &amp;public_key, const_byte_view message, const_byte_view signature)</argsstring>
+        <name>verify</name>
+        <qualifiedname>neforce::ed448::verify</qualifiedname>
+        <param>
+          <type>const ed448_public_key &amp;</type>
+          <declname>public_key</declname>
+        </param>
+        <param>
+          <type>const_byte_view</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>const_byte_view</type>
+          <declname>signature</declname>
+        </param>
+        <briefdescription>
+<para>验证签名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>public_key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>57 字节压缩公钥 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被签名消息 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>signature</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>114 字节签名（R || S） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>验证通过返回 true；长度错误、点解码失败、S 越界或等式不成立返回 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ed448.hpp" line="89" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="group___crypto_1ga743e13c4cc1d96b48bbf42c2b51f49d3" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>optional&lt; pem_block &gt;</type>
+        <definition>optional&lt; pem_block &gt; neforce::pem_decode</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>pem_decode</name>
+        <qualifiedname>neforce::pem_decode</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>解码文本中的第一个 PEM 分块 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可包含前导说明文本的 PEM 文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功时返回分块，找不到合法分块或 Base64 非法时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/pem.hpp" line="32" column="12" declfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/pem.hpp" declline="32" declcolumn="12"/>
+        <references refid="group___crypto_1ga743e13c4cc1d96b48bbf42c2b51f49d3">neforce::pem_decode</references>
+        <referencedby refid="group___crypto_1ga743e13c4cc1d96b48bbf42c2b51f49d3">neforce::pem_decode</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___crypto_1ga29574dba8921792fecc07a553eb1bbbf" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>optional&lt; pem_block &gt;</type>
+        <definition>optional&lt; pem_block &gt; neforce::pem_decode_next</definition>
+        <argsstring>(string_view &amp;text)</argsstring>
+        <name>pem_decode_next</name>
+        <qualifiedname>neforce::pem_decode_next</qualifiedname>
+        <param>
+          <type>string_view &amp;</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>从游标位置解码下一个 PEM 分块 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入文本游标，成功时更新为已消费内容之后的位置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功时返回分块，找不到合法分块或 Base64 非法时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/pem.hpp" line="39" column="12" declfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/pem.hpp" declline="39" declcolumn="12"/>
+        <references refid="group___crypto_1ga29574dba8921792fecc07a553eb1bbbf">neforce::pem_decode_next</references>
+        <referencedby refid="group___crypto_1ga29574dba8921792fecc07a553eb1bbbf">neforce::pem_decode_next</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___crypto_1gaa4fcecc1767c4ca142a80bf74c4de09f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::pem_encode</definition>
+        <argsstring>(string_view label, const_byte_view der)</argsstring>
+        <name>pem_encode</name>
+        <qualifiedname>neforce::pem_encode</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>label</declname>
+        </param>
+        <param>
+          <type>const_byte_view</type>
+          <declname>der</declname>
+        </param>
+        <briefdescription>
+<para>生成 PEM 文本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>label</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分块标签 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>der</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DER 字节 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>每行 64 字符并以换行结尾的 PEM 文本 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标签为空或包含非法字符时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/pem.hpp" line="48" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/pem.hpp" declline="48" declcolumn="10"/>
+        <references refid="group___crypto_1gaa4fcecc1767c4ca142a80bf74c4de09f">neforce::pem_encode</references>
+        <referencedby refid="group___crypto_1gaa4fcecc1767c4ca142a80bf74c4de09f">neforce::pem_encode</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___crypto_1gaa5e2761ac2cc1cb40b804ec846032355" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>signature_traits</type>
+        <definition>signature_traits neforce::signature_algorithm_traits</definition>
+        <argsstring>(signature_algorithm algorithm) noexcept</argsstring>
+        <name>signature_algorithm_traits</name>
+        <qualifiedname>neforce::signature_algorithm_traits</qualifiedname>
+        <param>
+          <type>signature_algorithm</type>
+          <declname>algorithm</declname>
+        </param>
+        <briefdescription>
+<para>获取签名算法元数据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>algorithm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>签名算法 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>元数据，未知枚举值返回 SHA-256 且各标志为 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/signature.hpp" line="51" column="20" declfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/signature.hpp" declline="51" declcolumn="20"/>
+        <references refid="group___crypto_1gaa5e2761ac2cc1cb40b804ec846032355">neforce::signature_algorithm_traits</references>
+        <referencedby refid="group___crypto_1gaa5e2761ac2cc1cb40b804ec846032355">neforce::signature_algorithm_traits</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___crypto_1ga3ea3d085504cacc29cda5db94d18961b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>string_view</type>
+        <definition>string_view neforce::signature_algorithm_name</definition>
+        <argsstring>(signature_algorithm algorithm) noexcept</argsstring>
+        <name>signature_algorithm_name</name>
+        <qualifiedname>neforce::signature_algorithm_name</qualifiedname>
+        <param>
+          <type>signature_algorithm</type>
+          <declname>algorithm</declname>
+        </param>
+        <briefdescription>
+<para>获取签名算法名称 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>algorithm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>签名算法 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>小写 IANA 名称，未知枚举值返回 &quot;unknown&quot; </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/signature.hpp" line="58" column="15" declfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/signature.hpp" declline="58" declcolumn="15"/>
+        <references refid="group___crypto_1ga3ea3d085504cacc29cda5db94d18961b">neforce::signature_algorithm_name</references>
+        <referencedby refid="group___crypto_1ga3ea3d085504cacc29cda5db94d18961b">neforce::signature_algorithm_name</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___crypto_1ga41270b1a757df3d21eae0db82b30011e" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>optional&lt; signature_algorithm &gt;</type>
+        <definition>optional&lt; signature_algorithm &gt; neforce::signature_algorithm_from_name</definition>
+        <argsstring>(string_view name)</argsstring>
+        <name>signature_algorithm_from_name</name>
+        <qualifiedname>neforce::signature_algorithm_from_name</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+<para>按名称查找签名算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>名称，大小写不敏感 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>算法，未找到返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/signature.hpp" line="65" column="12" declfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/signature.hpp" declline="65" declcolumn="12"/>
+        <references refid="group___crypto_1ga41270b1a757df3d21eae0db82b30011e">neforce::signature_algorithm_from_name</references>
+        <referencedby refid="group___crypto_1ga41270b1a757df3d21eae0db82b30011e">neforce::signature_algorithm_from_name</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

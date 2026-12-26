@@ -1,0 +1,329 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1cancellation__source" kind="class" language="C++" prot="public">
+    <compoundname>neforce::cancellation_source</compoundname>
+    <includes refid="cancellation_8hpp" local="no">cancellation.hpp</includes>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classneforce_1_1cancellation__source_1a20571779a8e4820284a14357e828fe00" prot="private" static="no">
+        <type>cancellation_slot::cancellation_core</type>
+        <definition>using neforce::cancellation_source::cancellation_core = cancellation_slot::cancellation_core</definition>
+        <argsstring></argsstring>
+        <name>cancellation_core</name>
+        <qualifiedname>neforce::cancellation_source::cancellation_core</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="243" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" bodystart="243" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1cancellation__source_1a32fe61fc2ddba6ae1ab77857e381c4a3" prot="private" static="no">
+        <type>cancellation_slot::cancellation_node</type>
+        <definition>using neforce::cancellation_source::cancellation_node = cancellation_slot::cancellation_node</definition>
+        <argsstring></argsstring>
+        <name>cancellation_node</name>
+        <qualifiedname>neforce::cancellation_source::cancellation_node</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="244" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" bodystart="244" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1cancellation__source_1a26a9441b6c34221e6671014084915040" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; cancellation_core &gt;</type>
+        <definition>shared_ptr&lt;cancellation_core&gt; neforce::cancellation_source::core_</definition>
+        <argsstring></argsstring>
+        <name>core_</name>
+        <qualifiedname>neforce::cancellation_source::core_</qualifiedname>
+        <briefdescription>
+<para>取消状态内核 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="246" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" bodystart="246" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1cancellation__source_1acd343b871156fe1dd2299853f82052f5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class cancellation_state</definition>
+        <argsstring></argsstring>
+        <name>cancellation_state</name>
+        <qualifiedname>neforce::cancellation_source::cancellation_state</qualifiedname>
+        <param>
+          <type>cancellation_state</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="248" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" bodystart="248" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1cancellation__source_1a8c498cda83b8ef0b79e1fb4b8d742a06" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::cancellation_source::cancellation_source</definition>
+        <argsstring>()</argsstring>
+        <name>cancellation_source</name>
+        <qualifiedname>neforce::cancellation_source::cancellation_source</qualifiedname>
+        <briefdescription>
+<para>构造可取消的源 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="254" column="5"/>
+        <referencedby refid="classneforce_1_1cancellation__source_1a75ef7ae98cc0d8afbedae80bc57bef1e" compoundref="cancellation_8hpp" startline="311" endline="311">operator!=</referencedby>
+        <referencedby refid="classneforce_1_1cancellation__source_1a7850b0a61bbd79b210674020ef92fe7a" compoundref="cancellation_8hpp" startline="304" endline="304">operator==</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1cancellation__source_1aff03a6f0472894cf73a6aa032007a447" prot="public" static="no" const="no" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::cancellation_source::cancellation_source</definition>
+        <argsstring>(none_t) noexcept</argsstring>
+        <name>cancellation_source</name>
+        <qualifiedname>neforce::cancellation_source::cancellation_source</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1none__t" kindref="compound">none_t</ref></type>
+        </param>
+        <briefdescription>
+<para>构造不可取消的源 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="259" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1cancellation__source_1a4fc1d7fc6512e8a85ad61f8770fbb306" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1cancellation__signal" kindref="compound">cancellation_signal</ref></type>
+        <definition>cancellation_signal neforce::cancellation_source::signal</definition>
+        <argsstring>() const</argsstring>
+        <name>signal</name>
+        <qualifiedname>neforce::cancellation_source::signal</qualifiedname>
+        <briefdescription>
+<para>创建一个取消信号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>绑定到本源的新信号 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="265" column="26"/>
+        <referencedby refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</referencedby>
+        <referencedby refid="group___coroutine_1ga282c42c1a3a532adad7e40a4f50ff60e" compoundref="compose_8hpp" startline="284" endline="308">neforce::when_all</referencedby>
+        <referencedby refid="group___coroutine_1gad9733952c75ab4fe7c3580812c743c46" compoundref="compose_8hpp" startline="320" endline="342">neforce::when_any</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1cancellation__source_1ad3a85e4f5fb6add630d7ad9b53784181" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::cancellation_source::cancel</definition>
+        <argsstring>(error_code reason=make_cancellation_error()) const</argsstring>
+        <name>cancel</name>
+        <qualifiedname>neforce::cancellation_source::cancel</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref></type>
+          <declname>reason</declname>
+          <defval><ref refid="group___cancellation_1gabfca613ed73016e36b7047d1dcbe12c7" kindref="member">make_cancellation_error</ref>()</defval>
+        </param>
+        <briefdescription>
+<para>请求取消 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>reason</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消原因</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>只有首次取消生效，重复取消被忽略 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="273" column="10"/>
+        <references refid="group___cancellation_1gabfca613ed73016e36b7047d1dcbe12c7" compoundref="cancellation_8hpp" startline="42" endline="44">neforce::make_cancellation_error</references>
+        <references refid="classneforce_1_1cancellation__source_1abc3df4c1a50b5a4ad58fbd9c0d7736c8">reason</references>
+        <referencedby refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1cancellation__source_1a17d47786b73cff12a5f7203cda800769" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::cancellation_source::is_cancelled</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_cancelled</name>
+        <qualifiedname>neforce::cancellation_source::is_cancelled</qualifiedname>
+        <briefdescription>
+<para>检查是否已取消 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已取消返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="279" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1cancellation__source_1a66d3e0336ea16cd67eaf12a55eaf5c34" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::cancellation_source::stop_possible</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>stop_possible</name>
+        <qualifiedname>neforce::cancellation_source::stop_possible</qualifiedname>
+        <briefdescription>
+<para>检查是否具备取消能力 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>具备返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="285" column="11"/>
+        <references refid="classneforce_1_1cancellation__source_1a66d3e0336ea16cd67eaf12a55eaf5c34">stop_possible</references>
+        <referencedby refid="classneforce_1_1cancellation__source_1a66d3e0336ea16cd67eaf12a55eaf5c34">stop_possible</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1cancellation__source_1abc3df4c1a50b5a4ad58fbd9c0d7736c8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref></type>
+        <definition>error_code neforce::cancellation_source::reason</definition>
+        <argsstring>() const</argsstring>
+        <name>reason</name>
+        <qualifiedname>neforce::cancellation_source::reason</qualifiedname>
+        <briefdescription>
+<para>获取取消原因 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已取消时返回取消原因，否则返回空错误码 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="291" column="17"/>
+        <references refid="classneforce_1_1cancellation__source_1abc3df4c1a50b5a4ad58fbd9c0d7736c8">reason</references>
+        <referencedby refid="classneforce_1_1cancellation__source_1ad3a85e4f5fb6add630d7ad9b53784181">cancel</referencedby>
+        <referencedby refid="classneforce_1_1cancellation__source_1abc3df4c1a50b5a4ad58fbd9c0d7736c8">reason</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1cancellation__source_1a048b627a96cd9612d6c8ecdc802687f2" prot="public" static="no" const="yes" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::cancellation_source::operator bool</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator bool</name>
+        <qualifiedname>neforce::cancellation_source::operator bool</qualifiedname>
+        <briefdescription>
+<para>检查源是否有效 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>有效返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="297" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1cancellation__source_1a7850b0a61bbd79b210674020ef92fe7a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::cancellation_source::operator==</definition>
+        <argsstring>(const cancellation_source &amp;other) const noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>neforce::cancellation_source::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1cancellation__source_1a8c498cda83b8ef0b79e1fb4b8d742a06" kindref="member">cancellation_source</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>检查两个源是否共享取消状态 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一个源 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>共享返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="304" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" bodystart="304" bodyend="304"/>
+        <references refid="classneforce_1_1cancellation__source_1a8c498cda83b8ef0b79e1fb4b8d742a06">cancellation_source</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1cancellation__source_1a75ef7ae98cc0d8afbedae80bc57bef1e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::cancellation_source::operator!=</definition>
+        <argsstring>(const cancellation_source &amp;other) const noexcept</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>neforce::cancellation_source::operator!=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1cancellation__source_1a8c498cda83b8ef0b79e1fb4b8d742a06" kindref="member">cancellation_source</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>检查两个源是否不共享取消状态 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一个源 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>不共享返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="311" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" bodystart="311" bodyend="311"/>
+        <references refid="classneforce_1_1cancellation__source_1a8c498cda83b8ef0b79e1fb4b8d742a06">cancellation_source</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>取消源 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>取消的拥有者，可以被多个 signal 共享；首次 <ref refid="classneforce_1_1cancellation__source_1ad3a85e4f5fb6add630d7ad9b53784181" kindref="member">cancel()</ref> 生效。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="241" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" bodystart="241" bodyend="312"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1cancellation__source_1ad3a85e4f5fb6add630d7ad9b53784181" prot="public" virt="non-virtual"><scope>neforce::cancellation_source</scope><name>cancel</name></member>
+      <member refid="classneforce_1_1cancellation__source_1a20571779a8e4820284a14357e828fe00" prot="private" virt="non-virtual"><scope>neforce::cancellation_source</scope><name>cancellation_core</name></member>
+      <member refid="classneforce_1_1cancellation__source_1a32fe61fc2ddba6ae1ab77857e381c4a3" prot="private" virt="non-virtual"><scope>neforce::cancellation_source</scope><name>cancellation_node</name></member>
+      <member refid="classneforce_1_1cancellation__source_1a8c498cda83b8ef0b79e1fb4b8d742a06" prot="public" virt="non-virtual"><scope>neforce::cancellation_source</scope><name>cancellation_source</name></member>
+      <member refid="classneforce_1_1cancellation__source_1aff03a6f0472894cf73a6aa032007a447" prot="public" virt="non-virtual"><scope>neforce::cancellation_source</scope><name>cancellation_source</name></member>
+      <member refid="classneforce_1_1cancellation__source_1a26a9441b6c34221e6671014084915040" prot="private" virt="non-virtual"><scope>neforce::cancellation_source</scope><name>core_</name></member>
+      <member refid="classneforce_1_1cancellation__source_1a17d47786b73cff12a5f7203cda800769" prot="public" virt="non-virtual"><scope>neforce::cancellation_source</scope><name>is_cancelled</name></member>
+      <member refid="classneforce_1_1cancellation__source_1a048b627a96cd9612d6c8ecdc802687f2" prot="public" virt="non-virtual"><scope>neforce::cancellation_source</scope><name>operator bool</name></member>
+      <member refid="classneforce_1_1cancellation__source_1a75ef7ae98cc0d8afbedae80bc57bef1e" prot="public" virt="non-virtual"><scope>neforce::cancellation_source</scope><name>operator!=</name></member>
+      <member refid="classneforce_1_1cancellation__source_1a7850b0a61bbd79b210674020ef92fe7a" prot="public" virt="non-virtual"><scope>neforce::cancellation_source</scope><name>operator==</name></member>
+      <member refid="classneforce_1_1cancellation__source_1abc3df4c1a50b5a4ad58fbd9c0d7736c8" prot="public" virt="non-virtual"><scope>neforce::cancellation_source</scope><name>reason</name></member>
+      <member refid="classneforce_1_1cancellation__source_1a4fc1d7fc6512e8a85ad61f8770fbb306" prot="public" virt="non-virtual"><scope>neforce::cancellation_source</scope><name>signal</name></member>
+      <member refid="classneforce_1_1cancellation__source_1a66d3e0336ea16cd67eaf12a55eaf5c34" prot="public" virt="non-virtual"><scope>neforce::cancellation_source</scope><name>stop_possible</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

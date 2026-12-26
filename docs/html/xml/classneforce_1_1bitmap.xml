@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1bitmap" kind="class" language="C++" prot="public">
     <compoundname>neforce::bitmap</compoundname>
     <basecompoundref refid="structneforce_1_1icomparable" prot="public" virt="non-virtual">neforce::icomparable&lt; bitmap &gt;</basecompoundref>
@@ -82,7 +82,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" line="371" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" bodystart="371" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1bitmap_1a2e1719613413a5ee11d8b73319c6c371" prot="public" static="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>using neforce::bitmap::size_type = size_t</definition>
         <argsstring></argsstring>
         <name>size_type</name>
@@ -97,7 +97,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" line="372" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" bodystart="372" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1bitmap_1a5a9e1b42601fb4761cf67a04751db7b9" prot="public" static="no">
-        <type><ref refid="group___platform_dependent_types_1gab2c4bc5144496796ce8a7feed7b8ad58" kindref="member">ptrdiff_t</ref></type>
+        <type>ptrdiff_t</type>
         <definition>using neforce::bitmap::difference_type = ptrdiff_t</definition>
         <argsstring></argsstring>
         <name>difference_type</name>
@@ -194,7 +194,6 @@
         <argsstring></argsstring>
         <name>start_</name>
         <qualifiedname>neforce::bitmap::start_</qualifiedname>
-        <initializer>{this}</initializer>
         <briefdescription>
 <para>起始迭代器 </para>
         </briefdescription>
@@ -210,7 +209,6 @@
         <argsstring></argsstring>
         <name>finish_</name>
         <qualifiedname>neforce::bitmap::finish_</qualifiedname>
-        <initializer>{this}</initializer>
         <briefdescription>
 <para>结束迭代器 </para>
         </briefdescription>
@@ -238,7 +236,7 @@
     </sectiondef>
     <sectiondef kind="private-static-func">
       <memberdef kind="function" id="classneforce_1_1bitmap_1a726dd30136b9d4eea2a4d0dd7a602561" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>static constexpr size_t neforce::bitmap::word_count</definition>
         <argsstring>(const size_type word) noexcept</argsstring>
         <name>word_count</name>
@@ -962,7 +960,7 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" line="715" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" bodystart="715" bodyend="722"/>
         <references refid="classneforce_1_1bitmap_1a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap</references>
-        <references refid="group___shift_algorithms_1ga390400a23909193701477d93522be5e9" compoundref="shift_8hpp" startline="418" endline="427">neforce::fill_n</references>
+        <references refid="group___shift_algorithms_1ga390400a23909193701477d93522be5e9" compoundref="shift_8hpp" startline="459" endline="468">neforce::fill_n</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitmap_1a954d87b80135ba2396e54b5d15a97b0b" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -1004,7 +1002,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" line="729" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" bodystart="729" bodyend="736"/>
-        <references refid="group___shift_algorithms_1ga0e2252aa0b1e6f5f5263361835dc58a8" compoundref="shift_8hpp" startline="398" endline="406">neforce::fill</references>
+        <references refid="group___shift_algorithms_1ga0e2252aa0b1e6f5f5263361835dc58a8" compoundref="shift_8hpp" startline="439" endline="447">neforce::fill</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitmap_1a403fa8e63ea48f887b03a471132441fb" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -1055,7 +1053,7 @@
         <name>bitmap</name>
         <qualifiedname>neforce::bitmap::bitmap</qualifiedname>
         <param>
-          <type>const <ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+          <type>const <ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
           <declname>word</declname>
         </param>
         <param>
@@ -1122,7 +1120,7 @@
         <references refid="classneforce_1_1bitmap_1ac61d0ec9209ffae7564bec499f5a16e6" compoundref="bitmap_8hpp" startline="857" endline="857">cbegin</references>
         <references refid="classneforce_1_1bitmap_1aff1eac82a4bf1339e24db60d5088ffcc" compoundref="bitmap_8hpp" startline="863" endline="863">cend</references>
         <references refid="classneforce_1_1bitmap_1aad8f1117b6d4a78de2769481fb45f21e" compoundref="bitmap_8hpp" startline="921" endline="921">empty</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
         <references refid="classneforce_1_1bitmap_1aa9100caf76b739343327708cb277e81c" compoundref="bitmap_8hpp" startline="909" endline="909">size</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitmap_1a4cd3c0526441ec485e1e8a10e2f79a56" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -1157,7 +1155,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" line="778" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" bodystart="778" bodyend="786"/>
         <references refid="group___args_forward_functions_1ga57a2cf85645286e20c82caae70cd13dc" compoundref="type__traits_8hpp" startline="3084" endline="3086">neforce::addressof</references>
         <references refid="classneforce_1_1bitmap_1a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitmap_1af838d31624a57d4be9c3fad69815e131" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -1188,7 +1186,7 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" line="792" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" bodystart="792" bodyend="798"/>
         <references refid="classneforce_1_1bitmap_1a0514120cdff5e766fa6e87f7fbf4ab0d">bitmap</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitmap_1a9735eb229bb27c554c4ca63c7c0b0d49" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1bitmap_1a0514120cdff5e766fa6e87f7fbf4ab0d" kindref="member">bitmap</ref> &amp;</type>
@@ -1812,7 +1810,7 @@
         <references refid="classneforce_1_1bitmap_1ac9c717ee9f924e993fc3ea6b4a86eea1" compoundref="bitmap_8hpp" startline="833" endline="833">begin</references>
         <references refid="classneforce_1_1bitmap_1a5aae0da3cc7d0757c8ff719248878db2" compoundref="bitmap_8hpp" startline="927" endline="929">capacity</references>
         <references refid="classneforce_1_1bitmap_1a4e25cc0d52673107ccdbada60f35e49f" compoundref="bitmap_8hpp" startline="839" endline="839">end</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitmap_1af39f91e6d33d0a81316fc88dc71f6dc9" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -2070,7 +2068,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" line="1058" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitmap.hpp" bodystart="1058" bodyend="1069"/>
         <references refid="classneforce_1_1bitmap_1a5aae0da3cc7d0757c8ff719248878db2" compoundref="bitmap_8hpp" startline="927" endline="929">capacity</references>
         <references refid="classneforce_1_1bitmap_1a4e25cc0d52673107ccdbada60f35e49f" compoundref="bitmap_8hpp" startline="839" endline="839">end</references>
-        <references refid="group___shift_algorithms_1ga0e2252aa0b1e6f5f5263361835dc58a8" compoundref="shift_8hpp" startline="398" endline="406">neforce::fill</references>
+        <references refid="group___shift_algorithms_1ga0e2252aa0b1e6f5f5263361835dc58a8" compoundref="shift_8hpp" startline="439" endline="447">neforce::fill</references>
         <references refid="classneforce_1_1bitmap_1aa9100caf76b739343327708cb277e81c" compoundref="bitmap_8hpp" startline="909" endline="909">size</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitmap_1a2f643f655a337f20aa1cecd1112e619d" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -2138,7 +2136,7 @@
           <declname>pos</declname>
         </param>
         <param>
-          <type>const <ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+          <type>const <ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
           <declname>n</declname>
         </param>
         <param>

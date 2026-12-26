@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['配置格式操作_0',['配置格式操作',['../group___config_format.html',1,'']]]
+  ['范围视图_0',['范围视图',['../group___range_views.html',1,'']]]
 ];

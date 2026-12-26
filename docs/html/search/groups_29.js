@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['动态库_0',['动态库',['../group___dynamic_library.html',1,'']]]
+  ['函数包装器_0',['函数包装器',['../group___function_wrapper.html',1,'']]]
 ];

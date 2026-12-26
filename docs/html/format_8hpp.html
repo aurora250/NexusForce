@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: format.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('format_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('format_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -96,12 +117,12 @@ $(function(){initNavTree('format_8hpp.html','',''); });
 <p>字符串格式化功能  
 <a href="#details">更多...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="to__string_8hpp_source.html">NeForce/core/string/to_string.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="locale_8hpp_source.html">NeForce/core/system/locale.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="locale_8hpp_source.html">NeForce/core/locale/locale.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="tuple_8hpp_source.html">NeForce/core/utility/tuple.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 format.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="format_8hpp__incl.svg" width="2283" height="1851"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="format_8hpp__incl.svg" width="2756" height="1851"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="format_8hpp_source.html">浏览该文件的源代码.</a></p>
@@ -136,43 +157,49 @@ format.hpp 的引用(Include)关系图:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
 <tr class="memitem:gabfe08c9a7372ae52e6005a274674b4c1" id="r_gabfe08c9a7372ae52e6005a274674b4c1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___format.html#gabfe08c9a7372ae52e6005a274674b4c1">neforce::format_align</a> { <br />
-&#160;&#160;<a class="el" href="group___format.html#ggabfe08c9a7372ae52e6005a274674b4c1a5b39c8b553c821e7cddc6da64b5bd2ee">format_align::DEFAULT</a>
-, <a class="el" href="group___format.html#ggabfe08c9a7372ae52e6005a274674b4c1a684d325a7303f52e64011467ff5c5758">format_align::LEFT</a>
-, <a class="el" href="group___format.html#ggabfe08c9a7372ae52e6005a274674b4c1a21507b40c80068eda19865706fdc2403">format_align::RIGHT</a>
-, <a class="el" href="group___format.html#ggabfe08c9a7372ae52e6005a274674b4c1ac397289ee45877be0cd49811fe245b4e">format_align::CENTER</a>
+&#160;&#160;<a class="el" href="group___format.html#ggabfe08c9a7372ae52e6005a274674b4c1a172b03053216c6158fe380805998ad6c">format_align::default_</a>
+, <a class="el" href="group___format.html#ggabfe08c9a7372ae52e6005a274674b4c1a811882fecd5c7618d7099ebbd39ea254">format_align::left</a>
+, <a class="el" href="group___format.html#ggabfe08c9a7372ae52e6005a274674b4c1a7c4f29407893c334a6cb7a87bf045c0d">format_align::right</a>
+, <a class="el" href="group___format.html#ggabfe08c9a7372ae52e6005a274674b4c1aadb115059e28d960fa8badfac5516667">format_align::center</a>
 , <br />
-&#160;&#160;<a class="el" href="group___format.html#ggabfe08c9a7372ae52e6005a274674b4c1ab22f521f17b09d0fd389e231f8f6d66d">format_align::NUMERIC</a>
+&#160;&#160;<a class="el" href="group___format.html#ggabfe08c9a7372ae52e6005a274674b4c1a49057168d24dc9566533ec48326ced2c">format_align::numeric</a>
 <br />
  }</td></tr>
 <tr class="memdesc:gabfe08c9a7372ae52e6005a274674b4c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">对齐方式枚举  <a href="group___format.html#gabfe08c9a7372ae52e6005a274674b4c1">更多...</a><br /></td></tr>
 <tr class="memitem:ga507a04b1fc3e8d6738bfa4a3b8e11087" id="r_ga507a04b1fc3e8d6738bfa4a3b8e11087"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___format.html#ga507a04b1fc3e8d6738bfa4a3b8e11087">neforce::format_type</a> : uint8_t { <br />
-&#160;&#160;<a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087a5b39c8b553c821e7cddc6da64b5bd2ee">format_type::DEFAULT</a>
-, <a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087a13d992d671957e9a2b3e936ca0cf14a4">format_type::DECIMAL</a>
-, <a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087a98ad0e8750ae10ad556ed7a62affb452">format_type::BINARY</a>
-, <a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087a62bfcf2abd9e92ff5e7cc7f6aa552d14">format_type::OCTAL</a>
+&#160;&#160;<a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087a172b03053216c6158fe380805998ad6c">format_type::default_</a>
+, <a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087abdaa3c20a3e3851599514f7c6be5f62f">format_type::decimal</a>
+, <a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087a9d7183f16acce70658f686ae7f1a4d20">format_type::binary</a>
+, <a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087a34d0e21ea08f041727cd3c62f02535e3">format_type::octal</a>
 , <br />
-&#160;&#160;<a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087a58c9566f3c750ce7147b045fdd14202b">format_type::HEX</a>
-, <a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087aba3fc8d7ed55e1aeae64e5a01ffa1454">format_type::SCIENTIFIC</a>
-, <a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087ac6e6dc18b53b4c2681394b9d8aefcec7">format_type::FIXED</a>
-, <a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087ab61773b9b3968a9988d765d728985862">format_type::GENERAL</a>
+&#160;&#160;<a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087ab8d1b43eae73587ba56baef574709ecb">format_type::hex</a>
+, <a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087a55a95650a66b53ecbb960b53d985b964">format_type::scientific</a>
+, <a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087acec315e3d0975e5cc2811d5d8725f149">format_type::fixed</a>
+, <a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087a958153f1b8b96ec4c4eb2147429105d9">format_type::general</a>
 , <br />
-&#160;&#160;<a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087a027acd3aa6b1dd7f26119d3cf0f9a063">format_type::CHAR</a>
+&#160;&#160;<a class="el" href="group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087a5f3043d0c85e63e75b57dc147346f74a">format_type::char_</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ga507a04b1fc3e8d6738bfa4a3b8e11087"><td class="mdescLeft">&#160;</td><td class="mdescRight">数值类型格式枚举  <a href="group___format.html#ga507a04b1fc3e8d6738bfa4a3b8e11087">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
+<tr class="memitem:ga427eb313566c718dccf2190b17d0053d" id="r_ga427eb313566c718dccf2190b17d0053d"><td class="memTemplParams" colspan="2">template&lt;typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ga427eb313566c718dccf2190b17d0053d template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="group___format.html#ga427eb313566c718dccf2190b17d0053d">neforce::format_to</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;out, const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> fmt, Args &amp;&amp;... args)</td></tr>
+<tr class="memdesc:ga427eb313566c718dccf2190b17d0053d"><td class="mdescLeft">&#160;</td><td class="mdescRight">格式化并追加到既有字符串  <br /></td></tr>
+<tr class="memitem:ga2f7c3996d4cf8d67802e2a77f71ba1fb" id="r_ga2f7c3996d4cf8d67802e2a77f71ba1fb"><td class="memTemplParams" colspan="2">template&lt;size_t N, typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ga2f7c3996d4cf8d67802e2a77f71ba1fb template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="group___format.html#ga2f7c3996d4cf8d67802e2a77f71ba1fb">neforce::format_to</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;out, const char(&amp;fmt)[N], Args &amp;&amp;... args)</td></tr>
+<tr class="memdesc:ga2f7c3996d4cf8d67802e2a77f71ba1fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">格式化并追加到既有字符串  <br /></td></tr>
 <tr class="memitem:ga0f7c7c59376bf75f938eb88185d5fa5e" id="r_ga0f7c7c59376bf75f938eb88185d5fa5e"><td class="memTemplParams" colspan="2">template&lt;typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </td></tr>
 <tr class="memitem:ga0f7c7c59376bf75f938eb88185d5fa5e template"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="group___format.html#ga0f7c7c59376bf75f938eb88185d5fa5e">neforce::format</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> fmt, Args &amp;&amp;... args)</td></tr>
 <tr class="memdesc:ga0f7c7c59376bf75f938eb88185d5fa5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">格式化字符串  <br /></td></tr>
-<tr class="memitem:ga1c8c4d671f79d5bd18066bef99e2e3ee" id="r_ga1c8c4d671f79d5bd18066bef99e2e3ee"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> N, typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ga1c8c4d671f79d5bd18066bef99e2e3ee" id="r_ga1c8c4d671f79d5bd18066bef99e2e3ee"><td class="memTemplParams" colspan="2">template&lt;size_t N, typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </td></tr>
 <tr class="memitem:ga1c8c4d671f79d5bd18066bef99e2e3ee template"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="group___format.html#ga1c8c4d671f79d5bd18066bef99e2e3ee">neforce::format</a> (const char(&amp;fmt)[N], Args &amp;&amp;... args)</td></tr>
 <tr class="memdesc:ga1c8c4d671f79d5bd18066bef99e2e3ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">格式化字符串  <br /></td></tr>
 <tr class="memitem:gaa31d68bed135d1e2d1041fc932392edb" id="r_gaa31d68bed135d1e2d1041fc932392edb"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="group___format.html#gaa31d68bed135d1e2d1041fc932392edb">neforce::format_named</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> fmt, const std::initializer_list&lt; <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; const char *, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> &gt; &gt; params)</td></tr>
 <tr class="memdesc:gaa31d68bed135d1e2d1041fc932392edb"><td class="mdescLeft">&#160;</td><td class="mdescRight">命名参数格式化  <br /></td></tr>
 <tr class="memitem:ga7c3ad23dabba57d1996c3543112d5910" id="r_ga7c3ad23dabba57d1996c3543112d5910"><td class="memTemplParams" colspan="2">template&lt;typename... Args, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;(sizeof...(Args) &gt; 0), int &gt; = 0&gt; </td></tr>
-<tr class="memitem:ga7c3ad23dabba57d1996c3543112d5910 template"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="group___format.html#ga7c3ad23dabba57d1996c3543112d5910">neforce::format</a> (const <a class="el" href="classneforce_1_1locale.html">locale</a> &amp;loc, const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> fmt, Args &amp;&amp;... args)</td></tr>
+<tr class="memitem:ga7c3ad23dabba57d1996c3543112d5910 template"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="group___format.html#ga7c3ad23dabba57d1996c3543112d5910">neforce::format</a> (const <a class="el" href="classlocale.html">locale</a> &amp;loc, const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> fmt, Args &amp;&amp;... args)</td></tr>
 <tr class="memdesc:ga7c3ad23dabba57d1996c3543112d5910"><td class="mdescLeft">&#160;</td><td class="mdescRight">locale 感知的格式化  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -194,7 +221,7 @@ format.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>string</b></li><li class="navelem"><a href="format_8hpp.html">format.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

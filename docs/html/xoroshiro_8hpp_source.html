@@ -1,0 +1,288 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: xoroshiro.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('xoroshiro_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">xoroshiro.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="xoroshiro_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_NUMERIC_RANDOM_XOROSHIRO_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_NUMERIC_RANDOM_XOROSHIRO_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="engine_8hpp.html">NeForce/core/numeric/random/engine.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="group___random_generators.html#ga519b41427b519ac5a91f9b262a6bc631">   21</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___random_generators.html#ga519b41427b519ac5a91f9b262a6bc631">xoroshiro_scramble</a> : <a class="code hl_typedef" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="group___random_generators.html#gga519b41427b519ac5a91f9b262a6bc631a883acd43c77567e1c3baced84ccf6ed7">   22</a></span>    <a class="code hl_enumvalue" href="group___random_generators.html#gga519b41427b519ac5a91f9b262a6bc631a883acd43c77567e1c3baced84ccf6ed7">PLUS</a> = 0,      </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="group___random_generators.html#gga519b41427b519ac5a91f9b262a6bc631a41478dbc562bc2cdaa328e2fa04558b2">   23</a></span>    <a class="code hl_enumvalue" href="group___random_generators.html#gga519b41427b519ac5a91f9b262a6bc631a41478dbc562bc2cdaa328e2fa04558b2">STAR_STAR</a> = 1, </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="group___random_generators.html#gga519b41427b519ac5a91f9b262a6bc631a94dd72b8bd6edcf98323d5b12f301841">   24</a></span>    <a class="code hl_enumvalue" href="group___random_generators.html#gga519b41427b519ac5a91f9b262a6bc631a94dd72b8bd6edcf98323d5b12f301841">PLUS_PLUS</a> = 2  </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>};</div>
+</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">template</span> &lt;xoroshiro_scramble Scramble = xoroshiro_scramble::PLUS_PLUS&gt;</div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="};">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro128.html">   38</a></span><span class="keyword">class </span><a class="code hl_function" href="classneforce_1_1random__xoroshiro128.html#a130c0e5d71f319f8e31e06cf46149bd3">random_xoroshiro128</a> : <span class="keyword">public</span> random_engine&lt;random_xoroshiro128&lt;Scramble&gt;&gt; {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro128.html#a37b5e4934d41e8e5b0e83a3b60613a75">   40</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1random__xoroshiro128.html#a37b5e4934d41e8e5b0e83a3b60613a75">result_type</a> = <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>; </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro128.html#a695de54f08b3d98e826adf468f941049">   41</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1random__xoroshiro128.html#a695de54f08b3d98e826adf468f941049">seed_type</a> = <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>;   </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span>&gt;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keyword">friend</span> <span class="keyword">class </span>random_engine;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> is_plus = (Scramble == <a class="code hl_enumvalue" href="group___random_generators.html#gga519b41427b519ac5a91f9b262a6bc631a883acd43c77567e1c3baced84ccf6ed7">xoroshiro_scramble::PLUS</a>);           </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> is_star_star = (Scramble == <a class="code hl_enumvalue" href="group___random_generators.html#gga519b41427b519ac5a91f9b262a6bc631a41478dbc562bc2cdaa328e2fa04558b2">xoroshiro_scramble::STAR_STAR</a>); </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_typedef" href="classneforce_1_1random__xoroshiro128.html#a695de54f08b3d98e826adf468f941049">seed_type</a> state_[2] = {0, 0}; </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> rotate_left(<span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> value, <span class="keyword">const</span> <span class="keywordtype">int</span> shift) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordflow">return</span> (value &lt;&lt; shift) | (value &gt;&gt; (64 - shift));</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    }</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">int</span> rotate_a() noexcept {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="keywordflow">return</span> is_plus ? 55 : (is_star_star ? 24 : 49);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    } </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">int</span> rotate_b() noexcept { <span class="keywordflow">return</span> is_plus ? 14 : (is_star_star ? 16 : 21); } </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">int</span> rotate_c() noexcept {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="keywordflow">return</span> is_plus ? 36 : (is_star_star ? 37 : 28);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    } </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> word_bits() noexcept { <span class="keywordflow">return</span> 64; }</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    result_type generate_word() noexcept {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keyword">const</span> seed_type s0 = state_[0];</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        seed_type s1 = state_[1];</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keyword">const</span> seed_type <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> =</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>                is_plus ? (s0 + s1) : (is_star_star ? rotate_left(s0 * 5, 7) * 9 : rotate_left(s0 + s1, 17) + s0);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        s1 ^= s0;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        state_[0] = rotate_left(s0, rotate_a()) ^ s1 ^ (s1 &lt;&lt; rotate_b());</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        state_[1] = rotate_left(s1, rotate_c());</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro128.html#a130c0e5d71f319f8e31e06cf46149bd3">   82</a></span>    <a class="code hl_function" href="classneforce_1_1random__xoroshiro128.html#a130c0e5d71f319f8e31e06cf46149bd3">random_xoroshiro128</a>() noexcept { <a class="code hl_function" href="classneforce_1_1random__xoroshiro128.html#a960ccaee04bab6a56f95451ad496c765">set_seed</a>(<a class="code hl_function" href="group___random_generators.html#gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">random_seed</a>()); }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro128.html#abe57e0ccbfe2a2126be0147a1670f23e">   88</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1random__xoroshiro128.html#abe57e0ccbfe2a2126be0147a1670f23e">random_xoroshiro128</a>(<a class="code hl_typedef" href="classneforce_1_1random__xoroshiro128.html#a695de54f08b3d98e826adf468f941049">seed_type</a> seed) <span class="keyword">noexcept</span> { <a class="code hl_function" href="classneforce_1_1random__xoroshiro128.html#a960ccaee04bab6a56f95451ad496c765">set_seed</a>(seed); }</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="}">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro128.html#a960ccaee04bab6a56f95451ad496c765">   94</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1random__xoroshiro128.html#a960ccaee04bab6a56f95451ad496c765">set_seed</a>(<a class="code hl_typedef" href="classneforce_1_1random__xoroshiro128.html#a695de54f08b3d98e826adf468f941049">seed_type</a> seed) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <a class="code hl_typedef" href="classneforce_1_1random__xoroshiro128.html#a695de54f08b3d98e826adf468f941049">seed_type</a> state = seed;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        state_[0] = <a class="code hl_function" href="group___random_generators.html#ga003ff55050b4dd3ed330ff799c968043">splitmix64</a>(state);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        state_[1] = <a class="code hl_function" href="group___random_generators.html#ga003ff55050b4dd3ed330ff799c968043">splitmix64</a>(state);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordflow">if</span> ((state_[0] | state_[1]) == 0) {</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            state_[0] = 0x9e3779b97f4a7c15ULL;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    }</div>
+</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>};</div>
+</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="keyword">template</span> &lt;xoroshiro_scramble Scramble = xoroshiro_scramble::PLUS_PLUS&gt;</div>
+<div class="foldopen" id="foldopen00116" data-start="{" data-end="};">
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro256.html">  116</a></span><span class="keyword">class </span><a class="code hl_function" href="classneforce_1_1random__xoroshiro256.html#a3585bf8d7f44f5003976a50ab424a269">random_xoroshiro256</a> : <span class="keyword">public</span> random_engine&lt;random_xoroshiro256&lt;Scramble&gt;&gt; {</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro256.html#af0068844c9d660c91ff49e022b51e23e">  118</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1random__xoroshiro256.html#af0068844c9d660c91ff49e022b51e23e">result_type</a> = <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>; </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro256.html#a81da3bfd5f15a6b33b70f180bddc722d">  119</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1random__xoroshiro256.html#a81da3bfd5f15a6b33b70f180bddc722d">seed_type</a> = <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>;   </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro256.html#a7a2b47dbd13f0ade3f5ffe3a2b8e854f">  121</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="classneforce_1_1random__xoroshiro256.html#a7a2b47dbd13f0ade3f5ffe3a2b8e854f">is_plus</a> = (Scramble == <a class="code hl_enumvalue" href="group___random_generators.html#gga519b41427b519ac5a91f9b262a6bc631a883acd43c77567e1c3baced84ccf6ed7">xoroshiro_scramble::PLUS</a>);           </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro256.html#a85227a9e8d2582bdee811010150835b2">  122</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="classneforce_1_1random__xoroshiro256.html#a85227a9e8d2582bdee811010150835b2">is_star_star</a> = (Scramble == <a class="code hl_enumvalue" href="group___random_generators.html#gga519b41427b519ac5a91f9b262a6bc631a41478dbc562bc2cdaa328e2fa04558b2">xoroshiro_scramble::STAR_STAR</a>); </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span>&gt;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keyword">friend</span> <span class="keyword">class </span>random_engine;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <a class="code hl_typedef" href="classneforce_1_1random__xoroshiro256.html#a81da3bfd5f15a6b33b70f180bddc722d">seed_type</a> state_[4] = {0, 0, 0, 0}; </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> rotate_left(<span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> value, <span class="keyword">const</span> <span class="keywordtype">int</span> shift) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        <span class="keywordflow">return</span> (value &lt;&lt; shift) | (value &gt;&gt; (64 - shift));</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    }</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> word_bits() noexcept { <span class="keywordflow">return</span> 64; }</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    result_type generate_word() noexcept {</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        <span class="keyword">const</span> seed_type s0 = state_[0];</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        <span class="keyword">const</span> seed_type s3 = state_[3];</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        <span class="keyword">const</span> seed_type <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> =</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>                is_plus ? (s0 + s3)</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>                        : (is_star_star ? rotate_left(state_[1] * 5, 7) * 9 : rotate_left(s0 + s3, 23) + s0);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        <span class="keyword">const</span> seed_type t = state_[1] &lt;&lt; 17;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        state_[2] ^= state_[0];</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        state_[3] ^= state_[1];</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        state_[1] ^= state_[2];</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        state_[0] ^= state_[3];</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        state_[2] ^= t;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        state_[3] = rotate_left(state_[3], 45);</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    }</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro256.html#a3585bf8d7f44f5003976a50ab424a269">  158</a></span>    <a class="code hl_function" href="classneforce_1_1random__xoroshiro256.html#a3585bf8d7f44f5003976a50ab424a269">random_xoroshiro256</a>() noexcept { <a class="code hl_function" href="classneforce_1_1random__xoroshiro256.html#ab8cf0bf9bed9aec6ce9689ebb62d15e0">set_seed</a>(<a class="code hl_function" href="group___random_generators.html#gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">random_seed</a>()); }</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro256.html#a07e45b830356bc8f01621ce521af151b">  164</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1random__xoroshiro256.html#a07e45b830356bc8f01621ce521af151b">random_xoroshiro256</a>(<a class="code hl_typedef" href="classneforce_1_1random__xoroshiro256.html#a81da3bfd5f15a6b33b70f180bddc722d">seed_type</a> seed) <span class="keyword">noexcept</span> { <a class="code hl_function" href="classneforce_1_1random__xoroshiro256.html#ab8cf0bf9bed9aec6ce9689ebb62d15e0">set_seed</a>(seed); }</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
+<div class="foldopen" id="foldopen00170" data-start="{" data-end="}">
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="classneforce_1_1random__xoroshiro256.html#ab8cf0bf9bed9aec6ce9689ebb62d15e0">  170</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1random__xoroshiro256.html#ab8cf0bf9bed9aec6ce9689ebb62d15e0">set_seed</a>(<a class="code hl_typedef" href="classneforce_1_1random__xoroshiro256.html#a81da3bfd5f15a6b33b70f180bddc722d">seed_type</a> seed) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        <a class="code hl_typedef" href="classneforce_1_1random__xoroshiro256.html#a81da3bfd5f15a6b33b70f180bddc722d">seed_type</a> state = seed;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; 4; ++i) {</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>            state_[i] = <a class="code hl_function" href="group___random_generators.html#ga003ff55050b4dd3ed330ff799c968043">splitmix64</a>(state);</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        }</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span> </div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        <span class="keywordflow">if</span> ((state_[0] | state_[1] | state_[2] | state_[3]) == 0) {</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>            state_[0] = 0x9e3779b97f4a7c15ULL;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        }</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    }</div>
+</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>};</div>
+</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> <span class="comment">// RandomGenerators</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_NUMERIC_RANDOM_XOROSHIRO_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1random__xoroshiro128_html_a130c0e5d71f319f8e31e06cf46149bd3"><div class="ttname"><a href="classneforce_1_1random__xoroshiro128.html#a130c0e5d71f319f8e31e06cf46149bd3">neforce::random_xoroshiro128::random_xoroshiro128</a></div><div class="ttdeci">random_xoroshiro128() noexcept</div><div class="ttdoc">默认构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00082">xoroshiro.hpp:82</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__xoroshiro128_html_a37b5e4934d41e8e5b0e83a3b60613a75"><div class="ttname"><a href="classneforce_1_1random__xoroshiro128.html#a37b5e4934d41e8e5b0e83a3b60613a75">neforce::random_xoroshiro128::result_type</a></div><div class="ttdeci">uint64_t result_type</div><div class="ttdoc">结果类型</div><div class="ttdef"><b>定义</b> <a href="#l00040">xoroshiro.hpp:40</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__xoroshiro128_html_a695de54f08b3d98e826adf468f941049"><div class="ttname"><a href="classneforce_1_1random__xoroshiro128.html#a695de54f08b3d98e826adf468f941049">neforce::random_xoroshiro128::seed_type</a></div><div class="ttdeci">uint64_t seed_type</div><div class="ttdoc">种子类型</div><div class="ttdef"><b>定义</b> <a href="#l00041">xoroshiro.hpp:41</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__xoroshiro128_html_a960ccaee04bab6a56f95451ad496c765"><div class="ttname"><a href="classneforce_1_1random__xoroshiro128.html#a960ccaee04bab6a56f95451ad496c765">neforce::random_xoroshiro128::set_seed</a></div><div class="ttdeci">void set_seed(seed_type seed) noexcept</div><div class="ttdoc">设置随机数种子</div><div class="ttdef"><b>定义</b> <a href="#l00094">xoroshiro.hpp:94</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__xoroshiro128_html_abe57e0ccbfe2a2126be0147a1670f23e"><div class="ttname"><a href="classneforce_1_1random__xoroshiro128.html#abe57e0ccbfe2a2126be0147a1670f23e">neforce::random_xoroshiro128::random_xoroshiro128</a></div><div class="ttdeci">random_xoroshiro128(seed_type seed) noexcept</div><div class="ttdoc">带种子构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00088">xoroshiro.hpp:88</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__xoroshiro256_html_a07e45b830356bc8f01621ce521af151b"><div class="ttname"><a href="classneforce_1_1random__xoroshiro256.html#a07e45b830356bc8f01621ce521af151b">neforce::random_xoroshiro256::random_xoroshiro256</a></div><div class="ttdeci">random_xoroshiro256(seed_type seed) noexcept</div><div class="ttdoc">带种子构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00164">xoroshiro.hpp:164</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__xoroshiro256_html_a3585bf8d7f44f5003976a50ab424a269"><div class="ttname"><a href="classneforce_1_1random__xoroshiro256.html#a3585bf8d7f44f5003976a50ab424a269">neforce::random_xoroshiro256::random_xoroshiro256</a></div><div class="ttdeci">random_xoroshiro256() noexcept</div><div class="ttdoc">默认构造函数 默认使用 random_seed 生成的种子。</div><div class="ttdef"><b>定义</b> <a href="#l00158">xoroshiro.hpp:158</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__xoroshiro256_html_a7a2b47dbd13f0ade3f5ffe3a2b8e854f"><div class="ttname"><a href="classneforce_1_1random__xoroshiro256.html#a7a2b47dbd13f0ade3f5ffe3a2b8e854f">neforce::random_xoroshiro256::is_plus</a></div><div class="ttdeci">static constexpr bool is_plus</div><div class="ttdoc">是否为 + 混淆</div><div class="ttdef"><b>定义</b> <a href="#l00121">xoroshiro.hpp:121</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__xoroshiro256_html_a81da3bfd5f15a6b33b70f180bddc722d"><div class="ttname"><a href="classneforce_1_1random__xoroshiro256.html#a81da3bfd5f15a6b33b70f180bddc722d">neforce::random_xoroshiro256::seed_type</a></div><div class="ttdeci">uint64_t seed_type</div><div class="ttdoc">种子类型</div><div class="ttdef"><b>定义</b> <a href="#l00119">xoroshiro.hpp:119</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__xoroshiro256_html_a85227a9e8d2582bdee811010150835b2"><div class="ttname"><a href="classneforce_1_1random__xoroshiro256.html#a85227a9e8d2582bdee811010150835b2">neforce::random_xoroshiro256::is_star_star</a></div><div class="ttdeci">static constexpr bool is_star_star</div><div class="ttdoc">是否为 ** 混淆</div><div class="ttdef"><b>定义</b> <a href="#l00122">xoroshiro.hpp:122</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__xoroshiro256_html_ab8cf0bf9bed9aec6ce9689ebb62d15e0"><div class="ttname"><a href="classneforce_1_1random__xoroshiro256.html#ab8cf0bf9bed9aec6ce9689ebb62d15e0">neforce::random_xoroshiro256::set_seed</a></div><div class="ttdeci">void set_seed(seed_type seed) noexcept</div><div class="ttdoc">设置随机数种子</div><div class="ttdef"><b>定义</b> <a href="#l00170">xoroshiro.hpp:170</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__xoroshiro256_html_af0068844c9d660c91ff49e022b51e23e"><div class="ttname"><a href="classneforce_1_1random__xoroshiro256.html#af0068844c9d660c91ff49e022b51e23e">neforce::random_xoroshiro256::result_type</a></div><div class="ttdeci">uint64_t result_type</div><div class="ttdoc">结果类型</div><div class="ttdef"><b>定义</b> <a href="#l00118">xoroshiro.hpp:118</a></div></div>
+<div class="ttc" id="aengine_8hpp_html"><div class="ttname"><a href="engine_8hpp.html">engine.hpp</a></div><div class="ttdoc">随机数引擎公共设施</div></div>
+<div class="ttc" id="agroup___core_types_html_ga146242c39a2b187142d7b3ca35872740"><div class="ttname"><a href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">neforce::byte_t</a></div><div class="ttdeci">unsigned char byte_t</div><div class="ttdoc">字节类型，定义为无符号字符</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00039">typeinfo/types.hpp:39</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga33de6a1cba865b86a4bc63036a465c0f"><div class="ttname"><a href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">neforce::uint64_t</a></div><div class="ttdeci">unsigned long long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00150">typeinfo/types.hpp:150</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga40d1af08f5dcd924d9f0953cde5c6d14"><div class="ttname"><a href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">neforce::result</a></div><div class="ttdeci">expected&lt; T, error_code &gt; result</div><div class="ttdoc">协程结果类型</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00033">fiber/task.hpp:33</a></div></div>
+<div class="ttc" id="agroup___random_generators_html_ga003ff55050b4dd3ed330ff799c968043"><div class="ttname"><a href="group___random_generators.html#ga003ff55050b4dd3ed330ff799c968043">neforce::splitmix64</a></div><div class="ttdeci">constexpr uint64_t splitmix64(uint64_t &amp;state) noexcept</div><div class="ttdoc">SplitMix64 种子扩展</div><div class="ttdef"><b>定义</b> <a href="engine_8hpp_source.html#l00063">engine.hpp:63</a></div></div>
+<div class="ttc" id="agroup___random_generators_html_ga519b41427b519ac5a91f9b262a6bc631"><div class="ttname"><a href="group___random_generators.html#ga519b41427b519ac5a91f9b262a6bc631">neforce::xoroshiro_scramble</a></div><div class="ttdeci">xoroshiro_scramble</div><div class="ttdoc">异或移位旋转生成器的输出混淆方式</div><div class="ttdef"><b>定义</b> <a href="#l00021">xoroshiro.hpp:21</a></div></div>
+<div class="ttc" id="agroup___random_generators_html_gaae0fe3b7cfd676e8aa4a7b81a3b3b5af"><div class="ttname"><a href="group___random_generators.html#gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">neforce::random_seed</a></div><div class="ttdeci">uint64_t random_seed() noexcept</div><div class="ttdoc">生成默认随机种子</div></div>
+<div class="ttc" id="agroup___random_generators_html_gga519b41427b519ac5a91f9b262a6bc631a41478dbc562bc2cdaa328e2fa04558b2"><div class="ttname"><a href="group___random_generators.html#gga519b41427b519ac5a91f9b262a6bc631a41478dbc562bc2cdaa328e2fa04558b2">neforce::xoroshiro_scramble::STAR_STAR</a></div><div class="ttdeci">@ STAR_STAR</div><div class="ttdoc">** 混淆：乘法混淆后循环移位，速度与质量折中</div><div class="ttdef"><b>定义</b> <a href="#l00023">xoroshiro.hpp:23</a></div></div>
+<div class="ttc" id="agroup___random_generators_html_gga519b41427b519ac5a91f9b262a6bc631a883acd43c77567e1c3baced84ccf6ed7"><div class="ttname"><a href="group___random_generators.html#gga519b41427b519ac5a91f9b262a6bc631a883acd43c77567e1c3baced84ccf6ed7">neforce::xoroshiro_scramble::PLUS</a></div><div class="ttdeci">@ PLUS</div><div class="ttdef"><b>定义</b> <a href="#l00022">xoroshiro.hpp:22</a></div></div>
+<div class="ttc" id="agroup___random_generators_html_gga519b41427b519ac5a91f9b262a6bc631a94dd72b8bd6edcf98323d5b12f301841"><div class="ttname"><a href="group___random_generators.html#gga519b41427b519ac5a91f9b262a6bc631a94dd72b8bd6edcf98323d5b12f301841">neforce::xoroshiro_scramble::PLUS_PLUS</a></div><div class="ttdeci">@ PLUS_PLUS</div><div class="ttdoc">++ 混淆：求和循环移位后加回状态字，统计质量最好</div><div class="ttdef"><b>定义</b> <a href="#l00024">xoroshiro.hpp:24</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>numeric</b></li><li class="navelem"><b>random</b></li><li class="navelem"><a href="xoroshiro_8hpp.html">xoroshiro.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1log__formatter_1_1part" kind="struct" language="C++" prot="private">
     <compoundname>neforce::log_formatter::part</compoundname>
     <sectiondef kind="public-attrib">
@@ -10,13 +10,28 @@
         <name>is_placeholder</name>
         <qualifiedname>neforce::log_formatter::part::is_placeholder</qualifiedname>
         <briefdescription>
-<para>是否为占位符（true）或字面文本（false） </para>
+<para>是否为占位符 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="47" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" bodystart="47" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="65" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1log__formatter_1_1part_1ab6b80482fb7a472edcce855254ccff86" prot="public" static="no" mutable="no">
+        <type><ref refid="group___logging_1gaa3ca4d0ed3cceac4749571e13edcd5d1" kindref="member">log_placeholder_kind</ref></type>
+        <definition>log_placeholder_kind neforce::log_formatter::part::kind</definition>
+        <argsstring></argsstring>
+        <name>kind</name>
+        <qualifiedname>neforce::log_formatter::part::kind</qualifiedname>
+        <briefdescription>
+<para>占位符类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="66" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" bodystart="66" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1log__formatter_1_1part_1a561d75d508613fc53b25681e92d898ea" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -31,14 +46,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="48" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" bodystart="48" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="67" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" bodystart="67" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1log__formatter_1_1part_1a2aa77f3501ac500061be0dfd38ecc948" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1log__formatter_1_1part_1af47ebcfaa562ef4df457c724a5ef24ad" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::log_formatter::part::part</definition>
-        <argsstring>(const bool is_ph, string t) noexcept</argsstring>
+        <argsstring>(const bool is_ph, string t, const log_placeholder_kind k=log_placeholder_kind::literal) noexcept</argsstring>
         <name>part</name>
         <qualifiedname>neforce::log_formatter::part::part</qualifiedname>
         <param>
@@ -49,13 +64,18 @@
           <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
           <declname>t</declname>
         </param>
+        <param>
+          <type>const <ref refid="group___logging_1gaa3ca4d0ed3cceac4749571e13edcd5d1" kindref="member">log_placeholder_kind</ref></type>
+          <declname>k</declname>
+          <defval><ref refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1af0d674f1e0ed4292267f149c5983db02" kindref="member">log_placeholder_kind::literal</ref></defval>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="50" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" bodystart="50" bodyend="52"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="69" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" bodystart="69" bodyend="72"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1log__formatter_1_1part_1a851f65be08ce00983feebe9089c44e21" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -69,7 +89,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="54" column="9"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="74" column="9"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1log__formatter_1_1part_1a0c4bc3d0437fd0d84e4d6c982e8bf70e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -86,7 +106,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="55" column="9"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="75" column="9"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1log__formatter_1_1part_1a278302a0d14172c5589cf04f82b41d63" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>part &amp;</type>
@@ -103,7 +123,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="56" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="76" column="14"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1log__formatter_1_1part_1afe3a40dcfe77df9aa8994f91d2572e4e" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -120,7 +140,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="57" column="9"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="77" column="9"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1log__formatter_1_1part_1a3e313d0bb0206dcc24dbb195dfeaf176" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>part &amp;</type>
@@ -137,7 +157,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="58" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="78" column="14"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -175,12 +195,13 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="46" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" bodystart="46" bodyend="59"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="64" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" bodystart="64" bodyend="79"/>
     <listofallmembers>
       <member refid="structneforce_1_1log__formatter_1_1part_1a4c56cfb57c6eda7e284f7a74601d44c3" prot="public" virt="non-virtual"><scope>neforce::log_formatter::part</scope><name>is_placeholder</name></member>
+      <member refid="structneforce_1_1log__formatter_1_1part_1ab6b80482fb7a472edcce855254ccff86" prot="public" virt="non-virtual"><scope>neforce::log_formatter::part</scope><name>kind</name></member>
       <member refid="structneforce_1_1log__formatter_1_1part_1a278302a0d14172c5589cf04f82b41d63" prot="public" virt="non-virtual"><scope>neforce::log_formatter::part</scope><name>operator=</name></member>
       <member refid="structneforce_1_1log__formatter_1_1part_1a3e313d0bb0206dcc24dbb195dfeaf176" prot="public" virt="non-virtual"><scope>neforce::log_formatter::part</scope><name>operator=</name></member>
-      <member refid="structneforce_1_1log__formatter_1_1part_1a2aa77f3501ac500061be0dfd38ecc948" prot="public" virt="non-virtual"><scope>neforce::log_formatter::part</scope><name>part</name></member>
+      <member refid="structneforce_1_1log__formatter_1_1part_1af47ebcfaa562ef4df457c724a5ef24ad" prot="public" virt="non-virtual"><scope>neforce::log_formatter::part</scope><name>part</name></member>
       <member refid="structneforce_1_1log__formatter_1_1part_1a0c4bc3d0437fd0d84e4d6c982e8bf70e" prot="public" virt="non-virtual"><scope>neforce::log_formatter::part</scope><name>part</name></member>
       <member refid="structneforce_1_1log__formatter_1_1part_1afe3a40dcfe77df9aa8994f91d2572e4e" prot="public" virt="non-virtual"><scope>neforce::log_formatter::part</scope><name>part</name></member>
       <member refid="structneforce_1_1log__formatter_1_1part_1a561d75d508613fc53b25681e92d898ea" prot="public" virt="non-virtual"><scope>neforce::log_formatter::part</scope><name>text</name></member>

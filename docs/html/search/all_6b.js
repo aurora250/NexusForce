@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['并发与异步_20async_0',['🔄 并发与异步 (Async)',['../index.html#autotoc_md18',1,'']]],
-  ['并行算法_1',['并行算法',['../group___parallel_algorithms.html',1,'']]]
+  ['布隆过滤器原理_0',['布隆过滤器原理',['../group___bloom_filter.html#bloom_filter_principles',1,'']]],
+  ['布隆过滤器_1',['布隆过滤器',['../group___bloom_filter.html',1,'']]]
 ];

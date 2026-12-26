@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1hazard__pointer__obj__base" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>neforce::hazard_pointer_obj_base</compoundname>
     <derivedcompoundref refid="classneforce_1_1hazard__pointer__obj" prot="public" virt="non-virtual">neforce::hazard_pointer_obj&lt; T, Deleter &gt;</derivedcompoundref>
@@ -11,7 +11,6 @@
         <argsstring></argsstring>
         <name>next</name>
         <qualifiedname>neforce::hazard_pointer_obj_base::next</qualifiedname>
-        <initializer>{nullptr}</initializer>
         <briefdescription>
 <para>链表中的下一个对象 </para>
         </briefdescription>
@@ -19,8 +18,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/hazard_ptr.hpp" line="86" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/hazard_ptr.hpp" bodystart="86" bodyend="86"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/hazard_ptr.hpp" line="86" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/hazard_ptr.hpp" bodystart="86" bodyend="86"/>
         <referencedby refid="structneforce_1_1retire__list_1ab91fa61b5457c169758c2c990b9893cb" compoundref="hazard__ptr_8hpp" startline="173" endline="177">neforce::retire_list::add</referencedby>
+        <referencedby refid="structneforce_1_1retire__list_1af68c493338764a3b4aac2754bdf41d90" compoundref="hazard__ptr_8hpp" startline="182" endline="190">neforce::retire_list::clear</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -36,7 +36,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/hazard_ptr.hpp" line="88" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/hazard_ptr.hpp" line="88" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1hazard__pointer__obj__base_1a0fa987d8875f7edfe8773e3b44c4f08b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -52,7 +52,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/hazard_ptr.hpp" line="89" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/hazard_ptr.hpp" line="89" column="18"/>
+        <referencedby refid="structneforce_1_1retire__list_1af68c493338764a3b4aac2754bdf41d90" compoundref="hazard__ptr_8hpp" startline="182" endline="190">neforce::retire_list::clear</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1hazard__pointer__obj__base_1a46e6a275198a6cbb921c33ab66db8623" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>void *</type>
@@ -68,7 +69,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/hazard_ptr.hpp" line="90" column="19"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/hazard_ptr.hpp" line="90" column="19"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -98,7 +99,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/hazard_ptr.hpp" line="84" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/hazard_ptr.hpp" bodystart="84" bodyend="91"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/hazard_ptr.hpp" line="84" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/hazard_ptr.hpp" bodystart="84" bodyend="91"/>
     <listofallmembers>
       <member refid="classneforce_1_1hazard__pointer__obj__base_1a0fa987d8875f7edfe8773e3b44c4f08b" prot="public" virt="pure-virtual"><scope>neforce::hazard_pointer_obj_base</scope><name>destroy</name></member>
       <member refid="classneforce_1_1hazard__pointer__obj__base_1a46e6a275198a6cbb921c33ab66db8623" prot="public" virt="pure-virtual"><scope>neforce::hazard_pointer_obj_base</scope><name>get_ptr</name></member>

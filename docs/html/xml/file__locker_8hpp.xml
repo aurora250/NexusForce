@@ -1,9 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="file__locker_8hpp" kind="file" language="C++">
     <compoundname>file_locker.hpp</compoundname>
     <includes refid="file__constants_8hpp" local="yes">NeForce/core/file/file_constants.hpp</includes>
-    <includes refid="typeinfo_2types_8hpp" local="yes">NeForce/core/typeinfo/types.hpp</includes>
     <includedby refid="file_8hpp" local="yes">file.hpp</includedby>
     <incdepgraph>
       <node id="4">
@@ -41,25 +40,20 @@
         <link refid="file__locker_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
       </node>
-      <node id="10">
+      <node id="7">
         <label>NeForce/core/typeinfo/types.hpp</label>
         <link refid="typeinfo_2types_8hpp"/>
         <childnode refid="4" relation="include">
         </childnode>
       </node>
-      <node id="8">
+      <node id="9">
         <label>WinBase.h</label>
       </node>
       <node id="5">
         <label>cassert</label>
       </node>
-      <node id="9">
-        <label>fcntl.h</label>
-      </node>
-      <node id="7">
+      <node id="8">
         <label>windef.h</label>
       </node>
     </incdepgraph>
@@ -69,7 +63,7 @@
         <link refid="file_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
+        <childnode refid="5" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -78,11 +72,17 @@
         <childnode refid="2" relation="include">
         </childnode>
       </node>
-      <node id="4">
+      <node id="3">
+        <label>rotating_file.hpp</label>
+        <link refid="rotating__file_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
         <label>temp_file.hpp</label>
         <link refid="temp__file_8hpp"/>
       </node>
-      <node id="3">
+      <node id="4">
         <label>file_sink.hpp</label>
         <link refid="file__sink_8hpp"/>
       </node>
@@ -110,66 +110,69 @@
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
 <codeline lineno="18"><highlight class="normal"></highlight></codeline>
 <codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="file__constants_8hpp" kindref="compound">NeForce/core/file/file_constants.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="typeinfo_2types_8hpp" kindref="compound">NeForce/core/typeinfo/types.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="21"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
-<codeline lineno="22"><highlight class="normal"></highlight></codeline>
-<codeline lineno="28"><highlight class="normal"></highlight></codeline>
-<codeline lineno="41" refid="classneforce_1_1file__locker" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">NEFORCE_API<sp/><ref refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" kindref="member">file_locker</ref><sp/>{</highlight></codeline>
-<codeline lineno="42"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="43" refid="classneforce_1_1file__locker_1a33f8303bad111ec667afd43009d487ac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1file__locker_1a33f8303bad111ec667afd43009d487ac" kindref="member">native_handle_type</ref><sp/>=<sp/>_NEFORCE<sp/><ref refid="classneforce_1_1file__locker_1a33f8303bad111ec667afd43009d487ac" kindref="member">native_handle_type</ref>;<sp/></highlight></codeline>
-<codeline lineno="44" refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>=<sp/><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="20"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40" refid="classneforce_1_1file__locker" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">NEFORCE_API<sp/><ref refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" kindref="member">file_locker</ref><sp/>{</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="42" refid="classneforce_1_1file__locker_1a37e90929672e370ef92d75daa84a8ccc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1file__locker_1a37e90929672e370ef92d75daa84a8ccc" kindref="member">size_type</ref><sp/>=<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>long;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="43" refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>=<sp/><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="44" refid="classneforce_1_1file__locker_1a33f8303bad111ec667afd43009d487ac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1file__locker_1a33f8303bad111ec667afd43009d487ac" kindref="member">native_handle_type</ref><sp/>=<sp/>_NEFORCE<sp/><ref refid="classneforce_1_1file__locker_1a33f8303bad111ec667afd43009d487ac" kindref="member">native_handle_type</ref>;<sp/></highlight></codeline>
 <codeline lineno="45"><highlight class="normal"></highlight></codeline>
 <codeline lineno="46"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__locker_1a33f8303bad111ec667afd43009d487ac" kindref="member">native_handle_type</ref><sp/>handle_;<sp/></highlight></codeline>
 <codeline lineno="48"><highlight class="normal"></highlight></codeline>
 <codeline lineno="49"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="56" refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" kindref="member">file_locker</ref>(<ref refid="classneforce_1_1file__locker_1a33f8303bad111ec667afd43009d487ac" kindref="member">native_handle_type</ref><sp/>handle)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="56" refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" kindref="member">file_locker</ref>(<ref refid="classneforce_1_1file__locker_1a33f8303bad111ec667afd43009d487ac" kindref="member">native_handle_type</ref><sp/><ref refid="classneforce_1_1handle" kindref="compound">handle</ref>)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="57"><highlight class="normal"></highlight></codeline>
 <codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" kindref="member">file_locker</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" kindref="member">file_locker</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" kindref="member">file_locker</ref>&amp;<sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" kindref="member">file_locker</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="60"><highlight class="normal"></highlight></codeline>
-<codeline lineno="71" refid="classneforce_1_1file__locker_1a95992e8b7881970e66db0b9a14eab9b1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1a95992e8b7881970e66db0b9a14eab9b1" kindref="member">lock</ref>(<ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>offset,<sp/><ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>length,</highlight></codeline>
-<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___file_1ga60ace78d3bd4c2b6a496d97310bf4ddc" kindref="member">file_lock</ref><sp/>mode<sp/>=<sp/><ref refid="group___file_1gga60ace78d3bd4c2b6a496d97310bf4ddcaf45c3a0bb3687ed8e221253b3fd4a2ce" kindref="member">file_lock::EXCLUSIVE</ref>)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="73"><highlight class="normal"></highlight></codeline>
-<codeline lineno="82" refid="classneforce_1_1file__locker_1a07c009f44a6ce9666c2f2d5167a72c35" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1a07c009f44a6ce9666c2f2d5167a72c35" kindref="member">unlock</ref>(<ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>offset,<sp/><ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>length)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="83"><highlight class="normal"></highlight></codeline>
-<codeline lineno="93" refid="classneforce_1_1file__locker_1a9be0f519322185619928833b04af6acf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1a9be0f519322185619928833b04af6acf" kindref="member">try_lock</ref>(<ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>offset,<sp/><ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>length,<sp/><ref refid="group___file_1ga60ace78d3bd4c2b6a496d97310bf4ddc" kindref="member">file_lock</ref><sp/>mode)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="94"><highlight class="normal"></highlight></codeline>
-<codeline lineno="106" refid="classneforce_1_1file__locker_1acbf27c1b883a71f667e5eda216c4b0fb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1acbf27c1b883a71f667e5eda216c4b0fb" kindref="member">is_locked</ref>(<ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>offset,<sp/><ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>length,</highlight></codeline>
-<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___file_1ga60ace78d3bd4c2b6a496d97310bf4ddc" kindref="member">file_lock</ref>*<sp/>lock_out<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>const<sp/>noexcept;</highlight></codeline>
-<codeline lineno="108"><highlight class="normal"></highlight></codeline>
-<codeline lineno="116" refid="classneforce_1_1file__locker_1a5ca9bf7f953c284d5f281a59ec61199e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1a5ca9bf7f953c284d5f281a59ec61199e" kindref="member">lock_whole</ref>(<ref refid="group___file_1ga60ace78d3bd4c2b6a496d97310bf4ddc" kindref="member">file_lock</ref><sp/>mode<sp/>=<sp/><ref refid="group___file_1ga60ace78d3bd4c2b6a496d97310bf4ddc" kindref="member">file_lock</ref>::EXCLUSIVE)<sp/>const<sp/>noexcept;</highlight></codeline>
-<codeline lineno="117"><highlight class="normal"></highlight></codeline>
-<codeline lineno="124" refid="classneforce_1_1file__locker_1ad1bb978caf6a596a1d0ec7171be910e8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1ad1bb978caf6a596a1d0ec7171be910e8" kindref="member">unlock_whole</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
-<codeline lineno="125"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="126"><highlight class="normal"></highlight></codeline>
-<codeline lineno="127"><highlight class="normal"></highlight></codeline>
-<codeline lineno="135" refid="classneforce_1_1file__lock__guard" refkind="compound"><highlight class="normal">class<sp/>NEFORCE_API<sp/><ref refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" kindref="member">file_lock_guard</ref><sp/>{</highlight></codeline>
-<codeline lineno="136"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="137" refid="classneforce_1_1file__lock__guard_1ae2fe243dd56e5915d6c8c40c4d228963" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1file__lock__guard_1ae2fe243dd56e5915d6c8c40c4d228963" kindref="member">difference_type</ref><sp/>=<sp/><ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">file_locker::difference_type</ref>;<sp/></highlight></codeline>
-<codeline lineno="138"><highlight class="normal"></highlight></codeline>
-<codeline lineno="139"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__locker" kindref="compound">file_locker</ref>&amp;<sp/>locker_;<sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__lock__guard_1ae2fe243dd56e5915d6c8c40c4d228963" kindref="member">difference_type</ref><sp/>offset_;<sp/></highlight></codeline>
-<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__lock__guard_1ae2fe243dd56e5915d6c8c40c4d228963" kindref="member">difference_type</ref><sp/>length_;<sp/></highlight></codeline>
-<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>locked_<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="144"><highlight class="normal"></highlight></codeline>
-<codeline lineno="145"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="155" refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" kindref="member">file_lock_guard</ref>(<ref refid="classneforce_1_1file__locker" kindref="compound">file_locker</ref>&amp;<sp/>locker,<sp/><ref refid="classneforce_1_1file__lock__guard_1ae2fe243dd56e5915d6c8c40c4d228963" kindref="member">difference_type</ref><sp/>offset,<sp/><ref refid="classneforce_1_1file__lock__guard_1ae2fe243dd56e5915d6c8c40c4d228963" kindref="member">difference_type</ref><sp/>length,<sp/><ref refid="group___file_1ga60ace78d3bd4c2b6a496d97310bf4ddc" kindref="member">file_lock</ref><sp/>mode);</highlight></codeline>
-<codeline lineno="156"><highlight class="normal"></highlight></codeline>
-<codeline lineno="162" refid="classneforce_1_1file__lock__guard_1a5e117324ae6fbe45301a1913180a0b0e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__lock__guard_1a5e117324ae6fbe45301a1913180a0b0e" kindref="member">~file_lock_guard</ref>();</highlight></codeline>
-<codeline lineno="163"><highlight class="normal"></highlight></codeline>
-<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" kindref="member">file_lock_guard</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" kindref="member">file_lock_guard</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" kindref="member">file_lock_guard</ref>&amp;<sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" kindref="member">file_lock_guard</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" kindref="member">file_locker</ref>(<ref refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" kindref="member">file_locker</ref>&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" kindref="member">file_locker</ref>&amp;<sp/>operator=(<ref refid="classneforce_1_1file__locker_1adc50128eb619b49c04eacf5e44b21b6b" kindref="member">file_locker</ref>&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="74" refid="classneforce_1_1file__locker_1a78183a454d729f6639f90df6094ed3d4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1a78183a454d729f6639f90df6094ed3d4" kindref="member">lock</ref>(<ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>offset,<sp/><ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>length,</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___file_1ga6979e1292f76c54002397b9630caa386" kindref="member">file_lock</ref><sp/>mode<sp/>=<sp/><ref refid="group___file_1gga6979e1292f76c54002397b9630caa386aa4293995cfbfa9ce60ce71ade2ff75f7" kindref="member">file_lock::exclusive</ref>)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85" refid="classneforce_1_1file__locker_1a07c009f44a6ce9666c2f2d5167a72c35" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1a07c009f44a6ce9666c2f2d5167a72c35" kindref="member">unlock</ref>(<ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>offset,<sp/><ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>length)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight></codeline>
+<codeline lineno="96" refid="classneforce_1_1file__locker_1a9be0f519322185619928833b04af6acf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1a9be0f519322185619928833b04af6acf" kindref="member">try_lock</ref>(<ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>offset,<sp/><ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>length,<sp/><ref refid="group___file_1ga6979e1292f76c54002397b9630caa386" kindref="member">file_lock</ref><sp/>mode)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="109" refid="classneforce_1_1file__locker_1acbf27c1b883a71f667e5eda216c4b0fb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1acbf27c1b883a71f667e5eda216c4b0fb" kindref="member">is_locked</ref>(<ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>offset,<sp/><ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">difference_type</ref><sp/>length,</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___file_1ga6979e1292f76c54002397b9630caa386" kindref="member">file_lock</ref>*<sp/>lock_out<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight></codeline>
+<codeline lineno="119" refid="classneforce_1_1file__locker_1acfcaaf0282e6324fe11c2fe8febb8440" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1acfcaaf0282e6324fe11c2fe8febb8440" kindref="member">lock_whole</ref>(<ref refid="group___file_1ga6979e1292f76c54002397b9630caa386" kindref="member">file_lock</ref><sp/>mode<sp/>=<sp/><ref refid="group___file_1ga6979e1292f76c54002397b9630caa386" kindref="member">file_lock</ref>::exclusive)<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight></codeline>
+<codeline lineno="127" refid="classneforce_1_1file__locker_1ad1bb978caf6a596a1d0ec7171be910e8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__locker_1ad1bb978caf6a596a1d0ec7171be910e8" kindref="member">unlock_whole</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="128"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138" refid="classneforce_1_1file__lock__guard" refkind="compound"><highlight class="normal">class<sp/>NEFORCE_API<sp/><ref refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" kindref="member">file_lock_guard</ref><sp/>{</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="140" refid="classneforce_1_1file__lock__guard_1ae2fe243dd56e5915d6c8c40c4d228963" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1file__lock__guard_1ae2fe243dd56e5915d6c8c40c4d228963" kindref="member">difference_type</ref><sp/>=<sp/><ref refid="classneforce_1_1file__locker_1a133990b287a0573e1dada9cbea2ec250" kindref="member">file_locker::difference_type</ref>;<sp/></highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__locker" kindref="compound">file_locker</ref>&amp;<sp/>locker_;<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__lock__guard_1ae2fe243dd56e5915d6c8c40c4d228963" kindref="member">difference_type</ref><sp/>offset_;<sp/></highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__lock__guard_1ae2fe243dd56e5915d6c8c40c4d228963" kindref="member">difference_type</ref><sp/>length_;<sp/></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>locked_<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="158" refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" kindref="member">file_lock_guard</ref>(<ref refid="classneforce_1_1file__locker" kindref="compound">file_locker</ref>&amp;<sp/>locker,<sp/><ref refid="classneforce_1_1file__lock__guard_1ae2fe243dd56e5915d6c8c40c4d228963" kindref="member">difference_type</ref><sp/>offset,<sp/><ref refid="classneforce_1_1file__lock__guard_1ae2fe243dd56e5915d6c8c40c4d228963" kindref="member">difference_type</ref><sp/>length,<sp/><ref refid="group___file_1ga6979e1292f76c54002397b9630caa386" kindref="member">file_lock</ref><sp/>mode);</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"></highlight></codeline>
+<codeline lineno="165" refid="classneforce_1_1file__lock__guard_1a5e117324ae6fbe45301a1913180a0b0e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__lock__guard_1a5e117324ae6fbe45301a1913180a0b0e" kindref="member">~file_lock_guard</ref>();</highlight></codeline>
 <codeline lineno="166"><highlight class="normal"></highlight></codeline>
-<codeline lineno="171" refid="classneforce_1_1file__lock__guard_1a13b3ba7035dc9c402d318cef3aeefa45" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__lock__guard_1a13b3ba7035dc9c402d318cef3aeefa45" kindref="member">is_locked</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>locked_;<sp/>}</highlight></codeline>
-<codeline lineno="172"><highlight class="normal"></highlight></codeline>
-<codeline lineno="180" refid="classneforce_1_1file__lock__guard_1a297b363c8f84d7bc569446816c0b53cc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__lock__guard_1a297b363c8f84d7bc569446816c0b53cc" kindref="member">unlock</ref>()<sp/>noexcept;</highlight></codeline>
-<codeline lineno="181"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="182"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>File</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="184"><highlight class="normal"></highlight></codeline>
-<codeline lineno="185"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
-<codeline lineno="186"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_FILE_FILE_LOCKER_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" kindref="member">file_lock_guard</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" kindref="member">file_lock_guard</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" kindref="member">file_lock_guard</ref>&amp;<sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__lock__guard_1a7e341840f26a9a1b79c96d4218808183" kindref="member">file_lock_guard</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"></highlight></codeline>
+<codeline lineno="174" refid="classneforce_1_1file__lock__guard_1a13b3ba7035dc9c402d318cef3aeefa45" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__lock__guard_1a13b3ba7035dc9c402d318cef3aeefa45" kindref="member">is_locked</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>locked_;<sp/>}</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"></highlight></codeline>
+<codeline lineno="183" refid="classneforce_1_1file__lock__guard_1a297b363c8f84d7bc569446816c0b53cc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__lock__guard_1a297b363c8f84d7bc569446816c0b53cc" kindref="member">unlock</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="184"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>File</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="187"><highlight class="normal"></highlight></codeline>
+<codeline lineno="188"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_FILE_FILE_LOCKER_HPP__</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_locker.hpp"/>
   </compounddef>

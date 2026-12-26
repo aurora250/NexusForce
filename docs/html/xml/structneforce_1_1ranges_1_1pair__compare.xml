@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1ranges_1_1pair__compare" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::ranges::pair_compare</compoundname>
+    <includes refid="order__by__view_8hpp" local="no">order_by_view.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename FirstCmp</type>
+      </param>
+      <param>
+        <type>typename SecondCmp</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1ranges_1_1pair__compare_1a8594807a9b5c9ed7ee4b09bb806723f9" prot="public" static="no" mutable="no">
+        <type>FirstCmp</type>
+        <definition>FirstCmp neforce::ranges::pair_compare&lt; FirstCmp, SecondCmp &gt;::first</definition>
+        <argsstring></argsstring>
+        <name>first</name>
+        <qualifiedname>neforce::ranges::pair_compare::first</qualifiedname>
+        <briefdescription>
+<para>第一个分量的比较器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" line="228" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" bodystart="228" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1ranges_1_1pair__compare_1a6973baa317f7e66fb9ceffbcf8004fbc" compoundref="order__by__view_8hpp" startline="240" endline="248">neforce::ranges::pair_compare&lt; FirstCmp, SecondCmp &gt;::operator()</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1ranges_1_1pair__compare_1a27c93211c085d78cca65ed3a02287206" prot="public" static="no" mutable="no">
+        <type>SecondCmp</type>
+        <definition>SecondCmp neforce::ranges::pair_compare&lt; FirstCmp, SecondCmp &gt;::second</definition>
+        <argsstring></argsstring>
+        <name>second</name>
+        <qualifiedname>neforce::ranges::pair_compare::second</qualifiedname>
+        <briefdescription>
+<para>第二个分量的比较器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" line="229" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" bodystart="229" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1ranges_1_1pair__compare_1a6973baa317f7e66fb9ceffbcf8004fbc" compoundref="order__by__view_8hpp" startline="240" endline="248">neforce::ranges::pair_compare&lt; FirstCmp, SecondCmp &gt;::operator()</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1pair__compare_1a6973baa317f7e66fb9ceffbcf8004fbc" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::ranges::pair_compare&lt; FirstCmp, SecondCmp &gt;::operator()</definition>
+        <argsstring>(const T &amp;lhs, const U &amp;rhs) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>neforce::ranges::pair_compare::operator()</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const U &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>逐级比较两个 pair </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>左操作数类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>右操作数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>左操作数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>右操作数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>左操作数是否应排在右操作数之前 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" line="240" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" bodystart="240" bodyend="248"/>
+        <references refid="structneforce_1_1ranges_1_1pair__compare_1a8594807a9b5c9ed7ee4b09bb806723f9" compoundref="order__by__view_8hpp" startline="228">neforce::ranges::pair_compare&lt; FirstCmp, SecondCmp &gt;::first</references>
+        <references refid="structneforce_1_1ranges_1_1pair__compare_1a27c93211c085d78cca65ed3a02287206" compoundref="order__by__view_8hpp" startline="229">neforce::ranges::pair_compare&lt; FirstCmp, SecondCmp &gt;::second</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>按 pair 逐级比较的比较器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>FirstCmp</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>比较 pair 第一个分量的比较器类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>SecondCmp</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>比较 pair 第二个分量的比较器类型</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+先比较第一个分量，两者等价时再比较第二个分量 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" line="227" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" bodystart="227" bodyend="249"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1ranges_1_1pair__compare_1a8594807a9b5c9ed7ee4b09bb806723f9" prot="public" virt="non-virtual"><scope>neforce::ranges::pair_compare</scope><name>first</name></member>
+      <member refid="structneforce_1_1ranges_1_1pair__compare_1a6973baa317f7e66fb9ceffbcf8004fbc" prot="public" virt="non-virtual"><scope>neforce::ranges::pair_compare</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1pair__compare_1a27c93211c085d78cca65ed3a02287206" prot="public" virt="non-virtual"><scope>neforce::ranges::pair_compare</scope><name>second</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

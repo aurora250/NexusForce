@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ranges_1_1ref__view" kind="class" language="C++" prot="public">
     <compoundname>neforce::ranges::ref_view</compoundname>
     <basecompoundref refid="structneforce_1_1ranges_1_1view__base" prot="public" virt="non-virtual">neforce::ranges::view_base&lt; ref_view&lt; R &gt; &gt;</basecompoundref>
+    <includes refid="ref__view_8hpp" local="no">ref_view.hpp</includes>
     <templateparamlist>
       <param>
         <type>Range</type>
@@ -17,14 +18,13 @@
         <argsstring></argsstring>
         <name>ptr_</name>
         <qualifiedname>neforce::ranges::ref_view::ptr_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="47" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="47" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="101" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="101" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -35,12 +35,13 @@
         <name>ref_view</name>
         <qualifiedname>neforce::ranges::ref_view::ref_view</qualifiedname>
         <briefdescription>
+<para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="34" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="32" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1ref__view_1a2c76c1d05f8747de8bf687b0f888fcfe" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -53,12 +54,24 @@
           <declname>range</declname>
         </param>
         <briefdescription>
+<para>从范围构造 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被引用的左值范围 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="36" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="36" bodyend="37"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="38" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="38" bodyend="39"/>
+        <references refid="group___args_forward_functions_1ga57a2cf85645286e20c82caae70cd13dc" compoundref="type__traits_8hpp" startline="3084" endline="3086">neforce::addressof</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1ref__view_1a040763194677f14d1e85b11f58f69781" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -67,12 +80,16 @@
         <name>begin</name>
         <qualifiedname>neforce::ranges::ref_view::begin</qualifiedname>
         <briefdescription>
+<para>获取起始迭代器 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>源范围的起始迭代器 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="39" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="39" bodyend="39"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="45" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="45" bodyend="45"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1ref__view_1a76a7879468a05114a54f061ff9d40453" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -81,12 +98,16 @@
         <name>end</name>
         <qualifiedname>neforce::ranges::ref_view::end</qualifiedname>
         <briefdescription>
+<para>获取末尾 sentinel </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>源范围的末尾 sentinel </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="40" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="40" bodyend="40"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="50" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="50" bodyend="50"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1ref__view_1abdf96c55962b828135dd17d5511135b2" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -95,12 +116,16 @@
         <name>begin</name>
         <qualifiedname>neforce::ranges::ref_view::begin</qualifiedname>
         <briefdescription>
+<para>获取起始迭代器 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>源范围的起始迭代器 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="41" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="41" bodyend="41"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="55" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="55" bodyend="55"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1ref__view_1ab1277943efea1383900f6c5ecd2ca823" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -109,12 +134,73 @@
         <name>end</name>
         <qualifiedname>neforce::ranges::ref_view::end</qualifiedname>
         <briefdescription>
+<para>获取末尾 sentinel </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>源范围的末尾 sentinel </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="42" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="42" bodyend="42"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="60" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="60" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1ref__view_1a0df465093b549f101bfddd7cabc1c1b9" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::ranges::ref_view&lt; R &gt;::size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>neforce::ranges::ref_view::size</qualifiedname>
+    <requiresclause>requires(const R&amp; r) { { r.size() } -&gt; convertible_to&lt;size_t&gt;; }    </requiresclause>
+        <briefdescription>
+<para>获取元素个数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>源范围的元素个数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="66" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="66" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1ref__view_1a41c01d913a85181cbc0a40964194dba8" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ranges::ref_view&lt; R &gt;::empty</definition>
+        <argsstring>() const</argsstring>
+        <name>empty</name>
+        <qualifiedname>neforce::ranges::ref_view::empty</qualifiedname>
+    <requiresclause>requires(const R&amp; r) { r.empty(); }    </requiresclause>
+        <briefdescription>
+<para>判断范围是否为空 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>源范围是否为空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="78" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="78" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1ref__view_1a4a2792c3d22df82f594222ee30e736ac" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::ranges::ref_view&lt; R &gt;::data</definition>
+        <argsstring>() const</argsstring>
+        <name>data</name>
+        <qualifiedname>neforce::ranges::ref_view::data</qualifiedname>
+    <requiresclause>requires(const R&amp; r) { r.data(); }    </requiresclause>
+        <briefdescription>
+<para>获取底层数据指针 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>源范围的 <ref refid="classneforce_1_1ranges_1_1ref__view_1a4a2792c3d22df82f594222ee30e736ac" kindref="member">data()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="88" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="88" bodyend="92"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1ref__view_1a52aebd1265e365989567e167d47ed710" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>R &amp;</type>
@@ -123,22 +209,40 @@
         <name>base</name>
         <qualifiedname>neforce::ranges::ref_view::base</qualifiedname>
         <briefdescription>
+<para>获取底层范围 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>被引用的源范围的引用 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="44" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="44" bodyend="44"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="98" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="98" bodyend="98"/>
       </memberdef>
     </sectiondef>
     <requiresclause>(!View&lt;<ref refid="group___remove_qualifiers_1ga878454a8799ed6276098016ab4bd5975" kindref="member">remove_cvref_t</ref>&lt;R&gt;&gt;)    </requiresclause>
     <briefdescription>
+<para>对左值范围的引用视图 </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被引用的范围类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="warning"><para>源范围的生存期必须长于本视图 </para>
+</simplesect>
+</para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
         <label>neforce::ranges::ref_view&lt; R &gt;</label>
+        <link refid="classneforce_1_1ranges_1_1ref__view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
@@ -150,6 +254,7 @@
     <collaborationgraph>
       <node id="1">
         <label>neforce::ranges::ref_view&lt; R &gt;</label>
+        <link refid="classneforce_1_1ranges_1_1ref__view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
@@ -158,16 +263,19 @@
         <link refid="structneforce_1_1ranges_1_1view__base"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="32" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="32" bodyend="48"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" line="27" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/ref_view.hpp" bodystart="27" bodyend="102"/>
     <listofallmembers>
       <member refid="classneforce_1_1ranges_1_1ref__view_1a52aebd1265e365989567e167d47ed710" prot="public" virt="non-virtual"><scope>neforce::ranges::ref_view</scope><name>base</name></member>
       <member refid="classneforce_1_1ranges_1_1ref__view_1a040763194677f14d1e85b11f58f69781" prot="public" virt="non-virtual"><scope>neforce::ranges::ref_view</scope><name>begin</name></member>
       <member refid="classneforce_1_1ranges_1_1ref__view_1abdf96c55962b828135dd17d5511135b2" prot="public" virt="non-virtual"><scope>neforce::ranges::ref_view</scope><name>begin</name></member>
+      <member refid="classneforce_1_1ranges_1_1ref__view_1a4a2792c3d22df82f594222ee30e736ac" prot="public" virt="non-virtual"><scope>neforce::ranges::ref_view</scope><name>data</name></member>
+      <member refid="classneforce_1_1ranges_1_1ref__view_1a41c01d913a85181cbc0a40964194dba8" prot="public" virt="non-virtual"><scope>neforce::ranges::ref_view</scope><name>empty</name></member>
       <member refid="classneforce_1_1ranges_1_1ref__view_1a76a7879468a05114a54f061ff9d40453" prot="public" virt="non-virtual"><scope>neforce::ranges::ref_view</scope><name>end</name></member>
       <member refid="classneforce_1_1ranges_1_1ref__view_1ab1277943efea1383900f6c5ecd2ca823" prot="public" virt="non-virtual"><scope>neforce::ranges::ref_view</scope><name>end</name></member>
       <member refid="classneforce_1_1ranges_1_1ref__view_1a22a54707845a0f49b3129fd57ec6a935" prot="private" virt="non-virtual"><scope>neforce::ranges::ref_view</scope><name>ptr_</name></member>
       <member refid="classneforce_1_1ranges_1_1ref__view_1a41a1d447a01094e5801d09cd3d0992db" prot="public" virt="non-virtual"><scope>neforce::ranges::ref_view</scope><name>ref_view</name></member>
       <member refid="classneforce_1_1ranges_1_1ref__view_1a2c76c1d05f8747de8bf687b0f888fcfe" prot="public" virt="non-virtual"><scope>neforce::ranges::ref_view</scope><name>ref_view</name></member>
+      <member refid="classneforce_1_1ranges_1_1ref__view_1a0df465093b549f101bfddd7cabc1c1b9" prot="public" virt="non-virtual"><scope>neforce::ranges::ref_view</scope><name>size</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

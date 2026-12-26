@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1stack" kind="class" language="C++" prot="public">
     <compoundname>neforce::stack</compoundname>
     <basecompoundref refid="structneforce_1_1icollector" prot="public" virt="non-virtual">neforce::icollector&lt; stack&lt; T, deque&lt; T &gt; &gt; &gt;</basecompoundref>
-    <includes refid="stack_8hpp" local="no">stack.hpp</includes>
+    <includes refid="container_2stack_8hpp" local="no">stack.hpp</includes>
     <templateparamlist>
       <param>
         <type>typename T</type>
@@ -97,7 +97,6 @@
         <argsstring></argsstring>
         <name>seq_</name>
         <qualifiedname>neforce::stack::seq_</qualifiedname>
-        <initializer>{}</initializer>
         <briefdescription>
 <para>底层容器实例 </para>
         </briefdescription>
@@ -116,26 +115,22 @@
         <name>stack</name>
         <qualifiedname>neforce::stack::stack</qualifiedname>
         <briefdescription>
+<para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="50" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1stack_1a2c050a18505483b74e57853eaad82bf2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>neforce::stack&lt; T, Sequence &gt;::~stack</definition>
-        <argsstring>()=default</argsstring>
-        <name>~stack</name>
-        <qualifiedname>neforce::stack::~stack</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="51" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="53" column="5"/>
+        <referencedby refid="classneforce_1_1stack_1a678d86238687abd98e57b8ff253d1ab1" compoundref="container_2stack_8hpp" startline="168" endline="170">neforce::stack&lt; T, Sequence &gt;::equal_to</referencedby>
+        <referencedby refid="classneforce_1_1stack_1a1e4dcc07da01d46b4aeae82689a90090" compoundref="container_2stack_8hpp" startline="177" endline="179">neforce::stack&lt; T, Sequence &gt;::less_than</referencedby>
+        <referencedby refid="classneforce_1_1stack_1ab519f19f10fc29be7feea5cb11696266">neforce::stack&lt; T, Sequence &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1stack_1a69b495ad56d251d381b8458798576bee">neforce::stack&lt; T, Sequence &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1stack_1af7d31c2f396b0e2b476dbabfd8155999" compoundref="container_2stack_8hpp" startline="84" endline="85">neforce::stack&lt; T, Sequence &gt;::stack</referencedby>
+        <referencedby refid="classneforce_1_1stack_1ad1d92895691952f49ccce0428c446d1a">neforce::stack&lt; T, Sequence &gt;::stack</referencedby>
+        <referencedby refid="classneforce_1_1stack_1a9a2da3a7e3e3f0123496018cf613a23d">neforce::stack&lt; T, Sequence &gt;::stack</referencedby>
+        <referencedby refid="classneforce_1_1stack_1a6bc7a7bac8729840549d206c6cc1892a" compoundref="container_2stack_8hpp" startline="156" endline="161">neforce::stack&lt; T, Sequence &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1stack_1a2c050a18505483b74e57853eaad82bf2">neforce::stack&lt; T, Sequence &gt;::~stack</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1ad1d92895691952f49ccce0428c446d1a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -147,29 +142,14 @@
           <type>const stack &amp;</type>
         </param>
         <briefdescription>
+<para>拷贝构造函数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="53" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1stack_1ab519f19f10fc29be7feea5cb11696266" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>stack &amp;</type>
-        <definition>stack &amp; neforce::stack&lt; T, Sequence &gt;::operator=</definition>
-        <argsstring>(const stack &amp;)=default</argsstring>
-        <name>operator=</name>
-        <qualifiedname>neforce::stack::operator=</qualifiedname>
-        <param>
-          <type>const stack &amp;</type>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="54" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="58" column="5"/>
+        <references refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14">neforce::stack&lt; T, Sequence &gt;::stack</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1a9a2da3a7e3e3f0123496018cf613a23d" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" noexceptexpression="is_nothrow_move_constructible_v&lt; Sequence &gt;" virt="non-virtual">
         <type></type>
@@ -181,29 +161,70 @@
           <type>stack &amp;&amp;</type>
         </param>
         <briefdescription>
+<para>移动构造函数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="55" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="63" column="5"/>
+        <references refid="group___type_special_member_function_checks_1gae20ac6ad74f8179d6959c23cbda15965" compoundref="type__traits_8hpp" startline="2862">neforce::is_nothrow_move_constructible_v</references>
+        <references refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14">neforce::stack&lt; T, Sequence &gt;::stack</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1stack_1ab519f19f10fc29be7feea5cb11696266" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14" kindref="member">stack</ref> &amp;</type>
+        <definition>stack &amp; neforce::stack&lt; T, Sequence &gt;::operator=</definition>
+        <argsstring>(const stack &amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::stack::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14" kindref="member">stack</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>拷贝赋值运算符 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="68" column="11"/>
+        <references refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14">neforce::stack&lt; T, Sequence &gt;::stack</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1a69b495ad56d251d381b8458798576bee" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" noexceptexpression="is_nothrow_move_assignable_v&lt; Sequence &gt;" virt="non-virtual">
-        <type>stack &amp;</type>
+        <type><ref refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14" kindref="member">stack</ref> &amp;</type>
         <definition>stack &amp; neforce::stack&lt; T, Sequence &gt;::operator=</definition>
         <argsstring>(stack &amp;&amp;) =default</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::stack::operator=</qualifiedname>
         <param>
-          <type>stack &amp;&amp;</type>
+          <type><ref refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14" kindref="member">stack</ref> &amp;&amp;</type>
         </param>
         <briefdescription>
+<para>移动赋值运算符 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="56" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="73" column="11"/>
+        <references refid="group___type_special_member_function_checks_1ga4e478e886bb3f1dba6b5b2033f6b4702" compoundref="type__traits_8hpp" startline="2923">neforce::is_nothrow_move_assignable_v</references>
+        <references refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14">neforce::stack&lt; T, Sequence &gt;::stack</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1stack_1a2c050a18505483b74e57853eaad82bf2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::stack&lt; T, Sequence &gt;::~stack</definition>
+        <argsstring>()=default</argsstring>
+        <name>~stack</name>
+        <qualifiedname>neforce::stack::~stack</qualifiedname>
+        <briefdescription>
+<para>析构函数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="78" column="5"/>
+        <references refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14">neforce::stack&lt; T, Sequence &gt;::stack</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1af7d31c2f396b0e2b476dbabfd8155999" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
@@ -232,7 +253,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="62" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="62" bodyend="63"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="84" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="84" bodyend="85"/>
+        <references refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14">neforce::stack&lt; T, Sequence &gt;::stack</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1a52a57a1e0fef565d348df3b4d86ce0ad" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" noexceptexpression="is_nothrow_move_constructible_v&lt; Sequence &gt;" virt="non-virtual">
         <type></type>
@@ -261,9 +283,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="69" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="69" bodyend="70"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="91" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="91" bodyend="92"/>
         <references refid="group___type_special_member_function_checks_1gae20ac6ad74f8179d6959c23cbda15965" compoundref="type__traits_8hpp" startline="2862">neforce::is_nothrow_move_constructible_v</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1ab7b5593375fdbe947ebc66ccee457093" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(seq_.size())" virt="non-virtual">
         <type><ref refid="classneforce_1_1stack_1a1c7d63ee4aba1c60c4459e2fa54fa8bd" kindref="member">size_type</ref></type>
@@ -281,9 +303,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="76" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="76" bodyend="76"/>
-        <references refid="classneforce_1_1stack_1ab7b5593375fdbe947ebc66ccee457093" compoundref="stack_8hpp" startline="76" endline="76">neforce::stack&lt; T, Sequence &gt;::size</references>
-        <referencedby refid="classneforce_1_1stack_1ab7b5593375fdbe947ebc66ccee457093" compoundref="stack_8hpp" startline="76" endline="76">neforce::stack&lt; T, Sequence &gt;::size</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="98" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="98" bodyend="98"/>
+        <references refid="classneforce_1_1stack_1ab7b5593375fdbe947ebc66ccee457093" compoundref="container_2stack_8hpp" startline="98" endline="98">neforce::stack&lt; T, Sequence &gt;::size</references>
+        <referencedby refid="classneforce_1_1stack_1ab7b5593375fdbe947ebc66ccee457093" compoundref="container_2stack_8hpp" startline="98" endline="98">neforce::stack&lt; T, Sequence &gt;::size</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1aa875461fac0ca2035256b67b4cc21568" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(seq_.empty())" virt="non-virtual">
         <type>bool</type>
@@ -301,9 +323,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="82" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="82" bodyend="82"/>
-        <references refid="classneforce_1_1stack_1aa875461fac0ca2035256b67b4cc21568" compoundref="stack_8hpp" startline="82" endline="82">neforce::stack&lt; T, Sequence &gt;::empty</references>
-        <referencedby refid="classneforce_1_1stack_1aa875461fac0ca2035256b67b4cc21568" compoundref="stack_8hpp" startline="82" endline="82">neforce::stack&lt; T, Sequence &gt;::empty</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="104" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="104" bodyend="104"/>
+        <references refid="classneforce_1_1stack_1aa875461fac0ca2035256b67b4cc21568" compoundref="container_2stack_8hpp" startline="104" endline="104">neforce::stack&lt; T, Sequence &gt;::empty</references>
+        <referencedby refid="classneforce_1_1stack_1aa875461fac0ca2035256b67b4cc21568" compoundref="container_2stack_8hpp" startline="104" endline="104">neforce::stack&lt; T, Sequence &gt;::empty</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1ac24aa7841f4193793d7c44e93c08c50a" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(seq_.back())" virt="non-virtual">
         <type><ref refid="classneforce_1_1stack_1a6bff7acfd075590decd9de1a03b4ae84" kindref="member">reference</ref></type>
@@ -321,7 +343,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="88" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="88" bodyend="88"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="110" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="110" bodyend="110"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1a23e20d8a2cf198fa0d8859857c63e933" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(seq_.back())" virt="non-virtual">
         <type><ref refid="classneforce_1_1stack_1ad17af3e81d129a105d53f8674c2b78a1" kindref="member">const_reference</ref></type>
@@ -339,7 +361,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="94" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="94" bodyend="94"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="116" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="116" bodyend="116"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1acdb6b17f1c6b21fbbdadccc3ff4e203a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -386,7 +408,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="103" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="103" bodyend="105"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="125" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="125" bodyend="127"/>
         <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1a5ae077508545d2073f266831f76093dc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -416,7 +438,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="113" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="113" bodyend="113"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="135" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="135" bodyend="135"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1aae92c79928698e59eddaae47a147f7b9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -445,8 +467,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="121" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="121" bodyend="121"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="143" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="143" bodyend="143"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1af43ac854dd6097a99afbc60b212d37df" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(seq_.pop_back())" virt="non-virtual">
         <type>void</type>
@@ -462,7 +484,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="128" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="128" bodyend="128"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="150" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="150" bodyend="150"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1a6bc7a7bac8729840549d206c6cc1892a" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="is_nothrow_swappable_v&lt; Sequence &gt;" virt="non-virtual">
         <type>void</type>
@@ -471,7 +493,7 @@
         <name>swap</name>
         <qualifiedname>neforce::stack::swap</qualifiedname>
         <param>
-          <type>stack &amp;</type>
+          <type><ref refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14" kindref="member">stack</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -491,10 +513,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="134" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="134" bodyend="134"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="156" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="156" bodyend="161"/>
+        <references refid="group___args_forward_functions_1ga57a2cf85645286e20c82caae70cd13dc" compoundref="type__traits_8hpp" startline="3084" endline="3086">neforce::addressof</references>
         <references refid="group___swap_utility_1gafcc46bf052d9d5c47c99d6a20dadd5bc" compoundref="type__traits_8hpp" startline="3967">neforce::is_nothrow_swappable_v</references>
-        <references refid="classneforce_1_1stack_1a6bc7a7bac8729840549d206c6cc1892a" compoundref="stack_8hpp" startline="134" endline="134">neforce::stack&lt; T, Sequence &gt;::swap</references>
-        <referencedby refid="classneforce_1_1stack_1a6bc7a7bac8729840549d206c6cc1892a" compoundref="stack_8hpp" startline="134" endline="134">neforce::stack&lt; T, Sequence &gt;::swap</referencedby>
+        <references refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14">neforce::stack&lt; T, Sequence &gt;::stack</references>
+        <references refid="classneforce_1_1stack_1a6bc7a7bac8729840549d206c6cc1892a" compoundref="container_2stack_8hpp" startline="156" endline="161">neforce::stack&lt; T, Sequence &gt;::swap</references>
+        <referencedby refid="classneforce_1_1stack_1a6bc7a7bac8729840549d206c6cc1892a" compoundref="container_2stack_8hpp" startline="156" endline="161">neforce::stack&lt; T, Sequence &gt;::swap</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1a678d86238687abd98e57b8ff253d1ab1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(seq_==rhs.seq_)" virt="non-virtual">
         <type>bool</type>
@@ -503,7 +527,7 @@
         <name>equal_to</name>
         <qualifiedname>neforce::stack::equal_to</qualifiedname>
         <param>
-          <type>const stack &amp;</type>
+          <type>const <ref refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14" kindref="member">stack</ref> &amp;</type>
           <declname>rhs</declname>
         </param>
         <briefdescription>
@@ -525,7 +549,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="141" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="141" bodyend="143"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="168" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="168" bodyend="170"/>
+        <references refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14">neforce::stack&lt; T, Sequence &gt;::stack</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stack_1a1e4dcc07da01d46b4aeae82689a90090" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(seq_&lt; rhs.seq_)" virt="non-virtual">
         <type>bool</type>
@@ -534,7 +559,7 @@
         <name>less_than</name>
         <qualifiedname>neforce::stack::less_than</qualifiedname>
         <param>
-          <type>const stack &amp;</type>
+          <type>const <ref refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14" kindref="member">stack</ref> &amp;</type>
           <declname>rhs</declname>
         </param>
         <briefdescription>
@@ -556,7 +581,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="150" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="150" bodyend="152"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="177" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="177" bodyend="179"/>
+        <references refid="classneforce_1_1stack_1a28b3ef66e93f9d14448569ddfa960f14">neforce::stack&lt; T, Sequence &gt;::stack</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -618,7 +644,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="35" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="35" bodyend="153"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" line="35" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/stack.hpp" bodystart="35" bodyend="180"/>
     <listofallmembers>
       <member refid="classneforce_1_1stack_1ad17af3e81d129a105d53f8674c2b78a1" prot="public" virt="non-virtual"><scope>neforce::stack</scope><name>const_reference</name></member>
       <member refid="classneforce_1_1stack_1a1c1098a30a74363b0389e056ebfc0430" prot="public" virt="non-virtual"><scope>neforce::stack</scope><name>difference_type</name></member>

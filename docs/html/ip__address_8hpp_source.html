@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: ip_address.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('ip__address_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('ip__address_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -96,170 +117,150 @@ $(function(){initNavTree('ip__address_8hpp_source.html','',''); });
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_UTIL_IP_ADDRESS_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="async__result_8hpp.html">NeForce/core/async/async_result.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="istringify_8hpp.html">NeForce/core/interface/istringify.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="optional_8hpp.html">NeForce/core/utility/optional.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="variant_8hpp.html">NeForce/core/utility/variant.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="ports_8hpp.html">NeForce/network/util/ports.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#ifdef NEFORCE_PLATFORM_WINDOWS</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#    include &lt;ws2tcpip.h&gt;</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#    ifdef max</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#        undef max</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#    endif</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#    ifdef min</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#        undef min</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#    endif</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#ifdef NEFORCE_PLATFORM_LINUX</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#    include &lt;netinet/in.h&gt;</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="istringify_8hpp.html">NeForce/core/interface/istringify.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="optional_8hpp.html">NeForce/core/utility/optional.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="variant_8hpp.html">NeForce/core/utility/variant.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="ports_8hpp.html">NeForce/network/util/ports.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#ifdef NEFORCE_PLATFORM_WINDOWS</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#    include &lt;ws2tcpip.h&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#    ifdef max</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#        undef max</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#    ifdef min</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#        undef min</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#ifdef NEFORCE_PLATFORM_POSIX</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#    include &lt;netinet/in.h&gt;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#    ifdef NEFORCE_PLATFORM_FREEBSD</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#        include &lt;sys/socket.h&gt;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#ifdef unix</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#    undef unix</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>NEFORCE_BEGIN_NAMESPACE__</div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
-<div class="foldopen" id="foldopen00049" data-start="{" data-end="};">
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html">   49</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a> : <span class="keyword">public</span> <a class="code hl_class" href="structneforce_1_1istringify.html">istringify</a>&lt;ip_address&gt; {</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#ac9423092b8d47f5955d707f129c15ef1">   51</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ip__address.html#ac9423092b8d47f5955d707f129c15ef1">address_type</a> = <a class="code hl_struct" href="structneforce_1_1variant.html">variant&lt;none_t, ::sockaddr_in, ::sockaddr_in6&gt;</a>; </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
-<div class="foldopen" id="foldopen00056" data-start="{" data-end="};">
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">   56</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a> : <a class="code hl_typedef" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> {</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8ab3f7791472924b0d1530bb9112409c01">   57</a></span>        UNDEF = AF_UNSPEC, </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a15395d0642f86c5992abbca5e56e2b29">   58</a></span>        UNIX = AF_UNIX,    </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a026226c3cf0400ffbf1ef901c0709aea">   59</a></span>        INET4 = AF_INET,   </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a3a1be585a9d1d7af08b562f200a982bb">   60</a></span>        INET6 = AF_INET6,  </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="preprocessor">#ifdef NEFORCE_PLATFORM_LINUX</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a0334b8669eb43f45f9bccb223186be65">   62</a></span>        PACKET = AF_PACKET,       </div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a8eb72086e9ef79f8ce63e578c69a65fa">   63</a></span>        NETLINK = AF_NETLINK,     </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a8de8a62c3191fb6cf61e0ac4b2b59045">   64</a></span>        BLUETOOTH = AF_BLUETOOTH, </div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a6d5050f7a97e7e2e881a4e09dfbd6087">   65</a></span>        CAN = AF_CAN,             </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a1204a5c2ac4e8891367b2b2c03f72bb8">   66</a></span>        ALG = AF_ALG,             </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8af0d4d92c0a65338b9fcf5e44348b1a67">   67</a></span>        VSOCK = AF_VSOCK,         </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8ad6fef5d168d085196fddede17c3fdd05">   68</a></span>        NFC = AF_NFC,             </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8af7608b81a83cba5be24044b16d192730">   69</a></span>        XDP = AF_XDP,             </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    };</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="foldopen" id="foldopen00054" data-start="{" data-end="};">
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html">   54</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a> : <span class="keyword">public</span> <a class="code hl_class" href="structneforce_1_1istringify.html">istringify</a>&lt;ip_address&gt; {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#ac9423092b8d47f5955d707f129c15ef1">   56</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ip__address.html#ac9423092b8d47f5955d707f129c15ef1">address_type</a> = <a class="code hl_struct" href="structneforce_1_1variant.html">variant&lt;none_t, ::sockaddr_in, ::sockaddr_in6&gt;</a>; </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="foldopen" id="foldopen00061" data-start="{" data-end="};">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">   61</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a> : <a class="code hl_typedef" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8af31ee5e3824f1f5e5d206bdf3029f22b">   62</a></span>        undef = AF_UNSPEC, </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a4913a9178621eadcdf191db17915fbcb">   63</a></span>        unix = AF_UNIX,    </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8adcb05aadf02584055514d487189aa8b8">   64</a></span>        inet4 = AF_INET,   </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8aeebde211fb70c9056e38ab5362cbdc60">   65</a></span>        inet6 = AF_INET6,  </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="preprocessor">#if defined(NEFORCE_PLATFORM_LINUX) || defined(NEFORCE_PLATFORM_FREEBSD)</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a731cf2e0a896367e1b6db4a5f25f6564">   67</a></span>        netlink = AF_NETLINK,     </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a9abfc3fa0a586782b875ee02ad45dcd8">   68</a></span>        bluetooth = AF_BLUETOOTH, </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="preprocessor">#ifdef NEFORCE_PLATFORM_LINUX</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a9c509e44db33400b9ffef2157ada8b5a">   71</a></span>        packet = AF_PACKET, </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a2c61ebff5a7f675451467527df66788d">   72</a></span>        can = AF_CAN,       </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8af24233114ac85fb3be6785293636ca46">   73</a></span>        alg = AF_ALG,       </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8ae654d7c2a7987496a03c3067d695f610">   74</a></span>        vsock = AF_VSOCK,   </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a062993585a465aecb861561818225523">   75</a></span>        nfc = AF_NFC,       </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a625faa5676d69cd32894b85f405ea14e">   76</a></span>        xdp = AF_XDP,       </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    };</div>
 </div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    address_type addr_; </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">   82</a></span>    <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a>() noexcept = default;</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
-<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a8a6ed36203aba8125cc85811ce360366">   88</a></span>    explicit <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a>(const ::sockaddr_in&amp; addr4) noexcept :</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    addr_(addr4) {}</div>
-</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    address_type addr_; </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">   89</a></span>    <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a>() noexcept = default;</div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
 <div class="foldopen" id="foldopen00095" data-start="{" data-end="}">
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a23a4cab7ec3a3c8b1d3168b561ca3c42">   95</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#a23a4cab7ec3a3c8b1d3168b561ca3c42">ip_address</a>(const ::sockaddr_in6&amp; addr6) noexcept :</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    addr_(addr6) {}</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a8a6ed36203aba8125cc85811ce360366">   95</a></span>    explicit <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a>(const ::sockaddr_in&amp; addr4) noexcept :</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    addr_(addr4) {}</div>
 </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; other) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; other) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>(<a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp;&amp; other) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; operator=(<a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp;&amp; other) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span></div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a0f2cebaa66763ad89cd033ebcc543e44">  108</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#a0f2cebaa66763ad89cd033ebcc543e44">is_valid</a>() const noexcept { <span class="keywordflow">return</span> !addr_.holds_alternative&lt;<a class="code hl_struct" href="structneforce_1_1none__t.html">none_t</a>&gt;(); }</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#aacfa29123b885b01b09865d7ba4fc830">  114</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#aacfa29123b885b01b09865d7ba4fc830">is_ipv4</a>() const noexcept { <span class="keywordflow">return</span> addr_.holds_alternative&lt;::sockaddr_in&gt;(); }</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#ab0a5c6d4cb6465b676089f2a4f8f5e5e">  120</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#ab0a5c6d4cb6465b676089f2a4f8f5e5e">is_ipv6</a>() const noexcept { <span class="keywordflow">return</span> addr_.holds_alternative&lt;::sockaddr_in6&gt;(); }</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span></div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#ad0825eec9e113606606fe5f72a625413">  130</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#ad0825eec9e113606606fe5f72a625413">any</a>(<a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#a3b416a5483900506cd6b7f4fa8b5323a">port</a> = <a class="code hl_enumvalue" href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaa859e8cb4b2a1fdc18e0639ec8127cf1c">ports::UNDEF</a>, <a class="code hl_enumeration" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a> f = <a class="code hl_enumvalue" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a026226c3cf0400ffbf1ef901c0709aea">family::INET4</a>) <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span></div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#aa04aba2a8dfc1ac7683e8e499410e206">  138</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#aa04aba2a8dfc1ac7683e8e499410e206">loopback</a>(<a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#a3b416a5483900506cd6b7f4fa8b5323a">port</a> = <a class="code hl_enumvalue" href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaa859e8cb4b2a1fdc18e0639ec8127cf1c">ports::UNDEF</a>, <a class="code hl_enumeration" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a> f = <a class="code hl_enumvalue" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a026226c3cf0400ffbf1ef901c0709aea">family::INET4</a>) <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a9de3d0ba28f71cadd885e27b713bff0d">  144</a></span>    NEFORCE_NODISCARD const ::sockaddr* <a class="code hl_function" href="classneforce_1_1ip__address.html#a9de3d0ba28f71cadd885e27b713bff0d">data</a>() const noexcept;</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span></div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#abe64acd997de1a2bfc1bf5412a01c53b">  150</a></span>    NEFORCE_NODISCARD ::sockaddr* <a class="code hl_function" href="classneforce_1_1ip__address.html#a9de3d0ba28f71cadd885e27b713bff0d">data</a>() noexcept;</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span></div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#abe148108b00d2f817acdabc4dc05c229">  156</a></span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#abe148108b00d2f817acdabc4dc05c229">size</a>() const noexcept;</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span></div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#aed77f0071937ee440fcbc98ad1fa7d8e">  162</a></span>    NEFORCE_NODISCARD const <a class="code hl_typedef" href="classneforce_1_1ip__address.html#ac9423092b8d47f5955d707f129c15ef1">address_type</a>&amp; <a class="code hl_function" href="classneforce_1_1ip__address.html#aed77f0071937ee440fcbc98ad1fa7d8e">address</a>() const noexcept { <span class="keywordflow">return</span> addr_; }</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span></div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a68bad29423d35c6ee1ec30c3683b08b4">  168</a></span>    NEFORCE_NODISCARD <a class="code hl_enumeration" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#a68bad29423d35c6ee1ec30c3683b08b4">address_family</a>() const noexcept;</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span></div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a3b416a5483900506cd6b7f4fa8b5323a">  174</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#a3b416a5483900506cd6b7f4fa8b5323a">port</a>() const noexcept;</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span></div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#adecd51b0ca4ac43dfe644db7199e7812">  183</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#adecd51b0ca4ac43dfe644db7199e7812">to_string</a>() const;</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a97ab60c5c74caa7679adc3220a206044">  194</a></span>    NEFORCE_NODISCARD static <a class="code hl_class" href="classneforce_1_1optional.html">optional</a>&lt;<a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a>&gt; <a class="code hl_function" href="classneforce_1_1ip__address.html#a97ab60c5c74caa7679adc3220a206044">parse</a>(const <span class="keywordtype">string</span>&amp; host, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#a3b416a5483900506cd6b7f4fa8b5323a">port</a> = <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a>{}) <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span></div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#aa66695d648446f1d9cbc86ec464624fd">  203</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#aa66695d648446f1d9cbc86ec464624fd">operator==</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a>&amp; other) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span></div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a69cbd3a5e76ba21edd4dd6bd47027691">  210</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#a69cbd3a5e76ba21edd4dd6bd47027691">operator!=</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a>&amp; other)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> !(*<span class="keyword">this</span> == other); }</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>};</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
+<div class="foldopen" id="foldopen00102" data-start="{" data-end="}">
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a23a4cab7ec3a3c8b1d3168b561ca3c42">  102</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#a23a4cab7ec3a3c8b1d3168b561ca3c42">ip_address</a>(const ::sockaddr_in6&amp; addr6) noexcept :</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    addr_(addr6) {}</div>
 </div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span> <span class="comment">// NetworkUtil</span></div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span> </div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>NEFORCE_BEGIN_INNER__</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; other) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; other) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a>(<a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp;&amp; other) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; operator=(<a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp;&amp; other) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a0f2cebaa66763ad89cd033ebcc543e44">  115</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#a0f2cebaa66763ad89cd033ebcc543e44">is_valid</a>() const noexcept { <span class="keywordflow">return</span> !addr_.holds_alternative&lt;<a class="code hl_struct" href="structneforce_1_1none__t.html">none_t</a>&gt;(); }</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#aacfa29123b885b01b09865d7ba4fc830">  121</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#aacfa29123b885b01b09865d7ba4fc830">is_ipv4</a>() const noexcept { <span class="keywordflow">return</span> addr_.holds_alternative&lt;::sockaddr_in&gt;(); }</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#ab0a5c6d4cb6465b676089f2a4f8f5e5e">  127</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#ab0a5c6d4cb6465b676089f2a4f8f5e5e">is_ipv6</a>() const noexcept { <span class="keywordflow">return</span> addr_.holds_alternative&lt;::sockaddr_in6&gt;(); }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a6edb14e6a7f9dd8da6bd676e85343ae5">  135</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#a6edb14e6a7f9dd8da6bd676e85343ae5">any</a>(<a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#a3b416a5483900506cd6b7f4fa8b5323a">port</a> = <a class="code hl_enumvalue" href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaaa74af46522d15729549599cadc53c5c3">ports::undef</a>, <a class="code hl_enumeration" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a> f = <a class="code hl_enumvalue" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8adcb05aadf02584055514d487189aa8b8">family::inet4</a>) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#abcef0f7fc60ab8e143327e0eb103bb17">  143</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#abcef0f7fc60ab8e143327e0eb103bb17">loopback</a>(<a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#a3b416a5483900506cd6b7f4fa8b5323a">port</a> = <a class="code hl_enumvalue" href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaaa74af46522d15729549599cadc53c5c3">ports::undef</a>, <a class="code hl_enumeration" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a> f = <a class="code hl_enumvalue" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8adcb05aadf02584055514d487189aa8b8">family::inet4</a>) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a9de3d0ba28f71cadd885e27b713bff0d">  149</a></span>    NEFORCE_NODISCARD const ::sockaddr* <a class="code hl_function" href="classneforce_1_1ip__address.html#a9de3d0ba28f71cadd885e27b713bff0d">data</a>() const noexcept;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#abe64acd997de1a2bfc1bf5412a01c53b">  155</a></span>    NEFORCE_NODISCARD ::sockaddr* <a class="code hl_function" href="classneforce_1_1ip__address.html#a9de3d0ba28f71cadd885e27b713bff0d">data</a>() noexcept;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span></div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#abe148108b00d2f817acdabc4dc05c229">  161</a></span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#abe148108b00d2f817acdabc4dc05c229">size</a>() const noexcept;</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#aed77f0071937ee440fcbc98ad1fa7d8e">  167</a></span>    NEFORCE_NODISCARD const <a class="code hl_typedef" href="classneforce_1_1ip__address.html#ac9423092b8d47f5955d707f129c15ef1">address_type</a>&amp; <a class="code hl_function" href="classneforce_1_1ip__address.html#aed77f0071937ee440fcbc98ad1fa7d8e">address</a>() const noexcept { <span class="keywordflow">return</span> addr_; }</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a68bad29423d35c6ee1ec30c3683b08b4">  173</a></span>    NEFORCE_NODISCARD <a class="code hl_enumeration" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">family</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#a68bad29423d35c6ee1ec30c3683b08b4">address_family</a>() const noexcept;</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a3b416a5483900506cd6b7f4fa8b5323a">  179</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#a3b416a5483900506cd6b7f4fa8b5323a">port</a>() const noexcept;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#adecd51b0ca4ac43dfe644db7199e7812">  185</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#adecd51b0ca4ac43dfe644db7199e7812">to_string</a>() const;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#ad596cc29bd592d527aa0fc36bdf1dafe">  191</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#ad596cc29bd592d527aa0fc36bdf1dafe">to_ip_string</a>() const;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a97ab60c5c74caa7679adc3220a206044">  200</a></span>    NEFORCE_NODISCARD static <a class="code hl_class" href="classneforce_1_1optional.html">optional</a>&lt;<a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a>&gt; <a class="code hl_function" href="classneforce_1_1ip__address.html#a97ab60c5c74caa7679adc3220a206044">parse</a>(const <span class="keywordtype">string</span>&amp; host, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_function" href="classneforce_1_1ip__address.html#a3b416a5483900506cd6b7f4fa8b5323a">port</a> = <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a>{}) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span></div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#aa66695d648446f1d9cbc86ec464624fd">  207</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#aa66695d648446f1d9cbc86ec464624fd">operator==</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a>&amp; other) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span></div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno"><a class="line" href="classneforce_1_1ip__address.html#a69cbd3a5e76ba21edd4dd6bd47027691">  214</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#a69cbd3a5e76ba21edd4dd6bd47027691">operator!=</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">ip_address</a>&amp; other)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> !(*<span class="keyword">this</span> == other); }</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>};</div>
+</div>
 <div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="keyword">template</span> &lt;&gt;</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span><span class="keyword">struct </span>future_handler&lt;error_code, size_t, ip_address&gt; {</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    shared_ptr&lt;promise&lt;pair&lt;size_t, ip_address&gt;&gt;&gt; promise_;</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span> </div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="keywordtype">void</span> operator()(error_code ec, <span class="keywordtype">size_t</span> n, ip_address addr) {</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        <span class="keywordflow">if</span> (ec) {</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>            promise_-&gt;set_exception(_NEFORCE make_exception_ptr(system_exception(ec)));</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            promise_-&gt;set_value(<a class="code hl_function" href="group___pair.html#ga8ba7be57322c36c8bc13d6c50dbc0c4c">make_pair</a>(n, <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(addr)));</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        }</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    }</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>};</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>NEFORCE_END_INNER__</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span> </div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span><span class="keyword">template</span> &lt;&gt;</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span><span class="keyword">struct </span>async_result&lt;use_future_t, void(error_code, <a class="code hl_typedef" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>, ip_address)&gt; {</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <span class="keyword">using </span>handler_type = inner::future_handler&lt;error_code, size_t, ip_address&gt;;</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="keyword">using </span>return_type = future&lt;pair&lt;size_t, ip_address&gt;&gt;;</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    handler_type handler_;</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <span class="keyword">explicit</span> async_result(use_future_t <span class="comment">/*unused*/</span>) {</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        handler_.promise_ = make_shared&lt;promise&lt;pair&lt;size_t, ip_address&gt;&gt;&gt;();</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    }</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    handler_type get_handler() { <span class="keywordflow">return</span> handler_; }</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    return_type <a class="code hl_function" href="group___async.html#ga62fae7780686a01cf8f94a914db3e161">get</a>() { <span class="keywordflow">return</span> handler_.promise_-&gt;get_future(); }</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>};</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_UTIL_IP_ADDRESS_HPP__</span></div>
-<div class="ttc" id="aasync__result_8hpp_html"><div class="ttname"><a href="async__result_8hpp.html">async_result.hpp</a></div><div class="ttdoc">完成令牌模型</div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html"><div class="ttname"><a href="classneforce_1_1ip__address.html">neforce::ip_address</a></div><div class="ttdoc">IP地址封装类</div><div class="ttdef"><b>定义</b> <a href="#l00049">ip_address.hpp:49</a></div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html_a0f2cebaa66763ad89cd033ebcc543e44"><div class="ttname"><a href="classneforce_1_1ip__address.html#a0f2cebaa66763ad89cd033ebcc543e44">neforce::ip_address::is_valid</a></div><div class="ttdeci">bool is_valid() const noexcept</div><div class="ttdoc">检查地址是否有效</div><div class="ttdef"><b>定义</b> <a href="#l00108">ip_address.hpp:108</a></div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html_a23a4cab7ec3a3c8b1d3168b561ca3c42"><div class="ttname"><a href="classneforce_1_1ip__address.html#a23a4cab7ec3a3c8b1d3168b561ca3c42">neforce::ip_address::ip_address</a></div><div class="ttdeci">ip_address(const ::sockaddr_in6 &amp;addr6) noexcept</div><div class="ttdoc">从IPv6地址构造</div><div class="ttdef"><b>定义</b> <a href="#l00095">ip_address.hpp:95</a></div></div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span></div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno"><a class="line" href="group___network_util.html#ga7c6c5394d441ae87504603ef55128d21">  221</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group___network_util.html#ga7c6c5394d441ae87504603ef55128d21">ip_family</a> = <a class="code hl_enumeration" href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">ip_address::family</a>;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span> <span class="comment">// NetworkUtil</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_UTIL_IP_ADDRESS_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html"><div class="ttname"><a href="classneforce_1_1ip__address.html">neforce::ip_address</a></div><div class="ttdoc">IP地址封装类</div><div class="ttdef"><b>定义</b> <a href="#l00054">ip_address.hpp:54</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html_a0f2cebaa66763ad89cd033ebcc543e44"><div class="ttname"><a href="classneforce_1_1ip__address.html#a0f2cebaa66763ad89cd033ebcc543e44">neforce::ip_address::is_valid</a></div><div class="ttdeci">bool is_valid() const noexcept</div><div class="ttdoc">检查地址是否有效</div><div class="ttdef"><b>定义</b> <a href="#l00115">ip_address.hpp:115</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html_a23a4cab7ec3a3c8b1d3168b561ca3c42"><div class="ttname"><a href="classneforce_1_1ip__address.html#a23a4cab7ec3a3c8b1d3168b561ca3c42">neforce::ip_address::ip_address</a></div><div class="ttdeci">ip_address(const ::sockaddr_in6 &amp;addr6) noexcept</div><div class="ttdoc">从IPv6地址构造</div><div class="ttdef"><b>定义</b> <a href="#l00102">ip_address.hpp:102</a></div></div>
 <div class="ttc" id="aclassneforce_1_1ip__address_html_a3b416a5483900506cd6b7f4fa8b5323a"><div class="ttname"><a href="classneforce_1_1ip__address.html#a3b416a5483900506cd6b7f4fa8b5323a">neforce::ip_address::port</a></div><div class="ttdeci">ports port() const noexcept</div><div class="ttdoc">获取端口号</div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html_a5632d25a52dfda97486b1aa3b6cc69a8"><div class="ttname"><a href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">neforce::ip_address::family</a></div><div class="ttdeci">family</div><div class="ttdoc">网络地址族类型枚举</div><div class="ttdef"><b>定义</b> <a href="#l00056">ip_address.hpp:56</a></div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html_a5632d25a52dfda97486b1aa3b6cc69a8a026226c3cf0400ffbf1ef901c0709aea"><div class="ttname"><a href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8a026226c3cf0400ffbf1ef901c0709aea">neforce::ip_address::family::INET4</a></div><div class="ttdeci">@ INET4</div><div class="ttdoc">IPv4 互联网协议族</div><div class="ttdef"><b>定义</b> <a href="#l00059">ip_address.hpp:59</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html_a5632d25a52dfda97486b1aa3b6cc69a8"><div class="ttname"><a href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8">neforce::ip_address::family</a></div><div class="ttdeci">family</div><div class="ttdoc">网络地址族类型枚举</div><div class="ttdef"><b>定义</b> <a href="#l00061">ip_address.hpp:61</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html_a5632d25a52dfda97486b1aa3b6cc69a8adcb05aadf02584055514d487189aa8b8"><div class="ttname"><a href="classneforce_1_1ip__address.html#a5632d25a52dfda97486b1aa3b6cc69a8adcb05aadf02584055514d487189aa8b8">neforce::ip_address::family::inet4</a></div><div class="ttdeci">@ inet4</div><div class="ttdoc">IPv4 互联网协议族</div><div class="ttdef"><b>定义</b> <a href="#l00064">ip_address.hpp:64</a></div></div>
 <div class="ttc" id="aclassneforce_1_1ip__address_html_a68bad29423d35c6ee1ec30c3683b08b4"><div class="ttname"><a href="classneforce_1_1ip__address.html#a68bad29423d35c6ee1ec30c3683b08b4">neforce::ip_address::address_family</a></div><div class="ttdeci">family address_family() const noexcept</div><div class="ttdoc">获取地址族</div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html_a69cbd3a5e76ba21edd4dd6bd47027691"><div class="ttname"><a href="classneforce_1_1ip__address.html#a69cbd3a5e76ba21edd4dd6bd47027691">neforce::ip_address::operator!=</a></div><div class="ttdeci">bool operator!=(const ip_address &amp;other) const</div><div class="ttdoc">不等比较运算符</div><div class="ttdef"><b>定义</b> <a href="#l00210">ip_address.hpp:210</a></div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html_a97ab60c5c74caa7679adc3220a206044"><div class="ttname"><a href="classneforce_1_1ip__address.html#a97ab60c5c74caa7679adc3220a206044">neforce::ip_address::parse</a></div><div class="ttdeci">static optional&lt; ip_address &gt; parse(const string &amp;host, ports port=ports{}) noexcept</div><div class="ttdoc">从字符串解析IP地址</div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html_a69cbd3a5e76ba21edd4dd6bd47027691"><div class="ttname"><a href="classneforce_1_1ip__address.html#a69cbd3a5e76ba21edd4dd6bd47027691">neforce::ip_address::operator!=</a></div><div class="ttdeci">bool operator!=(const ip_address &amp;other) const</div><div class="ttdoc">不等比较运算符</div><div class="ttdef"><b>定义</b> <a href="#l00214">ip_address.hpp:214</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html_a6edb14e6a7f9dd8da6bd676e85343ae5"><div class="ttname"><a href="classneforce_1_1ip__address.html#a6edb14e6a7f9dd8da6bd676e85343ae5">neforce::ip_address::any</a></div><div class="ttdeci">static ip_address any(ports port=ports::undef, family f=family::inet4) noexcept</div><div class="ttdoc">获取通配地址</div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html_a97ab60c5c74caa7679adc3220a206044"><div class="ttname"><a href="classneforce_1_1ip__address.html#a97ab60c5c74caa7679adc3220a206044">neforce::ip_address::parse</a></div><div class="ttdeci">static optional&lt; ip_address &gt; parse(const string &amp;host, ports port=ports{}) noexcept</div><div class="ttdoc">从字符串解析 IP 地址</div></div>
 <div class="ttc" id="aclassneforce_1_1ip__address_html_a9de3d0ba28f71cadd885e27b713bff0d"><div class="ttname"><a href="classneforce_1_1ip__address.html#a9de3d0ba28f71cadd885e27b713bff0d">neforce::ip_address::data</a></div><div class="ttdeci">const ::sockaddr * data() const noexcept</div><div class="ttdoc">获取底层指针</div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html_aa04aba2a8dfc1ac7683e8e499410e206"><div class="ttname"><a href="classneforce_1_1ip__address.html#aa04aba2a8dfc1ac7683e8e499410e206">neforce::ip_address::loopback</a></div><div class="ttdeci">static ip_address loopback(ports port=ports::UNDEF, family f=family::INET4) noexcept</div><div class="ttdoc">获取回环地址</div></div>
 <div class="ttc" id="aclassneforce_1_1ip__address_html_aa66695d648446f1d9cbc86ec464624fd"><div class="ttname"><a href="classneforce_1_1ip__address.html#aa66695d648446f1d9cbc86ec464624fd">neforce::ip_address::operator==</a></div><div class="ttdeci">bool operator==(const ip_address &amp;other) const</div><div class="ttdoc">相等比较运算符</div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html_aacfa29123b885b01b09865d7ba4fc830"><div class="ttname"><a href="classneforce_1_1ip__address.html#aacfa29123b885b01b09865d7ba4fc830">neforce::ip_address::is_ipv4</a></div><div class="ttdeci">bool is_ipv4() const noexcept</div><div class="ttdoc">检查是否为IPv4地址</div><div class="ttdef"><b>定义</b> <a href="#l00114">ip_address.hpp:114</a></div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html_ab0a5c6d4cb6465b676089f2a4f8f5e5e"><div class="ttname"><a href="classneforce_1_1ip__address.html#ab0a5c6d4cb6465b676089f2a4f8f5e5e">neforce::ip_address::is_ipv6</a></div><div class="ttdeci">bool is_ipv6() const noexcept</div><div class="ttdoc">检查是否为IPv6地址</div><div class="ttdef"><b>定义</b> <a href="#l00120">ip_address.hpp:120</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html_aacfa29123b885b01b09865d7ba4fc830"><div class="ttname"><a href="classneforce_1_1ip__address.html#aacfa29123b885b01b09865d7ba4fc830">neforce::ip_address::is_ipv4</a></div><div class="ttdeci">bool is_ipv4() const noexcept</div><div class="ttdoc">检查是否为IPv4地址</div><div class="ttdef"><b>定义</b> <a href="#l00121">ip_address.hpp:121</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html_ab0a5c6d4cb6465b676089f2a4f8f5e5e"><div class="ttname"><a href="classneforce_1_1ip__address.html#ab0a5c6d4cb6465b676089f2a4f8f5e5e">neforce::ip_address::is_ipv6</a></div><div class="ttdeci">bool is_ipv6() const noexcept</div><div class="ttdoc">检查是否为IPv6地址</div><div class="ttdef"><b>定义</b> <a href="#l00127">ip_address.hpp:127</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html_abcef0f7fc60ab8e143327e0eb103bb17"><div class="ttname"><a href="classneforce_1_1ip__address.html#abcef0f7fc60ab8e143327e0eb103bb17">neforce::ip_address::loopback</a></div><div class="ttdeci">static ip_address loopback(ports port=ports::undef, family f=family::inet4) noexcept</div><div class="ttdoc">获取回环地址</div></div>
 <div class="ttc" id="aclassneforce_1_1ip__address_html_abe148108b00d2f817acdabc4dc05c229"><div class="ttname"><a href="classneforce_1_1ip__address.html#abe148108b00d2f817acdabc4dc05c229">neforce::ip_address::size</a></div><div class="ttdeci">int size() const noexcept</div><div class="ttdoc">获取地址结构大小</div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html_ac9423092b8d47f5955d707f129c15ef1"><div class="ttname"><a href="classneforce_1_1ip__address.html#ac9423092b8d47f5955d707f129c15ef1">neforce::ip_address::address_type</a></div><div class="ttdeci">variant&lt; none_t, ::sockaddr_in, ::sockaddr_in6 &gt; address_type</div><div class="ttdoc">地址存储类型</div><div class="ttdef"><b>定义</b> <a href="#l00051">ip_address.hpp:51</a></div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html_ad0825eec9e113606606fe5f72a625413"><div class="ttname"><a href="classneforce_1_1ip__address.html#ad0825eec9e113606606fe5f72a625413">neforce::ip_address::any</a></div><div class="ttdeci">static ip_address any(ports port=ports::UNDEF, family f=family::INET4) noexcept</div><div class="ttdoc">获取通配地址</div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html_ac9423092b8d47f5955d707f129c15ef1"><div class="ttname"><a href="classneforce_1_1ip__address.html#ac9423092b8d47f5955d707f129c15ef1">neforce::ip_address::address_type</a></div><div class="ttdeci">variant&lt; none_t, ::sockaddr_in, ::sockaddr_in6 &gt; address_type</div><div class="ttdoc">地址存储类型</div><div class="ttdef"><b>定义</b> <a href="#l00056">ip_address.hpp:56</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html_ad596cc29bd592d527aa0fc36bdf1dafe"><div class="ttname"><a href="classneforce_1_1ip__address.html#ad596cc29bd592d527aa0fc36bdf1dafe">neforce::ip_address::to_ip_string</a></div><div class="ttdeci">string to_ip_string() const</div><div class="ttdoc">仅转换为 IP 地址文本</div></div>
 <div class="ttc" id="aclassneforce_1_1ip__address_html_adecd51b0ca4ac43dfe644db7199e7812"><div class="ttname"><a href="classneforce_1_1ip__address.html#adecd51b0ca4ac43dfe644db7199e7812">neforce::ip_address::to_string</a></div><div class="ttdeci">string to_string() const</div><div class="ttdoc">转换为字符串表示</div></div>
 <div class="ttc" id="aclassneforce_1_1ip__address_html_ae7898a800f5c29aad0ca1bfdf9b1a14b"><div class="ttname"><a href="classneforce_1_1ip__address.html#ae7898a800f5c29aad0ca1bfdf9b1a14b">neforce::ip_address::ip_address</a></div><div class="ttdeci">ip_address() noexcept=default</div><div class="ttdoc">默认构造函数</div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html_aed77f0071937ee440fcbc98ad1fa7d8e"><div class="ttname"><a href="classneforce_1_1ip__address.html#aed77f0071937ee440fcbc98ad1fa7d8e">neforce::ip_address::address</a></div><div class="ttdeci">const address_type &amp; address() const noexcept</div><div class="ttdoc">获取内部地址存储的常量引用</div><div class="ttdef"><b>定义</b> <a href="#l00162">ip_address.hpp:162</a></div></div>
-<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00071">optional.hpp:71</a></div></div>
-<div class="ttc" id="agroup___async_html_ga62fae7780686a01cf8f94a914db3e161"><div class="ttname"><a href="group___async.html#ga62fae7780686a01cf8f94a914db3e161">neforce::get</a></div><div class="ttdeci">enable_if_t&lt; is_void_v&lt; T &gt;, future_result_t&lt; T &gt; &gt; get(future&lt; T &gt; &amp;f)</div><div class="ttdoc">通用future结果获取函数</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l01189">future.hpp:1189</a></div></div>
-<div class="ttc" id="agroup___core_types_html_gaa0af497ed9ed410d4c911b409653515a"><div class="ttname"><a href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">neforce::int32_t</a></div><div class="ttdeci">int int32_t</div><div class="ttdoc">32位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00078">typeinfo/types.hpp:78</a></div></div>
-<div class="ttc" id="agroup___pair_html_ga8ba7be57322c36c8bc13d6c50dbc0c4c"><div class="ttname"><a href="group___pair.html#ga8ba7be57322c36c8bc13d6c50dbc0c4c">neforce::make_pair</a></div><div class="ttdeci">constexpr pair&lt; unwrap_ref_decay_t&lt; T1 &gt;, unwrap_ref_decay_t&lt; T2 &gt; &gt; make_pair(T1 &amp;&amp;x, T2 &amp;&amp;y) noexcept(conjunction&lt; is_nothrow_constructible&lt; unwrap_ref_decay_t&lt; T1 &gt;, T1 &gt;, is_nothrow_constructible&lt; unwrap_ref_decay_t&lt; T2 &gt;, T2 &gt; &gt;::value)</div><div class="ttdoc">创建pair的辅助函数</div><div class="ttdef"><b>定义</b> <a href="pair_8hpp_source.html#l00471">pair.hpp:471</a></div></div>
-<div class="ttc" id="agroup___platform_dependent_types_html_ga31f116430081a5b50d607a7dc714b717"><div class="ttname"><a href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">neforce::size_t</a></div><div class="ttdeci">uint64_t size_t</div><div class="ttdoc">无符号大小类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00161">typeinfo/types.hpp:161</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html_aed77f0071937ee440fcbc98ad1fa7d8e"><div class="ttname"><a href="classneforce_1_1ip__address.html#aed77f0071937ee440fcbc98ad1fa7d8e">neforce::ip_address::address</a></div><div class="ttdeci">const address_type &amp; address() const noexcept</div><div class="ttdoc">获取内部地址存储的常量引用</div><div class="ttdef"><b>定义</b> <a href="#l00167">ip_address.hpp:167</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gaa0af497ed9ed410d4c911b409653515a"><div class="ttname"><a href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">neforce::int32_t</a></div><div class="ttdeci">int int32_t</div><div class="ttdoc">32位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00109">typeinfo/types.hpp:109</a></div></div>
+<div class="ttc" id="agroup___network_util_html_ga7c6c5394d441ae87504603ef55128d21"><div class="ttname"><a href="group___network_util.html#ga7c6c5394d441ae87504603ef55128d21">neforce::ip_family</a></div><div class="ttdeci">ip_address::family ip_family</div><div class="ttdoc">网络地址族类型枚举</div><div class="ttdef"><b>定义</b> <a href="#l00221">ip_address.hpp:221</a></div></div>
 <div class="ttc" id="aistringify_8hpp_html"><div class="ttname"><a href="istringify_8hpp.html">istringify.hpp</a></div><div class="ttdoc">可字符串化接口</div></div>
 <div class="ttc" id="aoptional_8hpp_html"><div class="ttname"><a href="optional_8hpp.html">optional.hpp</a></div><div class="ttdoc">可选值类型</div></div>
 <div class="ttc" id="aports_8hpp_html"><div class="ttname"><a href="ports_8hpp.html">ports.hpp</a></div><div class="ttdoc">网络端口定义和转换工具</div></div>
 <div class="ttc" id="astructneforce_1_1istringify_html"><div class="ttname"><a href="structneforce_1_1istringify.html">neforce::istringify</a></div><div class="ttdoc">可字符串化接口</div><div class="ttdef"><b>定义</b> <a href="istringify_8hpp_source.html#l00032">istringify.hpp:32</a></div></div>
-<div class="ttc" id="astructneforce_1_1none__t_html"><div class="ttname"><a href="structneforce_1_1none__t.html">neforce::none_t</a></div><div class="ttdoc">空状态类型</div><div class="ttdef"><b>定义</b> <a href="none_8hpp_source.html#l00032">none.hpp:32</a></div></div>
-<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00124">ports.hpp:124</a></div></div>
-<div class="ttc" id="astructneforce_1_1ports_html_a3815e4ed24921f9f5ada8aa1e068a1eaa859e8cb4b2a1fdc18e0639ec8127cf1c"><div class="ttname"><a href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaa859e8cb4b2a1fdc18e0639ec8127cf1c">neforce::ports::UNDEF</a></div><div class="ttdeci">@ UNDEF</div><div class="ttdoc">未定义/无效端口</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00130">ports.hpp:130</a></div></div>
+<div class="ttc" id="astructneforce_1_1none__t_html"><div class="ttname"><a href="structneforce_1_1none__t.html">neforce::none_t</a></div><div class="ttdoc">空状态类型</div><div class="ttdef"><b>定义</b> <a href="none_8hpp_source.html#l00033">none.hpp:33</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00125">ports.hpp:125</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html_a3815e4ed24921f9f5ada8aa1e068a1eaaa74af46522d15729549599cadc53c5c3"><div class="ttname"><a href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaaa74af46522d15729549599cadc53c5c3">neforce::ports::undef</a></div><div class="ttdeci">@ undef</div><div class="ttdoc">未定义/无效端口</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00131">ports.hpp:131</a></div></div>
 <div class="ttc" id="astructneforce_1_1variant_html"><div class="ttname"><a href="structneforce_1_1variant.html">neforce::variant</a></div><div class="ttdoc">变体类型主模板</div><div class="ttdef"><b>定义</b> <a href="variant_8hpp_source.html#l00068">variant.hpp:68</a></div></div>
 <div class="ttc" id="avariant_8hpp_html"><div class="ttname"><a href="variant_8hpp.html">variant.hpp</a></div><div class="ttdoc">变体类型实现</div></div>
 </div><!-- fragment --></div><!-- contents -->
@@ -269,7 +270,7 @@ $(function(){initNavTree('ip__address_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>util</b></li><li class="navelem"><a href="ip__address_8hpp.html">ip_address.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

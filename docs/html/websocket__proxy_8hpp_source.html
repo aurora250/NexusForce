@@ -1,0 +1,246 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: websocket_proxy.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('websocket__proxy_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">websocket_proxy.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="websocket__proxy_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_HTTP_PROXY_WEBSOCKET_PROXY_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_HTTP_PROXY_WEBSOCKET_PROXY_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="http__server_8hpp.html">NeForce/network/http/http_server.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="shared__ptr_8hpp.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="tcp__socket_8hpp.html">NeForce/network/tcp/tcp_socket.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_HTTP__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__backend.html">   29</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1http_1_1websocket__proxy__backend.html">websocket_proxy_backend</a> {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__backend.html#a56cb975c557b9caaf394d186dbdbcbce">   30</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__backend.html#a56cb975c557b9caaf394d186dbdbcbce">host</a>;         </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__backend.html#af142b386496c4ae6b7b53910df580149">   31</a></span>    <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__backend.html#af142b386496c4ae6b7b53910df580149">port</a>;          </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__backend.html#ac9fc4f594c43cce6b419fb5bb6abd404">   32</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__backend.html#ac9fc4f594c43cce6b419fb5bb6abd404">scheme</a>{<span class="stringliteral">&quot;ws&quot;</span>}; </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>};</div>
+</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="foldopen" id="foldopen00039" data-start="{" data-end="};">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html">   39</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1http_1_1websocket__proxy__config.html">websocket_proxy_config</a> {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#ac0156792621a53b1895f5ae70187f4aa">   40</a></span>    <a class="code hl_struct" href="structneforce_1_1http_1_1websocket__proxy__backend.html">websocket_proxy_backend</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#ac0156792621a53b1895f5ae70187f4aa">backend</a>; </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#a1dc689ea54c0cdf3c1c0c067d3a2bc35">   41</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#a1dc689ea54c0cdf3c1c0c067d3a2bc35">path_prefix</a>;              </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#a5f8ec0424b5e754f409dcdcd6cdec9db">   42</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#a5f8ec0424b5e754f409dcdcd6cdec9db">strip_path_prefix</a>{<span class="keyword">true</span>};    </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#ad6d3531cd97aef9f63a47c4bfef6bd7d">   43</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#ad6d3531cd97aef9f63a47c4bfef6bd7d">allowed_targets</a>;  </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#a2238a684e1364fd8a7bc2a1a9b130dfa">   45</a></span>    <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#a2238a684e1364fd8a7bc2a1a9b130dfa">connect_timeout</a>{5000};   </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#a72a776dd4143a267db54aaee6d415e1b">   46</a></span>    <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#a72a776dd4143a267db54aaee6d415e1b">handshake_timeout</a>{5000}; </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#aea8513502eeca6a003e0d284bf38b93f">   47</a></span>    <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#aea8513502eeca6a003e0d284bf38b93f">idle_timeout</a>{60000};     </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#a583bd904f35fffd9980809cd25e1ea53">   48</a></span>    <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#a583bd904f35fffd9980809cd25e1ea53">send_timeout</a>{30000};     </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#a2848048d1a34eb0013452d97910e36ea">   50</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#a2848048d1a34eb0013452d97910e36ea">verify_backend_ssl</a>{<span class="keyword">true</span>};       </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#a3241fd8f57157e16e8b9c815dc2ca032">   51</a></span>    <a class="code hl_class" href="classneforce_1_1path.html">path</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#a3241fd8f57157e16e8b9c815dc2ca032">ca_file</a>;                        </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#a517812fc868564fbb67a77200df684b9">   52</a></span>    <a class="code hl_class" href="classneforce_1_1path.html">path</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#a517812fc868564fbb67a77200df684b9">ca_path</a>;                        </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#a43fd34a0aa35027e1e3130bca9578060">   53</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#a43fd34a0aa35027e1e3130bca9578060">passthrough_host_header</a>{<span class="keyword">false</span>}; </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#ae087ca2eb16b3f6b3d75fc5aa807f9bf">   54</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#ae087ca2eb16b3f6b3d75fc5aa807f9bf">rewrite_origin</a>{<span class="keyword">false</span>};          </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#a8797927782c2f99aea21982a4a377de6">   55</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#a8797927782c2f99aea21982a4a377de6">origin_override</a>;              </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#a77ab6eae490ce7e22c0a43e91de06fd5">   56</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#a77ab6eae490ce7e22c0a43e91de06fd5">append_forwarded_headers</a>{<span class="keyword">true</span>}; </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#aab36133654e8e045735439b64b8d2189">   57</a></span>    <a class="code hl_class" href="classneforce_1_1byte__size.html">byte_size</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#aab36133654e8e045735439b64b8d2189">relay_buffer_size</a>{16_KB};  </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#ac173a29f281d5b35cef806e4d6826869">   58</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#ac173a29f281d5b35cef806e4d6826869">max_connections</a>{64};          </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__proxy__config.html#a1c19bb04fa44e0ebc2574e76cc964add">   59</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__proxy__config.html#a1c19bb04fa44e0ebc2574e76cc964add">worker_threads</a>{16};           </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>};</div>
+</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="foldopen" id="foldopen00082" data-start="{" data-end="};">
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__proxy.html">   82</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#ac7d1ab5ccd8651a7b6fa30a8ffcf78d8">websocket_proxy</a> {</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__proxy.html#ac7d1ab5ccd8651a7b6fa30a8ffcf78d8">   88</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#ac7d1ab5ccd8651a7b6fa30a8ffcf78d8">websocket_proxy</a>(<a class="code hl_struct" href="structneforce_1_1http_1_1websocket__proxy__config.html">websocket_proxy_config</a> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#ae8055ce13354e204cc6e7bf8586a6479">config</a>);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__proxy.html#a7df6898d255ac8f7a49857f22bf26439">   93</a></span>    <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#a7df6898d255ac8f7a49857f22bf26439">~websocket_proxy</a>();</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#ac7d1ab5ccd8651a7b6fa30a8ffcf78d8">websocket_proxy</a>(<a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#ac7d1ab5ccd8651a7b6fa30a8ffcf78d8">websocket_proxy</a>&amp;&amp;) noexcept;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#ac7d1ab5ccd8651a7b6fa30a8ffcf78d8">websocket_proxy</a>&amp; operator=(<a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#ac7d1ab5ccd8651a7b6fa30a8ffcf78d8">websocket_proxy</a>&amp;&amp;) noexcept;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#ac7d1ab5ccd8651a7b6fa30a8ffcf78d8">websocket_proxy</a>(const <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#ac7d1ab5ccd8651a7b6fa30a8ffcf78d8">websocket_proxy</a>&amp;) = delete;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#ac7d1ab5ccd8651a7b6fa30a8ffcf78d8">websocket_proxy</a>&amp; operator=(const <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#ac7d1ab5ccd8651a7b6fa30a8ffcf78d8">websocket_proxy</a>&amp;) = delete;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__proxy.html#ae8055ce13354e204cc6e7bf8586a6479">  104</a></span>    NEFORCE_NODISCARD const <a class="code hl_struct" href="structneforce_1_1http_1_1websocket__proxy__config.html">websocket_proxy_config</a>&amp; <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#ae8055ce13354e204cc6e7bf8586a6479">config</a>() const noexcept;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__proxy.html#aa014c9c1196823bb095b981a2e203557">  111</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#aa014c9c1196823bb095b981a2e203557">is_target_allowed</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> host_header) const;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__proxy.html#a322c545774ef92e5f37b3d5c4e6d7760">  119</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#a322c545774ef92e5f37b3d5c4e6d7760">handle_upgrade</a>(<a class="code hl_typedef" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a>&amp; request, <a class="code hl_class" href="classneforce_1_1tcp__socket.html">tcp_socket</a>* client_socket) const;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__proxy.html#aabc2de8509cff31a19b5835e7b4c0f6b">  125</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__proxy.html#aabc2de8509cff31a19b5835e7b4c0f6b">install</a>(<a class="code hl_class" href="classneforce_1_1http_1_1http__server.html">http_server</a>&amp; server) const;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>private:</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    struct impl;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt;impl&gt; impl_;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>};</div>
+</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> <span class="comment">// HTTPFilter</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> <span class="comment">// HTTP</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>NEFORCE_END_HTTP__</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_HTTP_PROXY_WEBSOCKET_PROXY_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1byte__size_html"><div class="ttname"><a href="classneforce_1_1byte__size.html">neforce::byte_size</a></div><div class="ttdoc">字节大小类</div><div class="ttdef"><b>定义</b> <a href="byte__size_8hpp_source.html#l00146">byte_size.hpp:146</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__server_html"><div class="ttname"><a href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></div><div class="ttdoc">HTTP/HTTPS服务器类</div><div class="ttdef"><b>定义</b> <a href="http__server_8hpp_source.html#l00083">http_server.hpp:83</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__proxy_html_a322c545774ef92e5f37b3d5c4e6d7760"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__proxy.html#a322c545774ef92e5f37b3d5c4e6d7760">neforce::http::websocket_proxy::handle_upgrade</a></div><div class="ttdeci">bool handle_upgrade(http_request &amp;request, tcp_socket *client_socket) const</div><div class="ttdoc">处理一次 WebSocket 升级请求</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__proxy_html_a7df6898d255ac8f7a49857f22bf26439"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__proxy.html#a7df6898d255ac8f7a49857f22bf26439">neforce::http::websocket_proxy::~websocket_proxy</a></div><div class="ttdeci">~websocket_proxy()</div><div class="ttdoc">停止中继并关闭所有连接</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__proxy_html_aa014c9c1196823bb095b981a2e203557"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__proxy.html#aa014c9c1196823bb095b981a2e203557">neforce::http::websocket_proxy::is_target_allowed</a></div><div class="ttdeci">bool is_target_allowed(string_view host_header) const</div><div class="ttdoc">判断入站 Host 是否命中目标白名单</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__proxy_html_aabc2de8509cff31a19b5835e7b4c0f6b"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__proxy.html#aabc2de8509cff31a19b5835e7b4c0f6b">neforce::http::websocket_proxy::install</a></div><div class="ttdeci">void install(http_server &amp;server) const</div><div class="ttdoc">把代理注册到 http_server 的 &quot;websocket&quot; 协议升级入口</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__proxy_html_ac7d1ab5ccd8651a7b6fa30a8ffcf78d8"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__proxy.html#ac7d1ab5ccd8651a7b6fa30a8ffcf78d8">neforce::http::websocket_proxy::websocket_proxy</a></div><div class="ttdeci">websocket_proxy(websocket_proxy_config config)</div><div class="ttdoc">构造 WebSocket 反向代理</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__proxy_html_ae8055ce13354e204cc6e7bf8586a6479"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__proxy.html#ae8055ce13354e204cc6e7bf8586a6479">neforce::http::websocket_proxy::config</a></div><div class="ttdeci">const websocket_proxy_config &amp; config() const noexcept</div><div class="ttdoc">获取当前配置</div></div>
+<div class="ttc" id="aclassneforce_1_1path_html"><div class="ttname"><a href="classneforce_1_1path.html">neforce::path</a></div><div class="ttdoc">文件路径类</div><div class="ttdef"><b>定义</b> <a href="path_8hpp_source.html#l00036">path.hpp:36</a></div></div>
+<div class="ttc" id="aclassneforce_1_1shared__ptr_html"><div class="ttname"><a href="classneforce_1_1shared__ptr.html">neforce::shared_ptr</a></div><div class="ttdoc">共享智能指针类模板</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00270">shared_ptr.hpp:270</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tcp__socket_html"><div class="ttname"><a href="classneforce_1_1tcp__socket.html">neforce::tcp_socket</a></div><div class="ttdoc">TCP Socket 类</div><div class="ttdef"><b>定义</b> <a href="tcp__socket_8hpp_source.html#l00061">tcp_socket.hpp:61</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gaf5206366b9367d7f118365ad62b26ff5"><div class="ttname"><a href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">neforce::http::http_request</a></div><div class="ttdeci">http_server_request http_request</div><div class="ttdoc">HTTP请求类型别名</div><div class="ttdef"><b>定义</b> <a href="http__server__message_8hpp_source.html#l00583">http_server_message.hpp:583</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="ahttp__server_8hpp_html"><div class="ttname"><a href="http__server_8hpp.html">http_server.hpp</a></div><div class="ttdoc">HTTP/HTTPS服务器实现</div></div>
+<div class="ttc" id="ashared__ptr_8hpp_html"><div class="ttname"><a href="shared__ptr_8hpp.html">shared_ptr.hpp</a></div><div class="ttdoc">共享智能指针实现</div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__backend_html"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__backend.html">neforce::http::websocket_proxy_backend</a></div><div class="ttdoc">WebSocket 反向代理后端端点</div><div class="ttdef"><b>定义</b> <a href="#l00029">websocket_proxy.hpp:29</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__backend_html_a56cb975c557b9caaf394d186dbdbcbce"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__backend.html#a56cb975c557b9caaf394d186dbdbcbce">neforce::http::websocket_proxy_backend::host</a></div><div class="ttdeci">string host</div><div class="ttdoc">后端主机名或 IP 字面量</div><div class="ttdef"><b>定义</b> <a href="#l00030">websocket_proxy.hpp:30</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__backend_html_ac9fc4f594c43cce6b419fb5bb6abd404"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__backend.html#ac9fc4f594c43cce6b419fb5bb6abd404">neforce::http::websocket_proxy_backend::scheme</a></div><div class="ttdeci">string scheme</div><div class="ttdoc">&quot;ws&quot; 使用明文 TCP，&quot;wss&quot; 使用 TLS</div><div class="ttdef"><b>定义</b> <a href="#l00032">websocket_proxy.hpp:32</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__backend_html_af142b386496c4ae6b7b53910df580149"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__backend.html#af142b386496c4ae6b7b53910df580149">neforce::http::websocket_proxy_backend::port</a></div><div class="ttdeci">ports port</div><div class="ttdoc">后端端口</div><div class="ttdef"><b>定义</b> <a href="#l00031">websocket_proxy.hpp:31</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html">neforce::http::websocket_proxy_config</a></div><div class="ttdoc">WebSocket 反向代理配置</div><div class="ttdef"><b>定义</b> <a href="#l00039">websocket_proxy.hpp:39</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_a1c19bb04fa44e0ebc2574e76cc964add"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#a1c19bb04fa44e0ebc2574e76cc964add">neforce::http::websocket_proxy_config::worker_threads</a></div><div class="ttdeci">size_t worker_threads</div><div class="ttdoc">中继工作线程上限</div><div class="ttdef"><b>定义</b> <a href="#l00059">websocket_proxy.hpp:59</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_a1dc689ea54c0cdf3c1c0c067d3a2bc35"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#a1dc689ea54c0cdf3c1c0c067d3a2bc35">neforce::http::websocket_proxy_config::path_prefix</a></div><div class="ttdeci">string path_prefix</div><div class="ttdoc">仅接管该路径前缀，为空表示接管全部路径</div><div class="ttdef"><b>定义</b> <a href="#l00041">websocket_proxy.hpp:41</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_a2238a684e1364fd8a7bc2a1a9b130dfa"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#a2238a684e1364fd8a7bc2a1a9b130dfa">neforce::http::websocket_proxy_config::connect_timeout</a></div><div class="ttdeci">milliseconds connect_timeout</div><div class="ttdoc">后端连接超时</div><div class="ttdef"><b>定义</b> <a href="#l00045">websocket_proxy.hpp:45</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_a2848048d1a34eb0013452d97910e36ea"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#a2848048d1a34eb0013452d97910e36ea">neforce::http::websocket_proxy_config::verify_backend_ssl</a></div><div class="ttdeci">bool verify_backend_ssl</div><div class="ttdoc">是否校验 wss 后端证书</div><div class="ttdef"><b>定义</b> <a href="#l00050">websocket_proxy.hpp:50</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_a3241fd8f57157e16e8b9c815dc2ca032"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#a3241fd8f57157e16e8b9c815dc2ca032">neforce::http::websocket_proxy_config::ca_file</a></div><div class="ttdeci">path ca_file</div><div class="ttdoc">wss 校验用 CA 文件，为空表示未配置</div><div class="ttdef"><b>定义</b> <a href="#l00051">websocket_proxy.hpp:51</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_a43fd34a0aa35027e1e3130bca9578060"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#a43fd34a0aa35027e1e3130bca9578060">neforce::http::websocket_proxy_config::passthrough_host_header</a></div><div class="ttdeci">bool passthrough_host_header</div><div class="ttdoc">是否透传入站 Host</div><div class="ttdef"><b>定义</b> <a href="#l00053">websocket_proxy.hpp:53</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_a517812fc868564fbb67a77200df684b9"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#a517812fc868564fbb67a77200df684b9">neforce::http::websocket_proxy_config::ca_path</a></div><div class="ttdeci">path ca_path</div><div class="ttdoc">wss 校验用 CA 目录，为空表示未配置</div><div class="ttdef"><b>定义</b> <a href="#l00052">websocket_proxy.hpp:52</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_a583bd904f35fffd9980809cd25e1ea53"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#a583bd904f35fffd9980809cd25e1ea53">neforce::http::websocket_proxy_config::send_timeout</a></div><div class="ttdeci">milliseconds send_timeout</div><div class="ttdoc">单次转发写入超时</div><div class="ttdef"><b>定义</b> <a href="#l00048">websocket_proxy.hpp:48</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_a5f8ec0424b5e754f409dcdcd6cdec9db"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#a5f8ec0424b5e754f409dcdcd6cdec9db">neforce::http::websocket_proxy_config::strip_path_prefix</a></div><div class="ttdeci">bool strip_path_prefix</div><div class="ttdoc">转发前是否删除 path_prefix</div><div class="ttdef"><b>定义</b> <a href="#l00042">websocket_proxy.hpp:42</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_a72a776dd4143a267db54aaee6d415e1b"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#a72a776dd4143a267db54aaee6d415e1b">neforce::http::websocket_proxy_config::handshake_timeout</a></div><div class="ttdeci">milliseconds handshake_timeout</div><div class="ttdoc">握手请求/响应读写超时</div><div class="ttdef"><b>定义</b> <a href="#l00046">websocket_proxy.hpp:46</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_a77ab6eae490ce7e22c0a43e91de06fd5"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#a77ab6eae490ce7e22c0a43e91de06fd5">neforce::http::websocket_proxy_config::append_forwarded_headers</a></div><div class="ttdeci">bool append_forwarded_headers</div><div class="ttdoc">是否追加 X-Forwarded-For/Proto/Host</div><div class="ttdef"><b>定义</b> <a href="#l00056">websocket_proxy.hpp:56</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_a8797927782c2f99aea21982a4a377de6"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#a8797927782c2f99aea21982a4a377de6">neforce::http::websocket_proxy_config::origin_override</a></div><div class="ttdeci">string origin_override</div><div class="ttdoc">非空时强制使用该 Origin</div><div class="ttdef"><b>定义</b> <a href="#l00055">websocket_proxy.hpp:55</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_aab36133654e8e045735439b64b8d2189"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#aab36133654e8e045735439b64b8d2189">neforce::http::websocket_proxy_config::relay_buffer_size</a></div><div class="ttdeci">byte_size relay_buffer_size</div><div class="ttdoc">双向透传缓冲区大小</div><div class="ttdef"><b>定义</b> <a href="#l00057">websocket_proxy.hpp:57</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_ac0156792621a53b1895f5ae70187f4aa"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#ac0156792621a53b1895f5ae70187f4aa">neforce::http::websocket_proxy_config::backend</a></div><div class="ttdeci">websocket_proxy_backend backend</div><div class="ttdoc">后端端点</div><div class="ttdef"><b>定义</b> <a href="#l00040">websocket_proxy.hpp:40</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_ac173a29f281d5b35cef806e4d6826869"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#ac173a29f281d5b35cef806e4d6826869">neforce::http::websocket_proxy_config::max_connections</a></div><div class="ttdeci">size_t max_connections</div><div class="ttdoc">最大并发中继连接数</div><div class="ttdef"><b>定义</b> <a href="#l00058">websocket_proxy.hpp:58</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_ad6d3531cd97aef9f63a47c4bfef6bd7d"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#ad6d3531cd97aef9f63a47c4bfef6bd7d">neforce::http::websocket_proxy_config::allowed_targets</a></div><div class="ttdeci">vector&lt; string &gt; allowed_targets</div><div class="ttdoc">允许的入站 Host 白名单，为空表示不限制</div><div class="ttdef"><b>定义</b> <a href="#l00043">websocket_proxy.hpp:43</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_ae087ca2eb16b3f6b3d75fc5aa807f9bf"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#ae087ca2eb16b3f6b3d75fc5aa807f9bf">neforce::http::websocket_proxy_config::rewrite_origin</a></div><div class="ttdeci">bool rewrite_origin</div><div class="ttdoc">是否把 Origin 改写为后端来源</div><div class="ttdef"><b>定义</b> <a href="#l00054">websocket_proxy.hpp:54</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__proxy__config_html_aea8513502eeca6a003e0d284bf38b93f"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__proxy__config.html#aea8513502eeca6a003e0d284bf38b93f">neforce::http::websocket_proxy_config::idle_timeout</a></div><div class="ttdeci">milliseconds idle_timeout</div><div class="ttdoc">双向空闲超时，0 表示不限制</div><div class="ttdef"><b>定义</b> <a href="#l00047">websocket_proxy.hpp:47</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00125">ports.hpp:125</a></div></div>
+<div class="ttc" id="atcp__socket_8hpp_html"><div class="ttname"><a href="tcp__socket_8hpp.html">tcp_socket.hpp</a></div><div class="ttdoc">TCP Socket 实现</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><b>proxy</b></li><li class="navelem"><a href="websocket__proxy_8hpp.html">websocket_proxy.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

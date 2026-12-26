@@ -1,0 +1,405 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1dmarc__evaluator" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>neforce::dmarc_evaluator</compoundname>
+    <includes refid="smtp__security_8hpp" local="no">smtp_security.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1dmarc__evaluator_1a028df9932da3d23c904a2e526c705506" prot="public" static="no">
+        <type>function&lt; <ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;(<ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref> domain)&gt;</type>
+        <definition>using neforce::dmarc_evaluator::record_provider = function&lt;optional&lt;string&gt;(string_view domain)&gt;</definition>
+        <argsstring></argsstring>
+        <name>record_provider</name>
+        <qualifiedname>neforce::dmarc_evaluator::record_provider</qualifiedname>
+        <briefdescription>
+<para>DMARC 记录查询回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>domain</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>&quot;_dmarc.&lt;domain&gt;&quot;，返回该名称的 TXT 记录，换行符分隔 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>记录查询，返回空 optional 表示不存在 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="491" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="491" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1dmarc__evaluator_1ac5a0c3eafac75d89a145c3441fa53cea" prot="private" static="no" mutable="no">
+        <type>dns::dns_resolver *</type>
+        <definition>dns::dns_resolver* neforce::dmarc_evaluator::resolver_</definition>
+        <argsstring></argsstring>
+        <name>resolver_</name>
+        <qualifiedname>neforce::dmarc_evaluator::resolver_</qualifiedname>
+        <briefdescription>
+<para>DNS 解析器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="494" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="494" bodyend="494"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1dmarc__evaluator_1ac7df0706d1bc1228dac083223b94264f" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1dmarc__evaluator_1a028df9932da3d23c904a2e526c705506" kindref="member">record_provider</ref></type>
+        <definition>record_provider neforce::dmarc_evaluator::provider_</definition>
+        <argsstring></argsstring>
+        <name>provider_</name>
+        <qualifiedname>neforce::dmarc_evaluator::provider_</qualifiedname>
+        <briefdescription>
+<para>DMARC 记录查询回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="495" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="495" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1dmarc__evaluator_1a9797feb43ec5050e3a8347aa0349d377" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1dmarc__options" kindref="compound">dmarc_options</ref></type>
+        <definition>dmarc_options neforce::dmarc_evaluator::options_</definition>
+        <argsstring></argsstring>
+        <name>options_</name>
+        <qualifiedname>neforce::dmarc_evaluator::options_</qualifiedname>
+        <briefdescription>
+<para>评估选项 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="496" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="496" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1dmarc__evaluator_1accb03276cc20e7a981eefa0fff3ed92c" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>optional&lt; string &gt; neforce::dmarc_evaluator::lookup</definition>
+        <argsstring>(string_view name) const</argsstring>
+        <name>lookup</name>
+        <qualifiedname>neforce::dmarc_evaluator::lookup</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="498" column="15"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1dmarc__evaluator_1a256f69f827c273cec9cfc1a496b55d9a" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dmarc_evaluator::dmarc_evaluator</definition>
+        <argsstring>(dns::dns_resolver &amp;resolver)</argsstring>
+        <name>dmarc_evaluator</name>
+        <qualifiedname>neforce::dmarc_evaluator::dmarc_evaluator</qualifiedname>
+        <param>
+          <type>dns::dns_resolver &amp;</type>
+          <declname>resolver</declname>
+        </param>
+        <briefdescription>
+<para>构造使用 DNS 解析器的评估器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resolver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNS 解析器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="505" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dmarc__evaluator_1a0760b6975f6d01858c65f50b491ed226" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dmarc_evaluator::dmarc_evaluator</definition>
+        <argsstring>(dns::dns_resolver &amp;resolver, record_provider provider)</argsstring>
+        <name>dmarc_evaluator</name>
+        <qualifiedname>neforce::dmarc_evaluator::dmarc_evaluator</qualifiedname>
+        <param>
+          <type>dns::dns_resolver &amp;</type>
+          <declname>resolver</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1dmarc__evaluator_1a028df9932da3d23c904a2e526c705506" kindref="member">record_provider</ref></type>
+          <declname>provider</declname>
+        </param>
+        <briefdescription>
+<para>构造使用自定义记录回调的评估器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resolver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNS 解析器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>provider</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DMARC 记录查询回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="512" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dmarc__evaluator_1a9411d4f6bbc764c8829b3203a5b87a5b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dmarc_evaluator::dmarc_evaluator</definition>
+        <argsstring>(dns::dns_resolver &amp;resolver, dmarc_options options)</argsstring>
+        <name>dmarc_evaluator</name>
+        <qualifiedname>neforce::dmarc_evaluator::dmarc_evaluator</qualifiedname>
+        <param>
+          <type>dns::dns_resolver &amp;</type>
+          <declname>resolver</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1dmarc__options" kindref="compound">dmarc_options</ref></type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>构造使用 DNS 解析器与自定义选项的评估器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resolver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNS 解析器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>评估选项 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="519" column="5"/>
+        <references refid="classneforce_1_1dmarc__evaluator_1a73e42db4c79dfd0d7fc515f2299928aa">options</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dmarc__evaluator_1add5369b93873abda5ca737eb86bb732f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dmarc_evaluator::dmarc_evaluator</definition>
+        <argsstring>(dns::dns_resolver &amp;resolver, record_provider provider, dmarc_options options)</argsstring>
+        <name>dmarc_evaluator</name>
+        <qualifiedname>neforce::dmarc_evaluator::dmarc_evaluator</qualifiedname>
+        <param>
+          <type>dns::dns_resolver &amp;</type>
+          <declname>resolver</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1dmarc__evaluator_1a028df9932da3d23c904a2e526c705506" kindref="member">record_provider</ref></type>
+          <declname>provider</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1dmarc__options" kindref="compound">dmarc_options</ref></type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>构造使用自定义记录回调与自定义选项的评估器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resolver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNS 解析器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>provider</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DMARC 记录查询回调 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>评估选项 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="527" column="5"/>
+        <references refid="classneforce_1_1dmarc__evaluator_1a73e42db4c79dfd0d7fc515f2299928aa">options</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dmarc__evaluator_1a00544d4e2a153e9d5e406e38c1043bbe" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1dmarc__result" kindref="compound">dmarc_result</ref></type>
+        <definition>dmarc_result neforce::dmarc_evaluator::evaluate</definition>
+        <argsstring>(string_view from, const spf_result &amp;spf, const dkim_result &amp;dkim) const</argsstring>
+        <name>evaluate</name>
+        <qualifiedname>neforce::dmarc_evaluator::evaluate</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1spf__result" kindref="compound">spf_result</ref> &amp;</type>
+          <declname>spf</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1dkim__result" kindref="compound">dkim_result</ref> &amp;</type>
+          <declname>dkim</declname>
+        </param>
+        <briefdescription>
+<para>评估 DMARC 策略与对齐 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>from</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>RFC 5322 From 头中的域名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>spf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SPF 检查结果 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>dkim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DKIM 验证结果 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>DMARC 评估结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="536" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dmarc__evaluator_1a73e42db4c79dfd0d7fc515f2299928aa" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1dmarc__options" kindref="compound">dmarc_options</ref> &amp;</type>
+        <definition>const dmarc_options &amp; neforce::dmarc_evaluator::options</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>options</name>
+        <qualifiedname>neforce::dmarc_evaluator::options</qualifiedname>
+        <briefdescription>
+<para>获取当前评估选项 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>选项常量引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="542" column="26"/>
+        <referencedby refid="classneforce_1_1dmarc__evaluator_1a9411d4f6bbc764c8829b3203a5b87a5b">dmarc_evaluator</referencedby>
+        <referencedby refid="classneforce_1_1dmarc__evaluator_1add5369b93873abda5ca737eb86bb732f">dmarc_evaluator</referencedby>
+        <referencedby refid="classneforce_1_1dmarc__evaluator_1aef67ff9d30b2fd12ae63291fc2adc617">set_options</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dmarc__evaluator_1aef67ff9d30b2fd12ae63291fc2adc617" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::dmarc_evaluator::set_options</definition>
+        <argsstring>(dmarc_options options) noexcept</argsstring>
+        <name>set_options</name>
+        <qualifiedname>neforce::dmarc_evaluator::set_options</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1dmarc__options" kindref="compound">dmarc_options</ref></type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>替换评估选项 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新选项 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="548" column="10"/>
+        <references refid="classneforce_1_1dmarc__evaluator_1a73e42db4c79dfd0d7fc515f2299928aa">options</references>
+        <references refid="classneforce_1_1dmarc__evaluator_1aef67ff9d30b2fd12ae63291fc2adc617">set_options</references>
+        <referencedby refid="classneforce_1_1dmarc__evaluator_1aef67ff9d30b2fd12ae63291fc2adc617">set_options</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>DMARC 评估器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>查询 &quot;_dmarc.&lt;from&gt;&quot; 的 v=DMARC1 记录， 先查询精确域，再回退到公共后缀列表计算出的组织域， 解析 p=、sp=、adkim=、aspf=、pct=、fo=、rf=、ri=、rua=、ruf=，并依据 SPF/DKIM 结果判断对齐。</para>
+<para><simplesect kind="note"><para>组织域默认使用内置常见多级后缀表，可通过 <ref refid="structneforce_1_1dmarc__options_1a277427ee803c7f62a06e6fc79d82133d" kindref="member">dmarc_options::public_suffix</ref> 注入完整 PSL </para>
+</simplesect>
+<simplesect kind="note"><para>pct= 抽样由 <ref refid="structneforce_1_1dmarc__options_1a2dea77ef26a5cd710dc2c8bcc72f3836" kindref="member">dmarc_options::pct_sampler</ref> 提供，未注入时使用基于域名的确定性抽样 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="484" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="484" bodyend="549"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1dmarc__evaluator_1a256f69f827c273cec9cfc1a496b55d9a" prot="public" virt="non-virtual"><scope>neforce::dmarc_evaluator</scope><name>dmarc_evaluator</name></member>
+      <member refid="classneforce_1_1dmarc__evaluator_1a0760b6975f6d01858c65f50b491ed226" prot="public" virt="non-virtual"><scope>neforce::dmarc_evaluator</scope><name>dmarc_evaluator</name></member>
+      <member refid="classneforce_1_1dmarc__evaluator_1a9411d4f6bbc764c8829b3203a5b87a5b" prot="public" virt="non-virtual"><scope>neforce::dmarc_evaluator</scope><name>dmarc_evaluator</name></member>
+      <member refid="classneforce_1_1dmarc__evaluator_1add5369b93873abda5ca737eb86bb732f" prot="public" virt="non-virtual"><scope>neforce::dmarc_evaluator</scope><name>dmarc_evaluator</name></member>
+      <member refid="classneforce_1_1dmarc__evaluator_1a00544d4e2a153e9d5e406e38c1043bbe" prot="public" virt="non-virtual"><scope>neforce::dmarc_evaluator</scope><name>evaluate</name></member>
+      <member refid="classneforce_1_1dmarc__evaluator_1accb03276cc20e7a981eefa0fff3ed92c" prot="private" virt="non-virtual"><scope>neforce::dmarc_evaluator</scope><name>lookup</name></member>
+      <member refid="classneforce_1_1dmarc__evaluator_1a73e42db4c79dfd0d7fc515f2299928aa" prot="public" virt="non-virtual"><scope>neforce::dmarc_evaluator</scope><name>options</name></member>
+      <member refid="classneforce_1_1dmarc__evaluator_1a9797feb43ec5050e3a8347aa0349d377" prot="private" virt="non-virtual"><scope>neforce::dmarc_evaluator</scope><name>options_</name></member>
+      <member refid="classneforce_1_1dmarc__evaluator_1ac7df0706d1bc1228dac083223b94264f" prot="private" virt="non-virtual"><scope>neforce::dmarc_evaluator</scope><name>provider_</name></member>
+      <member refid="classneforce_1_1dmarc__evaluator_1a028df9932da3d23c904a2e526c705506" prot="public" virt="non-virtual"><scope>neforce::dmarc_evaluator</scope><name>record_provider</name></member>
+      <member refid="classneforce_1_1dmarc__evaluator_1ac5a0c3eafac75d89a145c3441fa53cea" prot="private" virt="non-virtual"><scope>neforce::dmarc_evaluator</scope><name>resolver_</name></member>
+      <member refid="classneforce_1_1dmarc__evaluator_1aef67ff9d30b2fd12ae63291fc2adc617" prot="public" virt="non-virtual"><scope>neforce::dmarc_evaluator</scope><name>set_options</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1big__add" kind="struct" language="C++" prot="public">
     <compoundname>neforce::big_add</compoundname>
     <includes refid="static__numeric_8hpp" local="no">static_numeric.hpp</includes>
@@ -32,7 +32,6 @@
         <argsstring></argsstring>
         <name>result_low</name>
         <qualifiedname>neforce::big_add::result_low</qualifiedname>
-        <initializer>= Low1 + Low2</initializer>
         <briefdescription>
 <para>加法结果的低位 </para>
         </briefdescription>
@@ -40,7 +39,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="116" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="116" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="118" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="118" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1big__add_1a5de675d86f191dcbd62ba24409a98561" prot="public" static="yes" constexpr="yes" mutable="no">
         <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
@@ -48,8 +47,6 @@
         <argsstring></argsstring>
         <name>result_high</name>
         <qualifiedname>neforce::big_add::result_high</qualifiedname>
-        <initializer>                               =
-(High1 + High2 + static_cast&lt;<ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref>&gt;(Low1 + Low2 &lt; Low1))</initializer>
         <briefdescription>
 <para>加法结果的高位，包含进位 </para>
         </briefdescription>
@@ -57,7 +54,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="117" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="117" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="119" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="119" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -99,7 +96,7 @@
 </parameterlist>
 计算两个大整数的和，考虑低位相加产生的进位。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="115" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="115" bodyend="119"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="117" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="117" bodyend="121"/>
     <listofallmembers>
       <member refid="structneforce_1_1big__add_1a5de675d86f191dcbd62ba24409a98561" prot="public" virt="non-virtual"><scope>neforce::big_add</scope><name>result_high</name></member>
       <member refid="structneforce_1_1big__add_1a3b148e24cf7c4f0944c7124cc1b4cc91" prot="public" virt="non-virtual"><scope>neforce::big_add</scope><name>result_low</name></member>

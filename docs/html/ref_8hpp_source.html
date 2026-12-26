@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: ref.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('ref_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('ref_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -221,7 +242,7 @@ $(function(){initNavTree('ref_8hpp_source.html','',''); });
 <div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span></div>
 <div class="foldopen" id="foldopen00202" data-start="{" data-end="}">
 <div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1string__ref.html#a8c5eca480d0c62afa8aa0cc0701f736a">  202</a></span>    <a class="code hl_function" href="classneforce_1_1tui_1_1string__ref.html#a8c5eca480d0c62afa8aa0cc0701f736a">string_ref</a>(<span class="keyword">const</span> <span class="keywordtype">wchar_t</span>* ws) :</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1ref.html#a1272276ab26e3f8ecb02b4d1a954827d">ref</a>(<a class="code hl_function" href="group___u_t_f_converts.html#gab37042647bf269d5f84844a00bc70fc4">to_string</a>(ws)) {}</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1ref.html#a1272276ab26e3f8ecb02b4d1a954827d">ref</a>(<a class="code hl_function" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">to_string</a>(ws)) {}</div>
 </div>
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>};</div>
 </div>
@@ -268,11 +289,11 @@ $(function(){initNavTree('ref_8hpp_source.html','',''); });
 <div class="ttc" id="aclassneforce_1_1tui_1_1string__ref_html_a8c5eca480d0c62afa8aa0cc0701f736a"><div class="ttname"><a href="classneforce_1_1tui_1_1string__ref.html#a8c5eca480d0c62afa8aa0cc0701f736a">neforce::tui::string_ref::string_ref</a></div><div class="ttdeci">string_ref(const wchar_t *ws)</div><div class="ttdoc">从宽字符串构造</div><div class="ttdef"><b>定义</b> <a href="#l00202">ref.hpp:202</a></div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1string__ref_html_a9012fc729b8d62c25c91470f532ea2e9"><div class="ttname"><a href="classneforce_1_1tui_1_1string__ref.html#a9012fc729b8d62c25c91470f532ea2e9">neforce::tui::string_ref::string_ref</a></div><div class="ttdeci">string_ref(const char *s)</div><div class="ttdoc">从 C 字符串构造</div><div class="ttdef"><b>定义</b> <a href="#l00188">ref.hpp:188</a></div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1string__ref_html_afa0159be6be893d951dde192461f392f"><div class="ttname"><a href="classneforce_1_1tui_1_1string__ref.html#afa0159be6be893d951dde192461f392f">neforce::tui::string_ref::string_ref</a></div><div class="ttdeci">string_ref(string_view sv)</div><div class="ttdoc">从 string_view 构造</div><div class="ttdef"><b>定义</b> <a href="#l00195">ref.hpp:195</a></div></div>
-<div class="ttc" id="agroup___async_html_ga62fae7780686a01cf8f94a914db3e161"><div class="ttname"><a href="group___async.html#ga62fae7780686a01cf8f94a914db3e161">neforce::get</a></div><div class="ttdeci">enable_if_t&lt; is_void_v&lt; T &gt;, future_result_t&lt; T &gt; &gt; get(future&lt; T &gt; &amp;f)</div><div class="ttdoc">通用future结果获取函数</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l01189">future.hpp:1189</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
+<div class="ttc" id="agroup___async_html_ga62fae7780686a01cf8f94a914db3e161"><div class="ttname"><a href="group___async.html#ga62fae7780686a01cf8f94a914db3e161">neforce::get</a></div><div class="ttdeci">enable_if_t&lt; is_void_v&lt; T &gt;, future_result_t&lt; T &gt; &gt; get(future&lt; T &gt; &amp;f)</div><div class="ttdoc">通用future结果获取函数</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l01370">future.hpp:1370</a></div></div>
+<div class="ttc" id="agroup___crash_dump_html_gaaf06f3cc9af1aa90754b497d9bc2bfd2"><div class="ttname"><a href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">neforce::to_string</a></div><div class="ttdeci">string to_string(crash_dump::format format)</div><div class="ttdoc">转储格式的文本表示</div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
 <div class="ttc" id="agroup___string_html_ga2c7973e279b318f9dca5bbf87ca7705f"><div class="ttname"><a href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">neforce::string</a></div><div class="ttdeci">basic_string&lt; char &gt; string</div><div class="ttdoc">字符字符串</div><div class="ttdef"><b>定义</b> <a href="string_8hpp_source.html#l00022">string.hpp:22</a></div></div>
-<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00022">string_view.hpp:22</a></div></div>
-<div class="ttc" id="agroup___u_t_f_converts_html_gab37042647bf269d5f84844a00bc70fc4"><div class="ttname"><a href="group___u_t_f_converts.html#gab37042647bf269d5f84844a00bc70fc4">neforce::to_string</a></div><div class="ttdeci">constexpr string to_string(const CharT &amp;c)</div><div class="ttdoc">将字符转换为普通字符串</div><div class="ttdef"><b>定义</b> <a href="icharacter_8hpp_source.html#l00115">icharacter.hpp:115</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
 <div class="ttc" id="astructneforce_1_1variant_html"><div class="ttname"><a href="structneforce_1_1variant.html">neforce::variant</a></div><div class="ttdoc">变体类型主模板</div><div class="ttdef"><b>定义</b> <a href="variant_8hpp_source.html#l00068">variant.hpp:68</a></div></div>
 <div class="ttc" id="autf_8hpp_html"><div class="ttname"><a href="utf_8hpp.html">utf.hpp</a></div><div class="ttdoc">UTF字符包装类</div></div>
 <div class="ttc" id="avariant_8hpp_html"><div class="ttname"><a href="variant_8hpp.html">variant.hpp</a></div><div class="ttdoc">变体类型实现</div></div>
@@ -283,7 +304,7 @@ $(function(){initNavTree('ref_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>dom</b></li><li class="navelem"><a href="ref_8hpp.html">ref.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

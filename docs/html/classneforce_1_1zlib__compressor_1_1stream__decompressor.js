@@ -1,7 +1,7 @@
 var classneforce_1_1zlib__compressor_1_1stream__decompressor =
 [
     [ "stream_decompressor", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a72c6ed265e81a510f4cdd1656cb6350c", null ],
-    [ "~stream_decompressor", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a9c1d8abc380305c389e7c44e4f35e649", null ],
+    [ "~stream_decompressor", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a671339e1a8fa438891065f8237570a6a", null ],
     [ "stream_decompressor", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a304ca2e28f1371f5069db7d40f65056c", null ],
     [ "bytes_input", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a04fd891b17646ed490abd9c308967b1d", null ],
     [ "bytes_output", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a777a2c91f93c4cae3be527ae810a4beb", null ],

@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['时间处理_20time_0',['⏰ 时间处理 (Time)',['../index.html#autotoc_md27',1,'']]],
-  ['时间复杂度_1',['时间复杂度',['../group___flat_hash_table.html#flat_hash_complexity',1,'时间复杂度'],['../group___hash_table.html#time_complexity',1,'时间复杂度']]]
+  ['方根函数实现_0',['方根函数实现',['../group___math_functions.html#root_functions',1,'']]]
 ];

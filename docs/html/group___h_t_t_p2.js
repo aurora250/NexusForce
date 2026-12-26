@@ -1,0 +1,335 @@
+var group___h_t_t_p2 =
+[
+    [ "gRPC", "group__g_r_p_c.html", "group__g_r_p_c" ],
+    [ "neforce::http::http2_client_response", "structneforce_1_1http_1_1http2__client__response.html", [
+      [ "content_type", "structneforce_1_1http_1_1http2__client__response.html#a7bc2910add9053e7808222d3aa0bfdf6", null ],
+      [ "has_header", "structneforce_1_1http_1_1http2__client__response.html#a6a83b266489b973370fc448b19da2296", null ],
+      [ "has_trailer", "structneforce_1_1http_1_1http2__client__response.html#a2e16179beb859d8835b17b636eb2a8d9", null ],
+      [ "header", "structneforce_1_1http_1_1http2__client__response.html#a38267a970feea260b68abda31ce203e7", null ],
+      [ "headers_all", "structneforce_1_1http_1_1http2__client__response.html#ad2b0263d10d39f9deb2cdc47ca00cb62", null ],
+      [ "is_client_error", "structneforce_1_1http_1_1http2__client__response.html#a3ed2342766f3e9a21eb5301a3d3ac5a9", null ],
+      [ "is_redirect", "structneforce_1_1http_1_1http2__client__response.html#aec0593e112fb4efc33439726460a0b25", null ],
+      [ "is_server_error", "structneforce_1_1http_1_1http2__client__response.html#a5c27a0d58065d4dde06dbac2358a60e5", null ],
+      [ "is_success", "structneforce_1_1http_1_1http2__client__response.html#a8731e9d19e215794b4a087f82a5d27a5", null ],
+      [ "trailer", "structneforce_1_1http_1_1http2__client__response.html#ac145fc3d409a70f800d403d541c63c4d", null ],
+      [ "trailers_all", "structneforce_1_1http_1_1http2__client__response.html#a8f821afac1b8381c3accf3e619413d41", null ],
+      [ "body", "structneforce_1_1http_1_1http2__client__response.html#a02563f5bf4f976b9e1d0e50b72308925", null ],
+      [ "error_message", "structneforce_1_1http_1_1http2__client__response.html#a84f0040b717a708b495b64e81995a196", null ],
+      [ "failure", "structneforce_1_1http_1_1http2__client__response.html#a2e855d13089cc4b3597b36096017b344", null ],
+      [ "headers", "structneforce_1_1http_1_1http2__client__response.html#ae2773942d99d4c13ab9abb760560895e", null ],
+      [ "ok", "structneforce_1_1http_1_1http2__client__response.html#a208efab24c9a6eedd4a4bf1e8bb531bc", null ],
+      [ "retryable", "structneforce_1_1http_1_1http2__client__response.html#a6f5aaf50eab024f25126b00d8f4c31b9", null ],
+      [ "status", "structneforce_1_1http_1_1http2__client__response.html#a5dd2202fe628823fcd1968ad40c6f373", null ],
+      [ "status_message", "structneforce_1_1http_1_1http2__client__response.html#a8e1503dae6e40518e0d02f2245c255cc", null ],
+      [ "stream_completion", "structneforce_1_1http_1_1http2__client__response.html#a6cde3e6b66e4fdda0cc8e9e9a10c2646", null ],
+      [ "stream_error", "structneforce_1_1http_1_1http2__client__response.html#a53d20f1a584c691f961569f0f55c0a3a", null ],
+      [ "stream_id", "structneforce_1_1http_1_1http2__client__response.html#a5b11f8f437bec881d8117aebac83c75f", null ],
+      [ "trailers", "structneforce_1_1http_1_1http2__client__response.html#a7469b0c90e94b3ca087018aa59d646b4", null ]
+    ] ],
+    [ "neforce::http::http2_client", "classneforce_1_1http_1_1http2__client.html", [
+      [ "config", "structneforce_1_1http_1_1http2__client_1_1config.html", [
+        [ "connect_timeout", "structneforce_1_1http_1_1http2__client_1_1config.html#ad4039426063869e28ce362d4817e59c2", null ],
+        [ "enable_push", "structneforce_1_1http_1_1http2__client_1_1config.html#ac4e48a4946df950e7b635483484246f1", null ],
+        [ "h2c_upgrade", "structneforce_1_1http_1_1http2__client_1_1config.html#a0ea33d196c60c5abdc319f825d5e6c5f", null ],
+        [ "header_table_size", "structneforce_1_1http_1_1http2__client_1_1config.html#a8811c4af2a739c235f6418c724a2eb66", null ],
+        [ "initial_window_size", "structneforce_1_1http_1_1http2__client_1_1config.html#a1b37440ca4b62ca6c33da78151d191e4", null ],
+        [ "max_batch_response_bytes", "structneforce_1_1http_1_1http2__client_1_1config.html#a9215f2cd837a3965dc0eb6dbfe560d45", null ],
+        [ "max_concurrent_streams", "structneforce_1_1http_1_1http2__client_1_1config.html#ae65eb4b2ef92e17543d39a6e3987a12a", null ],
+        [ "max_frame_size", "structneforce_1_1http_1_1http2__client_1_1config.html#adcfb936e543fb7618337202c646ce9d7", null ],
+        [ "max_header_list_size", "structneforce_1_1http_1_1http2__client_1_1config.html#a0411f98741b1835d7e2979318d0055a6", null ],
+        [ "max_response_size", "structneforce_1_1http_1_1http2__client_1_1config.html#a24fb6b454c82ad5157df4cedc49bbead", null ],
+        [ "receive_timeout", "structneforce_1_1http_1_1http2__client_1_1config.html#ae74fbcbe3c6afa7396b15ca7adb8f91f", null ],
+        [ "send_timeout", "structneforce_1_1http_1_1http2__client_1_1config.html#a87d5101bece417955fdac78dc4f17c3e", null ],
+        [ "user_agent", "structneforce_1_1http_1_1http2__client_1_1config.html#ac02a43ae29b6c4e3e76571a056a3fa71", null ],
+        [ "verify_ssl", "structneforce_1_1http_1_1http2__client_1_1config.html#ab152f8954c632515233b2168e158b184", null ]
+      ] ],
+      [ "http2_client", "classneforce_1_1http_1_1http2__client.html#af608d523662ee182fd80ef74241e02cd", null ],
+      [ "http2_client", "classneforce_1_1http_1_1http2__client.html#aae5e8c71d37c08e09cb973cd63ca29c0", null ],
+      [ "http2_client", "classneforce_1_1http_1_1http2__client.html#ad30b0284c12047365925ceba3960c273", null ],
+      [ "http2_client", "classneforce_1_1http_1_1http2__client.html#a0e7a221e5aaec3b7e9eafa261197e2b4", null ],
+      [ "active_stream_count", "classneforce_1_1http_1_1http2__client.html#ae5fdd95a564a341dc6efc97cf53d1448", null ],
+      [ "close", "classneforce_1_1http_1_1http2__client.html#af34bc92d6b9138924a70e8f0fa6540b0", null ],
+      [ "connect", "classneforce_1_1http_1_1http2__client.html#a4b5344e99240f14d4eb38c1b98818a4d", null ],
+      [ "get", "classneforce_1_1http_1_1http2__client.html#a13491f6aeca376c16c23054e521b32c6", null ],
+      [ "get_config", "classneforce_1_1http_1_1http2__client.html#add239796d32b51adb86d1fcf865758a0", null ],
+      [ "goaway_last_stream_id", "classneforce_1_1http_1_1http2__client.html#abc3fe46767751fa7a12f642843cba7ff", null ],
+      [ "goaway_received", "classneforce_1_1http_1_1http2__client.html#afa48b051b718aaba85c2db0678415548", null ],
+      [ "is_connected", "classneforce_1_1http_1_1http2__client.html#a44706c2e3ea4d1ccf44053ccab77fcd0", null ],
+      [ "last_failure_error", "classneforce_1_1http_1_1http2__client.html#a406568b136469dfe6beae85516fb0398", null ],
+      [ "last_failure_kind", "classneforce_1_1http_1_1http2__client.html#af094a118e4e85b12caa9dfe13054e27c", null ],
+      [ "last_failure_stream_id", "classneforce_1_1http_1_1http2__client.html#aee924d12210e6f612b14b75e6e06b73e", null ],
+      [ "last_stream_id", "classneforce_1_1http_1_1http2__client.html#ae87e32aaf01175ad1054c826c2d85261", null ],
+      [ "negotiated_alpn", "classneforce_1_1http_1_1http2__client.html#adada0b7b990983f351a2340532b5f6a4", null ],
+      [ "post", "classneforce_1_1http_1_1http2__client.html#a69b4b000da85404a558055d794261852", null ],
+      [ "remote_settings", "classneforce_1_1http_1_1http2__client.html#a6e244851b27872bf6f9de6983acf6f62", null ],
+      [ "request", "classneforce_1_1http_1_1http2__client.html#a940482546dc4ddcc87ba75669db794c5", null ],
+      [ "request_many", "classneforce_1_1http_1_1http2__client.html#a7a2cb9adfd843bdaf18f3e86f8e6b536", null ],
+      [ "set_config", "classneforce_1_1http_1_1http2__client.html#a80f5152081a319a3ce28265a97b5a95a", null ],
+      [ "set_ssl_context", "classneforce_1_1http_1_1http2__client.html#a195dfeaf5ae36ce07d691f93f1027ac3", null ]
+    ] ],
+    [ "neforce::http::http2_client_stream", "classneforce_1_1http_1_1http2__client__stream.html", [
+      [ "http2_client_stream", "classneforce_1_1http_1_1http2__client__stream.html#a57c19675741146a20fe588c9ecd9ac65", null ],
+      [ "~http2_client_stream", "classneforce_1_1http_1_1http2__client__stream.html#a4df893d5b260bfe80771752f4ce45a90", null ],
+      [ "end_stream", "classneforce_1_1http_1_1http2__client__stream.html#ad79ef16a6a11327dbd94f07d97b0a37f", null ],
+      [ "read_response", "classneforce_1_1http_1_1http2__client__stream.html#a75f8a9efe1f4155ef884f0303a1af506", null ],
+      [ "request_finished", "classneforce_1_1http_1_1http2__client__stream.html#ad198ed3a0823e95ddb980cd6c5fd8f35", null ],
+      [ "reset", "classneforce_1_1http_1_1http2__client__stream.html#a88ce8f520a9d6469974450576c48a089", null ],
+      [ "response", "classneforce_1_1http_1_1http2__client__stream.html#afca45d0209d10bd5241738b28455dbcc", null ],
+      [ "response_finished", "classneforce_1_1http_1_1http2__client__stream.html#a5ef7585c6d5dc4af436b6987a7a68c1a", null ],
+      [ "send_data", "classneforce_1_1http_1_1http2__client__stream.html#a575df48ee2b9d08f7eff13d373c329b2", null ],
+      [ "start", "classneforce_1_1http_1_1http2__client__stream.html#a18f405278e99daddf6fa8522cb32e515", null ],
+      [ "started", "classneforce_1_1http_1_1http2__client__stream.html#a29fa8191dff71c9114da7e15bfd7ebf6", null ],
+      [ "stream_id", "classneforce_1_1http_1_1http2__client__stream.html#a73a1f93418e647449f74e080fd8ddedd", null ]
+    ] ],
+    [ "neforce::http::http2_connection", "classneforce_1_1http_1_1http2__connection.html", [
+      [ "close_handler", "classneforce_1_1http_1_1http2__connection.html#add93375c71c23735ab9a7498d5260933", null ],
+      [ "data_handler", "classneforce_1_1http_1_1http2__connection.html#aa5012d4dbe3a41d09be70d5afbf44c67", null ],
+      [ "output_sink", "classneforce_1_1http_1_1http2__connection.html#a355142c2796badbc57730c0cbb0f0fc8", null ],
+      [ "stream_handler", "classneforce_1_1http_1_1http2__connection.html#a657c758703281fb984232dff1a48cc5d", null ],
+      [ "trailer_handler", "classneforce_1_1http_1_1http2__connection.html#a06f8c57a83eac53966475ce74e6d12b5", null ],
+      [ "apply_initial_client_settings", "classneforce_1_1http_1_1http2__connection.html#a62d72ea80e57beee1ae259dc5f2e78ae", null ],
+      [ "handle_upgrade_request", "classneforce_1_1http_1_1http2__connection.html#ab1c49205e3834d561d6732fb4a7af54c", null ],
+      [ "is_closed", "classneforce_1_1http_1_1http2__connection.html#a0de38ce2c60928290bbf2b4dbb944bdf", null ],
+      [ "last_promised_stream_id", "classneforce_1_1http_1_1http2__connection.html#a255486a37748f51c79ef685569a72b14", null ],
+      [ "last_stream_id", "classneforce_1_1http_1_1http2__connection.html#afd19c61b0017007fdf09e2840d902d43", null ],
+      [ "local_settings", "classneforce_1_1http_1_1http2__connection.html#a3a49cb9e5a28f62c850ab608a53d3631", null ],
+      [ "priority_tree", "classneforce_1_1http_1_1http2__connection.html#a5b1150973bd2d8c43a314c804b096499", null ],
+      [ "process_input", "classneforce_1_1http_1_1http2__connection.html#a5e93f30ebf6981c36af378d734656bc6", null ],
+      [ "push_promise", "classneforce_1_1http_1_1http2__connection.html#a8258ceda9572f662890d741398b6e618", null ],
+      [ "push_resource", "classneforce_1_1http_1_1http2__connection.html#a71e1d7c6db0c9c2df1864a6baafe1408", null ],
+      [ "remote_settings", "classneforce_1_1http_1_1http2__connection.html#a14a9f874edd4cfa7a8b12127ac172d3a", null ],
+      [ "send_data", "classneforce_1_1http_1_1http2__connection.html#afd44452c4b6a66606aed684cb8be0d4c", null ],
+      [ "send_goaway", "classneforce_1_1http_1_1http2__connection.html#afb6665d40dd9fbdede91b40c9bf0606e", null ],
+      [ "send_headers", "classneforce_1_1http_1_1http2__connection.html#a00e37e34f6c8d8c18c952125c885fa5b", null ],
+      [ "send_http_response", "classneforce_1_1http_1_1http2__connection.html#a2d4a4566fe5e81c1c56bb77304fe36c3", null ],
+      [ "send_push_promise", "classneforce_1_1http_1_1http2__connection.html#acd015e0aba6f73b7fe4e40e0571671d3", null ],
+      [ "send_response", "classneforce_1_1http_1_1http2__connection.html#ab01933aaf9d8daf8ba4eb7c37bbe625e", null ],
+      [ "send_rst_stream", "classneforce_1_1http_1_1http2__connection.html#a7ff78916849ac62eafa94cb245eae3e9", null ],
+      [ "send_trailers", "classneforce_1_1http_1_1http2__connection.html#af5db6309e15cf3a5d15d818309baddf3", null ],
+      [ "set_close_handler", "classneforce_1_1http_1_1http2__connection.html#ad81b3bf66732c2c3ca24b120dab02163", null ],
+      [ "set_data_handler", "classneforce_1_1http_1_1http2__connection.html#ab9a1e83ed00c764893d02d08f8782c67", null ],
+      [ "set_max_concurrent_streams", "classneforce_1_1http_1_1http2__connection.html#a317482caf7ebed6a0dcdf019fffc65a6", null ],
+      [ "set_max_total_buffered_body_size", "classneforce_1_1http_1_1http2__connection.html#aae3bdbcc2cc3784c872e31ebdefd35bd", null ],
+      [ "set_output_sink", "classneforce_1_1http_1_1http2__connection.html#a5cf7d6e7faacd52ef74f17bae18a7d58", null ],
+      [ "set_router", "classneforce_1_1http_1_1http2__connection.html#a5fadb57d550cabe9c572cb685cb8401d", null ],
+      [ "set_stream_backpressure_limit", "classneforce_1_1http_1_1http2__connection.html#addea8d2f7ca44639aa1081417959ded5", null ],
+      [ "set_stream_handler", "classneforce_1_1http_1_1http2__connection.html#a885ce0248d25d4d3ce2dfb696f9a2ac0", null ],
+      [ "set_trailer_handler", "classneforce_1_1http_1_1http2__connection.html#a2bbb09ae0070d098320db7f57f307817", null ],
+      [ "start", "classneforce_1_1http_1_1http2__connection.html#a84244c644f9ab2a6e0babda9a3d84020", null ],
+      [ "start_graceful_shutdown", "classneforce_1_1http_1_1http2__connection.html#afafd230badc087223a5593e98d8f11cf", null ],
+      [ "stop", "classneforce_1_1http_1_1http2__connection.html#a65895902e328a57736806d8bed2960f0", null ]
+    ] ],
+    [ "neforce::http::http2_frame_header", "structneforce_1_1http_1_1http2__frame__header.html", [
+      [ "flags", "structneforce_1_1http_1_1http2__frame__header.html#ace0fb0439a299c87fbcb769b55041d16", null ],
+      [ "length_hi", "structneforce_1_1http_1_1http2__frame__header.html#ad94712f1c54f4f7f9d66059d2b4e2cb1", null ],
+      [ "length_lo", "structneforce_1_1http_1_1http2__frame__header.html#a1b699bf64e7d42ed65b8b675765e5629", null ],
+      [ "length_mid", "structneforce_1_1http_1_1http2__frame__header.html#a92e09f35155da1cc9ec299ccc400982a", null ],
+      [ "sid_lo0", "structneforce_1_1http_1_1http2__frame__header.html#a9d85c4c514b3da1911997acd3036de5e", null ],
+      [ "sid_lo1", "structneforce_1_1http_1_1http2__frame__header.html#a7068d857e1cab27482647f9e09a0ad73", null ],
+      [ "sid_mid", "structneforce_1_1http_1_1http2__frame__header.html#ad01fa7ff539a961318549c9797c9010b", null ],
+      [ "sid_r", "structneforce_1_1http_1_1http2__frame__header.html#ab62b2c9f4baf812169e641d4c8f6617d", null ],
+      [ "type", "structneforce_1_1http_1_1http2__frame__header.html#a9f93e12ce631f229ff6aa8e742dd0d32", null ]
+    ] ],
+    [ "neforce::http::http2_settings_entry", "structneforce_1_1http_1_1http2__settings__entry.html", [
+      [ "id", "structneforce_1_1http_1_1http2__settings__entry.html#aa8dc2d6b5c8b0ef93c9aef1ef31efe18", null ],
+      [ "value", "structneforce_1_1http_1_1http2__settings__entry.html#aa34ae2a2948eed05fc8398c1f68dd5af", null ]
+    ] ],
+    [ "neforce::http::http2_priority", "structneforce_1_1http_1_1http2__priority.html", [
+      [ "exclusive", "structneforce_1_1http_1_1http2__priority.html#a11108852f950e92686799e86d54cc91c", null ],
+      [ "stream_dependency", "structneforce_1_1http_1_1http2__priority.html#a3a3d6b1c3b78e8b7d9c126c5f8e52056", null ],
+      [ "weight", "structneforce_1_1http_1_1http2__priority.html#a83b2761d2578c9d0399f1baddd2fc2bf", null ]
+    ] ],
+    [ "neforce::http::http2_priority_tree", "classneforce_1_1http_1_1http2__priority__tree.html", [
+      [ "children", "classneforce_1_1http_1_1http2__priority__tree.html#a8b67605c02089c9666a450362c59bbf6", null ],
+      [ "clear", "classneforce_1_1http_1_1http2__priority__tree.html#aa78fef98af400715f179d723da8c79ef", null ],
+      [ "contains", "classneforce_1_1http_1_1http2__priority__tree.html#a86e5cc0d330691f5e7fa1796013ecf3e", null ],
+      [ "effective_weight", "classneforce_1_1http_1_1http2__priority__tree.html#a3bb0ed94e8b0b6813b35bbf303a126df", null ],
+      [ "is_descendant", "classneforce_1_1http_1_1http2__priority__tree.html#af5ae1121b9e05d60aeddeee65c7de644", null ],
+      [ "parent", "classneforce_1_1http_1_1http2__priority__tree.html#a320ed20e3da6d639b0ce03e7db87ae13", null ],
+      [ "priority_order", "classneforce_1_1http_1_1http2__priority__tree.html#a4229f41d447f3dbf3eb4231294fef355", null ],
+      [ "remove", "classneforce_1_1http_1_1http2__priority__tree.html#aae16737a2e196faa0bd83da207949f6d", null ],
+      [ "size", "classneforce_1_1http_1_1http2__priority__tree.html#a8a6c6c1c3a11b70324aefc0b545805dd", null ],
+      [ "update", "classneforce_1_1http_1_1http2__priority__tree.html#aa4058f138171b9716428b85dcc288a4f", null ],
+      [ "weight", "classneforce_1_1http_1_1http2__priority__tree.html#acdbbae22da13a1fc4333055b7ff61d52", null ]
+    ] ],
+    [ "neforce::http::http2_headers_payload", "structneforce_1_1http_1_1http2__headers__payload.html", [
+      [ "has_priority", "structneforce_1_1http_1_1http2__headers__payload.html#a8153e00b98e1f58c9658437c9d21c623", null ],
+      [ "header_block", "structneforce_1_1http_1_1http2__headers__payload.html#a620a5e00c0e5797e0333bdc0be7a5557", null ],
+      [ "pad_length", "structneforce_1_1http_1_1http2__headers__payload.html#a3c8cb6e6bcd0fc8763265313c23e966a", null ],
+      [ "priority", "structneforce_1_1http_1_1http2__headers__payload.html#a98705cf8ee072c8fe251133687d3a499", null ]
+    ] ],
+    [ "neforce::http::http2_data_frame", "structneforce_1_1http_1_1http2__data__frame.html", [
+      [ "data", "structneforce_1_1http_1_1http2__data__frame.html#a2292dc719071515b7117b6de063fb244", null ],
+      [ "end_stream", "structneforce_1_1http_1_1http2__data__frame.html#ae2041b25c4395a962796dde22a4d83c2", null ],
+      [ "pad_length", "structneforce_1_1http_1_1http2__data__frame.html#a16cdc6e34718ce513c572771098b5c6e", null ],
+      [ "stream_id", "structneforce_1_1http_1_1http2__data__frame.html#af0f12bc896f720c292ef5c69ebb8e670", null ]
+    ] ],
+    [ "neforce::http::http2_headers_frame", "structneforce_1_1http_1_1http2__headers__frame.html", [
+      [ "end_headers", "structneforce_1_1http_1_1http2__headers__frame.html#a1da8746b10416403d88b863810317b75", null ],
+      [ "end_stream", "structneforce_1_1http_1_1http2__headers__frame.html#af6fb7103a3e5b30ff42250166f836ebb", null ],
+      [ "has_priority", "structneforce_1_1http_1_1http2__headers__frame.html#a94c9c7b9185255e10c1ea758d793b490", null ],
+      [ "header_block", "structneforce_1_1http_1_1http2__headers__frame.html#a35b001adf1ea87efd9023feb95291a4b", null ],
+      [ "pad_length", "structneforce_1_1http_1_1http2__headers__frame.html#a84c9e28ce4d3913b4be250a3eaa8a92c", null ],
+      [ "priority", "structneforce_1_1http_1_1http2__headers__frame.html#a61fd82d9c9529e94b4c3b928cf9ba1fc", null ],
+      [ "stream_id", "structneforce_1_1http_1_1http2__headers__frame.html#ae93e5aa46ee0be7532c2827fe7f59f7d", null ]
+    ] ],
+    [ "neforce::http::http2_rst_stream_frame", "structneforce_1_1http_1_1http2__rst__stream__frame.html", [
+      [ "error_code", "structneforce_1_1http_1_1http2__rst__stream__frame.html#a0982f0368cf62e44e88beeb58a81bafa", null ],
+      [ "stream_id", "structneforce_1_1http_1_1http2__rst__stream__frame.html#a3b89ebb6acc4d8aeb6d4cc1a2a107dc8", null ]
+    ] ],
+    [ "neforce::http::http2_settings_frame", "structneforce_1_1http_1_1http2__settings__frame.html", [
+      [ "ack", "structneforce_1_1http_1_1http2__settings__frame.html#a28f9ae76a20f883ca69cb6338359c4fb", null ],
+      [ "entries", "structneforce_1_1http_1_1http2__settings__frame.html#a42b8d2201e7cb0c59300ab3adc9035e8", null ]
+    ] ],
+    [ "neforce::http::http2_ping_frame", "structneforce_1_1http_1_1http2__ping__frame.html", [
+      [ "ack", "structneforce_1_1http_1_1http2__ping__frame.html#a7a846613638baa7f697d14afc60180bb", null ],
+      [ "opaque_data", "structneforce_1_1http_1_1http2__ping__frame.html#abdf5da44c320d08dc195c211c27dfff7", null ]
+    ] ],
+    [ "neforce::http::http2_goaway_frame", "structneforce_1_1http_1_1http2__goaway__frame.html", [
+      [ "debug_data", "structneforce_1_1http_1_1http2__goaway__frame.html#ad7f9f335b0310907af4d988df6cca780", null ],
+      [ "error_code", "structneforce_1_1http_1_1http2__goaway__frame.html#ab273249a75a9a0fa12dcda0b97367b85", null ],
+      [ "last_stream_id", "structneforce_1_1http_1_1http2__goaway__frame.html#aa8c297c9be20e38cbf7d4bfe95745327", null ]
+    ] ],
+    [ "neforce::http::http2_window_update_frame", "structneforce_1_1http_1_1http2__window__update__frame.html", [
+      [ "stream_id", "structneforce_1_1http_1_1http2__window__update__frame.html#a6dd7467c2ce6e5a87e848a37f2d8fb25", null ],
+      [ "window_size_increment", "structneforce_1_1http_1_1http2__window__update__frame.html#aec5fabc4a7f6c66a2d62c8add1673972", null ]
+    ] ],
+    [ "neforce::http::http2_push_promise_frame", "structneforce_1_1http_1_1http2__push__promise__frame.html", [
+      [ "end_headers", "structneforce_1_1http_1_1http2__push__promise__frame.html#a192e7bd586cc1fe408dae14f30056cc9", null ],
+      [ "header_block", "structneforce_1_1http_1_1http2__push__promise__frame.html#a9197cf73e71754fecc78494437833518", null ],
+      [ "pad_length", "structneforce_1_1http_1_1http2__push__promise__frame.html#a287543759d51d8fb55a4a7ce1b3b88e6", null ],
+      [ "promised_stream_id", "structneforce_1_1http_1_1http2__push__promise__frame.html#a12e36c3e46a42aeb5ff73c08914b8383", null ],
+      [ "stream_id", "structneforce_1_1http_1_1http2__push__promise__frame.html#a97cea1b007010514a98313ce0d827e4b", null ]
+    ] ],
+    [ "neforce::http::http2_continuation_frame", "structneforce_1_1http_1_1http2__continuation__frame.html", [
+      [ "end_headers", "structneforce_1_1http_1_1http2__continuation__frame.html#a303bf33405b8e8f9b7ba3b633d6c7571", null ],
+      [ "header_block", "structneforce_1_1http_1_1http2__continuation__frame.html#ab31722f7d626a82f598c40a84bc3adb0", null ],
+      [ "stream_id", "structneforce_1_1http_1_1http2__continuation__frame.html#ac4b9eadb2cf2343c1d1c695990dd2ccf", null ]
+    ] ],
+    [ "neforce::http::hpack_header_field", "structneforce_1_1http_1_1hpack__header__field.html", [
+      [ "name", "structneforce_1_1http_1_1hpack__header__field.html#a200aa292552c6011893db277a1488faf", null ],
+      [ "value", "structneforce_1_1http_1_1hpack__header__field.html#ab71310a7ef7cb1d373c6c8127dac4821", null ]
+    ] ],
+    [ "neforce::http::http2_request_head_info", "structneforce_1_1http_1_1http2__request__head__info.html", [
+      [ "content_length", "structneforce_1_1http_1_1http2__request__head__info.html#a70683d01d05f1bf61c8af753aa9da079", null ],
+      [ "has_content_length", "structneforce_1_1http_1_1http2__request__head__info.html#a5274abdd335c6454adbedd675fe4a797", null ]
+    ] ],
+    [ "neforce::http::hpack_encoder", "classneforce_1_1http_1_1hpack__encoder.html", [
+      [ "current_table_size", "classneforce_1_1http_1_1hpack__encoder.html#a2a56359ae8744e804bd4594f65dacea5", null ],
+      [ "encode", "classneforce_1_1http_1_1hpack__encoder.html#ad58c711a5a0f13a3426bf6110e3d9cd5", null ],
+      [ "max_table_size", "classneforce_1_1http_1_1hpack__encoder.html#a9e8bf56bdc528107cb46d9e75b1cd821", null ],
+      [ "set_max_table_size", "classneforce_1_1http_1_1hpack__encoder.html#a4051a5b61266202c31980340d44fb642", null ],
+      [ "table_size", "classneforce_1_1http_1_1hpack__encoder.html#a37ef601636ca0b86bd873381d794542c", null ]
+    ] ],
+    [ "neforce::http::hpack_decoder", "classneforce_1_1http_1_1hpack__decoder.html", [
+      [ "header_callback", "classneforce_1_1http_1_1hpack__decoder.html#af673d509419427f68997250b496a5bfb", null ],
+      [ "current_table_size", "classneforce_1_1http_1_1hpack__decoder.html#a2a5edcbdd3c6fbbc6ae94f632fb99468", null ],
+      [ "decode", "classneforce_1_1http_1_1hpack__decoder.html#a5a106aa341aa1f1fd56c11b4c89f1ff1", null ],
+      [ "decode", "classneforce_1_1http_1_1hpack__decoder.html#a6589a1e4608dc8e821b74c4613fafe01", null ],
+      [ "error", "classneforce_1_1http_1_1hpack__decoder.html#a1fb7530a2e04acc734d7672c409ce281", null ],
+      [ "has_error", "classneforce_1_1http_1_1hpack__decoder.html#aebe8b1789a8781a6711cbf9aeeb6ec07", null ],
+      [ "max_table_size", "classneforce_1_1http_1_1hpack__decoder.html#a95f1751f8574d9c76a648a493296c53c", null ],
+      [ "reset_error", "classneforce_1_1http_1_1hpack__decoder.html#ab79c7a70d2f9a00a597964303ba0c507", null ],
+      [ "set_max_table_size", "classneforce_1_1http_1_1hpack__decoder.html#a0b0e2c41ca167ab49cd1e44fba58abc6", null ],
+      [ "table_size", "classneforce_1_1http_1_1hpack__decoder.html#ab1dcdc172174019c89f53f17e5bc0bf9", null ]
+    ] ],
+    [ "neforce::http::http2_framer", "classneforce_1_1http_1_1http2__framer.html", [
+      [ "decode_frames", "classneforce_1_1http_1_1http2__framer.html#ad1776497f1b169a07bfbe58cf9c8ce35", null ],
+      [ "error", "classneforce_1_1http_1_1http2__framer.html#aff6c4901d7bc549b21796340b60b414e", null ],
+      [ "has_error", "classneforce_1_1http_1_1http2__framer.html#a3672a3a7971e09e33bc53336275cf8e9", null ],
+      [ "max_frame_size", "classneforce_1_1http_1_1http2__framer.html#a282aa5a752a64c4cc6c07b14124caa4c", null ],
+      [ "reset_error", "classneforce_1_1http_1_1http2__framer.html#a51d43d0f71268f2cf72a8f2c552f92d5", null ],
+      [ "set_max_frame_size", "classneforce_1_1http_1_1http2__framer.html#a0f6b5fc968ffba09d41216762627b8d6", null ]
+    ] ],
+    [ "neforce::http::http2_stream", "classneforce_1_1http_1_1http2__stream.html", null ],
+    [ "neforce::http::http2_flow_control", "classneforce_1_1http_1_1http2__flow__control.html", [
+      [ "add_window", "classneforce_1_1http_1_1http2__flow__control.html#a848609fa4160e9c7df0e104d72027075", null ],
+      [ "can_send", "classneforce_1_1http_1_1http2__flow__control.html#ac85a34746b3a5536d49ac57821405e9e", null ],
+      [ "connection_window", "classneforce_1_1http_1_1http2__flow__control.html#aadf0777d27f1d2c7745a82ccaad60f27", null ],
+      [ "consume", "classneforce_1_1http_1_1http2__flow__control.html#a039df5cd59321af8d2b4fb1c5015689a", null ],
+      [ "set_initial_window", "classneforce_1_1http_1_1http2__flow__control.html#a7e1fe4bd2842d436a2b2df0f1fdfea1b", null ],
+      [ "window", "classneforce_1_1http_1_1http2__flow__control.html#af449a06a351cc26b2e2852687aad2ca7", null ]
+    ] ],
+    [ "neforce::http::http2_settings", "classneforce_1_1http_1_1http2__settings.html", null ],
+    [ "neforce::http::hpack_error", "group___h_t_t_p2.html#ga35bbdd7857f65d89f9d32a408de7be00", [
+      [ "neforce::http::hpack_error::none", "group___h_t_t_p2.html#gga35bbdd7857f65d89f9d32a408de7be00a334c4a4c42fdb79d7ebc3e73b517e6f8", null ],
+      [ "neforce::http::hpack_error::invalid_index", "group___h_t_t_p2.html#gga35bbdd7857f65d89f9d32a408de7be00ace2e53604d020926718c98407e16189b", null ],
+      [ "neforce::http::hpack_error::integer_overflow", "group___h_t_t_p2.html#gga35bbdd7857f65d89f9d32a408de7be00ae9a83ecfce47bad5a02cf347e7cd5796", null ],
+      [ "neforce::http::hpack_error::truncated", "group___h_t_t_p2.html#gga35bbdd7857f65d89f9d32a408de7be00aac273a9aa2a7a6e63ef477fa7f6d1980", null ],
+      [ "neforce::http::hpack_error::table_size_exceeded", "group___h_t_t_p2.html#gga35bbdd7857f65d89f9d32a408de7be00aaf265b738e45b43c82770e5ee8fa762c", null ],
+      [ "neforce::http::hpack_error::invalid_table_size_update", "group___h_t_t_p2.html#gga35bbdd7857f65d89f9d32a408de7be00ac06a3724d60601e37a4d3c82cc536152", null ],
+      [ "neforce::http::hpack_error::huffman_invalid", "group___h_t_t_p2.html#gga35bbdd7857f65d89f9d32a408de7be00ac1f2a01bcc526b14ec34b898db87bb48", null ],
+      [ "neforce::http::hpack_error::huffman_eos", "group___h_t_t_p2.html#gga35bbdd7857f65d89f9d32a408de7be00a7ab663cc7bc33ef9042395d232657a5b", null ],
+      [ "neforce::http::hpack_error::huffman_padding", "group___h_t_t_p2.html#gga35bbdd7857f65d89f9d32a408de7be00ac12b7b75f2d73174c7e8ffc69676ca5c", null ]
+    ] ],
+    [ "neforce::http::http2_error", "group___h_t_t_p2.html#gada225e3a5ddc9a71fc7af99daeaebfcf", [
+      [ "neforce::http::http2_error::no_error", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfa7fa49f1a086c46bfc9e5f5fe279a82c0", null ],
+      [ "neforce::http::http2_error::protocol_error", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfa9665c745d0a9132d8da6ed55e89a0564", null ],
+      [ "neforce::http::http2_error::internal_error", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfa3d9fd48f8a61d2ef1bcabffb3e2c2336", null ],
+      [ "neforce::http::http2_error::flow_control_error", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfa9d332214a604d542f0f96b1ceaa20ca3", null ],
+      [ "neforce::http::http2_error::settings_timeout", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfa4a6e2b9cd51999be2e050d5def428eaf", null ],
+      [ "neforce::http::http2_error::stream_closed", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfabbe399df54da61817971f51c73409303", null ],
+      [ "neforce::http::http2_error::frame_size_error", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfa968349f0f8a2882b08fd4c2c853243ab", null ],
+      [ "neforce::http::http2_error::refused_stream", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfa5d7bcb11800fa8275b4365b0c84986bc", null ],
+      [ "neforce::http::http2_error::cancel", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfa10aec35353f9c4096a71c38654c3d402", null ],
+      [ "neforce::http::http2_error::compression_error", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfa06c482f6c851c089cca6e06d9994743f", null ],
+      [ "neforce::http::http2_error::connect_error", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfa62c47ac85649a455d1586432e41880b0", null ],
+      [ "neforce::http::http2_error::enhance_your_calm", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfad5279a19f88a0ce3ca27096f0455c346", null ],
+      [ "neforce::http::http2_error::inadequate_security", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfaa1840640c0f52e323a5f78698566aacb", null ],
+      [ "neforce::http::http2_error::http_1_1_required", "group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfaf4e1d04458bd87209b474edbb7cdfc83", null ]
+    ] ],
+    [ "neforce::http::http2_failure_kind", "group___h_t_t_p2.html#gaa6557819c6ad5297be7948739943c163", [
+      [ "neforce::http::http2_failure_kind::none", "group___h_t_t_p2.html#ggaa6557819c6ad5297be7948739943c163a334c4a4c42fdb79d7ebc3e73b517e6f8", null ],
+      [ "neforce::http::http2_failure_kind::stream_reset", "group___h_t_t_p2.html#ggaa6557819c6ad5297be7948739943c163a3b440ae2639539a20e74aedd7a748d0f", null ],
+      [ "neforce::http::http2_failure_kind::goaway_retryable", "group___h_t_t_p2.html#ggaa6557819c6ad5297be7948739943c163a8d2c1a7355410b50d6c539db18a7ef6c", null ],
+      [ "neforce::http::http2_failure_kind::goaway_fatal", "group___h_t_t_p2.html#ggaa6557819c6ad5297be7948739943c163a80c4f7dafc94d1caeb1e3278800c19f1", null ],
+      [ "neforce::http::http2_failure_kind::protocol_error", "group___h_t_t_p2.html#ggaa6557819c6ad5297be7948739943c163a9665c745d0a9132d8da6ed55e89a0564", null ],
+      [ "neforce::http::http2_failure_kind::timeout", "group___h_t_t_p2.html#ggaa6557819c6ad5297be7948739943c163a90272dda245ae1fb3cf197e91a8689dc", null ],
+      [ "neforce::http::http2_failure_kind::transport", "group___h_t_t_p2.html#ggaa6557819c6ad5297be7948739943c163a7b334b7260361141659fa9862e803476", null ]
+    ] ],
+    [ "neforce::http::http2_flag", "group___h_t_t_p2.html#ga72c574390d28fc61403d0e6bf0627ff5", null ],
+    [ "neforce::http::http2_frame_type", "group___h_t_t_p2.html#gac11d9ecd1a39eb6d5a1988be691ec0d6", [
+      [ "neforce::http::http2_frame_type::data", "group___h_t_t_p2.html#ggac11d9ecd1a39eb6d5a1988be691ec0d6a8d777f385d3dfec8815d20f7496026dc", null ],
+      [ "neforce::http::http2_frame_type::headers", "group___h_t_t_p2.html#ggac11d9ecd1a39eb6d5a1988be691ec0d6a4340fd73e75df7a9d9e45902a59ba3a4", null ],
+      [ "neforce::http::http2_frame_type::priority", "group___h_t_t_p2.html#ggac11d9ecd1a39eb6d5a1988be691ec0d6ab988295c268025b49dfb3df26171ddc3", null ],
+      [ "neforce::http::http2_frame_type::rst_stream", "group___h_t_t_p2.html#ggac11d9ecd1a39eb6d5a1988be691ec0d6a57db3ece4d0549f2fb0cb3674c32193c", null ],
+      [ "neforce::http::http2_frame_type::settings", "group___h_t_t_p2.html#ggac11d9ecd1a39eb6d5a1988be691ec0d6a2e5d8aa3dfa8ef34ca5131d20f9dad51", null ],
+      [ "neforce::http::http2_frame_type::push_promise", "group___h_t_t_p2.html#ggac11d9ecd1a39eb6d5a1988be691ec0d6aef52e7dd536183f7c7457e9cbe061c2e", null ],
+      [ "neforce::http::http2_frame_type::ping", "group___h_t_t_p2.html#ggac11d9ecd1a39eb6d5a1988be691ec0d6adf911f0151f9ef021d410b4be5060972", null ],
+      [ "neforce::http::http2_frame_type::goaway", "group___h_t_t_p2.html#ggac11d9ecd1a39eb6d5a1988be691ec0d6a5e6fcb9c648d799cd888502c85db4b84", null ],
+      [ "neforce::http::http2_frame_type::window_update", "group___h_t_t_p2.html#ggac11d9ecd1a39eb6d5a1988be691ec0d6a783e1f536ac2fbed1f47f083616de7c7", null ],
+      [ "neforce::http::http2_frame_type::continuation", "group___h_t_t_p2.html#ggac11d9ecd1a39eb6d5a1988be691ec0d6a8b822ac5b82aa7c75a7f7f37fe6ff797", null ]
+    ] ],
+    [ "neforce::http::http2_header_validation", "group___h_t_t_p2.html#ga6051c9df9aa9261e0fa179599f47f7c6", [
+      [ "neforce::http::http2_header_validation::ok", "group___h_t_t_p2.html#gga6051c9df9aa9261e0fa179599f47f7c6a444bcb3a3fcf8389296c49467f27e1d6", null ],
+      [ "neforce::http::http2_header_validation::missing_method", "group___h_t_t_p2.html#gga6051c9df9aa9261e0fa179599f47f7c6a02d45be55db335844123cc0891d5fa06", null ],
+      [ "neforce::http::http2_header_validation::missing_scheme", "group___h_t_t_p2.html#gga6051c9df9aa9261e0fa179599f47f7c6a57721d349bd14e57f510e30c0b1fa7a3", null ],
+      [ "neforce::http::http2_header_validation::missing_path", "group___h_t_t_p2.html#gga6051c9df9aa9261e0fa179599f47f7c6a9e498da0ae486b7938ed542444bb6ecf", null ],
+      [ "neforce::http::http2_header_validation::missing_authority", "group___h_t_t_p2.html#gga6051c9df9aa9261e0fa179599f47f7c6a413319cb8fbc9b9ca73f3482055d2f7d", null ],
+      [ "neforce::http::http2_header_validation::invalid_pseudo_header", "group___h_t_t_p2.html#gga6051c9df9aa9261e0fa179599f47f7c6afb54b5ee2f08008d750095570e4f4f4c", null ],
+      [ "neforce::http::http2_header_validation::pseudo_header_after_regular", "group___h_t_t_p2.html#gga6051c9df9aa9261e0fa179599f47f7c6a7afbb37210c4006b7bf9b72d5f1b5478", null ],
+      [ "neforce::http::http2_header_validation::duplicate_pseudo_header", "group___h_t_t_p2.html#gga6051c9df9aa9261e0fa179599f47f7c6a40f004fa5cbb8f27b510222e3d957076", null ],
+      [ "neforce::http::http2_header_validation::uppercase_header_name", "group___h_t_t_p2.html#gga6051c9df9aa9261e0fa179599f47f7c6a2300f535bb77a342d79b381f413133dc", null ],
+      [ "neforce::http::http2_header_validation::forbidden_connection_header", "group___h_t_t_p2.html#gga6051c9df9aa9261e0fa179599f47f7c6ac0a2462a9d5cee4a6d2346e7e639393d", null ],
+      [ "neforce::http::http2_header_validation::invalid_content_length", "group___h_t_t_p2.html#gga6051c9df9aa9261e0fa179599f47f7c6a71a71896bf56998dc401df0e4da14400", null ],
+      [ "neforce::http::http2_header_validation::invalid_te", "group___h_t_t_p2.html#gga6051c9df9aa9261e0fa179599f47f7c6a0e4357d1570ee7b088e5462039492cf6", null ]
+    ] ],
+    [ "neforce::http::http2_settings_id", "group___h_t_t_p2.html#ga732e3de637bb479a0c79de4242f47de8", [
+      [ "neforce::http::http2_settings_id::header_table_size", "group___h_t_t_p2.html#gga732e3de637bb479a0c79de4242f47de8a92a2de1c699da39a5d93d23374a8e674", null ],
+      [ "neforce::http::http2_settings_id::enable_push", "group___h_t_t_p2.html#gga732e3de637bb479a0c79de4242f47de8a44e275019fec74fe634814cb1e8f86df", null ],
+      [ "neforce::http::http2_settings_id::max_concurrent_streams", "group___h_t_t_p2.html#gga732e3de637bb479a0c79de4242f47de8a2c3b0297de3e97edbc03d593fec392ac", null ],
+      [ "neforce::http::http2_settings_id::initial_window_size", "group___h_t_t_p2.html#gga732e3de637bb479a0c79de4242f47de8ab8ff97abc769a3f48e79624cd61a097d", null ],
+      [ "neforce::http::http2_settings_id::max_frame_size", "group___h_t_t_p2.html#gga732e3de637bb479a0c79de4242f47de8a0c6e298d2ad950100dd62fbc874f6f47", null ],
+      [ "neforce::http::http2_settings_id::max_header_list_size", "group___h_t_t_p2.html#gga732e3de637bb479a0c79de4242f47de8a2907179dca1d239e241e5af3c258553c", null ]
+    ] ],
+    [ "neforce::http::http2_stream_state", "group___h_t_t_p2.html#gaadc69c9550350c47c775873440200c15", null ],
+    [ "neforce::http::http2_validate_request_headers", "group___h_t_t_p2.html#gafc2576115b5be31141f33180ad1678d4", null ],
+    [ "neforce::http::http2_validate_settings", "group___h_t_t_p2.html#ga6988a34ed566e3c63999a695846548e3", null ],
+    [ "neforce::http::http2_client_preface", "group___h_t_t_p2.html#ga0028d6866a51ed10ba2cda5ef3b325c3", null ],
+    [ "neforce::http::http2_default_header_table_size", "group___h_t_t_p2.html#ga79a53eb97117b8bd3443758f30f37658", null ],
+    [ "neforce::http::http2_default_initial_window_size", "group___h_t_t_p2.html#ga9419f76d20cbd27a73ce6d43cd45fd3c", null ],
+    [ "neforce::http::http2_max_frame_size", "group___h_t_t_p2.html#ga7e3e65080712043d4165e090eae4c1c9", null ],
+    [ "neforce::http::http2_max_max_frame_size", "group___h_t_t_p2.html#ga67284162f753eaa9152901e0cfbfa8ff", null ],
+    [ "neforce::http::http2_max_window_size", "group___h_t_t_p2.html#gaf9c4c516226b73ea491e4b9f15aaaaea", null ],
+    [ "neforce::http::http2_min_max_frame_size", "group___h_t_t_p2.html#gaf18225c970cb9e399d6af98f135a4361", null ]
+];

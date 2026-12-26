@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: yaml_parser.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('yaml__parser_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('yaml__parser_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -96,190 +117,161 @@ $(function(){initNavTree('yaml__parser_8hpp_source.html','',''); });
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_FILE_YAML_YAML_PARSER_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="yaml__value_8hpp.html">NeForce/core/file/yaml/yaml_value.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="codepoint_8hpp.html">NeForce/core/string/codepoint.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="optional_8hpp.html">NeForce/core/utility/optional.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
-<div class="foldopen" id="foldopen00116" data-start="{" data-end="};">
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html">  116</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a7d8af689bfd781ea9427cee28502cfbb">yaml_parser</a> {</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keyword">struct </span>indent_context {</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <span class="keywordtype">size_t</span> level;            </div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <a class="code hl_class" href="classneforce_1_1yaml__mapping.html">yaml_mapping</a>* mapping;   </div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <a class="code hl_class" href="classneforce_1_1yaml__sequence.html">yaml_sequence</a>* sequence; </div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <span class="keywordtype">string</span> key;              </div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="keywordtype">bool</span> is_sequence;        </div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    };</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordtype">string</span> yaml_;       </div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keywordtype">size_t</span> len_;        </div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="keywordtype">size_t</span> pos_ = 0;    </div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keywordtype">size_t</span> line_ = 1;   </div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keywordtype">size_t</span> column_ = 1; </div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;indent_context&gt;</a> indent_stack_; </div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_value&gt;</a> root_;         </div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordtype">size_t</span> current_indent_ = 0;           </div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keywordtype">bool</span> in_flow_context_ = <span class="keyword">false</span>;        </div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <a class="code hl_class" href="classneforce_1_1unordered__map.html">unordered_map&lt;string, shared_ptr&lt;yaml_value&gt;</a>&gt; anchors_; </div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span></div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    NEFORCE_NODISCARD <span class="keywordtype">char</span> current() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span></div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    NEFORCE_NODISCARD <span class="keywordtype">char</span> peek(<span class="keywordtype">size_t</span> offset = 1) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span></div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> eof() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span></div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keywordtype">void</span> advance() <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span></div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <span class="keywordtype">bool</span> match(<span class="keywordtype">char</span> ch) <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span></div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keywordtype">bool</span> expect(<span class="keywordtype">char</span> ch);</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="keywordtype">void</span> skip_whitespace_inline() <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span></div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <span class="keywordtype">void</span> skip_comment() <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span></div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <span class="keywordtype">void</span> skip_to_next_line() <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span></div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keywordtype">void</span> skip_blank_lines() <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span></div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keywordtype">void</span> skip_whitespace_and_comments();</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span></div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_whitespace(<span class="keywordtype">char</span> ch) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span></div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_newline(<span class="keywordtype">char</span> ch) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span></div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> peek_indent() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span></div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="keywordtype">size_t</span> skip_indent();</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span></div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keywordtype">void</span> handle_indent_change(<span class="keywordtype">size_t</span> new_indent);</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span></div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    <span class="keywordtype">void</span> parse_directive();</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span></div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="keywordtype">string</span> parse_anchor();</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span></div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <span class="keywordtype">void</span> register_anchor(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; anchor, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_value&gt;</a>&amp; value);</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span></div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_value&gt;</a> parse_alias();</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span></div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    <span class="keywordtype">void</span> skip_tag() <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span></div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    <span class="keywordtype">string</span> parse_tag();</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span></div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> has_anchor() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span></div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> has_alias() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span></div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_string&gt;</a> parse_plain_string();</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span></div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_string&gt;</a> parse_single_quoted_string();</div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span></div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_string&gt;</a> parse_double_quoted_string();</div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span></div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_string&gt;</a> parse_literal_string();</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span></div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_string&gt;</a> parse_folded_string();</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span></div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    <span class="keywordtype">string</span> parse_multiline_string(<span class="keywordtype">bool</span> is_literal);</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span></div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_value&gt;</a> parse_scalar();</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span></div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_value&gt;</a> parse_number();</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span></div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_boolean&gt;</a> parse_boolean();</div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span></div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_null&gt;</a> parse_null();</div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span></div>
-<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_timestamp&gt;</a> parse_timestamp(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span></div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_sequence&gt;</a> parse_flow_sequence();</div>
-<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span></div>
-<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_mapping&gt;</a> parse_flow_mapping();</div>
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span></div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_sequence&gt;</a> parse_block_sequence();</div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span></div>
-<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_mapping&gt;</a> parse_block_mapping(<span class="keywordtype">bool</span> parent_skipped_indent);</div>
-<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span></div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    <span class="keywordtype">string</span> parse_key();</div>
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span></div>
-<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>    <span class="keywordtype">string</span> parse_plain_key();</div>
-<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span></div>
-<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>    <span class="keywordtype">string</span> parse_quoted_key();</div>
-<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span></div>
-<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_value&gt;</a> parse_value();</div>
-<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span></div>
-<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_value&gt;</a> parse_block_value();</div>
-<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span></div>
-<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_value&gt;</a> parse_inline_value();</div>
-<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span></div>
-<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_value&gt;</a> parse_single_document();</div>
-<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span></div>
-<div class="line"><a id="l00476" name="l00476"></a><span class="lineno">  476</span>    <span class="keywordtype">void</span> parse_document_start();</div>
-<div class="line"><a id="l00477" name="l00477"></a><span class="lineno">  477</span></div>
-<div class="line"><a id="l00481" name="l00481"></a><span class="lineno">  481</span>    <span class="keywordtype">void</span> parse_document_end();</div>
-<div class="line"><a id="l00482" name="l00482"></a><span class="lineno">  482</span></div>
-<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_document_start() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span></div>
-<div class="line"><a id="l00493" name="l00493"></a><span class="lineno">  493</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_document_end() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00494" name="l00494"></a><span class="lineno">  494</span></div>
-<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_plain_safe(<span class="keywordtype">char</span> ch) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span></div>
-<div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_key_char(<span class="keywordtype">char</span> ch) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span></div>
-<div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_indicator(<span class="keywordtype">char</span> ch) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span></div>
-<div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_flow_indicator(<span class="keywordtype">char</span> ch) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span></div>
-<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span>    <a class="code hl_class" href="classneforce_1_1codepoint.html">codepoint</a> parse_unicode_escape(<span class="keywordtype">size_t</span> digits);</div>
-<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span></div>
-<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> unescape_string(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; str) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00545" name="l00545"></a><span class="lineno">  545</span></div>
-<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span>    NEFORCE_NORETURN <span class="keywordtype">void</span> throw_parse_error(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; message) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span> </div>
-<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span><span class="keyword">public</span>:</div>
-<div class="foldopen" id="foldopen00564" data-start="{" data-end="}">
-<div class="line"><a id="l00564" name="l00564"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html#a7d8af689bfd781ea9427cee28502cfbb">  564</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a7d8af689bfd781ea9427cee28502cfbb">yaml_parser</a>(<span class="keywordtype">string</span> yaml_str) :</div>
-<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>    yaml_(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(yaml_str)),</div>
-<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>    len_(yaml_.<a class="code hl_function" href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">size</a>()) {}</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="vector_8hpp.html">NeForce/core/container/vector.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="yaml__value_8hpp.html">NeForce/core/file/yaml/yaml_value.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="codepoint_8hpp.html">NeForce/core/string/codepoint.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="optional_8hpp.html">NeForce/core/utility/optional.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="};">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html">   34</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a7d8af689bfd781ea9427cee28502cfbb">yaml_parser</a> {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keyword">struct </span>anchor_entry {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> name; </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> value; </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    };</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordtype">string</span> owned_;                 </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text_;             </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keyword">const</span> <span class="keywordtype">char</span>* begin_ = <span class="keyword">nullptr</span>;  </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">const</span> <span class="keywordtype">char</span>* cursor_ = <span class="keyword">nullptr</span>; </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">const</span> <span class="keywordtype">char</span>* end_ = <span class="keyword">nullptr</span>;    </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordtype">bool</span> owning_ = <span class="keyword">false</span>;          </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordtype">size_t</span> current_indent_ = 0;    </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordtype">bool</span> in_flow_context_ = <span class="keyword">false</span>; </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;anchor_entry&gt;</a> anchors_; </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <a class="code hl_class" href="classneforce_1_1yaml__document.html">yaml_document</a> document_;       </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    NEFORCE_NODISCARD <span class="keywordtype">char</span> current() <span class="keyword">const</span> <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> cursor_ &lt; end_ ? *cursor_ : <span class="charliteral">&#39;\0&#39;</span>; }</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    NEFORCE_NODISCARD <span class="keywordtype">char</span> peek(<span class="keyword">const</span> <span class="keywordtype">size_t</span> offset = 1) <span class="keyword">const</span> <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keyword">const</span> <span class="keywordtype">char</span>* position = cursor_ + offset;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordflow">return</span> position &lt; end_ ? *position : <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    }</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> eof() <span class="keyword">const</span> <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> cursor_ &gt;= end_; }</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordtype">void</span> advance() <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keywordflow">if</span> (cursor_ &lt; end_) {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            ++cursor_;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        }</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordtype">void</span> advance_bulk(<span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) <span class="keyword">noexcept</span> { cursor_ = cursor_ + <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> &lt; end_ ? cursor_ + <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> : end_; }</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordtype">bool</span> match(<span class="keyword">const</span> <span class="keywordtype">char</span> ch) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">if</span> (current() == ch) {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            advance();</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        }</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordtype">bool</span> expect(<span class="keywordtype">char</span> ch);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordtype">void</span> skip_whitespace_inline() <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordtype">void</span> skip_comment() <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordtype">void</span> skip_to_next_line() <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordtype">void</span> skip_blank_lines() <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordtype">void</span> skip_whitespace_and_comments();</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> peek_indent() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordtype">size_t</span> skip_indent();</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordtype">void</span> handle_indent_change(<span class="keywordtype">size_t</span> new_indent);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordtype">void</span> parse_directive();</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> parse_anchor();</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordtype">void</span> register_anchor(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> anchor, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a>&amp; value);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_alias();</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keywordtype">void</span> skip_tag() <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> parse_tag();</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> has_anchor() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> has_alias() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_plain_string();</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_single_quoted_string();</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_double_quoted_string();</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_literal_string();</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_folded_string();</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> parse_multiline_string(<span class="keywordtype">bool</span> is_literal);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_scalar();</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_scalar_body();</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_number();</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_boolean();</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_null();</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_timestamp(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_flow_sequence();</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_flow_mapping();</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_block_sequence();</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_block_mapping(<span class="keywordtype">bool</span> parent_skipped_indent);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> parse_key();</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> parse_plain_key();</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> parse_quoted_key();</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_value();</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_block_value();</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_inline_value();</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__value.html">yaml_value</a> parse_single_document();</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordtype">void</span> parse_document_start();</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordtype">void</span> parse_document_end();</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_document_start() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_document_end() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1codepoint.html">codepoint</a> parse_unicode_escape(<span class="keywordtype">size_t</span> digits);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <a class="code hl_define" href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">NEFORCE_NORETURN</a> <span class="keywordtype">void</span> throw_parse_error(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">message</a>) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html#a7d8af689bfd781ea9427cee28502cfbb">  145</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a7d8af689bfd781ea9427cee28502cfbb">yaml_parser</a>(<span class="keywordtype">string</span> yaml_str);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html#a8aedf3615505ad5ef9c3e6b869f2fac5">  151</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a8aedf3615505ad5ef9c3e6b869f2fac5">yaml_parser</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> yaml_view) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html#ad371419e6a58fad089bc0921f7f682d4">  157</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1yaml__parser.html#ad371419e6a58fad089bc0921f7f682d4">yaml_parser</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* yaml_str) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a7d8af689bfd781ea9427cee28502cfbb">yaml_parser</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a7d8af689bfd781ea9427cee28502cfbb">yaml_parser</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a7d8af689bfd781ea9427cee28502cfbb">yaml_parser</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a7d8af689bfd781ea9427cee28502cfbb">yaml_parser</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html#ada374c9f79dff83a572f7d8a56d457db">  167</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1yaml__document.html">yaml_document</a> <a class="code hl_function" href="classneforce_1_1yaml__parser.html#ada374c9f79dff83a572f7d8a56d457db">parse</a>();</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html#a172137d19c4e3945cd81b19e54e47306">  173</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;yaml_document&gt;</a> <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a172137d19c4e3945cd81b19e54e47306">try_parse</a>() noexcept;</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html#a97740f008b20a84951f3552e191e4bc2">  180</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_class" href="classneforce_1_1yaml__document.html">yaml_document</a>&gt; <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a97740f008b20a84951f3552e191e4bc2">parse_documents</a>();</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html#a7ad38ac8c0828940c81ba8addb7dcd91">  186</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional</a>&lt;<a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_class" href="classneforce_1_1yaml__document.html">yaml_document</a>&gt;&gt; <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a7ad38ac8c0828940c81ba8addb7dcd91">try_parse_documents</a>() noexcept;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>};</div>
 </div>
-<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span></div>
-<div class="line"><a id="l00578" name="l00578"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html#ad9b4e4ff4cedcc20a49dd71cfc0f5a97">  578</a></span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;yaml_value&gt;</a> <a class="code hl_function" href="classneforce_1_1yaml__parser.html#ad9b4e4ff4cedcc20a49dd71cfc0f5a97">parse</a>();</div>
-<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span></div>
-<div class="line"><a id="l00587" name="l00587"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html#a104b53d61118c810c0f6af399111fbcc">  587</a></span>    <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;shared_ptr&lt;yaml_value&gt;</a>&gt; <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a104b53d61118c810c0f6af399111fbcc">try_parse</a>();</div>
-<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span></div>
-<div class="line"><a id="l00599" name="l00599"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html#a2513c09d782e0f203382f1fa860e8963">  599</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;shared_ptr&lt;yaml_value&gt;</a>&gt; <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a2513c09d782e0f203382f1fa860e8963">parse_documents</a>();</div>
-<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span></div>
-<div class="line"><a id="l00607" name="l00607"></a><span class="lineno"><a class="line" href="classneforce_1_1yaml__parser.html#a6c5b2431addc7ff4e826dd928b1a91d2">  607</a></span>    <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;vector&lt;shared_ptr&lt;yaml_value&gt;</a>&gt;&gt; <a class="code hl_function" href="classneforce_1_1yaml__parser.html#a6c5b2431addc7ff4e826dd928b1a91d2">try_parse_documents</a>();</div>
-<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>};</div>
-</div>
-<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span> <span class="comment">// YamlConfig</span></div>
-<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span> <span class="comment">// ConfigFormat</span></div>
-<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span> </div>
-<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_FILE_YAML_YAML_PARSER_HPP__</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span> <span class="comment">// YamlConfig</span></div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span> <span class="comment">// ConfigFormat</span></div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span> </div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_FILE_YAML_YAML_PARSER_HPP__</span></div>
 <div class="ttc" id="aclassneforce_1_1codepoint_html"><div class="ttname"><a href="classneforce_1_1codepoint.html">neforce::codepoint</a></div><div class="ttdoc">Unicode码点包装类</div><div class="ttdef"><b>定义</b> <a href="codepoint_8hpp_source.html#l00126">codepoint.hpp:126</a></div></div>
-<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00071">optional.hpp:71</a></div></div>
-<div class="ttc" id="aclassneforce_1_1shared__ptr_html"><div class="ttname"><a href="classneforce_1_1shared__ptr.html">neforce::shared_ptr</a></div><div class="ttdoc">共享智能指针类模板</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00270">shared_ptr.hpp:270</a></div></div>
-<div class="ttc" id="aclassneforce_1_1unordered__map_html"><div class="ttname"><a href="classneforce_1_1unordered__map.html">neforce::unordered_map</a></div><div class="ttdoc">无序映射容器</div><div class="ttdef"><b>定义</b> <a href="unordered__map_8hpp_source.html#l00038">unordered_map.hpp:38</a></div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00167">vector.hpp:167</a></div></div>
-<div class="ttc" id="aclassneforce_1_1yaml__mapping_html"><div class="ttname"><a href="classneforce_1_1yaml__mapping.html">neforce::yaml_mapping</a></div><div class="ttdoc">YAML映射值类型（字典/对象）</div><div class="ttdef"><b>定义</b> <a href="yaml__value_8hpp_source.html#l00683">yaml_value.hpp:683</a></div></div>
-<div class="ttc" id="aclassneforce_1_1yaml__parser_html_a104b53d61118c810c0f6af399111fbcc"><div class="ttname"><a href="classneforce_1_1yaml__parser.html#a104b53d61118c810c0f6af399111fbcc">neforce::yaml_parser::try_parse</a></div><div class="ttdeci">optional&lt; shared_ptr&lt; yaml_value &gt; &gt; try_parse()</div><div class="ttdoc">尝试解析YAML文档（不抛出异常）</div></div>
-<div class="ttc" id="aclassneforce_1_1yaml__parser_html_a2513c09d782e0f203382f1fa860e8963"><div class="ttname"><a href="classneforce_1_1yaml__parser.html#a2513c09d782e0f203382f1fa860e8963">neforce::yaml_parser::parse_documents</a></div><div class="ttdeci">vector&lt; shared_ptr&lt; yaml_value &gt; &gt; parse_documents()</div><div class="ttdoc">解析多个YAML文档</div></div>
-<div class="ttc" id="aclassneforce_1_1yaml__parser_html_a6c5b2431addc7ff4e826dd928b1a91d2"><div class="ttname"><a href="classneforce_1_1yaml__parser.html#a6c5b2431addc7ff4e826dd928b1a91d2">neforce::yaml_parser::try_parse_documents</a></div><div class="ttdeci">optional&lt; vector&lt; shared_ptr&lt; yaml_value &gt; &gt; &gt; try_parse_documents()</div><div class="ttdoc">尝试解析多个YAML文档（不抛出异常）</div></div>
-<div class="ttc" id="aclassneforce_1_1yaml__parser_html_a7d8af689bfd781ea9427cee28502cfbb"><div class="ttname"><a href="classneforce_1_1yaml__parser.html#a7d8af689bfd781ea9427cee28502cfbb">neforce::yaml_parser::yaml_parser</a></div><div class="ttdeci">yaml_parser(string yaml_str)</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00564">yaml_parser.hpp:564</a></div></div>
-<div class="ttc" id="aclassneforce_1_1yaml__parser_html_ad9b4e4ff4cedcc20a49dd71cfc0f5a97"><div class="ttname"><a href="classneforce_1_1yaml__parser.html#ad9b4e4ff4cedcc20a49dd71cfc0f5a97">neforce::yaml_parser::parse</a></div><div class="ttdeci">shared_ptr&lt; yaml_value &gt; parse()</div><div class="ttdoc">解析YAML文档</div></div>
-<div class="ttc" id="aclassneforce_1_1yaml__sequence_html"><div class="ttname"><a href="classneforce_1_1yaml__sequence.html">neforce::yaml_sequence</a></div><div class="ttdoc">YAML序列值类型（数组）</div><div class="ttdef"><b>定义</b> <a href="yaml__value_8hpp_source.html#l00581">yaml_value.hpp:581</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aclassneforce_1_1yaml__document_html"><div class="ttname"><a href="classneforce_1_1yaml__document.html">neforce::yaml_document</a></div><div class="ttdoc">YAML 文档</div><div class="ttdef"><b>定义</b> <a href="yaml__value_8hpp_source.html#l00837">yaml_value.hpp:837</a></div></div>
+<div class="ttc" id="aclassneforce_1_1yaml__parser_html_a172137d19c4e3945cd81b19e54e47306"><div class="ttname"><a href="classneforce_1_1yaml__parser.html#a172137d19c4e3945cd81b19e54e47306">neforce::yaml_parser::try_parse</a></div><div class="ttdeci">optional&lt; yaml_document &gt; try_parse() noexcept</div><div class="ttdoc">尝试解析单个 YAML 文档</div></div>
+<div class="ttc" id="aclassneforce_1_1yaml__parser_html_a7ad38ac8c0828940c81ba8addb7dcd91"><div class="ttname"><a href="classneforce_1_1yaml__parser.html#a7ad38ac8c0828940c81ba8addb7dcd91">neforce::yaml_parser::try_parse_documents</a></div><div class="ttdeci">optional&lt; vector&lt; yaml_document &gt; &gt; try_parse_documents() noexcept</div><div class="ttdoc">尝试解析多个 YAML 文档</div></div>
+<div class="ttc" id="aclassneforce_1_1yaml__parser_html_a7d8af689bfd781ea9427cee28502cfbb"><div class="ttname"><a href="classneforce_1_1yaml__parser.html#a7d8af689bfd781ea9427cee28502cfbb">neforce::yaml_parser::yaml_parser</a></div><div class="ttdeci">yaml_parser(string yaml_str)</div><div class="ttdoc">从字符串构造解析器（拥有输入）</div></div>
+<div class="ttc" id="aclassneforce_1_1yaml__parser_html_a8aedf3615505ad5ef9c3e6b869f2fac5"><div class="ttname"><a href="classneforce_1_1yaml__parser.html#a8aedf3615505ad5ef9c3e6b869f2fac5">neforce::yaml_parser::yaml_parser</a></div><div class="ttdeci">yaml_parser(string_view yaml_view) noexcept</div><div class="ttdoc">从字符串视图构造解析器（借用输入）</div></div>
+<div class="ttc" id="aclassneforce_1_1yaml__parser_html_a97740f008b20a84951f3552e191e4bc2"><div class="ttname"><a href="classneforce_1_1yaml__parser.html#a97740f008b20a84951f3552e191e4bc2">neforce::yaml_parser::parse_documents</a></div><div class="ttdeci">vector&lt; yaml_document &gt; parse_documents()</div><div class="ttdoc">解析多个 YAML 文档</div></div>
+<div class="ttc" id="aclassneforce_1_1yaml__parser_html_ad371419e6a58fad089bc0921f7f682d4"><div class="ttname"><a href="classneforce_1_1yaml__parser.html#ad371419e6a58fad089bc0921f7f682d4">neforce::yaml_parser::yaml_parser</a></div><div class="ttdeci">yaml_parser(const char *yaml_str) noexcept</div><div class="ttdoc">从C字符串构造解析器（借用输入）</div></div>
+<div class="ttc" id="aclassneforce_1_1yaml__parser_html_ada374c9f79dff83a572f7d8a56d457db"><div class="ttname"><a href="classneforce_1_1yaml__parser.html#ada374c9f79dff83a572f7d8a56d457db">neforce::yaml_parser::parse</a></div><div class="ttdeci">yaml_document parse()</div><div class="ttdoc">解析单个 YAML 文档</div></div>
+<div class="ttc" id="aclassneforce_1_1yaml__value_html"><div class="ttname"><a href="classneforce_1_1yaml__value.html">neforce::yaml_value</a></div><div class="ttdoc">扁平化 YAML 值</div><div class="ttdef"><b>定义</b> <a href="yaml__value_8hpp_source.html#l00102">yaml_value.hpp:102</a></div></div>
 <div class="ttc" id="acodepoint_8hpp_html"><div class="ttname"><a href="codepoint_8hpp.html">codepoint.hpp</a></div><div class="ttdoc">Unicode码点处理类</div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
-<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00022">string_view.hpp:22</a></div></div>
-<div class="ttc" id="agroup___type_erasure_functions_html_ga69955a26617401117eaf53fa82162e2b"><div class="ttname"><a href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">neforce::size</a></div><div class="ttdeci">constexpr decltype(auto) size(const Container &amp;cont) noexcept(noexcept(cont.size()))</div><div class="ttdoc">获取容器的大小</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00292">type_erase.hpp:292</a></div></div>
+<div class="ttc" id="agroup___counting_algorithms_html_ga74557c5cb91a609183df695efc54ba60"><div class="ttname"><a href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">neforce::count</a></div><div class="ttdeci">constexpr iter_difference_t&lt; Iterator &gt; count(Iterator first, Iterator last, const T &amp;value)</div><div class="ttdoc">统计范围内等于指定值的元素数量</div><div class="ttdef"><b>定义</b> <a href="search_8hpp_source.html#l00391">search.hpp:391</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">neforce::log_placeholder_kind::message</a></div><div class="ttdeci">@ message</div><div class="ttdoc">日志消息</div><div class="ttdef"><b>定义</b> <a href="log__formatter_8hpp_source.html#l00036">log_formatter.hpp:36</a></div></div>
+<div class="ttc" id="agroup___performance_hints_html_gab99eaaeea0b03af7fb2b2eac5333eb61"><div class="ttname"><a href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">NEFORCE_NORETURN</a></div><div class="ttdeci">#define NEFORCE_NORETURN</div><div class="ttdoc">标记函数不会返回</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00840">c++config.hpp:840</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
 <div class="ttc" id="aoptional_8hpp_html"><div class="ttname"><a href="optional_8hpp.html">optional.hpp</a></div><div class="ttdoc">可选值类型</div></div>
-<div class="ttc" id="ayaml__value_8hpp_html"><div class="ttname"><a href="yaml__value_8hpp.html">yaml_value.hpp</a></div><div class="ttdoc">YAML配置格式变量</div></div>
+<div class="ttc" id="avector_8hpp_html"><div class="ttname"><a href="vector_8hpp.html">vector.hpp</a></div><div class="ttdoc">动态大小数组容器</div></div>
+<div class="ttc" id="ayaml__value_8hpp_html"><div class="ttname"><a href="yaml__value_8hpp.html">yaml_value.hpp</a></div><div class="ttdoc">YAML配置格式值类型</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -287,7 +279,7 @@ $(function(){initNavTree('yaml__parser_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>file</b></li><li class="navelem"><b>yaml</b></li><li class="navelem"><a href="yaml__parser_8hpp.html">yaml_parser.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

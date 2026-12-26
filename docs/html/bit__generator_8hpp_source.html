@@ -1,0 +1,209 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: bit_generator.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('bit__generator_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">bit_generator.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="bit__generator_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_NUMERIC_RANDOM_BIT_GENERATOR_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_NUMERIC_RANDOM_BIT_GENERATOR_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="engine_8hpp.html">NeForce/core/numeric/random/engine.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Engine, <span class="keywordtype">size_t</span> W = 64, <span class="keyword">typename</span> UIntType = u<span class="keywordtype">int</span>64_t&gt;</div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classneforce_1_1bit__generator.html">   29</a></span><span class="keyword">class </span><a class="code hl_function" href="classneforce_1_1bit__generator.html#a8352f3e016c73636b2fc8ea9c0934330">bit_generator</a> : <span class="keyword">public</span> random_engine&lt;bit_generator&lt;Engine, W, UIntType&gt;&gt; {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classneforce_1_1bit__generator.html#a96462d0b1b95af7c7fd9cd13ad61acac">   31</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1bit__generator.html#a96462d0b1b95af7c7fd9cd13ad61acac">engine_type</a> = Engine;   </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classneforce_1_1bit__generator.html#a3c6095838881392d75020c0909bc175d">   32</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1bit__generator.html#a3c6095838881392d75020c0909bc175d">result_type</a> = UIntType; </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classneforce_1_1bit__generator.html#a6a35e331140f5dbfe45bd5f070b75b82">   34</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> <a class="code hl_variable" href="classneforce_1_1bit__generator.html#a6a35e331140f5dbfe45bd5f070b75b82">word_size</a> = W; </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span>&gt;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">friend</span> <span class="keyword">class </span>random_engine;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keyword">static_assert</span>(W &gt;= 1 &amp;&amp; W &lt;= 64, <span class="stringliteral">&quot;bit width must be in [1, 64]&quot;</span>);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keyword">static_assert</span>(W &lt;= <span class="keyword">sizeof</span>(UIntType) * 8, <span class="stringliteral">&quot;result type is too narrow for the requested bit width&quot;</span>);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="group___base_type_properties.html#gae89b1cceebf060e6fc2c22b76bc69869">is_integral_v&lt;UIntType&gt;</a> &amp;&amp; <a class="code hl_variable" href="group___base_type_properties.html#gac9972d3fcdfbd07845ace4d76f7a745f">is_unsigned_v&lt;UIntType&gt;</a>, <span class="stringliteral">&quot;result type must be an unsigned integral type&quot;</span>);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> source_bits = <a class="code hl_function" href="group___random_generators.html#ga8792ed7c3df7f3edabc6e488f402277b">engine_word_bits&lt;Engine&gt;</a>(); </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">static_assert</span>(source_bits &gt;= 1 &amp;&amp; source_bits &lt;= 64, <span class="stringliteral">&quot;engine word bits must be in [1, 64]&quot;</span>);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    Engine engine_{};      </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> buffer_ = 0;  </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordtype">size_t</span> available_ = 0; </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> word_bits() noexcept { <span class="keywordflow">return</span> W; }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    result_type generate_word() noexcept {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>result_type<span class="keyword">&gt;</span>(extract_bits(buffer_, available_, engine_, W));</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    }</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classneforce_1_1bit__generator.html#a8352f3e016c73636b2fc8ea9c0934330">   62</a></span>    <a class="code hl_function" href="classneforce_1_1bit__generator.html#a8352f3e016c73636b2fc8ea9c0934330">bit_generator</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> SeedType&gt;</div>
+<div class="foldopen" id="foldopen00070" data-start="{" data-end="}">
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classneforce_1_1bit__generator.html#a2077b504e25c5c481afd4ba9db911b3c">   70</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1bit__generator.html#a2077b504e25c5c481afd4ba9db911b3c">bit_generator</a>(<span class="keyword">const</span> SeedType seed) noexcept :</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    engine_(seed) {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keyword">static_assert</span>(<a class="code hl_variable" href="group___base_type_properties.html#gae89b1cceebf060e6fc2c22b76bc69869">is_integral_v&lt;SeedType&gt;</a>, <span class="stringliteral">&quot;seed must be an integral type&quot;</span>);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    }</div>
+</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> SeedType&gt;</div>
+<div class="foldopen" id="foldopen00083" data-start="{" data-end="}">
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classneforce_1_1bit__generator.html#a640fd9e05fed610d725133b717265629">   83</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1bit__generator.html#a640fd9e05fed610d725133b717265629">set_seed</a>(<span class="keyword">const</span> SeedType seed) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keyword">static_assert</span>(<a class="code hl_variable" href="group___base_type_properties.html#gae89b1cceebf060e6fc2c22b76bc69869">is_integral_v&lt;SeedType&gt;</a>, <span class="stringliteral">&quot;seed must be an integral type&quot;</span>);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        engine_.set_seed(seed);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        buffer_ = 0;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        available_ = 0;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    }</div>
+</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classneforce_1_1bit__generator.html#a9cff4a31eb30d2b5e48291049d397ece">   94</a></span>    NEFORCE_NODISCARD Engine&amp; <a class="code hl_function" href="classneforce_1_1bit__generator.html#a9cff4a31eb30d2b5e48291049d397ece">base</a>() noexcept { <span class="keywordflow">return</span> engine_; }</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classneforce_1_1bit__generator.html#ac957062f2fc30e4d8f1dcf829cee9ec6">  100</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> Engine&amp; <a class="code hl_function" href="classneforce_1_1bit__generator.html#ac957062f2fc30e4d8f1dcf829cee9ec6">base</a>() const noexcept { <span class="keywordflow">return</span> engine_; }</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>};</div>
+</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> <span class="comment">// RandomGenerators</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_NUMERIC_RANDOM_BIT_GENERATOR_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1bit__generator_html_a2077b504e25c5c481afd4ba9db911b3c"><div class="ttname"><a href="classneforce_1_1bit__generator.html#a2077b504e25c5c481afd4ba9db911b3c">neforce::bit_generator::bit_generator</a></div><div class="ttdeci">bit_generator(const SeedType seed) noexcept</div><div class="ttdoc">带种子构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00070">bit_generator.hpp:70</a></div></div>
+<div class="ttc" id="aclassneforce_1_1bit__generator_html_a3c6095838881392d75020c0909bc175d"><div class="ttname"><a href="classneforce_1_1bit__generator.html#a3c6095838881392d75020c0909bc175d">neforce::bit_generator::result_type</a></div><div class="ttdeci">UIntType result_type</div><div class="ttdoc">结果类型</div><div class="ttdef"><b>定义</b> <a href="#l00032">bit_generator.hpp:32</a></div></div>
+<div class="ttc" id="aclassneforce_1_1bit__generator_html_a640fd9e05fed610d725133b717265629"><div class="ttname"><a href="classneforce_1_1bit__generator.html#a640fd9e05fed610d725133b717265629">neforce::bit_generator::set_seed</a></div><div class="ttdeci">void set_seed(const SeedType seed) noexcept</div><div class="ttdoc">设置随机数种子</div><div class="ttdef"><b>定义</b> <a href="#l00083">bit_generator.hpp:83</a></div></div>
+<div class="ttc" id="aclassneforce_1_1bit__generator_html_a6a35e331140f5dbfe45bd5f070b75b82"><div class="ttname"><a href="classneforce_1_1bit__generator.html#a6a35e331140f5dbfe45bd5f070b75b82">neforce::bit_generator::word_size</a></div><div class="ttdeci">static constexpr size_t word_size</div><div class="ttdoc">每次生成的位数</div><div class="ttdef"><b>定义</b> <a href="#l00034">bit_generator.hpp:34</a></div></div>
+<div class="ttc" id="aclassneforce_1_1bit__generator_html_a8352f3e016c73636b2fc8ea9c0934330"><div class="ttname"><a href="classneforce_1_1bit__generator.html#a8352f3e016c73636b2fc8ea9c0934330">neforce::bit_generator::bit_generator</a></div><div class="ttdeci">bit_generator()=default</div><div class="ttdoc">默认构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1bit__generator_html_a96462d0b1b95af7c7fd9cd13ad61acac"><div class="ttname"><a href="classneforce_1_1bit__generator.html#a96462d0b1b95af7c7fd9cd13ad61acac">neforce::bit_generator::engine_type</a></div><div class="ttdeci">Engine engine_type</div><div class="ttdoc">底层引擎类型</div><div class="ttdef"><b>定义</b> <a href="#l00031">bit_generator.hpp:31</a></div></div>
+<div class="ttc" id="aclassneforce_1_1bit__generator_html_a9cff4a31eb30d2b5e48291049d397ece"><div class="ttname"><a href="classneforce_1_1bit__generator.html#a9cff4a31eb30d2b5e48291049d397ece">neforce::bit_generator::base</a></div><div class="ttdeci">Engine &amp; base() noexcept</div><div class="ttdoc">获取底层引擎</div><div class="ttdef"><b>定义</b> <a href="#l00094">bit_generator.hpp:94</a></div></div>
+<div class="ttc" id="aclassneforce_1_1bit__generator_html_ac957062f2fc30e4d8f1dcf829cee9ec6"><div class="ttname"><a href="classneforce_1_1bit__generator.html#ac957062f2fc30e4d8f1dcf829cee9ec6">neforce::bit_generator::base</a></div><div class="ttdeci">const Engine &amp; base() const noexcept</div><div class="ttdoc">获取底层引擎</div><div class="ttdef"><b>定义</b> <a href="#l00100">bit_generator.hpp:100</a></div></div>
+<div class="ttc" id="aengine_8hpp_html"><div class="ttname"><a href="engine_8hpp.html">engine.hpp</a></div><div class="ttdoc">随机数引擎公共设施</div></div>
+<div class="ttc" id="agroup___base_type_properties_html_gac9972d3fcdfbd07845ace4d76f7a745f"><div class="ttname"><a href="group___base_type_properties.html#gac9972d3fcdfbd07845ace4d76f7a745f">neforce::is_unsigned_v</a></div><div class="ttdeci">constexpr bool is_unsigned_v</div><div class="ttdoc">is_unsigned的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00978">type_traits.hpp:978</a></div></div>
+<div class="ttc" id="agroup___base_type_properties_html_gae89b1cceebf060e6fc2c22b76bc69869"><div class="ttname"><a href="group___base_type_properties.html#gae89b1cceebf060e6fc2c22b76bc69869">neforce::is_integral_v</a></div><div class="ttdeci">constexpr bool is_integral_v</div><div class="ttdoc">is_integral的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00889">type_traits.hpp:889</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga33de6a1cba865b86a4bc63036a465c0f"><div class="ttname"><a href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">neforce::uint64_t</a></div><div class="ttdeci">unsigned long long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00150">typeinfo/types.hpp:150</a></div></div>
+<div class="ttc" id="agroup___random_generators_html_ga8792ed7c3df7f3edabc6e488f402277b"><div class="ttname"><a href="group___random_generators.html#ga8792ed7c3df7f3edabc6e488f402277b">neforce::engine_word_bits</a></div><div class="ttdeci">constexpr size_t engine_word_bits() noexcept</div><div class="ttdoc">获取满足 UniformRandomBitGenerator 的引擎单次输出的均匀随机位数</div><div class="ttdef"><b>定义</b> <a href="engine_8hpp_source.html#l00104">engine.hpp:104</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>numeric</b></li><li class="navelem"><b>random</b></li><li class="navelem"><a href="bit__generator_8hpp.html">bit_generator.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

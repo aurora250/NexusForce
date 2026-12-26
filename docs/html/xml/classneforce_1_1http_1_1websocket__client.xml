@@ -1,0 +1,1318 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1websocket__client" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::websocket_client</compoundname>
+    <includes refid="websocket__client_8hpp" local="no">websocket_client.hpp</includes>
+    <innerclass refid="structneforce_1_1http_1_1websocket__client_1_1options" prot="public">neforce::http::websocket_client::options</innerclass>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="classneforce_1_1http_1_1websocket__client_1a99c6f0e8983f43eb806aafd98e9ffc4e" prot="private" static="no" strong="yes">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <name>read_result</name>
+        <qualifiedname>neforce::http::websocket_client::read_result</qualifiedname>
+        <enumvalue id="classneforce_1_1http_1_1websocket__client_1a99c6f0e8983f43eb806aafd98e9ffc4ea8d777f385d3dfec8815d20f7496026dc" prot="private">
+          <name>data</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1http_1_1websocket__client_1a99c6f0e8983f43eb806aafd98e9ffc4ea90272dda245ae1fb3cf197e91a8689dc" prot="private">
+          <name>timeout</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1http_1_1websocket__client_1a99c6f0e8983f43eb806aafd98e9ffc4ea349e686330723975502e9ef4f939a5ac" prot="private">
+          <name>closed</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1http_1_1websocket__client_1a99c6f0e8983f43eb806aafd98e9ffc4eacb5e100e5a9a3e7f6d1fd97512215282" prot="private">
+          <name>error</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="107" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="107" bodyend="112"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1aeb623387b092df5ab059c2bbadbe8ca8" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1ssl__client" kindref="compound">ssl_client</ref></type>
+        <definition>ssl_client neforce::http::websocket_client::client_</definition>
+        <argsstring></argsstring>
+        <name>client_</name>
+        <qualifiedname>neforce::http::websocket_client::client_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="114" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="114" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1aaaf66f3e6cc13860f696f8c14d641a81" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1http_1_1websocket__client_1_1options" kindref="compound">options</ref></type>
+        <definition>options neforce::http::websocket_client::options_</definition>
+        <argsstring></argsstring>
+        <name>options_</name>
+        <qualifiedname>neforce::http::websocket_client::options_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="115" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="115" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1afcbbbf8648f2dc55ae51795b45bd0e64" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; inner::message_assembler &gt;</type>
+        <definition>unique_ptr&lt;inner::message_assembler&gt; neforce::http::websocket_client::assembler_</definition>
+        <argsstring></argsstring>
+        <name>assembler_</name>
+        <qualifiedname>neforce::http::websocket_client::assembler_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="116" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="116" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1ae642eed10a293b75324c280ec14f3076" prot="private" static="no" mutable="no">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::http::websocket_client::read_buffer_</definition>
+        <argsstring></argsstring>
+        <name>read_buffer_</name>
+        <qualifiedname>neforce::http::websocket_client::read_buffer_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="117" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="117" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1a9a62fa069d4f79be01fd1edb9ba3d298" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1http_1_1websocket__deflate_1_1config" kindref="compound">websocket_deflate::config</ref></type>
+        <definition>websocket_deflate::config neforce::http::websocket_client::deflate_config_</definition>
+        <argsstring></argsstring>
+        <name>deflate_config_</name>
+        <qualifiedname>neforce::http::websocket_client::deflate_config_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="118" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="118" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1afbe5ff3d4a9b376ba79beabddeed133d" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1websocket__deflate" kindref="compound">websocket_deflate</ref> &gt;</type>
+        <definition>unique_ptr&lt;websocket_deflate&gt; neforce::http::websocket_client::compressor_</definition>
+        <argsstring></argsstring>
+        <name>compressor_</name>
+        <qualifiedname>neforce::http::websocket_client::compressor_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="119" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="119" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1a4d588e066561c5ee196460fbcbd20baf" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1websocket__deflate" kindref="compound">websocket_deflate</ref> &gt;</type>
+        <definition>unique_ptr&lt;websocket_deflate&gt; neforce::http::websocket_client::decompressor_</definition>
+        <argsstring></argsstring>
+        <name>decompressor_</name>
+        <qualifiedname>neforce::http::websocket_client::decompressor_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="120" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="120" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1addb67e0f0443791b63f2156faa7f75e6" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::websocket_client::sec_websocket_key_</definition>
+        <argsstring></argsstring>
+        <name>sec_websocket_key_</name>
+        <qualifiedname>neforce::http::websocket_client::sec_websocket_key_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="121" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1a7dc3fd6d73f14ad73887903e86a65310" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::websocket_client::subprotocol_</definition>
+        <argsstring></argsstring>
+        <name>subprotocol_</name>
+        <qualifiedname>neforce::http::websocket_client::subprotocol_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="122" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1a1a6a765186a4fe1c8a49a3fb39d5accd" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::websocket_client::extensions_</definition>
+        <argsstring></argsstring>
+        <name>extensions_</name>
+        <qualifiedname>neforce::http::websocket_client::extensions_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="123" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1a03ec44f7ed824929c2fea17b875b817a" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::websocket_client::error_</definition>
+        <argsstring></argsstring>
+        <name>error_</name>
+        <qualifiedname>neforce::http::websocket_client::error_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="124" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="124" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1a671cc6f1074702ee2d618d440c013d86" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::connected_</definition>
+        <argsstring></argsstring>
+        <name>connected_</name>
+        <qualifiedname>neforce::http::websocket_client::connected_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="125" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="125" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1aa61203e18b98456fac819aae536703ab" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::closing_</definition>
+        <argsstring></argsstring>
+        <name>closing_</name>
+        <qualifiedname>neforce::http::websocket_client::closing_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="126" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="126" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1a7a02eaf6204c546718227233ef12c54e" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::closed_</definition>
+        <argsstring></argsstring>
+        <name>closed_</name>
+        <qualifiedname>neforce::http::websocket_client::closed_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="127" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="127" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1a9bf105347d6b26bd55e24fb79a13f00b" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::outgoing_fragmented_</definition>
+        <argsstring></argsstring>
+        <name>outgoing_fragmented_</name>
+        <qualifiedname>neforce::http::websocket_client::outgoing_fragmented_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="128" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="128" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__client_1a544176e0a46b23857eb1b9f4a0235134" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::outgoing_compressed_</definition>
+        <argsstring></argsstring>
+        <name>outgoing_compressed_</name>
+        <qualifiedname>neforce::http::websocket_client::outgoing_compressed_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="129" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="129" bodyend="129"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a6457ebfe78fcc60fcc66bccb3f68e727" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::transport_open</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>transport_open</name>
+        <qualifiedname>neforce::http::websocket_client::transport_open</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="131" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1ac3d1513ed70f7fb1ef31e91c2749e2fa" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::websocket_client::build_handshake_request</definition>
+        <argsstring>(const url &amp;target, string_view key) const</argsstring>
+        <name>build_handshake_request</name>
+        <qualifiedname>neforce::http::websocket_client::build_handshake_request</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1url" kindref="compound">url</ref> &amp;</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="132" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a8e9ef13900cfb37cb5608c4862f8d8da" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::websocket_client::apply_handshake_response</definition>
+        <argsstring>(string_view head, const string &amp;expected_accept)</argsstring>
+        <name>apply_handshake_response</name>
+        <qualifiedname>neforce::http::websocket_client::apply_handshake_response</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>head</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>expected_accept</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="133" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1aa77b1ac6e49160d9048d3f728799c033" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::websocket_client::configure_tls</definition>
+        <argsstring>(const url &amp;target)</argsstring>
+        <name>configure_tls</name>
+        <qualifiedname>neforce::http::websocket_client::configure_tls</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1url" kindref="compound">url</ref> &amp;</type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="134" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a5fc515801d3952c5ffc78950f06a481d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::write_frame</definition>
+        <argsstring>(websocket_opcode opcode, string_view payload, bool fin, bool rsv1)</argsstring>
+        <name>write_frame</name>
+        <qualifiedname>neforce::http::websocket_client::write_frame</qualifiedname>
+        <param>
+          <type>websocket_opcode</type>
+          <declname>opcode</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>payload</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>fin</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>rsv1</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="135" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a2929b821f223b338f880015c0d7226b0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>read_result</type>
+        <definition>read_result neforce::http::websocket_client::read_more</definition>
+        <argsstring>(milliseconds timeout)</argsstring>
+        <name>read_more</name>
+        <qualifiedname>neforce::http::websocket_client::read_more</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>timeout</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="136" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a68d429d18467cc1aea217a88ec36f189" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::process_read_buffer</definition>
+        <argsstring>(websocket_client_message &amp;message)</argsstring>
+        <name>process_read_buffer</name>
+        <qualifiedname>neforce::http::websocket_client::process_read_buffer</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1websocket__client__message" kindref="compound">websocket_client_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="137" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a11f9e18d6582bfd472747a6dd1571c24" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::websocket_client::handle_close_frame</definition>
+        <argsstring>(string_view payload, websocket_client_message &amp;message)</argsstring>
+        <name>handle_close_frame</name>
+        <qualifiedname>neforce::http::websocket_client::handle_close_frame</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>payload</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1websocket__client__message" kindref="compound">websocket_client_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="138" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a6f56d8e4c563ff265045db0424f2ae2d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::websocket_client::protocol_failure</definition>
+        <argsstring>(websocket_client_message &amp;message, inner::ws_frame_error error)</argsstring>
+        <name>protocol_failure</name>
+        <qualifiedname>neforce::http::websocket_client::protocol_failure</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1websocket__client__message" kindref="compound">websocket_client_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>inner::ws_frame_error</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="139" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a76d89c1fdcfb316fb771459bc70962cf" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::websocket_client::shutdown_transport</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>shutdown_transport</name>
+        <qualifiedname>neforce::http::websocket_client::shutdown_transport</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="140" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1ae0cd40b8a5b6629f1d9134191b07efb2" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::websocket_client::websocket_client</definition>
+        <argsstring>(reactor &amp;ctx)</argsstring>
+        <name>websocket_client</name>
+        <qualifiedname>neforce::http::websocket_client::websocket_client</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ctx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步 I/O 执行上下文 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="147" column="14"/>
+        <references refid="classneforce_1_1http_1_1websocket__client_1ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1ae25e85124939d30588ef42324d54fc60" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::websocket_client::~websocket_client</definition>
+        <argsstring>()</argsstring>
+        <name>~websocket_client</name>
+        <qualifiedname>neforce::http::websocket_client::~websocket_client</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="149" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a3d7720e89a377bbea3a1100bf44376db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::websocket_client::websocket_client</definition>
+        <argsstring>(const websocket_client &amp;)=delete</argsstring>
+        <name>websocket_client</name>
+        <qualifiedname>neforce::http::websocket_client::websocket_client</qualifiedname>
+        <param>
+          <type>const websocket_client &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="151" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1aad50129854cbf812985c29a73dffcb5d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1websocket__client_1ae0cd40b8a5b6629f1d9134191b07efb2" kindref="member">websocket_client</ref> &amp;</type>
+        <definition>websocket_client &amp; neforce::http::websocket_client::operator=</definition>
+        <argsstring>(const websocket_client &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::http::websocket_client::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1http_1_1websocket__client_1ae0cd40b8a5b6629f1d9134191b07efb2" kindref="member">websocket_client</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="152" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a7c48eaa0cbd7ae3a55b7415bce702487" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::websocket_client::websocket_client</definition>
+        <argsstring>(websocket_client &amp;&amp;) noexcept=delete</argsstring>
+        <name>websocket_client</name>
+        <qualifiedname>neforce::http::websocket_client::websocket_client</qualifiedname>
+        <param>
+          <type>websocket_client &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="153" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a63daa3d3e4d475ef2f635f8ee862e5ec" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1websocket__client_1ae0cd40b8a5b6629f1d9134191b07efb2" kindref="member">websocket_client</ref> &amp;</type>
+        <definition>websocket_client &amp; neforce::http::websocket_client::operator=</definition>
+        <argsstring>(websocket_client &amp;&amp;) noexcept=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::http::websocket_client::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1websocket__client_1ae0cd40b8a5b6629f1d9134191b07efb2" kindref="member">websocket_client</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="154" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a0969fc9495d83911fb31cf5aea2fb68d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::websocket_client::set_ssl_context</definition>
+        <argsstring>(ssl_context ctx)</argsstring>
+        <name>set_ssl_context</name>
+        <qualifiedname>neforce::http::websocket_client::set_ssl_context</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1ssl__context" kindref="compound">ssl_context</ref></type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+<para>设置 wss 使用的 SSL 上下文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ctx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SSL 上下文 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当前已连接时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="161" column="10"/>
+        <references refid="classneforce_1_1http_1_1websocket__client_1a0969fc9495d83911fb31cf5aea2fb68d">set_ssl_context</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1a0969fc9495d83911fb31cf5aea2fb68d">set_ssl_context</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1af4811c4232a67025dadff38e2979de99" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::websocket_client::connect</definition>
+        <argsstring>(const string &amp;ws_url)</argsstring>
+        <name>connect</name>
+        <qualifiedname>neforce::http::websocket_client::connect</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>ws_url</declname>
+        </param>
+        <briefdescription>
+<para>连接到 WebSocket 服务端 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ws_url</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>ws://</computeroutput> 或 <computeroutput>wss://</computeroutput> URL </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1network__exception" kindref="compound">network_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>URL 非法、连接失败或握手超时时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structwebsocket__exception" kindref="compound">websocket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>握手响应校验失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当前已连接或参数非法时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="170" column="10"/>
+        <references refid="classneforce_1_1http_1_1websocket__client_1af4811c4232a67025dadff38e2979de99">connect</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1af4811c4232a67025dadff38e2979de99">connect</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1a5075bdb8cc417ee01f12cc1150c9c9ff">connect</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a5075bdb8cc417ee01f12cc1150c9c9ff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::websocket_client::connect</definition>
+        <argsstring>(const string &amp;ws_url, const options &amp;opts)</argsstring>
+        <name>connect</name>
+        <qualifiedname>neforce::http::websocket_client::connect</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>ws_url</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1websocket__client_1_1options" kindref="compound">options</ref> &amp;</type>
+          <declname>opts</declname>
+        </param>
+        <briefdescription>
+<para>使用指定选项连接到 WebSocket 服务端 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ws_url</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><computeroutput>ws://</computeroutput> 或 <computeroutput>wss://</computeroutput> URL </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>opts</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>连接选项 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1network__exception" kindref="compound">network_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>URL 非法、连接失败或握手超时时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structwebsocket__exception" kindref="compound">websocket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>握手响应校验失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当前已连接或参数非法时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="180" column="10"/>
+        <references refid="classneforce_1_1http_1_1websocket__client_1af4811c4232a67025dadff38e2979de99">connect</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1aa8c1dec77216a452d85252a1ff0d9927" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::is_open</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_open</name>
+        <qualifiedname>neforce::http::websocket_client::is_open</qualifiedname>
+        <briefdescription>
+<para>检查连接是否可以继续发送数据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已完成握手且未进入关闭流程时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="186" column="11"/>
+        <references refid="classneforce_1_1http_1_1websocket__client_1aa8c1dec77216a452d85252a1ff0d9927">is_open</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1aa8c1dec77216a452d85252a1ff0d9927">is_open</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1ae44c4aff854be7fbee63d7efa32b244d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::is_closing</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_closing</name>
+        <qualifiedname>neforce::http::websocket_client::is_closing</qualifiedname>
+        <briefdescription>
+<para>检查是否已发送关闭帧并等待对端关闭 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已进入关闭流程返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="192" column="11"/>
+        <references refid="classneforce_1_1http_1_1websocket__client_1ae44c4aff854be7fbee63d7efa32b244d">is_closing</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1ae44c4aff854be7fbee63d7efa32b244d">is_closing</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a9168c1aa6c509ea6af2da7364557880d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::send_text</definition>
+        <argsstring>(string_view text, bool fin=true)</argsstring>
+        <name>send_text</name>
+        <qualifiedname>neforce::http::websocket_client::send_text</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>fin</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>发送文本消息 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-8 文本 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fin</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否为消息的最后一帧，传 false 后必须用 <computeroutput><ref refid="classneforce_1_1http_1_1websocket__client_1ac7b36137743c0b934ee8a60e40f3bdbe" kindref="member">send_continuation</ref></computeroutput> 继续 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>发送成功返回 true，连接不可用或写入失败返回 false 并关闭连接 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>单帧文本不是合法 UTF-8，或分片状态非法时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="201" column="10"/>
+        <references refid="classneforce_1_1http_1_1websocket__client_1a9168c1aa6c509ea6af2da7364557880d">send_text</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1a9168c1aa6c509ea6af2da7364557880d">send_text</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1aa8236eef3b2df8b108a754d3b9de93fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::send_binary</definition>
+        <argsstring>(string_view data, bool fin=true)</argsstring>
+        <name>send_binary</name>
+        <qualifiedname>neforce::http::websocket_client::send_binary</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>fin</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>发送二进制消息 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>二进制数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fin</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否为消息的最后一帧，传 false 后必须用 <computeroutput><ref refid="classneforce_1_1http_1_1websocket__client_1ac7b36137743c0b934ee8a60e40f3bdbe" kindref="member">send_continuation</ref></computeroutput> 继续 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>发送成功返回 true，连接不可用或写入失败返回 false 并关闭连接 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分片状态非法时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="210" column="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1http_1_1websocket__client_1aa8236eef3b2df8b108a754d3b9de93fe">send_binary</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1aa8236eef3b2df8b108a754d3b9de93fe">send_binary</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1ac7b36137743c0b934ee8a60e40f3bdbe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::send_continuation</definition>
+        <argsstring>(string_view data, bool fin=true)</argsstring>
+        <name>send_continuation</name>
+        <qualifiedname>neforce::http::websocket_client::send_continuation</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>fin</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>发送分片消息的后续片段 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>片段数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fin</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否为消息的最后一帧 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>发送成功返回 true，连接不可用或写入失败返回 false 并关闭连接 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当前没有进行中的分片消息时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="219" column="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1http_1_1websocket__client_1ac7b36137743c0b934ee8a60e40f3bdbe">send_continuation</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1ac7b36137743c0b934ee8a60e40f3bdbe">send_continuation</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a8d320de0009e76f48ea1e851cd3f38c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::ping</definition>
+        <argsstring>(string_view payload={})</argsstring>
+        <name>ping</name>
+        <qualifiedname>neforce::http::websocket_client::ping</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>payload</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>发送 Ping 帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>payload</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最多 125 字节的负载 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>发送成功返回 true，连接不可用或写入失败返回 false 并关闭连接 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>负载超过 125 字节时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="227" column="10"/>
+        <references refid="classneforce_1_1http_1_1websocket__client_1a8d320de0009e76f48ea1e851cd3f38c1">ping</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1a8d320de0009e76f48ea1e851cd3f38c1">ping</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a99f820fc59754b97dbf6c9e38c5dadd6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::send_pong</definition>
+        <argsstring>(string_view payload={})</argsstring>
+        <name>send_pong</name>
+        <qualifiedname>neforce::http::websocket_client::send_pong</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>payload</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>发送 Pong 帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>payload</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最多 125 字节的负载 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>发送成功返回 true；连接不可用或写入失败返回 false 并关闭连接 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>负载超过 125 字节时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="235" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1ae46d4e5b39db552e93186f94df0b9b9f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::websocket_client::close</definition>
+        <argsstring>(websocket_status status=websocket_status::normal_closure, string_view reason={})</argsstring>
+        <name>close</name>
+        <qualifiedname>neforce::http::websocket_client::close</qualifiedname>
+        <param>
+          <type>websocket_status</type>
+          <declname>status</declname>
+          <defval>websocket_status::normal_closure</defval>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>reason</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>执行关闭握手 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>status</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>关闭状态码，必须是可发送的标准或私有状态码 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>reason</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>UTF-8 关闭原因，最多 123 字节 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>状态码不可发送、原因过长或不是合法 UTF-8 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="243" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a3ce2aa4f160fb04b4af65e86f4a5be0f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1websocket__client__message" kindref="compound">websocket_client_message</ref></type>
+        <definition>websocket_client_message neforce::http::websocket_client::receive</definition>
+        <argsstring>()</argsstring>
+        <name>receive</name>
+        <qualifiedname>neforce::http::websocket_client::receive</qualifiedname>
+        <briefdescription>
+<para>使用默认接收超时接收下一条完整消息 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>接收结果 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>默认接收超时为零时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="250" column="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a3285d7a430978a9896297c82315863d3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1websocket__client__message" kindref="compound">websocket_client_message</ref></type>
+        <definition>websocket_client_message neforce::http::websocket_client::receive</definition>
+        <argsstring>(milliseconds timeout)</argsstring>
+        <name>receive</name>
+        <qualifiedname>neforce::http::websocket_client::receive</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>timeout</declname>
+        </param>
+        <briefdescription>
+<para>接收下一条完整消息 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本次调用的总超时时间，必须为正数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>接收结果 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>超时为零或负数时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="258" column="30"/>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a20db8eb73711d48dfd82fe3ee381e181" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+        <definition>const string &amp; neforce::http::websocket_client::subprotocol</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>subprotocol</name>
+        <qualifiedname>neforce::http::websocket_client::subprotocol</qualifiedname>
+        <briefdescription>
+<para>获取协商后的子协议 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>子协议名称，未协商返回空字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="264" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a70c350f5d4db566ced0663be718eaf8d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_client::deflate_active</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>deflate_active</name>
+        <qualifiedname>neforce::http::websocket_client::deflate_active</qualifiedname>
+        <briefdescription>
+<para>检查是否已启用 permessage-deflate </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已协商并启用压缩返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="270" column="11"/>
+        <references refid="classneforce_1_1http_1_1websocket__client_1a70c350f5d4db566ced0663be718eaf8d">deflate_active</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1a70c350f5d4db566ced0663be718eaf8d">deflate_active</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1a4bb5e580f955283dcb7088ceb3d72820" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1http_1_1websocket__deflate_1_1config" kindref="compound">websocket_deflate::config</ref> &amp;</type>
+        <definition>const websocket_deflate::config &amp; neforce::http::websocket_client::deflate_config</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>deflate_config</name>
+        <qualifiedname>neforce::http::websocket_client::deflate_config</qualifiedname>
+        <briefdescription>
+<para>获取协商后的 permessage-deflate 配置 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>压缩配置的常量引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="276" column="38"/>
+        <references refid="classneforce_1_1http_1_1websocket__client_1a4bb5e580f955283dcb7088ceb3d72820">deflate_config</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1a4bb5e580f955283dcb7088ceb3d72820">deflate_config</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__client_1aa5abe38cec5af9cb5312d897309edaf3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+        <definition>const string &amp; neforce::http::websocket_client::extensions</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>extensions</name>
+        <qualifiedname>neforce::http::websocket_client::extensions</qualifiedname>
+        <briefdescription>
+<para>获取协商后的 <computeroutput>Sec-WebSocket-Extensions</computeroutput> 响应值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>扩展响应头，未协商返回空字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="282" column="19"/>
+        <references refid="classneforce_1_1http_1_1websocket__client_1aa5abe38cec5af9cb5312d897309edaf3">extensions</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1aa5abe38cec5af9cb5312d897309edaf3">extensions</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>同步阻塞 WebSocket 客户端 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>使用示例： <programlisting><codeline><highlight class="normal">reactor<sp/>ctx;</highlight></codeline>
+<codeline><highlight class="normal"><ref refid="classneforce_1_1http_1_1websocket__client_1ae0cd40b8a5b6629f1d9134191b07efb2" kindref="member">websocket_client</ref><sp/>client(ctx);</highlight></codeline>
+<codeline><highlight class="normal">client.connect(</highlight><highlight class="stringliteral">&quot;wss://example.com/chat&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">client.send_text(</highlight><highlight class="stringliteral">&quot;hello&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3" kindref="member">message</ref><sp/>=<sp/>client.receive(<ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref>(5000));</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3" kindref="member">message</ref>.status<sp/>==<sp/><ref refid="group___web_socket_1gga659f99d5bb67a7b8a83efdb623251adca78e731027d8fd50ed642340b7c9a63b3" kindref="member">websocket_receive_status::message</ref>)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___console_i_o_1ga9c4e1ac58957b1892c3091006222f66b" kindref="member">println</ref>(<ref refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3" kindref="member">message</ref>.data);</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+<codeline><highlight class="normal">client.close();</highlight></codeline>
+</programlisting></para>
+<para><simplesect kind="note"><para>非异步、非线程安全 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="86" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="86" bodyend="283"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a8e9ef13900cfb37cb5608c4862f8d8da" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>apply_handshake_response</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1afcbbbf8648f2dc55ae51795b45bd0e64" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>assembler_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1ac3d1513ed70f7fb1ef31e91c2749e2fa" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>build_handshake_request</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1aeb623387b092df5ab059c2bbadbe8ca8" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>client_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1ae46d4e5b39db552e93186f94df0b9b9f" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>close</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a7a02eaf6204c546718227233ef12c54e" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>closed_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1aa61203e18b98456fac819aae536703ab" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>closing_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1afbe5ff3d4a9b376ba79beabddeed133d" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>compressor_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1aa77b1ac6e49160d9048d3f728799c033" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>configure_tls</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1af4811c4232a67025dadff38e2979de99" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>connect</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a5075bdb8cc417ee01f12cc1150c9c9ff" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>connect</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a671cc6f1074702ee2d618d440c013d86" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>connected_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a4d588e066561c5ee196460fbcbd20baf" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>decompressor_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a70c350f5d4db566ced0663be718eaf8d" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>deflate_active</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a4bb5e580f955283dcb7088ceb3d72820" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>deflate_config</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a9a62fa069d4f79be01fd1edb9ba3d298" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>deflate_config_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a03ec44f7ed824929c2fea17b875b817a" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>error_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1aa5abe38cec5af9cb5312d897309edaf3" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>extensions</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a1a6a765186a4fe1c8a49a3fb39d5accd" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>extensions_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a11f9e18d6582bfd472747a6dd1571c24" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>handle_close_frame</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1ae44c4aff854be7fbee63d7efa32b244d" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>is_closing</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1aa8c1dec77216a452d85252a1ff0d9927" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>is_open</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1aad50129854cbf812985c29a73dffcb5d" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a63daa3d3e4d475ef2f635f8ee862e5ec" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1aaaf66f3e6cc13860f696f8c14d641a81" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>options_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a544176e0a46b23857eb1b9f4a0235134" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>outgoing_compressed_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a9bf105347d6b26bd55e24fb79a13f00b" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>outgoing_fragmented_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a8d320de0009e76f48ea1e851cd3f38c1" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>ping</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a68d429d18467cc1aea217a88ec36f189" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>process_read_buffer</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a6f56d8e4c563ff265045db0424f2ae2d" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>protocol_failure</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1ae642eed10a293b75324c280ec14f3076" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>read_buffer_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a2929b821f223b338f880015c0d7226b0" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>read_more</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a99c6f0e8983f43eb806aafd98e9ffc4e" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>read_result</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a3ce2aa4f160fb04b4af65e86f4a5be0f" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>receive</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a3285d7a430978a9896297c82315863d3" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>receive</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1addb67e0f0443791b63f2156faa7f75e6" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>sec_websocket_key_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1aa8236eef3b2df8b108a754d3b9de93fe" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>send_binary</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1ac7b36137743c0b934ee8a60e40f3bdbe" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>send_continuation</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a99f820fc59754b97dbf6c9e38c5dadd6" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>send_pong</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a9168c1aa6c509ea6af2da7364557880d" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>send_text</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a0969fc9495d83911fb31cf5aea2fb68d" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>set_ssl_context</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a76d89c1fdcfb316fb771459bc70962cf" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>shutdown_transport</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a20db8eb73711d48dfd82fe3ee381e181" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>subprotocol</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a7dc3fd6d73f14ad73887903e86a65310" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>subprotocol_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a6457ebfe78fcc60fcc66bccb3f68e727" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>transport_open</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1ae0cd40b8a5b6629f1d9134191b07efb2" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>websocket_client</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a3d7720e89a377bbea3a1100bf44376db" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>websocket_client</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a7c48eaa0cbd7ae3a55b7415bce702487" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>websocket_client</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1a5fc515801d3952c5ffc78950f06a481d" prot="private" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>write_frame</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__client_1ae25e85124939d30588ef42324d54fc60" prot="public" virt="non-virtual"><scope>neforce::http::websocket_client</scope><name>~websocket_client</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['项目简介_0',['📖 项目简介',['../index.html#autotoc_md2',1,'']]]
+  ['错误码_0',['错误码',['../group___error_code.html',1,'']]],
+  ['错误_1',['I/O 错误',['../group___i_o_error.html',1,'']]]
 ];

@@ -1,9 +1,131 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___lock_free_queue" kind="group">
     <compoundname>LockFreeQueue</compoundname>
     <title>无锁队列</title>
+    <innerclass refid="structneforce_1_1lock__free__queue__traits" prot="public">neforce::lock_free_queue_traits</innerclass>
     <innerclass refid="classneforce_1_1lock__free__queue" prot="public">neforce::lock_free_queue</innerclass>
+    <innerclass refid="classneforce_1_1producer__token" prot="public">neforce::producer_token</innerclass>
+    <innerclass refid="classneforce_1_1consumer__token" prot="public">neforce::consumer_token</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___lock_free_queue_1ga0f00cee6960a6b7c28ec63a6a44b0067" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename Traits</type>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>neforce::producer_token::producer_token</definition>
+        <argsstring>(lock_free_queue&lt; T, Traits &gt; &amp;queue)</argsstring>
+        <name>producer_token</name>
+        <qualifiedname>neforce::producer_token::producer_token</qualifiedname>
+        <param>
+          <type>lock_free_queue&lt; T, Traits &gt; &amp;</type>
+          <declname>queue</declname>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>元素类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Traits</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>队列特征 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>关联的无锁队列 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="249" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2908" bodyend="2913"/>
+        <references refid="group___lock_free_queue_1ga0f00cee6960a6b7c28ec63a6a44b0067" compoundref="lock__free__queue_8hpp" startline="2908" endline="2913">neforce::producer_token::producer_token</references>
+        <referencedby refid="classneforce_1_1producer__token_1a7e76c54299cf85b412619f917820f350" compoundref="lock__free__queue_8hpp" startline="268" endline="271">neforce::producer_token::operator=</referencedby>
+        <referencedby refid="group___lock_free_queue_1ga0f00cee6960a6b7c28ec63a6a44b0067" compoundref="lock__free__queue_8hpp" startline="2908" endline="2913">neforce::producer_token::producer_token</referencedby>
+        <referencedby refid="classneforce_1_1producer__token_1a3ab813ae68863b90d8eeab2bc4c8587c" compoundref="lock__free__queue_8hpp" startline="255" endline="261">neforce::producer_token::producer_token</referencedby>
+        <referencedby refid="classneforce_1_1producer__token_1afc6c788ba47d76cf859752060f9fc7ce" compoundref="lock__free__queue_8hpp" startline="277" endline="285">neforce::producer_token::swap</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___lock_free_queue_1gabbb5b181820e560c0081c4a4c03d64e9" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename Traits</type>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>neforce::consumer_token::consumer_token</definition>
+        <argsstring>(lock_free_queue&lt; T, Traits &gt; &amp;queue)</argsstring>
+        <name>consumer_token</name>
+        <qualifiedname>neforce::consumer_token::consumer_token</qualifiedname>
+        <param>
+          <type>lock_free_queue&lt; T, Traits &gt; &amp;</type>
+          <declname>queue</declname>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>元素类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Traits</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>队列特征 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>关联的无锁队列 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="331" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="2916" bodyend="2919"/>
+        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="178">neforce::memory_order_release</references>
+        <referencedby refid="classneforce_1_1consumer__token_1a959f98aa540e539c444289c798aa6ccb" compoundref="lock__free__queue_8hpp" startline="337" endline="342">neforce::consumer_token::consumer_token</referencedby>
+        <referencedby refid="classneforce_1_1consumer__token_1a3734b1dd746fed06d920f531db4348df" compoundref="lock__free__queue_8hpp" startline="349" endline="352">neforce::consumer_token::operator=</referencedby>
+        <referencedby refid="classneforce_1_1consumer__token_1ad2b77fbfc0446326545e36e3346d796e" compoundref="lock__free__queue_8hpp" startline="358" endline="364">neforce::consumer_token::swap</referencedby>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
 <para>线程安全的无锁队列 </para>
     </briefdescription>

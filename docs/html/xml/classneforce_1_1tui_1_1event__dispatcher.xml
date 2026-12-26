@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1tui_1_1event__dispatcher" kind="class" language="C++" prot="public">
     <compoundname>neforce::tui::event_dispatcher</compoundname>
     <includes refid="event__dispatcher_8hpp" local="no">event_dispatcher.hpp</includes>
@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="74" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="74" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="88" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="88" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1tui_1_1event__dispatcher_1a2b484488d032993df614d60be69f3e12" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1tui_1_1component__base" kindref="compound">component_base</ref> *</type>
@@ -25,14 +25,27 @@
         <argsstring></argsstring>
         <name>last_mouse_target_</name>
         <qualifiedname>neforce::tui::event_dispatcher::last_mouse_target_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="75" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="75" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="89" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="89" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1event__dispatcher_1ae69e815dc16a341d6ec6c9cd39ff357c" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1tui_1_1component__base" kindref="compound">component_base</ref> *</type>
+        <definition>component_base* neforce::tui::event_dispatcher::mouse_capture_</definition>
+        <argsstring></argsstring>
+        <name>mouse_capture_</name>
+        <qualifiedname>neforce::tui::event_dispatcher::mouse_capture_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="90" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="90" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1tui_1_1event__dispatcher_1a7f1b2a3a482205f92a7c56e8a16669ec" prot="private" static="no" mutable="no">
         <type>scroll_drag_state</type>
@@ -46,7 +59,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="76" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="76" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="91" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="91" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1tui_1_1event__dispatcher_1a7a0c39437b061e5ad0e8ca7abf0ad361" prot="private" static="no" mutable="no">
         <type>scroll_drag_state *</type>
@@ -54,17 +67,16 @@
         <argsstring></argsstring>
         <name>drag_state_</name>
         <qualifiedname>neforce::tui::event_dispatcher::drag_state_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="77" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="77" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="92" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1tui_1_1event__dispatcher_1a1551de158754944fdf811a694e72a9dc" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void()&gt;</type>
+        <type>function&lt; void()&gt;</type>
         <definition>function&lt;void()&gt; neforce::tui::event_dispatcher::mark_dirty_</definition>
         <argsstring></argsstring>
         <name>mark_dirty_</name>
@@ -75,7 +87,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="78" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="78" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="93" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="93" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -230,6 +242,67 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="56" column="10"/>
       </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1event__dispatcher_1a40a7ca00f9e0d2c5a5667ceef993b6b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::event_dispatcher::dispatch_paste</definition>
+        <argsstring>(const paste_event &amp;e, component_base *root)</argsstring>
+        <name>dispatch_paste</name>
+        <qualifiedname>neforce::tui::event_dispatcher::dispatch_paste</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1tui_1_1paste__event" kindref="compound">paste_event</ref> &amp;</type>
+          <declname>e</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1tui_1_1component__base" kindref="compound">component_base</ref> *</type>
+          <declname>root</declname>
+        </param>
+        <briefdescription>
+<para>分发粘贴事件 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>粘贴事件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>root</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>根组件 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true 表示事件已被处理 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="65" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1event__dispatcher_1ac5f6b0beb85e2f9d781099e3197d7d11" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::event_dispatcher::is_dragging</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_dragging</name>
+        <qualifiedname>neforce::tui::event_dispatcher::is_dragging</qualifiedname>
+        <briefdescription>
+<para>是否正在拖拽滚动条 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>滚动条拖拽进行中返回true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="71" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="71" bodyend="71"/>
+      </memberdef>
       <memberdef kind="function" id="classneforce_1_1tui_1_1event__dispatcher_1a0196ebdba5f78bb70099975db7ebb1fc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::tui::event_dispatcher::set_dirty_callback</definition>
@@ -237,7 +310,7 @@
         <name>set_dirty_callback</name>
         <qualifiedname>neforce::tui::event_dispatcher::set_dirty_callback</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void()&gt;</type>
+          <type>function&lt; void()&gt;</type>
           <declname>cb</declname>
         </param>
         <briefdescription>
@@ -259,8 +332,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="64" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="64" bodyend="64"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="78" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="78" bodyend="78"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -269,16 +342,19 @@
     <detaileddescription>
 <para>管理键盘/鼠标事件的完整分发流程，包括焦点导航、 滚动条交互状态机、元素点击检测和悬停追踪。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="31" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="31" bodyend="79"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" line="31" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/event_dispatcher.hpp" bodystart="31" bodyend="94"/>
     <listofallmembers>
       <member refid="classneforce_1_1tui_1_1event__dispatcher_1afd4542d7d534c156d6e3bc3eb82a156a" prot="public" virt="non-virtual"><scope>neforce::tui::event_dispatcher</scope><name>dispatch_key</name></member>
       <member refid="classneforce_1_1tui_1_1event__dispatcher_1a95186407b81e9d5b605a6ef5654b0763" prot="public" virt="non-virtual"><scope>neforce::tui::event_dispatcher</scope><name>dispatch_mouse</name></member>
+      <member refid="classneforce_1_1tui_1_1event__dispatcher_1a40a7ca00f9e0d2c5a5667ceef993b6b9" prot="public" virt="non-virtual"><scope>neforce::tui::event_dispatcher</scope><name>dispatch_paste</name></member>
       <member refid="classneforce_1_1tui_1_1event__dispatcher_1a7a0c39437b061e5ad0e8ca7abf0ad361" prot="private" virt="non-virtual"><scope>neforce::tui::event_dispatcher</scope><name>drag_state_</name></member>
       <member refid="classneforce_1_1tui_1_1event__dispatcher_1a7f1b2a3a482205f92a7c56e8a16669ec" prot="private" virt="non-virtual"><scope>neforce::tui::event_dispatcher</scope><name>drag_state_storage_</name></member>
       <member refid="classneforce_1_1tui_1_1event__dispatcher_1a2b8aafd7c4708b28a8999a4d69c21e63" prot="public" virt="non-virtual"><scope>neforce::tui::event_dispatcher</scope><name>event_dispatcher</name></member>
       <member refid="classneforce_1_1tui_1_1event__dispatcher_1a814bc52b0a9b390e113368f295d08fca" prot="private" virt="non-virtual"><scope>neforce::tui::event_dispatcher</scope><name>focus_mgr_</name></member>
+      <member refid="classneforce_1_1tui_1_1event__dispatcher_1ac5f6b0beb85e2f9d781099e3197d7d11" prot="public" virt="non-virtual"><scope>neforce::tui::event_dispatcher</scope><name>is_dragging</name></member>
       <member refid="classneforce_1_1tui_1_1event__dispatcher_1a2b484488d032993df614d60be69f3e12" prot="private" virt="non-virtual"><scope>neforce::tui::event_dispatcher</scope><name>last_mouse_target_</name></member>
       <member refid="classneforce_1_1tui_1_1event__dispatcher_1a1551de158754944fdf811a694e72a9dc" prot="private" virt="non-virtual"><scope>neforce::tui::event_dispatcher</scope><name>mark_dirty_</name></member>
+      <member refid="classneforce_1_1tui_1_1event__dispatcher_1ae69e815dc16a341d6ec6c9cd39ff357c" prot="private" virt="non-virtual"><scope>neforce::tui::event_dispatcher</scope><name>mouse_capture_</name></member>
       <member refid="classneforce_1_1tui_1_1event__dispatcher_1a0196ebdba5f78bb70099975db7ebb1fc" prot="public" virt="non-virtual"><scope>neforce::tui::event_dispatcher</scope><name>set_dirty_callback</name></member>
     </listofallmembers>
   </compounddef>

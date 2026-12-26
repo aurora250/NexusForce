@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___b_crypt" kind="group">
+    <compoundname>BCrypt</compoundname>
+    <title>bcrypt</title>
+    <innerclass refid="structneforce_1_1bcrypt" prot="public">neforce::bcrypt</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___b_crypt_1gaf4e3f2c4c54ff0dd1c2a9eba6f3c4740" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::bcrypt_hash</definition>
+        <argsstring>(const string_view password, const uint32_t cost=12)</argsstring>
+        <name>bcrypt_hash</name>
+        <qualifiedname>neforce::bcrypt_hash</qualifiedname>
+        <param>
+          <type>const string_view</type>
+          <declname>password</declname>
+        </param>
+        <param>
+          <type>const uint32_t</type>
+          <declname>cost</declname>
+          <defval>12</defval>
+        </param>
+        <briefdescription>
+<para>bcrypt 哈希便捷函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>password</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>口令 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cost</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>计算成本，默认 12 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>60 字符的 <computeroutput>$2b$</computeroutput> 格式哈希 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当 cost 超出范围时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/kdf/bcrypt.hpp" line="95" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/kdf/bcrypt.hpp" bodystart="95" bodyend="97"/>
+        <references refid="group___b_crypt_1gaf4e3f2c4c54ff0dd1c2a9eba6f3c4740" compoundref="bcrypt_8hpp" startline="95" endline="97">neforce::bcrypt_hash</references>
+        <references refid="structneforce_1_1bcrypt_1a5d110e00af290876ccef556be96897b8">neforce::bcrypt::hash</references>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <referencedby refid="group___b_crypt_1gaf4e3f2c4c54ff0dd1c2a9eba6f3c4740" compoundref="bcrypt_8hpp" startline="95" endline="97">neforce::bcrypt_hash</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___b_crypt_1gae57f5e59e804447b4bb5e38125f19592" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::bcrypt_verify</definition>
+        <argsstring>(const string_view password, const string_view hash) noexcept</argsstring>
+        <name>bcrypt_verify</name>
+        <qualifiedname>neforce::bcrypt_verify</qualifiedname>
+        <param>
+          <type>const string_view</type>
+          <declname>password</declname>
+        </param>
+        <param>
+          <type>const string_view</type>
+          <declname>hash</declname>
+        </param>
+        <briefdescription>
+<para>bcrypt 校验便捷函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>password</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待校验口令 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hash</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>bcrypt 哈希 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>匹配返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/kdf/bcrypt.hpp" line="105" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/kdf/bcrypt.hpp" bodystart="105" bodyend="107"/>
+        <references refid="group___b_crypt_1gae57f5e59e804447b4bb5e38125f19592" compoundref="bcrypt_8hpp" startline="105" endline="107">neforce::bcrypt_verify</references>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <references refid="structneforce_1_1bcrypt_1a916f7abab40159988f79e81291d5bb4e">neforce::bcrypt::verify</references>
+        <referencedby refid="group___b_crypt_1gae57f5e59e804447b4bb5e38125f19592" compoundref="bcrypt_8hpp" startline="105" endline="107">neforce::bcrypt_verify</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>基于 Blowfish 的自适应口令哈希 </para>
+    </briefdescription>
+    <detaileddescription>
+<sect1 id="group___a_e_s128_1standards">
+<title>遵循的国际标准</title><para><itemizedlist>
+<listitem><para>**Niels Provos, David Mazières**：A Future-Adaptable Password Scheme (USENIX 1999) <ulink url="https://www.usenix.org/legacy/events/usenix99/provos/provos_html/">https://www.usenix.org/legacy/events/usenix99/provos/provos_html/</ulink></para>
+</listitem><listitem><para>**OpenBSD <computeroutput>crypt(3)</computeroutput>**：<computeroutput>$2b$</computeroutput> 模块化加密格式与 bcrypt 基准实现 <ulink url="https://man.openbsd.org/crypt.3">https://man.openbsd.org/crypt.3</ulink></para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="group___b_crypt_1format">
+<title>输出格式</title><para><computeroutput>$2b$CC$&lt;22 字符盐&gt;&lt;31 字符哈希&gt;</computeroutput>，共 60 个字符，其中：<itemizedlist>
+<listitem><para><computeroutput>CC</computeroutput> 为两位十进制 cost（4-31），实际迭代次数为 <computeroutput>2^cost</computeroutput></para>
+</listitem><listitem><para>盐与哈希均使用 bcrypt 专用 Base64 字母表 <computeroutput>./A-Za-z0-9</computeroutput></para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="group___b_crypt_1security">
+<title>安全说明</title><para><itemizedlist>
+<listitem><para>bcrypt 是**慢哈希**，cost 每增加 1 计算量翻倍；默认 12 约需数十毫秒</para>
+</listitem><listitem><para>口令超过 72 字节时仅前 72 字节参与运算（协议限制）</para>
+</listitem><listitem><para>校验使用常数时间比较，避免通过响应时间泄露前缀信息</para>
+</listitem></itemizedlist>
+</para>
+<para><simplesect kind="warning"><para>不要将 bcrypt 用于一般数据完整性校验；它只适用于口令存储。 </para>
+</simplesect>
+</para>
+</sect1>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,333 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: asn1.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('asn1_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">asn1.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="asn1_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_CRYPTO_ASN1_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_CRYPTO_ASN1_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="bigint_8hpp.html">NeForce/core/crypto/bigint.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="string_8hpp.html">NeForce/core/string/string.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="};">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="group___crypto.html#gaed92ba8818c606491ae1e56c17e8b0c5">   24</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___crypto.html#gaed92ba8818c606491ae1e56c17e8b0c5">asn1_class</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaed92ba8818c606491ae1e56c17e8b0c5a1c8a2a7c1511c01ee5158ec2ed99b749">   25</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggaed92ba8818c606491ae1e56c17e8b0c5a1c8a2a7c1511c01ee5158ec2ed99b749">universal</a> = 0,   </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaed92ba8818c606491ae1e56c17e8b0c5a3676d55f84497cbeadfc614c1b1b62fc">   26</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggaed92ba8818c606491ae1e56c17e8b0c5a3676d55f84497cbeadfc614c1b1b62fc">application</a> = 1, </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaed92ba8818c606491ae1e56c17e8b0c5a5c18ef72771564b7f43c497dc507aeab">   27</a></span>    <a class="code hl_class" href="classneforce_1_1context.html">context</a> = 2,     </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaed92ba8818c606491ae1e56c17e8b0c5afe98605c4fd6e7434fb6e1db37b30ef9">   28</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggaed92ba8818c606491ae1e56c17e8b0c5afe98605c4fd6e7434fb6e1db37b30ef9">private_</a> = 3     </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>};</div>
+</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="foldopen" id="foldopen00035" data-start="{" data-end="};">
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="group___crypto.html#ga9a526b611e00b4fed372cf23285e7e2a">   35</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___crypto.html#ga9a526b611e00b4fed372cf23285e7e2a">asn1_tag</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa84e2c64f38f78ba3ea5c905ab5a2da27">   36</a></span>    <span class="keywordtype">boolean</span> = 0x01,           </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa157db7df530023575515d366c9b672e8">   37</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa157db7df530023575515d366c9b672e8">integer</a> = 0x02,           </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aafddcd94632888c3e5c52b11777aaa89c">   38</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aafddcd94632888c3e5c52b11777aaa89c">bit_string</a> = 0x03,        </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa544e50c71af56a8e45412d59da76b2fd">   39</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa544e50c71af56a8e45412d59da76b2fd">octet_string</a> = 0x04,      </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa9e374dadbd88854fd5b2631a6b83a295">   40</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa9e374dadbd88854fd5b2631a6b83a295">null_value</a> = 0x05,        </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa130f43112bb8a7a7790ebfc08ee9d6af">   41</a></span>    <a class="code hl_class" href="classneforce_1_1oid.html">oid</a> = 0x06,               </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa4a4aacf9ffc1b0ab87fd1c2f3f0ff28e">   42</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa4a4aacf9ffc1b0ab87fd1c2f3f0ff28e">object_descriptor</a> = 0x07, </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa4bca24304861acde5770fdbe3cc2503b">   43</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa4bca24304861acde5770fdbe3cc2503b">real</a> = 0x09,              </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa837292cced46f73066764a6de97d6d20">   44</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa837292cced46f73066764a6de97d6d20">enumerated</a> = 0x0A,        </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa36dc0d8d7e9a22e4714c91e46318601a">   45</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa36dc0d8d7e9a22e4714c91e46318601a">utf8_string</a> = 0x0C,       </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aacdebec1c7a4e078308f07a0f2a28d692">   46</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aacdebec1c7a4e078308f07a0f2a28d692">relative_oid</a> = 0x0D,      </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa29f860e4960eb176e604a61853da3cf1">   47</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa29f860e4960eb176e604a61853da3cf1">numeric_string</a> = 0x12,    </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa960e458f8398b2ae84bccd10ef990823">   48</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa960e458f8398b2ae84bccd10ef990823">printable_string</a> = 0x13,  </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa510727205c72e33d1f66a4e351cc1c07">   49</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa510727205c72e33d1f66a4e351cc1c07">t61_string</a> = 0x14,        </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa35f31c441b037d9bcf2dd9f987a7ba00">   50</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa35f31c441b037d9bcf2dd9f987a7ba00">videotex_string</a> = 0x15,   </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aaa40cad616d14981fea8c245b3f07b580">   51</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aaa40cad616d14981fea8c245b3f07b580">ia5_string</a> = 0x16,        </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aaa2328b367b64e2a38c2573328fd7fbb4">   52</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aaa2328b367b64e2a38c2573328fd7fbb4">utc_time</a> = 0x17,          </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa9bb29d757d22d808d0da3b5af33d8bb3">   53</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa9bb29d757d22d808d0da3b5af33d8bb3">generalized_time</a> = 0x18,  </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa7dfaeb5aca70af82de2007fe1cf8f083">   54</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa7dfaeb5aca70af82de2007fe1cf8f083">graphic_string</a> = 0x19,    </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa71da02b600e7ad3a4aad2c951db5e6ef">   55</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa71da02b600e7ad3a4aad2c951db5e6ef">visible_string</a> = 0x1A,    </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa1c8f36433e84611fadeedf8247439c1e">   56</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa1c8f36433e84611fadeedf8247439c1e">general_string</a> = 0x1B,    </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa0a29f459680c794f1f0175fe4507130e">   57</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa0a29f459680c794f1f0175fe4507130e">universal_string</a> = 0x1C,  </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa29eab9cc25d744b3a5f56d9ffd851855">   58</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa29eab9cc25d744b3a5f56d9ffd851855">bmp_string</a> = 0x1E,        </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aafa1c731ead93e333a9180e16f968c01e">   59</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aafa1c731ead93e333a9180e16f968c01e">sequence</a> = 0x30,          </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aacdaeeeba9b4a4c5ebf042c0215a7bb0e">   60</a></span>    <a class="code hl_class" href="classneforce_1_1set.html">set</a> = 0x31                </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>};</div>
+</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="foldopen" id="foldopen00067" data-start="{" data-end="};">
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structneforce_1_1asn1__element.html">   67</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1asn1__element.html">asn1_element</a> {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structneforce_1_1asn1__element.html#a98af794d09d4c6fd13fed31c6bae64a3">   68</a></span>    <a class="code hl_enumeration" href="group___crypto.html#ga9a526b611e00b4fed372cf23285e7e2a">asn1_tag</a> <a class="code hl_variable" href="structneforce_1_1asn1__element.html#a98af794d09d4c6fd13fed31c6bae64a3">tag</a>;          </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structneforce_1_1asn1__element.html#a76e98024a997727e2bbe398dcea48ea2">   69</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1asn1__element.html#a76e98024a997727e2bbe398dcea48ea2">constructed</a>;      </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structneforce_1_1asn1__element.html#a4f87a63a02d1e3eb87b7e07eed092940">   70</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1asn1__element.html#a4f87a63a02d1e3eb87b7e07eed092940">header_size</a>;    </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structneforce_1_1asn1__element.html#aad5b0ab453b0bb4755d0efaf26233711">   71</a></span>    <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_variable" href="structneforce_1_1asn1__element.html#aad5b0ab453b0bb4755d0efaf26233711">value</a>; </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="structneforce_1_1asn1__element.html#ae4b8483cc63a6a9b9d9a51e789486047">   72</a></span>    <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_variable" href="structneforce_1_1asn1__element.html#ae4b8483cc63a6a9b9d9a51e789486047">raw</a>;   </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structneforce_1_1asn1__element.html#a4f70fe9d3a1b586c83159d2a6809a14f">   73</a></span>    <a class="code hl_enumeration" href="group___crypto.html#gaed92ba8818c606491ae1e56c17e8b0c5">asn1_class</a> <a class="code hl_variable" href="structneforce_1_1asn1__element.html#a4f70fe9d3a1b586c83159d2a6809a14f">tag_class</a>;  </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structneforce_1_1asn1__element.html#abe174d01a5379d0365f6844a98609f9c">   74</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_variable" href="structneforce_1_1asn1__element.html#abe174d01a5379d0365f6844a98609f9c">tag_number</a>;    </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>};</div>
+</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
+<div class="foldopen" id="foldopen00082" data-start="{" data-end="};">
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classneforce_1_1der__reader.html">   82</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1der__reader.html#a204ad52bbcb931609805b27f5f0f78ff">der_reader</a> {</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classneforce_1_1der__reader.html#a204ad52bbcb931609805b27f5f0f78ff">   88</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1der__reader.html#a204ad52bbcb931609805b27f5f0f78ff">der_reader</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classneforce_1_1der__reader.html#aa97da6cefcb5196b1156952c52e63eb4">   94</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1der__reader.html#aa97da6cefcb5196b1156952c52e63eb4">empty</a>() const noexcept;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classneforce_1_1der__reader.html#af41c4a178d0a4f1cc5724fcfa2b82ccf">  100</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="classneforce_1_1der__reader.html#af41c4a178d0a4f1cc5724fcfa2b82ccf">remaining</a>() const noexcept;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="classneforce_1_1der__reader.html#aca434338c421274f9917a9c4c5dea9cf">  107</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1der__reader.html#aca434338c421274f9917a9c4c5dea9cf">next</a>(<a class="code hl_struct" href="structneforce_1_1asn1__element.html">asn1_element</a>&amp; element);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="classneforce_1_1der__reader.html#ac95cb7ee6b2970c7ac2cde7d908cda4e">  114</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1der__reader.html#ac95cb7ee6b2970c7ac2cde7d908cda4e">enter</a>(const <a class="code hl_struct" href="structneforce_1_1asn1__element.html">asn1_element</a>&amp; element);</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="classneforce_1_1der__reader.html#a03d42fdadebf4c6c6284c7b1afaf9ad9">  120</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1der__reader.html#a03d42fdadebf4c6c6284c7b1afaf9ad9">leave</a>();</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>private:</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    struct context {</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keywordtype">size_t</span> offset;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    };</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data_;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordtype">size_t</span> offset_;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;context&gt;</a> stack_;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>};</div>
+</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span></div>
+<div class="foldopen" id="foldopen00137" data-start="{" data-end="};">
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="classneforce_1_1der__writer.html">  137</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1der__writer.html#ad4ec51a0ee83db6ef87f992f9ac309cf">der_writer</a> {</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="classneforce_1_1der__writer.html#ad4ec51a0ee83db6ef87f992f9ac309cf">  142</a></span>    <a class="code hl_function" href="classneforce_1_1der__writer.html#ad4ec51a0ee83db6ef87f992f9ac309cf">der_writer</a>();</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="classneforce_1_1der__writer.html#a4361a7188318bacc578b8e4bc65ecd63">  149</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1der__writer.html#a4361a7188318bacc578b8e4bc65ecd63">write_integer</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1bigint.html">bigint</a>&amp; value);</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="classneforce_1_1der__writer.html#ad469099d354703f104ee25d634ba319e">  155</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1der__writer.html#ad469099d354703f104ee25d634ba319e">write_octet_string</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> value);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="classneforce_1_1der__writer.html#a1b2af2852c57e3e8afc0a61651b9b7ca">  163</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1der__writer.html#a1b2af2852c57e3e8afc0a61651b9b7ca">write_bit_string</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> value, <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> unused_bits = 0);</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno"><a class="line" href="classneforce_1_1der__writer.html#ab2d42a117237a56bce9574169966171d">  169</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1der__writer.html#ab2d42a117237a56bce9574169966171d">write_oid</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> encoded_oid);</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="classneforce_1_1der__writer.html#a6293156da51c1bc3e870ca88e6be866e">  174</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1der__writer.html#a6293156da51c1bc3e870ca88e6be866e">begin_sequence</a>();</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="classneforce_1_1der__writer.html#a33a966ff333a9f2aa6cb923058b09528">  180</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1der__writer.html#a33a966ff333a9f2aa6cb923058b09528">end_sequence</a>();</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno"><a class="line" href="classneforce_1_1der__writer.html#a8d5caded35c926cca7731bd91f83780a">  187</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_function" href="classneforce_1_1der__writer.html#a8d5caded35c926cca7731bd91f83780a">finish</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span> </div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keyword">struct </span>sequence_frame {</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        <span class="keywordtype">size_t</span> content_offset;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    };</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="keywordtype">void</span> write_header(<a class="code hl_enumeration" href="group___crypto.html#ga9a526b611e00b4fed372cf23285e7e2a">asn1_tag</a> tag, <span class="keywordtype">size_t</span> content_length);</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> buffer_;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;sequence_frame&gt;</a> sequences_;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>};</div>
+</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span></div>
+<div class="foldopen" id="foldopen00205" data-start="{" data-end="};">
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno"><a class="line" href="classneforce_1_1oid.html">  205</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1oid.html#a7acbd10580fdf20500e0a6ca572192a8">oid</a> {</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="classneforce_1_1oid.html#a7acbd10580fdf20500e0a6ca572192a8">  210</a></span>    <a class="code hl_function" href="classneforce_1_1oid.html#a7acbd10580fdf20500e0a6ca572192a8">oid</a>() noexcept;</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span></div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno"><a class="line" href="classneforce_1_1oid.html#a095eb17583f97a1f3afdb393215670d0">  217</a></span>    NEFORCE_NODISCARD static <a class="code hl_class" href="classneforce_1_1optional.html">optional</a>&lt;<a class="code hl_function" href="classneforce_1_1oid.html#a7acbd10580fdf20500e0a6ca572192a8">oid</a>&gt; <a class="code hl_function" href="classneforce_1_1oid.html#a095eb17583f97a1f3afdb393215670d0">parse</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="classneforce_1_1oid.html#acc20a25954d4fdd8e8a65dfad9d3a607">encoded</a>);</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno"><a class="line" href="classneforce_1_1oid.html#acc20a25954d4fdd8e8a65dfad9d3a607">  223</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="classneforce_1_1oid.html#acc20a25954d4fdd8e8a65dfad9d3a607">encoded</a>() const noexcept;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span></div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno"><a class="line" href="classneforce_1_1oid.html#a0de0b4c8aab8baa21677e18ec76f39bc">  229</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1oid.html#a0de0b4c8aab8baa21677e18ec76f39bc">to_string</a>() const;</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno"><a class="line" href="classneforce_1_1oid.html#a56170d7ab9fcec831d92a8e629118a42">  236</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1oid.html#a56170d7ab9fcec831d92a8e629118a42">equals</a>(const <a class="code hl_function" href="classneforce_1_1oid.html#a7acbd10580fdf20500e0a6ca572192a8">oid</a>&amp; other) const noexcept;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span> </div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>private:</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> encoded_;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>};</div>
+</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span> <span class="comment">// Crypto</span></div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_CRYPTO_ASN1_HPP__</span></div>
+<div class="ttc" id="abigint_8hpp_html"><div class="ttname"><a href="bigint_8hpp.html">bigint.hpp</a></div><div class="ttdoc">无符号大整数与恒定时间模运算</div></div>
+<div class="ttc" id="aclassneforce_1_1bigint_html"><div class="ttname"><a href="classneforce_1_1bigint.html">neforce::bigint</a></div><div class="ttdoc">无符号任意精度整数</div><div class="ttdef"><b>定义</b> <a href="bigint_8hpp_source.html#l00033">bigint.hpp:33</a></div></div>
+<div class="ttc" id="aclassneforce_1_1context_html"><div class="ttname"><a href="classneforce_1_1context.html">neforce::context</a></div><div class="ttdoc">栈上下文</div><div class="ttdef"><b>定义</b> <a href="context_8hpp_source.html#l00055">context.hpp:55</a></div></div>
+<div class="ttc" id="aclassneforce_1_1der__reader_html_a03d42fdadebf4c6c6284c7b1afaf9ad9"><div class="ttname"><a href="classneforce_1_1der__reader.html#a03d42fdadebf4c6c6284c7b1afaf9ad9">neforce::der_reader::leave</a></div><div class="ttdeci">bool leave()</div><div class="ttdoc">退出当前构造类型元素，恢复父上下文</div></div>
+<div class="ttc" id="aclassneforce_1_1der__reader_html_a204ad52bbcb931609805b27f5f0f78ff"><div class="ttname"><a href="classneforce_1_1der__reader.html#a204ad52bbcb931609805b27f5f0f78ff">neforce::der_reader::der_reader</a></div><div class="ttdeci">der_reader(const_byte_view data) noexcept</div><div class="ttdoc">构造读取器</div></div>
+<div class="ttc" id="aclassneforce_1_1der__reader_html_aa97da6cefcb5196b1156952c52e63eb4"><div class="ttname"><a href="classneforce_1_1der__reader.html#aa97da6cefcb5196b1156952c52e63eb4">neforce::der_reader::empty</a></div><div class="ttdeci">bool empty() const noexcept</div><div class="ttdoc">判断当前上下文是否已读完</div></div>
+<div class="ttc" id="aclassneforce_1_1der__reader_html_ac95cb7ee6b2970c7ac2cde7d908cda4e"><div class="ttname"><a href="classneforce_1_1der__reader.html#ac95cb7ee6b2970c7ac2cde7d908cda4e">neforce::der_reader::enter</a></div><div class="ttdeci">bool enter(const asn1_element &amp;element)</div><div class="ttdoc">进入构造类型元素的内容</div></div>
+<div class="ttc" id="aclassneforce_1_1der__reader_html_aca434338c421274f9917a9c4c5dea9cf"><div class="ttname"><a href="classneforce_1_1der__reader.html#aca434338c421274f9917a9c4c5dea9cf">neforce::der_reader::next</a></div><div class="ttdeci">bool next(asn1_element &amp;element)</div><div class="ttdoc">读取下一个 TLV 元素</div></div>
+<div class="ttc" id="aclassneforce_1_1der__reader_html_af41c4a178d0a4f1cc5724fcfa2b82ccf"><div class="ttname"><a href="classneforce_1_1der__reader.html#af41c4a178d0a4f1cc5724fcfa2b82ccf">neforce::der_reader::remaining</a></div><div class="ttdeci">const_byte_view remaining() const noexcept</div><div class="ttdoc">获取当前上下文剩余的字节</div></div>
+<div class="ttc" id="aclassneforce_1_1der__writer_html_a1b2af2852c57e3e8afc0a61651b9b7ca"><div class="ttname"><a href="classneforce_1_1der__writer.html#a1b2af2852c57e3e8afc0a61651b9b7ca">neforce::der_writer::write_bit_string</a></div><div class="ttdeci">void write_bit_string(const_byte_view value, uint8_t unused_bits=0)</div><div class="ttdoc">写入 BIT STRING</div></div>
+<div class="ttc" id="aclassneforce_1_1der__writer_html_a33a966ff333a9f2aa6cb923058b09528"><div class="ttname"><a href="classneforce_1_1der__writer.html#a33a966ff333a9f2aa6cb923058b09528">neforce::der_writer::end_sequence</a></div><div class="ttdeci">void end_sequence()</div><div class="ttdoc">结束最近的 SEQUENCE 并回填长度</div></div>
+<div class="ttc" id="aclassneforce_1_1der__writer_html_a4361a7188318bacc578b8e4bc65ecd63"><div class="ttname"><a href="classneforce_1_1der__writer.html#a4361a7188318bacc578b8e4bc65ecd63">neforce::der_writer::write_integer</a></div><div class="ttdeci">void write_integer(const bigint &amp;value)</div><div class="ttdoc">写入非负 INTEGER</div></div>
+<div class="ttc" id="aclassneforce_1_1der__writer_html_a6293156da51c1bc3e870ca88e6be866e"><div class="ttname"><a href="classneforce_1_1der__writer.html#a6293156da51c1bc3e870ca88e6be866e">neforce::der_writer::begin_sequence</a></div><div class="ttdeci">void begin_sequence()</div><div class="ttdoc">开始一个 SEQUENCE</div></div>
+<div class="ttc" id="aclassneforce_1_1der__writer_html_a8d5caded35c926cca7731bd91f83780a"><div class="ttname"><a href="classneforce_1_1der__writer.html#a8d5caded35c926cca7731bd91f83780a">neforce::der_writer::finish</a></div><div class="ttdeci">byte_vector finish() const</div><div class="ttdoc">获取当前已写入的完整 DER 编码</div></div>
+<div class="ttc" id="aclassneforce_1_1der__writer_html_ab2d42a117237a56bce9574169966171d"><div class="ttname"><a href="classneforce_1_1der__writer.html#ab2d42a117237a56bce9574169966171d">neforce::der_writer::write_oid</a></div><div class="ttdeci">void write_oid(const_byte_view encoded_oid)</div><div class="ttdoc">原样写入已编码的 OBJECT IDENTIFIER 内容</div></div>
+<div class="ttc" id="aclassneforce_1_1der__writer_html_ad469099d354703f104ee25d634ba319e"><div class="ttname"><a href="classneforce_1_1der__writer.html#ad469099d354703f104ee25d634ba319e">neforce::der_writer::write_octet_string</a></div><div class="ttdeci">void write_octet_string(const_byte_view value)</div><div class="ttdoc">写入 OCTET STRING</div></div>
+<div class="ttc" id="aclassneforce_1_1der__writer_html_ad4ec51a0ee83db6ef87f992f9ac309cf"><div class="ttname"><a href="classneforce_1_1der__writer.html#ad4ec51a0ee83db6ef87f992f9ac309cf">neforce::der_writer::der_writer</a></div><div class="ttdeci">der_writer()</div><div class="ttdoc">构造空写入器</div></div>
+<div class="ttc" id="aclassneforce_1_1oid_html"><div class="ttname"><a href="classneforce_1_1oid.html">neforce::oid</a></div><div class="ttdoc">对象标识符</div><div class="ttdef"><b>定义</b> <a href="#l00205">asn1.hpp:205</a></div></div>
+<div class="ttc" id="aclassneforce_1_1oid_html_a095eb17583f97a1f3afdb393215670d0"><div class="ttname"><a href="classneforce_1_1oid.html#a095eb17583f97a1f3afdb393215670d0">neforce::oid::parse</a></div><div class="ttdeci">static optional&lt; oid &gt; parse(const_byte_view encoded)</div><div class="ttdoc">解析 DER 编码的 OID 内容</div></div>
+<div class="ttc" id="aclassneforce_1_1oid_html_a0de0b4c8aab8baa21677e18ec76f39bc"><div class="ttname"><a href="classneforce_1_1oid.html#a0de0b4c8aab8baa21677e18ec76f39bc">neforce::oid::to_string</a></div><div class="ttdeci">string to_string() const</div><div class="ttdoc">格式化为点分十进制字符串</div></div>
+<div class="ttc" id="aclassneforce_1_1oid_html_a56170d7ab9fcec831d92a8e629118a42"><div class="ttname"><a href="classneforce_1_1oid.html#a56170d7ab9fcec831d92a8e629118a42">neforce::oid::equals</a></div><div class="ttdeci">bool equals(const oid &amp;other) const noexcept</div><div class="ttdoc">比较两个标识符</div></div>
+<div class="ttc" id="aclassneforce_1_1oid_html_a7acbd10580fdf20500e0a6ca572192a8"><div class="ttname"><a href="classneforce_1_1oid.html#a7acbd10580fdf20500e0a6ca572192a8">neforce::oid::oid</a></div><div class="ttdeci">oid() noexcept</div><div class="ttdoc">构造空标识符</div></div>
+<div class="ttc" id="aclassneforce_1_1oid_html_acc20a25954d4fdd8e8a65dfad9d3a607"><div class="ttname"><a href="classneforce_1_1oid.html#acc20a25954d4fdd8e8a65dfad9d3a607">neforce::oid::encoded</a></div><div class="ttdeci">const_byte_view encoded() const noexcept</div><div class="ttdoc">获取 DER 编码的内容字节</div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1set_html"><div class="ttname"><a href="classneforce_1_1set.html">neforce::set</a></div><div class="ttdoc">集合容器</div><div class="ttdef"><b>定义</b> <a href="container_2set_8hpp_source.html#l00035">container/set.hpp:35</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="agroup___container_html_ga334b1ea628395ee46f944d7eacc50543"><div class="ttname"><a href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">neforce::byte_vector</a></div><div class="ttdeci">vector&lt; byte_t &gt; byte_vector</div><div class="ttdoc">字节向量类型别名</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l01599">vector.hpp:1599</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ga9a526b611e00b4fed372cf23285e7e2a"><div class="ttname"><a href="group___crypto.html#ga9a526b611e00b4fed372cf23285e7e2a">neforce::asn1_tag</a></div><div class="ttdeci">asn1_tag</div><div class="ttdoc">单字节 DER 标签</div><div class="ttdef"><b>定义</b> <a href="#l00035">asn1.hpp:35</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gaed92ba8818c606491ae1e56c17e8b0c5"><div class="ttname"><a href="group___crypto.html#gaed92ba8818c606491ae1e56c17e8b0c5">neforce::asn1_class</a></div><div class="ttdeci">asn1_class</div><div class="ttdoc">DER 标签类别</div><div class="ttdef"><b>定义</b> <a href="#l00024">asn1.hpp:24</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa0a29f459680c794f1f0175fe4507130e"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa0a29f459680c794f1f0175fe4507130e">neforce::asn1_tag::universal_string</a></div><div class="ttdeci">@ universal_string</div><div class="ttdoc">UniversalString</div><div class="ttdef"><b>定义</b> <a href="#l00057">asn1.hpp:57</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa157db7df530023575515d366c9b672e8"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa157db7df530023575515d366c9b672e8">neforce::asn1_tag::integer</a></div><div class="ttdeci">@ integer</div><div class="ttdoc">INTEGER</div><div class="ttdef"><b>定义</b> <a href="#l00037">asn1.hpp:37</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa1c8f36433e84611fadeedf8247439c1e"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa1c8f36433e84611fadeedf8247439c1e">neforce::asn1_tag::general_string</a></div><div class="ttdeci">@ general_string</div><div class="ttdoc">GeneralString</div><div class="ttdef"><b>定义</b> <a href="#l00056">asn1.hpp:56</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa29eab9cc25d744b3a5f56d9ffd851855"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa29eab9cc25d744b3a5f56d9ffd851855">neforce::asn1_tag::bmp_string</a></div><div class="ttdeci">@ bmp_string</div><div class="ttdoc">BMPString</div><div class="ttdef"><b>定义</b> <a href="#l00058">asn1.hpp:58</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa29f860e4960eb176e604a61853da3cf1"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa29f860e4960eb176e604a61853da3cf1">neforce::asn1_tag::numeric_string</a></div><div class="ttdeci">@ numeric_string</div><div class="ttdoc">NumericString</div><div class="ttdef"><b>定义</b> <a href="#l00047">asn1.hpp:47</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa35f31c441b037d9bcf2dd9f987a7ba00"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa35f31c441b037d9bcf2dd9f987a7ba00">neforce::asn1_tag::videotex_string</a></div><div class="ttdeci">@ videotex_string</div><div class="ttdoc">VideotexString</div><div class="ttdef"><b>定义</b> <a href="#l00050">asn1.hpp:50</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa36dc0d8d7e9a22e4714c91e46318601a"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa36dc0d8d7e9a22e4714c91e46318601a">neforce::asn1_tag::utf8_string</a></div><div class="ttdeci">@ utf8_string</div><div class="ttdoc">UTF8String</div><div class="ttdef"><b>定义</b> <a href="#l00045">asn1.hpp:45</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa4a4aacf9ffc1b0ab87fd1c2f3f0ff28e"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa4a4aacf9ffc1b0ab87fd1c2f3f0ff28e">neforce::asn1_tag::object_descriptor</a></div><div class="ttdeci">@ object_descriptor</div><div class="ttdoc">ObjectDescriptor</div><div class="ttdef"><b>定义</b> <a href="#l00042">asn1.hpp:42</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa4bca24304861acde5770fdbe3cc2503b"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa4bca24304861acde5770fdbe3cc2503b">neforce::asn1_tag::real</a></div><div class="ttdeci">@ real</div><div class="ttdoc">REAL</div><div class="ttdef"><b>定义</b> <a href="#l00043">asn1.hpp:43</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa510727205c72e33d1f66a4e351cc1c07"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa510727205c72e33d1f66a4e351cc1c07">neforce::asn1_tag::t61_string</a></div><div class="ttdeci">@ t61_string</div><div class="ttdoc">TeletexString</div><div class="ttdef"><b>定义</b> <a href="#l00049">asn1.hpp:49</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa544e50c71af56a8e45412d59da76b2fd"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa544e50c71af56a8e45412d59da76b2fd">neforce::asn1_tag::octet_string</a></div><div class="ttdeci">@ octet_string</div><div class="ttdoc">OCTET STRING</div><div class="ttdef"><b>定义</b> <a href="#l00039">asn1.hpp:39</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa71da02b600e7ad3a4aad2c951db5e6ef"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa71da02b600e7ad3a4aad2c951db5e6ef">neforce::asn1_tag::visible_string</a></div><div class="ttdeci">@ visible_string</div><div class="ttdoc">VisibleString</div><div class="ttdef"><b>定义</b> <a href="#l00055">asn1.hpp:55</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa7dfaeb5aca70af82de2007fe1cf8f083"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa7dfaeb5aca70af82de2007fe1cf8f083">neforce::asn1_tag::graphic_string</a></div><div class="ttdeci">@ graphic_string</div><div class="ttdoc">GraphicString</div><div class="ttdef"><b>定义</b> <a href="#l00054">asn1.hpp:54</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa837292cced46f73066764a6de97d6d20"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa837292cced46f73066764a6de97d6d20">neforce::asn1_tag::enumerated</a></div><div class="ttdeci">@ enumerated</div><div class="ttdoc">ENUMERATED</div><div class="ttdef"><b>定义</b> <a href="#l00044">asn1.hpp:44</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa960e458f8398b2ae84bccd10ef990823"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa960e458f8398b2ae84bccd10ef990823">neforce::asn1_tag::printable_string</a></div><div class="ttdeci">@ printable_string</div><div class="ttdoc">PrintableString</div><div class="ttdef"><b>定义</b> <a href="#l00048">asn1.hpp:48</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa9bb29d757d22d808d0da3b5af33d8bb3"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa9bb29d757d22d808d0da3b5af33d8bb3">neforce::asn1_tag::generalized_time</a></div><div class="ttdeci">@ generalized_time</div><div class="ttdoc">GeneralizedTime</div><div class="ttdef"><b>定义</b> <a href="#l00053">asn1.hpp:53</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa9e374dadbd88854fd5b2631a6b83a295"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa9e374dadbd88854fd5b2631a6b83a295">neforce::asn1_tag::null_value</a></div><div class="ttdeci">@ null_value</div><div class="ttdoc">NULL</div><div class="ttdef"><b>定义</b> <a href="#l00040">asn1.hpp:40</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aaa2328b367b64e2a38c2573328fd7fbb4"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aaa2328b367b64e2a38c2573328fd7fbb4">neforce::asn1_tag::utc_time</a></div><div class="ttdeci">@ utc_time</div><div class="ttdoc">UTCTime</div><div class="ttdef"><b>定义</b> <a href="#l00052">asn1.hpp:52</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aaa40cad616d14981fea8c245b3f07b580"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aaa40cad616d14981fea8c245b3f07b580">neforce::asn1_tag::ia5_string</a></div><div class="ttdeci">@ ia5_string</div><div class="ttdoc">IA5String</div><div class="ttdef"><b>定义</b> <a href="#l00051">asn1.hpp:51</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aacdebec1c7a4e078308f07a0f2a28d692"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aacdebec1c7a4e078308f07a0f2a28d692">neforce::asn1_tag::relative_oid</a></div><div class="ttdeci">@ relative_oid</div><div class="ttdoc">RELATIVE-OID</div><div class="ttdef"><b>定义</b> <a href="#l00046">asn1.hpp:46</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aafa1c731ead93e333a9180e16f968c01e"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aafa1c731ead93e333a9180e16f968c01e">neforce::asn1_tag::sequence</a></div><div class="ttdeci">@ sequence</div><div class="ttdoc">SEQUENCE</div><div class="ttdef"><b>定义</b> <a href="#l00059">asn1.hpp:59</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aafddcd94632888c3e5c52b11777aaa89c"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aafddcd94632888c3e5c52b11777aaa89c">neforce::asn1_tag::bit_string</a></div><div class="ttdeci">@ bit_string</div><div class="ttdoc">BIT STRING</div><div class="ttdef"><b>定义</b> <a href="#l00038">asn1.hpp:38</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggaed92ba8818c606491ae1e56c17e8b0c5a1c8a2a7c1511c01ee5158ec2ed99b749"><div class="ttname"><a href="group___crypto.html#ggaed92ba8818c606491ae1e56c17e8b0c5a1c8a2a7c1511c01ee5158ec2ed99b749">neforce::asn1_class::universal</a></div><div class="ttdeci">@ universal</div><div class="ttdoc">通用类</div><div class="ttdef"><b>定义</b> <a href="#l00025">asn1.hpp:25</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggaed92ba8818c606491ae1e56c17e8b0c5a3676d55f84497cbeadfc614c1b1b62fc"><div class="ttname"><a href="group___crypto.html#ggaed92ba8818c606491ae1e56c17e8b0c5a3676d55f84497cbeadfc614c1b1b62fc">neforce::asn1_class::application</a></div><div class="ttdeci">@ application</div><div class="ttdoc">应用类</div><div class="ttdef"><b>定义</b> <a href="#l00026">asn1.hpp:26</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggaed92ba8818c606491ae1e56c17e8b0c5afe98605c4fd6e7434fb6e1db37b30ef9"><div class="ttname"><a href="group___crypto.html#ggaed92ba8818c606491ae1e56c17e8b0c5afe98605c4fd6e7434fb6e1db37b30ef9">neforce::asn1_class::private_</a></div><div class="ttdeci">@ private_</div><div class="ttdoc">私有类</div><div class="ttdef"><b>定义</b> <a href="#l00028">asn1.hpp:28</a></div></div>
+<div class="ttc" id="agroup___memory_view_html_gacb67d3d4fb8c72b8b3ab8fc0583206b2"><div class="ttname"><a href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">neforce::const_byte_view</a></div><div class="ttdeci">memory_view&lt; const byte_t &gt; const_byte_view</div><div class="ttdoc">常量字节视图类型别名</div><div class="ttdef"><b>定义</b> <a href="memory__view_8hpp_source.html#l00473">memory_view.hpp:473</a></div></div>
+<div class="ttc" id="agroup___type_erasure_functions_html_ga897be37123f1690ffa096c58a510dbbe"><div class="ttname"><a href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">neforce::data</a></div><div class="ttdeci">constexpr decltype(auto) data(Container &amp;cont) noexcept(noexcept(cont.data()))</div><div class="ttdoc">获取容器的底层数据指针</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00395">type_erase.hpp:395</a></div></div>
+<div class="ttc" id="astring_8hpp_html"><div class="ttname"><a href="string_8hpp.html">string.hpp</a></div><div class="ttdoc">字符串类型别名和实用函数</div></div>
+<div class="ttc" id="astructneforce_1_1asn1__element_html"><div class="ttname"><a href="structneforce_1_1asn1__element.html">neforce::asn1_element</a></div><div class="ttdoc">单个 DER TLV 元素</div><div class="ttdef"><b>定义</b> <a href="#l00067">asn1.hpp:67</a></div></div>
+<div class="ttc" id="astructneforce_1_1asn1__element_html_a4f70fe9d3a1b586c83159d2a6809a14f"><div class="ttname"><a href="structneforce_1_1asn1__element.html#a4f70fe9d3a1b586c83159d2a6809a14f">neforce::asn1_element::tag_class</a></div><div class="ttdeci">asn1_class tag_class</div><div class="ttdoc">标签类别</div><div class="ttdef"><b>定义</b> <a href="#l00073">asn1.hpp:73</a></div></div>
+<div class="ttc" id="astructneforce_1_1asn1__element_html_a4f87a63a02d1e3eb87b7e07eed092940"><div class="ttname"><a href="structneforce_1_1asn1__element.html#a4f87a63a02d1e3eb87b7e07eed092940">neforce::asn1_element::header_size</a></div><div class="ttdeci">size_t header_size</div><div class="ttdoc">标签与长度字段的总字节数</div><div class="ttdef"><b>定义</b> <a href="#l00070">asn1.hpp:70</a></div></div>
+<div class="ttc" id="astructneforce_1_1asn1__element_html_a76e98024a997727e2bbe398dcea48ea2"><div class="ttname"><a href="structneforce_1_1asn1__element.html#a76e98024a997727e2bbe398dcea48ea2">neforce::asn1_element::constructed</a></div><div class="ttdeci">bool constructed</div><div class="ttdoc">是否为构造类型</div><div class="ttdef"><b>定义</b> <a href="#l00069">asn1.hpp:69</a></div></div>
+<div class="ttc" id="astructneforce_1_1asn1__element_html_a98af794d09d4c6fd13fed31c6bae64a3"><div class="ttname"><a href="structneforce_1_1asn1__element.html#a98af794d09d4c6fd13fed31c6bae64a3">neforce::asn1_element::tag</a></div><div class="ttdeci">asn1_tag tag</div><div class="ttdoc">标签，非通用类时为标识符字节的占位值</div><div class="ttdef"><b>定义</b> <a href="#l00068">asn1.hpp:68</a></div></div>
+<div class="ttc" id="astructneforce_1_1asn1__element_html_aad5b0ab453b0bb4755d0efaf26233711"><div class="ttname"><a href="structneforce_1_1asn1__element.html#aad5b0ab453b0bb4755d0efaf26233711">neforce::asn1_element::value</a></div><div class="ttdeci">const_byte_view value</div><div class="ttdoc">内容字节</div><div class="ttdef"><b>定义</b> <a href="#l00071">asn1.hpp:71</a></div></div>
+<div class="ttc" id="astructneforce_1_1asn1__element_html_abe174d01a5379d0365f6844a98609f9c"><div class="ttname"><a href="structneforce_1_1asn1__element.html#abe174d01a5379d0365f6844a98609f9c">neforce::asn1_element::tag_number</a></div><div class="ttdeci">uint8_t tag_number</div><div class="ttdoc">标签号</div><div class="ttdef"><b>定义</b> <a href="#l00074">asn1.hpp:74</a></div></div>
+<div class="ttc" id="astructneforce_1_1asn1__element_html_ae4b8483cc63a6a9b9d9a51e789486047"><div class="ttname"><a href="structneforce_1_1asn1__element.html#ae4b8483cc63a6a9b9d9a51e789486047">neforce::asn1_element::raw</a></div><div class="ttdeci">const_byte_view raw</div><div class="ttdoc">完整 TLV 字节</div><div class="ttdef"><b>定义</b> <a href="#l00072">asn1.hpp:72</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>crypto</b></li><li class="navelem"><a href="asn1_8hpp.html">asn1.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

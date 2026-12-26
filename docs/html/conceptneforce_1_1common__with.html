@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::common_with 概念参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('conceptneforce_1_1common__with.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('conceptneforce_1_1common__with.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -110,8 +131,8 @@ $(function(){initNavTree('conceptneforce_1_1common__with.html','',''); });
 <div class="line">        } &amp;&amp; common_reference_with&lt;add_lvalue_reference_t&lt;const T1&gt;, <a class="code hl_typedef" href="group___add_qualifiers.html#gadface24d2207b24b3037fb644acaf643">add_lvalue_reference_t&lt;const T2&gt;</a>&gt; &amp;&amp;</div>
 <div class="line">        common_reference_with&lt;add_lvalue_reference_t&lt;common_type_t&lt;T1, T2&gt;&gt;,</div>
 <div class="line">                              <a class="code hl_typedef" href="group___type_attribute_operations.html#ga2ac9907e9b538e8634456db6f6d26eaa">common_reference_t&lt;add_lvalue_reference_t&lt;const T1&gt;</a>, <a class="code hl_typedef" href="group___add_qualifiers.html#gadface24d2207b24b3037fb644acaf643">add_lvalue_reference_t&lt;const T2&gt;</a>&gt;&gt;</div>
-<div class="ttc" id="aconceptneforce_1_1common__with_html"><div class="ttname"><a href="conceptneforce_1_1common__with.html">neforce::common_with</a></div><div class="ttdoc">检查两个类型是否有公共类型</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00065">concepts.hpp:65</a></div></div>
-<div class="ttc" id="aconceptneforce_1_1same__as_html"><div class="ttname"><a href="conceptneforce_1_1same__as.html">neforce::same_as</a></div><div class="ttdoc">检查两个类型是否完全相同</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00031">concepts.hpp:31</a></div></div>
+<div class="ttc" id="aconceptneforce_1_1common__with_html"><div class="ttname"><a href="conceptneforce_1_1common__with.html">neforce::common_with</a></div><div class="ttdoc">检查两个类型是否有公共类型</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00066">concepts.hpp:66</a></div></div>
+<div class="ttc" id="aconceptneforce_1_1same__as_html"><div class="ttname"><a href="conceptneforce_1_1same__as.html">neforce::same_as</a></div><div class="ttdoc">检查两个类型是否完全相同</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00032">concepts.hpp:32</a></div></div>
 <div class="ttc" id="agroup___add_qualifiers_html_gadface24d2207b24b3037fb644acaf643"><div class="ttname"><a href="group___add_qualifiers.html#gadface24d2207b24b3037fb644acaf643">neforce::add_lvalue_reference_t</a></div><div class="ttdeci">typename add_reference&lt; T &gt;::lvalue add_lvalue_reference_t</div><div class="ttdoc">add_lvalue_reference的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l01095">type_traits.hpp:1095</a></div></div>
 <div class="ttc" id="agroup___declval_tools_html_ga7071848a30be73f786711db2ae038447"><div class="ttname"><a href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">neforce::declval</a></div><div class="ttdeci">add_rvalue_reference_t&lt; T &gt; declval() noexcept</div><div class="ttdoc">获取类型的右值引用，仅用于非求值上下文</div></div>
 <div class="ttc" id="agroup___type_attribute_operations_html_ga2ac9907e9b538e8634456db6f6d26eaa"><div class="ttname"><a href="group___type_attribute_operations.html#ga2ac9907e9b538e8634456db6f6d26eaa">neforce::common_reference_t</a></div><div class="ttdeci">typename common_reference&lt; Types... &gt;::type common_reference_t</div><div class="ttdoc">common_reference的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03681">type_traits.hpp:3681</a></div></div>
@@ -132,7 +153,7 @@ $(function(){initNavTree('conceptneforce_1_1common__with.html','',''); });
 <li>满足公共引用相关约束 </li>
 </ol>
 
-<p class="definition">在文件 <a class="el" href="concepts_8hpp_source.html">concepts.hpp</a> 第 <a class="el" href="concepts_8hpp_source.html#l00065">65</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="concepts_8hpp_source.html">concepts.hpp</a> 第 <a class="el" href="concepts_8hpp_source.html#l00066">66</a> 行定义.</p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -140,7 +161,7 @@ $(function(){initNavTree('conceptneforce_1_1common__with.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="conceptneforce_1_1common__with.html">common_with</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1http_1_1token__bucket__limiter" kind="class" language="C++" prot="public">
     <compoundname>neforce::http::token_bucket_limiter</compoundname>
     <includes refid="rate__limiter_8hpp" local="no">rate_limiter.hpp</includes>
+    <innerclass refid="structneforce_1_1http_1_1token__bucket__limiter_1_1rate__limit__state" prot="public">neforce::http::token_bucket_limiter::rate_limit_state</innerclass>
     <innerclass refid="structneforce_1_1http_1_1token__bucket__limiter_1_1bucket__entry" prot="private">neforce::http::token_bucket_limiter::bucket_entry</innerclass>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classneforce_1_1http_1_1token__bucket__limiter_1a37fd4fbea30f4a768e11a0a95c84c5b3" prot="private" static="no" mutable="no">
@@ -11,14 +12,13 @@
         <argsstring></argsstring>
         <name>default_rate_</name>
         <qualifiedname>neforce::http::token_bucket_limiter::default_rate_</qualifiedname>
-        <initializer>{10.0}</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="93" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" bodystart="93" bodyend="93"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="90" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" bodystart="90" bodyend="90"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1token__bucket__limiter_1a311b040bf732d53d9147326192653f45" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -26,14 +26,13 @@
         <argsstring></argsstring>
         <name>default_burst_</name>
         <qualifiedname>neforce::http::token_bucket_limiter::default_burst_</qualifiedname>
-        <initializer>{20.0}</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="94" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" bodystart="94" bodyend="94"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="91" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" bodystart="91" bodyend="91"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1token__bucket__limiter_1a753a3e30706ab3854729ac67600cc95e" prot="private" static="no" mutable="yes">
         <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
@@ -47,11 +46,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="96" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" bodystart="96" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="93" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" bodystart="93" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1token__bucket__limiter_1a4ad39b7581a915317ee55f5695ae4ae7" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, bucket_entry &gt;</type>
-        <definition>unordered_map&lt;string, bucket_entry&gt; neforce::http::token_bucket_limiter::buckets_</definition>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1token__bucket__limiter_1a96dc1adc2db4d919ed1701b2fe2b3e7e" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, bucket_entry &gt;</type>
+        <definition>flat_unordered_map&lt;string, bucket_entry&gt; neforce::http::token_bucket_limiter::buckets_</definition>
         <argsstring></argsstring>
         <name>buckets_</name>
         <qualifiedname>neforce::http::token_bucket_limiter::buckets_</qualifiedname>
@@ -61,24 +60,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="97" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" bodystart="97" bodyend="-1"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-static-attrib">
-      <memberdef kind="variable" id="classneforce_1_1http_1_1token__bucket__limiter_1a1676b012e787a3c3e215dd2942ee48fe" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::http::token_bucket_limiter::MAX_BUCKETS_COUNT</definition>
-        <argsstring></argsstring>
-        <name>MAX_BUCKETS_COUNT</name>
-        <qualifiedname>neforce::http::token_bucket_limiter::MAX_BUCKETS_COUNT</qualifiedname>
-        <initializer>{10000}</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="99" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" bodystart="99" bodyend="99"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="94" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" bodystart="94" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -94,12 +76,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="102" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="97" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1token__bucket__limiter_1a2836ba5484535cf97a280755a66d546f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1token__bucket__limiter_1a4cf4e1dac72821fc2132f8536f65c54f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::http::token_bucket_limiter::allow</definition>
-        <argsstring>(const string &amp;key, double rate=0.0, double burst=0.0)</argsstring>
+        <argsstring>(const string &amp;key, double rate=0.0, double burst=0.0, rate_limit_state *state=nullptr)</argsstring>
         <name>allow</name>
         <qualifiedname>neforce::http::token_bucket_limiter::allow</qualifiedname>
         <param>
@@ -116,6 +98,11 @@
           <declname>burst</declname>
           <defval>0.0</defval>
         </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1token__bucket__limiter_1_1rate__limit__state" kindref="compound">rate_limit_state</ref> *</type>
+          <declname>state</declname>
+          <defval>nullptr</defval>
+        </param>
         <briefdescription>
 <para>检查并消耗令牌 </para>
         </briefdescription>
@@ -125,7 +112,7 @@
 <parametername>key</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>客户端标识（如IP或IP+路由） </para>
+<para>客户端标识 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -133,7 +120,7 @@
 <parametername>rate</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>每秒补充令牌数（&lt;=0 使用默认） </para>
+<para>每秒补充令牌数，&lt;=0 使用默认 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -141,7 +128,15 @@
 <parametername>burst</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>桶容量（&lt;=0 使用默认） </para>
+<para>桶容量，&lt;=0 使用默认 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本次检查的限流状态 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -151,7 +146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="111" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="107" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1token__bucket__limiter_1a07f4887bb3dfb944eb520944917480a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -167,10 +162,20 @@
 <para>设置默认的令牌补充速率 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>默认的令牌补充速率 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="114" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="113" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1token__bucket__limiter_1a2c209281982e3782e142668f1d60a647" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -186,13 +191,23 @@
 <para>设置默认的桶容量 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>burst</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>默认的桶容量 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="116" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="119" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1token__bucket__limiter_1a0fe7ef3edea48c0b47c86f9325bcb36a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::http::token_bucket_limiter::size</definition>
         <argsstring>() const</argsstring>
         <name>size</name>
@@ -204,7 +219,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="118" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="124" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1token__bucket__limiter_1af059d52772a230adb0d1c63cdc7c1c49" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -234,7 +249,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="124" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="130" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -243,14 +258,13 @@
     <detaileddescription>
 <para>管理多个客户端/路由的令牌桶，支持LRU淘汰和批量清理。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" line="86" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/rate_limiter.hpp" bodystart="86" bodyend="125"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" line="72" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/rate_limiter.hpp" bodystart="72" bodyend="131"/>
     <listofallmembers>
-      <member refid="classneforce_1_1http_1_1token__bucket__limiter_1a2836ba5484535cf97a280755a66d546f" prot="public" virt="non-virtual"><scope>neforce::http::token_bucket_limiter</scope><name>allow</name></member>
-      <member refid="classneforce_1_1http_1_1token__bucket__limiter_1a4ad39b7581a915317ee55f5695ae4ae7" prot="private" virt="non-virtual"><scope>neforce::http::token_bucket_limiter</scope><name>buckets_</name></member>
+      <member refid="classneforce_1_1http_1_1token__bucket__limiter_1a4cf4e1dac72821fc2132f8536f65c54f" prot="public" virt="non-virtual"><scope>neforce::http::token_bucket_limiter</scope><name>allow</name></member>
+      <member refid="classneforce_1_1http_1_1token__bucket__limiter_1a96dc1adc2db4d919ed1701b2fe2b3e7e" prot="private" virt="non-virtual"><scope>neforce::http::token_bucket_limiter</scope><name>buckets_</name></member>
       <member refid="classneforce_1_1http_1_1token__bucket__limiter_1af059d52772a230adb0d1c63cdc7c1c49" prot="public" virt="non-virtual"><scope>neforce::http::token_bucket_limiter</scope><name>cleanup_expired</name></member>
       <member refid="classneforce_1_1http_1_1token__bucket__limiter_1a311b040bf732d53d9147326192653f45" prot="private" virt="non-virtual"><scope>neforce::http::token_bucket_limiter</scope><name>default_burst_</name></member>
       <member refid="classneforce_1_1http_1_1token__bucket__limiter_1a37fd4fbea30f4a768e11a0a95c84c5b3" prot="private" virt="non-virtual"><scope>neforce::http::token_bucket_limiter</scope><name>default_rate_</name></member>
-      <member refid="classneforce_1_1http_1_1token__bucket__limiter_1a1676b012e787a3c3e215dd2942ee48fe" prot="private" virt="non-virtual"><scope>neforce::http::token_bucket_limiter</scope><name>MAX_BUCKETS_COUNT</name></member>
       <member refid="classneforce_1_1http_1_1token__bucket__limiter_1a753a3e30706ab3854729ac67600cc95e" prot="private" virt="non-virtual"><scope>neforce::http::token_bucket_limiter</scope><name>mutex_</name></member>
       <member refid="classneforce_1_1http_1_1token__bucket__limiter_1a2c209281982e3782e142668f1d60a647" prot="public" virt="non-virtual"><scope>neforce::http::token_bucket_limiter</scope><name>set_default_burst</name></member>
       <member refid="classneforce_1_1http_1_1token__bucket__limiter_1a07f4887bb3dfb944eb520944917480a8" prot="public" virt="non-virtual"><scope>neforce::http::token_bucket_limiter</scope><name>set_default_rate</name></member>

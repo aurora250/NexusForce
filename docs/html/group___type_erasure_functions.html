@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 类型擦除</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___type_erasure_functions.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___type_erasure_functions.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -110,10 +131,10 @@ $(function(){initNavTree('group___type_erasure_functions.html','',''); });
 <tr class="memitem:gaed4253670199e1dac7e430a19af686a2" id="r_gaed4253670199e1dac7e430a19af686a2"><td class="memTemplParams" colspan="2">template&lt;typename Container&gt; </td></tr>
 <tr class="memitem:gaed4253670199e1dac7e430a19af686a2 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#gaed4253670199e1dac7e430a19af686a2">neforce::end</a> (const Container &amp;cont) noexcept(noexcept(cont.end()))</td></tr>
 <tr class="memdesc:gaed4253670199e1dac7e430a19af686a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取const容器的结束迭代器  <br /></td></tr>
-<tr class="memitem:ga6cc7072fe00c1bc7ee24643db6de67c2" id="r_ga6cc7072fe00c1bc7ee24643db6de67c2"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:ga6cc7072fe00c1bc7ee24643db6de67c2" id="r_ga6cc7072fe00c1bc7ee24643db6de67c2"><td class="memTemplParams" colspan="2">template&lt;typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:ga6cc7072fe00c1bc7ee24643db6de67c2 template"><td class="memItemLeft">constexpr T *&#160;</td><td class="memItemRight"><a class="el" href="#ga6cc7072fe00c1bc7ee24643db6de67c2">neforce::begin</a> (T(&amp;arr)[Size]) noexcept</td></tr>
 <tr class="memdesc:ga6cc7072fe00c1bc7ee24643db6de67c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取数组的起始指针  <br /></td></tr>
-<tr class="memitem:ga7cd3a521e8574d043fb6470c7e1363f7" id="r_ga7cd3a521e8574d043fb6470c7e1363f7"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:ga7cd3a521e8574d043fb6470c7e1363f7" id="r_ga7cd3a521e8574d043fb6470c7e1363f7"><td class="memTemplParams" colspan="2">template&lt;typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:ga7cd3a521e8574d043fb6470c7e1363f7 template"><td class="memItemLeft">constexpr T *&#160;</td><td class="memItemRight"><a class="el" href="#ga7cd3a521e8574d043fb6470c7e1363f7">neforce::end</a> (T(&amp;arr)[Size]) noexcept</td></tr>
 <tr class="memdesc:ga7cd3a521e8574d043fb6470c7e1363f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取数组的结束指针  <br /></td></tr>
 <tr class="memitem:ga016798a909bb7ac2fa95b71010a2c2e5" id="r_ga016798a909bb7ac2fa95b71010a2c2e5"><td class="memTemplParams" colspan="2">template&lt;typename Container&gt; </td></tr>
@@ -122,10 +143,10 @@ $(function(){initNavTree('group___type_erasure_functions.html','',''); });
 <tr class="memitem:ga939112bc150af4ba79bb616fcb287da2" id="r_ga939112bc150af4ba79bb616fcb287da2"><td class="memTemplParams" colspan="2">template&lt;typename Container&gt; </td></tr>
 <tr class="memitem:ga939112bc150af4ba79bb616fcb287da2 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#ga939112bc150af4ba79bb616fcb287da2">neforce::cend</a> (const Container &amp;cont) noexcept(noexcept(cont.cend()))</td></tr>
 <tr class="memdesc:ga939112bc150af4ba79bb616fcb287da2"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取const容器的const结束迭代器  <br /></td></tr>
-<tr class="memitem:ga4e676c74311ee15d093e859c63231a5e" id="r_ga4e676c74311ee15d093e859c63231a5e"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:ga4e676c74311ee15d093e859c63231a5e" id="r_ga4e676c74311ee15d093e859c63231a5e"><td class="memTemplParams" colspan="2">template&lt;typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:ga4e676c74311ee15d093e859c63231a5e template"><td class="memItemLeft">constexpr const T *&#160;</td><td class="memItemRight"><a class="el" href="#ga4e676c74311ee15d093e859c63231a5e">neforce::cbegin</a> (T(&amp;arr)[Size]) noexcept</td></tr>
 <tr class="memdesc:ga4e676c74311ee15d093e859c63231a5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取const数组的const起始指针  <br /></td></tr>
-<tr class="memitem:gaf4090971f3e7c7c514aab746fae9a973" id="r_gaf4090971f3e7c7c514aab746fae9a973"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:gaf4090971f3e7c7c514aab746fae9a973" id="r_gaf4090971f3e7c7c514aab746fae9a973"><td class="memTemplParams" colspan="2">template&lt;typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:gaf4090971f3e7c7c514aab746fae9a973 template"><td class="memItemLeft">constexpr const T *&#160;</td><td class="memItemRight"><a class="el" href="#gaf4090971f3e7c7c514aab746fae9a973">neforce::cend</a> (T(&amp;arr)[Size]) noexcept</td></tr>
 <tr class="memdesc:gaf4090971f3e7c7c514aab746fae9a973"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取const数组的const结束指针  <br /></td></tr>
 <tr class="memitem:ga75c7fb64d7c28417c93dcc509fcfd430" id="r_ga75c7fb64d7c28417c93dcc509fcfd430"><td class="memTemplParams" colspan="2">template&lt;typename Container&gt; </td></tr>
@@ -140,10 +161,10 @@ $(function(){initNavTree('group___type_erasure_functions.html','',''); });
 <tr class="memitem:ga316442ce37deb4b8c00b2cfe94d790b6" id="r_ga316442ce37deb4b8c00b2cfe94d790b6"><td class="memTemplParams" colspan="2">template&lt;typename Container&gt; </td></tr>
 <tr class="memitem:ga316442ce37deb4b8c00b2cfe94d790b6 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#ga316442ce37deb4b8c00b2cfe94d790b6">neforce::rend</a> (const Container &amp;cont) noexcept(noexcept(cont.rend()))</td></tr>
 <tr class="memdesc:ga316442ce37deb4b8c00b2cfe94d790b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取const容器的反向结束迭代器  <br /></td></tr>
-<tr class="memitem:gac71e26678906b3060dc11864417e172e" id="r_gac71e26678906b3060dc11864417e172e"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:gac71e26678906b3060dc11864417e172e" id="r_gac71e26678906b3060dc11864417e172e"><td class="memTemplParams" colspan="2">template&lt;typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:gac71e26678906b3060dc11864417e172e template"><td class="memItemLeft">constexpr <a class="el" href="classneforce_1_1reverse__iterator.html">reverse_iterator</a>&lt; T * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gac71e26678906b3060dc11864417e172e">neforce::rbegin</a> (T(&amp;arr)[Size]) noexcept</td></tr>
 <tr class="memdesc:gac71e26678906b3060dc11864417e172e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取数组的反向起始迭代器  <br /></td></tr>
-<tr class="memitem:ga4b3af772da2d4bfe596ac931046f201d" id="r_ga4b3af772da2d4bfe596ac931046f201d"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:ga4b3af772da2d4bfe596ac931046f201d" id="r_ga4b3af772da2d4bfe596ac931046f201d"><td class="memTemplParams" colspan="2">template&lt;typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:ga4b3af772da2d4bfe596ac931046f201d template"><td class="memItemLeft">constexpr <a class="el" href="classneforce_1_1reverse__iterator.html">reverse_iterator</a>&lt; T * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga4b3af772da2d4bfe596ac931046f201d">neforce::rend</a> (T(&amp;arr)[Size]) noexcept</td></tr>
 <tr class="memdesc:ga4b3af772da2d4bfe596ac931046f201d"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取数组的反向结束迭代器  <br /></td></tr>
 <tr class="memitem:ga6cd978e41ceb156b7224924a2aa3cc9f" id="r_ga6cd978e41ceb156b7224924a2aa3cc9f"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
@@ -158,29 +179,29 @@ $(function(){initNavTree('group___type_erasure_functions.html','',''); });
 <tr class="memitem:ga20abbf51eca80bc25934a0f701b0bd4d" id="r_ga20abbf51eca80bc25934a0f701b0bd4d"><td class="memTemplParams" colspan="2">template&lt;typename Container&gt; </td></tr>
 <tr class="memitem:ga20abbf51eca80bc25934a0f701b0bd4d template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#ga20abbf51eca80bc25934a0f701b0bd4d">neforce::crend</a> (const Container &amp;cont) noexcept(noexcept(cont.crend()))</td></tr>
 <tr class="memdesc:ga20abbf51eca80bc25934a0f701b0bd4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取const容器的const反向结束迭代器  <br /></td></tr>
-<tr class="memitem:ga6fdcdcf93a911d8a15145a404645feaa" id="r_ga6fdcdcf93a911d8a15145a404645feaa"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:ga6fdcdcf93a911d8a15145a404645feaa" id="r_ga6fdcdcf93a911d8a15145a404645feaa"><td class="memTemplParams" colspan="2">template&lt;typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:ga6fdcdcf93a911d8a15145a404645feaa template"><td class="memItemLeft">constexpr <a class="el" href="classneforce_1_1reverse__iterator.html">reverse_iterator</a>&lt; const T * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga6fdcdcf93a911d8a15145a404645feaa">neforce::crbegin</a> (T(&amp;arr)[Size]) noexcept</td></tr>
 <tr class="memdesc:ga6fdcdcf93a911d8a15145a404645feaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取const数组的const反向起始迭代器  <br /></td></tr>
-<tr class="memitem:ga229f896000b89afcee9c4548ba30ffc0" id="r_ga229f896000b89afcee9c4548ba30ffc0"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:ga229f896000b89afcee9c4548ba30ffc0" id="r_ga229f896000b89afcee9c4548ba30ffc0"><td class="memTemplParams" colspan="2">template&lt;typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:ga229f896000b89afcee9c4548ba30ffc0 template"><td class="memItemLeft">constexpr <a class="el" href="classneforce_1_1reverse__iterator.html">reverse_iterator</a>&lt; const T * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga229f896000b89afcee9c4548ba30ffc0">neforce::crend</a> (T(&amp;arr)[Size]) noexcept</td></tr>
 <tr class="memdesc:ga229f896000b89afcee9c4548ba30ffc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取const数组的const反向结束迭代器  <br /></td></tr>
 <tr class="memitem:ga69955a26617401117eaf53fa82162e2b" id="r_ga69955a26617401117eaf53fa82162e2b"><td class="memTemplParams" colspan="2">template&lt;typename Container&gt; </td></tr>
 <tr class="memitem:ga69955a26617401117eaf53fa82162e2b template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#ga69955a26617401117eaf53fa82162e2b">neforce::size</a> (const Container &amp;cont) noexcept(noexcept(cont.size()))</td></tr>
 <tr class="memdesc:ga69955a26617401117eaf53fa82162e2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取容器的大小  <br /></td></tr>
-<tr class="memitem:gaa268a669085fd1ab844d5ed1118c15fb" id="r_gaa268a669085fd1ab844d5ed1118c15fb"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
-<tr class="memitem:gaa268a669085fd1ab844d5ed1118c15fb template"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaa268a669085fd1ab844d5ed1118c15fb">neforce::size</a> (T(&amp;arr)[Size]) noexcept</td></tr>
+<tr class="memitem:gaa268a669085fd1ab844d5ed1118c15fb" id="r_gaa268a669085fd1ab844d5ed1118c15fb"><td class="memTemplParams" colspan="2">template&lt;typename T, size_t Size&gt; </td></tr>
+<tr class="memitem:gaa268a669085fd1ab844d5ed1118c15fb template"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#gaa268a669085fd1ab844d5ed1118c15fb">neforce::size</a> (T(&amp;arr)[Size]) noexcept</td></tr>
 <tr class="memdesc:gaa268a669085fd1ab844d5ed1118c15fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取数组的大小  <br /></td></tr>
 <tr class="memitem:ga5c061af5dba7ac11a13a8256c01eda37" id="r_ga5c061af5dba7ac11a13a8256c01eda37"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga5c061af5dba7ac11a13a8256c01eda37 template"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga5c061af5dba7ac11a13a8256c01eda37">neforce::size</a> (std::initializer_list&lt; T &gt; lls) noexcept</td></tr>
+<tr class="memitem:ga5c061af5dba7ac11a13a8256c01eda37 template"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga5c061af5dba7ac11a13a8256c01eda37">neforce::size</a> (std::initializer_list&lt; T &gt; lls) noexcept</td></tr>
 <tr class="memdesc:ga5c061af5dba7ac11a13a8256c01eda37"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取初始化列表的大小  <br /></td></tr>
 <tr class="memitem:gab39c5c1dc7cc815c1491f5bd043de37b" id="r_gab39c5c1dc7cc815c1491f5bd043de37b"><td class="memTemplParams" colspan="2">template&lt;typename Container&gt; </td></tr>
 <tr class="memitem:gab39c5c1dc7cc815c1491f5bd043de37b template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#gab39c5c1dc7cc815c1491f5bd043de37b">neforce::ssize</a> (const Container &amp;cont) noexcept(noexcept(cont.size()))</td></tr>
 <tr class="memdesc:gab39c5c1dc7cc815c1491f5bd043de37b"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取容器的有符号大小  <br /></td></tr>
-<tr class="memitem:ga5dedbe9ec546b5f1d2397b5e6eb297cd" id="r_ga5dedbe9ec546b5f1d2397b5e6eb297cd"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
-<tr class="memitem:ga5dedbe9ec546b5f1d2397b5e6eb297cd template"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga5dedbe9ec546b5f1d2397b5e6eb297cd">neforce::ssize</a> (T(&amp;arr)[Size]) noexcept</td></tr>
+<tr class="memitem:ga5dedbe9ec546b5f1d2397b5e6eb297cd" id="r_ga5dedbe9ec546b5f1d2397b5e6eb297cd"><td class="memTemplParams" colspan="2">template&lt;typename T, size_t Size&gt; </td></tr>
+<tr class="memitem:ga5dedbe9ec546b5f1d2397b5e6eb297cd template"><td class="memItemLeft">constexpr ptrdiff_t&#160;</td><td class="memItemRight"><a class="el" href="#ga5dedbe9ec546b5f1d2397b5e6eb297cd">neforce::ssize</a> (T(&amp;arr)[Size]) noexcept</td></tr>
 <tr class="memdesc:ga5dedbe9ec546b5f1d2397b5e6eb297cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取数组的有符号大小  <br /></td></tr>
 <tr class="memitem:ga80f1648b6cf5a3bda36bc066d4e9e674" id="r_ga80f1648b6cf5a3bda36bc066d4e9e674"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga80f1648b6cf5a3bda36bc066d4e9e674 template"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga80f1648b6cf5a3bda36bc066d4e9e674">neforce::ssize</a> (std::initializer_list&lt; T &gt; lls) noexcept</td></tr>
+<tr class="memitem:ga80f1648b6cf5a3bda36bc066d4e9e674 template"><td class="memItemLeft">constexpr ptrdiff_t&#160;</td><td class="memItemRight"><a class="el" href="#ga80f1648b6cf5a3bda36bc066d4e9e674">neforce::ssize</a> (std::initializer_list&lt; T &gt; lls) noexcept</td></tr>
 <tr class="memdesc:ga80f1648b6cf5a3bda36bc066d4e9e674"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取初始化列表的有符号大小  <br /></td></tr>
 <tr class="memitem:ga0d0e3b4ad71e2ddc4fb24ab18b15c3e2" id="r_ga0d0e3b4ad71e2ddc4fb24ab18b15c3e2"><td class="memTemplParams" colspan="2">template&lt;typename Container&gt; </td></tr>
 <tr class="memitem:ga0d0e3b4ad71e2ddc4fb24ab18b15c3e2 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga0d0e3b4ad71e2ddc4fb24ab18b15c3e2">neforce::empty</a> (const Container &amp;cont) noexcept(noexcept(cont.empty()))</td></tr>
@@ -197,7 +218,7 @@ $(function(){initNavTree('group___type_erasure_functions.html','',''); });
 <tr class="memitem:gaa1f37459e2b485a437598167044813f6" id="r_gaa1f37459e2b485a437598167044813f6"><td class="memTemplParams" colspan="2">template&lt;typename Container&gt; </td></tr>
 <tr class="memitem:gaa1f37459e2b485a437598167044813f6 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#gaa1f37459e2b485a437598167044813f6">neforce::data</a> (const Container &amp;cont) noexcept(noexcept(cont.data()))</td></tr>
 <tr class="memdesc:gaa1f37459e2b485a437598167044813f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取const容器的const底层数据指针  <br /></td></tr>
-<tr class="memitem:ga679fbb00339e7640123a9d499c21de05" id="r_ga679fbb00339e7640123a9d499c21de05"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:ga679fbb00339e7640123a9d499c21de05" id="r_ga679fbb00339e7640123a9d499c21de05"><td class="memTemplParams" colspan="2">template&lt;typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:ga679fbb00339e7640123a9d499c21de05 template"><td class="memItemLeft">constexpr T *&#160;</td><td class="memItemRight"><a class="el" href="#ga679fbb00339e7640123a9d499c21de05">neforce::data</a> (T(&amp;arr)[Size]) noexcept</td></tr>
 <tr class="memdesc:ga679fbb00339e7640123a9d499c21de05"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取数组的底层数据指针  <br /></td></tr>
 <tr class="memitem:ga6dfa9fc3004a91c04242c737eda2768f" id="r_ga6dfa9fc3004a91c04242c737eda2768f"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
@@ -238,7 +259,7 @@ template&lt;typename Container&gt; </div>
 <p>获取const容器的起始迭代器 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -284,7 +305,7 @@ template&lt;typename Container&gt; </div>
 <p>获取容器的起始迭代器 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -300,7 +321,7 @@ template&lt;typename Container&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00030">begin()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="type__erase_8hpp_source.html#l00053">begin()</a>, <a class="el" href="type__erase_8hpp_source.html#l00030">begin()</a>, <a class="el" href="type__erase_8hpp_source.html#l00077">begin()</a>, <a class="el" href="lz4__compress_8hpp_source.html#l00107">neforce::lz4_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00169">neforce::zlib_compressor::compress()</a>, <a class="el" href="lz4__compress_8hpp_source.html#l00164">neforce::lz4_compressor::decompress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00231">neforce::zlib_compressor::decompress()</a> , 以及 <a class="el" href="linear__gradient_8hpp_source.html#l00064">neforce::tui::linear_gradient::linear_gradient()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="type__erase_8hpp_source.html#l00053">begin()</a>, <a class="el" href="type__erase_8hpp_source.html#l00030">begin()</a>, <a class="el" href="type__erase_8hpp_source.html#l00077">begin()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00147">neforce::zlib_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00209">neforce::zlib_compressor::decompress()</a>, <a class="el" href="structneforce_1_1ranges_1_1views_1_1join__adaptor__closure.html#a0a832eeb9921291ca37fbe30038d5400">neforce::ranges::views::join_adaptor_closure::join_adaptor_closure()</a>, <a class="el" href="linear__gradient_8hpp_source.html#l00064">neforce::tui::linear_gradient::linear_gradient()</a> , 以及 <a class="el" href="classneforce_1_1tui_1_1element.html#abb9164b87301806a0013fa0c8b4cbe27">neforce::tui::element::with_selection()</a>.</p>
 
 </div>
 </div>
@@ -310,7 +331,7 @@ template&lt;typename Container&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -347,7 +368,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00077">77</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00030">begin()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00030">begin()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
 </div>
 </div>
@@ -379,7 +400,7 @@ template&lt;typename Container&gt; </div>
 <p>获取const容器的const起始迭代器 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -405,7 +426,7 @@ template&lt;typename Container&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -442,7 +463,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00126">126</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00102">cbegin()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00102">cbegin()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
 </div>
 </div>
@@ -474,7 +495,7 @@ template&lt;typename Container&gt; </div>
 <p>获取const容器的const结束迭代器 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -500,7 +521,7 @@ template&lt;typename Container&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -538,7 +559,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00139">139</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00114">cend()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00114">cend()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
 </div>
 </div>
@@ -570,7 +591,7 @@ template&lt;typename Container&gt; </div>
 <p>获取const容器的const反向起始迭代器 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -596,7 +617,7 @@ template&lt;typename Container&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -633,7 +654,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00268">268</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00244">crbegin()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00244">crbegin()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
 </div>
 </div>
@@ -665,7 +686,7 @@ template&lt;typename Container&gt; </div>
 <p>获取const容器的const反向结束迭代器 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -691,7 +712,7 @@ template&lt;typename Container&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -728,7 +749,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00280">280</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00256">crend()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00256">crend()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
 </div>
 </div>
@@ -760,7 +781,7 @@ template&lt;typename Container&gt; </div>
 <p>获取const容器的const底层数据指针 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -806,7 +827,7 @@ template&lt;typename Container&gt; </div>
 <p>获取容器的底层数据指针 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -820,9 +841,9 @@ template&lt;typename Container&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00395">395</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="array_8hpp_source.html#l00100">neforce::array_iterator&lt; false, Size, array &gt;::advance()</a>, <a class="el" href="basic__string_8hpp_source.html#l00101">neforce::basic_string_iterator&lt; false, basic_string &gt;::advance()</a>, <a class="el" href="aes256_8hpp_source.html#l00206">aes256_encrypt()</a>, <a class="el" href="buffer__chain_8hpp_source.html#l00039">neforce::buffer_chain::append()</a>, <a class="el" href="classneforce_1_1udp__socket.html#af7209f69cd08b70083989580d4c08625">neforce::udp_socket::async_send_to()</a>, <a class="el" href="udp__socket_8hpp_source.html#l00240">neforce::udp_socket::async_send_to()</a>, <a class="el" href="classneforce_1_1udp__socket.html#ad8a1afc742bf3113f1c501dfa8bc58ab">neforce::udp_socket::async_send_to()</a>, <a class="el" href="udp__socket_8hpp_source.html#l00216">neforce::udp_socket::async_send_to()</a>, <a class="el" href="udp__socket_8hpp_source.html#l00253">neforce::udp_socket::async_send_to()</a>, <a class="el" href="udp__socket_8hpp_source.html#l00227">neforce::udp_socket::async_send_to()</a>, <a class="el" href="group___async_compose.html#gaae57e29a9389dd0e038800992eed6252">async_write()</a>, <a class="el" href="file__async_8hpp_source.html#l00161">neforce::file_async::async_write()</a>, <a class="el" href="file__async_8hpp_source.html#l00148">neforce::file_async::async_write()</a>, <a class="el" href="file__async_8hpp_source.html#l00136">neforce::file_async::async_write()</a>, <a class="el" href="atomic__futex_8hpp_source.html#l00142">neforce::atomic_futex&lt; WaiterBit &gt;::atomic_futex()</a>, <a class="el" href="base64_8hpp_source.html#l00166">base64_decode()</a>, <a class="el" href="base64_8hpp_source.html#l00179">base64_decode()</a>, <a class="el" href="base64_8hpp_source.html#l00153">base64_decode()</a>, <a class="el" href="base64_8hpp_source.html#l00128">base64_encode()</a>, <a class="el" href="base64_8hpp_source.html#l00116">base64_encode()</a>, <a class="el" href="base64_8hpp_source.html#l00140">base64_encode()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00070">neforce::basic_string_view_iterator&lt; Traits &gt;::basic_string_view_iterator()</a>, <a class="el" href="classneforce_1_1http_1_1websocket__server.html#a79e68333eb0e7f340799481024abaab1">neforce::http::websocket_server::broadcast()</a>, <a class="el" href="classneforce_1_1tui_1_1input__driver.html#abced8e0b3424ce039312f499270ef5e2">neforce::tui::input_driver::check_resize_flag()</a>, <a class="el" href="lz4__compress_8hpp_source.html#l00127">neforce::lz4_compressor::compress()</a>, <a class="el" href="lz4__compress_8hpp_source.html#l00145">neforce::lz4_compressor::compress()</a>, <a class="el" href="lz4__compress_8hpp_source.html#l00107">neforce::lz4_compressor::compress()</a>, <a class="el" href="classneforce_1_1lz4__compressor_1_1stream__compressor.html#ac1a60335cc7b2e57b0af526e40115bc1">neforce::lz4_compressor::stream_compressor::compress()</a>, <a class="el" href="classneforce_1_1lz4__compressor_1_1stream__compressor.html#ae00d9e0aa848820acfa484b771a48ef2">neforce::lz4_compressor::stream_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00190">neforce::zlib_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00211">neforce::zlib_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00169">neforce::zlib_compressor::compress()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__compressor.html#addd58e4f9307d71c819721dc33b22ee4">neforce::zlib_compressor::stream_compressor::compress()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__compressor.html#a1831804b80b94dd7186b5f747eb95287">neforce::zlib_compressor::stream_compressor::compress()</a>, <a class="el" href="type__erase_8hpp_source.html#l00407">data()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>, <a class="el" href="type__erase_8hpp_source.html#l00441">data()</a>, <a class="el" href="type__erase_8hpp_source.html#l00430">data()</a>, <a class="el" href="type__erase_8hpp_source.html#l00419">data()</a>, <a class="el" href="structneforce_1_1base64.html#a45484312ed37472fa5a9448f540102d5">neforce::base64::decode()</a>, <a class="el" href="classneforce_1_1http_1_1grpc__framer.html#a80c590b5899fb9411ae261cedb796569">neforce::http::grpc_framer::decode()</a>, <a class="el" href="structneforce_1_1base64.html#a74702843033666ddf0847610111ae281">neforce::base64::decode_url()</a>, <a class="el" href="codepoint_8hpp_source.html#l00222">neforce::codepoint::decode_utf16()</a>, <a class="el" href="classneforce_1_1codepoint.html#ab43cd2fd4c85db812bcb15fda1ead72d">neforce::codepoint::decode_utf8()</a>, <a class="el" href="lz4__compress_8hpp_source.html#l00181">neforce::lz4_compressor::decompress()</a>, <a class="el" href="lz4__compress_8hpp_source.html#l00164">neforce::lz4_compressor::decompress()</a>, <a class="el" href="classneforce_1_1lz4__compressor_1_1stream__decompressor.html#aededc724edf110215f616b99de31005b">neforce::lz4_compressor::stream_decompressor::decompress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00252">neforce::zlib_compressor::decompress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00231">neforce::zlib_compressor::decompress()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a8afcff2c61510ca7fd01405337bdadec">neforce::zlib_compressor::stream_decompressor::decompress()</a>, <a class="el" href="structneforce_1_1chacha20__poly1305.html#a7c093be214d1b07d0f745739a2fa7d6b">neforce::chacha20_poly1305::decrypt()</a>, <a class="el" href="xor_8hpp_source.html#l00055">neforce::XOR::decrypt()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a3e4212d477263d95decc93e038297c59">neforce::AES256::decrypt_cbc()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a0338e9bd2c92f34a967390521d2964d2">neforce::AES256::decrypt_cbc_pkcs7()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#aa6b78fb3561ad71f4957e04f800970e8">neforce::AES256::decrypt_ecb()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a58e79f7e2caada8cc97dff2a7713b17a">neforce::AES256::decrypt_ecb_pkcs7()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#af8abb929fc93ab9dd071f1b636e89f57">neforce::AES256::decrypt_gcm()</a>, <a class="el" href="array_8hpp_source.html#l00071">neforce::array_iterator&lt; false, Size, array &gt;::dereference()</a>, <a class="el" href="basic__string_8hpp_source.html#l00072">neforce::basic_string_iterator&lt; false, basic_string &gt;::dereference()</a>, <a class="el" href="classneforce_1_1serialize_1_1binary__serializer.html#a37fc73967269b810c30390f3aaf044e9">neforce::serialize::binary_serializer::deserialize()</a>, <a class="el" href="structneforce_1_1base64.html#a81f193d68001a7a5edfc841524a7fbc3">neforce::base64::encode()</a>, <a class="el" href="structneforce_1_1base64.html#afd89e2dc3081618072ad8816b1713bfc">neforce::base64::encode_url()</a>, <a class="el" href="structneforce_1_1chacha20__poly1305.html#a7d01814f543f92ea1c53c2260bd48785">neforce::chacha20_poly1305::encrypt()</a>, <a class="el" href="group___encryption.html#ga2981979bd79f868eb42f7166b4593d1e">neforce::XOR::encrypt()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a4fe5d4df92a5d2f2618453e1a74c0a88">neforce::AES256::encrypt_cbc()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a40ecdebd931bd5383927d7999fdfaea4">neforce::AES256::encrypt_cbc_pkcs7()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#aabe84193c4990f34303d7329bc409796">neforce::AES256::encrypt_ecb()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#ab4861a3a7f3260c565b17fa48129a1a4">neforce::AES256::encrypt_ecb_hex()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a816171b05ddd27def48cd2e398c53b3b">neforce::AES256::encrypt_ecb_pkcs7()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a4b6cb77f9f725ce270764fd3294435d0">neforce::AES256::encrypt_gcm()</a>, <a class="el" href="string_8hpp_source.html#l00221">getline()</a>, <a class="el" href="string_8hpp_source.html#l00278">getline()</a>, <a class="el" href="string_8hpp_source.html#l00195">getline()</a>, <a class="el" href="string_8hpp_source.html#l00250">getline()</a>, <a class="el" href="string__view_8hpp_source.html#l00116">getline()</a>, <a class="el" href="string__view_8hpp_source.html#l00148">getline()</a>, <a class="el" href="classneforce_1_1http_1_1http2__connection.html#ab1c49205e3834d561d6732fb4a7af54c">neforce::http::http2_connection::handle_upgrade_request()</a>, <a class="el" href="group___encryption.html#ga4bc90ac9adebc716948ac600b5ecaae4">neforce::MD5::hash()</a>, <a class="el" href="structneforce_1_1_s_h_a1.html#a68b83345b5e1df04a2efbf54f004cf07">neforce::SHA1::hash()</a>, <a class="el" href="group___encryption.html#ga04cfa511531e09628ace445b150cdc8c">neforce::SHA256::hash()</a>, <a class="el" href="group___encryption.html#ga3649222fd76c2b7c47dada2ea5c66de7">neforce::MD5::hash_hex()</a>, <a class="el" href="structneforce_1_1_s_h_a1.html#a6958361172677ed989f3ee7498ffd26c">neforce::SHA1::hash_hex()</a>, <a class="el" href="group___encryption.html#ga8923dd65a171091f776df707bb0602af">neforce::SHA256::hash_hex()</a>, <a class="el" href="array_8hpp_source.html#l00081">neforce::array_iterator&lt; false, Size, array &gt;::increment()</a>, <a class="el" href="basic__string_8hpp_source.html#l00082">neforce::basic_string_iterator&lt; false, basic_string &gt;::increment()</a>, <a class="el" href="md5_8hpp_source.html#l00126">md5()</a>, <a class="el" href="md5_8hpp_source.html#l00114">md5()</a>, <a class="el" href="md5_8hpp_source.html#l00105">md5()</a>, <a class="el" href="md5_8hpp_source.html#l00096">md5()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00272">memory_find_pattern()</a>, <a class="el" href="classneforce_1_1icmp__socket.html#ab55084298084be71ee8028d8136a32d8">neforce::icmp_socket::ping()</a>, <a class="el" href="classneforce_1_1http_1_1websocket__deflate.html#a3ea5ebd952aa4e8f957c5b4425077b06">neforce::http::websocket_deflate::process()</a>, <a class="el" href="endian_8hpp_source.html#l00271">neforce::endian::read_be16()</a>, <a class="el" href="endian_8hpp_source.html#l00280">neforce::endian::read_be24()</a>, <a class="el" href="endian_8hpp_source.html#l00290">neforce::endian::read_be32()</a>, <a class="el" href="endian_8hpp_source.html#l00300">neforce::endian::read_be64()</a>, <a class="el" href="endian_8hpp_source.html#l00240">neforce::endian::read_le16()</a>, <a class="el" href="endian_8hpp_source.html#l00249">neforce::endian::read_le32()</a>, <a class="el" href="endian_8hpp_source.html#l00259">neforce::endian::read_le64()</a>, <a class="el" href="classneforce_1_1http_1_1websocket__deflate.html#a82cfdbd83c9ce2fb89d61afe11a1dd32">neforce::http::websocket_deflate::reset_context()</a>, <a class="el" href="classneforce_1_1http_1_1websocket__session.html#a8b1bc4f9eca32eac5293ffece225463c">neforce::http::websocket_session::send()</a>, <a class="el" href="classneforce_1_1ssl__socket.html#a382cd116cb7968563eb9fa06a1ed986f">neforce::ssl_socket::send()</a>, <a class="el" href="classneforce_1_1tcp__client__base.html#a0ac0eacb5edc90ccd388ede37d05a171">neforce::tcp_client_base::send()</a>, <a class="el" href="tcp__client_8hpp_source.html#l00278">neforce::tcp_client_base::send()</a>, <a class="el" href="classneforce_1_1tcp__socket.html#a5f23387a4e2c469e14877ac7b7b3776c">neforce::tcp_socket::send()</a>, <a class="el" href="classneforce_1_1tcp__socket.html#ac359ad778b92a4cfb424bc85dcb18ba3">neforce::tcp_socket::send()</a>, <a class="el" href="classneforce_1_1udp__socket.html#a1bb5119f523c4faa0494f5ed1716bf7b">neforce::udp_socket::send()</a>, <a class="el" href="classneforce_1_1tcp__client__base.html#ad71526b0ca994a7442ed3de928ef6a79">neforce::tcp_client_base::send_all()</a>, <a class="el" href="tcp__client_8hpp_source.html#l00295">neforce::tcp_client_base::send_all()</a>, <a class="el" href="classneforce_1_1tcp__socket.html#a47db41682920a6af19400051d63c7bb5">neforce::tcp_socket::send_all()</a>, <a class="el" href="websocket_8hpp_source.html#l00345">neforce::http::websocket_session::send_binary()</a>, <a class="el" href="classneforce_1_1udp__socket.html#a184161a1ac875d20fb01b8fc8e84feec">neforce::udp_socket::send_to()</a>, <a class="el" href="classneforce_1_1registry__key.html#af30ecfb6b4a7f7c1e07c45321e9a1874">neforce::registry_key::set_binary_value()</a>, <a class="el" href="classneforce_1_1process.html#a62cc9ec622cb39aae8f798a32940ae75">neforce::process::set_stdin_data()</a>, <a class="el" href="sha1_8hpp_source.html#l00133">sha1()</a>, <a class="el" href="sha1_8hpp_source.html#l00126">sha1()</a>, <a class="el" href="sha1_8hpp_source.html#l00119">sha1()</a>, <a class="el" href="sha1_8hpp_source.html#l00109">sha1()</a>, <a class="el" href="sha256_8hpp_source.html#l00139">sha256()</a>, <a class="el" href="sha256_8hpp_source.html#l00132">sha256()</a>, <a class="el" href="sha256_8hpp_source.html#l00120">sha256()</a>, <a class="el" href="sha256_8hpp_source.html#l00111">sha256()</a>, <a class="el" href="ssl__exception_8hpp_source.html#l00080">neforce::ssl_exception::ssl_exception()</a>, <a class="el" href="ssl__exception_8hpp_source.html#l00072">neforce::ssl_exception::ssl_exception()</a>, <a class="el" href="classneforce_1_1tui_1_1table.html#ae1db35ef5a5712fc33005baa104ebac1">neforce::tui::table::table()</a>, <a class="el" href="classneforce_1_1tui_1_1table.html#a6331ef4f905014d8e8bfd2dfbea7abf1">neforce::tui::table::table()</a>, <a class="el" href="utf_8hpp_source.html#l00445">neforce::u8character::to_string()</a>, <a class="el" href="utf_8hpp_source.html#l00213">neforce::character::to_u16string()</a>, <a class="el" href="utf_8hpp_source.html#l00496">neforce::u8character::to_u16string()</a>, <a class="el" href="utf_8hpp_source.html#l00235">neforce::character::to_u32string()</a>, <a class="el" href="utf_8hpp_source.html#l00518">neforce::u8character::to_u32string()</a>, <a class="el" href="utf_8hpp_source.html#l00190">neforce::character::to_u8string()</a>, <a class="el" href="utf_8hpp_source.html#l00167">neforce::character::to_wstring()</a>, <a class="el" href="utf_8hpp_source.html#l00467">neforce::u8character::to_wstring()</a>, <a class="el" href="utf__iterator_8hpp_source.html#l00067">neforce::utf8_iterator::utf8_iterator()</a>, <a class="el" href="classneforce_1_1file.html#a27bbcab307cb1b029286390900d91b94">neforce::file::write()</a>, <a class="el" href="classneforce_1_1file.html#aeb643e97357256beef66449c97ec75fb">neforce::file::write()</a>, <a class="el" href="classneforce_1_1file.html#ac778937f1e852f1060c78cec55ff74a8">neforce::file::write()</a>, <a class="el" href="classneforce_1_1named__pipe.html#a17e20fbf510200bd93cfa494baa4e99c">neforce::named_pipe::write()</a>, <a class="el" href="classneforce_1_1pipe.html#aece0a1feb7f4dc149e5e56b74c37b0af">neforce::pipe::write()</a>, <a class="el" href="classneforce_1_1ssl__stream.html#a7e47052521b63a0c5fcef5c237a02f4d">neforce::ssl_stream::write_all()</a>, <a class="el" href="classneforce_1_1process.html#a1dbd00d29efa4e9c482744d4626ec27d">neforce::process::write_stdin()</a>, <a class="el" href="xor_8hpp_source.html#l00108">XOR_decrypt()</a>, <a class="el" href="xor_8hpp_source.html#l00098">XOR_decrypt()</a>, <a class="el" href="xor_8hpp_source.html#l00118">XOR_decrypt()</a>, <a class="el" href="xor_8hpp_source.html#l00075">XOR_encrypt()</a>, <a class="el" href="xor_8hpp_source.html#l00065">XOR_encrypt()</a>, <a class="el" href="xor_8hpp_source.html#l00085">XOR_encrypt()</a>, <a class="el" href="group___hash_primary.html#gadea5654d5b5c346a1c3169534a62941f">XXH3_64()</a> , 以及 <a class="el" href="yaml__value_8hpp_source.html#l00537">neforce::yaml_timestamp::yaml_timestamp()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="array_8hpp_source.html#l00100">neforce::array_iterator&lt; false, Size, array &gt;::advance()</a>, <a class="el" href="basic__string_8hpp_source.html#l00101">neforce::basic_string_iterator&lt; false, basic_string &gt;::advance()</a>, <a class="el" href="aes256_8hpp_source.html#l00288">aes256_encrypt()</a>, <a class="el" href="buffer__chain_8hpp_source.html#l00039">neforce::buffer_chain::append()</a>, <a class="el" href="classneforce_1_1ftp__client.html#a32955e98783bc057bf270a002bc46413">neforce::ftp_client::append()</a>, <a class="el" href="group___hexadecimal.html#gae05231613ac4b6016bbcf52d8189aff6">append_hex()</a>, <a class="el" href="group___hexadecimal.html#gadb88c608ee0aeeb9eafc6ead717645cf">append_hex()</a>, <a class="el" href="group___hexadecimal.html#gadbd3dbf2ecaeac00c89657ef96aa15da">append_hex()</a>, <a class="el" href="classneforce_1_1icmp__socket.html#a9c7fbfa2e6e29429781bf9088769ec61">neforce::icmp_socket::async_ping()</a>, <a class="el" href="classneforce_1_1udp__socket.html#aae827c8100c373dbf33665bde5c6eac7">neforce::udp_socket::async_send_to()</a>, <a class="el" href="classneforce_1_1reactor.html#ad747c581b409312a7f6a03f48ff80939">neforce::reactor::async_submit()</a>, <a class="el" href="classneforce_1_1file__async.html#a71d7e0e2b255049e3276e991407a846d">neforce::file_async::async_write()</a>, <a class="el" href="classneforce_1_1ftp__data__channel.html#a46fd3afaec5fa610991f7e3a898ea402">neforce::ftp_data_channel::async_write_all()</a>, <a class="el" href="atomic__futex_8hpp_source.html#l00142">neforce::atomic_futex&lt; WaiterBit &gt;::atomic_futex()</a>, <a class="el" href="base32_8hpp_source.html#l00121">base32_decode()</a>, <a class="el" href="base32_8hpp_source.html#l00104">base32_encode()</a>, <a class="el" href="base32_8hpp_source.html#l00097">base32_encode()</a>, <a class="el" href="base32_8hpp_source.html#l00111">base32_encode()</a>, <a class="el" href="base32_8hpp_source.html#l00139">base32_hex_decode()</a>, <a class="el" href="base32_8hpp_source.html#l00131">base32_hex_encode()</a>, <a class="el" href="base64_8hpp_source.html#l00168">base64_decode()</a>, <a class="el" href="base64_8hpp_source.html#l00181">base64_decode()</a>, <a class="el" href="base64_8hpp_source.html#l00155">base64_decode()</a>, <a class="el" href="base64_8hpp_source.html#l00130">base64_encode()</a>, <a class="el" href="base64_8hpp_source.html#l00118">base64_encode()</a>, <a class="el" href="base64_8hpp_source.html#l00142">base64_encode()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00070">neforce::basic_string_view_iterator&lt; Traits &gt;::basic_string_view_iterator()</a>, <a class="el" href="blake2_8hpp_source.html#l00175">blake2b()</a>, <a class="el" href="blake2_8hpp_source.html#l00164">blake2b()</a>, <a class="el" href="blake2_8hpp_source.html#l00153">blake2b()</a>, <a class="el" href="blake2_8hpp_source.html#l00142">blake2b()</a>, <a class="el" href="blake2_8hpp_source.html#l00187">blake2b_keyed()</a>, <a class="el" href="blake2_8hpp_source.html#l00232">blake2s()</a>, <a class="el" href="blake2_8hpp_source.html#l00221">blake2s()</a>, <a class="el" href="blake2_8hpp_source.html#l00210">blake2s()</a>, <a class="el" href="blake2_8hpp_source.html#l00199">blake2s()</a>, <a class="el" href="blake2_8hpp_source.html#l00244">blake2s_keyed()</a>, <a class="el" href="blake3_8hpp_source.html#l00127">blake3()</a>, <a class="el" href="blake3_8hpp_source.html#l00120">blake3()</a>, <a class="el" href="blake3_8hpp_source.html#l00113">blake3()</a>, <a class="el" href="blake3_8hpp_source.html#l00104">blake3()</a>, <a class="el" href="blake3_8hpp_source.html#l00136">blake3_keyed()</a>, <a class="el" href="classneforce_1_1tui_1_1input__driver.html#abced8e0b3424ce039312f499270ef5e2">neforce::tui::input_driver::check_resize_flag()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00168">neforce::zlib_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00189">neforce::zlib_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00147">neforce::zlib_compressor::compress()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__compressor.html#a161f39d86bfcb2164c971f8fba4963be">neforce::zlib_compressor::stream_compressor::compress()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__compressor.html#a1831804b80b94dd7186b5f747eb95287">neforce::zlib_compressor::stream_compressor::compress()</a>, <a class="el" href="type__erase_8hpp_source.html#l00407">data()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>, <a class="el" href="type__erase_8hpp_source.html#l00441">data()</a>, <a class="el" href="type__erase_8hpp_source.html#l00430">data()</a>, <a class="el" href="type__erase_8hpp_source.html#l00419">data()</a>, <a class="el" href="structneforce_1_1base32.html#a0f322e2e8e4e820241ca33d4d97d86ee">neforce::base32::decode()</a>, <a class="el" href="structneforce_1_1base64.html#a45484312ed37472fa5a9448f540102d5">neforce::base64::decode()</a>, <a class="el" href="classneforce_1_1http_1_1grpc__framer.html#a80c590b5899fb9411ae261cedb796569">neforce::http::grpc_framer::decode()</a>, <a class="el" href="classneforce_1_1http_1_1hpack__decoder.html#a5a106aa341aa1f1fd56c11b4c89f1ff1">neforce::http::hpack_decoder::decode()</a>, <a class="el" href="classneforce_1_1http_1_1hpack__decoder.html#a6589a1e4608dc8e821b74c4613fafe01">neforce::http::hpack_decoder::decode()</a>, <a class="el" href="classneforce_1_1http_1_1http2__framer.html#ad1776497f1b169a07bfbe58cf9c8ce35">neforce::http::http2_framer::decode_frames()</a>, <a class="el" href="structneforce_1_1base32.html#a7d5df3f5df33bd6bbc031be74a21fc06">neforce::base32::decode_hex()</a>, <a class="el" href="structneforce_1_1base64.html#a74702843033666ddf0847610111ae281">neforce::base64::decode_url()</a>, <a class="el" href="classneforce_1_1codepoint.html#ad8d083bd644d9c9e30cae0e7c015a682">neforce::codepoint::decode_utf16()</a>, <a class="el" href="classneforce_1_1codepoint.html#a47f2b04f64992c3d2fc585405b1ff07d">neforce::codepoint::decode_utf16()</a>, <a class="el" href="classneforce_1_1codepoint.html#aea9bfa0a175219879aa150ee29af1204">neforce::codepoint::decode_utf16()</a>, <a class="el" href="classneforce_1_1codepoint.html#a09fd3fd46ab6898f6db04f67011d24b3">neforce::codepoint::decode_utf16()</a>, <a class="el" href="classneforce_1_1codepoint.html#a29c9996fce5f72d2f6a61248175e2f45">neforce::codepoint::decode_utf16()</a>, <a class="el" href="codepoint_8hpp_source.html#l00222">neforce::codepoint::decode_utf16()</a>, <a class="el" href="classneforce_1_1codepoint.html#ab43cd2fd4c85db812bcb15fda1ead72d">neforce::codepoint::decode_utf8()</a>, <a class="el" href="classneforce_1_1codepoint.html#aa1e8de39787f9d0c77b690390fe151ce">neforce::codepoint::decode_utf8()</a>, <a class="el" href="classneforce_1_1codepoint.html#a631f2b1f7ac4d1505d4d508b5c0cf454">neforce::codepoint::decode_utf8()</a>, <a class="el" href="classneforce_1_1codepoint.html#ac740985d94b2f555e2fa44c15bd30be4">neforce::codepoint::decode_utf8()</a>, <a class="el" href="classneforce_1_1codepoint.html#a574ae08d22672cd006a68d0b75cc8181">neforce::codepoint::decode_utf8()</a>, <a class="el" href="classneforce_1_1codepoint.html#ae366c46d292ee86c1f0287c81b20da27">neforce::codepoint::decode_utf8()</a>, <a class="el" href="classneforce_1_1codepoint.html#aaeea080b49c8efd9f6f57038474e1cd6">neforce::codepoint::decode_wchar()</a>, <a class="el" href="classneforce_1_1codepoint.html#ad29bca2fce41c6b20b3c1dc74cf91a5a">neforce::codepoint::decode_wchar()</a>, <a class="el" href="classneforce_1_1codepoint.html#a06e108fc3e4c18a10e87abc4eef952a1">neforce::codepoint::decode_wchar()</a>, <a class="el" href="classneforce_1_1codepoint.html#a3174a58802f5a13c4d0cbd775461c735">neforce::codepoint::decode_wchar()</a>, <a class="el" href="classneforce_1_1codepoint.html#ad50ab705d0def461000ab9cc61a1eac1">neforce::codepoint::decode_wchar()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00230">neforce::zlib_compressor::decompress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00209">neforce::zlib_compressor::decompress()</a>, <a class="el" href="classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a8afcff2c61510ca7fd01405337bdadec">neforce::zlib_compressor::stream_decompressor::decompress()</a>, <a class="el" href="classneforce_1_1_a_e_s256__gcm__context.html#a4ee70eb1ba8d2672ac8a37a0bb551c84">neforce::AES256_gcm_context::decrypt()</a>, <a class="el" href="structneforce_1_1chacha20__poly1305.html#a68eb69d63041cb4a4cd513eaecdf1403">neforce::chacha20_poly1305::decrypt()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a1e08e0481b7aef9130d5034a167d6180">neforce::AES256::decrypt_cbc()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a5af7cf69c4bfb09963aab413b1d34ca9">neforce::AES256::decrypt_cbc_pkcs7()</a>, <a class="el" href="structneforce_1_1_a_e_s128.html#a5e42027151772a7b2f30a99313ff1a9c">neforce::AES128::decrypt_ecb()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#aea79aacce027373978941a023f9872e5">neforce::AES256::decrypt_ecb()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a8ed6dc21f1d90e558d067756e6bd2d7b">neforce::AES256::decrypt_ecb_pkcs7()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a4274f73f6d9608d33131458518039a79">neforce::AES256::decrypt_gcm()</a>, <a class="el" href="classneforce_1_1der__reader.html#a204ad52bbcb931609805b27f5f0f78ff">neforce::der_reader::der_reader()</a>, <a class="el" href="array_8hpp_source.html#l00071">neforce::array_iterator&lt; false, Size, array &gt;::dereference()</a>, <a class="el" href="basic__string_8hpp_source.html#l00072">neforce::basic_string_iterator&lt; false, basic_string &gt;::dereference()</a>, <a class="el" href="classneforce_1_1serialize_1_1binary__serializer.html#a37fc73967269b810c30390f3aaf044e9">neforce::serialize::binary_serializer::deserialize()</a>, <a class="el" href="classneforce_1_1tls__session.html#a2e5c0fdba466c7d095bc000d2ee7ffb4">neforce::tls_session::deserialize()</a>, <a class="el" href="classneforce_1_1ftp__socket.html#a0ecf088ef6741b3a732dd9bb3478c1ce">neforce::ftp_socket::drop_control_tls()</a>, <a class="el" href="structneforce_1_1base32.html#aaed77261e129a551088ef114cd0fde3e">neforce::base32::encode()</a>, <a class="el" href="structneforce_1_1base64.html#a9360c38c3f36fc76ea98352d10bc22c7">neforce::base64::encode()</a>, <a class="el" href="structneforce_1_1percent.html#ade54e88ba6d64dd88003830d63308179">neforce::percent::encode()</a>, <a class="el" href="classneforce_1_1http_1_1http3__frame__codec.html#aee1d53517979b94172742cf7a22439ba">neforce::http::http3_frame_codec::encode_data()</a>, <a class="el" href="structneforce_1_1percent.html#a025b71515372e0c3d5a19e88ad4b37a0">neforce::percent::encode_form()</a>, <a class="el" href="structneforce_1_1base32.html#aa9021423b21a4c70a448180bd6fb1516">neforce::base32::encode_hex()</a>, <a class="el" href="structneforce_1_1base64.html#af242f66aaf0b12089d582d15039d7fa9">neforce::base64::encode_url()</a>, <a class="el" href="classneforce_1_1codepoint.html#ae127c4136e6cea82ca2e9065d9047ec0">neforce::codepoint::encode_utf32()</a>, <a class="el" href="classneforce_1_1codepoint.html#aa694d1d1f2903f310b304868c8f6e12c">neforce::codepoint::encode_utf32()</a>, <a class="el" href="classneforce_1_1codepoint.html#aaf2516de215a14c0106903f0e161aa63">neforce::codepoint::encode_utf32()</a>, <a class="el" href="classneforce_1_1codepoint.html#af22285437b2ceadfdd47293beb81a154">neforce::codepoint::encode_utf32()</a>, <a class="el" href="classneforce_1_1codepoint.html#aad19bd0cec2b640a68fb2d44d1a8997f">neforce::codepoint::encode_utf32()</a>, <a class="el" href="classneforce_1_1_a_e_s256__gcm__context.html#aae258cd245ef2a28c022b9a5ec321230">neforce::AES256_gcm_context::encrypt()</a>, <a class="el" href="structneforce_1_1chacha20__poly1305.html#a87832ad61d90c67aa433dffb06da1b16">neforce::chacha20_poly1305::encrypt()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#ab6e3b04bab203d3046b29e35a5b4ca4f">neforce::AES256::encrypt_cbc()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a7f4ed23197680f38d75c6f1452280ac1">neforce::AES256::encrypt_cbc_pkcs7()</a>, <a class="el" href="structneforce_1_1_a_e_s128.html#ab472c1287b58c94689a1b9e17ffb4137">neforce::AES128::encrypt_ecb()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a438c2e874d3482942dad75cecb881c8f">neforce::AES256::encrypt_ecb()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#ab4861a3a7f3260c565b17fa48129a1a4">neforce::AES256::encrypt_ecb_hex()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a144f696941c1ff30e05f7006d8a48c9c">neforce::AES256::encrypt_ecb_pkcs7()</a>, <a class="el" href="structneforce_1_1_a_e_s256.html#a03c427d59c1cc2bba006788f2f5a6b1b">neforce::AES256::encrypt_gcm()</a>, <a class="el" href="classneforce_1_1http_1_1http3__stream__assembler.html#a37e9a996b9e86c675dba517550a6d4d7">neforce::http::http3_stream_assembler::feed()</a>, <a class="el" href="classneforce_1_1http_1_1http3__message__codec.html#a81c2d410f429d3f0317dac09c27e32a8">neforce::http::http3_message_codec::feed_encoder_stream()</a>, <a class="el" href="classneforce_1_1http_1_1http3__session.html#a0d4f03c2bfd3ceb3299cdce866073156">neforce::http::http3_session::feed_stream()</a>, <a class="el" href="classneforce_1_1bigint.html#a925c159287233dc730ffcef67210208e">neforce::bigint::from_bytes()</a>, <a class="el" href="classneforce_1_1ftp__socket.html#a054ddb6d7daaa8d781cc0c092f12b13b">neforce::ftp_socket::ftp_socket()</a>, <a class="el" href="string_8hpp_source.html#l00164">getline()</a>, <a class="el" href="string_8hpp_source.html#l00221">getline()</a>, <a class="el" href="string_8hpp_source.html#l00138">getline()</a>, <a class="el" href="string_8hpp_source.html#l00193">getline()</a>, <a class="el" href="string__view_8hpp_source.html#l00117">getline()</a>, <a class="el" href="string__view_8hpp_source.html#l00149">getline()</a>, <a class="el" href="classneforce_1_1http_1_1http2__connection.html#ab1c49205e3834d561d6732fb4a7af54c">neforce::http::http2_connection::handle_upgrade_request()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2b.html#a1895dfc18752be7060540330f5dbc087">neforce::BLAKE2b::hash()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2s.html#a4301f7b4194de950ebb760c7597e159b">neforce::BLAKE2s::hash()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e3.html#a1c3e0b548a39092ef60792772e5ea88f">neforce::BLAKE3::hash()</a>, <a class="el" href="classneforce_1_1_h_m_a_c.html#aa701332849ca1df9228bba45bb2cd4f6">neforce::HMAC::hash()</a>, <a class="el" href="structneforce_1_1_m_d5.html#a963198ae7e5daf56347bbed8aea838d0">neforce::MD5::hash()</a>, <a class="el" href="structneforce_1_1_s_h_a1.html#a9f9bf82d5aff029ed9bb11d1189533be">neforce::SHA1::hash()</a>, <a class="el" href="structneforce_1_1_s_h_a256.html#ad7d0712cdde6efc0e6df66b964a535b9">neforce::SHA256::hash()</a>, <a class="el" href="structneforce_1_1_s_h_a384.html#a1c324af0f4749bf64ea5ce003a551b70">neforce::SHA384::hash()</a>, <a class="el" href="structneforce_1_1_s_h_a512.html#a1f44e301fe4ddc3ec319595e1289de15">neforce::SHA512::hash()</a>, <a class="el" href="structneforce_1_1_s_h_a_k_e256.html#aaaa29ea068f821009205cad08bed302b">neforce::SHAKE256::hash()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2b.html#adaa39dce100e1581ea2deefaecad93da">neforce::BLAKE2b::hash_hex()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2s.html#a486376ca22bbb01df612dc44425854d8">neforce::BLAKE2s::hash_hex()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e3.html#ad47b0691c737435f9b5c0a152c5b4208">neforce::BLAKE3::hash_hex()</a>, <a class="el" href="structneforce_1_1_m_d5.html#aed508692befbfe0fcffec8af8315f9fe">neforce::MD5::hash_hex()</a>, <a class="el" href="structneforce_1_1_s_h_a1.html#a8866f648d7b0c8e00f372a2e13b181f0">neforce::SHA1::hash_hex()</a>, <a class="el" href="structneforce_1_1_s_h_a256.html#ad127c705456302dbb8a617cb18f44b8f">neforce::SHA256::hash_hex()</a>, <a class="el" href="structneforce_1_1_s_h_a384.html#ad95586bef84209abef2426ae91a8f6e7">neforce::SHA384::hash_hex()</a>, <a class="el" href="structneforce_1_1_s_h_a512.html#af3e30d09dae84b927f0a83a51f697d3f">neforce::SHA512::hash_hex()</a>, <a class="el" href="structneforce_1_1_s_h_a_k_e256.html#a2a955537ae2e469b30010a4313b9c422">neforce::SHAKE256::hash_hex()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e3.html#a1f2551b45fb6a825034b12451ef7bb71">neforce::BLAKE3::hash_xof()</a>, <a class="el" href="array_8hpp_source.html#l00081">neforce::array_iterator&lt; false, Size, array &gt;::increment()</a>, <a class="el" href="basic__string_8hpp_source.html#l00082">neforce::basic_string_iterator&lt; false, basic_string &gt;::increment()</a>, <a class="el" href="group___i_c_m_p.html#ga618acafbfa5d901d93fd6efdcf1bb37b">internet_checksum()</a>, <a class="el" href="classneforce_1_1crl.html#afd3a925dee26dfea49384c14fa9bc97f">neforce::crl::is_revoked_with_delta()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2b.html#a1255b2bbd9490fbf12313cf951922975">neforce::BLAKE2b::keyed_hash()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2s.html#a7ff677ce8692d98956ec551168f8ad52">neforce::BLAKE2s::keyed_hash()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e3.html#af99e30df47aec7711d6f85cb546aca76">neforce::BLAKE3::keyed_hash()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2b.html#a0934dc10c19ac5e804b51e5e48803310">neforce::BLAKE2b::keyed_hash_hex()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2s.html#ad5882f2478cff4eb17f316cfdf91aad6">neforce::BLAKE2s::keyed_hash_hex()</a>, <a class="el" href="classneforce_1_1der__reader.html#a03d42fdadebf4c6c6284c7b1afaf9ad9">neforce::der_reader::leave()</a>, <a class="el" href="group___f_t_p.html#ga372bd736e5f58c66325661689b68510c">local_to_netascii()</a>, <a class="el" href="classneforce_1_1icmp__message.html#a6ea9728121e77ad395bbd9b20505886c">neforce::icmp_message::make_echo_reply()</a>, <a class="el" href="classneforce_1_1icmp__message.html#ae7b130f9acb46f8402848538017f8aec">neforce::icmp_message::make_echo_request()</a>, <a class="el" href="md5_8hpp_source.html#l00127">md5()</a>, <a class="el" href="md5_8hpp_source.html#l00115">md5()</a>, <a class="el" href="md5_8hpp_source.html#l00106">md5()</a>, <a class="el" href="md5_8hpp_source.html#l00097">md5()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00401">memory_find_pattern()</a>, <a class="el" href="simd_2scalar_2memory_8hpp_source.html#l00696">neforce::simd::memory_find_pattern()</a>, <a class="el" href="group___f_t_p.html#ga55b5d4a781fa86bf9b4b85b9826ca1f8">netascii_to_local()</a>, <a class="el" href="classneforce_1_1dns__message.html#a7a0693b5b110ae0922bcd7fddbf9f282">neforce::dns_message::parse()</a>, <a class="el" href="classneforce_1_1dns__message.html#a8a4e793e0a0bcd6207bf6d05e3ca6f02">neforce::dns_message::parse()</a>, <a class="el" href="classneforce_1_1icmp__message.html#a97912c42afeae23c117d4434b1aff257">neforce::icmp_message::parse()</a>, <a class="el" href="structneforce_1_1icmp__packet.html#a6dfc823d7a25def4480172df60b20b7b">neforce::icmp_packet::parse()</a>, <a class="el" href="classneforce_1_1http_1_1http2__framer.html#a878fdc93fc8f7218a72386e97abda33a">neforce::http::http2_framer::parse_data_payload()</a>, <a class="el" href="group___f_t_p.html#ga4485bcee2a03afa8b4586f62cccbaa4b">parse_list()</a>, <a class="el" href="group___f_t_p.html#ga5c457190a0d43075b2591595fb15e3eb">parse_nlst()</a>, <a class="el" href="percent_8hpp_source.html#l00096">percent_encode()</a>, <a class="el" href="percent_8hpp_source.html#l00113">percent_encode_form()</a>, <a class="el" href="classneforce_1_1icmp__socket.html#ab55084298084be71ee8028d8136a32d8">neforce::icmp_socket::ping()</a>, <a class="el" href="classneforce_1_1http_1_1grpc__bidi__session.html#a531edfd81271bb16f16fbaf5cdd23870">neforce::http::grpc_bidi_session::process()</a>, <a class="el" href="classneforce_1_1http_1_1grpc__bidi__session.html#a6027fe1dcb8bb3d08cf05b487d67d9cf">neforce::http::grpc_bidi_session::process()</a>, <a class="el" href="classneforce_1_1http_1_1grpc__client__stream__session.html#aa87b7b436ad003ff8444198e69006978">neforce::http::grpc_client_stream_session::process()</a>, <a class="el" href="classneforce_1_1http_1_1websocket__deflate.html#a3ea5ebd952aa4e8f957c5b4425077b06">neforce::http::websocket_deflate::process()</a>, <a class="el" href="classneforce_1_1http_1_1websocket__deflate.html#a4eff4ba8026ff60e44553bb7c4018758">neforce::http::websocket_deflate::process()</a>, <a class="el" href="classneforce_1_1http_1_1grpc__handler.html#a88ac1d6517c78f31521c9c6eef61b462">neforce::http::grpc_handler::process_client_stream()</a>, <a class="el" href="classneforce_1_1http_1_1grpc__handler.html#a589718b4c787fd6f281ab0769befc858">neforce::http::grpc_handler::process_client_stream()</a>, <a class="el" href="classneforce_1_1http_1_1http2__connection.html#a5e93f30ebf6981c36af378d734656bc6">neforce::http::http2_connection::process_input()</a>, <a class="el" href="classneforce_1_1http_1_1grpc__handler.html#a7e6b41a5e5191babdf48f7af860fbdd0">neforce::http::grpc_handler::process_server_stream()</a>, <a class="el" href="classneforce_1_1http_1_1grpc__handler.html#a71074bce21c83a10febcc5014b92e7c2">neforce::http::grpc_handler::process_server_stream()</a>, <a class="el" href="endian_8hpp_source.html#l00281">neforce::endian::read_be16()</a>, <a class="el" href="endian_8hpp_source.html#l00290">neforce::endian::read_be24()</a>, <a class="el" href="endian_8hpp_source.html#l00300">neforce::endian::read_be32()</a>, <a class="el" href="endian_8hpp_source.html#l00310">neforce::endian::read_be64()</a>, <a class="el" href="endian_8hpp_source.html#l00240">neforce::endian::read_le16()</a>, <a class="el" href="endian_8hpp_source.html#l00249">neforce::endian::read_le24()</a>, <a class="el" href="endian_8hpp_source.html#l00259">neforce::endian::read_le32()</a>, <a class="el" href="endian_8hpp_source.html#l00269">neforce::endian::read_le64()</a>, <a class="el" href="classneforce_1_1ini__document.html#a2170e7e9d142fd23318255e13b99dbed">neforce::ini_document::reserve()</a>, <a class="el" href="classneforce_1_1ssl__socket.html#a382cd116cb7968563eb9fa06a1ed986f">neforce::ssl_socket::send()</a>, <a class="el" href="classneforce_1_1tcp__client__base.html#a0ac0eacb5edc90ccd388ede37d05a171">neforce::tcp_client_base::send()</a>, <a class="el" href="tcp__client_8hpp_source.html#l00291">neforce::tcp_client_base::send()</a>, <a class="el" href="classneforce_1_1tcp__socket.html#a5f23387a4e2c469e14877ac7b7b3776c">neforce::tcp_socket::send()</a>, <a class="el" href="classneforce_1_1tcp__socket.html#ac359ad778b92a4cfb424bc85dcb18ba3">neforce::tcp_socket::send()</a>, <a class="el" href="classneforce_1_1udp__socket.html#a1bb5119f523c4faa0494f5ed1716bf7b">neforce::udp_socket::send()</a>, <a class="el" href="classneforce_1_1tcp__client__base.html#ad71526b0ca994a7442ed3de928ef6a79">neforce::tcp_client_base::send_all()</a>, <a class="el" href="classneforce_1_1tcp__client__base.html#a55c796bf66339de5f1ccd134d885f24c">neforce::tcp_client_base::send_all()</a>, <a class="el" href="classneforce_1_1tcp__socket.html#a47db41682920a6af19400051d63c7bb5">neforce::tcp_socket::send_all()</a>, <a class="el" href="classneforce_1_1http_1_1websocket__client.html#aa8236eef3b2df8b108a754d3b9de93fe">neforce::http::websocket_client::send_binary()</a>, <a class="el" href="classneforce_1_1http_1_1websocket__client.html#ac7b36137743c0b934ee8a60e40f3bdbe">neforce::http::websocket_client::send_continuation()</a>, <a class="el" href="classneforce_1_1http_1_1http2__client__stream.html#a575df48ee2b9d08f7eff13d373c329b2">neforce::http::http2_client_stream::send_data()</a>, <a class="el" href="classneforce_1_1http_1_1http2__connection.html#afd44452c4b6a66606aed684cb8be0d4c">neforce::http::http2_connection::send_data()</a>, <a class="el" href="classneforce_1_1http_1_1http3__transport.html#ab6b52ba8b75ea630ce9ba517991b4d48">neforce::http::http3_transport::send_stream()</a>, <a class="el" href="classneforce_1_1http_1_1quic__udp__transport.html#a8609f19a9dce67220ae2d1d59021da2d">neforce::http::quic_udp_transport::send_stream()</a>, <a class="el" href="classneforce_1_1udp__socket.html#a184161a1ac875d20fb01b8fc8e84feec">neforce::udp_socket::send_to()</a>, <a class="el" href="classneforce_1_1ocsp__request.html#a76862c0ecacb7ca0a7fa7b1271391c38">neforce::ocsp_request::set_nonce()</a>, <a class="el" href="sha1_8hpp_source.html#l00134">sha1()</a>, <a class="el" href="sha1_8hpp_source.html#l00127">sha1()</a>, <a class="el" href="sha1_8hpp_source.html#l00120">sha1()</a>, <a class="el" href="sha1_8hpp_source.html#l00110">sha1()</a>, <a class="el" href="sha256_8hpp_source.html#l00136">sha256()</a>, <a class="el" href="sha256_8hpp_source.html#l00129">sha256()</a>, <a class="el" href="sha256_8hpp_source.html#l00120">sha256()</a>, <a class="el" href="sha256_8hpp_source.html#l00111">sha256()</a>, <a class="el" href="sha384_8hpp_source.html#l00052">sha384()</a>, <a class="el" href="sha384_8hpp_source.html#l00045">sha384()</a>, <a class="el" href="sha512_8hpp_source.html#l00106">sha512()</a>, <a class="el" href="sha512_8hpp_source.html#l00099">sha512()</a>, <a class="el" href="sha512_8hpp_source.html#l00092">sha512()</a>, <a class="el" href="sha512_8hpp_source.html#l00083">sha512()</a>, <a class="el" href="shake256_8hpp_source.html#l00090">shake256()</a>, <a class="el" href="shake256_8hpp_source.html#l00080">shake256()</a>, <a class="el" href="shake256_8hpp_source.html#l00100">shake256_hex()</a>, <a class="el" href="shake256_8hpp_source.html#l00120">shake256_hex()</a>, <a class="el" href="shake256_8hpp_source.html#l00110">shake256_hex()</a>, <a class="el" href="group___h_t_t_p.html#ga9b1edb622a48fec94cac95ae08e6d676">neforce::http::sse_event()</a>, <a class="el" href="ssl__exception_8hpp_source.html#l00125">neforce::ssl_exception::ssl_exception()</a>, <a class="el" href="classneforce_1_1tui_1_1table.html#ae1db35ef5a5712fc33005baa104ebac1">neforce::tui::table::table()</a>, <a class="el" href="classneforce_1_1tui_1_1table.html#a6331ef4f905014d8e8bfd2dfbea7abf1">neforce::tui::table::table()</a>, <a class="el" href="classneforce_1_1smtp__socket.html#aebc059d5f8487f6874c43a182abcce55">neforce::smtp_socket::tls_version()</a>, <a class="el" href="classneforce_1_1ini__section.html#a5d826d792b1a0d17daf1bec6b4481574">neforce::ini_section::to_document()</a>, <a class="el" href="group___hexadecimal.html#ga730138cf075eb5f8d19fb84f4e162e9e">to_hex()</a>, <a class="el" href="group___hexadecimal.html#ga4bca1599af9656de4c56e0704cc051b0">to_hex()</a>, <a class="el" href="group___hexadecimal.html#ga88ffdb715f37727b2be0e9b216c4c286">to_hex()</a>, <a class="el" href="classneforce_1_1ftp__client.html#a5544af77663680ccd11026232eaefe9a">neforce::ftp_client::upload()</a>, <a class="el" href="classneforce_1_1ftp__client.html#a323a8c32d6888a4e5537f7336aeab14a">neforce::ftp_client::upload_resume()</a>, <a class="el" href="utf__iterator_8hpp_source.html#l00067">neforce::utf8_iterator::utf8_iterator()</a>, <a class="el" href="classneforce_1_1x509__cert.html#a98f3ea8b864c03054c22710b572224a8">neforce::x509_cert::verify_signature()</a>, <a class="el" href="classneforce_1_1file.html#a27bbcab307cb1b029286390900d91b94">neforce::file::write()</a>, <a class="el" href="classneforce_1_1file.html#aeb643e97357256beef66449c97ec75fb">neforce::file::write()</a>, <a class="el" href="classneforce_1_1file.html#ac778937f1e852f1060c78cec55ff74a8">neforce::file::write()</a>, <a class="el" href="classneforce_1_1named__pipe.html#a17e20fbf510200bd93cfa494baa4e99c">neforce::named_pipe::write()</a>, <a class="el" href="classneforce_1_1process__watcher.html#abcd5471688e35361a0c171f401490e40">neforce::process_watcher::write()</a>, <a class="el" href="classneforce_1_1rotating__file.html#a055982b4ad91446cde2a97f69807ec82">neforce::rotating_file::write()</a>, <a class="el" href="classneforce_1_1ftp__data__channel.html#a41327120b12b1d63f7fea3aad0db5e7e">neforce::ftp_data_channel::write_all()</a>, <a class="el" href="ftp__data__channel_8hpp_source.html#l00092">neforce::ftp_data_channel::write_all()</a>, <a class="el" href="classneforce_1_1ssl__stream.html#a7e47052521b63a0c5fcef5c237a02f4d">neforce::ssl_stream::write_all()</a>, <a class="el" href="group___hash_fast.html#gadea5654d5b5c346a1c3169534a62941f">XXH3_64()</a> , 以及 <a class="el" href="yaml__value_8hpp_source.html#l00478">neforce::yaml_string::yaml_string()</a>.</p>
 
 </div>
 </div>
@@ -868,7 +889,7 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00441">441</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
 </div>
 </div>
@@ -914,7 +935,7 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00430">430</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
 </div>
 </div>
@@ -924,7 +945,7 @@ template&lt;typename T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -961,7 +982,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00419">419</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
 </div>
 </div>
@@ -993,7 +1014,7 @@ template&lt;typename Container&gt; </div>
 <p>检查容器是否为空 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -1007,9 +1028,9 @@ template&lt;typename Container&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00362">362</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00362">empty()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00362">empty()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="type__erase_8hpp_source.html#l00362">empty()</a>, <a class="el" href="type__erase_8hpp_source.html#l00373">empty()</a>, <a class="el" href="type__erase_8hpp_source.html#l00384">empty()</a>, <a class="el" href="http__client__message_8hpp_source.html#l00075">neforce::http::http_client_response::headers_all()</a>, <a class="el" href="functional_2function_8hpp_source.html#l00444">neforce::function&lt; Res(Args...)&gt;::operator bool()</a> , 以及 <a class="el" href="functional_2function_8hpp_source.html#l00452">neforce::function&lt; Res(Args...)&gt;::operator()()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="type__erase_8hpp_source.html#l00362">empty()</a>, <a class="el" href="type__erase_8hpp_source.html#l00373">empty()</a>, <a class="el" href="type__erase_8hpp_source.html#l00384">empty()</a>, <a class="el" href="functional_2function_8hpp_source.html#l00521">neforce::function&lt; Res(Args...)&gt;::operator bool()</a> , 以及 <a class="el" href="functional_2function_8hpp_source.html#l00529">neforce::function&lt; Res(Args...)&gt;::operator()()</a>.</p>
 
 </div>
 </div>
@@ -1055,7 +1076,7 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00373">373</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00362">empty()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00362">empty()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
 </div>
 </div>
@@ -1101,7 +1122,7 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00384">384</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00362">empty()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00362">empty()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
 </div>
 </div>
@@ -1133,7 +1154,7 @@ template&lt;typename Container&gt; </div>
 <p>获取const容器的结束迭代器 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -1179,7 +1200,7 @@ template&lt;typename Container&gt; </div>
 <p>获取容器的结束迭代器 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -1193,9 +1214,9 @@ template&lt;typename Container&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00041">41</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00041">end()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00041">end()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="sort_8hpp_source.html#l00220">bubble_sort()</a>, <a class="el" href="char__traits_8hpp_source.html#l00783">char_traits_find_first_not_of()</a>, <a class="el" href="char__traits_8hpp_source.html#l01016">char_traits_find_first_not_of()</a>, <a class="el" href="char__traits_8hpp_source.html#l00640">char_traits_find_first_of()</a>, <a class="el" href="char__traits_8hpp_source.html#l00968">char_traits_find_first_of()</a>, <a class="el" href="char__traits_8hpp_source.html#l00844">char_traits_find_not_char()</a>, <a class="el" href="lz4__compress_8hpp_source.html#l00107">neforce::lz4_compressor::compress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00169">neforce::zlib_compressor::compress()</a>, <a class="el" href="lz4__compress_8hpp_source.html#l00164">neforce::lz4_compressor::decompress()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00231">neforce::zlib_compressor::decompress()</a>, <a class="el" href="type__erase_8hpp_source.html#l00065">end()</a>, <a class="el" href="type__erase_8hpp_source.html#l00041">end()</a>, <a class="el" href="type__erase_8hpp_source.html#l00090">end()</a>, <a class="el" href="remove_8hpp_source.html#l00162">erase()</a>, <a class="el" href="remove_8hpp_source.html#l00187">erase_if()</a>, <a class="el" href="string__view_8hpp_source.html#l00116">getline()</a>, <a class="el" href="linear__gradient_8hpp_source.html#l00064">neforce::tui::linear_gradient::linear_gradient()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00969">string_reverse()</a>, <a class="el" href="sort_8hpp_source.html#l00833">tim_sort()</a>, <a class="el" href="classneforce_1_1sql__builder.html#ac35f392e8977ca10a6570533901e7b5c">neforce::sql_builder::where_between()</a>, <a class="el" href="classneforce_1_1sql__builder.html#ae37b2d68b84bfb8edaa98c1eea1ebec8">neforce::sql_builder::where_not_between()</a>, <a class="el" href="hash_8hpp_source.html#l00428">XXH32()</a> , 以及 <a class="el" href="hash_8hpp_source.html#l00499">XXH64()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="sort_8hpp_source.html#l00221">bubble_sort()</a>, <a class="el" href="char__traits_8hpp_source.html#l00784">char_traits_find_first_not_of()</a>, <a class="el" href="char__traits_8hpp_source.html#l01017">char_traits_find_first_not_of()</a>, <a class="el" href="char__traits_8hpp_source.html#l00641">char_traits_find_first_of()</a>, <a class="el" href="char__traits_8hpp_source.html#l00969">char_traits_find_first_of()</a>, <a class="el" href="char__traits_8hpp_source.html#l00845">char_traits_find_not_char()</a>, <a class="el" href="chunk__view_8hpp_source.html#l00048">neforce::ranges::chunk_iterator&lt; base_iterator, base_sentinel &gt;::chunk_iterator()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00147">neforce::zlib_compressor::compress()</a>, <a class="el" href="trace__memory_8hpp_source.html#l00183">neforce::trace_allocator&lt; U, typename allocator_traits&lt; Alloc &gt;::template rebind_alloc&lt; U &gt; &gt;::deallocate()</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00209">neforce::zlib_compressor::decompress()</a>, <a class="el" href="distinct__view_8hpp_source.html#l00051">neforce::ranges::distinct_iterator&lt; base_iterator, base_sentinel, Key, Set &gt;::distinct_iterator()</a>, <a class="el" href="drop__while__view_8hpp_source.html#l00046">neforce::ranges::drop_while_iterator&lt; base_iterator, base_sentinel, Pred &gt;::drop_while_iterator()</a>, <a class="el" href="type__erase_8hpp_source.html#l00065">end()</a>, <a class="el" href="type__erase_8hpp_source.html#l00041">end()</a>, <a class="el" href="type__erase_8hpp_source.html#l00090">end()</a>, <a class="el" href="enumerate__view_8hpp_source.html#l00047">neforce::ranges::enumerate_iterator&lt; base_iterator, base_sentinel &gt;::enumerate_iterator()</a>, <a class="el" href="remove_8hpp_source.html#l00162">erase()</a>, <a class="el" href="remove_8hpp_source.html#l00187">erase_if()</a>, <a class="el" href="filter__view_8hpp_source.html#l00067">neforce::ranges::filter_iterator&lt; base_iterator, base_sentinel, Pred &gt;::filter_iterator()</a>, <a class="el" href="string__view_8hpp_source.html#l00117">getline()</a>, <a class="el" href="linear__gradient_8hpp_source.html#l00064">neforce::tui::linear_gradient::linear_gradient()</a>, <a class="el" href="views_8hpp_source.html#l00910">neforce::ranges::views::slice_adaptor::operator()()</a>, <a class="el" href="views_8hpp_source.html#l00921">neforce::ranges::views::slice_adaptor::operator()()</a>, <a class="el" href="classneforce_1_1file.html#aa785d3ec17c4e907d50826592183876d">neforce::file::seek()</a>, <a class="el" href="iqueryable_8hpp_source.html#l00332">neforce::iqueryable&lt; Derived &gt;::slice()</a>, <a class="el" href="iqueryable_8hpp_source.html#l00322">neforce::iqueryable&lt; Derived &gt;::slice()</a>, <a class="el" href="sliding__view_8hpp_source.html#l00048">neforce::ranges::sliding_iterator&lt; base_iterator, base_sentinel &gt;::sliding_iterator()</a>, <a class="el" href="split__view_8hpp_source.html#l00056">neforce::ranges::split_iterator&lt; false, V, T &gt;::split_iterator()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l01117">string_reverse()</a>, <a class="el" href="take__while__view_8hpp_source.html#l00043">neforce::ranges::take_while_iterator&lt; base_iterator, base_sentinel, Pred &gt;::take_while_iterator()</a>, <a class="el" href="sort_8hpp_source.html#l00834">tim_sort()</a>, <a class="el" href="classneforce_1_1json__parser.html#acc8ca5746f1e028006d66052aa63d689">neforce::json_parser::try_parse()</a>, <a class="el" href="classneforce_1_1sql__builder.html#ac35f392e8977ca10a6570533901e7b5c">neforce::sql_builder::where_between()</a>, <a class="el" href="classneforce_1_1sql__builder.html#ae37b2d68b84bfb8edaa98c1eea1ebec8">neforce::sql_builder::where_not_between()</a> , 以及 <a class="el" href="classneforce_1_1tui_1_1element.html#abb9164b87301806a0013fa0c8b4cbe27">neforce::tui::element::with_selection()</a>.</p>
 
 </div>
 </div>
@@ -1205,7 +1226,7 @@ template&lt;typename Container&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1243,7 +1264,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00090">90</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00041">end()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00041">end()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
 </div>
 </div>
@@ -1275,7 +1296,7 @@ template&lt;typename Container&gt; </div>
 <p>获取容器的反向结束迭代器 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -1321,7 +1342,7 @@ template&lt;typename Container&gt; </div>
 <p>获取容器的反向起始迭代器 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -1393,7 +1414,7 @@ template&lt;typename T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1430,7 +1451,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00198">198</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00151">rbegin()</a>.</p>
+<p class="reference">引用了 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00151">rbegin()</a>.</p>
 
 </div>
 </div>
@@ -1462,7 +1483,7 @@ template&lt;typename Container&gt; </div>
 <p>获取const容器的反向结束迭代器 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -1508,7 +1529,7 @@ template&lt;typename Container&gt; </div>
 <p>获取const容器的反向起始迭代器 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -1522,7 +1543,7 @@ template&lt;typename Container&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00162">162</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00162">rend()</a>.</p>
+<p class="reference">引用了 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00162">rend()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="type__erase_8hpp_source.html#l00186">rend()</a>, <a class="el" href="type__erase_8hpp_source.html#l00162">rend()</a>, <a class="el" href="type__erase_8hpp_source.html#l00232">rend()</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00210">rend()</a>.</p>
 
@@ -1580,7 +1601,7 @@ template&lt;typename T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1617,7 +1638,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00210">210</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00162">rend()</a>.</p>
+<p class="reference">引用了 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00162">rend()</a>.</p>
 
 </div>
 </div>
@@ -1649,7 +1670,7 @@ template&lt;typename Container&gt; </div>
 <p>获取容器的大小 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -1665,7 +1686,7 @@ template&lt;typename Container&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00292">size()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="buffer__chain_8hpp_source.html#l00039">neforce::buffer_chain::append()</a>, <a class="el" href="reflect_8hpp_source.html#l00287">neforce::reflect::type_builder&lt; T &gt;::as_associative_container()</a>, <a class="el" href="reflect_8hpp_source.html#l00253">neforce::reflect::type_builder&lt; T &gt;::as_sequential_container()</a>, <a class="el" href="file__async_8hpp_source.html#l00122">neforce::file_async::async_read()</a>, <a class="el" href="file__async_8hpp_source.html#l00109">neforce::file_async::async_read()</a>, <a class="el" href="file__async_8hpp_source.html#l00097">neforce::file_async::async_read()</a>, <a class="el" href="group___async_compose.html#gaae57e29a9389dd0e038800992eed6252">async_write()</a>, <a class="el" href="file__async_8hpp_source.html#l00161">neforce::file_async::async_write()</a>, <a class="el" href="file__async_8hpp_source.html#l00148">neforce::file_async::async_write()</a>, <a class="el" href="file__async_8hpp_source.html#l00136">neforce::file_async::async_write()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00070">neforce::basic_string_view_iterator&lt; Traits &gt;::basic_string_view_iterator()</a>, <a class="el" href="sparse__vector_8hpp_source.html#l00099">neforce::sparse_vector_iterator&lt; false, sparse_vector &gt;::dereference()</a>, <a class="el" href="classneforce_1_1serialize_1_1binary__serializer.html#a37fc73967269b810c30390f3aaf044e9">neforce::serialize::binary_serializer::deserialize()</a>, <a class="el" href="env__parser_8hpp_source.html#l00161">neforce::env_parser::env_parser()</a>, <a class="el" href="group___t_u_i.html#ga79c00e87d342365f189f2857bbea1611">neforce::tui::gauge_direction()</a>, <a class="el" href="sparse__vector_8hpp_source.html#l00108">neforce::sparse_vector_iterator&lt; false, sparse_vector &gt;::increment()</a>, <a class="el" href="ini__parser_8hpp_source.html#l00141">neforce::ini_parser::ini_parser()</a>, <a class="el" href="leonardo__heap_8hpp_source.html#l00327">make_leonardo_heap()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00849">make_shared()</a>, <a class="el" href="thread_8hpp_source.html#l00475">neforce::this_thread::name()</a>, <a class="el" href="classneforce_1_1thread.html#a395d871236ced87510463b114d606dae">neforce::thread::name()</a>, <a class="el" href="classneforce_1_1thread.html#a5560043c658c924610bf7aa12a0b2ecb">neforce::thread::name()</a>, <a class="el" href="leonardo__heap_8hpp_source.html#l00236">pop_leonardo_heap()</a>, <a class="el" href="leonardo__heap_8hpp_source.html#l00189">push_leonardo_heap()</a>, <a class="el" href="classneforce_1_1named__pipe.html#a1e29d8ea6652d81f93de9cd1c1205cea">neforce::named_pipe::read()</a>, <a class="el" href="classneforce_1_1pipe.html#aa89896f48cb053d042f79bd0d64582d5">neforce::pipe::read()</a>, <a class="el" href="classneforce_1_1ssl__stream.html#a6da6c9e456f0b4529d409c2011d2d2bd">neforce::ssl_stream::read()</a>, <a class="el" href="classneforce_1_1registry__key.html#af30ecfb6b4a7f7c1e07c45321e9a1874">neforce::registry_key::set_binary_value()</a>, <a class="el" href="classneforce_1_1socket__base.html#a2b3e9bc783b3e3469bb213604220deed">neforce::socket_base::set_receive_buffer_size()</a>, <a class="el" href="classneforce_1_1socket__base.html#a5b90babf7b270d141fdeeab138550374">neforce::socket_base::set_send_buffer_size()</a>, <a class="el" href="classneforce_1_1ssl__context.html#ab86aeef869fc4b459beb9f675c3388cd">neforce::ssl_context::set_session_cache_size()</a>, <a class="el" href="type__erase_8hpp_source.html#l00292">size()</a>, <a class="el" href="type__erase_8hpp_source.html#l00315">size()</a>, <a class="el" href="type__erase_8hpp_source.html#l00304">size()</a>, <a class="el" href="group___buffer_format.html#gaaf1014f5b8b3d477c68ce029e11f9437">snprintf()</a>, <a class="el" href="leonardo__heap_8hpp_source.html#l00278">sort_leonardo_heap()</a>, <a class="el" href="sort_8hpp_source.html#l00833">tim_sort()</a>, <a class="el" href="toml__parser_8hpp_source.html#l00352">neforce::toml_parser::toml_parser()</a>, <a class="el" href="group___buffer_format.html#ga19a529055f0ce8bdc2c2c1f7e051d497">vsnprintf()</a>, <a class="el" href="classneforce_1_1named__pipe.html#a17e20fbf510200bd93cfa494baa4e99c">neforce::named_pipe::write()</a>, <a class="el" href="classneforce_1_1pipe.html#aece0a1feb7f4dc149e5e56b74c37b0af">neforce::pipe::write()</a>, <a class="el" href="classneforce_1_1ssl__stream.html#ad9628109a1c35ce537909f9bdb8b4788">neforce::ssl_stream::write()</a>, <a class="el" href="classneforce_1_1ssl__stream.html#a7e47052521b63a0c5fcef5c237a02f4d">neforce::ssl_stream::write_all()</a> , 以及 <a class="el" href="yaml__parser_8hpp_source.html#l00564">neforce::yaml_parser::yaml_parser()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="classneforce_1_1http_1_1static__file__filter.html#a299940a96184655e48c3f01d9bb6bc9c">neforce::http::static_file_filter::add_spa_exclude_path()</a>, <a class="el" href="classneforce_1_1aes__gcm.html#acd4e5c46bce0424b35a568a13b78b716">neforce::aes_gcm::aes_gcm()</a>, <a class="el" href="bump__arena_8hpp_source.html#l00077">neforce::bump_arena::allocate()</a>, <a class="el" href="buffer__chain_8hpp_source.html#l00039">neforce::buffer_chain::append()</a>, <a class="el" href="group___hexadecimal.html#gae05231613ac4b6016bbcf52d8189aff6">append_hex()</a>, <a class="el" href="reflect_8hpp_source.html#l00287">neforce::reflect::type_builder&lt; T &gt;::as_associative_container()</a>, <a class="el" href="reflect_8hpp_source.html#l00253">neforce::reflect::type_builder&lt; T &gt;::as_sequential_container()</a>, <a class="el" href="classneforce_1_1file__async.html#a6c8f9bab4beb177ba91b08069818888b">neforce::file_async::async_read()</a>, <a class="el" href="classneforce_1_1reactor.html#ad747c581b409312a7f6a03f48ff80939">neforce::reactor::async_submit()</a>, <a class="el" href="classneforce_1_1file__async.html#a71d7e0e2b255049e3276e991407a846d">neforce::file_async::async_write()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00070">neforce::basic_string_view_iterator&lt; Traits &gt;::basic_string_view_iterator()</a>, <a class="el" href="classneforce_1_1http_1_1quic__udp__transport.html#a34f3820329e0b88401d2106ea1d6f6c3">neforce::http::quic_udp_transport::consume_stream_data()</a>, <a class="el" href="sparse__vector_8hpp_source.html#l00099">neforce::sparse_vector_iterator&lt; false, sparse_vector &gt;::dereference()</a>, <a class="el" href="classneforce_1_1serialize_1_1binary__serializer.html#a37fc73967269b810c30390f3aaf044e9">neforce::serialize::binary_serializer::deserialize()</a>, <a class="el" href="group___t_u_i.html#ga79c00e87d342365f189f2857bbea1611">neforce::tui::gauge_direction()</a>, <a class="el" href="classneforce_1_1http_1_1http__client__pool.html#a4bf17f800ebec3d94336ec506a301c5f">neforce::http::http_client_pool::http_client_pool()</a>, <a class="el" href="sparse__vector_8hpp_source.html#l00108">neforce::sparse_vector_iterator&lt; false, sparse_vector &gt;::increment()</a>, <a class="el" href="leonardo__heap_8hpp_source.html#l00327">make_leonardo_heap()</a>, <a class="el" href="dns__message_8hpp.html#a8d7c52fab6039b86219bffd6a95f5a23">neforce::edns::make_padding()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00849">make_shared()</a>, <a class="el" href="lock__free__queue_8hpp_source.html#l00217">neforce::lock_free_queue_traits::malloc()</a>, <a class="el" href="thread_8hpp_source.html#l00448">neforce::this_thread::name()</a>, <a class="el" href="classneforce_1_1thread.html#a395d871236ced87510463b114d606dae">neforce::thread::name()</a>, <a class="el" href="classneforce_1_1thread.html#a5560043c658c924610bf7aa12a0b2ecb">neforce::thread::name()</a>, <a class="el" href="structneforce_1_1coroutine__frame__alloc.html#aca11f05cdc90fce55bda637d7f96c501">neforce::coroutine_frame_alloc::operator delete()</a>, <a class="el" href="structneforce_1_1coroutine__frame__alloc.html#ae661d9213bd8f56575b7a7dff953d3e7">neforce::coroutine_frame_alloc::operator new()</a>, <a class="el" href="leonardo__heap_8hpp_source.html#l00236">pop_leonardo_heap()</a>, <a class="el" href="leonardo__heap_8hpp_source.html#l00189">push_leonardo_heap()</a>, <a class="el" href="classneforce_1_1named__pipe.html#a1e29d8ea6652d81f93de9cd1c1205cea">neforce::named_pipe::read()</a>, <a class="el" href="classneforce_1_1ssl__stream.html#a6da6c9e456f0b4529d409c2011d2d2bd">neforce::ssl_stream::read()</a>, <a class="el" href="classneforce_1_1http_1_1http2__flow__control.html#a7e1fe4bd2842d436a2b2df0f1fdfea1b">neforce::http::http2_flow_control::set_initial_window()</a>, <a class="el" href="classneforce_1_1http_1_1http2__framer.html#a0f6b5fc968ffba09d41216762627b8d6">neforce::http::http2_framer::set_max_frame_size()</a>, <a class="el" href="classneforce_1_1http_1_1hpack__decoder.html#a0b0e2c41ca167ab49cd1e44fba58abc6">neforce::http::hpack_decoder::set_max_table_size()</a>, <a class="el" href="classneforce_1_1http_1_1hpack__encoder.html#a4051a5b61266202c31980340d44fb642">neforce::http::hpack_encoder::set_max_table_size()</a>, <a class="el" href="classneforce_1_1socket__base.html#a2b3e9bc783b3e3469bb213604220deed">neforce::socket_base::set_receive_buffer_size()</a>, <a class="el" href="classneforce_1_1socket__base.html#a5b90babf7b270d141fdeeab138550374">neforce::socket_base::set_send_buffer_size()</a>, <a class="el" href="classneforce_1_1ssl__context.html#a83805370c4151a929e24c2ded1c3c728">neforce::ssl_context::set_session_cache_size()</a>, <a class="el" href="type__erase_8hpp_source.html#l00292">size()</a>, <a class="el" href="type__erase_8hpp_source.html#l00315">size()</a>, <a class="el" href="type__erase_8hpp_source.html#l00304">size()</a>, <a class="el" href="leonardo__heap_8hpp_source.html#l00278">sort_leonardo_heap()</a>, <a class="el" href="classneforce_1_1io__queue.html#a62df58ba6d6d384ac7beace2bc4cc27d">neforce::io_queue::submit_read()</a>, <a class="el" href="classneforce_1_1io__queue.html#af044b0e5b5e2d3e1abee242ae1fa7de2">neforce::io_queue::submit_read_fixed()</a>, <a class="el" href="classneforce_1_1io__queue.html#a5f2121a710472ad5cb736e66d8c39ee1">neforce::io_queue::submit_write()</a>, <a class="el" href="classneforce_1_1io__queue.html#a057500491da20cb239dabecc77a8dd60">neforce::io_queue::submit_write_fixed()</a>, <a class="el" href="group___hexadecimal.html#ga730138cf075eb5f8d19fb84f4e162e9e">to_hex()</a>, <a class="el" href="classneforce_1_1named__pipe.html#a17e20fbf510200bd93cfa494baa4e99c">neforce::named_pipe::write()</a>, <a class="el" href="classneforce_1_1ssl__stream.html#ad9628109a1c35ce537909f9bdb8b4788">neforce::ssl_stream::write()</a>, <a class="el" href="classneforce_1_1ssl__stream.html#a7e47052521b63a0c5fcef5c237a02f4d">neforce::ssl_stream::write_all()</a>, <a class="el" href="classneforce_1_1ssl__stream.html#a91307787749120681c21e91540c59400">neforce::ssl_stream::write_early_data()</a> , 以及 <a class="el" href="yaml__value_8hpp_source.html#l00478">neforce::yaml_string::yaml_string()</a>.</p>
 
 </div>
 </div>
@@ -1681,7 +1702,7 @@ template&lt;typename T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::size </td>
+          <td class="memname">size_t neforce::size </td>
           <td>(</td>
           <td class="paramtype">std::initializer_list&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>lls</em></span></td><td>)</td>
           <td></td>
@@ -1711,7 +1732,7 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00315">315</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00292">size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00292">size()</a>.</p>
 
 </div>
 </div>
@@ -1721,13 +1742,13 @@ template&lt;typename T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::size </td>
+          <td class="memname">size_t neforce::size </td>
           <td>(</td>
           <td class="paramtype">T(&amp;)</td>          <td class="paramname"><span class="paramname"><em>arr</em></span>[Size]</td><td>)</td>
           <td></td>
@@ -1758,7 +1779,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00304">304</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00292">size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00292">size()</a>.</p>
 
 </div>
 </div>
@@ -1790,7 +1811,7 @@ template&lt;typename Container&gt; </div>
 <p>获取容器的有符号大小 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Container</td><td>容器类型 </td></tr>
+    <tr><td class="paramname"><a class="el" href="group___container.html" title="支持标准算法的容器的实现">标准容器</a></td><td>容器类型 </td></tr>
   </table>
   </dd>
 </dl>
@@ -1822,7 +1843,7 @@ template&lt;typename T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a> neforce::ssize </td>
+          <td class="memname">ptrdiff_t neforce::ssize </td>
           <td>(</td>
           <td class="paramtype">std::initializer_list&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>lls</em></span></td><td>)</td>
           <td></td>
@@ -1852,7 +1873,7 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00351">351</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00327">ssize()</a>.</p>
+<p class="reference">引用了 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00327">ssize()</a>.</p>
 
 </div>
 </div>
@@ -1862,13 +1883,13 @@ template&lt;typename T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a> neforce::ssize </td>
+          <td class="memname">ptrdiff_t neforce::ssize </td>
           <td>(</td>
           <td class="paramtype">T(&amp;)</td>          <td class="paramname"><span class="paramname"><em>arr</em></span>[Size]</td><td>)</td>
           <td></td>
@@ -1899,7 +1920,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
 
 <p class="definition">在文件 <a class="el" href="type__erase_8hpp_source.html">type_erase.hpp</a> 第 <a class="el" href="type__erase_8hpp_source.html#l00340">340</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00327">ssize()</a>.</p>
+<p class="reference">引用了 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00327">ssize()</a>.</p>
 
 </div>
 </div>
@@ -1916,7 +1937,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

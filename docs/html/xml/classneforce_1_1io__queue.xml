@@ -1,0 +1,922 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1io__queue" kind="class" language="C++" prot="public">
+    <compoundname>neforce::io_queue</compoundname>
+    <includes refid="io__queue_8hpp" local="no">io_queue.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1io__queue_1a0379913200ac44777537415b46542e4e" prot="public" static="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>using neforce::io_queue::token = uint64_t</definition>
+        <argsstring></argsstring>
+        <name>token</name>
+        <qualifiedname>neforce::io_queue::token</qualifiedname>
+        <briefdescription>
+<para>提交令牌，0 表示无效 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="39" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1io__queue_1aea954f907e37466f3abae65245ad0b8c" prot="public" static="no">
+        <type>function&lt; void(<ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref>, size_t)&gt;</type>
+        <definition>using neforce::io_queue::completion_handler = function&lt;void(error_code, size_t)&gt;</definition>
+        <argsstring></argsstring>
+        <name>completion_handler</name>
+        <qualifiedname>neforce::io_queue::completion_handler</qualifiedname>
+        <briefdescription>
+<para>完成回调类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="42" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1io__queue_1aecabf3afff3fcacc15c5b85ade280162" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::io_queue::default_entries</definition>
+        <argsstring></argsstring>
+        <name>default_entries</name>
+        <qualifiedname>neforce::io_queue::default_entries</qualifiedname>
+        <briefdescription>
+<para>默认环容量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="45" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" bodystart="45" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1io__queue_1a3f420509d4888ca8219133970ea9b154">io_queue</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1io__queue_1a3639e74e4f825138f83e279b801bdfa0" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; impl &gt;</type>
+        <definition>unique_ptr&lt;impl&gt; neforce::io_queue::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>neforce::io_queue::impl_</qualifiedname>
+        <briefdescription>
+<para>内核环状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="49" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1io__queue_1a3f420509d4888ca8219133970ea9b154" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::io_queue::io_queue</definition>
+        <argsstring>(size_t entries=default_entries)</argsstring>
+        <name>io_queue</name>
+        <qualifiedname>neforce::io_queue::io_queue</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>entries</declname>
+          <defval><ref refid="classneforce_1_1io__queue_1aecabf3afff3fcacc15c5b85ade280162" kindref="member">default_entries</ref></defval>
+        </param>
+        <briefdescription>
+<para>构造队列并创建内核环 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entries</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>环容量，会向上取整到 2 的幂 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="56" column="14"/>
+        <references refid="classneforce_1_1io__queue_1aecabf3afff3fcacc15c5b85ade280162" compoundref="io__queue_8hpp" startline="45">default_entries</references>
+        <referencedby refid="classneforce_1_1io__queue_1a3e7ac6fbe2c0ac97b847ad6ca2b535a8">~io_queue</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1a3e7ac6fbe2c0ac97b847ad6ca2b535a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::io_queue::~io_queue</definition>
+        <argsstring>()</argsstring>
+        <name>~io_queue</name>
+        <qualifiedname>neforce::io_queue::~io_queue</qualifiedname>
+        <briefdescription>
+<para>析构队列 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>关闭环并释放映射，未完成的回调被丢弃。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="63" column="5"/>
+        <references refid="classneforce_1_1io__queue_1a3f420509d4888ca8219133970ea9b154">io_queue</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1aad6b103109ab59e8c528cfa00f6491a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::io_queue::io_queue</definition>
+        <argsstring>(const io_queue &amp;)=delete</argsstring>
+        <name>io_queue</name>
+        <qualifiedname>neforce::io_queue::io_queue</qualifiedname>
+        <param>
+          <type>const io_queue &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="65" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1a152ff5a9674bac4b2487dfcaafccf2ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1io__queue_1a3f420509d4888ca8219133970ea9b154" kindref="member">io_queue</ref> &amp;</type>
+        <definition>io_queue &amp; neforce::io_queue::operator=</definition>
+        <argsstring>(const io_queue &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::io_queue::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1io__queue_1a3f420509d4888ca8219133970ea9b154" kindref="member">io_queue</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="66" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1aaed3c04437a2ba43d9a0385526f9abd6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::io_queue::is_open</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_open</name>
+        <qualifiedname>neforce::io_queue::is_open</qualifiedname>
+        <briefdescription>
+<para>查询队列是否可用 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>内核环创建成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="78" column="11"/>
+        <references refid="classneforce_1_1io__queue_1aaed3c04437a2ba43d9a0385526f9abd6">is_open</references>
+        <referencedby refid="classneforce_1_1io__queue_1aaed3c04437a2ba43d9a0385526f9abd6">is_open</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1aa2c73e93ed07b83100b88995d5727019" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1gaae6b483f5dbd1f5318336f6349ff6a6a" kindref="member">native_handle_type</ref></type>
+        <definition>native_handle_type neforce::io_queue::native_handle</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>native_handle</name>
+        <qualifiedname>neforce::io_queue::native_handle</qualifiedname>
+        <briefdescription>
+<para>获取环的文件描述符 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>环句柄，未打开时返回 -1 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="84" column="25"/>
+        <references refid="classneforce_1_1io__queue_1aa2c73e93ed07b83100b88995d5727019">native_handle</references>
+        <referencedby refid="classneforce_1_1io__queue_1aa2c73e93ed07b83100b88995d5727019">native_handle</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1a721fcfba8a1d0e6e71778db255090e28" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::io_queue::pending</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>pending</name>
+        <qualifiedname>neforce::io_queue::pending</qualifiedname>
+        <briefdescription>
+<para>查询未完成的提交数量 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已提交但尚未回收的操作数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="90" column="13"/>
+        <references refid="classneforce_1_1io__queue_1a721fcfba8a1d0e6e71778db255090e28">pending</references>
+        <referencedby refid="classneforce_1_1io__queue_1a721fcfba8a1d0e6e71778db255090e28">pending</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1a62df58ba6d6d384ac7beace2bc4cc27d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1io__queue_1a0379913200ac44777537415b46542e4e" kindref="member">token</ref></type>
+        <definition>token neforce::io_queue::submit_read</definition>
+        <argsstring>(native_handle_type fd, void *buffer, size_t size, uint64_t offset, completion_handler handler)</argsstring>
+        <name>submit_read</name>
+        <qualifiedname>neforce::io_queue::submit_read</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gaae6b483f5dbd1f5318336f6349ff6a6a" kindref="member">native_handle_type</ref></type>
+          <declname>fd</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>offset</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1io__queue_1aea954f907e37466f3abae65245ad0b8c" kindref="member">completion_handler</ref></type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>提交一次定长读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fd</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件描述符 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>读入缓冲区，至少 size 字节 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要读取的字节数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>offset</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件偏移量 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完成回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>提交令牌，0 表示提交失败 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="101" column="11"/>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+        <references refid="classneforce_1_1io__queue_1a62df58ba6d6d384ac7beace2bc4cc27d">submit_read</references>
+        <referencedby refid="classneforce_1_1io__queue_1a62df58ba6d6d384ac7beace2bc4cc27d">submit_read</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1a5f2121a710472ad5cb736e66d8c39ee1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1io__queue_1a0379913200ac44777537415b46542e4e" kindref="member">token</ref></type>
+        <definition>token neforce::io_queue::submit_write</definition>
+        <argsstring>(native_handle_type fd, const void *buffer, size_t size, uint64_t offset, completion_handler handler)</argsstring>
+        <name>submit_write</name>
+        <qualifiedname>neforce::io_queue::submit_write</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gaae6b483f5dbd1f5318336f6349ff6a6a" kindref="member">native_handle_type</ref></type>
+          <declname>fd</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>offset</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1io__queue_1aea954f907e37466f3abae65245ad0b8c" kindref="member">completion_handler</ref></type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>提交一次定长写入 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fd</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件描述符 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要写入的数据，至少 size 字节 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要写入的字节数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>offset</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件偏移量 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完成回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>提交令牌，0 表示提交失败 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="112" column="11"/>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+        <references refid="classneforce_1_1io__queue_1a5f2121a710472ad5cb736e66d8c39ee1">submit_write</references>
+        <referencedby refid="classneforce_1_1io__queue_1a5f2121a710472ad5cb736e66d8c39ee1">submit_write</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1ae2fec3805bc9d6756cdfe8c24fedeef7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1io__queue_1a0379913200ac44777537415b46542e4e" kindref="member">token</ref></type>
+        <definition>token neforce::io_queue::submit_accept</definition>
+        <argsstring>(native_handle_type fd, completion_handler handler)</argsstring>
+        <name>submit_accept</name>
+        <qualifiedname>neforce::io_queue::submit_accept</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gaae6b483f5dbd1f5318336f6349ff6a6a" kindref="member">native_handle_type</ref></type>
+          <declname>fd</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1io__queue_1aea954f907e37466f3abae65245ad0b8c" kindref="member">completion_handler</ref></type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>提交一次 accept </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fd</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>监听句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完成回调，成功时携带新句柄 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>提交令牌，0 表示提交失败 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="121" column="11"/>
+        <references refid="classneforce_1_1io__queue_1ae2fec3805bc9d6756cdfe8c24fedeef7">submit_accept</references>
+        <referencedby refid="classneforce_1_1io__queue_1ae2fec3805bc9d6756cdfe8c24fedeef7">submit_accept</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1a27b5a1a6382da3660f71ca2f266bb263" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1io__queue_1a0379913200ac44777537415b46542e4e" kindref="member">token</ref></type>
+        <definition>token neforce::io_queue::submit_connect</definition>
+        <argsstring>(native_handle_type fd, const void *address, size_t address_length, completion_handler handler)</argsstring>
+        <name>submit_connect</name>
+        <qualifiedname>neforce::io_queue::submit_connect</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gaae6b483f5dbd1f5318336f6349ff6a6a" kindref="member">native_handle_type</ref></type>
+          <declname>fd</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>address</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>address_length</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1io__queue_1aea954f907e37466f3abae65245ad0b8c" kindref="member">completion_handler</ref></type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>提交一次 connect </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fd</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已创建的 socket 句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>address_length</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>地址长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完成回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>提交令牌，0 表示提交失败 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="131" column="11"/>
+        <references refid="classneforce_1_1io__queue_1a27b5a1a6382da3660f71ca2f266bb263">submit_connect</references>
+        <referencedby refid="classneforce_1_1io__queue_1a27b5a1a6382da3660f71ca2f266bb263">submit_connect</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1af044b0e5b5e2d3e1abee242ae1fa7de2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1io__queue_1a0379913200ac44777537415b46542e4e" kindref="member">token</ref></type>
+        <definition>token neforce::io_queue::submit_read_fixed</definition>
+        <argsstring>(native_handle_type fd, void *buffer, size_t size, uint64_t offset, uint16_t buffer_index, completion_handler handler)</argsstring>
+        <name>submit_read_fixed</name>
+        <qualifiedname>neforce::io_queue::submit_read_fixed</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gaae6b483f5dbd1f5318336f6349ff6a6a" kindref="member">native_handle_type</ref></type>
+          <declname>fd</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>offset</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>buffer_index</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1io__queue_1aea954f907e37466f3abae65245ad0b8c" kindref="member">completion_handler</ref></type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>提交一次使用注册缓冲槽的定长读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fd</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件或 socket 句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>缓冲区（必须属于已注册的槽） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>读取字节数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>offset</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件偏移量 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer_index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>注册缓冲槽索引 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完成回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>提交令牌，0 表示提交失败 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="143" column="11"/>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+        <references refid="classneforce_1_1io__queue_1af044b0e5b5e2d3e1abee242ae1fa7de2">submit_read_fixed</references>
+        <referencedby refid="classneforce_1_1io__queue_1af044b0e5b5e2d3e1abee242ae1fa7de2">submit_read_fixed</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1a057500491da20cb239dabecc77a8dd60" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1io__queue_1a0379913200ac44777537415b46542e4e" kindref="member">token</ref></type>
+        <definition>token neforce::io_queue::submit_write_fixed</definition>
+        <argsstring>(native_handle_type fd, const void *buffer, size_t size, uint64_t offset, uint16_t buffer_index, completion_handler handler)</argsstring>
+        <name>submit_write_fixed</name>
+        <qualifiedname>neforce::io_queue::submit_write_fixed</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gaae6b483f5dbd1f5318336f6349ff6a6a" kindref="member">native_handle_type</ref></type>
+          <declname>fd</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>offset</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>buffer_index</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1io__queue_1aea954f907e37466f3abae65245ad0b8c" kindref="member">completion_handler</ref></type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>提交一次使用注册缓冲槽的定长写入 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fd</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件或 socket 句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>缓冲区（必须属于已注册的槽） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>写入字节数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>offset</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件偏移量 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer_index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>注册缓冲槽索引 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完成回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>提交令牌，0 表示提交失败 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="156" column="11"/>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+        <references refid="classneforce_1_1io__queue_1a057500491da20cb239dabecc77a8dd60">submit_write_fixed</references>
+        <referencedby refid="classneforce_1_1io__queue_1a057500491da20cb239dabecc77a8dd60">submit_write_fixed</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1a5522c373b639ea7d34146d9bf18e4feb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::io_queue::register_buffers</definition>
+        <argsstring>(const void *const *buffers, const size_t *sizes, size_t count)</argsstring>
+        <name>register_buffers</name>
+        <qualifiedname>neforce::io_queue::register_buffers</qualifiedname>
+        <param>
+          <type>const void *const *</type>
+          <declname>buffers</declname>
+        </param>
+        <param>
+          <type>const size_t *</type>
+          <declname>sizes</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>注册固定缓冲 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffers</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>缓冲区地址数组 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sizes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>缓冲区长度数组 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>缓冲区数量 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>注册成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="166" column="10"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="classneforce_1_1io__queue_1a5522c373b639ea7d34146d9bf18e4feb">register_buffers</references>
+        <referencedby refid="classneforce_1_1io__queue_1a5522c373b639ea7d34146d9bf18e4feb">register_buffers</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1a89dc2a0690007fac2934efd1d17e37fa" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::io_queue::ready</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>ready</name>
+        <qualifiedname>neforce::io_queue::ready</qualifiedname>
+        <briefdescription>
+<para>查询完成队列中待回收项的数量 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>待回收数量 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="172" column="13"/>
+        <references refid="classneforce_1_1io__queue_1a89dc2a0690007fac2934efd1d17e37fa">ready</references>
+        <referencedby refid="classneforce_1_1io__queue_1a89dc2a0690007fac2934efd1d17e37fa">ready</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1a8ab3edd25add2b142ef509f1d06f7dec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::io_queue::drain</definition>
+        <argsstring>(size_t max_count)</argsstring>
+        <name>drain</name>
+        <qualifiedname>neforce::io_queue::drain</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>max_count</declname>
+        </param>
+        <briefdescription>
+<para>回收完成队列中的完成项 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>max_count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本次最多回收的完成项数量 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>本次回收的完成项数量 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="179" column="12"/>
+        <references refid="classneforce_1_1io__queue_1a8ab3edd25add2b142ef509f1d06f7dec">drain</references>
+        <referencedby refid="classneforce_1_1io__queue_1af52abee5a0bcfd453caeacb1b6a1f8e2">drain</referencedby>
+        <referencedby refid="classneforce_1_1io__queue_1a8ab3edd25add2b142ef509f1d06f7dec">drain</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1a0a0fe8c2df697d38e8cbc2e0d72d4ab4" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::io_queue::cancel</definition>
+        <argsstring>(token id) noexcept</argsstring>
+        <name>cancel</name>
+        <qualifiedname>neforce::io_queue::cancel</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1io__queue_1a0379913200ac44777537415b46542e4e" kindref="member">token</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>取消一次尚未完成的提交 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>提交时返回的令牌 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>令牌有效并且取消请求已提交返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="186" column="10"/>
+        <references refid="classneforce_1_1io__queue_1a0a0fe8c2df697d38e8cbc2e0d72d4ab4">cancel</references>
+        <referencedby refid="classneforce_1_1io__queue_1a0a0fe8c2df697d38e8cbc2e0d72d4ab4">cancel</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1af52abee5a0bcfd453caeacb1b6a1f8e2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::io_queue::drain</definition>
+        <argsstring>()</argsstring>
+        <name>drain</name>
+        <qualifiedname>neforce::io_queue::drain</qualifiedname>
+        <briefdescription>
+<para>回收完成队列中的全部完成项并调用各自回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>本次回收的完成项数量 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="192" column="12"/>
+        <references refid="classneforce_1_1io__queue_1a8ab3edd25add2b142ef509f1d06f7dec">drain</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1io__queue_1ad17e21c8f3122577601162b98e96977b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::io_queue::close</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>close</name>
+        <qualifiedname>neforce::io_queue::close</qualifiedname>
+        <briefdescription>
+<para>关闭内核环并释放映射 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="197" column="10"/>
+        <references refid="classneforce_1_1io__queue_1ad17e21c8f3122577601162b98e96977b">close</references>
+        <referencedby refid="classneforce_1_1io__queue_1ad17e21c8f3122577601162b98e96977b">close</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1io__queue_1a9803a71bbe0d75e6a7264870a9d28988" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::io_queue::available</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>available</name>
+        <qualifiedname>neforce::io_queue::available</qualifiedname>
+        <briefdescription>
+<para>探测当前内核是否支持异步 I/O 环 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>支持返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="72" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Linux I/O 队列 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>管理一个内核异步 I/O 环，对外提供定长读取与写入的提交接口， 完成项由 <ref refid="classneforce_1_1io__queue_1af52abee5a0bcfd453caeacb1b6a1f8e2" kindref="member">drain()</ref> 回收并就地调用各自的回调。</para>
+<para><programlisting><codeline><highlight class="normal"><ref refid="classneforce_1_1io__queue_1a3f420509d4888ca8219133970ea9b154" kindref="member">io_queue</ref><sp/>queue;</highlight></codeline>
+<codeline><highlight class="normal">queue.submit_read(fd,<sp/>buffer.data(),<sp/><ref refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" kindref="member">size</ref>,<sp/>offset,<sp/>[](error_code<sp/>ec,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>n)<sp/>{});</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" line="36" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/io_queue.hpp" bodystart="36" bodyend="198"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1io__queue_1a9803a71bbe0d75e6a7264870a9d28988" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>available</name></member>
+      <member refid="classneforce_1_1io__queue_1a0a0fe8c2df697d38e8cbc2e0d72d4ab4" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>cancel</name></member>
+      <member refid="classneforce_1_1io__queue_1ad17e21c8f3122577601162b98e96977b" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>close</name></member>
+      <member refid="classneforce_1_1io__queue_1aea954f907e37466f3abae65245ad0b8c" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>completion_handler</name></member>
+      <member refid="classneforce_1_1io__queue_1aecabf3afff3fcacc15c5b85ade280162" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>default_entries</name></member>
+      <member refid="classneforce_1_1io__queue_1a8ab3edd25add2b142ef509f1d06f7dec" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>drain</name></member>
+      <member refid="classneforce_1_1io__queue_1af52abee5a0bcfd453caeacb1b6a1f8e2" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>drain</name></member>
+      <member refid="classneforce_1_1io__queue_1a3639e74e4f825138f83e279b801bdfa0" prot="private" virt="non-virtual"><scope>neforce::io_queue</scope><name>impl_</name></member>
+      <member refid="classneforce_1_1io__queue_1a3f420509d4888ca8219133970ea9b154" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>io_queue</name></member>
+      <member refid="classneforce_1_1io__queue_1aad6b103109ab59e8c528cfa00f6491a8" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>io_queue</name></member>
+      <member refid="classneforce_1_1io__queue_1aaed3c04437a2ba43d9a0385526f9abd6" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>is_open</name></member>
+      <member refid="classneforce_1_1io__queue_1aa2c73e93ed07b83100b88995d5727019" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>native_handle</name></member>
+      <member refid="classneforce_1_1io__queue_1a152ff5a9674bac4b2487dfcaafccf2ad" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1io__queue_1a721fcfba8a1d0e6e71778db255090e28" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>pending</name></member>
+      <member refid="classneforce_1_1io__queue_1a89dc2a0690007fac2934efd1d17e37fa" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>ready</name></member>
+      <member refid="classneforce_1_1io__queue_1a5522c373b639ea7d34146d9bf18e4feb" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>register_buffers</name></member>
+      <member refid="classneforce_1_1io__queue_1ae2fec3805bc9d6756cdfe8c24fedeef7" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>submit_accept</name></member>
+      <member refid="classneforce_1_1io__queue_1a27b5a1a6382da3660f71ca2f266bb263" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>submit_connect</name></member>
+      <member refid="classneforce_1_1io__queue_1a62df58ba6d6d384ac7beace2bc4cc27d" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>submit_read</name></member>
+      <member refid="classneforce_1_1io__queue_1af044b0e5b5e2d3e1abee242ae1fa7de2" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>submit_read_fixed</name></member>
+      <member refid="classneforce_1_1io__queue_1a5f2121a710472ad5cb736e66d8c39ee1" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>submit_write</name></member>
+      <member refid="classneforce_1_1io__queue_1a057500491da20cb239dabecc77a8dd60" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>submit_write_fixed</name></member>
+      <member refid="classneforce_1_1io__queue_1a0379913200ac44777537415b46542e4e" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>token</name></member>
+      <member refid="classneforce_1_1io__queue_1a3e7ac6fbe2c0ac97b847ad6ca2b535a8" prot="public" virt="non-virtual"><scope>neforce::io_queue</scope><name>~io_queue</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

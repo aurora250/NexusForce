@@ -1,17 +1,16 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1redis__result" kind="struct" language="C++" prot="public" final="yes">
     <compoundname>neforce::redis_result</compoundname>
     <basecompoundref refid="structneforce_1_1idb__kv__result" prot="public" virt="non-virtual">neforce::idb_kv_result</basecompoundref>
     <includes refid="redis__result_8hpp" local="no">redis_result.hpp</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="structneforce_1_1redis__result_1a58924d5d21ddf979032ada0a5c7c04cb" prot="private" static="no" mutable="no">
-        <type>::redisReply *</type>
-        <definition>::redisReply* neforce::redis_result::result_</definition>
+      <memberdef kind="variable" id="structneforce_1_1redis__result_1aa0c7c965e9297ce69efbceb62f7dbedd" prot="private" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* neforce::redis_result::result_</definition>
         <argsstring></argsstring>
         <name>result_</name>
         <qualifiedname>neforce::redis_result::result_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>hiredis回复对象 </para>
         </briefdescription>
@@ -19,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="43" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="43" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="42" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="42" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1redis__result_1a773ffefae93d903ce0dd8f861e624bf7" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" kindref="member">size_type</ref></type>
@@ -27,7 +26,6 @@
         <argsstring></argsstring>
         <name>cursor_</name>
         <qualifiedname>neforce::redis_result::cursor_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>当前游标位置 </para>
         </briefdescription>
@@ -35,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="44" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="44" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="43" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="43" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1redis__result_1ad31bd47df76c998940f74bb5eba75cad" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" kindref="member">size_type</ref></type>
@@ -43,7 +41,6 @@
         <argsstring></argsstring>
         <name>rows_</name>
         <qualifiedname>neforce::redis_result::rows_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>行数（键值对数量） </para>
         </briefdescription>
@@ -51,7 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="45" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="45" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="44" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="44" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1redis__result_1a6cad906dda273d891d3db6ad3ab9224b" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &gt;</type>
@@ -66,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="47" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="47" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="46" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="46" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1redis__result_1a1e8b72ca9d1b4a906a7a42c22669c35a" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1pair" kindref="compound">pair</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &gt; &gt;</type>
@@ -81,7 +78,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="48" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="48" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="47" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="47" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1redis__result_1a09b600e07dcb07449d30c86e287edb98" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" kindref="member">size_type</ref></type>
@@ -89,7 +86,6 @@
         <argsstring></argsstring>
         <name>kv_cursor_</name>
         <qualifiedname>neforce::redis_result::kv_cursor_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>键值对游标 </para>
         </briefdescription>
@@ -97,7 +93,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="50" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="50" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="49" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="49" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1redis__result_1a681ec4fdbb9b2fe2d26ec0cfed926f36" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -105,7 +101,6 @@
         <argsstring></argsstring>
         <name>is_array_</name>
         <qualifiedname>neforce::redis_result::is_array_</qualifiedname>
-        <initializer>= false</initializer>
         <briefdescription>
 <para>是否为数组回复 </para>
         </briefdescription>
@@ -113,7 +108,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="51" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="51" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="50" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="50" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -129,7 +124,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="53" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="52" column="13"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -147,16 +142,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="61" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="60" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1redis__result_1a16cfeb7648a7f76cdab5cfeabff20f5b" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1redis__result_1af62301617d2d32d47585ecc373edc87e" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::redis_result::redis_result</definition>
-        <argsstring>(::redisReply *reply)</argsstring>
+        <argsstring>(void *reply)</argsstring>
         <name>redis_result</name>
         <qualifiedname>neforce::redis_result::redis_result</qualifiedname>
         <param>
-          <type>::redisReply *</type>
+          <type>void *</type>
           <declname>reply</declname>
         </param>
         <briefdescription>
@@ -180,7 +175,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="71" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="70" column="14"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1redis__result_1a35a0046f71f24a608ff6492e7c4cf4c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -196,7 +191,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="78" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="77" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1redis__result_1a20f1b29e7c6fd4758e12aa169a02eef9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type>bool</type>
@@ -215,7 +210,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="84" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="84" bodyend="86"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="83" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="83" bodyend="85"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1redis__result_1ad54018765ec55408768058a42a97be46" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="virtual">
         <type>bool</type>
@@ -234,7 +229,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="95" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="94" column="11"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1redis__result_1ac7c1f522761461e9a4a7767b42feddca" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="virtual">
         <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
@@ -253,7 +248,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="104" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="103" column="18"/>
         <references refid="structneforce_1_1redis__result_1ac7c1f522761461e9a4a7767b42feddca">key</references>
         <referencedby refid="structneforce_1_1redis__result_1ac7c1f522761461e9a4a7767b42feddca">key</referencedby>
       </memberdef>
@@ -274,7 +269,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="112" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="111" column="18"/>
         <references refid="structneforce_1_1redis__result_1afc58244363690d0018b9deb8415e4116">value</references>
         <referencedby refid="structneforce_1_1redis__result_1afc58244363690d0018b9deb8415e4116">value</referencedby>
       </memberdef>
@@ -295,12 +290,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="120" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="119" column="11"/>
         <references refid="structneforce_1_1redis__result_1aac134b7ea0d1f2c5165163192cdf7935">value_bool</references>
         <referencedby refid="structneforce_1_1redis__result_1aac134b7ea0d1f2c5165163192cdf7935">value_bool</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1redis__result_1aaca426d48adf3d1e01bf3f5cbe1e0831" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+        <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
         <definition>int64_t neforce::redis_result::value_int64</definition>
         <argsstring>() const override</argsstring>
         <name>value_int64</name>
@@ -316,7 +311,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="128" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="127" column="14"/>
         <references refid="structneforce_1_1redis__result_1aaca426d48adf3d1e01bf3f5cbe1e0831">value_int64</references>
         <referencedby refid="structneforce_1_1redis__result_1aaca426d48adf3d1e01bf3f5cbe1e0831">value_int64</referencedby>
       </memberdef>
@@ -337,7 +332,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="136" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="135" column="13"/>
         <references refid="structneforce_1_1redis__result_1a334d637fbae2c0bb6fbe3168caa91ff7">value_double</references>
         <referencedby refid="structneforce_1_1redis__result_1a334d637fbae2c0bb6fbe3168caa91ff7">value_double</referencedby>
       </memberdef>
@@ -358,7 +353,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="145" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="144" column="13"/>
         <references refid="structneforce_1_1redis__result_1afe02922d8b59fbe76791ee2dc48d7d71">value_array</references>
         <referencedby refid="structneforce_1_1redis__result_1afe02922d8b59fbe76791ee2dc48d7d71">value_array</referencedby>
       </memberdef>
@@ -379,11 +374,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="153" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="153" bodyend="153"/>
-        <references refid="structneforce_1_1redis__result_1acf709381cd1280577f512979b7f5fdac" compoundref="redis__result_8hpp" startline="153" endline="153">value_hash</references>
-        <referencedby refid="structneforce_1_1redis__result_1acf709381cd1280577f512979b7f5fdac" compoundref="redis__result_8hpp" startline="153" endline="153">value_hash</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="152" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="152" bodyend="152"/>
+        <references refid="structneforce_1_1redis__result_1acf709381cd1280577f512979b7f5fdac" compoundref="redis__result_8hpp" startline="152" endline="152">value_hash</references>
+        <referencedby refid="structneforce_1_1redis__result_1acf709381cd1280577f512979b7f5fdac" compoundref="redis__result_8hpp" startline="152" endline="152">value_hash</referencedby>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1redis__result_1a1f2df0ff1669e078ef16345bcb8c5242" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1redis__result_1a1f2df0ff1669e078ef16345bcb8c5242" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>int</type>
         <definition>int neforce::redis_result::type</definition>
         <argsstring>() const noexcept</argsstring>
@@ -399,9 +394,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="159" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="159" bodyend="159"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="158" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1redis__result_1a85d4d299160efe5425a9ecff85d957f6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1redis__result_1a85d4d299160efe5425a9ecff85d957f6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::redis_result::is_nil</definition>
         <argsstring>() const noexcept</argsstring>
@@ -417,7 +412,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="165" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="165" bodyend="165"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="164" column="11"/>
+        <references refid="structneforce_1_1redis__result_1a85d4d299160efe5425a9ecff85d957f6">is_nil</references>
+        <referencedby refid="structneforce_1_1redis__result_1a85d4d299160efe5425a9ecff85d957f6">is_nil</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -469,7 +466,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="41" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="41" bodyend="166"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" line="40" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/redis/redis_result.hpp" bodystart="40" bodyend="165"/>
     <listofallmembers>
       <member refid="structneforce_1_1redis__result_1a6cad906dda273d891d3db6ad3ab9224b" prot="private" virt="non-virtual"><scope>neforce::redis_result</scope><name>column_names_</name></member>
       <member refid="structneforce_1_1redis__result_1a773ffefae93d903ce0dd8f861e624bf7" prot="private" virt="non-virtual"><scope>neforce::redis_result</scope><name>cursor_</name></member>
@@ -483,8 +480,8 @@
       <member refid="structneforce_1_1redis__result_1a1e8b72ca9d1b4a906a7a42c22669c35a" prot="private" virt="non-virtual"><scope>neforce::redis_result</scope><name>kv_pairs_</name></member>
       <member refid="structneforce_1_1redis__result_1ad54018765ec55408768058a42a97be46" prot="public" virt="virtual"><scope>neforce::redis_result</scope><name>next</name></member>
       <member refid="structneforce_1_1redis__result_1a771eaac412136aebeca7f001509c6a91" prot="public" virt="non-virtual"><scope>neforce::redis_result</scope><name>redis_result</name></member>
-      <member refid="structneforce_1_1redis__result_1a16cfeb7648a7f76cdab5cfeabff20f5b" prot="public" virt="non-virtual"><scope>neforce::redis_result</scope><name>redis_result</name></member>
-      <member refid="structneforce_1_1redis__result_1a58924d5d21ddf979032ada0a5c7c04cb" prot="private" virt="non-virtual"><scope>neforce::redis_result</scope><name>result_</name></member>
+      <member refid="structneforce_1_1redis__result_1af62301617d2d32d47585ecc373edc87e" prot="public" virt="non-virtual"><scope>neforce::redis_result</scope><name>redis_result</name></member>
+      <member refid="structneforce_1_1redis__result_1aa0c7c965e9297ce69efbceb62f7dbedd" prot="private" virt="non-virtual"><scope>neforce::redis_result</scope><name>result_</name></member>
       <member refid="structneforce_1_1redis__result_1ad31bd47df76c998940f74bb5eba75cad" prot="private" virt="non-virtual"><scope>neforce::redis_result</scope><name>rows_</name></member>
       <member refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" prot="public" virt="non-virtual"><scope>neforce::redis_result</scope><name>size_type</name></member>
       <member refid="structneforce_1_1redis__result_1a1f2df0ff1669e078ef16345bcb8c5242" prot="public" virt="non-virtual"><scope>neforce::redis_result</scope><name>type</name></member>

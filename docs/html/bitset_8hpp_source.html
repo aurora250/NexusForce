@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: bitset.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('bitset_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('bitset_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -141,7 +162,7 @@ $(function(){initNavTree('bitset_8hpp_source.html','',''); });
 </div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keyword">using </span>block_type = <a class="code hl_typedef" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>;                                                       </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keyword">using </span>block_type = size_t;                                                       </div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> bits_per_block = <span class="keyword">sizeof</span>(block_type) * 8;                 </div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> block_count = (N + bits_per_block - 1) / bits_per_block; </div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
@@ -159,15 +180,15 @@ $(function(){initNavTree('bitset_8hpp_source.html','',''); });
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>block_type<span class="keyword">&gt;</span>(~0ULL) &gt;&gt; excess;</div>
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    }</div>
 <div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    NEFORCE_ALWAYS_INLINE <span class="keyword">constexpr</span> <span class="keywordtype">void</span> check_range(<span class="keyword">const</span> <span class="keywordtype">size_t</span> pos) <span class="keyword">const</span> <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keywordtype">void</span> check_range(<span class="keyword">const</span> <span class="keywordtype">size_t</span> pos) <span class="keyword">const</span> <span class="keyword">noexcept</span> {</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        NEFORCE_DEBUG_VERIFY(pos &lt; N, <span class="stringliteral">&quot;bitset position out of range&quot;</span>);</div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    }</div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    NEFORCE_NODISCARD NEFORCE_ALWAYS_INLINE <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> block_index(<span class="keyword">const</span> <span class="keywordtype">size_t</span> pos) <span class="keyword">const</span> <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    NEFORCE_NODISCARD <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> block_index(<span class="keyword">const</span> <span class="keywordtype">size_t</span> pos) <span class="keyword">const</span> <span class="keyword">noexcept</span> {</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keywordflow">return</span> pos / bits_per_block;</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    }</div>
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    NEFORCE_NODISCARD NEFORCE_ALWAYS_INLINE <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> bit_index(<span class="keyword">const</span> <span class="keywordtype">size_t</span> pos) <span class="keyword">const</span> <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    NEFORCE_NODISCARD <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> bit_index(<span class="keyword">const</span> <span class="keywordtype">size_t</span> pos) <span class="keyword">const</span> <span class="keyword">noexcept</span> {</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keywordflow">return</span> pos % bits_per_block;</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    }</div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
@@ -294,9 +315,9 @@ $(function(){initNavTree('bitset_8hpp_source.html','',''); });
 <div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    }</div>
 </div>
 <div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span></div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno"><a class="line" href="classneforce_1_1bitset.html#a8e00bb78cc1ac49fd6040d87869ef952">  296</a></span>    NEFORCE_NODISCARD NEFORCE_ALWAYS_INLINE <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1bitset.html#a8e00bb78cc1ac49fd6040d87869ef952">size</a>() const noexcept { <span class="keywordflow">return</span> N; }</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno"><a class="line" href="classneforce_1_1bitset.html#a8e00bb78cc1ac49fd6040d87869ef952">  296</a></span>    NEFORCE_NODISCARD <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1bitset.html#a8e00bb78cc1ac49fd6040d87869ef952">size</a>() const noexcept { <span class="keywordflow">return</span> N; }</div>
 <div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span></div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno"><a class="line" href="classneforce_1_1bitset.html#a8cddbc267b838a9f29112754eb6797c9">  302</a></span>    NEFORCE_NODISCARD NEFORCE_ALWAYS_INLINE <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1bitset.html#a8cddbc267b838a9f29112754eb6797c9">empty</a>() const noexcept { <span class="keywordflow">return</span> N == 0; }</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno"><a class="line" href="classneforce_1_1bitset.html#a8cddbc267b838a9f29112754eb6797c9">  302</a></span>    NEFORCE_NODISCARD <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1bitset.html#a8cddbc267b838a9f29112754eb6797c9">empty</a>() const noexcept { <span class="keywordflow">return</span> N == 0; }</div>
 <div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span></div>
 <div class="foldopen" id="foldopen00309" data-start="{" data-end="}">
 <div class="line"><a id="l00309" name="l00309"></a><span class="lineno"><a class="line" href="classneforce_1_1bitset.html#a4edb2702c759428568228a4d4a898687">  309</a></span>    NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1bitset.html#a4edb2702c759428568228a4d4a898687">test</a>(<span class="keyword">const</span> <span class="keywordtype">size_t</span> position) <span class="keyword">const</span> <span class="keyword">noexcept</span> {</div>
@@ -459,13 +480,13 @@ $(function(){initNavTree('bitset_8hpp_source.html','',''); });
 <div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span>            <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(blocks[0]);</div>
 <div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>        }</div>
 <div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span>        <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> result = 0;</div>
+<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = 0;</div>
 <div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span>            <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> ulong_blocks = (<span class="keyword">sizeof</span>(<span class="keywordtype">unsigned</span> long) * 8 + bits_per_block - 1) / bits_per_block;</div>
 <div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>            <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> blocks_to_use = ulong_blocks &lt; block_count ? ulong_blocks : block_count;</div>
 <div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; blocks_to_use; ++i) {</div>
-<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>                result |= <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(blocks[i]) &lt;&lt; (i * bits_per_block);</div>
+<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>                <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> |= <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(blocks[i]) &lt;&lt; (i * bits_per_block);</div>
 <div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>            }</div>
-<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>            <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>            <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
 <div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>        }</div>
 <div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>    }</div>
 </div>
@@ -491,14 +512,14 @@ $(function(){initNavTree('bitset_8hpp_source.html','',''); });
 <div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span>            }</div>
 <div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>        }</div>
 <div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span> </div>
-<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> result = 0;</div>
+<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = 0;</div>
 <div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span>        <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> ullong_bits = <span class="keyword">sizeof</span>(<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> long) * 8;</div>
 <div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span>        <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> blocks_needed = (ullong_bits + bits_per_block - 1) / bits_per_block;</div>
 <div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span>        <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> blocks_to_use = (block_count &lt; blocks_needed) ? block_count : blocks_needed;</div>
 <div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; blocks_to_use; ++i) {</div>
-<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>            result |= <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(blocks[i]) &lt;&lt; (i * bits_per_block);</div>
+<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>            <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> |= <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(blocks[i]) &lt;&lt; (i * bits_per_block);</div>
 <div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span>        }</div>
-<div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span>        <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
 <div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span>    }</div>
 </div>
 <div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span></div>
@@ -508,12 +529,12 @@ $(function(){initNavTree('bitset_8hpp_source.html','',''); });
 <div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span></div>
 <div class="foldopen" id="foldopen00564" data-start="{" data-end="}">
 <div class="line"><a id="l00564" name="l00564"></a><span class="lineno"><a class="line" href="classneforce_1_1bitset.html#aa54a6d160febfa3a13ddb315308cb97d">  564</a></span>    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1bitset.html#aa54a6d160febfa3a13ddb315308cb97d">to_string</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> zero, <span class="keyword">const</span> <span class="keywordtype">char</span> one)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>        <span class="keywordtype">string</span> result;</div>
-<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>        result.<a class="code hl_function" href="classneforce_1_1basic__string.html#af873e19bd5a4fa9f7c5353251f83ba48">reserve</a>(N);</div>
+<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>        <span class="keywordtype">string</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
+<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>        <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>.reserve(N);</div>
 <div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = N; i &gt; 0; --i) {</div>
-<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>            result.<a class="code hl_function" href="classneforce_1_1basic__string.html#a413f7580699d8fbfe1b139411a554b51">push_back</a>(<a class="code hl_function" href="classneforce_1_1bitset.html#a4edb2702c759428568228a4d4a898687">test</a>(i - 1) ? one : zero);</div>
+<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>            <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>.push_back(<a class="code hl_function" href="classneforce_1_1bitset.html#a4edb2702c759428568228a4d4a898687">test</a>(i - 1) ? one : zero);</div>
 <div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>        }</div>
-<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>        <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
 <div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>    }</div>
 </div>
 <div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span></div>
@@ -530,8 +551,6 @@ $(function(){initNavTree('bitset_8hpp_source.html','',''); });
 <div class="ttc" id="abit_8hpp_html"><div class="ttname"><a href="bit_8hpp.html">bit.hpp</a></div><div class="ttdoc">位操作函数</div></div>
 <div class="ttc" id="aclassneforce_1_1array_html"><div class="ttname"><a href="classneforce_1_1array.html">neforce::array</a></div><div class="ttdoc">固定大小数组容器</div><div class="ttdef"><b>定义</b> <a href="array_8hpp_source.html#l00172">array.hpp:172</a></div></div>
 <div class="ttc" id="aclassneforce_1_1basic__string__view_html_a72c4fc279bb6e575f66373c849ef2d7f"><div class="ttname"><a href="classneforce_1_1basic__string__view.html#a72c4fc279bb6e575f66373c849ef2d7f">neforce::basic_string_view::length</a></div><div class="ttdeci">constexpr size_type length() const noexcept</div><div class="ttdoc">获取字符串长度</div><div class="ttdef"><b>定义</b> <a href="basic__string__view_8hpp_source.html#l00320">basic_string_view.hpp:320</a></div></div>
-<div class="ttc" id="aclassneforce_1_1basic__string_html_a413f7580699d8fbfe1b139411a554b51"><div class="ttname"><a href="classneforce_1_1basic__string.html#a413f7580699d8fbfe1b139411a554b51">neforce::basic_string::push_back</a></div><div class="ttdeci">constexpr void push_back(value_type value)</div><div class="ttdoc">在末尾插入字符</div><div class="ttdef"><b>定义</b> <a href="basic__string_8hpp_source.html#l01545">basic_string.hpp:1545</a></div></div>
-<div class="ttc" id="aclassneforce_1_1basic__string_html_af873e19bd5a4fa9f7c5353251f83ba48"><div class="ttname"><a href="classneforce_1_1basic__string.html#af873e19bd5a4fa9f7c5353251f83ba48">neforce::basic_string::reserve</a></div><div class="ttdeci">constexpr void reserve(const size_type n)</div><div class="ttdoc">预留容量</div><div class="ttdef"><b>定义</b> <a href="basic__string_8hpp_source.html#l01275">basic_string.hpp:1275</a></div></div>
 <div class="ttc" id="aclassneforce_1_1bitset_1_1reference_html"><div class="ttname"><a href="classneforce_1_1bitset_1_1reference.html">neforce::bitset::reference</a></div><div class="ttdoc">位引用类，用于返回可修改的引用</div><div class="ttdef"><b>定义</b> <a href="#l00043">bitset.hpp:43</a></div></div>
 <div class="ttc" id="aclassneforce_1_1bitset_1_1reference_html_a6204c5ac2b58bf05459248140fc276a8"><div class="ttname"><a href="classneforce_1_1bitset_1_1reference.html#a6204c5ac2b58bf05459248140fc276a8">neforce::bitset::reference::operator=</a></div><div class="ttdeci">constexpr reference &amp; operator=(const reference &amp;value) noexcept</div><div class="ttdoc">赋值操作符（引用版本）</div><div class="ttdef"><b>定义</b> <a href="#l00073">bitset.hpp:73</a></div></div>
 <div class="ttc" id="aclassneforce_1_1bitset_1_1reference_html_a7b5d6a2e01b9bcda9378038333c09841"><div class="ttname"><a href="classneforce_1_1bitset_1_1reference.html#a7b5d6a2e01b9bcda9378038333c09841">neforce::bitset::reference::reference</a></div><div class="ttdeci">constexpr reference(bitset &amp;set, const size_t position) noexcept</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00054">bitset.hpp:54</a></div></div>
@@ -570,16 +589,17 @@ $(function(){initNavTree('bitset_8hpp_source.html','',''); });
 <div class="ttc" id="aclassneforce_1_1bitset_html_ad94bdcf970805b2f3c18d64b4d361a83"><div class="ttname"><a href="classneforce_1_1bitset.html#ad94bdcf970805b2f3c18d64b4d361a83">neforce::bitset::bitset</a></div><div class="ttdeci">constexpr bitset(const char *str, const char zero=&#39;0&#39;, const char one=&#39;1&#39;)</div><div class="ttdoc">C风格字符串初始化</div><div class="ttdef"><b>定义</b> <a href="#l00195">bitset.hpp:195</a></div></div>
 <div class="ttc" id="aclassneforce_1_1bitset_html_aee7ddc8f2cd3b7cc75bd79455da6f921"><div class="ttname"><a href="classneforce_1_1bitset.html#aee7ddc8f2cd3b7cc75bd79455da6f921">neforce::bitset::none</a></div><div class="ttdeci">constexpr bool none() const noexcept</div><div class="ttdoc">检查是否所有位都是0</div><div class="ttdef"><b>定义</b> <a href="#l00468">bitset.hpp:468</a></div></div>
 <div class="ttc" id="aclassneforce_1_1bitset_html_af4b11817168f2dda9763855c46995eab"><div class="ttname"><a href="classneforce_1_1bitset.html#af4b11817168f2dda9763855c46995eab">neforce::bitset::to_ullong</a></div><div class="ttdeci">constexpr unsigned long long to_ullong() const</div><div class="ttdoc">转换为unsigned long long</div><div class="ttdef"><b>定义</b> <a href="#l00514">bitset.hpp:514</a></div></div>
-<div class="ttc" id="agroup___bit_manipulation_html_gae38dca71a3d35075f662e402ef744625"><div class="ttname"><a href="group___bit_manipulation.html#gae38dca71a3d35075f662e402ef744625">neforce::popcount</a></div><div class="ttdeci">constexpr int popcount(const uintptr_t x) noexcept</div><div class="ttdoc">计算整数中1的个数</div><div class="ttdef"><b>定义</b> <a href="bit_8hpp_source.html#l00123">bit.hpp:123</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00109">typeinfo/types.hpp:109</a></div></div>
-<div class="ttc" id="agroup___platform_dependent_types_html_ga31f116430081a5b50d607a7dc714b717"><div class="ttname"><a href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">neforce::size_t</a></div><div class="ttdeci">uint64_t size_t</div><div class="ttdoc">无符号大小类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00161">typeinfo/types.hpp:161</a></div></div>
-<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00022">string_view.hpp:22</a></div></div>
+<div class="ttc" id="agroup___bit_manipulation_html_gae38dca71a3d35075f662e402ef744625"><div class="ttname"><a href="group___bit_manipulation.html#gae38dca71a3d35075f662e402ef744625">neforce::popcount</a></div><div class="ttdeci">constexpr int popcount(const uintptr_t x) noexcept</div><div class="ttdoc">计算整数中1的个数</div><div class="ttdef"><b>定义</b> <a href="bit_8hpp_source.html#l00140">bit.hpp:140</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga40d1af08f5dcd924d9f0953cde5c6d14"><div class="ttname"><a href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">neforce::result</a></div><div class="ttdeci">expected&lt; T, error_code &gt; result</div><div class="ttdoc">协程结果类型</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00033">fiber/task.hpp:33</a></div></div>
+<div class="ttc" id="agroup___performance_hints_html_gaadb356601f82fbef50459825de7f5ebf"><div class="ttname"><a href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a></div><div class="ttdeci">#define NEFORCE_ALWAYS_INLINE</div><div class="ttdoc">强制编译器内联函数</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00797">c++config.hpp:797</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
 <div class="ttc" id="ainumeric_8hpp_html"><div class="ttname"><a href="inumeric_8hpp.html">inumeric.hpp</a></div><div class="ttdoc">数值操作接口</div></div>
 <div class="ttc" id="aistringify_8hpp_html"><div class="ttname"><a href="istringify_8hpp.html">istringify.hpp</a></div><div class="ttdoc">可字符串化接口</div></div>
 <div class="ttc" id="astructneforce_1_1ibinary_html"><div class="ttname"><a href="structneforce_1_1ibinary.html">neforce::ibinary</a></div><div class="ttdoc">位运算接口基类</div><div class="ttdef"><b>定义</b> <a href="inumeric_8hpp_source.html#l00189">inumeric.hpp:189</a></div></div>
 <div class="ttc" id="astructneforce_1_1icomparable_html"><div class="ttname"><a href="structneforce_1_1icomparable.html">neforce::icomparable</a></div><div class="ttdoc">可比较对象接口模板</div><div class="ttdef"><b>定义</b> <a href="icommon_8hpp_source.html#l00080">icommon.hpp:80</a></div></div>
 <div class="ttc" id="astructneforce_1_1istringify_html"><div class="ttname"><a href="structneforce_1_1istringify.html">neforce::istringify</a></div><div class="ttdoc">可字符串化接口</div><div class="ttdef"><b>定义</b> <a href="istringify_8hpp_source.html#l00032">istringify.hpp:32</a></div></div>
-<div class="ttc" id="astructneforce_1_1value__exception_html"><div class="ttname"><a href="structneforce_1_1value__exception.html">neforce::value_exception</a></div><div class="ttdoc">变量处理异常</div><div class="ttdef"><b>定义</b> <a href="exception_8hpp_source.html#l00192">exception.hpp:192</a></div></div>
+<div class="ttc" id="astructneforce_1_1value__exception_html"><div class="ttname"><a href="structneforce_1_1value__exception.html">neforce::value_exception</a></div><div class="ttdoc">变量处理异常</div><div class="ttdef"><b>定义</b> <a href="exception_8hpp_source.html#l00207">exception.hpp:207</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -587,7 +607,7 @@ $(function(){initNavTree('bitset_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>container</b></li><li class="navelem"><a href="bitset_8hpp.html">bitset.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

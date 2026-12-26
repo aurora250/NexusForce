@@ -1,0 +1,269 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1_b_l_a_k_e2s" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::BLAKE2s</compoundname>
+    <includes refid="blake2_8hpp" local="no">blake2.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1_b_l_a_k_e2s_1a4301f7b4194de950ebb760c7597e159b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::BLAKE2s::hash</definition>
+        <argsstring>(const_byte_view data, size_t digest_size=32)</argsstring>
+        <name>hash</name>
+        <qualifiedname>neforce::BLAKE2s::hash</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>digest_size</declname>
+          <defval>32</defval>
+        </param>
+        <briefdescription>
+<para>计算 <ref refid="structneforce_1_1_b_l_a_k_e2s" kindref="compound">BLAKE2s</ref> 哈希值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>digest_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出字节数，范围 1-32，默认 32 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>指定长度的哈希值 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当 digest_size 不在 1-32 范围内时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/blake2.hpp" line="103" column="24"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___crypto_1gaf841e449c9e0d8809b977d66067540d8">neforce::digest_size</references>
+        <referencedby refid="group___b_l_a_k_e2_1ga37d70f9274d80772bc22c1d0db81c8aa" compoundref="blake2_8hpp" startline="232" endline="234">neforce::blake2s</referencedby>
+        <referencedby refid="group___b_l_a_k_e2_1ga66ece1e8997546d8a1c4a495777edb9b" compoundref="blake2_8hpp" startline="221" endline="223">neforce::blake2s</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1_b_l_a_k_e2s_1a486376ca22bbb01df612dc44425854d8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::BLAKE2s::hash_hex</definition>
+        <argsstring>(const_byte_view data, size_t digest_size=32)</argsstring>
+        <name>hash_hex</name>
+        <qualifiedname>neforce::BLAKE2s::hash_hex</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>digest_size</declname>
+          <defval>32</defval>
+        </param>
+        <briefdescription>
+<para>计算 <ref refid="structneforce_1_1_b_l_a_k_e2s" kindref="compound">BLAKE2s</ref> 哈希值的十六进制表示 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>digest_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出字节数，范围 1-32，默认 32 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>小写十六进制字符串 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当 digest_size 不在 1-32 范围内时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/blake2.hpp" line="112" column="19"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___crypto_1gaf841e449c9e0d8809b977d66067540d8">neforce::digest_size</references>
+        <referencedby refid="group___b_l_a_k_e2_1ga2bfe11faa2982b7f12a267675aad8f8b" compoundref="blake2_8hpp" startline="199" endline="201">neforce::blake2s</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1_b_l_a_k_e2s_1a7ff677ce8692d98956ec551168f8ad52" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::BLAKE2s::keyed_hash</definition>
+        <argsstring>(const_byte_view data, const_byte_view key, size_t digest_size=32)</argsstring>
+        <name>keyed_hash</name>
+        <qualifiedname>neforce::BLAKE2s::keyed_hash</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>digest_size</declname>
+          <defval>32</defval>
+        </param>
+        <briefdescription>
+<para>计算密钥化 <ref refid="structneforce_1_1_b_l_a_k_e2s" kindref="compound">BLAKE2s</ref> 哈希值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>密钥，长度 0-32 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>digest_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出字节数，范围 1-32，默认 32 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>指定长度的哈希值 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当密钥或 digest_size 超出范围时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/blake2.hpp" line="122" column="24"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___crypto_1gaf841e449c9e0d8809b977d66067540d8">neforce::digest_size</references>
+        <referencedby refid="group___b_l_a_k_e2_1ga55ac2f6208165bd6af15dbc08695073d" compoundref="blake2_8hpp" startline="244" endline="247">neforce::blake2s_keyed</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1_b_l_a_k_e2s_1ad5882f2478cff4eb17f316cfdf91aad6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::BLAKE2s::keyed_hash_hex</definition>
+        <argsstring>(const_byte_view data, const_byte_view key, size_t digest_size=32)</argsstring>
+        <name>keyed_hash_hex</name>
+        <qualifiedname>neforce::BLAKE2s::keyed_hash_hex</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>digest_size</declname>
+          <defval>32</defval>
+        </param>
+        <briefdescription>
+<para>计算密钥化 <ref refid="structneforce_1_1_b_l_a_k_e2s" kindref="compound">BLAKE2s</ref> 哈希值的十六进制表示 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>密钥，长度 0-32 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>digest_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出字节数，范围 1-32，默认 32 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>小写十六进制字符串 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当密钥或 digest_size 超出范围时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/blake2.hpp" line="132" column="19"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___crypto_1gaf841e449c9e0d8809b977d66067540d8">neforce::digest_size</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>32 位 <ref refid="structneforce_1_1_b_l_a_k_e2s" kindref="compound">BLAKE2s</ref> 哈希算法 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/blake2.hpp" line="95" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/blake2.hpp" bodystart="95" bodyend="133"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1_b_l_a_k_e2s_1a4301f7b4194de950ebb760c7597e159b" prot="public" virt="non-virtual"><scope>neforce::BLAKE2s</scope><name>hash</name></member>
+      <member refid="structneforce_1_1_b_l_a_k_e2s_1a486376ca22bbb01df612dc44425854d8" prot="public" virt="non-virtual"><scope>neforce::BLAKE2s</scope><name>hash_hex</name></member>
+      <member refid="structneforce_1_1_b_l_a_k_e2s_1a7ff677ce8692d98956ec551168f8ad52" prot="public" virt="non-virtual"><scope>neforce::BLAKE2s</scope><name>keyed_hash</name></member>
+      <member refid="structneforce_1_1_b_l_a_k_e2s_1ad5882f2478cff4eb17f316cfdf91aad6" prot="public" virt="non-virtual"><scope>neforce::BLAKE2s</scope><name>keyed_hash_hex</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

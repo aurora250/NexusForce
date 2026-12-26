@@ -1,0 +1,713 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http__route__builder" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::http_route_builder</compoundname>
+    <includes refid="http__router_8hpp" local="no">http_router.hpp</includes>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1http_1_1http__route__builder_1abb6e4526db6b7943dcbf60e5cf7cdae3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class http_router</definition>
+        <argsstring></argsstring>
+        <name>http_router</name>
+        <qualifiedname>neforce::http::http_route_builder::http_router</qualifiedname>
+        <param>
+          <type>http_router</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="444" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" bodystart="444" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classneforce_1_1http_1_1http__route__builder_1a15708ab757b6db9a85911aca87871082" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class http_route_group</definition>
+        <argsstring></argsstring>
+        <name>http_route_group</name>
+        <qualifiedname>neforce::http::http_route_builder::http_route_group</qualifiedname>
+        <param>
+          <type>http_route_group</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="445" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" bodystart="445" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__route__builder_1a7a3a6d704e0ded6b2000972d81c0ab49" prot="private" static="no" mutable="no">
+        <type>http_router *</type>
+        <definition>http_router* neforce::http::http_route_builder::owner_</definition>
+        <argsstring></argsstring>
+        <name>owner_</name>
+        <qualifiedname>neforce::http::http_route_builder::owner_</qualifiedname>
+        <briefdescription>
+<para>所属路由器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="569" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" bodystart="569" bodyend="569"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__route__builder_1a1b7578f5ca6e1a3999107e17f35ea44f" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::http_route_builder::method_</definition>
+        <argsstring></argsstring>
+        <name>method_</name>
+        <qualifiedname>neforce::http::http_route_builder::method_</qualifiedname>
+        <briefdescription>
+<para>HTTP 方法 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="570" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" bodystart="570" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__route__builder_1a18d372d3584c52a6a953958cc1715ab9" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::http_route_builder::path_</definition>
+        <argsstring></argsstring>
+        <name>path_</name>
+        <qualifiedname>neforce::http::http_route_builder::path_</qualifiedname>
+        <briefdescription>
+<para>路由路径 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="571" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" bodystart="571" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__route__builder_1aaef32cb52c35414b2bdd2df820eff3a9" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_router::http_handler_t</ref></type>
+        <definition>http_router::http_handler_t neforce::http::http_route_builder::handler_</definition>
+        <argsstring></argsstring>
+        <name>handler_</name>
+        <qualifiedname>neforce::http::http_route_builder::handler_</qualifiedname>
+        <briefdescription>
+<para>处理器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="572" column="33" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" bodystart="572" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__route__builder_1ae821c28b45061b487e59e0506d5d13b6" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>vector&lt;string&gt; neforce::http::http_route_builder::produces_</definition>
+        <argsstring></argsstring>
+        <name>produces_</name>
+        <qualifiedname>neforce::http::http_route_builder::produces_</qualifiedname>
+        <briefdescription>
+<para>待声明的可生成媒体类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="573" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" bodystart="573" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__route__builder_1a6dcc44784a9335f598031ffd45c1b294" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>vector&lt;string&gt; neforce::http::http_route_builder::consumes_</definition>
+        <argsstring></argsstring>
+        <name>consumes_</name>
+        <qualifiedname>neforce::http::http_route_builder::consumes_</qualifiedname>
+        <briefdescription>
+<para>待声明的可接受媒体类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="574" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" bodystart="574" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__route__builder_1a3e8a8f4c94ee89d733e77231f61187f2" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int neforce::http::http_route_builder::priority_</definition>
+        <argsstring></argsstring>
+        <name>priority_</name>
+        <qualifiedname>neforce::http::http_route_builder::priority_</qualifiedname>
+        <briefdescription>
+<para>显式优先级 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="575" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" bodystart="575" bodyend="575"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__route__builder_1aab4101ac1786da959d8b46e4db461c17" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::http_route_builder::committed_</definition>
+        <argsstring></argsstring>
+        <name>committed_</name>
+        <qualifiedname>neforce::http::http_route_builder::committed_</qualifiedname>
+        <briefdescription>
+<para>是否已提交 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="576" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" bodystart="576" bodyend="576"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_route_builder::http_route_builder</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>http_route_builder</name>
+        <qualifiedname>neforce::http::http_route_builder::http_route_builder</qualifiedname>
+        <briefdescription>
+<para>构造不注册任何路由的空构建器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="451" column="5"/>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1a258f7e0dc63f321d7625871bbd194703">commit</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e">consumes</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1a7387be7353cb48319ba44a6fe2a34978">consumes</referencedby>
+        <referencedby refid="group___h_t_t_p_1ga9635a4af078859c247a015f36b194741" compoundref="http__router_8hpp" startline="786" endline="792">consumes</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1ac9fa4b0107512af72848950f9b952b3b">consumes</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1a46a681e1ee8aa80d1a363b3f60181a69">http_route_builder</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1a3a2c19cbbdb43ea9cbeb79ea95da9fae">operator=</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1aed26fc0946840e1ec3f446cec85420d5">priority</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe">produces</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1a02dc1c4fd25249b56803575b57384d99">produces</referencedby>
+        <referencedby refid="group___h_t_t_p_1ga8ce0cf9fab48390d82851e3f4e08a18b" compoundref="http__router_8hpp" startline="777" endline="783">produces</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1ae87ab4622f77ef9b05b32849d1f03e24">produces</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1a73793ae241ff468b54f7695e49b55e7e">~http_route_builder</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1a46a681e1ee8aa80d1a363b3f60181a69" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_route_builder::http_route_builder</definition>
+        <argsstring>(http_route_builder &amp;&amp;other) noexcept</argsstring>
+        <name>http_route_builder</name>
+        <qualifiedname>neforce::http::http_route_builder::http_route_builder</qualifiedname>
+        <param>
+          <type>http_route_builder &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>移动构造 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源构建器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>源对象不再持有待注册路由 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="458" column="5"/>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad">http_route_builder</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1a3a2c19cbbdb43ea9cbeb79ea95da9fae" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref> &amp;</type>
+        <definition>http_route_builder &amp; neforce::http::http_route_builder::operator=</definition>
+        <argsstring>(http_route_builder &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::http::http_route_builder::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>移动赋值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源构建器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>自身引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="465" column="24"/>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad">http_route_builder</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1a73793ae241ff468b54f7695e49b55e7e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_route_builder::~http_route_builder</definition>
+        <argsstring>()</argsstring>
+        <name>~http_route_builder</name>
+        <qualifiedname>neforce::http::http_route_builder::~http_route_builder</qualifiedname>
+        <briefdescription>
+<para>析构函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>若仍有未提交的路由则在此提交，提交失败时丢弃并记录异常。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="472" column="5"/>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad">http_route_builder</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1a38f1db7a2c8d017150945e55b19b047b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_route_builder::http_route_builder</definition>
+        <argsstring>(const http_route_builder &amp;)=delete</argsstring>
+        <name>http_route_builder</name>
+        <qualifiedname>neforce::http::http_route_builder::http_route_builder</qualifiedname>
+        <param>
+          <type>const http_route_builder &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="474" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1a1248da4bbfc044b479806a027093642e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref> &amp;</type>
+        <definition>http_route_builder &amp; neforce::http::http_route_builder::operator=</definition>
+        <argsstring>(const http_route_builder &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::http::http_route_builder::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="475" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref> &amp;</type>
+        <definition>http_route_builder &amp; neforce::http::http_route_builder::produces</definition>
+        <argsstring>(const string &amp;media_type)</argsstring>
+        <name>produces</name>
+        <qualifiedname>neforce::http::http_route_builder::produces</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>media_type</declname>
+        </param>
+        <briefdescription>
+<para>声明路由可生成的媒体类型 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>media_type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>媒体类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>自身引用</para>
+</simplesect>
+匹配时支持精确类型、类型通配与完全通配形式，非法取值会被忽略。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="484" column="24"/>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad">http_route_builder</references>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe">produces</references>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe">produces</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1a02dc1c4fd25249b56803575b57384d99">produces</referencedby>
+        <referencedby refid="group___h_t_t_p_1ga8ce0cf9fab48390d82851e3f4e08a18b" compoundref="http__router_8hpp" startline="777" endline="783">produces</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1ae87ab4622f77ef9b05b32849d1f03e24">produces</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1a02dc1c4fd25249b56803575b57384d99" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref> &amp;</type>
+        <definition>http_route_builder &amp; neforce::http::http_route_builder::produces</definition>
+        <argsstring>(const vector&lt; string &gt; &amp;media_types)</argsstring>
+        <name>produces</name>
+        <qualifiedname>neforce::http::http_route_builder::produces</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &amp;</type>
+          <declname>media_types</declname>
+        </param>
+        <briefdescription>
+<para>声明路由可生成的媒体类型集合 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>media_types</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>媒体类型列表 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>自身引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="491" column="24"/>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad">http_route_builder</references>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe">produces</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1ae87ab4622f77ef9b05b32849d1f03e24" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref> &amp;</type>
+        <definition>http_route_builder &amp; neforce::http::http_route_builder::produces</definition>
+        <argsstring>(std::initializer_list&lt; string &gt; media_types)</argsstring>
+        <name>produces</name>
+        <qualifiedname>neforce::http::http_route_builder::produces</qualifiedname>
+        <param>
+          <type>std::initializer_list&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+          <declname>media_types</declname>
+        </param>
+        <briefdescription>
+<para>声明路由可生成的媒体类型集合 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>media_types</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>媒体类型列表 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>自身引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="498" column="24"/>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad">http_route_builder</references>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe">produces</references>
+      </memberdef>
+      <member refid="group___h_t_t_p_1ga8ce0cf9fab48390d82851e3f4e08a18b" kind="function"><name>produces</name></member>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref> &amp;</type>
+        <definition>http_route_builder &amp; neforce::http::http_route_builder::consumes</definition>
+        <argsstring>(const string &amp;media_type)</argsstring>
+        <name>consumes</name>
+        <qualifiedname>neforce::http::http_route_builder::consumes</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>media_type</declname>
+        </param>
+        <briefdescription>
+<para>声明路由可接受的请求媒体类型 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>media_type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>媒体类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>自身引用</para>
+</simplesect>
+未声明时表示不限制，请求未携带 Content-Type 且无正文时视为通过。 匹配时支持精确类型、类型通配与完全通配形式，非法取值会被忽略。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="518" column="24"/>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e">consumes</references>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad">http_route_builder</references>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e">consumes</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1a7387be7353cb48319ba44a6fe2a34978">consumes</referencedby>
+        <referencedby refid="group___h_t_t_p_1ga9635a4af078859c247a015f36b194741" compoundref="http__router_8hpp" startline="786" endline="792">consumes</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1ac9fa4b0107512af72848950f9b952b3b">consumes</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1a7387be7353cb48319ba44a6fe2a34978" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref> &amp;</type>
+        <definition>http_route_builder &amp; neforce::http::http_route_builder::consumes</definition>
+        <argsstring>(const vector&lt; string &gt; &amp;media_types)</argsstring>
+        <name>consumes</name>
+        <qualifiedname>neforce::http::http_route_builder::consumes</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &amp;</type>
+          <declname>media_types</declname>
+        </param>
+        <briefdescription>
+<para>声明路由可接受的请求媒体类型集合 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>media_types</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>媒体类型列表 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>自身引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="525" column="24"/>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e">consumes</references>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad">http_route_builder</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1ac9fa4b0107512af72848950f9b952b3b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref> &amp;</type>
+        <definition>http_route_builder &amp; neforce::http::http_route_builder::consumes</definition>
+        <argsstring>(std::initializer_list&lt; string &gt; media_types)</argsstring>
+        <name>consumes</name>
+        <qualifiedname>neforce::http::http_route_builder::consumes</qualifiedname>
+        <param>
+          <type>std::initializer_list&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+          <declname>media_types</declname>
+        </param>
+        <briefdescription>
+<para>声明路由可接受的请求媒体类型集合 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>media_types</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>媒体类型列表 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>自身引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="532" column="24"/>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e">consumes</references>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad">http_route_builder</references>
+      </memberdef>
+      <member refid="group___h_t_t_p_1ga9635a4af078859c247a015f36b194741" kind="function"><name>consumes</name></member>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1aed26fc0946840e1ec3f446cec85420d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref> &amp;</type>
+        <definition>http_route_builder &amp; neforce::http::http_route_builder::priority</definition>
+        <argsstring>(int value)</argsstring>
+        <name>priority</name>
+        <qualifiedname>neforce::http::http_route_builder::priority</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>设置显式优先级 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>优先级，数值越大越优先 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>自身引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="549" column="24"/>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad">http_route_builder</references>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1aed26fc0946840e1ec3f446cec85420d5">priority</references>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1aed26fc0946840e1ec3f446cec85420d5">priority</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1a2a5c56f56d0f99498eaad10c576c8008" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_route_builder::valid</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>valid</name>
+        <qualifiedname>neforce::http::http_route_builder::valid</qualifiedname>
+        <briefdescription>
+<para>检查构建器是否仍持有待注册的路由 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>可提交返回true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="555" column="11"/>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1a2a5c56f56d0f99498eaad10c576c8008">valid</references>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1a2a5c56f56d0f99498eaad10c576c8008">valid</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1a258f7e0dc63f321d7625871bbd194703" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_route_builder::commit</definition>
+        <argsstring>()</argsstring>
+        <name>commit</name>
+        <qualifiedname>neforce::http::http_route_builder::commit</qualifiedname>
+        <briefdescription>
+<para>立即提交待注册的路由 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1exception" kindref="compound">exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>路由表分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="561" column="10"/>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1a258f7e0dc63f321d7625871bbd194703">commit</references>
+        <references refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad">http_route_builder</references>
+        <referencedby refid="classneforce_1_1http_1_1http__route__builder_1a258f7e0dc63f321d7625871bbd194703">commit</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1a377e93846706d557c0c4b0e63e456783" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_route_builder::http_route_builder</definition>
+        <argsstring>(http_router &amp;owner, string method, string path, http_router::http_handler_t handler)</argsstring>
+        <name>http_route_builder</name>
+        <qualifiedname>neforce::http::http_route_builder::http_route_builder</qualifiedname>
+        <param>
+          <type>http_router &amp;</type>
+          <declname>owner</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>method</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>path</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_router::http_handler_t</ref></type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="564" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1a2c281b42ae501a19a39902dfe8410664" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_route_builder::commit_if_pending</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>commit_if_pending</name>
+        <qualifiedname>neforce::http::http_route_builder::commit_if_pending</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="566" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__route__builder_1ad4fc48ba36a1f43ffcb3c4480b84822d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_route_builder::add_media_type</definition>
+        <argsstring>(vector&lt; string &gt; &amp;target, string media_type)</argsstring>
+        <name>add_media_type</name>
+        <qualifiedname>neforce::http::http_route_builder::add_media_type</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &amp;</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>media_type</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="567" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>链式路由构建器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><computeroutput><ref refid="classneforce_1_1http_1_1http__router" kindref="compound">http_router</ref></computeroutput> 与 <computeroutput><ref refid="classneforce_1_1http_1_1http__route__group" kindref="compound">http_route_group</ref></computeroutput> 的注册函数返回本对象， 用于在注册前链式声明 <computeroutput><ref refid="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe" kindref="member">produces</ref></computeroutput> / <computeroutput><ref refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e" kindref="member">consumes</ref></computeroutput> / <computeroutput><ref refid="classneforce_1_1http_1_1http__route__builder_1aed26fc0946840e1ec3f446cec85420d5" kindref="member">priority</ref></computeroutput>。</para>
+<para><programlisting><codeline><highlight class="normal">router.get(</highlight><highlight class="stringliteral">&quot;/report&quot;</highlight><highlight class="normal">,<sp/>handler)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.produces({</highlight><highlight class="stringliteral">&quot;application/json&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;text/plain&quot;</highlight><highlight class="normal">})</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.<ref refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e" kindref="member">consumes</ref>(</highlight><highlight class="stringliteral">&quot;application/json&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.<ref refid="classneforce_1_1http_1_1http__route__builder_1aed26fc0946840e1ec3f446cec85420d5" kindref="member">priority</ref>(10);</highlight></codeline>
+</programlisting></para>
+<para><simplesect kind="warning"><para>未提交的构建器不会参与匹配，请勿在开始处理请求后再持有构建器 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" line="443" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp" bodystart="443" bodyend="577"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1ad4fc48ba36a1f43ffcb3c4480b84822d" prot="private" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>add_media_type</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a258f7e0dc63f321d7625871bbd194703" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>commit</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a2c281b42ae501a19a39902dfe8410664" prot="private" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>commit_if_pending</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1aab4101ac1786da959d8b46e4db461c17" prot="private" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>committed_</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>consumes</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a7387be7353cb48319ba44a6fe2a34978" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>consumes</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1ac9fa4b0107512af72848950f9b952b3b" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>consumes</name></member>
+      <member refid="group___h_t_t_p_1ga9635a4af078859c247a015f36b194741" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>consumes</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a6dcc44784a9335f598031ffd45c1b294" prot="private" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>consumes_</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1aaef32cb52c35414b2bdd2df820eff3a9" prot="private" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>handler_</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>http_route_builder</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a46a681e1ee8aa80d1a363b3f60181a69" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>http_route_builder</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a38f1db7a2c8d017150945e55b19b047b" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>http_route_builder</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a377e93846706d557c0c4b0e63e456783" prot="private" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>http_route_builder</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a1b7578f5ca6e1a3999107e17f35ea44f" prot="private" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>method_</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a3a2c19cbbdb43ea9cbeb79ea95da9fae" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a1248da4bbfc044b479806a027093642e" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a7a3a6d704e0ded6b2000972d81c0ab49" prot="private" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>owner_</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a18d372d3584c52a6a953958cc1715ab9" prot="private" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>path_</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1aed26fc0946840e1ec3f446cec85420d5" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>priority</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a3e8a8f4c94ee89d733e77231f61187f2" prot="private" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>priority_</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>produces</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a02dc1c4fd25249b56803575b57384d99" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>produces</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1ae87ab4622f77ef9b05b32849d1f03e24" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>produces</name></member>
+      <member refid="group___h_t_t_p_1ga8ce0cf9fab48390d82851e3f4e08a18b" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>produces</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1ae821c28b45061b487e59e0506d5d13b6" prot="private" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>produces_</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a2a5c56f56d0f99498eaad10c576c8008" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>valid</name></member>
+      <member refid="classneforce_1_1http_1_1http__route__builder_1a73793ae241ff468b54f7695e49b55e7e" prot="public" virt="non-virtual"><scope>neforce::http::http_route_builder</scope><name>~http_route_builder</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

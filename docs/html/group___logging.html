@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 日志系统</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___logging.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___logging.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -102,6 +123,8 @@ $(function(){initNavTree('group___logging.html','',''); });
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">文件日志输出目标  <a href="classneforce_1_1file__sink.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Amdc" id="r_neforce_3A_3Amdc"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1mdc.html">neforce::mdc</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mapped Diagnostic Context，线程局部上下文  <a href="classneforce_1_1mdc.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asource_5Flocation_5Fstorage" id="r_neforce_3A_3Asource_5Flocation_5Fstorage"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1source__location__storage.html">neforce::source_location_storage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">日志事件源位置字符串的所有权存储  <a href="structneforce_1_1source__location__storage.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Alog_5Fevent" id="r_neforce_3A_3Alog_5Fevent"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1log__event.html">neforce::log_event</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">日志事件结构体  <a href="structneforce_1_1log__event.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Alog_5Fformatter" id="r_neforce_3A_3Alog_5Fformatter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1log__formatter.html">neforce::log_formatter</a></td></tr>
@@ -112,6 +135,8 @@ $(function(){initNavTree('group___logging.html','',''); });
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">控制台输出目标  <a href="classneforce_1_1console__sink.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Asyslog_5Fsink" id="r_neforce_3A_3Asyslog_5Fsink"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1syslog__sink.html">neforce::syslog_sink</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">系统日志输出目标  <a href="classneforce_1_1syslog__sink.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Alogger_5Fstatistics" id="r_neforce_3A_3Alogger_5Fstatistics"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1logger__statistics.html">neforce::logger_statistics</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">日志记录器运行统计  <a href="structneforce_1_1logger__statistics.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Alogger" id="r_neforce_3A_3Alogger"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1logger.html">neforce::logger</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">层级化日志记录器  <a href="classneforce_1_1logger.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Alogger_5Fregistry" id="r_neforce_3A_3Alogger_5Fregistry"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1logger__registry.html">neforce::logger_registry</a></td></tr>
@@ -119,7 +144,7 @@ $(function(){initNavTree('group___logging.html','',''); });
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 宏定义</h2></td></tr>
-<tr class="memitem:ga64fa989f20a658de5373cb3a1161ae86" id="r_ga64fa989f20a658de5373cb3a1161ae86"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga64fa989f20a658de5373cb3a1161ae86">NEFORCE_ACTIVE_LOG_LEVEL</a>&#160;&#160;&#160;NEFORCE_LOG_LEVEL_TRACE</td></tr>
+<tr class="memitem:ga64fa989f20a658de5373cb3a1161ae86" id="r_ga64fa989f20a658de5373cb3a1161ae86"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga64fa989f20a658de5373cb3a1161ae86">NEFORCE_ACTIVE_LOG_LEVEL</a></td></tr>
 <tr class="memdesc:ga64fa989f20a658de5373cb3a1161ae86"><td class="mdescLeft">&#160;</td><td class="mdescRight">编译期日志过滤阈值  <br /></td></tr>
 <tr class="memitem:ga4903ba74c9a8264d6a58f866f9af6505" id="r_ga4903ba74c9a8264d6a58f866f9af6505"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ga4903ba74c9a8264d6a58f866f9af6505">NEFORCE_GET_LOGGER</a>(name)</td></tr>
 <tr class="memdesc:ga4903ba74c9a8264d6a58f866f9af6505"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建或获取命名 Logger  <br /></td></tr>
@@ -130,14 +155,14 @@ $(function(){initNavTree('group___logging.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
 <tr class="memitem:ga557cc9a846608949719d490774ea6dac" id="r_ga557cc9a846608949719d490774ea6dac"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga557cc9a846608949719d490774ea6dac">neforce::log_level</a> : uint8_t { <br />
-&#160;&#160;<a class="el" href="#gga557cc9a846608949719d490774ea6daca2d3e4144aa384b18849ab9a8abad74d6">log_level::TRACE</a> = 0
-, <a class="el" href="#gga557cc9a846608949719d490774ea6dacadc30ec20708ef7b0f641ef78b7880a15">log_level::DEBUG</a> = 1
-, <a class="el" href="#gga557cc9a846608949719d490774ea6daca551b723eafd6a31d444fcb2f5920fbd3">log_level::INFO</a> = 2
-, <a class="el" href="#gga557cc9a846608949719d490774ea6daca32bd8a1db2275458673903bdb84cb277">log_level::WARN</a> = 3
+&#160;&#160;<a class="el" href="#gga557cc9a846608949719d490774ea6daca2d3e4144aa384b18849ab9a8abad74d6">log_level::TRACE</a>
+, <a class="el" href="#gga557cc9a846608949719d490774ea6dacadc30ec20708ef7b0f641ef78b7880a15">log_level::DEBUG</a>
+, <a class="el" href="#gga557cc9a846608949719d490774ea6daca551b723eafd6a31d444fcb2f5920fbd3">log_level::INFO</a>
+, <a class="el" href="#gga557cc9a846608949719d490774ea6daca32bd8a1db2275458673903bdb84cb277">log_level::WARN</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga557cc9a846608949719d490774ea6dacabb1ca97ec761fc37101737ba0aa2e7c5">log_level::ERROR</a> = 4
-, <a class="el" href="#gga557cc9a846608949719d490774ea6daca19da7170bea36556dde582519795f3fc">log_level::FATAL</a> = 5
-, <a class="el" href="#gga557cc9a846608949719d490774ea6daca88559a0cfd8250c9d65970cc145c92d4">log_level::OFF</a> = 6
+&#160;&#160;<a class="el" href="#gga557cc9a846608949719d490774ea6dacabb1ca97ec761fc37101737ba0aa2e7c5">log_level::ERROR</a>
+, <a class="el" href="#gga557cc9a846608949719d490774ea6daca19da7170bea36556dde582519795f3fc">log_level::FATAL</a>
+, <a class="el" href="#gga557cc9a846608949719d490774ea6daca88559a0cfd8250c9d65970cc145c92d4">log_level::OFF</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ga557cc9a846608949719d490774ea6dac"><td class="mdescLeft">&#160;</td><td class="mdescRight">日志级别枚举  <a href="#ga557cc9a846608949719d490774ea6dac">更多...</a><br /></td></tr>
@@ -146,29 +171,47 @@ $(function(){initNavTree('group___logging.html','',''); });
 , <a class="el" href="#gga74035bba10d32b5f917afed3aac51aaba6d09cc54ae10145444aa2f43fe46d9f2">overflow_policy::overrun_oldest</a>
  }</td></tr>
 <tr class="memdesc:ga74035bba10d32b5f917afed3aac51aab"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步队列溢出策略  <a href="#ga74035bba10d32b5f917afed3aac51aab">更多...</a><br /></td></tr>
+<tr class="memitem:gaa3ca4d0ed3cceac4749571e13edcd5d1" id="r_gaa3ca4d0ed3cceac4749571e13edcd5d1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gaa3ca4d0ed3cceac4749571e13edcd5d1">neforce::log_placeholder_kind</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="#ggaa3ca4d0ed3cceac4749571e13edcd5d1af0d674f1e0ed4292267f149c5983db02">log_placeholder_kind::literal</a>
+, <a class="el" href="#ggaa3ca4d0ed3cceac4749571e13edcd5d1a5c18ef72771564b7f43c497dc507aeab">log_placeholder_kind::context</a>
+, <a class="el" href="#ggaa3ca4d0ed3cceac4749571e13edcd5d1a07cc694b9b3fc636710fa08b6922c42b">log_placeholder_kind::time</a>
+, <a class="el" href="#ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d">log_placeholder_kind::level</a>
+, <br />
+&#160;&#160;<a class="el" href="#ggaa3ca4d0ed3cceac4749571e13edcd5d1a8c7dd922ad47494fc02c388e12c00eac">log_placeholder_kind::file</a>
+, <a class="el" href="#ggaa3ca4d0ed3cceac4749571e13edcd5d1a6a2a431fe8b621037ea949531c28551d">log_placeholder_kind::filepath</a>
+, <a class="el" href="#ggaa3ca4d0ed3cceac4749571e13edcd5d1a6438c669e0d0de98e6929c2cc0fac474">log_placeholder_kind::line</a>
+, <a class="el" href="#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">log_placeholder_kind::func</a>
+, <br />
+&#160;&#160;<a class="el" href="#ggaa3ca4d0ed3cceac4749571e13edcd5d1adc127f5d2483352fd20eaddb38feb6d2">log_placeholder_kind::thread</a>
+, <a class="el" href="#ggaa3ca4d0ed3cceac4749571e13edcd5d1ab068931cc450442b63f5b3d276ea4297">log_placeholder_kind::name</a>
+, <a class="el" href="#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">log_placeholder_kind::message</a>
+, <a class="el" href="#ggaa3ca4d0ed3cceac4749571e13edcd5d1aad921d60486366258809553a3db49a4a">log_placeholder_kind::unknown</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:gaa3ca4d0ed3cceac4749571e13edcd5d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">日志格式占位符类型  <a href="#gaa3ca4d0ed3cceac4749571e13edcd5d1">更多...</a><br /></td></tr>
 <tr class="memitem:gae1f9af284e3c8dd57f067be57ac0b421" id="r_gae1f9af284e3c8dd57f067be57ac0b421"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gae1f9af284e3c8dd57f067be57ac0b421">neforce::syslog_facility</a> : int { <br />
-&#160;&#160;<a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421ac3c25247e1f58da6ac26e5b5b869dad0">syslog_facility::LOG_AUTH</a> = 1 &lt;&lt; 3
-, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a467eba43a2c97950c5e001f37bb93b6c">syslog_facility::LOG_CRON</a> = 9 &lt;&lt; 3
-, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421adddfb02a9895273131d1c11a65bd87af">syslog_facility::LOG_DAEMON</a> = 3 &lt;&lt; 3
-, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a42f3669d41672b549ed5d14cb6c84950">syslog_facility::LOG_KERN</a> = 0 &lt;&lt; 3
+&#160;&#160;<a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421afa53b91ccc1b78668d5af58e1ed3a485">syslog_facility::auth</a>
+, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a9d3bb895f22bf0afa958d68c2a58ded7">syslog_facility::cron</a>
+, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a1f15fcf5421eecd6ca1b61337c319495">syslog_facility::daemon</a>
+, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a50484c19f1afdaf3841a0d821ed393d2">syslog_facility::kernel</a>
 , <br />
-&#160;&#160;<a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a41b5125d8b3fec34749034ccd2d4ee90">syslog_facility::LOG_LOCAL0</a> = 16 &lt;&lt; 3
-, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a3608d8201becc662e6f4595be5a356b6">syslog_facility::LOG_LOCAL1</a> = 17 &lt;&lt; 3
-, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a1805631215f33f33822540c0d69c20d0">syslog_facility::LOG_LOCAL2</a> = 18 &lt;&lt; 3
-, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421affe3767d931eb40746e269cf26e3f9a2">syslog_facility::LOG_LOCAL3</a> = 19 &lt;&lt; 3
+&#160;&#160;<a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a5383337459a9ea598578681bcb0480db">syslog_facility::local0</a>
+, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a0b38c3f207fab673809810d9e049414c">syslog_facility::local1</a>
+, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a35e9bee79b773c9023fe5f1df96624f0">syslog_facility::local2</a>
+, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421ae1bc28e8f1beac9d97588c9447c48353">syslog_facility::local3</a>
 , <br />
-&#160;&#160;<a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a128040d81ea265c3e817f995ebd02909">syslog_facility::LOG_LOCAL4</a> = 20 &lt;&lt; 3
-, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a2a2e6a7178198d71e1463d4f1ed8fd04">syslog_facility::LOG_LOCAL5</a> = 21 &lt;&lt; 3
-, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421ae6a3079952865c1f34e3ee684b01cbd4">syslog_facility::LOG_LOCAL6</a> = 22 &lt;&lt; 3
-, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a855809328e0cdc07b575ab3cb4b3023a">syslog_facility::LOG_LOCAL7</a> = 23 &lt;&lt; 3
+&#160;&#160;<a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a9bd88603540bcee76ec0374a17bd6730">syslog_facility::local4</a>
+, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a1274d108a43d042dccf76d44de99e186">syslog_facility::local5</a>
+, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a51ba87b7504c20a3ebbce00aacf4b5e1">syslog_facility::local6</a>
+, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a1830d14f102923840362ae13e7f7f937">syslog_facility::local7</a>
 , <br />
-&#160;&#160;<a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a99680fbee9fe8fc0c6e3d0f9ea0732b6">syslog_facility::LOG_LPR</a> = 6 &lt;&lt; 3
-, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a9e67adb26f136e1cad33efc7712891d6">syslog_facility::LOG_MAIL</a> = 2 &lt;&lt; 3
-, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421aefc0221ca8b580d93db90f2a850d0e07">syslog_facility::LOG_NEWS</a> = 7 &lt;&lt; 3
-, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a5c7bd379a25f9fb8591ce63a5be5ee8c">syslog_facility::LOG_SYSLOG</a> = 5 &lt;&lt; 3
+&#160;&#160;<a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a6db6c23450f8f6dafe05759f08aa6a98">syslog_facility::lpr</a>
+, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421ab83a886a5c437ccd9ac15473fd6f1788">syslog_facility::mail</a>
+, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a508c75c8507a2ae5223dfd2faeb98122">syslog_facility::news</a>
+, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a098181024c2e968b16b5cf85107c1b7e">syslog_facility::syslog</a>
 , <br />
-&#160;&#160;<a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a36489c5bd64137a0a97d8e0bbd19d351">syslog_facility::LOG_USER</a> = 1 &lt;&lt; 3
-, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a3f29e6ef6790b2e19a70a44e7afc1b64">syslog_facility::LOG_UUCP</a> = 8 &lt;&lt; 3
+&#160;&#160;<a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421aee11cbb19052e40b07aac0ca060c23ee">syslog_facility::user</a>
+, <a class="el" href="#ggae1f9af284e3c8dd57f067be57ac0b421a45b9cfabd8945aa221eb15c629bbf760">syslog_facility::uucp</a>
 <br />
  }</td></tr>
 <tr class="memdesc:gae1f9af284e3c8dd57f067be57ac0b421"><td class="mdescLeft">&#160;</td><td class="mdescRight">Syslog 设施类型  <a href="#gae1f9af284e3c8dd57f067be57ac0b421">更多...</a><br /></td></tr>
@@ -181,6 +224,9 @@ $(function(){initNavTree('group___logging.html','',''); });
 <tr class="memdesc:ga91c817601024d3b815eb4bc44e4c17c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认格式化函数  <br /></td></tr>
 <tr class="memitem:ga020ce808f46d11f7641aa01ff81e6c95" id="r_ga020ce808f46d11f7641aa01ff81e6c95"><td class="memItemLeft">const <a class="el" href="classneforce_1_1color.html">color</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ga020ce808f46d11f7641aa01ff81e6c95">neforce::level_color</a> (<a class="el" href="#ga557cc9a846608949719d490774ea6dac">log_level</a> level)</td></tr>
 <tr class="memdesc:ga020ce808f46d11f7641aa01ff81e6c95"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取日志级别对应的控制台颜色  <br /></td></tr>
+<tr class="memitem:ga4a1a2f4966dfb5127de96a1eea0fb126" id="r_ga4a1a2f4966dfb5127de96a1eea0fb126"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
+<tr class="memitem:ga4a1a2f4966dfb5127de96a1eea0fb126 template"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga4a1a2f4966dfb5127de96a1eea0fb126">neforce::log_format_args</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> fmt, Args... args)</td></tr>
+<tr class="memdesc:ga4a1a2f4966dfb5127de96a1eea0fb126"><td class="mdescLeft">&#160;</td><td class="mdescRight">日志格式化辅助函数  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
 根 Logger 日志宏</h2></td></tr>
@@ -295,7 +341,7 @@ $(function(){initNavTree('group___logging.html','',''); });
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define NEFORCE_ACTIVE_LOG_LEVEL&#160;&#160;&#160;NEFORCE_LOG_LEVEL_TRACE</td>
+          <td class="memname">#define NEFORCE_ACTIVE_LOG_LEVEL</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -321,8 +367,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">_NEFORCE logger_registry::instance().get_logger(name)</div>
-</div><!-- fragment -->
+
 <p>创建或获取命名 Logger </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -331,7 +376,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00788">788</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00921">921</a> 行定义.</p>
 
 </div>
 </div>
@@ -349,8 +394,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOG_BODY(_NEFORCE log_level::DEBUG, msg)</div>
-</div><!-- fragment -->
+
 <p>使用根 Logger 输出 DEBUG 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -359,7 +403,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00384">384</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00517">517</a> 行定义.</p>
 
 </div>
 </div>
@@ -381,12 +425,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                      \</div>
-<div class="line">    <span class="keyword">static</span> <span class="keywordtype">size_t</span> _c = 0;                                 \</div>
-<div class="line">    if (++_c % n == 1)                                    \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::DEBUG, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>频率控制 DEBUG 日志：每 n 次调用输出 1 次 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -396,7 +435,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00406">406</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00539">539</a> 行定义.</p>
 
 </div>
 </div>
@@ -418,12 +457,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                      \</div>
-<div class="line">    <span class="keyword">static</span> <span class="keywordtype">size_t</span> _c = 0;                                 \</div>
-<div class="line">    if (_c++ &lt; n)                                         \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::DEBUG, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>次数限制 DEBUG 日志：仅前 n 次调用输出 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -433,7 +467,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00417">417</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00550">550</a> 行定义.</p>
 
 </div>
 </div>
@@ -455,11 +489,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                      \</div>
-<div class="line">    if (cond)                                             \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::DEBUG, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>条件输出 DEBUG 日志：仅当 cond 为 true 时输出 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -469,7 +499,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00396">396</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00529">529</a> 行定义.</p>
 
 </div>
 </div>
@@ -487,8 +517,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOG_BODY(_NEFORCE log_level::ERROR, msg)</div>
-</div><!-- fragment -->
+
 <p>使用根 Logger 输出 ERROR 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -497,7 +526,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00543">543</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00676">676</a> 行定义.</p>
 
 </div>
 </div>
@@ -519,12 +548,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                      \</div>
-<div class="line">    <span class="keyword">static</span> <span class="keywordtype">size_t</span> _c = 0;                                 \</div>
-<div class="line">    if (++_c % n == 1)                                    \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::ERROR, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>频率控制 ERROR 日志：每 n 次调用输出 1 次 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -534,7 +558,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00565">565</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00698">698</a> 行定义.</p>
 
 </div>
 </div>
@@ -556,12 +580,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                      \</div>
-<div class="line">    <span class="keyword">static</span> <span class="keywordtype">size_t</span> _c = 0;                                 \</div>
-<div class="line">    if (_c++ &lt; n)                                         \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::ERROR, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>次数限制 ERROR 日志：仅前 n 次调用输出 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -571,7 +590,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00576">576</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00709">709</a> 行定义.</p>
 
 </div>
 </div>
@@ -593,11 +612,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                      \</div>
-<div class="line">    if (cond)                                             \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::ERROR, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>条件输出 ERROR 日志：仅当 cond 为 true 时输出 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -607,7 +622,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00555">555</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00688">688</a> 行定义.</p>
 
 </div>
 </div>
@@ -625,8 +640,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOG_BODY(_NEFORCE log_level::FATAL, msg)</div>
-</div><!-- fragment -->
+
 <p>使用根 Logger 输出 FATAL 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -635,7 +649,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00596">596</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00729">729</a> 行定义.</p>
 
 </div>
 </div>
@@ -657,12 +671,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                      \</div>
-<div class="line">    <span class="keyword">static</span> <span class="keywordtype">size_t</span> _c = 0;                                 \</div>
-<div class="line">    if (++_c % n == 1)                                    \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::FATAL, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>频率控制 FATAL 日志：每 n 次调用输出 1 次 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -672,7 +681,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00618">618</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00751">751</a> 行定义.</p>
 
 </div>
 </div>
@@ -694,12 +703,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                      \</div>
-<div class="line">    <span class="keyword">static</span> <span class="keywordtype">size_t</span> _c = 0;                                 \</div>
-<div class="line">    if (_c++ &lt; n)                                         \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::FATAL, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>次数限制 FATAL 日志：仅前 n 次调用输出 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -709,7 +713,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00629">629</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00762">762</a> 行定义.</p>
 
 </div>
 </div>
@@ -731,11 +735,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                      \</div>
-<div class="line">    if (cond)                                             \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::FATAL, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>条件输出 FATAL 日志：仅当 cond 为 true 时输出 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -745,7 +745,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00608">608</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00741">741</a> 行定义.</p>
 
 </div>
 </div>
@@ -763,8 +763,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOG_BODY(_NEFORCE log_level::INFO, msg)</div>
-</div><!-- fragment -->
+
 <p>使用根 Logger 输出 INFO 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -773,7 +772,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00437">437</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00570">570</a> 行定义.</p>
 
 </div>
 </div>
@@ -795,12 +794,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                     \</div>
-<div class="line">    <span class="keyword">static</span> <span class="keywordtype">size_t</span> _c = 0;                                \</div>
-<div class="line">    if (++_c % n == 1)                                   \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::INFO, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>频率控制 INFO 日志：每 n 次调用输出 1 次 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -810,7 +804,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00459">459</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00592">592</a> 行定义.</p>
 
 </div>
 </div>
@@ -832,12 +826,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                     \</div>
-<div class="line">    <span class="keyword">static</span> <span class="keywordtype">size_t</span> _c = 0;                                \</div>
-<div class="line">    if (_c++ &lt; n)                                        \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::INFO, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>次数限制 INFO 日志：仅前 n 次调用输出 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -847,7 +836,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00470">470</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00603">603</a> 行定义.</p>
 
 </div>
 </div>
@@ -869,11 +858,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                     \</div>
-<div class="line">    if (cond)                                            \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::INFO, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>条件输出 INFO 日志：仅当 cond 为 true 时输出 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -883,7 +868,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00449">449</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00582">582</a> 行定义.</p>
 
 </div>
 </div>
@@ -901,8 +886,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOG_BODY(_NEFORCE log_level::TRACE, msg)</div>
-</div><!-- fragment -->
+
 <p>使用根 Logger 输出 TRACE 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -911,7 +895,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00331">331</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00464">464</a> 行定义.</p>
 
 </div>
 </div>
@@ -933,12 +917,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                      \</div>
-<div class="line">    <span class="keyword">static</span> <span class="keywordtype">size_t</span> _c = 0;                                 \</div>
-<div class="line">    if (++_c % n == 1)                                    \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::TRACE, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>频率控制 TRACE 日志：每 n 次调用输出 1 次 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -948,7 +927,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00353">353</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00486">486</a> 行定义.</p>
 
 </div>
 </div>
@@ -970,12 +949,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                      \</div>
-<div class="line">    <span class="keyword">static</span> <span class="keywordtype">size_t</span> _c = 0;                                 \</div>
-<div class="line">    if (_c++ &lt; n)                                         \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::TRACE, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>次数限制 TRACE 日志：仅前 n 次调用输出 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -985,7 +959,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00364">364</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00497">497</a> 行定义.</p>
 
 </div>
 </div>
@@ -1007,11 +981,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                      \</div>
-<div class="line">    if (cond)                                             \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::TRACE, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>条件输出 TRACE 日志：仅当 cond 为 true 时输出 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1021,7 +991,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00343">343</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00476">476</a> 行定义.</p>
 
 </div>
 </div>
@@ -1039,8 +1009,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOG_BODY(_NEFORCE log_level::WARN, msg)</div>
-</div><!-- fragment -->
+
 <p>使用根 Logger 输出 WARN 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1049,7 +1018,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00490">490</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00623">623</a> 行定义.</p>
 
 </div>
 </div>
@@ -1071,12 +1040,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                     \</div>
-<div class="line">    <span class="keyword">static</span> <span class="keywordtype">size_t</span> _c = 0;                                \</div>
-<div class="line">    if (++_c % n == 1)                                   \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::WARN, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>频率控制 WARN 日志：每 n 次调用输出 1 次 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1086,7 +1050,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00512">512</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00645">645</a> 行定义.</p>
 
 </div>
 </div>
@@ -1108,12 +1072,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                     \</div>
-<div class="line">    <span class="keyword">static</span> <span class="keywordtype">size_t</span> _c = 0;                                \</div>
-<div class="line">    if (_c++ &lt; n)                                        \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::WARN, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>次数限制 WARN 日志：仅前 n 次调用输出 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1123,7 +1082,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00523">523</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00656">656</a> 行定义.</p>
 
 </div>
 </div>
@@ -1145,11 +1104,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> {                                                     \</div>
-<div class="line">    if ((cond))                                          \</div>
-<div class="line">        NEFORCE_LOG_BODY(_NEFORCE log_level::WARN, msg); \</div>
-<div class="line">} <span class="keywordflow">while</span> (<span class="keyword">false</span>)</div>
-</div><!-- fragment -->
+
 <p>条件输出 WARN 日志：仅当 cond 为 true 时输出 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1159,7 +1114,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00502">502</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00635">635</a> 行定义.</p>
 
 </div>
 </div>
@@ -1181,8 +1136,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGF_BODY(_NEFORCE log_level::DEBUG, msg, __VA_ARGS__)</div>
-</div><!-- fragment -->
+
 <p>使用根 Logger 输出格式化 DEBUG 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1192,7 +1146,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00390">390</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00523">523</a> 行定义.</p>
 
 </div>
 </div>
@@ -1214,8 +1168,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGF_BODY(_NEFORCE log_level::ERROR, msg, __VA_ARGS__)</div>
-</div><!-- fragment -->
+
 <p>使用根 Logger 输出格式化 ERROR 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1225,7 +1178,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00549">549</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00682">682</a> 行定义.</p>
 
 </div>
 </div>
@@ -1247,8 +1200,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGF_BODY(_NEFORCE log_level::FATAL, msg, __VA_ARGS__)</div>
-</div><!-- fragment -->
+
 <p>使用根 Logger 输出格式化 FATAL 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1258,7 +1210,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00602">602</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00735">735</a> 行定义.</p>
 
 </div>
 </div>
@@ -1280,8 +1232,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGF_BODY(_NEFORCE log_level::INFO, msg, __VA_ARGS__)</div>
-</div><!-- fragment -->
+
 <p>使用根 Logger 输出格式化 INFO 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1291,7 +1242,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00443">443</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00576">576</a> 行定义.</p>
 
 </div>
 </div>
@@ -1313,8 +1264,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGF_BODY(_NEFORCE log_level::TRACE, msg, __VA_ARGS__)</div>
-</div><!-- fragment -->
+
 <p>使用根 Logger 输出格式化 TRACE 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1324,7 +1274,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00337">337</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00470">470</a> 行定义.</p>
 
 </div>
 </div>
@@ -1346,8 +1296,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGF_BODY(_NEFORCE log_level::WARN, msg, __VA_ARGS__)</div>
-</div><!-- fragment -->
+
 <p>使用根 Logger 输出格式化 WARN 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1357,7 +1306,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00496">496</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00629">629</a> 行定义.</p>
 
 </div>
 </div>
@@ -1379,8 +1328,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGGER_LOG_BODY(_NEFORCE log_level::DEBUG, name, msg)</div>
-</div><!-- fragment -->
+
 <p>使用命名 Logger 输出 DEBUG 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1390,7 +1338,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00682">682</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00815">815</a> 行定义.</p>
 
 </div>
 </div>
@@ -1412,8 +1360,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGGER_LOG_BODY(_NEFORCE log_level::ERROR, name, msg)</div>
-</div><!-- fragment -->
+
 <p>使用命名 Logger 输出 ERROR 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1423,7 +1370,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00745">745</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00878">878</a> 行定义.</p>
 
 </div>
 </div>
@@ -1445,8 +1392,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGGER_LOG_BODY(_NEFORCE log_level::FATAL, name, msg)</div>
-</div><!-- fragment -->
+
 <p>使用命名 Logger 输出 FATAL 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1456,7 +1402,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00766">766</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00899">899</a> 行定义.</p>
 
 </div>
 </div>
@@ -1478,8 +1424,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGGER_LOG_BODY(_NEFORCE log_level::INFO, name, msg)</div>
-</div><!-- fragment -->
+
 <p>使用命名 Logger 输出 INFO 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1489,7 +1434,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00703">703</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00836">836</a> 行定义.</p>
 
 </div>
 </div>
@@ -1511,8 +1456,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGGER_LOG_BODY(_NEFORCE log_level::TRACE, name, msg)</div>
-</div><!-- fragment -->
+
 <p>使用命名 Logger 输出 TRACE 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1522,7 +1466,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00661">661</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00794">794</a> 行定义.</p>
 
 </div>
 </div>
@@ -1544,8 +1488,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGGER_LOG_BODY(_NEFORCE log_level::WARN, name, msg)</div>
-</div><!-- fragment -->
+
 <p>使用命名 Logger 输出 WARN 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1555,7 +1498,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00724">724</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00857">857</a> 行定义.</p>
 
 </div>
 </div>
@@ -1582,8 +1525,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGGER_LOGF_BODY(_NEFORCE log_level::DEBUG, name, msg, __VA_ARGS__)</div>
-</div><!-- fragment -->
+
 <p>使用命名 Logger 输出格式化 DEBUG 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1594,7 +1536,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00689">689</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00822">822</a> 行定义.</p>
 
 </div>
 </div>
@@ -1621,8 +1563,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGGER_LOGF_BODY(_NEFORCE log_level::ERROR, name, msg, __VA_ARGS__)</div>
-</div><!-- fragment -->
+
 <p>使用命名 Logger 输出格式化 ERROR 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1633,7 +1574,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00752">752</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00885">885</a> 行定义.</p>
 
 </div>
 </div>
@@ -1660,8 +1601,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGGER_LOGF_BODY(_NEFORCE log_level::FATAL, name, msg, __VA_ARGS__)</div>
-</div><!-- fragment -->
+
 <p>使用命名 Logger 输出格式化 FATAL 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1672,7 +1612,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00773">773</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00906">906</a> 行定义.</p>
 
 </div>
 </div>
@@ -1699,8 +1639,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGGER_LOGF_BODY(_NEFORCE log_level::INFO, name, msg, __VA_ARGS__)</div>
-</div><!-- fragment -->
+
 <p>使用命名 Logger 输出格式化 INFO 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1711,7 +1650,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00710">710</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00843">843</a> 行定义.</p>
 
 </div>
 </div>
@@ -1738,8 +1677,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGGER_LOGF_BODY(_NEFORCE log_level::TRACE, name, msg, __VA_ARGS__)</div>
-</div><!-- fragment -->
+
 <p>使用命名 Logger 输出格式化 TRACE 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1750,7 +1688,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00668">668</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00801">801</a> 行定义.</p>
 
 </div>
 </div>
@@ -1777,8 +1715,7 @@ $(function(){initNavTree('group___logging.html','',''); });
         </tr>
       </table>
 </div><div class="memdoc">
-<b>值:</b><div class="fragment"><div class="line">NEFORCE_LOGGER_LOGF_BODY(_NEFORCE log_level::WARN, name, msg, __VA_ARGS__)</div>
-</div><!-- fragment -->
+
 <p>使用命名 Logger 输出格式化 WARN 级别日志 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1789,7 +1726,7 @@ $(function(){initNavTree('group___logging.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00731">731</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00864">864</a> 行定义.</p>
 
 </div>
 </div>
@@ -1834,6 +1771,58 @@ $(function(){initNavTree('group___logging.html','',''); });
 </table>
 
 <p class="definition">在文件 <a class="el" href="log__event_8hpp_source.html">log_event.hpp</a> 第 <a class="el" href="log__event_8hpp_source.html#l00051">51</a> 行定义.</p>
+
+</div>
+</div>
+<a id="gaa3ca4d0ed3cceac4749571e13edcd5d1" name="gaa3ca4d0ed3cceac4749571e13edcd5d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa3ca4d0ed3cceac4749571e13edcd5d1">&#9670;&#160;</a></span>log_placeholder_kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gaa3ca4d0ed3cceac4749571e13edcd5d1">neforce::log_placeholder_kind</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>日志格式占位符类型 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggaa3ca4d0ed3cceac4749571e13edcd5d1af0d674f1e0ed4292267f149c5983db02" name="ggaa3ca4d0ed3cceac4749571e13edcd5d1af0d674f1e0ed4292267f149c5983db02"></a>literal&#160;</td><td class="fielddoc"><p>字面文本 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa3ca4d0ed3cceac4749571e13edcd5d1a5c18ef72771564b7f43c497dc507aeab" name="ggaa3ca4d0ed3cceac4749571e13edcd5d1a5c18ef72771564b7f43c497dc507aeab"></a>context&#160;</td><td class="fielddoc"><p>上下文字段 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa3ca4d0ed3cceac4749571e13edcd5d1a07cc694b9b3fc636710fa08b6922c42b" name="ggaa3ca4d0ed3cceac4749571e13edcd5d1a07cc694b9b3fc636710fa08b6922c42b"></a>time&#160;</td><td class="fielddoc"><p>时间 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d" name="ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d"></a>level&#160;</td><td class="fielddoc"><p>级别 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa3ca4d0ed3cceac4749571e13edcd5d1a8c7dd922ad47494fc02c388e12c00eac" name="ggaa3ca4d0ed3cceac4749571e13edcd5d1a8c7dd922ad47494fc02c388e12c00eac"></a>file&#160;</td><td class="fielddoc"><p>源文件名 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa3ca4d0ed3cceac4749571e13edcd5d1a6a2a431fe8b621037ea949531c28551d" name="ggaa3ca4d0ed3cceac4749571e13edcd5d1a6a2a431fe8b621037ea949531c28551d"></a>filepath&#160;</td><td class="fielddoc"><p>源文件路径 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa3ca4d0ed3cceac4749571e13edcd5d1a6438c669e0d0de98e6929c2cc0fac474" name="ggaa3ca4d0ed3cceac4749571e13edcd5d1a6438c669e0d0de98e6929c2cc0fac474"></a>line&#160;</td><td class="fielddoc"><p>行号 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" name="ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754"></a>func&#160;</td><td class="fielddoc"><p>函数名 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa3ca4d0ed3cceac4749571e13edcd5d1adc127f5d2483352fd20eaddb38feb6d2" name="ggaa3ca4d0ed3cceac4749571e13edcd5d1adc127f5d2483352fd20eaddb38feb6d2"></a>thread&#160;</td><td class="fielddoc"><p>线程 ID </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa3ca4d0ed3cceac4749571e13edcd5d1ab068931cc450442b63f5b3d276ea4297" name="ggaa3ca4d0ed3cceac4749571e13edcd5d1ab068931cc450442b63f5b3d276ea4297"></a>name&#160;</td><td class="fielddoc"><p>Logger 名称 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3" name="ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3"></a>message&#160;</td><td class="fielddoc"><p>日志消息 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa3ca4d0ed3cceac4749571e13edcd5d1aad921d60486366258809553a3db49a4a" name="ggaa3ca4d0ed3cceac4749571e13edcd5d1aad921d60486366258809553a3db49a4a"></a>unknown&#160;</td><td class="fielddoc"><p>未知占位符 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="log__formatter_8hpp_source.html">log_formatter.hpp</a> 第 <a class="el" href="log__formatter_8hpp_source.html#l00025">25</a> 行定义.</p>
 
 </div>
 </div>
@@ -1893,47 +1882,46 @@ $(function(){initNavTree('group___logging.html','',''); });
 </div><div class="memdoc">
 
 <p>Syslog 设施类型 </p>
-<p>对应 Linux syslog(3) 的 facility 参数，用于标识消息来源。 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421ac3c25247e1f58da6ac26e5b5b869dad0" name="ggae1f9af284e3c8dd57f067be57ac0b421ac3c25247e1f58da6ac26e5b5b869dad0"></a>LOG_AUTH&#160;</td><td class="fielddoc"><p>安全/授权消息 </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421afa53b91ccc1b78668d5af58e1ed3a485" name="ggae1f9af284e3c8dd57f067be57ac0b421afa53b91ccc1b78668d5af58e1ed3a485"></a>auth&#160;</td><td class="fielddoc"><p>安全/授权消息 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a467eba43a2c97950c5e001f37bb93b6c" name="ggae1f9af284e3c8dd57f067be57ac0b421a467eba43a2c97950c5e001f37bb93b6c"></a>LOG_CRON&#160;</td><td class="fielddoc"><p>定时任务守护进程 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a9d3bb895f22bf0afa958d68c2a58ded7" name="ggae1f9af284e3c8dd57f067be57ac0b421a9d3bb895f22bf0afa958d68c2a58ded7"></a>cron&#160;</td><td class="fielddoc"><p>定时任务守护进程 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421adddfb02a9895273131d1c11a65bd87af" name="ggae1f9af284e3c8dd57f067be57ac0b421adddfb02a9895273131d1c11a65bd87af"></a>LOG_DAEMON&#160;</td><td class="fielddoc"><p>系统守护进程 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a1f15fcf5421eecd6ca1b61337c319495" name="ggae1f9af284e3c8dd57f067be57ac0b421a1f15fcf5421eecd6ca1b61337c319495"></a>daemon&#160;</td><td class="fielddoc"><p>系统守护进程 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a42f3669d41672b549ed5d14cb6c84950" name="ggae1f9af284e3c8dd57f067be57ac0b421a42f3669d41672b549ed5d14cb6c84950"></a>LOG_KERN&#160;</td><td class="fielddoc"><p>内核消息 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a50484c19f1afdaf3841a0d821ed393d2" name="ggae1f9af284e3c8dd57f067be57ac0b421a50484c19f1afdaf3841a0d821ed393d2"></a>kernel&#160;</td><td class="fielddoc"><p>内核消息 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a41b5125d8b3fec34749034ccd2d4ee90" name="ggae1f9af284e3c8dd57f067be57ac0b421a41b5125d8b3fec34749034ccd2d4ee90"></a>LOG_LOCAL0&#160;</td><td class="fielddoc"><p>本地自定义设施 0 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a5383337459a9ea598578681bcb0480db" name="ggae1f9af284e3c8dd57f067be57ac0b421a5383337459a9ea598578681bcb0480db"></a>local0&#160;</td><td class="fielddoc"><p>本地自定义设施 0 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a3608d8201becc662e6f4595be5a356b6" name="ggae1f9af284e3c8dd57f067be57ac0b421a3608d8201becc662e6f4595be5a356b6"></a>LOG_LOCAL1&#160;</td><td class="fielddoc"><p>本地自定义设施 1 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a0b38c3f207fab673809810d9e049414c" name="ggae1f9af284e3c8dd57f067be57ac0b421a0b38c3f207fab673809810d9e049414c"></a>local1&#160;</td><td class="fielddoc"><p>本地自定义设施 1 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a1805631215f33f33822540c0d69c20d0" name="ggae1f9af284e3c8dd57f067be57ac0b421a1805631215f33f33822540c0d69c20d0"></a>LOG_LOCAL2&#160;</td><td class="fielddoc"><p>本地自定义设施 2 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a35e9bee79b773c9023fe5f1df96624f0" name="ggae1f9af284e3c8dd57f067be57ac0b421a35e9bee79b773c9023fe5f1df96624f0"></a>local2&#160;</td><td class="fielddoc"><p>本地自定义设施 2 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421affe3767d931eb40746e269cf26e3f9a2" name="ggae1f9af284e3c8dd57f067be57ac0b421affe3767d931eb40746e269cf26e3f9a2"></a>LOG_LOCAL3&#160;</td><td class="fielddoc"><p>本地自定义设施 3 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421ae1bc28e8f1beac9d97588c9447c48353" name="ggae1f9af284e3c8dd57f067be57ac0b421ae1bc28e8f1beac9d97588c9447c48353"></a>local3&#160;</td><td class="fielddoc"><p>本地自定义设施 3 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a128040d81ea265c3e817f995ebd02909" name="ggae1f9af284e3c8dd57f067be57ac0b421a128040d81ea265c3e817f995ebd02909"></a>LOG_LOCAL4&#160;</td><td class="fielddoc"><p>本地自定义设施 4 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a9bd88603540bcee76ec0374a17bd6730" name="ggae1f9af284e3c8dd57f067be57ac0b421a9bd88603540bcee76ec0374a17bd6730"></a>local4&#160;</td><td class="fielddoc"><p>本地自定义设施 4 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a2a2e6a7178198d71e1463d4f1ed8fd04" name="ggae1f9af284e3c8dd57f067be57ac0b421a2a2e6a7178198d71e1463d4f1ed8fd04"></a>LOG_LOCAL5&#160;</td><td class="fielddoc"><p>本地自定义设施 5 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a1274d108a43d042dccf76d44de99e186" name="ggae1f9af284e3c8dd57f067be57ac0b421a1274d108a43d042dccf76d44de99e186"></a>local5&#160;</td><td class="fielddoc"><p>本地自定义设施 5 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421ae6a3079952865c1f34e3ee684b01cbd4" name="ggae1f9af284e3c8dd57f067be57ac0b421ae6a3079952865c1f34e3ee684b01cbd4"></a>LOG_LOCAL6&#160;</td><td class="fielddoc"><p>本地自定义设施 6 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a51ba87b7504c20a3ebbce00aacf4b5e1" name="ggae1f9af284e3c8dd57f067be57ac0b421a51ba87b7504c20a3ebbce00aacf4b5e1"></a>local6&#160;</td><td class="fielddoc"><p>本地自定义设施 6 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a855809328e0cdc07b575ab3cb4b3023a" name="ggae1f9af284e3c8dd57f067be57ac0b421a855809328e0cdc07b575ab3cb4b3023a"></a>LOG_LOCAL7&#160;</td><td class="fielddoc"><p>本地自定义设施 7 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a1830d14f102923840362ae13e7f7f937" name="ggae1f9af284e3c8dd57f067be57ac0b421a1830d14f102923840362ae13e7f7f937"></a>local7&#160;</td><td class="fielddoc"><p>本地自定义设施 7 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a99680fbee9fe8fc0c6e3d0f9ea0732b6" name="ggae1f9af284e3c8dd57f067be57ac0b421a99680fbee9fe8fc0c6e3d0f9ea0732b6"></a>LOG_LPR&#160;</td><td class="fielddoc"><p>行式打印机子系统 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a6db6c23450f8f6dafe05759f08aa6a98" name="ggae1f9af284e3c8dd57f067be57ac0b421a6db6c23450f8f6dafe05759f08aa6a98"></a>lpr&#160;</td><td class="fielddoc"><p>行式打印机子系统 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a9e67adb26f136e1cad33efc7712891d6" name="ggae1f9af284e3c8dd57f067be57ac0b421a9e67adb26f136e1cad33efc7712891d6"></a>LOG_MAIL&#160;</td><td class="fielddoc"><p>邮件系统 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421ab83a886a5c437ccd9ac15473fd6f1788" name="ggae1f9af284e3c8dd57f067be57ac0b421ab83a886a5c437ccd9ac15473fd6f1788"></a>mail&#160;</td><td class="fielddoc"><p>邮件系统 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421aefc0221ca8b580d93db90f2a850d0e07" name="ggae1f9af284e3c8dd57f067be57ac0b421aefc0221ca8b580d93db90f2a850d0e07"></a>LOG_NEWS&#160;</td><td class="fielddoc"><p>USENET 新闻 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a508c75c8507a2ae5223dfd2faeb98122" name="ggae1f9af284e3c8dd57f067be57ac0b421a508c75c8507a2ae5223dfd2faeb98122"></a>news&#160;</td><td class="fielddoc"><p>USENET 新闻 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a5c7bd379a25f9fb8591ce63a5be5ee8c" name="ggae1f9af284e3c8dd57f067be57ac0b421a5c7bd379a25f9fb8591ce63a5be5ee8c"></a>LOG_SYSLOG&#160;</td><td class="fielddoc"><p>syslogd 内部消息 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a098181024c2e968b16b5cf85107c1b7e" name="ggae1f9af284e3c8dd57f067be57ac0b421a098181024c2e968b16b5cf85107c1b7e"></a>syslog&#160;</td><td class="fielddoc"><p>syslogd 内部消息 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a36489c5bd64137a0a97d8e0bbd19d351" name="ggae1f9af284e3c8dd57f067be57ac0b421a36489c5bd64137a0a97d8e0bbd19d351"></a>LOG_USER&#160;</td><td class="fielddoc"><p>通用用户级消息（默认） </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421aee11cbb19052e40b07aac0ca060c23ee" name="ggae1f9af284e3c8dd57f067be57ac0b421aee11cbb19052e40b07aac0ca060c23ee"></a>user&#160;</td><td class="fielddoc"><p>通用用户级消息（默认） </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a3f29e6ef6790b2e19a70a44e7afc1b64" name="ggae1f9af284e3c8dd57f067be57ac0b421a3f29e6ef6790b2e19a70a44e7afc1b64"></a>LOG_UUCP&#160;</td><td class="fielddoc"><p>UUCP 子系统 </p>
+<tr><td class="fieldname"><a id="ggae1f9af284e3c8dd57f067be57ac0b421a45b9cfabd8945aa221eb15c629bbf760" name="ggae1f9af284e3c8dd57f067be57ac0b421a45b9cfabd8945aa221eb15c629bbf760"></a>uucp&#160;</td><td class="fielddoc"><p>UUCP 子系统 </p>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="log__sink_8hpp_source.html">log_sink.hpp</a> 第 <a class="el" href="log__sink_8hpp_source.html#l00114">114</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="log__sink_8hpp_source.html">log_sink.hpp</a> 第 <a class="el" href="log__sink_8hpp_source.html#l00156">156</a> 行定义.</p>
 
 </div>
 </div>
@@ -1970,11 +1958,11 @@ $(function(){initNavTree('group___logging.html','',''); });
 </dl>
 <dl class="section return"><dt>返回</dt><dd>格式为 "[LEVEL] message" 的字符串 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="log__sink_8hpp_source.html">log_sink.hpp</a> 第 <a class="el" href="log__sink_8hpp_source.html#l00030">30</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="log__sink_8hpp_source.html">log_sink.hpp</a> 第 <a class="el" href="log__sink_8hpp_source.html#l00035">35</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="log__sink_8hpp_source.html#l00030">default_sink_format()</a>, <a class="el" href="log__event_8hpp_source.html#l00180">neforce::log_event::level</a>, <a class="el" href="log__event_8hpp_source.html#l00175">neforce::log_event::message</a> , 以及 <a class="el" href="icharacter_8hpp_source.html#l00115">to_string()</a>.</p>
+<p class="reference">引用了 <a class="el" href="log__sink_8hpp_source.html#l00035">default_sink_format()</a>, <a class="el" href="log__event_8hpp_source.html#l00190">neforce::log_event::level</a>, <a class="el" href="log__event_8hpp_source.html#l00185">neforce::log_event::message</a> , 以及 <a class="el" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">to_string()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="log__sink_8hpp_source.html#l00030">default_sink_format()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="log__sink_8hpp_source.html#l00035">default_sink_format()</a>.</p>
 
 </div>
 </div>
@@ -2005,6 +1993,53 @@ $(function(){initNavTree('group___logging.html','',''); });
 <p class="reference">引用了 <a class="el" href="#ga020ce808f46d11f7641aa01ff81e6c95">level_color()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="#ga020ce808f46d11f7641aa01ff81e6c95">level_color()</a>.</p>
+
+</div>
+</div>
+<a id="ga4a1a2f4966dfb5127de96a1eea0fb126" name="ga4a1a2f4966dfb5127de96a1eea0fb126"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4a1a2f4966dfb5127de96a1eea0fb126">&#9670;&#160;</a></span>log_format_args()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::log_format_args </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>fmt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>日志格式化辅助函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fmt</td><td>格式字符串 </td></tr>
+    <tr><td class="paramname">args</td><td>格式化参数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>格式化后的字符串 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="logger_8hpp_source.html">logger.hpp</a> 第 <a class="el" href="logger_8hpp_source.html#l00401">401</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="format_8hpp_source.html#l01256">format()</a>, <a class="el" href="logger_8hpp_source.html#l00401">log_format_args()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">move()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="logger_8hpp_source.html#l00401">log_format_args()</a>.</p>
 
 </div>
 </div>
@@ -2042,7 +2077,7 @@ $(function(){initNavTree('group___logging.html','',''); });
 
 <p class="definition">在文件 <a class="el" href="log__event_8hpp_source.html">log_event.hpp</a> 第 <a class="el" href="log__event_8hpp_source.html#l00082">82</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="log__event_8hpp_source.html#l00053">DEBUG</a>, <a class="el" href="log__event_8hpp_source.html#l00056">ERROR</a>, <a class="el" href="log__event_8hpp_source.html#l00057">FATAL</a>, <a class="el" href="log__event_8hpp_source.html#l00054">INFO</a>, <a class="el" href="log__event_8hpp_source.html#l00058">OFF</a>, <a class="el" href="icharacter_8hpp_source.html#l00115">to_string()</a>, <a class="el" href="log__event_8hpp_source.html#l00052">TRACE</a>, <a class="el" href="debug_8hpp_source.html#l00068">unreachable()</a> , 以及 <a class="el" href="log__event_8hpp_source.html#l00055">WARN</a>.</p>
+<p class="reference">引用了 <a class="el" href="log__event_8hpp_source.html#l00053">DEBUG</a>, <a class="el" href="log__event_8hpp_source.html#l00056">ERROR</a>, <a class="el" href="log__event_8hpp_source.html#l00057">FATAL</a>, <a class="el" href="log__event_8hpp_source.html#l00054">INFO</a>, <a class="el" href="log__formatter_8hpp_source.html#l00029">level</a>, <a class="el" href="log__event_8hpp_source.html#l00058">OFF</a>, <a class="el" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">to_string()</a>, <a class="el" href="log__event_8hpp_source.html#l00052">TRACE</a>, <a class="el" href="debug_8hpp_source.html#l00070">unreachable()</a> , 以及 <a class="el" href="log__event_8hpp_source.html#l00055">WARN</a>.</p>
 
 </div>
 </div>
@@ -2059,7 +2094,7 @@ $(function(){initNavTree('group___logging.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['构造标签_0',['构造标签',['../group___construction_tags.html',1,'']]]
+  ['更新日志_0',['📝 更新日志',['../index.html#autotoc_md49',1,'']]]
 ];

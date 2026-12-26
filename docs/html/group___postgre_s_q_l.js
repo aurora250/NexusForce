@@ -15,7 +15,7 @@ var group___postgre_s_q_l =
       [ "reconnect", "classneforce_1_1pgsql__connect.html#a985193c87ac0e031e6be45c54ab00feb", null ],
       [ "set_character_set", "classneforce_1_1pgsql__connect.html#acc283331857d1db16b66d21b3249f144", null ],
       [ "update", "classneforce_1_1pgsql__connect.html#aa04e24e32f9f230eea7b3507bada286d", null ],
-      [ "link_", "classneforce_1_1pgsql__connect.html#a636f497281eb901d32c4bb8ccb9b297e", null ]
+      [ "link_", "classneforce_1_1pgsql__connect.html#af5b6ef27fb61a7b3cc5cfc1a3483adf6", null ]
     ] ],
     [ "neforce::pgsql_factory", "classneforce_1_1pgsql__factory.html", [
       [ "pgsql_factory", "classneforce_1_1pgsql__factory.html#abdfc24cc43f6f88ad8d129f86f5d2ba2", null ],
@@ -24,11 +24,11 @@ var group___postgre_s_q_l =
       [ "create_result", "classneforce_1_1pgsql__factory.html#a3918ccf74395e7922f3cf2ac526e6df8", null ]
     ] ],
     [ "neforce::pgsql_prepared_statement", "classneforce_1_1pgsql__prepared__statement.html", [
-      [ "pgsql_prepared_statement", "classneforce_1_1pgsql__prepared__statement.html#a21d2e9e20054a2ce51c83a15ee69b397", null ],
+      [ "pgsql_prepared_statement", "classneforce_1_1pgsql__prepared__statement.html#a1d5d70ca74f6627a192ac2dda085eb90", null ],
       [ "~pgsql_prepared_statement", "classneforce_1_1pgsql__prepared__statement.html#a3f2a0d1e5d5e9d52eaea5289e74b7495", null ],
-      [ "bind_param", "classneforce_1_1pgsql__prepared__statement.html#a03f70542f44dce8f1eb81dc934cb7ee4", null ],
       [ "bind_param", "classneforce_1_1pgsql__prepared__statement.html#ad4b8c928f1b78d8aca06fde4c70dd6d8", null ],
       [ "bind_param", "classneforce_1_1pgsql__prepared__statement.html#a612e480cd6afc4f02f86bb93df08c91d", null ],
+      [ "bind_param", "classneforce_1_1pgsql__prepared__statement.html#ab98031723038b4a4df194b448dcae37b", null ],
       [ "bind_param", "classneforce_1_1pgsql__prepared__statement.html#af332a948784078f1662444b1636fbeeb", null ],
       [ "bind_param", "classneforce_1_1pgsql__prepared__statement.html#aa73bb8d9f3fb70bfe4764363fa86c5dc", null ],
       [ "bind_param", "classneforce_1_1pgsql__prepared__statement.html#a700bc652a781a6334674609e85842a2b", null ],
@@ -40,7 +40,7 @@ var group___postgre_s_q_l =
       [ "param_count", "classneforce_1_1pgsql__prepared__statement.html#a0d0c8ba19bd6e4446063752fd82b043b", null ]
     ] ],
     [ "neforce::pgsql_tb_result", "classneforce_1_1pgsql__tb__result.html", [
-      [ "pgsql_tb_result", "classneforce_1_1pgsql__tb__result.html#afd282600f3970be47eb82d39ea3c4fc1", null ],
+      [ "pgsql_tb_result", "classneforce_1_1pgsql__tb__result.html#a247cd54f96ca77c96dc936f5e4688e09", null ],
       [ "~pgsql_tb_result", "classneforce_1_1pgsql__tb__result.html#a88ed88d12da08c50838c1bc3eda10cf9", null ],
       [ "column_count", "classneforce_1_1pgsql__tb__result.html#aba122616e9f12a7f030d8e59826d2d0a", null ],
       [ "column_metadata", "classneforce_1_1pgsql__tb__result.html#a2d3a04c6bbf8ca76ecac39aecb2cb6c6", null ],

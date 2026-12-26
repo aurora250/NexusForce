@@ -1,0 +1,280 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: virtual_list.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('virtual__list_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">virtual_list.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="virtual__list_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_TUI_COMPONENT_VIRTUAL_LIST_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_TUI_COMPONENT_VIRTUAL_LIST_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="component_8hpp.html">NeForce/tui/component/component.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="element_8hpp.html">NeForce/tui/dom/element.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="layout__types_8hpp.html">NeForce/tui/dom/layout_types.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>NEFORCE_BEGIN_TUI__</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>NEFORCE_BEGIN_COMPONENTS__</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="};">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html">   32</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html">virtual_list_option</a> {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#abd198984d3660a5dbda9b9abcfa38f5b">   33</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#abd198984d3660a5dbda9b9abcfa38f5b">item_count</a> = 0;                 </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#a09a2e5a54db9f42260def648dd6409bc">   34</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#a09a2e5a54db9f42260def648dd6409bc">item_height</a> = 1;                   </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#a56713df213e26e558ab441f6710d456a">   35</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#a56713df213e26e558ab441f6710d456a">variable_height</a> = <span class="keyword">false</span>;          </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#a593dc4a8162c36cd49f110a051ac6855">   36</a></span>    function&lt;<a class="code hl_class" href="classneforce_1_1tui_1_1element.html">element</a>(<span class="keywordtype">size_t</span>)&gt; <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#a593dc4a8162c36cd49f110a051ac6855">render_item</a>; </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#ad8c74f2ed14a7e08ce18ef0906c8009a">   37</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#ad8c74f2ed14a7e08ce18ef0906c8009a">auto_follow</a> = <span class="keyword">true</span>;               </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#ac0cbe8cfe6e8acff394b6e6cc15bd4de">   38</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#ac0cbe8cfe6e8acff394b6e6cc15bd4de">style</a>;                      </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>};</div>
+</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="};">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html">   52</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ae81634384a3e28442a15e0f82c7b4d65">virtual_list_view</a> final : <span class="keyword">public</span> <a class="code hl_function" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ae81634384a3e28442a15e0f82c7b4d65">   58</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ae81634384a3e28442a15e0f82c7b4d65">virtual_list_view</a>(<a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html">virtual_list_option</a> opt);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a783ee2c427622eca5916f96c0d119767">   66</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a783ee2c427622eca5916f96c0d119767">set_item_count</a>(<span class="keywordtype">size_t</span> <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a2b34ec4af983e66c92c8d0fa82e24c8e">   72</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a2b34ec4af983e66c92c8d0fa82e24c8e">set_item_renderer</a>(function&lt;<a class="code hl_class" href="classneforce_1_1tui_1_1element.html">element</a>(<span class="keywordtype">size_t</span>)&gt; render_item);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#afed0ac373bc2614805f316a8d896e718">   78</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#afed0ac373bc2614805f316a8d896e718">set_item_height</a>(<span class="keywordtype">int</span> height);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#af49c8efd82c057a13391b5bdf03216d4">   84</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#af49c8efd82c057a13391b5bdf03216d4">variable_height</a>() const noexcept { <span class="keywordflow">return</span> opt_.variable_height; }</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a68445bcaebf3e9d538bdafdd2dd613fd">   90</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a68445bcaebf3e9d538bdafdd2dd613fd">set_variable_height</a>(<span class="keywordtype">bool</span> enable);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a744cdb5dd61f76f28ec116fb072d8482">   97</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a744cdb5dd61f76f28ec116fb072d8482">invalidate_heights</a>();</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#afe80988283e553367ec53a32a67bff05">  104</a></span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#afe80988283e553367ec53a32a67bff05">measured_height</a>(<span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1tui_1_1component__base.html#a5342dbc7ef88ce2d6de50086b0e5db6f">index</a>) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a2738a17deebcf21ebcae43b5c9c68839">  110</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a2738a17deebcf21ebcae43b5c9c68839">measured_count</a>() const noexcept;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#aa6ff963d7a5dfc077ea17a4627eb603c">  116</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#aa6ff963d7a5dfc077ea17a4627eb603c">item_count</a>() const noexcept { <span class="keywordflow">return</span> opt_.item_count; }</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a2641b51004d90d446402daacd87e29b8">  122</a></span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a2641b51004d90d446402daacd87e29b8">item_height</a>() const noexcept { <span class="keywordflow">return</span> <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>(1, opt_.item_height); }</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a08f9993d25700d34d86f6cf597dd058b">  128</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a08f9993d25700d34d86f6cf597dd058b">set_auto_follow</a>(<span class="keywordtype">bool</span> enable);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#abc9c4571c34f3040dd657e18690fbf51">  134</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#abc9c4571c34f3040dd657e18690fbf51">auto_follow</a>() const noexcept { <span class="keywordflow">return</span> follow_; }</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a5c957876748f1454b0a9d68acca4aebe">  140</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1tui_1_1layout__rect.html">layout_rect</a> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a5c957876748f1454b0a9d68acca4aebe">viewport_rect</a>() const noexcept;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> viewport_rows() const noexcept;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a8c88a437b5fcb295465c9732a44656e1">  148</a></span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a8c88a437b5fcb295465c9732a44656e1">content_rows</a>() const noexcept;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#aee36311c2360463c65ae6b3ba7d23cea">  154</a></span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#aee36311c2360463c65ae6b3ba7d23cea">scroll_offset</a>() const noexcept;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ab520cb5cf230562f0480c957477e352f">  160</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ab520cb5cf230562f0480c957477e352f">at_bottom</a>() const noexcept;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a5437582bf66aa9ca8a065729789fe6c3">  166</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a5437582bf66aa9ca8a065729789fe6c3">scroll_to</a>(<span class="keywordtype">int</span> offset);</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ab3fa658aee59fea50b1958656b8f6df6">  172</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ab3fa658aee59fea50b1958656b8f6df6">scroll_by</a>(<span class="keywordtype">int</span> delta);</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a5c5d663bdb5c322884813bd3e8d32c71">  178</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a5c5d663bdb5c322884813bd3e8d32c71">scroll_to_item</a>(<span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1tui_1_1component__base.html#a5342dbc7ef88ce2d6de50086b0e5db6f">index</a>);</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a3363ff11e0ee9a28ca965d098bc38e42">  183</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a3363ff11e0ee9a28ca965d098bc38e42">scroll_to_bottom</a>();</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a85a7af0849d35f65cd194a812b06b067">  189</a></span>    <a class="code hl_class" href="classneforce_1_1tui_1_1state.html">state</a>&lt;<span class="keywordtype">int</span>&gt;&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a85a7af0849d35f65cd194a812b06b067">scroll_state</a>() noexcept { <span class="keywordflow">return</span> *scroll_; }</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span> </div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ade1b68fffb8cb7cdebc02fd94179cdde">  191</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ade1b68fffb8cb7cdebc02fd94179cdde">setup</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span> </div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a1903a5eb5b59268cbaebbbb3b4d9dba7">  193</a></span>    <a class="code hl_class" href="classneforce_1_1tui_1_1element.html">element</a> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a1903a5eb5b59268cbaebbbb3b4d9dba7">render</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span> </div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a4758bab072247560318e07248625e1f7">  195</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a4758bab072247560318e07248625e1f7">on_key</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1key__event.html">key_event</a>&amp; e) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span> </div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#aab7ea806ca7058ac42c0cd8d7063673f">  197</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#aab7ea806ca7058ac42c0cd8d7063673f">focusable</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <span class="keyword">true</span>; }</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span> </div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html">virtual_list_option</a> opt_;</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <a class="code hl_class" href="classneforce_1_1tui_1_1state.html">state&lt;int&gt;</a>* scroll_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    <a class="code hl_class" href="classneforce_1_1tui_1_1state.html">state&lt;int&gt;</a>* viewport_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <a class="code hl_class" href="classneforce_1_1tui_1_1state.html">state&lt;layout_rect&gt;</a>* rect_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;int&gt;</a> heights_;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;int&gt;</a> heights_snapshot_;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="keywordtype">int</span> layout_width_ = 0;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    <span class="keywordtype">bool</span> follow_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    <span class="keywordtype">bool</span> follow_pending_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span> </div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keywordtype">void</span> clamp_scroll();</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> rows_of(<span class="keywordtype">size_t</span> index) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>};</div>
+</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno"><a class="line" href="group___components.html#ga88ab3b0efce65eecf01131ccd246240d">  219</a></span><a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;component_base&gt;</a> NEFORCE_API <a class="code hl_function" href="group___components.html#ga88ab3b0efce65eecf01131ccd246240d">virtual_list</a>(<a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html">virtual_list_option</a> opt);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span> <span class="comment">// Components</span></div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span> <span class="comment">// TUI</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>NEFORCE_END_COMPONENTS__</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_COMPONENT_VIRTUAL_LIST_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1component__base_html_a5342dbc7ef88ce2d6de50086b0e5db6f"><div class="ttname"><a href="classneforce_1_1tui_1_1component__base.html#a5342dbc7ef88ce2d6de50086b0e5db6f">neforce::tui::component_base::index</a></div><div class="ttdeci">int index() const noexcept</div><div class="ttdoc">获取自身在父组件中的索引</div><div class="ttdef"><b>定义</b> <a href="component_8hpp_source.html#l00205">component.hpp:205</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1component__base_html_a9e470e8dfb4b42d81d6d6b33d4535c63"><div class="ttname"><a href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">neforce::tui::component_base::component_base</a></div><div class="ttdeci">component_base()</div><div class="ttdoc">构造组件基类</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a08f9993d25700d34d86f6cf597dd058b"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a08f9993d25700d34d86f6cf597dd058b">neforce::tui::components::virtual_list_view::set_auto_follow</a></div><div class="ttdeci">void set_auto_follow(bool enable)</div><div class="ttdoc">开关自动跟随</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a1903a5eb5b59268cbaebbbb3b4d9dba7"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a1903a5eb5b59268cbaebbbb3b4d9dba7">neforce::tui::components::virtual_list_view::render</a></div><div class="ttdeci">element render() override</div><div class="ttdoc">声明式渲染</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a2641b51004d90d446402daacd87e29b8"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a2641b51004d90d446402daacd87e29b8">neforce::tui::components::virtual_list_view::item_height</a></div><div class="ttdeci">int item_height() const noexcept</div><div class="ttdoc">获取固定项高度</div><div class="ttdef"><b>定义</b> <a href="#l00122">virtual_list.hpp:122</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a2738a17deebcf21ebcae43b5c9c68839"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a2738a17deebcf21ebcae43b5c9c68839">neforce::tui::components::virtual_list_view::measured_count</a></div><div class="ttdeci">size_t measured_count() const noexcept</div><div class="ttdoc">已测量项的数量</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a2b34ec4af983e66c92c8d0fa82e24c8e"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a2b34ec4af983e66c92c8d0fa82e24c8e">neforce::tui::components::virtual_list_view::set_item_renderer</a></div><div class="ttdeci">void set_item_renderer(function&lt; element(size_t)&gt; render_item)</div><div class="ttdoc">替换项构建回调</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a3363ff11e0ee9a28ca965d098bc38e42"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a3363ff11e0ee9a28ca965d098bc38e42">neforce::tui::components::virtual_list_view::scroll_to_bottom</a></div><div class="ttdeci">void scroll_to_bottom()</div><div class="ttdoc">滚动到底部</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a4758bab072247560318e07248625e1f7"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a4758bab072247560318e07248625e1f7">neforce::tui::components::virtual_list_view::on_key</a></div><div class="ttdeci">bool on_key(const key_event &amp;e) override</div><div class="ttdoc">键盘事件处理</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a5437582bf66aa9ca8a065729789fe6c3"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a5437582bf66aa9ca8a065729789fe6c3">neforce::tui::components::virtual_list_view::scroll_to</a></div><div class="ttdeci">void scroll_to(int offset)</div><div class="ttdoc">滚动到指定偏移</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a5c5d663bdb5c322884813bd3e8d32c71"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a5c5d663bdb5c322884813bd3e8d32c71">neforce::tui::components::virtual_list_view::scroll_to_item</a></div><div class="ttdeci">void scroll_to_item(size_t index)</div><div class="ttdoc">把指定项滚动到可视区顶部</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a5c957876748f1454b0a9d68acca4aebe"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a5c957876748f1454b0a9d68acca4aebe">neforce::tui::components::virtual_list_view::viewport_rect</a></div><div class="ttdeci">layout_rect viewport_rect() const noexcept</div><div class="ttdoc">获取可视行数</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a68445bcaebf3e9d538bdafdd2dd613fd"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a68445bcaebf3e9d538bdafdd2dd613fd">neforce::tui::components::virtual_list_view::set_variable_height</a></div><div class="ttdeci">void set_variable_height(bool enable)</div><div class="ttdoc">启用或关闭变高模式</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a744cdb5dd61f76f28ec116fb072d8482"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a744cdb5dd61f76f28ec116fb072d8482">neforce::tui::components::virtual_list_view::invalidate_heights</a></div><div class="ttdeci">void invalidate_heights()</div><div class="ttdoc">丢弃已测量的项高度</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a783ee2c427622eca5916f96c0d119767"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a783ee2c427622eca5916f96c0d119767">neforce::tui::components::virtual_list_view::set_item_count</a></div><div class="ttdeci">void set_item_count(size_t count)</div><div class="ttdoc">设置项总数</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a85a7af0849d35f65cd194a812b06b067"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a85a7af0849d35f65cd194a812b06b067">neforce::tui::components::virtual_list_view::scroll_state</a></div><div class="ttdeci">state&lt; int &gt; &amp; scroll_state() noexcept</div><div class="ttdoc">获取滚动状态</div><div class="ttdef"><b>定义</b> <a href="#l00189">virtual_list.hpp:189</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_a8c88a437b5fcb295465c9732a44656e1"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a8c88a437b5fcb295465c9732a44656e1">neforce::tui::components::virtual_list_view::content_rows</a></div><div class="ttdeci">int content_rows() const noexcept</div><div class="ttdoc">获取内容总行数</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_aa6ff963d7a5dfc077ea17a4627eb603c"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#aa6ff963d7a5dfc077ea17a4627eb603c">neforce::tui::components::virtual_list_view::item_count</a></div><div class="ttdeci">size_t item_count() const noexcept</div><div class="ttdoc">获取项总数</div><div class="ttdef"><b>定义</b> <a href="#l00116">virtual_list.hpp:116</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_aab7ea806ca7058ac42c0cd8d7063673f"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#aab7ea806ca7058ac42c0cd8d7063673f">neforce::tui::components::virtual_list_view::focusable</a></div><div class="ttdeci">bool focusable() const override</div><div class="ttdoc">是否可获取焦点</div><div class="ttdef"><b>定义</b> <a href="#l00197">virtual_list.hpp:197</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_ab3fa658aee59fea50b1958656b8f6df6"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ab3fa658aee59fea50b1958656b8f6df6">neforce::tui::components::virtual_list_view::scroll_by</a></div><div class="ttdeci">void scroll_by(int delta)</div><div class="ttdoc">相对滚动</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_ab520cb5cf230562f0480c957477e352f"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ab520cb5cf230562f0480c957477e352f">neforce::tui::components::virtual_list_view::at_bottom</a></div><div class="ttdeci">bool at_bottom() const noexcept</div><div class="ttdoc">是否停在底部</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_abc9c4571c34f3040dd657e18690fbf51"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#abc9c4571c34f3040dd657e18690fbf51">neforce::tui::components::virtual_list_view::auto_follow</a></div><div class="ttdeci">bool auto_follow() const noexcept</div><div class="ttdoc">是否正在跟随底部</div><div class="ttdef"><b>定义</b> <a href="#l00134">virtual_list.hpp:134</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_ade1b68fffb8cb7cdebc02fd94179cdde"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ade1b68fffb8cb7cdebc02fd94179cdde">neforce::tui::components::virtual_list_view::setup</a></div><div class="ttdeci">void setup() override</div><div class="ttdoc">挂载回调</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_ae81634384a3e28442a15e0f82c7b4d65"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ae81634384a3e28442a15e0f82c7b4d65">neforce::tui::components::virtual_list_view::virtual_list_view</a></div><div class="ttdeci">virtual_list_view(virtual_list_option opt)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_aee36311c2360463c65ae6b3ba7d23cea"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#aee36311c2360463c65ae6b3ba7d23cea">neforce::tui::components::virtual_list_view::scroll_offset</a></div><div class="ttdeci">int scroll_offset() const noexcept</div><div class="ttdoc">获取当前滚动偏移</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_af49c8efd82c057a13391b5bdf03216d4"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#af49c8efd82c057a13391b5bdf03216d4">neforce::tui::components::virtual_list_view::variable_height</a></div><div class="ttdeci">bool variable_height() const noexcept</div><div class="ttdoc">是否启用变高项</div><div class="ttdef"><b>定义</b> <a href="#l00084">virtual_list.hpp:84</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_afe80988283e553367ec53a32a67bff05"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#afe80988283e553367ec53a32a67bff05">neforce::tui::components::virtual_list_view::measured_height</a></div><div class="ttdeci">int measured_height(size_t index) const noexcept</div><div class="ttdoc">获取指定项的已测量高度</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1virtual__list__view_html_afed0ac373bc2614805f316a8d896e718"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#afed0ac373bc2614805f316a8d896e718">neforce::tui::components::virtual_list_view::set_item_height</a></div><div class="ttdeci">void set_item_height(int height)</div><div class="ttdoc">设置项高度</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1element_html"><div class="ttname"><a href="classneforce_1_1tui_1_1element.html">neforce::tui::element</a></div><div class="ttdoc">虚拟UI元素</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00049">element.hpp:49</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1state_html"><div class="ttname"><a href="classneforce_1_1tui_1_1state.html">neforce::tui::state</a></div><div class="ttdoc">响应式状态变量</div><div class="ttdef"><b>定义</b> <a href="state_8hpp_source.html#l00035">state.hpp:35</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="acomponent_8hpp_html"><div class="ttname"><a href="component_8hpp.html">component.hpp</a></div><div class="ttdoc">TUI组件基类</div></div>
+<div class="ttc" id="aelement_8hpp_html"><div class="ttname"><a href="element_8hpp.html">element.hpp</a></div><div class="ttdoc">虚拟UI元素</div></div>
+<div class="ttc" id="agroup___compare_algorithms_html_gacc7ec6cd2134fb437b992f481b7e5057"><div class="ttname"><a href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">neforce::max</a></div><div class="ttdeci">constexpr const T &amp; max(const T &amp;a, const T &amp;b, Compare comp) noexcept(noexcept(comp(a, b)))</div><div class="ttdoc">返回两个值中的较大者</div><div class="ttdef"><b>定义</b> <a href="algorithm_2compare_8hpp_source.html#l00133">algorithm/compare.hpp:133</a></div></div>
+<div class="ttc" id="agroup___components_html_ga88ab3b0efce65eecf01131ccd246240d"><div class="ttname"><a href="group___components.html#ga88ab3b0efce65eecf01131ccd246240d">neforce::tui::components::virtual_list</a></div><div class="ttdeci">unique_ptr&lt; component_base &gt; virtual_list(virtual_list_option opt)</div><div class="ttdoc">创建虚拟列表组件</div></div>
+<div class="ttc" id="agroup___counting_algorithms_html_ga74557c5cb91a609183df695efc54ba60"><div class="ttname"><a href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">neforce::count</a></div><div class="ttdeci">constexpr iter_difference_t&lt; Iterator &gt; count(Iterator first, Iterator last, const T &amp;value)</div><div class="ttdoc">统计范围内等于指定值的元素数量</div><div class="ttdef"><b>定义</b> <a href="search_8hpp_source.html#l00391">search.hpp:391</a></div></div>
+<div class="ttc" id="alayout__types_8hpp_html"><div class="ttname"><a href="layout__types_8hpp.html">layout_types.hpp</a></div><div class="ttdoc">布局基础类型</div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1virtual__list__option_html"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html">neforce::tui::components::virtual_list_option</a></div><div class="ttdoc">虚拟列表配置</div><div class="ttdef"><b>定义</b> <a href="#l00032">virtual_list.hpp:32</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1virtual__list__option_html_a09a2e5a54db9f42260def648dd6409bc"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#a09a2e5a54db9f42260def648dd6409bc">neforce::tui::components::virtual_list_option::item_height</a></div><div class="ttdeci">int item_height</div><div class="ttdoc">每项占用的固定行数（变高模式下为未测量项的估算高度）</div><div class="ttdef"><b>定义</b> <a href="#l00034">virtual_list.hpp:34</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1virtual__list__option_html_a56713df213e26e558ab441f6710d456a"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#a56713df213e26e558ab441f6710d456a">neforce::tui::components::virtual_list_option::variable_height</a></div><div class="ttdeci">bool variable_height</div><div class="ttdoc">是否启用变高项（按实测高度定位）</div><div class="ttdef"><b>定义</b> <a href="#l00035">virtual_list.hpp:35</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1virtual__list__option_html_a593dc4a8162c36cd49f110a051ac6855"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#a593dc4a8162c36cd49f110a051ac6855">neforce::tui::components::virtual_list_option::render_item</a></div><div class="ttdeci">function&lt; element(size_t)&gt; render_item</div><div class="ttdoc">项构建回调，只对可视项调用</div><div class="ttdef"><b>定义</b> <a href="#l00036">virtual_list.hpp:36</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1virtual__list__option_html_abd198984d3660a5dbda9b9abcfa38f5b"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#abd198984d3660a5dbda9b9abcfa38f5b">neforce::tui::components::virtual_list_option::item_count</a></div><div class="ttdeci">size_t item_count</div><div class="ttdoc">项总数</div><div class="ttdef"><b>定义</b> <a href="#l00033">virtual_list.hpp:33</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1virtual__list__option_html_ac0cbe8cfe6e8acff394b6e6cc15bd4de"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#ac0cbe8cfe6e8acff394b6e6cc15bd4de">neforce::tui::components::virtual_list_option::style</a></div><div class="ttdeci">tui::style style</div><div class="ttdoc">列表样式</div><div class="ttdef"><b>定义</b> <a href="#l00038">virtual_list.hpp:38</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1virtual__list__option_html_ad8c74f2ed14a7e08ce18ef0906c8009a"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1virtual__list__option.html#ad8c74f2ed14a7e08ce18ef0906c8009a">neforce::tui::components::virtual_list_option::auto_follow</a></div><div class="ttdeci">bool auto_follow</div><div class="ttdoc">追加项时是否自动贴底</div><div class="ttdef"><b>定义</b> <a href="#l00037">virtual_list.hpp:37</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__event_html"><div class="ttname"><a href="structneforce_1_1tui_1_1key__event.html">neforce::tui::key_event</a></div><div class="ttdoc">键盘事件</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00056">events.hpp:56</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1layout__rect_html"><div class="ttname"><a href="structneforce_1_1tui_1_1layout__rect.html">neforce::tui::layout_rect</a></div><div class="ttdoc">布局矩形</div><div class="ttdef"><b>定义</b> <a href="layout__types_8hpp_source.html#l00025">layout_types.hpp:25</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html">neforce::tui::style</a></div><div class="ttdoc">样式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00026">style.hpp:26</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>component</b></li><li class="navelem"><a href="virtual__list_8hpp.html">virtual_list.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

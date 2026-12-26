@@ -1,0 +1,210 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1dns__zone__transfer" kind="class" language="C++" prot="public">
+    <compoundname>neforce::dns_zone_transfer</compoundname>
+    <includes refid="dns__zone__transfer_8hpp" local="no">dns_zone_transfer.hpp</includes>
+    <innerclass refid="structneforce_1_1dns__zone__transfer_1_1config" prot="public">neforce::dns_zone_transfer::config</innerclass>
+    <innerclass refid="structneforce_1_1dns__zone__transfer_1_1result" prot="public">neforce::dns_zone_transfer::result</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1dns__zone__transfer_1a06b899ab2a410c6c823aafbfaa58fa25" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1dns__zone__transfer_1_1config" kindref="compound">config</ref></type>
+        <definition>config neforce::dns_zone_transfer::config_</definition>
+        <argsstring></argsstring>
+        <name>config_</name>
+        <qualifiedname>neforce::dns_zone_transfer::config_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_zone_transfer.hpp" line="81" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_zone_transfer.hpp" bodystart="81" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1dns__zone__transfer_1a34b08df8440974a993940bbe4d38484b" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dns_zone_transfer::dns_zone_transfer</definition>
+        <argsstring>(config cfg)</argsstring>
+        <name>dns_zone_transfer</name>
+        <qualifiedname>neforce::dns_zone_transfer::dns_zone_transfer</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1dns__zone__transfer_1_1config" kindref="compound">config</ref></type>
+          <declname>cfg</declname>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cfg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>传输配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classneforce_1_1dns__exception" kindref="compound">dns_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_zone_transfer.hpp" line="89" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__zone__transfer_1a8c65dfbcc3ff446b67537a2d0726364a" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1dns__zone__transfer_1_1result" kindref="compound">result</ref></type>
+        <definition>result neforce::dns_zone_transfer::axfr</definition>
+        <argsstring>(string_view zone, function&lt; void(const dns_record &amp;)&gt; on_record={})</argsstring>
+        <name>axfr</name>
+        <qualifiedname>neforce::dns_zone_transfer::axfr</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>zone</declname>
+        </param>
+        <param>
+          <type>function&lt; void(const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;)&gt;</type>
+          <declname>on_record</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>执行 AXFR 完整区域传输 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>zone</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>区域名称 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>on_record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可选逐条回调，按线上顺序接收每条答案记录（含结束 SOA） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>传输结果 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classneforce_1_1dns__exception" kindref="compound">dns_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>连接/协议/格式/TSIG 校验错误或超时时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_zone_transfer.hpp" line="98" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__zone__transfer_1a9ef5412e9a4f5eca20f896d7a62c70fd" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1dns__zone__transfer_1_1result" kindref="compound">result</ref></type>
+        <definition>result neforce::dns_zone_transfer::ixfr</definition>
+        <argsstring>(string_view zone, uint32_t serial, function&lt; void(const dns_record &amp;)&gt; on_record={})</argsstring>
+        <name>ixfr</name>
+        <qualifiedname>neforce::dns_zone_transfer::ixfr</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>zone</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>serial</declname>
+        </param>
+        <param>
+          <type>function&lt; void(const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;)&gt;</type>
+          <declname>on_record</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>执行 IXFR 增量区域传输 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>zone</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>区域名称 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>serial</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>客户端当前 SOA 序列号 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>on_record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可选逐条回调，按线上顺序接收每条答案记录（含 SOA 标记） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>传输结果，服务器不支持增量时返回完整区域 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classneforce_1_1dns__exception" kindref="compound">dns_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>连接/协议/格式/TSIG 校验错误或超时时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>服务器拒绝该请求或应答不可解析时，若 <ref refid="structneforce_1_1dns__zone__transfer_1_1config_1a506827ad58168adaf804aef37563b8db" kindref="member">config::ixfr_fallback_to_axfr</ref> 为 true 则自动改用 AXFR 并返回完整区域 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_zone_transfer.hpp" line="109" column="13"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>DNS 区域传输客户端 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>主要能力：<itemizedlist>
+<listitem><para>RFC 5936 AXFR 与 RFC 1995 IXFR（多消息、单连接、可选 DoT）</para>
+</listitem><listitem><para>RFC 8945 TSIG 请求签名与响应逐消息校验（hmac-md5/sha1/sha256/sha512）</para>
+</listitem><listitem><para>逐条记录流式回调，可在传输过程中增量消费记录</para>
+</listitem><listitem><para>IXFR 被拒绝或应答不可解析时自动回退 AXFR</para>
+</listitem><listitem><para>连接与全部消息读取共享的总截止时间</para>
+</listitem></itemizedlist>
+</para>
+<para><simplesect kind="note"><para>区域传输通常只对授权服务器开放，调用方需确保上游允许该操作 </para>
+</simplesect>
+<simplesect kind="warning"><para>大型区域会一次性读入内存，调用方应自行限制区域规模 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_zone_transfer.hpp" line="45" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_zone_transfer.hpp" bodystart="45" bodyend="110"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1dns__zone__transfer_1a8c65dfbcc3ff446b67537a2d0726364a" prot="public" virt="non-virtual"><scope>neforce::dns_zone_transfer</scope><name>axfr</name></member>
+      <member refid="classneforce_1_1dns__zone__transfer_1a06b899ab2a410c6c823aafbfaa58fa25" prot="private" virt="non-virtual"><scope>neforce::dns_zone_transfer</scope><name>config_</name></member>
+      <member refid="classneforce_1_1dns__zone__transfer_1a34b08df8440974a993940bbe4d38484b" prot="public" virt="non-virtual"><scope>neforce::dns_zone_transfer</scope><name>dns_zone_transfer</name></member>
+      <member refid="classneforce_1_1dns__zone__transfer_1a9ef5412e9a4f5eca20f896d7a62c70fd" prot="public" virt="non-virtual"><scope>neforce::dns_zone_transfer</scope><name>ixfr</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

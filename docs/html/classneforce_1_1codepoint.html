@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::codepoint类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1codepoint.html','','classneforce_1_1codepoint-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1codepoint.html','','classneforce_1_1codepoint-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -102,16 +123,18 @@ $(function(){initNavTree('classneforce_1_1codepoint.html','','classneforce_1_1co
 Public 成员函数</h2></td></tr>
 <tr class="memitem:aacbcf965d7d41d282d0e1df75a35de58" id="r_aacbcf965d7d41d282d0e1df75a35de58"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint</a> () noexcept=default</td></tr>
 <tr class="memdesc:aacbcf965d7d41d282d0e1df75a35de58"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数  <br /></td></tr>
-<tr class="memitem:a4f3c08c18ba6af14298f1e8284193b9a" id="r_a4f3c08c18ba6af14298f1e8284193b9a"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a4f3c08c18ba6af14298f1e8284193b9a">codepoint</a> (const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="el" href="#a7cee39f969dc9deb67e693d455e50c1f">value</a>) noexcept</td></tr>
+<tr class="memitem:a4f3c08c18ba6af14298f1e8284193b9a" id="r_a4f3c08c18ba6af14298f1e8284193b9a"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a4f3c08c18ba6af14298f1e8284193b9a">codepoint</a> (const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> value) noexcept</td></tr>
 <tr class="memdesc:a4f3c08c18ba6af14298f1e8284193b9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">从uint32_t构造码点  <br /></td></tr>
-<tr class="memitem:a93d30d23160b1f7f0b113291cf174079" id="r_a93d30d23160b1f7f0b113291cf174079"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a93d30d23160b1f7f0b113291cf174079">codepoint</a> (const <a class="el" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> <a class="el" href="#a7cee39f969dc9deb67e693d455e50c1f">value</a>) noexcept</td></tr>
+<tr class="memitem:a93d30d23160b1f7f0b113291cf174079" id="r_a93d30d23160b1f7f0b113291cf174079"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a93d30d23160b1f7f0b113291cf174079">codepoint</a> (const <a class="el" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> value) noexcept</td></tr>
 <tr class="memdesc:a93d30d23160b1f7f0b113291cf174079"><td class="mdescLeft">&#160;</td><td class="mdescRight">从int32_t构造码点  <br /></td></tr>
-<tr class="memitem:ac026d45430ee11ca733909a2464333a6" id="r_ac026d45430ee11ca733909a2464333a6"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#ac026d45430ee11ca733909a2464333a6">codepoint</a> (const char32_t <a class="el" href="#a7cee39f969dc9deb67e693d455e50c1f">value</a>) noexcept</td></tr>
+<tr class="memitem:ac026d45430ee11ca733909a2464333a6" id="r_ac026d45430ee11ca733909a2464333a6"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#ac026d45430ee11ca733909a2464333a6">codepoint</a> (const char32_t value) noexcept</td></tr>
 <tr class="memdesc:ac026d45430ee11ca733909a2464333a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">从char32_t构造码点  <br /></td></tr>
 <tr class="memitem:a7cee39f969dc9deb67e693d455e50c1f" id="r_a7cee39f969dc9deb67e693d455e50c1f"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7cee39f969dc9deb67e693d455e50c1f">value</a> () const noexcept</td></tr>
 <tr class="memdesc:a7cee39f969dc9deb67e693d455e50c1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取码点的uint32_t值  <br /></td></tr>
 <tr class="memitem:a8dafa73182b19d1ff87edc262a5fafb7" id="r_a8dafa73182b19d1ff87edc262a5fafb7"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8dafa73182b19d1ff87edc262a5fafb7">display_width</a> () const noexcept</td></tr>
 <tr class="memdesc:a8dafa73182b19d1ff87edc262a5fafb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取码点在终端中的显示宽度  <br /></td></tr>
+<tr class="memitem:a6ef8de2a8aea2d2735875683a98db8df" id="r_a6ef8de2a8aea2d2735875683a98db8df"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a6ef8de2a8aea2d2735875683a98db8df">write_utf8</a> (char *buffer) const noexcept</td></tr>
+<tr class="memdesc:a6ef8de2a8aea2d2735875683a98db8df"><td class="mdescLeft">&#160;</td><td class="mdescRight">把码点编码为 UTF-8 写入缓冲区  <br /></td></tr>
 <tr class="memitem:a2ea69f0e57815353fd0909be9ca57798" id="r_a2ea69f0e57815353fd0909be9ca57798"><td class="memItemLeft">constexpr char32_t&#160;</td><td class="memItemRight"><a class="el" href="#a2ea69f0e57815353fd0909be9ca57798">to_char32</a> () const noexcept</td></tr>
 <tr class="memdesc:a2ea69f0e57815353fd0909be9ca57798"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取码点的char32_t值  <br /></td></tr>
 <tr class="memitem:a6dfd0f58f741d86fae438da5c9245eed" id="r_a6dfd0f58f741d86fae438da5c9245eed"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a6dfd0f58f741d86fae438da5c9245eed">is_replacement</a> () const noexcept</td></tr>
@@ -124,19 +147,19 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a82aa69e643a3880180bcb9b9b77c1591"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否为辅助平面字符（需要UTF-16代理对）  <br /></td></tr>
 <tr class="memitem:a282a06b9f89a3b1423366865f7f0daa7" id="r_a282a06b9f89a3b1423366865f7f0daa7"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a282a06b9f89a3b1423366865f7f0daa7">needs_surrogate_pair</a> () const noexcept</td></tr>
 <tr class="memdesc:a282a06b9f89a3b1423366865f7f0daa7"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否需要UTF-16代理对表示  <br /></td></tr>
-<tr class="memitem:aa02370baaf68b6543230e62836e42c25" id="r_aa02370baaf68b6543230e62836e42c25"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa02370baaf68b6543230e62836e42c25">utf8_length</a> () const noexcept</td></tr>
+<tr class="memitem:aa02370baaf68b6543230e62836e42c25" id="r_aa02370baaf68b6543230e62836e42c25"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#aa02370baaf68b6543230e62836e42c25">utf8_length</a> () const noexcept</td></tr>
 <tr class="memdesc:aa02370baaf68b6543230e62836e42c25"><td class="mdescLeft">&#160;</td><td class="mdescRight">UTF-8编码后的字节数  <br /></td></tr>
-<tr class="memitem:a3084a68b878b2bfe0eef83fb512cd707" id="r_a3084a68b878b2bfe0eef83fb512cd707"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3084a68b878b2bfe0eef83fb512cd707">utf16_length</a> () const noexcept</td></tr>
+<tr class="memitem:a3084a68b878b2bfe0eef83fb512cd707" id="r_a3084a68b878b2bfe0eef83fb512cd707"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#a3084a68b878b2bfe0eef83fb512cd707">utf16_length</a> () const noexcept</td></tr>
 <tr class="memdesc:a3084a68b878b2bfe0eef83fb512cd707"><td class="mdescLeft">&#160;</td><td class="mdescRight">UTF-16编码后的码元数  <br /></td></tr>
-<tr class="memitem:aa403e644ac055f708e1abbb4a06ff0ff" id="r_aa403e644ac055f708e1abbb4a06ff0ff"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa403e644ac055f708e1abbb4a06ff0ff">append_to</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;result) const</td></tr>
+<tr class="memitem:aa403e644ac055f708e1abbb4a06ff0ff" id="r_aa403e644ac055f708e1abbb4a06ff0ff"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa403e644ac055f708e1abbb4a06ff0ff">append_to</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>) const</td></tr>
 <tr class="memdesc:aa403e644ac055f708e1abbb4a06ff0ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加UTF-8编码到string  <br /></td></tr>
-<tr class="memitem:aa61cbc09c90b7dc816ae78bafdc0b384" id="r_aa61cbc09c90b7dc816ae78bafdc0b384"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa61cbc09c90b7dc816ae78bafdc0b384">append_to</a> (<a class="el" href="group___string.html#gafeca4c352f5d14f1774d673ac16e3813">u8string</a> &amp;result) const</td></tr>
+<tr class="memitem:aa61cbc09c90b7dc816ae78bafdc0b384" id="r_aa61cbc09c90b7dc816ae78bafdc0b384"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa61cbc09c90b7dc816ae78bafdc0b384">append_to</a> (<a class="el" href="group___string.html#gafeca4c352f5d14f1774d673ac16e3813">u8string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>) const</td></tr>
 <tr class="memdesc:aa61cbc09c90b7dc816ae78bafdc0b384"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加UTF-8编码到u8string  <br /></td></tr>
-<tr class="memitem:a01f733b521a8ba5ed651da496e1fe04b" id="r_a01f733b521a8ba5ed651da496e1fe04b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a01f733b521a8ba5ed651da496e1fe04b">append_to</a> (<a class="el" href="group___string.html#ga5859974899737f9d2932d76802c0e79f">u16string</a> &amp;result) const</td></tr>
+<tr class="memitem:a01f733b521a8ba5ed651da496e1fe04b" id="r_a01f733b521a8ba5ed651da496e1fe04b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a01f733b521a8ba5ed651da496e1fe04b">append_to</a> (<a class="el" href="group___string.html#ga5859974899737f9d2932d76802c0e79f">u16string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>) const</td></tr>
 <tr class="memdesc:a01f733b521a8ba5ed651da496e1fe04b"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加UTF-16编码到u16string  <br /></td></tr>
-<tr class="memitem:a4610e317c5f62f9340011efe515abd94" id="r_a4610e317c5f62f9340011efe515abd94"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4610e317c5f62f9340011efe515abd94">append_to</a> (<a class="el" href="group___string.html#gaa69aa9a57364f666ddc310b92bc8a21d">u32string</a> &amp;result) const</td></tr>
+<tr class="memitem:a4610e317c5f62f9340011efe515abd94" id="r_a4610e317c5f62f9340011efe515abd94"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4610e317c5f62f9340011efe515abd94">append_to</a> (<a class="el" href="group___string.html#gaa69aa9a57364f666ddc310b92bc8a21d">u32string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>) const</td></tr>
 <tr class="memdesc:a4610e317c5f62f9340011efe515abd94"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加UTF-32编码到u32string  <br /></td></tr>
-<tr class="memitem:a8be07304bc03ce847b1ebef24db266d2" id="r_a8be07304bc03ce847b1ebef24db266d2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8be07304bc03ce847b1ebef24db266d2">append_to</a> (<a class="el" href="group___string.html#ga3cf5f76be1fe4fd90bb9b377174fe0d9">wstring</a> &amp;result) const</td></tr>
+<tr class="memitem:a8be07304bc03ce847b1ebef24db266d2" id="r_a8be07304bc03ce847b1ebef24db266d2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8be07304bc03ce847b1ebef24db266d2">append_to</a> (<a class="el" href="group___string.html#ga3cf5f76be1fe4fd90bb9b377174fe0d9">wstring</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>) const</td></tr>
 <tr class="memdesc:a8be07304bc03ce847b1ebef24db266d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加编码到wstring  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
@@ -153,21 +176,61 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a03414bce8883208cf6d902021ac47053"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造替换符U+FFFD  <br /></td></tr>
 <tr class="memitem:af2a971f6c1348037af2f51c6aeb6820b" id="r_af2a971f6c1348037af2f51c6aeb6820b"><td class="memItemLeft">static constexpr <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint</a>&#160;</td><td class="memItemRight"><a class="el" href="#af2a971f6c1348037af2f51c6aeb6820b">null</a> () noexcept</td></tr>
 <tr class="memdesc:af2a971f6c1348037af2f51c6aeb6820b"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造空字符U+0000  <br /></td></tr>
-<tr class="memitem:ab43cd2fd4c85db812bcb15fda1ead72d" id="r_ab43cd2fd4c85db812bcb15fda1ead72d"><td class="memItemLeft">static <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab43cd2fd4c85db812bcb15fda1ead72d">decode_utf8</a> (const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *<a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> &amp;i, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> len) noexcept</td></tr>
+<tr class="memitem:ab43cd2fd4c85db812bcb15fda1ead72d" id="r_ab43cd2fd4c85db812bcb15fda1ead72d"><td class="memItemLeft">static <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab43cd2fd4c85db812bcb15fda1ead72d">decode_utf8</a> (const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *data, size_t &amp;i, size_t len) noexcept</td></tr>
 <tr class="memdesc:ab43cd2fd4c85db812bcb15fda1ead72d"><td class="mdescLeft">&#160;</td><td class="mdescRight">从UTF-8字节流解码一个码点，并推进索引  <br /></td></tr>
 <tr class="memitem:a2cd38f62e74b7d8c162d8d64a8ce3003" id="r_a2cd38f62e74b7d8c162d8d64a8ce3003"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a2cd38f62e74b7d8c162d8d64a8ce3003 template"><td class="memItemLeft">static <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2cd38f62e74b7d8c162d8d64a8ce3003">decode_utf16</a> (const T *<a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> &amp;index, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> len, const bool need_swap) noexcept</td></tr>
+<tr class="memitem:a2cd38f62e74b7d8c162d8d64a8ce3003 template"><td class="memItemLeft">static <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2cd38f62e74b7d8c162d8d64a8ce3003">decode_utf16</a> (const T *data, size_t &amp;index, const size_t len, const bool need_swap) noexcept</td></tr>
 <tr class="memdesc:a2cd38f62e74b7d8c162d8d64a8ce3003"><td class="mdescLeft">&#160;</td><td class="mdescRight">从UTF-16序列解码一个码点，并推进索引  <br /></td></tr>
-<tr class="memitem:a88095ae5e00702430a1933a8bd214203" id="r_a88095ae5e00702430a1933a8bd214203"><td class="memItemLeft">static constexpr <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint</a>&#160;</td><td class="memItemRight"><a class="el" href="#a88095ae5e00702430a1933a8bd214203">from_utf32</a> (const char32_t <a class="el" href="#a7cee39f969dc9deb67e693d455e50c1f">value</a>) noexcept</td></tr>
+<tr class="memitem:a88095ae5e00702430a1933a8bd214203" id="r_a88095ae5e00702430a1933a8bd214203"><td class="memItemLeft">static constexpr <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint</a>&#160;</td><td class="memItemRight"><a class="el" href="#a88095ae5e00702430a1933a8bd214203">from_utf32</a> (const char32_t value) noexcept</td></tr>
 <tr class="memdesc:a88095ae5e00702430a1933a8bd214203"><td class="mdescLeft">&#160;</td><td class="mdescRight">从UTF-32值直接构造码点  <br /></td></tr>
+<tr class="memitem:aa1e8de39787f9d0c77b690390fe151ce" id="r_aa1e8de39787f9d0c77b690390fe151ce"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aa1e8de39787f9d0c77b690390fe151ce">decode_utf8</a> (const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *data, size_t len, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:aa1e8de39787f9d0c77b690390fe151ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-8字节流解码并追加到string  <br /></td></tr>
+<tr class="memitem:ae366c46d292ee86c1f0287c81b20da27" id="r_ae366c46d292ee86c1f0287c81b20da27"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ae366c46d292ee86c1f0287c81b20da27">decode_utf8</a> (const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *data, size_t len, <a class="el" href="group___string.html#ga3cf5f76be1fe4fd90bb9b377174fe0d9">wstring</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:ae366c46d292ee86c1f0287c81b20da27"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-8字节流解码并追加到wstring  <br /></td></tr>
+<tr class="memitem:a631f2b1f7ac4d1505d4d508b5c0cf454" id="r_a631f2b1f7ac4d1505d4d508b5c0cf454"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a631f2b1f7ac4d1505d4d508b5c0cf454">decode_utf8</a> (const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *data, size_t len, <a class="el" href="group___string.html#ga5859974899737f9d2932d76802c0e79f">u16string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:a631f2b1f7ac4d1505d4d508b5c0cf454"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-8字节流解码并追加到u16string  <br /></td></tr>
+<tr class="memitem:ac740985d94b2f555e2fa44c15bd30be4" id="r_ac740985d94b2f555e2fa44c15bd30be4"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ac740985d94b2f555e2fa44c15bd30be4">decode_utf8</a> (const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *data, size_t len, <a class="el" href="group___string.html#gaa69aa9a57364f666ddc310b92bc8a21d">u32string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:ac740985d94b2f555e2fa44c15bd30be4"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-8字节流解码并追加到u32string  <br /></td></tr>
+<tr class="memitem:a574ae08d22672cd006a68d0b75cc8181" id="r_a574ae08d22672cd006a68d0b75cc8181"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a574ae08d22672cd006a68d0b75cc8181">decode_utf8</a> (const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *data, size_t len, <a class="el" href="group___string.html#gafeca4c352f5d14f1774d673ac16e3813">u8string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:a574ae08d22672cd006a68d0b75cc8181"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-8字节流解码并追加到char8_t字符串  <br /></td></tr>
+<tr class="memitem:ad8d083bd644d9c9e30cae0e7c015a682" id="r_ad8d083bd644d9c9e30cae0e7c015a682"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ad8d083bd644d9c9e30cae0e7c015a682">decode_utf16</a> (const char16_t *data, size_t len, bool need_swap, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:ad8d083bd644d9c9e30cae0e7c015a682"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-16码元流解码并追加到string  <br /></td></tr>
+<tr class="memitem:a29c9996fce5f72d2f6a61248175e2f45" id="r_a29c9996fce5f72d2f6a61248175e2f45"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a29c9996fce5f72d2f6a61248175e2f45">decode_utf16</a> (const char16_t *data, size_t len, bool need_swap, <a class="el" href="group___string.html#ga3cf5f76be1fe4fd90bb9b377174fe0d9">wstring</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:a29c9996fce5f72d2f6a61248175e2f45"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-16码元流解码并追加到wstring  <br /></td></tr>
+<tr class="memitem:a47f2b04f64992c3d2fc585405b1ff07d" id="r_a47f2b04f64992c3d2fc585405b1ff07d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a47f2b04f64992c3d2fc585405b1ff07d">decode_utf16</a> (const char16_t *data, size_t len, bool need_swap, <a class="el" href="group___string.html#ga5859974899737f9d2932d76802c0e79f">u16string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:a47f2b04f64992c3d2fc585405b1ff07d"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-16码元流解码并追加到u16string  <br /></td></tr>
+<tr class="memitem:aea9bfa0a175219879aa150ee29af1204" id="r_aea9bfa0a175219879aa150ee29af1204"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aea9bfa0a175219879aa150ee29af1204">decode_utf16</a> (const char16_t *data, size_t len, bool need_swap, <a class="el" href="group___string.html#gaa69aa9a57364f666ddc310b92bc8a21d">u32string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:aea9bfa0a175219879aa150ee29af1204"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-16码元流解码并追加到u32string  <br /></td></tr>
+<tr class="memitem:a09fd3fd46ab6898f6db04f67011d24b3" id="r_a09fd3fd46ab6898f6db04f67011d24b3"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a09fd3fd46ab6898f6db04f67011d24b3">decode_utf16</a> (const char16_t *data, size_t len, bool need_swap, <a class="el" href="group___string.html#gafeca4c352f5d14f1774d673ac16e3813">u8string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:a09fd3fd46ab6898f6db04f67011d24b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-16码元流解码并追加到char8_t字符串  <br /></td></tr>
+<tr class="memitem:aaeea080b49c8efd9f6f57038474e1cd6" id="r_aaeea080b49c8efd9f6f57038474e1cd6"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aaeea080b49c8efd9f6f57038474e1cd6">decode_wchar</a> (const wchar_t *data, size_t len, bool need_swap, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:aaeea080b49c8efd9f6f57038474e1cd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将宽字符流解码并追加到string  <br /></td></tr>
+<tr class="memitem:ad50ab705d0def461000ab9cc61a1eac1" id="r_ad50ab705d0def461000ab9cc61a1eac1"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ad50ab705d0def461000ab9cc61a1eac1">decode_wchar</a> (const wchar_t *data, size_t len, bool need_swap, <a class="el" href="group___string.html#ga3cf5f76be1fe4fd90bb9b377174fe0d9">wstring</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:ad50ab705d0def461000ab9cc61a1eac1"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将宽字符流解码并追加到wstring  <br /></td></tr>
+<tr class="memitem:ad29bca2fce41c6b20b3c1dc74cf91a5a" id="r_ad29bca2fce41c6b20b3c1dc74cf91a5a"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ad29bca2fce41c6b20b3c1dc74cf91a5a">decode_wchar</a> (const wchar_t *data, size_t len, bool need_swap, <a class="el" href="group___string.html#ga5859974899737f9d2932d76802c0e79f">u16string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:ad29bca2fce41c6b20b3c1dc74cf91a5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将宽字符流解码并追加到u16string  <br /></td></tr>
+<tr class="memitem:a06e108fc3e4c18a10e87abc4eef952a1" id="r_a06e108fc3e4c18a10e87abc4eef952a1"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a06e108fc3e4c18a10e87abc4eef952a1">decode_wchar</a> (const wchar_t *data, size_t len, bool need_swap, <a class="el" href="group___string.html#gaa69aa9a57364f666ddc310b92bc8a21d">u32string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:a06e108fc3e4c18a10e87abc4eef952a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将宽字符流解码并追加到u32string  <br /></td></tr>
+<tr class="memitem:a3174a58802f5a13c4d0cbd775461c735" id="r_a3174a58802f5a13c4d0cbd775461c735"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a3174a58802f5a13c4d0cbd775461c735">decode_wchar</a> (const wchar_t *data, size_t len, bool need_swap, <a class="el" href="group___string.html#gafeca4c352f5d14f1774d673ac16e3813">u8string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:a3174a58802f5a13c4d0cbd775461c735"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将宽字符流解码并追加到char8_t字符串  <br /></td></tr>
+<tr class="memitem:ae127c4136e6cea82ca2e9065d9047ec0" id="r_ae127c4136e6cea82ca2e9065d9047ec0"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ae127c4136e6cea82ca2e9065d9047ec0">encode_utf32</a> (const char32_t *data, size_t len, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:ae127c4136e6cea82ca2e9065d9047ec0"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-32码点流编码并追加到string  <br /></td></tr>
+<tr class="memitem:aad19bd0cec2b640a68fb2d44d1a8997f" id="r_aad19bd0cec2b640a68fb2d44d1a8997f"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aad19bd0cec2b640a68fb2d44d1a8997f">encode_utf32</a> (const char32_t *data, size_t len, <a class="el" href="group___string.html#ga3cf5f76be1fe4fd90bb9b377174fe0d9">wstring</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:aad19bd0cec2b640a68fb2d44d1a8997f"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-32码点流编码并追加到wstring  <br /></td></tr>
+<tr class="memitem:aa694d1d1f2903f310b304868c8f6e12c" id="r_aa694d1d1f2903f310b304868c8f6e12c"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aa694d1d1f2903f310b304868c8f6e12c">encode_utf32</a> (const char32_t *data, size_t len, <a class="el" href="group___string.html#ga5859974899737f9d2932d76802c0e79f">u16string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:aa694d1d1f2903f310b304868c8f6e12c"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-32码点流编码并追加到u16string  <br /></td></tr>
+<tr class="memitem:aaf2516de215a14c0106903f0e161aa63" id="r_aaf2516de215a14c0106903f0e161aa63"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aaf2516de215a14c0106903f0e161aa63">encode_utf32</a> (const char32_t *data, size_t len, <a class="el" href="group___string.html#gaa69aa9a57364f666ddc310b92bc8a21d">u32string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:aaf2516de215a14c0106903f0e161aa63"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-32码点流编码并追加到u32string  <br /></td></tr>
+<tr class="memitem:af22285437b2ceadfdd47293beb81a154" id="r_af22285437b2ceadfdd47293beb81a154"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#af22285437b2ceadfdd47293beb81a154">encode_utf32</a> (const char32_t *data, size_t len, <a class="el" href="group___string.html#gafeca4c352f5d14f1774d673ac16e3813">u8string</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)</td></tr>
+<tr class="memdesc:af22285437b2ceadfdd47293beb81a154"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量将UTF-32码点流编码并追加到char8_t字符串  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 静态 Public 属性</h2></td></tr>
 <tr class="memitem:abcd63fd3b8f08f7b485d13ce29b96740" id="r_abcd63fd3b8f08f7b485d13ce29b96740"><td class="memItemLeft"><a id="abcd63fd3b8f08f7b485d13ce29b96740" name="abcd63fd3b8f08f7b485d13ce29b96740"></a>
-static constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>REPLACEMENT_VALUE</b> = 0xFFFD</td></tr>
+static constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>REPLACEMENT_VALUE</b></td></tr>
 <tr class="memdesc:abcd63fd3b8f08f7b485d13ce29b96740"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unicode 替换符 U+FFFD <br /></td></tr>
 <tr class="memitem:a1ba4538428b5afa62b409d63c5808d91" id="r_a1ba4538428b5afa62b409d63c5808d91"><td class="memItemLeft"><a id="a1ba4538428b5afa62b409d63c5808d91" name="a1ba4538428b5afa62b409d63c5808d91"></a>
-static constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>MAX_VALUE</b> = 0x10FFFF</td></tr>
+static constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>MAX_VALUE</b></td></tr>
 <tr class="memdesc:a1ba4538428b5afa62b409d63c5808d91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unicode 最大合法码点 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -202,7 +265,7 @@ static constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d
 <p>默认构造函数 </p>
 <p>构造空字符U+0000 </p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#a8be07304bc03ce847b1ebef24db266d2">append_to()</a>, <a class="el" href="codepoint_8hpp_source.html#l00315">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00308">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00299">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00163">combine_surrogates()</a>, <a class="el" href="codepoint_8hpp_source.html#l00222">decode_utf16()</a>, <a class="el" href="#ab43cd2fd4c85db812bcb15fda1ead72d">decode_utf8()</a>, <a class="el" href="codepoint_8hpp_source.html#l00240">from_utf32()</a>, <a class="el" href="codepoint_8hpp_source.html#l00195">null()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00189">replacement()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a8be07304bc03ce847b1ebef24db266d2">append_to()</a>, <a class="el" href="codepoint_8hpp_source.html#l00521">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00514">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00507">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00163">combine_surrogates()</a>, <a class="el" href="codepoint_8hpp_source.html#l00222">decode_utf16()</a>, <a class="el" href="#ab43cd2fd4c85db812bcb15fda1ead72d">decode_utf8()</a>, <a class="el" href="codepoint_8hpp_source.html#l00240">from_utf32()</a>, <a class="el" href="codepoint_8hpp_source.html#l00195">null()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00189">replacement()</a>.</p>
 
 </div>
 </div>
@@ -232,15 +295,14 @@ static constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d
 <p>从uint32_t构造码点 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>原始码点值</td></tr>
+    <tr><td class="paramname">value</td><td>原始码点值 </td></tr>
   </table>
   </dd>
 </dl>
-<p>如果值非法，自动替换为U+FFFD。 </p>
 
-<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00299">299</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00507">507</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00179">is_valid_codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00129">REPLACEMENT_VALUE</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00327">value()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00179">is_valid_codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00129">REPLACEMENT_VALUE</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00533">value()</a>.</p>
 
 </div>
 </div>
@@ -270,15 +332,14 @@ static constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d
 <p>从int32_t构造码点 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>原始码点值</td></tr>
+    <tr><td class="paramname">value</td><td>原始码点值 </td></tr>
   </table>
   </dd>
 </dl>
-<p>如果值非法，自动替换为U+FFFD。 </p>
 
-<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00308">308</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00514">514</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00327">value()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00533">value()</a>.</p>
 
 </div>
 </div>
@@ -313,9 +374,9 @@ static constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00315">315</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00521">521</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00327">value()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00533">value()</a>.</p>
 
 </div>
 </div>
@@ -338,13 +399,10 @@ static constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d
 <p>追加UTF-8编码到string </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">result</td><td>目标字符串</td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串 </td></tr>
   </table>
   </dd>
 </dl>
-<p>将码点以UTF-8编码追加到string中。 </p>
-
-<p class="reference">被这些函数引用 <a class="el" href="utf_8hpp_source.html#l00296">neforce::wcharacter::to_string()</a>, <a class="el" href="utf_8hpp_source.html#l00353">neforce::wcharacter::to_u16string()</a>, <a class="el" href="utf_8hpp_source.html#l00378">neforce::wcharacter::to_u32string()</a> , 以及 <a class="el" href="utf_8hpp_source.html#l00328">neforce::wcharacter::to_u8string()</a>.</p>
 
 </div>
 </div>
@@ -370,7 +428,7 @@ static constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d
   </table>
   </dd>
 </dl>
-<p>将码点以UTF-16编码追加到u16string中。 BMP字符追加单个码元，辅助平面字符追加代理对。 </p>
+<p>BMP字符追加单个码元，辅助平面字符追加代理对。 </p>
 
 </div>
 </div>
@@ -400,15 +458,12 @@ static constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d
 <p>追加UTF-32编码到u32string </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">result</td><td>目标UTF-32字符串</td></tr>
+    <tr><td class="paramname">result</td><td>目标UTF-32字符串 </td></tr>
   </table>
   </dd>
 </dl>
-<p>将码点直接追加到u32string中（一个码元）。 </p>
 
-<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00438">438</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="basic__string_8hpp_source.html#l01545">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::push_back()</a>.</p>
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00671">671</a> 行定义.</p>
 
 </div>
 </div>
@@ -430,11 +485,10 @@ static constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d
 <p>追加UTF-8编码到u8string </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">result</td><td>目标UTF-8字符串</td></tr>
+    <tr><td class="paramname">result</td><td>目标UTF-8字符串 </td></tr>
   </table>
   </dd>
 </dl>
-<p>将码点以UTF-8编码追加到u8string中。 </p>
 
 </div>
 </div>
@@ -505,12 +559,272 @@ static constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d
 
 <p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00163">163</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00865">NEFORCE_CONST_FUNCTION</a>.</p>
+
+</div>
+</div>
+<a id="ad8d083bd644d9c9e30cae0e7c015a682" name="ad8d083bd644d9c9e30cae0e7c015a682"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8d083bd644d9c9e30cae0e7c015a682">&#9670;&#160;</a></span>decode_utf16() <span class="overload">[1/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_utf16 </td>
+          <td>(</td>
+          <td class="paramtype">const char16_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>need_swap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-16码元流解码并追加到string </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-16码元数据 </td></tr>
+    <tr><td class="paramname">len</td><td>码元个数 </td></tr>
+    <tr><td class="paramname">need_swap</td><td>是否需要字节序反转 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="a47f2b04f64992c3d2fc585405b1ff07d" name="a47f2b04f64992c3d2fc585405b1ff07d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47f2b04f64992c3d2fc585405b1ff07d">&#9670;&#160;</a></span>decode_utf16() <span class="overload">[2/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_utf16 </td>
+          <td>(</td>
+          <td class="paramtype">const char16_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>need_swap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga5859974899737f9d2932d76802c0e79f">u16string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-16码元流解码并追加到u16string </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-16码元数据 </td></tr>
+    <tr><td class="paramname">len</td><td>码元个数 </td></tr>
+    <tr><td class="paramname">need_swap</td><td>是否需要字节序反转 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="aea9bfa0a175219879aa150ee29af1204" name="aea9bfa0a175219879aa150ee29af1204"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea9bfa0a175219879aa150ee29af1204">&#9670;&#160;</a></span>decode_utf16() <span class="overload">[3/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_utf16 </td>
+          <td>(</td>
+          <td class="paramtype">const char16_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>need_swap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#gaa69aa9a57364f666ddc310b92bc8a21d">u32string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-16码元流解码并追加到u32string </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-16码元数据 </td></tr>
+    <tr><td class="paramname">len</td><td>码元个数 </td></tr>
+    <tr><td class="paramname">need_swap</td><td>是否需要字节序反转 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="a09fd3fd46ab6898f6db04f67011d24b3" name="a09fd3fd46ab6898f6db04f67011d24b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09fd3fd46ab6898f6db04f67011d24b3">&#9670;&#160;</a></span>decode_utf16() <span class="overload">[4/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_utf16 </td>
+          <td>(</td>
+          <td class="paramtype">const char16_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>need_swap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#gafeca4c352f5d14f1774d673ac16e3813">u8string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-16码元流解码并追加到char8_t字符串 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-16码元数据 </td></tr>
+    <tr><td class="paramname">len</td><td>码元个数 </td></tr>
+    <tr><td class="paramname">need_swap</td><td>是否需要字节序反转 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="a29c9996fce5f72d2f6a61248175e2f45" name="a29c9996fce5f72d2f6a61248175e2f45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29c9996fce5f72d2f6a61248175e2f45">&#9670;&#160;</a></span>decode_utf16() <span class="overload">[5/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_utf16 </td>
+          <td>(</td>
+          <td class="paramtype">const char16_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>need_swap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga3cf5f76be1fe4fd90bb9b377174fe0d9">wstring</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-16码元流解码并追加到wstring </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-16码元数据 </td></tr>
+    <tr><td class="paramname">len</td><td>码元个数 </td></tr>
+    <tr><td class="paramname">need_swap</td><td>是否需要字节序反转 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
 
 </div>
 </div>
 <a id="a2cd38f62e74b7d8c162d8d64a8ce3003" name="a2cd38f62e74b7d8c162d8d64a8ce3003"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2cd38f62e74b7d8c162d8d64a8ce3003">&#9670;&#160;</a></span>decode_utf16()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cd38f62e74b7d8c162d8d64a8ce3003">&#9670;&#160;</a></span>decode_utf16() <span class="overload">[6/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -528,12 +842,12 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+          <td class="paramtype">size_t &amp;</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -569,14 +883,14 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00222">222</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00189">replacement()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>, <a class="el" href="ocsp_8hpp_source.html#l00071">ok</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00189">replacement()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="utf_8hpp_source.html#l00602">neforce::u16character::to_string()</a>, <a class="el" href="utf_8hpp_source.html#l00296">neforce::wcharacter::to_string()</a>, <a class="el" href="utf_8hpp_source.html#l00672">neforce::u16character::to_u16string()</a>, <a class="el" href="utf_8hpp_source.html#l00700">neforce::u16character::to_u32string()</a>, <a class="el" href="utf_8hpp_source.html#l00378">neforce::wcharacter::to_u32string()</a>, <a class="el" href="utf_8hpp_source.html#l00648">neforce::u16character::to_u8string()</a>, <a class="el" href="utf_8hpp_source.html#l00328">neforce::wcharacter::to_u8string()</a> , 以及 <a class="el" href="utf_8hpp_source.html#l00624">neforce::u16character::to_wstring()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="utf_8hpp_source.html#l00513">neforce::u16character::to_string()</a>, <a class="el" href="utf_8hpp_source.html#l00574">neforce::u16character::to_u16string()</a>, <a class="el" href="utf_8hpp_source.html#l00598">neforce::u16character::to_u32string()</a>, <a class="el" href="utf_8hpp_source.html#l00553">neforce::u16character::to_u8string()</a> , 以及 <a class="el" href="utf_8hpp_source.html#l00532">neforce::u16character::to_wstring()</a>.</p>
 
 </div>
 </div>
 <a id="ab43cd2fd4c85db812bcb15fda1ead72d" name="ab43cd2fd4c85db812bcb15fda1ead72d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab43cd2fd4c85db812bcb15fda1ead72d">&#9670;&#160;</a></span>decode_utf8()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab43cd2fd4c85db812bcb15fda1ead72d">&#9670;&#160;</a></span>decode_utf8() <span class="overload">[1/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -592,12 +906,12 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+          <td class="paramtype">size_t &amp;</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -621,7 +935,499 @@ template&lt;typename T&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint()</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="utf_8hpp_source.html#l00445">neforce::u8character::to_string()</a>, <a class="el" href="utf_8hpp_source.html#l00213">neforce::character::to_u16string()</a>, <a class="el" href="utf_8hpp_source.html#l00496">neforce::u8character::to_u16string()</a>, <a class="el" href="utf_8hpp_source.html#l00235">neforce::character::to_u32string()</a>, <a class="el" href="utf_8hpp_source.html#l00518">neforce::u8character::to_u32string()</a>, <a class="el" href="utf_8hpp_source.html#l00190">neforce::character::to_u8string()</a>, <a class="el" href="utf_8hpp_source.html#l00167">neforce::character::to_wstring()</a> , 以及 <a class="el" href="utf_8hpp_source.html#l00467">neforce::u8character::to_wstring()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="utf_8hpp_source.html#l00384">neforce::u8character::to_string()</a>, <a class="el" href="utf_8hpp_source.html#l00199">neforce::character::to_u16string()</a>, <a class="el" href="utf_8hpp_source.html#l00421">neforce::u8character::to_u16string()</a>, <a class="el" href="utf_8hpp_source.html#l00214">neforce::character::to_u32string()</a>, <a class="el" href="utf_8hpp_source.html#l00436">neforce::u8character::to_u32string()</a>, <a class="el" href="utf_8hpp_source.html#l00183">neforce::character::to_u8string()</a>, <a class="el" href="utf_8hpp_source.html#l00167">neforce::character::to_wstring()</a> , 以及 <a class="el" href="utf_8hpp_source.html#l00399">neforce::u8character::to_wstring()</a>.</p>
+
+</div>
+</div>
+<a id="aa1e8de39787f9d0c77b690390fe151ce" name="aa1e8de39787f9d0c77b690390fe151ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1e8de39787f9d0c77b690390fe151ce">&#9670;&#160;</a></span>decode_utf8() <span class="overload">[2/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_utf8 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-8字节流解码并追加到string </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-8字节数据 </td></tr>
+    <tr><td class="paramname">len</td><td>字节长度 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="a631f2b1f7ac4d1505d4d508b5c0cf454" name="a631f2b1f7ac4d1505d4d508b5c0cf454"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a631f2b1f7ac4d1505d4d508b5c0cf454">&#9670;&#160;</a></span>decode_utf8() <span class="overload">[3/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_utf8 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga5859974899737f9d2932d76802c0e79f">u16string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-8字节流解码并追加到u16string </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-8字节数据 </td></tr>
+    <tr><td class="paramname">len</td><td>字节长度 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="ac740985d94b2f555e2fa44c15bd30be4" name="ac740985d94b2f555e2fa44c15bd30be4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac740985d94b2f555e2fa44c15bd30be4">&#9670;&#160;</a></span>decode_utf8() <span class="overload">[4/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_utf8 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#gaa69aa9a57364f666ddc310b92bc8a21d">u32string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-8字节流解码并追加到u32string </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-8字节数据 </td></tr>
+    <tr><td class="paramname">len</td><td>字节长度 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="a574ae08d22672cd006a68d0b75cc8181" name="a574ae08d22672cd006a68d0b75cc8181"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a574ae08d22672cd006a68d0b75cc8181">&#9670;&#160;</a></span>decode_utf8() <span class="overload">[5/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_utf8 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#gafeca4c352f5d14f1774d673ac16e3813">u8string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-8字节流解码并追加到char8_t字符串 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-8字节数据 </td></tr>
+    <tr><td class="paramname">len</td><td>字节长度 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="ae366c46d292ee86c1f0287c81b20da27" name="ae366c46d292ee86c1f0287c81b20da27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae366c46d292ee86c1f0287c81b20da27">&#9670;&#160;</a></span>decode_utf8() <span class="overload">[6/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_utf8 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga3cf5f76be1fe4fd90bb9b377174fe0d9">wstring</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-8字节流解码并追加到wstring </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-8字节数据 </td></tr>
+    <tr><td class="paramname">len</td><td>字节长度 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="aaeea080b49c8efd9f6f57038474e1cd6" name="aaeea080b49c8efd9f6f57038474e1cd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaeea080b49c8efd9f6f57038474e1cd6">&#9670;&#160;</a></span>decode_wchar() <span class="overload">[1/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_wchar </td>
+          <td>(</td>
+          <td class="paramtype">const wchar_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>need_swap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将宽字符流解码并追加到string </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>宽字符数据 </td></tr>
+    <tr><td class="paramname">len</td><td>宽字符个数 </td></tr>
+    <tr><td class="paramname">need_swap</td><td>是否需要字节序反转 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="utf_8hpp_source.html#l00268">neforce::wcharacter::to_string()</a>, <a class="el" href="utf_8hpp_source.html#l00305">neforce::wcharacter::to_u16string()</a>, <a class="el" href="utf_8hpp_source.html#l00327">neforce::wcharacter::to_u32string()</a> , 以及 <a class="el" href="utf_8hpp_source.html#l00290">neforce::wcharacter::to_u8string()</a>.</p>
+
+</div>
+</div>
+<a id="ad29bca2fce41c6b20b3c1dc74cf91a5a" name="ad29bca2fce41c6b20b3c1dc74cf91a5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad29bca2fce41c6b20b3c1dc74cf91a5a">&#9670;&#160;</a></span>decode_wchar() <span class="overload">[2/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_wchar </td>
+          <td>(</td>
+          <td class="paramtype">const wchar_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>need_swap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga5859974899737f9d2932d76802c0e79f">u16string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将宽字符流解码并追加到u16string </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>宽字符数据 </td></tr>
+    <tr><td class="paramname">len</td><td>宽字符个数 </td></tr>
+    <tr><td class="paramname">need_swap</td><td>是否需要字节序反转 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="a06e108fc3e4c18a10e87abc4eef952a1" name="a06e108fc3e4c18a10e87abc4eef952a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06e108fc3e4c18a10e87abc4eef952a1">&#9670;&#160;</a></span>decode_wchar() <span class="overload">[3/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_wchar </td>
+          <td>(</td>
+          <td class="paramtype">const wchar_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>need_swap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#gaa69aa9a57364f666ddc310b92bc8a21d">u32string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将宽字符流解码并追加到u32string </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>宽字符数据 </td></tr>
+    <tr><td class="paramname">len</td><td>宽字符个数 </td></tr>
+    <tr><td class="paramname">need_swap</td><td>是否需要字节序反转 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="a3174a58802f5a13c4d0cbd775461c735" name="a3174a58802f5a13c4d0cbd775461c735"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3174a58802f5a13c4d0cbd775461c735">&#9670;&#160;</a></span>decode_wchar() <span class="overload">[4/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_wchar </td>
+          <td>(</td>
+          <td class="paramtype">const wchar_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>need_swap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#gafeca4c352f5d14f1774d673ac16e3813">u8string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将宽字符流解码并追加到char8_t字符串 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>宽字符数据 </td></tr>
+    <tr><td class="paramname">len</td><td>宽字符个数 </td></tr>
+    <tr><td class="paramname">need_swap</td><td>是否需要字节序反转 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="ad50ab705d0def461000ab9cc61a1eac1" name="ad50ab705d0def461000ab9cc61a1eac1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad50ab705d0def461000ab9cc61a1eac1">&#9670;&#160;</a></span>decode_wchar() <span class="overload">[5/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::decode_wchar </td>
+          <td>(</td>
+          <td class="paramtype">const wchar_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>need_swap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga3cf5f76be1fe4fd90bb9b377174fe0d9">wstring</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将宽字符流解码并追加到wstring </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>宽字符数据 </td></tr>
+    <tr><td class="paramname">len</td><td>宽字符个数 </td></tr>
+    <tr><td class="paramname">need_swap</td><td>是否需要字节序反转 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
 
 </div>
 </div>
@@ -643,14 +1449,248 @@ template&lt;typename T&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>获取码点在终端中的显示宽度 </p>
 <dl class="section return"><dt>返回</dt><dd>宽度值：0（不可见/零宽）、1（半角）、2（全角） </dd></dl>
-<dl class="section note"><dt>注解</dt><dd>参照 East Asian Width 标准及常见零宽字符规则。 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>参照 East Asian Width 标准及常见零宽字符规则 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00540">540</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae127c4136e6cea82ca2e9065d9047ec0" name="ae127c4136e6cea82ca2e9065d9047ec0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae127c4136e6cea82ca2e9065d9047ec0">&#9670;&#160;</a></span>encode_utf32() <span class="overload">[1/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::encode_utf32 </td>
+          <td>(</td>
+          <td class="paramtype">const char32_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-32码点流编码并追加到string </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-32码点数据 </td></tr>
+    <tr><td class="paramname">len</td><td>码点个数 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="utf_8hpp_source.html#l00657">neforce::u32character::to_string()</a>, <a class="el" href="utf_8hpp_source.html#l00703">neforce::u32character::to_u16string()</a>, <a class="el" href="utf_8hpp_source.html#l00687">neforce::u32character::to_u8string()</a> , 以及 <a class="el" href="utf_8hpp_source.html#l00671">neforce::u32character::to_wstring()</a>.</p>
+
+</div>
+</div>
+<a id="aa694d1d1f2903f310b304868c8f6e12c" name="aa694d1d1f2903f310b304868c8f6e12c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa694d1d1f2903f310b304868c8f6e12c">&#9670;&#160;</a></span>encode_utf32() <span class="overload">[2/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::encode_utf32 </td>
+          <td>(</td>
+          <td class="paramtype">const char32_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga5859974899737f9d2932d76802c0e79f">u16string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-32码点流编码并追加到u16string </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-32码点数据 </td></tr>
+    <tr><td class="paramname">len</td><td>码点个数 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="aaf2516de215a14c0106903f0e161aa63" name="aaf2516de215a14c0106903f0e161aa63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf2516de215a14c0106903f0e161aa63">&#9670;&#160;</a></span>encode_utf32() <span class="overload">[3/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::encode_utf32 </td>
+          <td>(</td>
+          <td class="paramtype">const char32_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#gaa69aa9a57364f666ddc310b92bc8a21d">u32string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-32码点流编码并追加到u32string </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-32码点数据 </td></tr>
+    <tr><td class="paramname">len</td><td>码点个数 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="af22285437b2ceadfdd47293beb81a154" name="af22285437b2ceadfdd47293beb81a154"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af22285437b2ceadfdd47293beb81a154">&#9670;&#160;</a></span>encode_utf32() <span class="overload">[4/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::encode_utf32 </td>
+          <td>(</td>
+          <td class="paramtype">const char32_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#gafeca4c352f5d14f1774d673ac16e3813">u8string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-32码点流编码并追加到char8_t字符串 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-32码点数据 </td></tr>
+    <tr><td class="paramname">len</td><td>码点个数 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="aad19bd0cec2b640a68fb2d44d1a8997f" name="aad19bd0cec2b640a68fb2d44d1a8997f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad19bd0cec2b640a68fb2d44d1a8997f">&#9670;&#160;</a></span>encode_utf32() <span class="overload">[5/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::codepoint::encode_utf32 </td>
+          <td>(</td>
+          <td class="paramtype">const char32_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga3cf5f76be1fe4fd90bb9b377174fe0d9">wstring</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量将UTF-32码点流编码并追加到wstring </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>UTF-32码点数据 </td></tr>
+    <tr><td class="paramname">len</td><td>码点个数 </td></tr>
+    <tr><td class="paramname">result</td><td>目标字符串（追加语义） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
 
 </div>
 </div>
@@ -689,9 +1729,7 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00240">240</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00327">value()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="utf_8hpp_source.html#l00762">neforce::u32character::to_string()</a>, <a class="el" href="utf_8hpp_source.html#l00814">neforce::u32character::to_u16string()</a>, <a class="el" href="utf_8hpp_source.html#l00796">neforce::u32character::to_u8string()</a> , 以及 <a class="el" href="utf_8hpp_source.html#l00778">neforce::u32character::to_wstring()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#aacbcf965d7d41d282d0e1df75a35de58">codepoint()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00533">value()</a>.</p>
 
 </div>
 </div>
@@ -721,7 +1759,7 @@ template&lt;typename T&gt; </div>
 <p>是否为ASCII字符（U+0000 ~ U+007F） </p>
 <dl class="section return"><dt>返回</dt><dd>是ASCII字符返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00352">352</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00592">592</a> 行定义.</p>
 
 </div>
 </div>
@@ -751,7 +1789,7 @@ template&lt;typename T&gt; </div>
 <p>是否位于基本多文种平面（BMP, U+0000 ~ U+FFFF） </p>
 <dl class="section return"><dt>返回</dt><dd>在BMP内返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00358">358</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00598">598</a> 行定义.</p>
 
 </div>
 </div>
@@ -789,6 +1827,8 @@ template&lt;typename T&gt; </div>
 <p>高代理项的范围是0xD800-0xDBFF。 </p>
 
 <p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00140">140</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="c_09_09config_8hpp_source.html#l00865">NEFORCE_CONST_FUNCTION</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="codepoint_8hpp_source.html#l00179">is_valid_codepoint()</a>.</p>
 
@@ -829,6 +1869,8 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00151">151</a> 行定义.</p>
 
+<p class="reference">引用了 <a class="el" href="c_09_09config_8hpp_source.html#l00865">NEFORCE_CONST_FUNCTION</a>.</p>
+
 <p class="reference">被这些函数引用 <a class="el" href="codepoint_8hpp_source.html#l00179">is_valid_codepoint()</a>.</p>
 
 </div>
@@ -859,7 +1901,7 @@ template&lt;typename T&gt; </div>
 <p>是否为替换符U+FFFD </p>
 <dl class="section return"><dt>返回</dt><dd>是替换符返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00346">346</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00586">586</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="codepoint_8hpp_source.html#l00129">REPLACEMENT_VALUE</a>.</p>
 
@@ -891,11 +1933,11 @@ template&lt;typename T&gt; </div>
 <p>是否为辅助平面字符（需要UTF-16代理对） </p>
 <dl class="section return"><dt>返回</dt><dd>是辅助平面字符返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00364">364</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00604">604</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="codepoint_8hpp_source.html#l00131">MAX_VALUE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="codepoint_8hpp_source.html#l00372">needs_surrogate_pair()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00403">utf16_length()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="codepoint_8hpp_source.html#l00612">needs_surrogate_pair()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00643">utf16_length()</a>.</p>
 
 </div>
 </div>
@@ -940,7 +1982,7 @@ template&lt;typename T&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="codepoint_8hpp_source.html#l00140">is_high_surrogate()</a>, <a class="el" href="codepoint_8hpp_source.html#l00151">is_low_surrogate()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00131">MAX_VALUE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="codepoint_8hpp_source.html#l00299">codepoint()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="codepoint_8hpp_source.html#l00507">codepoint()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00552">write_utf8()</a>.</p>
 
 </div>
 </div>
@@ -970,9 +2012,9 @@ template&lt;typename T&gt; </div>
 <p>是否需要UTF-16代理对表示 </p>
 <dl class="section return"><dt>返回</dt><dd>需要代理对返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00372">372</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00612">612</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="codepoint_8hpp_source.html#l00364">is_supplementary()</a>.</p>
+<p class="reference">引用了 <a class="el" href="codepoint_8hpp_source.html#l00604">is_supplementary()</a>.</p>
 
 </div>
 </div>
@@ -1069,11 +2111,7 @@ template&lt;typename T&gt; </div>
 <p>获取码点的char32_t值 </p>
 <dl class="section return"><dt>返回</dt><dd>UTF-32字符 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00340">340</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="codepoint_8hpp_source.html#l00340">to_char32()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="codepoint_8hpp_source.html#l00340">to_char32()</a>.</p>
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00580">580</a> 行定义.</p>
 
 </div>
 </div>
@@ -1087,7 +2125,7 @@ template&lt;typename T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::codepoint::utf16_length </td>
+          <td class="memname">size_t neforce::codepoint::utf16_length </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -1104,9 +2142,9 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>码元数（1~2）</dd></dl>
 <p>BMP字符需要1个码元，辅助平面字符需要2个码元（代理对）。 </p>
 
-<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00403">403</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00643">643</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="codepoint_8hpp_source.html#l00364">is_supplementary()</a>.</p>
+<p class="reference">引用了 <a class="el" href="codepoint_8hpp_source.html#l00604">is_supplementary()</a>.</p>
 
 </div>
 </div>
@@ -1120,7 +2158,7 @@ template&lt;typename T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::codepoint::utf8_length </td>
+          <td class="memname">size_t neforce::codepoint::utf8_length </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -1134,7 +2172,7 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>UTF-8编码后的字节数 </p>
-<dl class="section return"><dt>返回</dt><dd>字节数（1~4）</dd></dl>
+<dl class="section return"><dt>返回</dt><dd>字节数</dd></dl>
 <p>根据码点值计算所需UTF-8编码长度：</p><ul>
 <li>U+0000 ~ U+007F: 1字节</li>
 <li>U+0080 ~ U+07FF: 2字节</li>
@@ -1142,7 +2180,7 @@ template&lt;typename T&gt; </div>
 <li>U+10000 ~ U+10FFFF: 4字节 </li>
 </ul>
 
-<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00384">384</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00624">624</a> 行定义.</p>
 
 </div>
 </div>
@@ -1172,11 +2210,49 @@ template&lt;typename T&gt; </div>
 <p>获取码点的uint32_t值 </p>
 <dl class="section return"><dt>返回</dt><dd>码点数值 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00327">327</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00533">533</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="codepoint_8hpp_source.html#l00327">value()</a>.</p>
+<p class="reference">引用了 <a class="el" href="codepoint_8hpp_source.html#l00533">value()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="codepoint_8hpp_source.html#l00315">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00308">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00299">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00240">from_utf32()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00327">value()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="codepoint_8hpp_source.html#l00521">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00514">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00507">codepoint()</a>, <a class="el" href="codepoint_8hpp_source.html#l00240">from_utf32()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00533">value()</a>.</p>
+
+</div>
+</div>
+<a id="a6ef8de2a8aea2d2735875683a98db8df" name="a6ef8de2a8aea2d2735875683a98db8df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ef8de2a8aea2d2735875683a98db8df">&#9670;&#160;</a></span>write_utf8()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::codepoint::write_utf8 </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>把码点编码为 UTF-8 写入缓冲区 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">buffer</td><td>至少 4 字节的缓冲区 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>写入的字节数（1 ~ 4） </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="codepoint_8hpp_source.html">codepoint.hpp</a> 第 <a class="el" href="codepoint_8hpp_source.html#l00552">552</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="codepoint_8hpp_source.html#l00179">is_valid_codepoint()</a> , 以及 <a class="el" href="codepoint_8hpp_source.html#l00129">REPLACEMENT_VALUE</a>.</p>
 
 </div>
 </div>
@@ -1197,7 +2273,7 @@ template&lt;typename T&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1codepoint.html">codepoint</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

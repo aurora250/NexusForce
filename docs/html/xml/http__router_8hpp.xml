@@ -1,765 +1,1033 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="http__router_8hpp" kind="file" language="C++">
     <compoundname>http_router.hpp</compoundname>
+    <includes refid="flat__unordered__map_8hpp" local="yes">NeForce/core/container/flat_unordered_map.hpp</includes>
+    <includes refid="shared__ptr_8hpp" local="yes">NeForce/core/memory/shared_ptr.hpp</includes>
     <includes refid="regex_8hpp" local="yes">NeForce/core/string/regex.hpp</includes>
-    <includes refid="http__filter_8hpp" local="yes">NeForce/network/http/http_filter.hpp</includes>
-    <includes refid="radix__router_8hpp" local="yes">NeForce/network/http/radix_router.hpp</includes>
+    <includes refid="http__filter_8hpp" local="yes">NeForce/network/http/filter/http_filter.hpp</includes>
     <includedby refid="http2__connection_8hpp" local="yes">http2_connection.hpp</includedby>
+    <includedby refid="http3__server_8hpp" local="yes">http3_server.hpp</includedby>
     <includedby refid="http__server_8hpp" local="yes">http_server.hpp</includedby>
     <incdepgraph>
-      <node id="6">
+      <node id="5">
         <label>NeForce/core/algorithm/compare.hpp</label>
         <link refid="algorithm_2compare_8hpp"/>
-        <childnode refid="7" relation="include">
+        <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
+        <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
       </node>
-      <node id="97">
+      <node id="51">
         <label>NeForce/core/algorithm/heap.hpp</label>
         <link refid="heap_8hpp"/>
-        <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="16">
-        <label>NeForce/core/algorithm/iterator.hpp</label>
-        <link refid="iterator_8hpp"/>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-      </node>
-      <node id="98">
-        <label>NeForce/core/algorithm/merge.hpp</label>
-        <link refid="merge_8hpp"/>
-        <childnode refid="29" relation="include">
-        </childnode>
-        <childnode refid="99" relation="include">
-        </childnode>
-      </node>
-      <node id="100">
-        <label>NeForce/core/algorithm/partition.hpp</label>
-        <link refid="partition_8hpp"/>
-        <childnode refid="29" relation="include">
-        </childnode>
-      </node>
-      <node id="8">
-        <label>NeForce/core/algorithm/search.hpp</label>
-        <link refid="search_8hpp"/>
-        <childnode refid="9" relation="include">
-        </childnode>
         <childnode refid="15" relation="include">
         </childnode>
-      </node>
-      <node id="29">
-        <label>NeForce/core/algorithm/shift.hpp</label>
-        <link refid="shift_8hpp"/>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
       </node>
-      <node id="96">
-        <label>NeForce/core/algorithm/sort.hpp</label>
-        <link refid="sort_8hpp"/>
-        <childnode refid="6" relation="include">
+      <node id="15">
+        <label>NeForce/core/algorithm/iterator.hpp</label>
+        <link refid="iterator_8hpp"/>
+        <childnode refid="16" relation="include">
         </childnode>
-        <childnode refid="97" relation="include">
-        </childnode>
-        <childnode refid="98" relation="include">
-        </childnode>
-        <childnode refid="100" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
       </node>
-      <node id="73">
-        <label>NeForce/core/algorithm/type_erase.hpp</label>
-        <link refid="type__erase_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-      </node>
-      <node id="57">
-        <label>NeForce/core/async/mutex.hpp</label>
-        <link refid="mutex_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="58" relation="include">
-        </childnode>
-        <childnode refid="59" relation="include">
+      <node id="53">
+        <label>NeForce/core/algorithm/merge.hpp</label>
+        <link refid="merge_8hpp"/>
+        <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="60" relation="include">
         </childnode>
       </node>
-      <node id="12">
-        <label>NeForce/core/config/c++config.hpp</label>
-        <link refid="c_09_09config_8hpp"/>
-        <childnode refid="13" relation="include">
+      <node id="72">
+        <label>NeForce/core/algorithm/partition.hpp</label>
+        <link refid="partition_8hpp"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>NeForce/core/algorithm/search.hpp</label>
+        <link refid="search_8hpp"/>
+        <childnode refid="8" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
       </node>
-      <node id="69">
-        <label>NeForce/core/config/msvc_intrinsic.hpp</label>
-        <link refid="msvc__intrinsic_8hpp"/>
-        <childnode refid="24" relation="include">
+      <node id="54">
+        <label>NeForce/core/algorithm/shift.hpp</label>
+        <link refid="shift_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
         </childnode>
       </node>
-      <node id="14">
-        <label>NeForce/core/config/version.hpp</label>
-        <link refid="version_8hpp_source"/>
-      </node>
-      <node id="58">
-        <label>NeForce/core/config/windef.hpp</label>
-        <link refid="windef_8hpp"/>
-        <childnode refid="12" relation="include">
+      <node id="4">
+        <label>NeForce/core/algorithm/sort.hpp</label>
+        <link refid="sort_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="5">
-        <label>NeForce/core/container/array.hpp</label>
-        <link refid="array_8hpp"/>
+      <node id="112">
+        <label>NeForce/core/algorithm/type_erase.hpp</label>
+        <link refid="type__erase_8hpp"/>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="29" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
-        <childnode refid="36" relation="include">
-        </childnode>
-        <childnode refid="28" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
       </node>
-      <node id="90">
-        <label>NeForce/core/container/buffer_chain.hpp</label>
-        <link refid="buffer__chain_8hpp_source"/>
-        <childnode refid="47" relation="include">
-        </childnode>
-        <childnode refid="91" relation="include">
+      <node id="74">
+        <label>NeForce/core/atomic/atomic.hpp</label>
+        <link refid="atomic_8hpp"/>
+        <childnode refid="75" relation="include">
         </childnode>
       </node>
-      <node id="95">
-        <label>NeForce/core/container/hashtable.hpp</label>
-        <link refid="hashtable_8hpp"/>
-        <childnode refid="96" relation="include">
+      <node id="75">
+        <label>NeForce/core/atomic/atomic_base.hpp</label>
+        <link refid="atomic__base_8hpp"/>
+        <childnode refid="76" relation="include">
         </childnode>
-        <childnode refid="3" relation="include">
+        <childnode refid="82" relation="include">
         </childnode>
-      </node>
-      <node id="94">
-        <label>NeForce/core/container/unordered_map.hpp</label>
-        <link refid="unordered__map_8hpp"/>
-        <childnode refid="95" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
-      </node>
-      <node id="3">
-        <label>NeForce/core/container/vector.hpp</label>
-        <link refid="vector_8hpp"/>
-        <childnode refid="4" relation="include">
+        <childnode refid="31" relation="include">
         </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-        <childnode refid="41" relation="include">
+        <childnode refid="83" relation="include">
         </childnode>
       </node>
-      <node id="17">
-        <label>NeForce/core/exception/debug.hpp</label>
-        <link refid="debug_8hpp"/>
-        <childnode refid="12" relation="include">
+      <node id="76">
+        <label>NeForce/core/atomic/atomic_wait.hpp</label>
+        <link refid="atomic__wait_8hpp"/>
+        <childnode refid="20" relation="include">
         </childnode>
-      </node>
-      <node id="83">
-        <label>NeForce/core/exception/errc.hpp</label>
-        <link refid="errc_8hpp"/>
-        <childnode refid="11" relation="include">
+        <childnode refid="77" relation="include">
         </childnode>
-        <childnode refid="84" relation="include">
+        <childnode refid="78" relation="include">
         </childnode>
       </node>
       <node id="82">
+        <label>NeForce/core/atomic/memory_order.hpp</label>
+        <link refid="memory__order_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>NeForce/core/config/c++config.hpp</label>
+        <link refid="c_09_09config_8hpp"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="108">
+        <label>NeForce/core/config/msvc_intrinsic.hpp</label>
+        <link refid="msvc__intrinsic_8hpp"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>NeForce/core/config/version.hpp</label>
+        <link refid="version_8hpp_source"/>
+      </node>
+      <node id="79">
+        <label>NeForce/core/config/windef.hpp</label>
+        <link refid="windef_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="64">
+        <label>NeForce/core/container/array.hpp</label>
+        <link refid="array_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>NeForce/core/container/flat_hashtable.hpp</label>
+        <link refid="flat__hashtable_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>NeForce/core/container/flat_unordered_map.hpp</label>
+        <link refid="flat__unordered__map_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="60">
+        <label>NeForce/core/container/vector.hpp</label>
+        <link refid="vector_8hpp"/>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>NeForce/core/exception/debug.hpp</label>
+        <link refid="debug_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="122">
+        <label>NeForce/core/exception/errc.hpp</label>
+        <link refid="errc_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="123" relation="include">
+        </childnode>
+      </node>
+      <node id="121">
         <label>NeForce/core/exception/error_category.hpp</label>
         <link refid="error__category_8hpp"/>
-        <childnode refid="83" relation="include">
+        <childnode refid="122" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="89" relation="include">
         </childnode>
       </node>
-      <node id="80">
+      <node id="119">
         <label>NeForce/core/exception/error_code.hpp</label>
         <link refid="error__code_8hpp"/>
-        <childnode refid="81" relation="include">
+        <childnode refid="120" relation="include">
         </childnode>
       </node>
-      <node id="81">
+      <node id="120">
         <label>NeForce/core/exception/error_condition.hpp</label>
         <link refid="error__condition_8hpp"/>
-        <childnode refid="82" relation="include">
+        <childnode refid="121" relation="include">
         </childnode>
       </node>
-      <node id="32">
+      <node id="56">
         <label>NeForce/core/exception/exception.hpp</label>
         <link refid="exception_8hpp"/>
         <childnode refid="20" relation="include">
         </childnode>
       </node>
-      <node id="79">
+      <node id="118">
         <label>NeForce/core/exception/system_exception.hpp</label>
         <link refid="system__exception_8hpp_source"/>
-        <childnode refid="32" relation="include">
+        <childnode refid="56" relation="include">
         </childnode>
-        <childnode refid="80" relation="include">
+        <childnode refid="119" relation="include">
         </childnode>
       </node>
-      <node id="43">
+      <node id="87">
         <label>NeForce/core/functional/function.hpp</label>
         <link refid="functional_2function_8hpp"/>
-        <childnode refid="44" relation="include">
+        <childnode refid="88" relation="include">
         </childnode>
-        <childnode refid="40" relation="include">
+        <childnode refid="56" relation="include">
         </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="9">
-        <label>NeForce/core/functional/functor.hpp</label>
-        <link refid="functor_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="23">
-        <label>NeForce/core/functional/hash.hpp</label>
-        <link refid="hash_8hpp"/>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-      </node>
-      <node id="30">
-        <label>NeForce/core/functional/invoke.hpp</label>
-        <link refid="invoke_8hpp"/>
-        <childnode refid="27" relation="include">
-        </childnode>
-      </node>
-      <node id="75">
-        <label>NeForce/core/interface/icharacter.hpp</label>
-        <link refid="icharacter_8hpp"/>
-        <childnode refid="76" relation="include">
-        </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-      </node>
-      <node id="35">
-        <label>NeForce/core/interface/icollector.hpp</label>
-        <link refid="icollector_8hpp"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-      </node>
-      <node id="22">
-        <label>NeForce/core/interface/icommon.hpp</label>
-        <link refid="icommon_8hpp"/>
-        <childnode refid="23" relation="include">
-        </childnode>
-      </node>
-      <node id="36">
-        <label>NeForce/core/interface/iiterator.hpp</label>
-        <link refid="iiterator_8hpp"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-      </node>
-      <node id="70">
-        <label>NeForce/core/interface/inumeric.hpp</label>
-        <link refid="inumeric_8hpp"/>
-        <childnode refid="11" relation="include">
-        </childnode>
-      </node>
-      <node id="66">
-        <label>NeForce/core/interface/iobject.hpp</label>
-        <link refid="iobject_8hpp"/>
-        <childnode refid="67" relation="include">
-        </childnode>
-      </node>
-      <node id="76">
-        <label>NeForce/core/interface/ipackage.hpp</label>
-        <link refid="ipackage_8hpp"/>
-        <childnode refid="22" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
         <childnode refid="70" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+      </node>
+      <node id="8">
+        <label>NeForce/core/functional/functor.hpp</label>
+        <link refid="functor_8hpp"/>
+        <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="67">
-        <label>NeForce/core/interface/istringify.hpp</label>
-        <link refid="istringify_8hpp"/>
+      <node id="52">
+        <label>NeForce/core/functional/invoke.hpp</label>
+        <link refid="invoke_8hpp"/>
+        <childnode refid="49" relation="include">
+        </childnode>
+      </node>
+      <node id="125">
+        <label>NeForce/core/hash/fnv.hpp</label>
+        <link refid="fnv_8hpp"/>
+        <childnode refid="57" relation="include">
+        </childnode>
+      </node>
+      <node id="47">
+        <label>NeForce/core/hash/hash.hpp</label>
+        <link refid="hash_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="96">
+        <label>NeForce/core/hash/xxhash.hpp</label>
+        <link refid="xxhash_8hpp"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="97" relation="include">
+        </childnode>
+      </node>
+      <node id="114">
+        <label>NeForce/core/interface/icharacter.hpp</label>
+        <link refid="icharacter_8hpp"/>
+        <childnode refid="115" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
+        </childnode>
+      </node>
+      <node id="65">
+        <label>NeForce/core/interface/icollector.hpp</label>
+        <link refid="icollector_8hpp"/>
+        <childnode refid="46" relation="include">
+        </childnode>
+      </node>
+      <node id="46">
+        <label>NeForce/core/interface/icommon.hpp</label>
+        <link refid="icommon_8hpp"/>
         <childnode refid="47" relation="include">
         </childnode>
       </node>
-      <node id="19">
-        <label>NeForce/core/iterator/iterator_traits.hpp</label>
-        <link refid="iterator__traits_8hpp"/>
+      <node id="66">
+        <label>NeForce/core/interface/iiterator.hpp</label>
+        <link refid="iiterator_8hpp"/>
+        <childnode refid="46" relation="include">
+        </childnode>
+      </node>
+      <node id="109">
+        <label>NeForce/core/interface/inumeric.hpp</label>
+        <link refid="inumeric_8hpp"/>
         <childnode refid="10" relation="include">
         </childnode>
       </node>
-      <node id="37">
+      <node id="105">
+        <label>NeForce/core/interface/iobject.hpp</label>
+        <link refid="iobject_8hpp"/>
+        <childnode refid="106" relation="include">
+        </childnode>
+      </node>
+      <node id="115">
+        <label>NeForce/core/interface/ipackage.hpp</label>
+        <link refid="ipackage_8hpp"/>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="109" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+      </node>
+      <node id="106">
+        <label>NeForce/core/interface/istringify.hpp</label>
+        <link refid="istringify_8hpp"/>
+        <childnode refid="89" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>NeForce/core/iterator/iterator_traits.hpp</label>
+        <link refid="iterator__traits_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="67">
         <label>NeForce/core/iterator/normal_iterator.hpp</label>
         <link refid="normal__iterator_8hpp"/>
-        <childnode refid="19" relation="include">
-        </childnode>
-      </node>
-      <node id="15">
-        <label>NeForce/core/iterator/reverse_iterator.hpp</label>
-        <link refid="reverse__iterator_8hpp"/>
-        <childnode refid="16" relation="include">
-        </childnode>
-      </node>
-      <node id="49">
-        <label>NeForce/core/memory/allocator_traits.hpp</label>
-        <link refid="allocator__traits_8hpp"/>
-        <childnode refid="42" relation="include">
-        </childnode>
-        <childnode refid="34" relation="include">
-        </childnode>
-      </node>
-      <node id="24">
-        <label>NeForce/core/memory/bit.hpp</label>
-        <link refid="bit_8hpp"/>
-        <childnode refid="11" relation="include">
-        </childnode>
-      </node>
-      <node id="42">
-        <label>NeForce/core/memory/construct.hpp</label>
-        <link refid="construct_8hpp"/>
         <childnode refid="18" relation="include">
         </childnode>
       </node>
-      <node id="25">
+      <node id="14">
+        <label>NeForce/core/iterator/reverse_iterator.hpp</label>
+        <link refid="reverse__iterator_8hpp"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="117">
+        <label>NeForce/core/locale/locale.hpp</label>
+        <link refid="locale_8hpp"/>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="118" relation="include">
+        </childnode>
+      </node>
+      <node id="61">
+        <label>NeForce/core/memory/allocator_traits.hpp</label>
+        <link refid="allocator__traits_8hpp"/>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>NeForce/core/memory/bit.hpp</label>
+        <link refid="bit_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="62">
+        <label>NeForce/core/memory/construct.hpp</label>
+        <link refid="construct_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="97">
         <label>NeForce/core/memory/endian.hpp</label>
         <link refid="endian_8hpp"/>
-        <childnode refid="10" relation="include">
+        <childnode refid="9" relation="include">
         </childnode>
       </node>
       <node id="20">
         <label>NeForce/core/memory/memory.hpp</label>
         <link refid="memory_2memory_8hpp"/>
-        <childnode refid="10" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
-      </node>
-      <node id="4">
-        <label>NeForce/core/memory/memory_view.hpp</label>
-        <link refid="memory__view_8hpp"/>
-        <childnode refid="5" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="37" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="34" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-      </node>
-      <node id="39">
-        <label>NeForce/core/memory/standard_allocator.hpp</label>
-        <link refid="standard__allocator_8hpp"/>
-        <childnode refid="40" relation="include">
-        </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-      </node>
-      <node id="99">
-        <label>NeForce/core/memory/temporary_buffer.hpp</label>
-        <link refid="temporary__buffer_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-        <childnode refid="41" relation="include">
-        </childnode>
-        <childnode refid="34" relation="include">
-        </childnode>
-      </node>
-      <node id="41">
-        <label>NeForce/core/memory/uninitialized.hpp</label>
-        <link refid="uninitialized_8hpp"/>
-        <childnode refid="29" relation="include">
-        </childnode>
-        <childnode refid="42" relation="include">
-        </childnode>
-      </node>
-      <node id="45">
-        <label>NeForce/core/memory/unique_ptr.hpp</label>
-        <link refid="unique__ptr_8hpp"/>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="30" relation="include">
+      </node>
+      <node id="63">
+        <label>NeForce/core/memory/memory_view.hpp</label>
+        <link refid="memory__view_8hpp"/>
+        <childnode refid="64" relation="include">
         </childnode>
-        <childnode refid="38" relation="include">
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+      </node>
+      <node id="70">
+        <label>NeForce/core/memory/new.hpp</label>
+        <link refid="new_8hpp_source"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="73">
+        <label>NeForce/core/memory/shared_ptr.hpp</label>
+        <link refid="shared__ptr_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="70" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+      </node>
+      <node id="69">
+        <label>NeForce/core/memory/standard_allocator.hpp</label>
+        <link refid="standard__allocator_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="70" relation="include">
+        </childnode>
+      </node>
+      <node id="71">
+        <label>NeForce/core/memory/uninitialized.hpp</label>
+        <link refid="uninitialized_8hpp"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+      </node>
+      <node id="84">
+        <label>NeForce/core/memory/unique_ptr.hpp</label>
+        <link refid="unique__ptr_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="85" relation="include">
+        </childnode>
+      </node>
+      <node id="57">
+        <label>NeForce/core/numeric/constants.hpp</label>
+        <link refid="constants_8hpp_source"/>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="107">
+        <label>NeForce/core/numeric/int128.hpp</label>
+        <link refid="int128_8hpp"/>
+        <childnode refid="108" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="109" relation="include">
         </childnode>
         <childnode refid="46" relation="include">
         </childnode>
       </node>
-      <node id="68">
-        <label>NeForce/core/numeric/int128.hpp</label>
-        <link refid="int128_8hpp"/>
-        <childnode refid="69" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-        <childnode refid="34" relation="include">
-        </childnode>
-        <childnode refid="70" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-      </node>
-      <node id="31">
+      <node id="55">
         <label>NeForce/core/numeric/math.hpp</label>
         <link refid="math_8hpp"/>
-        <childnode refid="32" relation="include">
+        <childnode refid="56" relation="include">
         </childnode>
-        <childnode refid="33" relation="include">
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
         </childnode>
       </node>
-      <node id="34">
+      <node id="58">
         <label>NeForce/core/numeric/numeric_traits.hpp</label>
         <link refid="numeric__traits_8hpp"/>
-        <childnode refid="11" relation="include">
+        <childnode refid="10" relation="include">
         </childnode>
       </node>
-      <node id="33">
+      <node id="59">
         <label>NeForce/core/numeric/numeric_types.hpp</label>
         <link refid="numeric__types_8hpp"/>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="34" relation="include">
+        <childnode refid="58" relation="include">
         </childnode>
       </node>
-      <node id="62">
+      <node id="101">
         <label>NeForce/core/numeric/ratio.hpp</label>
         <link refid="ratio_8hpp"/>
-        <childnode refid="63" relation="include">
+        <childnode refid="102" relation="include">
         </childnode>
       </node>
-      <node id="63">
+      <node id="102">
         <label>NeForce/core/numeric/static_numeric.hpp</label>
         <link refid="static__numeric_8hpp"/>
-        <childnode refid="24" relation="include">
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>NeForce/core/simd/arch/arm/bytes.hpp</label>
+        <link refid="arch_2arm_2bytes_8hpp_source"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="38">
+        <label>NeForce/core/simd/arch/arm/compare.hpp</label>
+        <link refid="simd_2arch_2arm_2compare_8hpp_source"/>
+        <childnode refid="37" relation="include">
+        </childnode>
+      </node>
+      <node id="41">
+        <label>NeForce/core/simd/arch/arm/memory.hpp</label>
+        <link refid="simd_2arch_2arm_2memory_8hpp_source"/>
+        <childnode refid="42" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
+        <label>NeForce/core/simd/arch/arm/sve_memory.hpp</label>
+        <link refid="sve__memory_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="34">
+        <label>NeForce/core/simd/arch/loongarch/bytes.hpp</label>
+        <link refid="arch_2loongarch_2bytes_8hpp_source"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>NeForce/core/simd/arch/loongarch/compare.hpp</label>
+        <link refid="simd_2arch_2loongarch_2compare_8hpp_source"/>
+        <childnode refid="37" relation="include">
+        </childnode>
+      </node>
+      <node id="44">
+        <label>NeForce/core/simd/arch/loongarch/memory.hpp</label>
+        <link refid="simd_2arch_2loongarch_2memory_8hpp_source"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>NeForce/core/simd/arch/riscv/bytes.hpp</label>
+        <link refid="arch_2riscv_2bytes_8hpp_source"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="39">
+        <label>NeForce/core/simd/arch/riscv/compare.hpp</label>
+        <link refid="simd_2arch_2riscv_2compare_8hpp"/>
+        <childnode refid="37" relation="include">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>NeForce/core/simd/arch/riscv/memory.hpp</label>
+        <link refid="simd_2arch_2riscv_2memory_8hpp_source"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>NeForce/core/simd/arch/x86/bytes.hpp</label>
+        <link refid="arch_2x86_2bytes_8hpp_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>NeForce/core/simd/arch/x86/compare.hpp</label>
+        <link refid="simd_2arch_2x86_2compare_8hpp_source"/>
+        <childnode refid="37" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>NeForce/core/simd/arch/x86/memory.hpp</label>
+        <link refid="simd_2arch_2x86_2memory_8hpp_source"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>NeForce/core/simd/bytes.hpp</label>
+        <link refid="bytes_8hpp"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
         </childnode>
         <childnode refid="34" relation="include">
         </childnode>
+      </node>
+      <node id="35">
+        <label>NeForce/core/simd/compare.hpp</label>
+        <link refid="simd_2compare_8hpp"/>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>NeForce/core/simd/memory.hpp</label>
+        <link refid="simd_2memory_8hpp"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>NeForce/core/simd/scalar/bytes.hpp</label>
+        <link refid="scalar_2bytes_8hpp_source"/>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="37">
+        <label>NeForce/core/simd/scalar/compare.hpp</label>
+        <link refid="simd_2scalar_2compare_8hpp_source"/>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>NeForce/core/simd/scalar/lane.hpp</label>
+        <link refid="lane_8hpp"/>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>NeForce/core/simd/scalar/memory.hpp</label>
+        <link refid="simd_2scalar_2memory_8hpp_source"/>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>NeForce/core/simd/types.hpp</label>
+        <link refid="simd_2types_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="90">
+        <label>NeForce/core/string/basic_string.hpp</label>
+        <link refid="basic__string_8hpp"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="91" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+      </node>
+      <node id="94">
+        <label>NeForce/core/string/basic_string_view.hpp</label>
+        <link refid="basic__string__view_8hpp"/>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="95" relation="include">
+        </childnode>
+        <childnode refid="92" relation="include">
+        </childnode>
+        <childnode refid="91" relation="include">
+        </childnode>
+      </node>
+      <node id="95">
+        <label>NeForce/core/string/char_traits.hpp</label>
+        <link refid="char__traits_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="96" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="91" relation="include">
+        </childnode>
+      </node>
+      <node id="92">
+        <label>NeForce/core/string/char_types.hpp</label>
+        <link refid="char__types_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="91">
+        <label>NeForce/core/string/charset.hpp</label>
+        <link refid="charset_8hpp"/>
+        <childnode refid="92" relation="include">
+        </childnode>
+      </node>
+      <node id="116">
+        <label>NeForce/core/string/codepoint.hpp</label>
+        <link refid="codepoint_8hpp"/>
+        <childnode refid="97" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
+        </childnode>
+      </node>
+      <node id="110">
+        <label>NeForce/core/string/format.hpp</label>
+        <link refid="format_8hpp"/>
+        <childnode refid="111" relation="include">
+        </childnode>
+        <childnode refid="117" relation="include">
+        </childnode>
+        <childnode refid="124" relation="include">
+        </childnode>
+      </node>
+      <node id="86">
+        <label>NeForce/core/string/regex.hpp</label>
+        <link refid="regex_8hpp"/>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="87" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
+        </childnode>
+      </node>
+      <node id="89">
+        <label>NeForce/core/string/string.hpp</label>
+        <link refid="string_8hpp"/>
+        <childnode refid="90" relation="include">
+        </childnode>
+      </node>
+      <node id="93">
+        <label>NeForce/core/string/string_view.hpp</label>
+        <link refid="string__view_8hpp"/>
+        <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="94" relation="include">
+        </childnode>
+      </node>
+      <node id="126">
+        <label>NeForce/core/string/to_numerics.hpp</label>
+        <link refid="to__numerics_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="107" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="111">
+        <label>NeForce/core/string/to_string.hpp</label>
+        <link refid="to__string_8hpp"/>
+        <childnode refid="112" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="106" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="113" relation="include">
+        </childnode>
+      </node>
+      <node id="113">
+        <label>NeForce/core/string/utf.hpp</label>
+        <link refid="utf_8hpp"/>
+        <childnode refid="114" relation="include">
+        </childnode>
+        <childnode refid="116" relation="include">
+        </childnode>
+      </node>
+      <node id="77">
+        <label>NeForce/core/sync/futex.hpp</label>
+        <link refid="futex_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="99">
+        <label>NeForce/core/sync/mutex.hpp</label>
+        <link refid="mutex_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+      </node>
+      <node id="78">
+        <label>NeForce/core/thread/this_thread.hpp</label>
+        <link refid="this__thread_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="80" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+      </node>
+      <node id="132">
+        <label>NeForce/core/time/datetime.hpp</label>
+        <link refid="datetime_8hpp"/>
+        <childnode refid="104" relation="include">
+        </childnode>
+      </node>
+      <node id="100">
+        <label>NeForce/core/time/duration.hpp</label>
+        <link refid="duration_8hpp"/>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="101" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>NeForce/core/typeinfo/concepts.hpp</label>
+        <link refid="concepts_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>NeForce/core/typeinfo/type_traits.hpp</label>
+        <link refid="type__traits_8hpp"/>
         <childnode refid="10" relation="include">
         </childnode>
       </node>
-      <node id="48">
-        <label>NeForce/core/string/basic_string.hpp</label>
-        <link refid="basic__string_8hpp"/>
-        <childnode refid="29" relation="include">
+      <node id="10">
+        <label>NeForce/core/typeinfo/types.hpp</label>
+        <link refid="typeinfo_2types_8hpp"/>
+        <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="3" relation="include">
+      </node>
+      <node id="130">
+        <label>NeForce/core/utility/any.hpp</label>
+        <link refid="utility_2any_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="88" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+      </node>
+      <node id="103">
+        <label>NeForce/core/utility/byte_size.hpp</label>
+        <link refid="byte__size_8hpp"/>
+        <childnode refid="104" relation="include">
+        </childnode>
+        <childnode refid="110" relation="include">
+        </childnode>
+        <childnode refid="126" relation="include">
+        </childnode>
+        <childnode refid="112" relation="include">
+        </childnode>
+      </node>
+      <node id="68">
+        <label>NeForce/core/utility/compressed_pair.hpp</label>
+        <link refid="compressed__pair_8hpp"/>
+        <childnode refid="46" relation="include">
+        </childnode>
+      </node>
+      <node id="85">
+        <label>NeForce/core/utility/deleter.hpp</label>
+        <link refid="deleter_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="48">
+        <label>NeForce/core/utility/integer_sequence.hpp</label>
+        <link refid="integer__sequence_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="128">
+        <label>NeForce/core/utility/none.hpp</label>
+        <link refid="none_8hpp"/>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="125" relation="include">
+        </childnode>
+      </node>
+      <node id="127">
+        <label>NeForce/core/utility/optional.hpp</label>
+        <link refid="optional_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="70" relation="include">
+        </childnode>
+        <childnode refid="128" relation="include">
+        </childnode>
+      </node>
+      <node id="104">
+        <label>NeForce/core/utility/packages.hpp</label>
+        <link refid="packages_8hpp"/>
+        <childnode refid="105" relation="include">
+        </childnode>
+        <childnode refid="107" relation="include">
+        </childnode>
+        <childnode refid="110" relation="include">
+        </childnode>
+        <childnode refid="126" relation="include">
+        </childnode>
+      </node>
+      <node id="45">
+        <label>NeForce/core/utility/pair.hpp</label>
+        <link refid="pair_8hpp"/>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
         </childnode>
         <childnode refid="49" relation="include">
         </childnode>
         <childnode refid="50" relation="include">
         </childnode>
-        <childnode refid="52" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
       </node>
-      <node id="53">
-        <label>NeForce/core/string/basic_string_view.hpp</label>
-        <link refid="basic__string__view_8hpp"/>
-        <childnode refid="36" relation="include">
-        </childnode>
-        <childnode refid="54" relation="include">
-        </childnode>
-        <childnode refid="51" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-      </node>
-      <node id="54">
-        <label>NeForce/core/string/char_traits.hpp</label>
-        <link refid="char__traits_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="34" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-      </node>
-      <node id="51">
-        <label>NeForce/core/string/char_types.hpp</label>
-        <link refid="char__types_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="50">
-        <label>NeForce/core/string/charset.hpp</label>
-        <link refid="charset_8hpp"/>
-        <childnode refid="51" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="77">
-        <label>NeForce/core/string/codepoint.hpp</label>
-        <link refid="codepoint_8hpp"/>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-      </node>
-      <node id="71">
-        <label>NeForce/core/string/format.hpp</label>
-        <link refid="format_8hpp"/>
-        <childnode refid="72" relation="include">
-        </childnode>
-        <childnode refid="78" relation="include">
-        </childnode>
-        <childnode refid="85" relation="include">
-        </childnode>
-      </node>
-      <node id="2">
-        <label>NeForce/core/string/regex.hpp</label>
-        <link refid="regex_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="43" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-        <childnode refid="55" relation="include">
-        </childnode>
-      </node>
-      <node id="47">
-        <label>NeForce/core/string/string.hpp</label>
-        <link refid="string_8hpp"/>
-        <childnode refid="48" relation="include">
-        </childnode>
-      </node>
-      <node id="52">
-        <label>NeForce/core/string/string_view.hpp</label>
-        <link refid="string__view_8hpp"/>
-        <childnode refid="53" relation="include">
-        </childnode>
-      </node>
-      <node id="86">
-        <label>NeForce/core/string/to_numerics.hpp</label>
-        <link refid="to__numerics_8hpp"/>
-        <childnode refid="31" relation="include">
-        </childnode>
-        <childnode refid="68" relation="include">
-        </childnode>
-        <childnode refid="52" relation="include">
-        </childnode>
-      </node>
-      <node id="72">
-        <label>NeForce/core/string/to_string.hpp</label>
-        <link refid="to__string_8hpp"/>
-        <childnode refid="73" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
-        <childnode refid="67" relation="include">
-        </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
-        <childnode refid="33" relation="include">
-        </childnode>
-        <childnode refid="74" relation="include">
-        </childnode>
-      </node>
-      <node id="74">
-        <label>NeForce/core/string/utf.hpp</label>
-        <link refid="utf_8hpp"/>
-        <childnode refid="75" relation="include">
-        </childnode>
-        <childnode refid="77" relation="include">
-        </childnode>
-      </node>
-      <node id="78">
-        <label>NeForce/core/system/locale.hpp</label>
-        <link refid="locale_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="79" relation="include">
-        </childnode>
-      </node>
-      <node id="101">
-        <label>NeForce/core/time/datetime.hpp</label>
-        <link refid="datetime_8hpp"/>
-        <childnode refid="65" relation="include">
-        </childnode>
-      </node>
-      <node id="61">
-        <label>NeForce/core/time/duration.hpp</label>
-        <link refid="duration_8hpp"/>
-        <childnode refid="31" relation="include">
-        </childnode>
-        <childnode refid="62" relation="include">
-        </childnode>
-      </node>
-      <node id="18">
-        <label>NeForce/core/typeinfo/concepts.hpp</label>
-        <link refid="concepts_8hpp"/>
-        <childnode refid="19" relation="include">
-        </childnode>
-      </node>
-      <node id="10">
-        <label>NeForce/core/typeinfo/type_traits.hpp</label>
-        <link refid="type__traits_8hpp"/>
-        <childnode refid="11" relation="include">
-        </childnode>
-      </node>
-      <node id="11">
-        <label>NeForce/core/typeinfo/types.hpp</label>
-        <link refid="typeinfo_2types_8hpp"/>
-        <childnode refid="12" relation="include">
-        </childnode>
-      </node>
-      <node id="92">
-        <label>NeForce/core/utility/any.hpp</label>
-        <link refid="utility_2any_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-      </node>
-      <node id="64">
-        <label>NeForce/core/utility/byte_size.hpp</label>
-        <link refid="byte__size_8hpp"/>
-        <childnode refid="65" relation="include">
-        </childnode>
-        <childnode refid="71" relation="include">
-        </childnode>
-        <childnode refid="86" relation="include">
-        </childnode>
-        <childnode refid="73" relation="include">
-        </childnode>
-      </node>
-      <node id="38">
-        <label>NeForce/core/utility/compressed_pair.hpp</label>
-        <link refid="compressed__pair_8hpp"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-      </node>
-      <node id="46">
-        <label>NeForce/core/utility/deleter.hpp</label>
-        <link refid="deleter_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="26">
-        <label>NeForce/core/utility/integer_sequence.hpp</label>
-        <link refid="integer__sequence_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="88">
-        <label>NeForce/core/utility/none.hpp</label>
-        <link refid="none_8hpp"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-      </node>
-      <node id="87">
-        <label>NeForce/core/utility/optional.hpp</label>
-        <link refid="optional_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="40" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="42" relation="include">
-        </childnode>
-        <childnode refid="88" relation="include">
-        </childnode>
-      </node>
-      <node id="65">
-        <label>NeForce/core/utility/packages.hpp</label>
-        <link refid="packages_8hpp"/>
-        <childnode refid="66" relation="include">
-        </childnode>
-        <childnode refid="68" relation="include">
-        </childnode>
-        <childnode refid="71" relation="include">
-        </childnode>
-        <childnode refid="86" relation="include">
-        </childnode>
-      </node>
-      <node id="21">
-        <label>NeForce/core/utility/pair.hpp</label>
-        <link refid="pair_8hpp"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="26" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
-      </node>
-      <node id="27">
+      <node id="49">
         <label>NeForce/core/utility/reference_wrapper.hpp</label>
         <link refid="reference__wrapper_8hpp"/>
-        <childnode refid="10" relation="include">
+        <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="85">
+      <node id="124">
         <label>NeForce/core/utility/tuple.hpp</label>
         <link refid="tuple_8hpp"/>
-        <childnode refid="21" relation="include">
-        </childnode>
-      </node>
-      <node id="102">
-        <label>NeForce/network/http/http_constants.hpp</label>
-        <link refid="http__constants_8hpp"/>
-        <childnode refid="79" relation="include">
-        </childnode>
-        <childnode refid="67" relation="include">
-        </childnode>
-      </node>
-      <node id="56">
-        <label>NeForce/network/http/http_filter.hpp</label>
-        <link refid="http__filter_8hpp"/>
-        <childnode refid="57" relation="include">
-        </childnode>
-        <childnode refid="43" relation="include">
-        </childnode>
         <childnode refid="45" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
+        <childnode refid="125" relation="include">
         </childnode>
-        <childnode refid="64" relation="include">
-        </childnode>
+      </node>
+      <node id="98">
+        <label>NeForce/network/http/filter/http_filter.hpp</label>
+        <link refid="http__filter_8hpp"/>
         <childnode refid="87" relation="include">
         </childnode>
-        <childnode refid="89" relation="include">
+        <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="99" relation="include">
+        </childnode>
+        <childnode refid="100" relation="include">
+        </childnode>
+        <childnode refid="103" relation="include">
+        </childnode>
+        <childnode refid="127" relation="include">
+        </childnode>
+        <childnode refid="129" relation="include">
+        </childnode>
+      </node>
+      <node id="133">
+        <label>NeForce/network/http/http_constants.hpp</label>
+        <link refid="http__constants_8hpp"/>
+        <childnode refid="106" relation="include">
+        </childnode>
+        <childnode refid="132" relation="include">
+        </childnode>
+        <childnode refid="134" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -767,69 +1035,78 @@
         <link refid="http__router_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="56" relation="include">
+        <childnode refid="73" relation="include">
         </childnode>
-        <childnode refid="103" relation="include">
+        <childnode refid="86" relation="include">
+        </childnode>
+        <childnode refid="98" relation="include">
         </childnode>
       </node>
-      <node id="89">
+      <node id="129">
         <label>NeForce/network/http/http_server_message.hpp</label>
         <link refid="http__server__message_8hpp"/>
-        <childnode refid="90" relation="include">
+        <childnode refid="87" relation="include">
         </childnode>
-        <childnode refid="92" relation="include">
+        <childnode refid="130" relation="include">
         </childnode>
-        <childnode refid="93" relation="include">
+        <childnode refid="127" relation="include">
+        </childnode>
+        <childnode refid="131" relation="include">
         </childnode>
       </node>
-      <node id="93">
+      <node id="131">
         <label>NeForce/network/http/http_session.hpp</label>
         <link refid="http__session_8hpp"/>
-        <childnode refid="94" relation="include">
+        <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="101" relation="include">
+        <childnode refid="73" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
+        <childnode refid="99" relation="include">
         </childnode>
-        <childnode refid="102" relation="include">
+        <childnode refid="132" relation="include">
         </childnode>
-      </node>
-      <node id="103">
-        <label>NeForce/network/http/radix_router.hpp</label>
-        <link refid="radix__router_8hpp"/>
-        <childnode refid="43" relation="include">
+        <childnode refid="100" relation="include">
         </childnode>
-        <childnode refid="89" relation="include">
+        <childnode refid="133" relation="include">
         </childnode>
       </node>
-      <node id="13">
+      <node id="134">
+        <label>NeForce/network/util/network_exception.hpp</label>
+        <link refid="network__exception_8hpp_source"/>
+        <childnode refid="118" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
         <label>cassert</label>
       </node>
-      <node id="84">
+      <node id="123">
         <label>cerrno</label>
       </node>
-      <node id="7">
+      <node id="30">
+        <label>immintrin.h</label>
+      </node>
+      <node id="6">
         <label>initializer_list</label>
       </node>
-      <node id="40">
+      <node id="31">
+        <label>intrin.h</label>
+      </node>
+      <node id="83">
+        <label>intrin0.inl.h</label>
+      </node>
+      <node id="19">
         <label>new</label>
       </node>
-      <node id="55">
-        <label>pcre2.h</label>
+      <node id="80">
+        <label>processthreadsapi.h</label>
       </node>
-      <node id="60">
-        <label>pthread.h</label>
-      </node>
-      <node id="59">
+      <node id="81">
         <label>synchapi.h</label>
       </node>
-      <node id="91">
-        <label>sys/uio.h</label>
-      </node>
-      <node id="44">
+      <node id="88">
         <label>typeinfo</label>
       </node>
-      <node id="28">
+      <node id="50">
         <label>utility</label>
       </node>
     </incdepgraph>
@@ -838,6 +1115,10 @@
         <label>http2_connection.hpp</label>
         <link refid="http2__connection_8hpp"/>
       </node>
+      <node id="3">
+        <label>http3_server.hpp</label>
+        <link refid="http3__server_8hpp"/>
+      </node>
       <node id="1">
         <label>http_router.hpp</label>
         <link refid="http__router_8hpp"/>
@@ -845,128 +1126,360 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
       </node>
-      <node id="3">
+      <node id="4">
         <label>http_server.hpp</label>
         <link refid="http__server_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>websocket_proxy.hpp</label>
+        <link refid="websocket__proxy_8hpp"/>
       </node>
     </invincdepgraph>
     <innerclass refid="classneforce_1_1http_1_1http__router" prot="public">neforce::http::http_router</innerclass>
     <innerclass refid="structneforce_1_1http_1_1http__router_1_1route__entry" prot="private">neforce::http::http_router::route_entry</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http__router_1_1route__match" prot="private">neforce::http::http_router::route_match</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http__route__builder" prot="public">neforce::http::http_route_builder</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http__route__group" prot="public">neforce::http::http_route_group</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http__route__group_1_1state" prot="private">neforce::http::http_route_group::state</innerclass>
     <innernamespace refid="namespaceneforce">neforce</innernamespace>
     <innernamespace refid="namespaceneforce_1_1http">neforce::http</innernamespace>
     <briefdescription>
 <para>HTTP路由器实现 </para>
     </briefdescription>
     <detaileddescription>
-<para>此文件提供了HTTP路由器的实现，支持路径匹配、参数提取、 中间件链和异常处理等功能。 </para>
+<para>此文件提供了HTTP路由器的实现，支持路径匹配、参数提取、中间件链和异常处理等功能。</para>
+<para>在基础路由之上提供三项能力：<itemizedlist>
+<listitem><para>路由分组：<computeroutput>router.group("/api/v1", middleware)</computeroutput>，组内注册自动拼接前缀并共享中间件</para>
+</listitem><listitem><para>内容协商：<computeroutput>produces(...)</computeroutput> / <computeroutput>consumes(...)</computeroutput> 声明媒体类型，按 Accept 的 q 值与 Content-Type 选择路由</para>
+</listitem><listitem><para>路由优先级：<computeroutput>priority(...)</computeroutput> 为同路径的多个候选指定显式次序 </para>
+</listitem></itemizedlist>
+</para>
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>NEFORCE_NETWORK_HTTP_HTTP_ROUTER_HPP__</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_NETWORK_HTTP_HTTP_ROUTER_HPP__</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
-<codeline lineno="11"><highlight class="normal"></highlight></codeline>
-<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="regex_8hpp" kindref="compound">NeForce/core/string/regex.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="http__filter_8hpp" kindref="compound">NeForce/network/http/http_filter.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="radix__router_8hpp" kindref="compound">NeForce/network/http/radix_router.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="15"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
-<codeline lineno="16"><highlight class="normal">NEFORCE_BEGIN_HTTP__</highlight></codeline>
-<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="flat__unordered__map_8hpp" kindref="compound">NeForce/core/container/flat_unordered_map.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="shared__ptr_8hpp" kindref="compound">NeForce/core/memory/shared_ptr.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="regex_8hpp" kindref="compound">NeForce/core/string/regex.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="http__filter_8hpp" kindref="compound">NeForce/network/http/filter/http_filter.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
+<codeline lineno="21"><highlight class="normal">NEFORCE_BEGIN_HTTP__</highlight></codeline>
 <codeline lineno="22"><highlight class="normal"></highlight></codeline>
-<codeline lineno="78" refid="classneforce_1_1http_1_1http__router" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">NEFORCE_API<sp/><ref refid="classneforce_1_1http_1_1http__router_1a478a2ed8267811a8aee64289fa27e576" kindref="member">http_router</ref><sp/>{</highlight></codeline>
-<codeline lineno="79"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="80" refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>=<sp/><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt;void(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;,<sp/><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref>&amp;)&gt;;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="81" refid="classneforce_1_1http_1_1http__router_1a5d0e43951acf307e92ad5b892604b69d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1http_1_1http__router_1a5d0e43951acf307e92ad5b892604b69d" kindref="member">exception_handler_t</ref><sp/>=<sp/><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt;void(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;,<sp/><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref>&amp;,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1exception" kindref="compound">exception</ref>&amp;)&gt;;<sp/></highlight></codeline>
-<codeline lineno="82"><highlight class="normal"></highlight></codeline>
-<codeline lineno="83"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">route_entry<sp/>{</highlight></codeline>
-<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>pattern;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1optional" kindref="compound">optional&lt;regex&gt;</ref><sp/>regex_pattern;<sp/></highlight></codeline>
-<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;string&gt;</ref><sp/>param_names;<sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>is_regex<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="91"><highlight class="normal"></highlight></codeline>
-<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map&lt;string, vector&lt;route_entry&gt;</ref>&gt;<sp/>routes_;<sp/></highlight></codeline>
-<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map&lt;string, route_trie&gt;</ref><sp/>tries_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__filter__chain" kindref="compound">http_filter_chain</ref><sp/>middleware_chain_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="95"><highlight class="normal"></highlight></codeline>
-<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/>http_handler_t<sp/>not_found_handler_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/>http_handler_t<sp/>method_not_allowed_handler_;<sp/></highlight></codeline>
-<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/>exception_handler_t<sp/>exception_handler_;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="99"><highlight class="normal"></highlight></codeline>
-<codeline lineno="100"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="101" refid="classneforce_1_1http_1_1http__router_1ada4c4d05455f2dc9c9e731508f92746c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1ada4c4d05455f2dc9c9e731508f92746c" kindref="member">case_sensitive</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;<sp/><sp/></highlight></codeline>
-<codeline lineno="102" refid="classneforce_1_1http_1_1http__router_1a58c8371e919e0b8f409b587b00260f5f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a58c8371e919e0b8f409b587b00260f5f" kindref="member">strict_routing</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/></highlight></codeline>
-<codeline lineno="103"><highlight class="normal"></highlight></codeline>
-<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>TODO:<sp/>Content<sp/>negotiation<sp/>—<sp/>auto-select<sp/>handler<sp/>based<sp/>on<sp/>request<sp/>Accept<sp/>header,<sp/>support<sp/>produces/consumes<sp/>qualifiers</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>TODO:<sp/>Route<sp/>grouping<sp/>/<sp/>prefix<sp/>—<sp/>support<sp/>route<sp/>group<sp/>with<sp/>shared<sp/>path<sp/>prefix<sp/>(e.g.,<sp/>router.group(&quot;/api/v1&quot;,<sp/>...))</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>TODO:<sp/>Route<sp/>ordering<sp/>/<sp/>priority<sp/>—<sp/>allow<sp/>explicit<sp/>priority<sp/>for<sp/>route<sp/>matching<sp/>when<sp/>multiple<sp/>patterns<sp/>overlap</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="107"><highlight class="normal"></highlight></codeline>
-<codeline lineno="108"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>find_handler(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1http_1_1http__method" kindref="compound">http_method</ref>&amp;<sp/>method,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;<sp/>request);</highlight></codeline>
-<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>resolve_handler(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;<sp/>request,<sp/><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref>&amp;<sp/>response);</highlight></codeline>
-<codeline lineno="111"><highlight class="normal"></highlight></codeline>
-<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setup_default_handlers();</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">http_router;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">http_route_builder;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">http_route_group;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106" refid="classneforce_1_1http_1_1http__router" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">NEFORCE_API<sp/>http_router<sp/>{</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="108" refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>=<sp/>function&lt;void(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;,<sp/><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref>&amp;)&gt;;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="109" refid="classneforce_1_1http_1_1http__router_1a5d0e43951acf307e92ad5b892604b69d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1http_1_1http__router_1a5d0e43951acf307e92ad5b892604b69d" kindref="member">exception_handler_t</ref><sp/>=<sp/>function&lt;void(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;,<sp/><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref>&amp;,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1exception" kindref="compound">exception</ref>&amp;)&gt;;<sp/></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">route_trie;</highlight></codeline>
 <codeline lineno="113"><highlight class="normal"></highlight></codeline>
-<codeline lineno="114"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="120" refid="classneforce_1_1http_1_1http__router_1a478a2ed8267811a8aee64289fa27e576" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__router_1a478a2ed8267811a8aee64289fa27e576" kindref="member">http_router</ref>();</highlight></codeline>
-<codeline lineno="121"><highlight class="normal"></highlight></codeline>
-<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__router_1a478a2ed8267811a8aee64289fa27e576" kindref="member">~http_router</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="123"><highlight class="normal"></highlight></codeline>
-<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__router_1a478a2ed8267811a8aee64289fa27e576" kindref="member">http_router</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a478a2ed8267811a8aee64289fa27e576" kindref="member">http_router</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__router_1a478a2ed8267811a8aee64289fa27e576" kindref="member">http_router</ref>&amp;<sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a478a2ed8267811a8aee64289fa27e576" kindref="member">http_router</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__router_1a478a2ed8267811a8aee64289fa27e576" kindref="member">http_router</ref>(<ref refid="classneforce_1_1http_1_1http__router_1a478a2ed8267811a8aee64289fa27e576" kindref="member">http_router</ref>&amp;&amp;)<sp/>noexcept<sp/>=<sp/>default;</highlight></codeline>
-<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__router_1a478a2ed8267811a8aee64289fa27e576" kindref="member">http_router</ref>&amp;<sp/>operator=(<ref refid="classneforce_1_1http_1_1http__router_1a478a2ed8267811a8aee64289fa27e576" kindref="member">http_router</ref>&amp;&amp;)<sp/>noexcept<sp/>=<sp/>default;</highlight></codeline>
-<codeline lineno="128"><highlight class="normal"></highlight></codeline>
-<codeline lineno="129" refid="classneforce_1_1http_1_1http__router_1a5718ab8050665d178b08135275fc9ef5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a5718ab8050665d178b08135275fc9ef5" kindref="member">get</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="130" refid="classneforce_1_1http_1_1http__router_1a26f0f5e0ae98e4ac2e5085c0221bdc29" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a26f0f5e0ae98e4ac2e5085c0221bdc29" kindref="member">post</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);<sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="131" refid="classneforce_1_1http_1_1http__router_1a9c3a857a5e758dfc83e4f6f587d61bd3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a9c3a857a5e758dfc83e4f6f587d61bd3" kindref="member">put</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="132" refid="classneforce_1_1http_1_1http__router_1ab51dd8e589636a9eb905cf42f3e32a1d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1ab51dd8e589636a9eb905cf42f3e32a1d" kindref="member">del</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="133" refid="classneforce_1_1http_1_1http__router_1a4c9c26690147f3dc7f0a5fe33e88fa3c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a4c9c26690147f3dc7f0a5fe33e88fa3c" kindref="member">head</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);<sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="134" refid="classneforce_1_1http_1_1http__router_1ae6290e1d01d06418beb2dbc1c8ee94d9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1ae6290e1d01d06418beb2dbc1c8ee94d9" kindref="member">options</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);<sp/></highlight></codeline>
-<codeline lineno="135" refid="classneforce_1_1http_1_1http__router_1abf5d8608f8861c5610f69a9503382ff6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1abf5d8608f8861c5610f69a9503382ff6" kindref="member">trace</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);<sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="136" refid="classneforce_1_1http_1_1http__router_1aa6912a7296e0a6398d9cfeb2333338a0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1aa6912a7296e0a6398d9cfeb2333338a0" kindref="member">connect</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);<sp/></highlight></codeline>
-<codeline lineno="137" refid="classneforce_1_1http_1_1http__router_1a7c8adb288389e2e2b0a34d062102498c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a7c8adb288389e2e2b0a34d062102498c" kindref="member">patch</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);<sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="138"><highlight class="normal"></highlight></codeline>
-<codeline lineno="144" refid="classneforce_1_1http_1_1http__router_1afe2bd99ee13c4ed2f82a7143d1d0d961" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1afe2bd99ee13c4ed2f82a7143d1d0d961" kindref="member">get_post</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
-<codeline lineno="145"><highlight class="normal"></highlight></codeline>
-<codeline lineno="151" refid="classneforce_1_1http_1_1http__router_1a50ece815c82f65e53a2373672c4e718e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a50ece815c82f65e53a2373672c4e718e" kindref="member">post_delete</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
-<codeline lineno="152"><highlight class="normal"></highlight></codeline>
-<codeline lineno="158" refid="classneforce_1_1http_1_1http__router_1a6f68fb6fb54d9c2df07bb5fc63fab060" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a6f68fb6fb54d9c2df07bb5fc63fab060" kindref="member">all</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
-<codeline lineno="159"><highlight class="normal"></highlight></codeline>
-<codeline lineno="171" refid="classneforce_1_1http_1_1http__router_1ad31ad6ffec62e3b025e40ce27bba371a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1ad31ad6ffec62e3b025e40ce27bba371a" kindref="member">route</ref>(const<sp/><ref refid="structneforce_1_1http_1_1http__method" kindref="compound">http_method</ref>&amp;<sp/>method,<sp/>const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>const<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref>&amp;<sp/>handler);</highlight></codeline>
-<codeline lineno="172"><highlight class="normal"></highlight></codeline>
-<codeline lineno="177" refid="classneforce_1_1http_1_1http__router_1ae7ea6e6e805fa9c1eada5f9e45f7ee70" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1ae7ea6e6e805fa9c1eada5f9e45f7ee70" kindref="member">use</ref>(<ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt;<ref refid="classneforce_1_1http_1_1http__filter" kindref="compound">http_filter</ref>&gt;<sp/>middleware)<sp/>{<sp/>middleware_chain_.add_filter(_NEFORCE<sp/><ref refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" kindref="member">move</ref>(middleware));<sp/>}</highlight></codeline>
-<codeline lineno="178"><highlight class="normal"></highlight></codeline>
-<codeline lineno="183" refid="classneforce_1_1http_1_1http__router_1abf3e2a26988e69309d20f46897bba9db" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__filter__chain" kindref="compound">http_filter_chain</ref>&amp;<sp/><ref refid="classneforce_1_1http_1_1http__router_1abf3e2a26988e69309d20f46897bba9db" kindref="member">middleware_chain</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>middleware_chain_;<sp/>}</highlight></codeline>
-<codeline lineno="184"><highlight class="normal"></highlight></codeline>
-<codeline lineno="189" refid="classneforce_1_1http_1_1http__router_1ac46c02f06116ce8818919e5eb9159f38" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1ac46c02f06116ce8818919e5eb9159f38" kindref="member">set_not_found_handler</ref>(<ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler)<sp/>{<sp/>not_found_handler_<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" kindref="member">move</ref>(handler);<sp/>}</highlight></codeline>
-<codeline lineno="190"><highlight class="normal"></highlight></codeline>
-<codeline lineno="195" refid="classneforce_1_1http_1_1http__router_1a343ee861790efd698bbb0f1ed5343f96" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a343ee861790efd698bbb0f1ed5343f96" kindref="member">set_method_not_allowed_handler</ref>(<ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler)<sp/>{</highlight></codeline>
-<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>method_not_allowed_handler_<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" kindref="member">move</ref>(handler);</highlight></codeline>
-<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="198"><highlight class="normal"></highlight></codeline>
-<codeline lineno="203" refid="classneforce_1_1http_1_1http__router_1a2c1e549b57861c57d607043d33c24b3d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a2c1e549b57861c57d607043d33c24b3d" kindref="member">set_exception_handler</ref>(<ref refid="classneforce_1_1http_1_1http__router_1a5d0e43951acf307e92ad5b892604b69d" kindref="member">exception_handler_t</ref><sp/>handler)<sp/>{<sp/>exception_handler_<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" kindref="member">move</ref>(handler);<sp/>}</highlight></codeline>
-<codeline lineno="204"><highlight class="normal"></highlight></codeline>
-<codeline lineno="218" refid="classneforce_1_1http_1_1http__router_1a80ba4a4d7b470d69ee8e574ae9558d82" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref><sp/><ref refid="classneforce_1_1http_1_1http__router_1a80ba4a4d7b470d69ee8e574ae9558d82" kindref="member">handle_request</ref>(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;<sp/>request);</highlight></codeline>
-<codeline lineno="219"><highlight class="normal"></highlight></codeline>
-<codeline lineno="235" refid="classneforce_1_1http_1_1http__router_1a0d4029cb509fae76c34b9711f1409a91" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a0d4029cb509fae76c34b9711f1409a91" kindref="member">handle_request_async</ref>(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref><sp/>request,<sp/><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">(<ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref>)&gt;<sp/>cb);</highlight></codeline>
-<codeline lineno="236"><highlight class="normal"></highlight></codeline>
-<codeline lineno="243" refid="classneforce_1_1http_1_1http__router_1a831e6206e17c75947c7fe358797973e9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a831e6206e17c75947c7fe358797973e9" kindref="member">has_route</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1http_1_1http__method" kindref="compound">http_method</ref>&amp;<sp/>method,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="244"><highlight class="normal"></highlight></codeline>
-<codeline lineno="249" refid="classneforce_1_1http_1_1http__router_1a32cec63e409c7956983743b0bf23e27b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a32cec63e409c7956983743b0bf23e27b" kindref="member">route_count</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
-<codeline lineno="250"><highlight class="normal"></highlight></codeline>
-<codeline lineno="254" refid="classneforce_1_1http_1_1http__router_1a4eb9123e2c0d70b6a20f03c18632e466" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a4eb9123e2c0d70b6a20f03c18632e466" kindref="member">clear_routes</ref>()<sp/>noexcept<sp/>{</highlight></codeline>
-<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>routes_.clear();</highlight></codeline>
-<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tries_.clear();</highlight></codeline>
-<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="258"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="259"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>HTTP</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">route_entry<sp/>{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>pattern;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1optional" kindref="compound">optional&lt;regex&gt;</ref><sp/>regex_pattern;<sp/></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;string&gt;</ref><sp/>param_names;<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>is_regex<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;string&gt;</ref><sp/>produces;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;string&gt;</ref><sp/>consumes;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>priority<sp/>=<sp/>0;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="group___crypto_1gga9a526b611e00b4fed372cf23285e7e2aafa1c731ead93e333a9180e16f968c01e" kindref="member">sequence</ref><sp/>=<sp/>0;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>path_specificity<sp/>=<sp/>0;<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">route_match<sp/>{</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="group___d_n_s_1ggaf089145255700aa06c27bd9442ec6a7da9acb44549b41563697bb490144ec6258" kindref="member">status</ref><sp/>{</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="http__constants_8hpp_1a29061e70490dc2afa6bbf6304e14d56ea6cfe61694ee1bb13ae719d47c2f80b7a" kindref="member">found</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="http__constants_8hpp_1a29061e70490dc2afa6bbf6304e14d56ea5537536f902d3acf25821aded362cdc9" kindref="member">not_acceptable</ref>,<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>unsupported_media,<sp/></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a7500611bf7030bc99d25c354e7b64714" kindref="member">not_found</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___d_n_s_1ggaf089145255700aa06c27bd9442ec6a7da9acb44549b41563697bb490144ec6258" kindref="member">status</ref><sp/>state<sp/>=<sp/>status::not_found;<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http_handler_t<sp/>handler;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;pair&lt;string, string&gt;</ref>&gt;<sp/>params;<sp/></highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>negotiated<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>content_type_dependent<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/>flat_unordered_map&lt;string,<sp/>vector&lt;route_entry&gt;&gt;<sp/>routes_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/>flat_unordered_map&lt;string,<sp/>vector&lt;route_entry&gt;&gt;<sp/>negotiated_routes_;<sp/></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/>flat_unordered_map&lt;string,<sp/>shared_ptr&lt;route_trie&gt;&gt;<sp/>tries_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/>http_filter_chain<sp/>middleware_chain_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>next_sequence_<sp/>=<sp/>0;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/>http_handler_t<sp/>not_found_handler_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/>http_handler_t<sp/>method_not_allowed_handler_;<sp/></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/>exception_handler_t<sp/>exception_handler_;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight></codeline>
+<codeline lineno="159"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="160" refid="classneforce_1_1http_1_1http__router_1ada4c4d05455f2dc9c9e731508f92746c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1ada4c4d05455f2dc9c9e731508f92746c" kindref="member">case_sensitive</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;<sp/><sp/></highlight></codeline>
+<codeline lineno="161" refid="classneforce_1_1http_1_1http__router_1a58c8371e919e0b8f409b587b00260f5f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a58c8371e919e0b8f409b587b00260f5f" kindref="member">strict_routing</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/></highlight></codeline>
+<codeline lineno="162"><highlight class="normal"></highlight></codeline>
+<codeline lineno="163"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">http_server;</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>find_handler(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1http_1_1http__method" kindref="compound">http_method</ref>&amp;<sp/>method,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;<sp/>request);</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>find_legacy_handler(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1http_1_1http__method" kindref="compound">http_method</ref>&amp;<sp/>method,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;<sp/>request);</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>allowed_methods(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>normalize_path(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>path_exists(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>has_negotiated_routes(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1http_1_1http__method" kindref="compound">http_method</ref>&amp;<sp/>method)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/>route_match<sp/>match_route(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1http_1_1http__method" kindref="compound">http_method</ref>&amp;<sp/>method,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;<sp/>request,</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>depth);</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>handle_exception(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;<sp/>request,<sp/><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref>&amp;<sp/>response,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1exception" kindref="compound">exception</ref>&amp;<sp/>e);</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>resolve_handler(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;<sp/>request,<sp/><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref>&amp;<sp/>response);</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>setup_default_handlers();</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"></highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>add_legacy_route(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>method,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref>&amp;<sp/>handler);</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>register_route(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>method,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler,<sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;string&gt;</ref><sp/>produces,</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;string&gt;</ref><sp/>consumes,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>priority);</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>dispatch_async(<ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr&lt;http_server_request&gt;</ref><sp/>request,</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>function&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">(<ref refid="structneforce_1_1http_1_1http__server__request" kindref="compound">http_server_request</ref>&amp;,<sp/><ref refid="structneforce_1_1http_1_1http__server__response" kindref="compound">http_server_response</ref>)&gt;<sp/>cb);</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"></highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">http_route_builder;</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">http_route_group;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="189"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/>http_router();</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/>~http_router()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/>http_router(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>http_router&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/>http_router&amp;<sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>http_router&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/>http_router(http_router&amp;&amp;)<sp/>noexcept<sp/>=<sp/>default;</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/>http_router&amp;<sp/>operator=(http_router&amp;&amp;)<sp/>noexcept<sp/>=<sp/>default;</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"></highlight></codeline>
+<codeline lineno="204" refid="classneforce_1_1http_1_1http__router_1a838429885c9750928866d83d0d07bef2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_builder<sp/><ref refid="classneforce_1_1http_1_1http__router_1a838429885c9750928866d83d0d07bef2" kindref="member">get</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight></codeline>
+<codeline lineno="212" refid="classneforce_1_1http_1_1http__router_1ad16eb9e2bd2630e6191295defa4481f8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_builder<sp/><ref refid="classneforce_1_1http_1_1http__router_1ad16eb9e2bd2630e6191295defa4481f8" kindref="member">post</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"></highlight></codeline>
+<codeline lineno="220" refid="classneforce_1_1http_1_1http__router_1a81862066fb6042f7530363f871cf6421" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_builder<sp/><ref refid="classneforce_1_1http_1_1http__router_1a81862066fb6042f7530363f871cf6421" kindref="member">put</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight></codeline>
+<codeline lineno="228" refid="classneforce_1_1http_1_1http__router_1a4094ea02c305e271fb6f5a418a2285bf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_builder<sp/><ref refid="classneforce_1_1http_1_1http__router_1a4094ea02c305e271fb6f5a418a2285bf" kindref="member">del</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"></highlight></codeline>
+<codeline lineno="236" refid="classneforce_1_1http_1_1http__router_1aef0d91b20cf018a0a53000a6db06dd9a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_builder<sp/><ref refid="classneforce_1_1http_1_1http__router_1aef0d91b20cf018a0a53000a6db06dd9a" kindref="member">head</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"></highlight></codeline>
+<codeline lineno="244" refid="classneforce_1_1http_1_1http__router_1a794bf60db70b6224fcc11ff11f664fc5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_builder<sp/><ref refid="classneforce_1_1http_1_1http__router_1a794bf60db70b6224fcc11ff11f664fc5" kindref="member">options</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"></highlight></codeline>
+<codeline lineno="252" refid="classneforce_1_1http_1_1http__router_1a8596dc182cb3515f4cbf8f81d1bb71b3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_builder<sp/><ref refid="classneforce_1_1http_1_1http__router_1a8596dc182cb3515f4cbf8f81d1bb71b3" kindref="member">trace</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"></highlight></codeline>
+<codeline lineno="260" refid="classneforce_1_1http_1_1http__router_1ae1d7f0e59ef7e87a3cc19fbb571f6fcd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_builder<sp/><ref refid="classneforce_1_1http_1_1http__router_1ae1d7f0e59ef7e87a3cc19fbb571f6fcd" kindref="member">connect</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
 <codeline lineno="261"><highlight class="normal"></highlight></codeline>
-<codeline lineno="262"><highlight class="normal">NEFORCE_END_HTTP__</highlight></codeline>
-<codeline lineno="263"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
-<codeline lineno="264"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_NETWORK_HTTP_HTTP_ROUTER_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="268" refid="classneforce_1_1http_1_1http__router_1a4079121225e591fa1100ee69857bb994" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_builder<sp/><ref refid="classneforce_1_1http_1_1http__router_1a4079121225e591fa1100ee69857bb994" kindref="member">patch</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"></highlight></codeline>
+<codeline lineno="275" refid="classneforce_1_1http_1_1http__router_1afe2bd99ee13c4ed2f82a7143d1d0d961" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1afe2bd99ee13c4ed2f82a7143d1d0d961" kindref="member">get_post</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"></highlight></codeline>
+<codeline lineno="282" refid="classneforce_1_1http_1_1http__router_1a50ece815c82f65e53a2373672c4e718e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a50ece815c82f65e53a2373672c4e718e" kindref="member">post_delete</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"></highlight></codeline>
+<codeline lineno="289" refid="classneforce_1_1http_1_1http__router_1a6f68fb6fb54d9c2df07bb5fc63fab060" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a6f68fb6fb54d9c2df07bb5fc63fab060" kindref="member">all</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="290"><highlight class="normal"></highlight></codeline>
+<codeline lineno="307" refid="classneforce_1_1http_1_1http__router_1a044bcb1fb8738f5e8dae3d9bf555f9b1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_builder<sp/><ref refid="classneforce_1_1http_1_1http__router_1a044bcb1fb8738f5e8dae3d9bf555f9b1" kindref="member">route</ref>(const<sp/><ref refid="structneforce_1_1http_1_1http__method" kindref="compound">http_method</ref>&amp;<sp/>method,<sp/>const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>const<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref>&amp;<sp/>handler);</highlight></codeline>
+<codeline lineno="308"><highlight class="normal"></highlight></codeline>
+<codeline lineno="316" refid="classneforce_1_1http_1_1http__router_1ae069085765b4292315be57ed98a720a5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_builder<sp/><ref refid="classneforce_1_1http_1_1http__router_1a044bcb1fb8738f5e8dae3d9bf555f9b1" kindref="member">route</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>method,<sp/>const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="317"><highlight class="normal"></highlight></codeline>
+<codeline lineno="324" refid="classneforce_1_1http_1_1http__router_1ae02d3f1fe0f67380e00b897108412dd7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_group<sp/><ref refid="classneforce_1_1http_1_1http__router_1ae02d3f1fe0f67380e00b897108412dd7" kindref="member">group</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>prefix);</highlight></codeline>
+<codeline lineno="325"><highlight class="normal"></highlight></codeline>
+<codeline lineno="332"><highlight class="normal"><sp/><sp/><sp/><sp/>template<sp/>&lt;typename...<sp/>Middlewares&gt;</highlight></codeline>
+<codeline lineno="333"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_group<sp/><ref refid="classneforce_1_1http_1_1http__router_1ae02d3f1fe0f67380e00b897108412dd7" kindref="member">group</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>prefix,<sp/>Middlewares&amp;&amp;...<sp/>middlewares);</highlight></codeline>
+<codeline lineno="334"><highlight class="normal"></highlight></codeline>
+<codeline lineno="339" refid="classneforce_1_1http_1_1http__router_1ae7ea6e6e805fa9c1eada5f9e45f7ee70" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1ae7ea6e6e805fa9c1eada5f9e45f7ee70" kindref="member">use</ref>(<ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt;<ref refid="classneforce_1_1http_1_1http__filter" kindref="compound">http_filter</ref>&gt;<sp/>middleware);</highlight></codeline>
+<codeline lineno="340"><highlight class="normal"></highlight></codeline>
+<codeline lineno="345" refid="classneforce_1_1http_1_1http__router_1abf3e2a26988e69309d20f46897bba9db" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__filter__chain" kindref="compound">http_filter_chain</ref>&amp;<sp/><ref refid="classneforce_1_1http_1_1http__router_1abf3e2a26988e69309d20f46897bba9db" kindref="member">middleware_chain</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="346"><highlight class="normal"></highlight></codeline>
+<codeline lineno="351" refid="classneforce_1_1http_1_1http__router_1ac46c02f06116ce8818919e5eb9159f38" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1ac46c02f06116ce8818919e5eb9159f38" kindref="member">set_not_found_handler</ref>(<ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="352"><highlight class="normal"></highlight></codeline>
+<codeline lineno="357" refid="classneforce_1_1http_1_1http__router_1a343ee861790efd698bbb0f1ed5343f96" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a343ee861790efd698bbb0f1ed5343f96" kindref="member">set_method_not_allowed_handler</ref>(<ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="358"><highlight class="normal"></highlight></codeline>
+<codeline lineno="363" refid="classneforce_1_1http_1_1http__router_1a2c1e549b57861c57d607043d33c24b3d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a2c1e549b57861c57d607043d33c24b3d" kindref="member">set_exception_handler</ref>(<ref refid="classneforce_1_1http_1_1http__router_1a5d0e43951acf307e92ad5b892604b69d" kindref="member">exception_handler_t</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="364"><highlight class="normal"></highlight></codeline>
+<codeline lineno="381" refid="classneforce_1_1http_1_1http__router_1a80ba4a4d7b470d69ee8e574ae9558d82" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref><sp/><ref refid="classneforce_1_1http_1_1http__router_1a80ba4a4d7b470d69ee8e574ae9558d82" kindref="member">handle_request</ref>(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;<sp/>request);</highlight></codeline>
+<codeline lineno="382"><highlight class="normal"></highlight></codeline>
+<codeline lineno="396" refid="classneforce_1_1http_1_1http__router_1a0d4029cb509fae76c34b9711f1409a91" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a0d4029cb509fae76c34b9711f1409a91" kindref="member">handle_request_async</ref>(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref><sp/>request,<sp/>function&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">(<ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref>)&gt;<sp/>cb);</highlight></codeline>
+<codeline lineno="397"><highlight class="normal"></highlight></codeline>
+<codeline lineno="404" refid="classneforce_1_1http_1_1http__router_1a434aecd0e0e72b381ce4bd736d35363a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a434aecd0e0e72b381ce4bd736d35363a" kindref="member">handle_request_async_with_request</ref>(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref><sp/>request,<sp/>function&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;,<sp/><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref>)&gt;<sp/>cb);</highlight></codeline>
+<codeline lineno="405"><highlight class="normal"></highlight></codeline>
+<codeline lineno="412" refid="classneforce_1_1http_1_1http__router_1a831e6206e17c75947c7fe358797973e9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a831e6206e17c75947c7fe358797973e9" kindref="member">has_route</ref>(const<sp/><ref refid="structneforce_1_1http_1_1http__method" kindref="compound">http_method</ref>&amp;<sp/>method,<sp/>const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>)<sp/>const;</highlight></codeline>
+<codeline lineno="413"><highlight class="normal"></highlight></codeline>
+<codeline lineno="418" refid="classneforce_1_1http_1_1http__router_1a32cec63e409c7956983743b0bf23e27b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a32cec63e409c7956983743b0bf23e27b" kindref="member">route_count</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="419"><highlight class="normal"></highlight></codeline>
+<codeline lineno="423" refid="classneforce_1_1http_1_1http__router_1a4eb9123e2c0d70b6a20f03c18632e466" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__router_1a4eb9123e2c0d70b6a20f03c18632e466" kindref="member">clear_routes</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="424"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="425"><highlight class="normal"></highlight></codeline>
+<codeline lineno="426"><highlight class="normal"></highlight></codeline>
+<codeline lineno="443" refid="classneforce_1_1http_1_1http__route__builder" refkind="compound"><highlight class="normal">class<sp/>NEFORCE_API<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref><sp/>{</highlight></codeline>
+<codeline lineno="444"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">http_router;</highlight></codeline>
+<codeline lineno="445"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">http_route_group;</highlight></codeline>
+<codeline lineno="446"><highlight class="normal"></highlight></codeline>
+<codeline lineno="447"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="451" refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="452"><highlight class="normal"></highlight></codeline>
+<codeline lineno="458" refid="classneforce_1_1http_1_1http__route__builder_1a46a681e1ee8aa80d1a363b3f60181a69" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>(<ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;&amp;<sp/>other)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="459"><highlight class="normal"></highlight></codeline>
+<codeline lineno="465" refid="classneforce_1_1http_1_1http__route__builder_1a3a2c19cbbdb43ea9cbeb79ea95da9fae" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;<sp/>operator=(<ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;&amp;<sp/>other)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="466"><highlight class="normal"></highlight></codeline>
+<codeline lineno="472" refid="classneforce_1_1http_1_1http__route__builder_1a73793ae241ff468b54f7695e49b55e7e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>~<ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>();</highlight></codeline>
+<codeline lineno="473"><highlight class="normal"></highlight></codeline>
+<codeline lineno="474"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>(const<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;)<sp/>=<sp/>delete;</highlight></codeline>
+<codeline lineno="475"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;<sp/>operator=(const<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;)<sp/>=<sp/>delete;</highlight></codeline>
+<codeline lineno="476"><highlight class="normal"></highlight></codeline>
+<codeline lineno="484" refid="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe" kindref="member">produces</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>media_type);</highlight></codeline>
+<codeline lineno="485"><highlight class="normal"></highlight></codeline>
+<codeline lineno="491" refid="classneforce_1_1http_1_1http__route__builder_1a02dc1c4fd25249b56803575b57384d99" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe" kindref="member">produces</ref>(const<sp/><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&gt;&amp;<sp/>media_types);</highlight></codeline>
+<codeline lineno="492"><highlight class="normal"></highlight></codeline>
+<codeline lineno="498" refid="classneforce_1_1http_1_1http__route__builder_1ae87ab4622f77ef9b05b32849d1f03e24" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe" kindref="member">produces</ref>(std::initializer_list&lt;</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&gt;<sp/>media_types);</highlight></codeline>
+<codeline lineno="499"><highlight class="normal"></highlight></codeline>
+<codeline lineno="507"><highlight class="normal"><sp/><sp/><sp/><sp/>template<sp/>&lt;typename<sp/>First,<sp/>typename<sp/>Second,<sp/>typename...<sp/>Rest&gt;</highlight></codeline>
+<codeline lineno="508"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe" kindref="member">produces</ref>(First&amp;&amp;<sp/>first,<sp/>Second&amp;&amp;<sp/>second,<sp/>Rest&amp;&amp;...<sp/>rest);</highlight></codeline>
+<codeline lineno="509"><highlight class="normal"></highlight></codeline>
+<codeline lineno="518" refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e" kindref="member">consumes</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>media_type);</highlight></codeline>
+<codeline lineno="519"><highlight class="normal"></highlight></codeline>
+<codeline lineno="525" refid="classneforce_1_1http_1_1http__route__builder_1a7387be7353cb48319ba44a6fe2a34978" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e" kindref="member">consumes</ref>(const<sp/><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&gt;&amp;<sp/>media_types);</highlight></codeline>
+<codeline lineno="526"><highlight class="normal"></highlight></codeline>
+<codeline lineno="532" refid="classneforce_1_1http_1_1http__route__builder_1ac9fa4b0107512af72848950f9b952b3b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e" kindref="member">consumes</ref>(std::initializer_list&lt;</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&gt;<sp/>media_types);</highlight></codeline>
+<codeline lineno="533"><highlight class="normal"></highlight></codeline>
+<codeline lineno="541"><highlight class="normal"><sp/><sp/><sp/><sp/>template<sp/>&lt;typename<sp/>First,<sp/>typename<sp/>Second,<sp/>typename...<sp/>Rest&gt;</highlight></codeline>
+<codeline lineno="542"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e" kindref="member">consumes</ref>(First&amp;&amp;<sp/>first,<sp/>Second&amp;&amp;<sp/>second,<sp/>Rest&amp;&amp;...<sp/>rest);</highlight></codeline>
+<codeline lineno="543"><highlight class="normal"></highlight></codeline>
+<codeline lineno="549" refid="classneforce_1_1http_1_1http__route__builder_1aed26fc0946840e1ec3f446cec85420d5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1aed26fc0946840e1ec3f446cec85420d5" kindref="member">priority</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>value);</highlight></codeline>
+<codeline lineno="550"><highlight class="normal"></highlight></codeline>
+<codeline lineno="555" refid="classneforce_1_1http_1_1http__route__builder_1a2a5c56f56d0f99498eaad10c576c8008" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a2a5c56f56d0f99498eaad10c576c8008" kindref="member">valid</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="556"><highlight class="normal"></highlight></codeline>
+<codeline lineno="561" refid="classneforce_1_1http_1_1http__route__builder_1a258f7e0dc63f321d7625871bbd194703" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a258f7e0dc63f321d7625871bbd194703" kindref="member">commit</ref>();</highlight></codeline>
+<codeline lineno="562"><highlight class="normal"></highlight></codeline>
+<codeline lineno="563"><highlight class="normal">private:</highlight></codeline>
+<codeline lineno="564"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>(http_router&amp;<sp/>owner,<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>method,<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>http_router::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="565"><highlight class="normal"></highlight></codeline>
+<codeline lineno="566"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>commit_if_pending()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="567"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>add_media_type(<ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&gt;&amp;<sp/>target,<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>media_type);</highlight></codeline>
+<codeline lineno="568"><highlight class="normal"></highlight></codeline>
+<codeline lineno="569"><highlight class="normal"><sp/><sp/><sp/><sp/>http_router*<sp/>owner_{</highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="570"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>method_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="571"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>path_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="572"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__router_1a62a39543b8f3beea91a5d22f83dba54b" kindref="member">http_router::http_handler_t</ref><sp/>handler_;<sp/></highlight></codeline>
+<codeline lineno="573"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;string&gt;</ref><sp/>produces_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="574"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;string&gt;</ref><sp/>consumes_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="575"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>priority_{0};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="576"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>committed_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="577"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="578"><highlight class="normal"></highlight></codeline>
+<codeline lineno="595" refid="classneforce_1_1http_1_1http__route__group" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">NEFORCE_API<sp/>http_route_group<sp/>{</highlight></codeline>
+<codeline lineno="596"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">http_router;</highlight></codeline>
+<codeline lineno="597"><highlight class="normal"></highlight></codeline>
+<codeline lineno="598"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="599"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_group(http_route_group&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="600"><highlight class="normal"></highlight></codeline>
+<codeline lineno="601"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_group&amp;<sp/>operator=(http_route_group&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="602"><highlight class="normal"></highlight></codeline>
+<codeline lineno="603"><highlight class="normal"><sp/><sp/><sp/><sp/>~http_route_group()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="604"><highlight class="normal"></highlight></codeline>
+<codeline lineno="605"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_group(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>http_route_group&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="606"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_group&amp;<sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>http_route_group&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="607"><highlight class="normal"></highlight></codeline>
+<codeline lineno="612" refid="classneforce_1_1http_1_1http__route__group_1a899bb88169b287d187069c23499ec1d4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1a899bb88169b287d187069c23499ec1d4" kindref="member">valid</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="613"><highlight class="normal"></highlight></codeline>
+<codeline lineno="618" refid="classneforce_1_1http_1_1http__route__group_1abe4324fb6506b8369753fcd6297faad4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/>const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__group_1abe4324fb6506b8369753fcd6297faad4" kindref="member">prefix</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="619"><highlight class="normal"></highlight></codeline>
+<codeline lineno="625" refid="classneforce_1_1http_1_1http__route__group_1aeeaab6c298ec507b9cfb2c1a2604341a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1aeeaab6c298ec507b9cfb2c1a2604341a" kindref="member">use</ref>(<ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt;<ref refid="classneforce_1_1http_1_1http__filter" kindref="compound">http_filter</ref>&gt;<sp/>middleware);</highlight></codeline>
+<codeline lineno="626"><highlight class="normal"></highlight></codeline>
+<codeline lineno="632" refid="classneforce_1_1http_1_1http__route__group_1a2425225dd95f9d25c2bd855f14dc92d9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_group<sp/><ref refid="classneforce_1_1http_1_1http__route__group_1a2425225dd95f9d25c2bd855f14dc92d9" kindref="member">group</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__group_1abe4324fb6506b8369753fcd6297faad4" kindref="member">prefix</ref>);</highlight></codeline>
+<codeline lineno="633"><highlight class="normal"></highlight></codeline>
+<codeline lineno="640"><highlight class="normal"><sp/><sp/><sp/><sp/>template<sp/>&lt;typename...<sp/>Middlewares&gt;</highlight></codeline>
+<codeline lineno="641"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_group<sp/><ref refid="classneforce_1_1http_1_1http__route__group_1a2425225dd95f9d25c2bd855f14dc92d9" kindref="member">group</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__group_1abe4324fb6506b8369753fcd6297faad4" kindref="member">prefix</ref>,<sp/>Middlewares&amp;&amp;...<sp/>middlewares);</highlight></codeline>
+<codeline lineno="642"><highlight class="normal"></highlight></codeline>
+<codeline lineno="649" refid="classneforce_1_1http_1_1http__route__group_1abf1e3f1ed5ed5ad971eff7a9cc5500f9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder" kindref="compound">http_route_builder</ref><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1abf1e3f1ed5ed5ad971eff7a9cc5500f9" kindref="member">get</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>http_router::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="650"><highlight class="normal"></highlight></codeline>
+<codeline lineno="657" refid="classneforce_1_1http_1_1http__route__group_1a6fc19db06927ce7249107bfe7399c4b3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder" kindref="compound">http_route_builder</ref><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1a6fc19db06927ce7249107bfe7399c4b3" kindref="member">post</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>http_router::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="658"><highlight class="normal"></highlight></codeline>
+<codeline lineno="665" refid="classneforce_1_1http_1_1http__route__group_1a198c24e9ddf62ecd3604246db12858b1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder" kindref="compound">http_route_builder</ref><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1a198c24e9ddf62ecd3604246db12858b1" kindref="member">put</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>http_router::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="666"><highlight class="normal"></highlight></codeline>
+<codeline lineno="673" refid="classneforce_1_1http_1_1http__route__group_1a2c95a431442508baaf2c9dcdbef1c740" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder" kindref="compound">http_route_builder</ref><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1a2c95a431442508baaf2c9dcdbef1c740" kindref="member">del</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>http_router::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="674"><highlight class="normal"></highlight></codeline>
+<codeline lineno="681" refid="classneforce_1_1http_1_1http__route__group_1aeb81eb1324b25a7455e4a656ce2c1f53" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder" kindref="compound">http_route_builder</ref><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1aeb81eb1324b25a7455e4a656ce2c1f53" kindref="member">patch</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>http_router::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="682"><highlight class="normal"></highlight></codeline>
+<codeline lineno="689" refid="classneforce_1_1http_1_1http__route__group_1ad5e4533130527917002a80baedecea94" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder" kindref="compound">http_route_builder</ref><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1ad5e4533130527917002a80baedecea94" kindref="member">head</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>http_router::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="690"><highlight class="normal"></highlight></codeline>
+<codeline lineno="697" refid="classneforce_1_1http_1_1http__route__group_1ab76fd86f5b3c6c108b5aaf5cae90a154" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder" kindref="compound">http_route_builder</ref><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1ab76fd86f5b3c6c108b5aaf5cae90a154" kindref="member">options</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>http_router::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="698"><highlight class="normal"></highlight></codeline>
+<codeline lineno="706" refid="classneforce_1_1http_1_1http__route__group_1ad33a0c1b2853890c6cdca94df4c84cef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder" kindref="compound">http_route_builder</ref><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1ad33a0c1b2853890c6cdca94df4c84cef" kindref="member">route</ref>(const<sp/><ref refid="structneforce_1_1http_1_1http__method" kindref="compound">http_method</ref>&amp;<sp/>method,<sp/>const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>http_router::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="707"><highlight class="normal"></highlight></codeline>
+<codeline lineno="715" refid="classneforce_1_1http_1_1http__route__group_1a80a191d2fa6c69b2c651466017b1988e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__builder" kindref="compound">http_route_builder</ref><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1ad33a0c1b2853890c6cdca94df4c84cef" kindref="member">route</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>method,<sp/>const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>http_router::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="716"><highlight class="normal"></highlight></codeline>
+<codeline lineno="722" refid="classneforce_1_1http_1_1http__route__group_1a093e9b0420dd7d214745e99ebccdb441" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1a093e9b0420dd7d214745e99ebccdb441" kindref="member">get_post</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>http_router::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="723"><highlight class="normal"></highlight></codeline>
+<codeline lineno="729" refid="classneforce_1_1http_1_1http__route__group_1aa0b025bf9a7a1af355e1472d51b84d7d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1aa0b025bf9a7a1af355e1472d51b84d7d" kindref="member">post_delete</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>http_router::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="730"><highlight class="normal"></highlight></codeline>
+<codeline lineno="736" refid="classneforce_1_1http_1_1http__route__group_1ae9ed2ed06b8c06f2cd0b9194b9e3e777" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1ae9ed2ed06b8c06f2cd0b9194b9e3e777" kindref="member">all</ref>(const<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>,<sp/>http_router::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="737"><highlight class="normal"></highlight></codeline>
+<codeline lineno="738"><highlight class="normal">private:</highlight></codeline>
+<codeline lineno="743"><highlight class="normal"><sp/><sp/><sp/><sp/>struct<sp/>state<sp/>{</highlight></codeline>
+<codeline lineno="744"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1http_1_1http__route__group_1abe4324fb6506b8369753fcd6297faad4" kindref="member">prefix</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="745"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;shared_ptr&lt;http_filter_chain&gt;</ref>&gt;<sp/>chains;<sp/></highlight></codeline>
+<codeline lineno="746"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="747"><highlight class="normal"></highlight></codeline>
+<codeline lineno="748"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__group" kindref="compound">http_route_group</ref>()<sp/>noexcept<sp/>=<sp/>default;</highlight></codeline>
+<codeline lineno="749"><highlight class="normal"></highlight></codeline>
+<codeline lineno="750"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__route__group" kindref="compound">http_route_group</ref>(<ref refid="classneforce_1_1http_1_1http__router" kindref="compound">http_router</ref>&amp;<sp/>owner,<sp/><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt;state&gt;<sp/>group_state)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="751"><highlight class="normal"></highlight></codeline>
+<codeline lineno="752"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/>static<sp/><ref refid="classneforce_1_1http_1_1http__router" kindref="compound">http_router</ref>::http_handler_t<sp/>wrap_handler(const<sp/><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt;state&gt;&amp;<sp/>group_state,</highlight></codeline>
+<codeline lineno="753"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__router" kindref="compound">http_router</ref>::http_handler_t<sp/>handler);</highlight></codeline>
+<codeline lineno="754"><highlight class="normal"></highlight></codeline>
+<codeline lineno="755"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1http_1_1http__router" kindref="compound">http_router</ref>*<sp/>router_{</highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">};<sp/></highlight></codeline>
+<codeline lineno="756"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr&lt;state&gt;</ref><sp/>state_;<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="757"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="758"><highlight class="normal"></highlight></codeline>
+<codeline lineno="759"><highlight class="normal"></highlight></codeline>
+<codeline lineno="760"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal">...<sp/>Middlewares&gt;</highlight></codeline>
+<codeline lineno="761" refid="group___h_t_t_p_1gab04d6bd6b52d8d140b05f495fd773921" refkind="member"><highlight class="normal">http_route_group<sp/><ref refid="classneforce_1_1http_1_1http__router_1ae02d3f1fe0f67380e00b897108412dd7" kindref="member">http_router::group</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>prefix,<sp/>Middlewares&amp;&amp;...<sp/>middlewares)<sp/>{</highlight></codeline>
+<codeline lineno="762"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_group<sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref><sp/>=<sp/><ref refid="classneforce_1_1http_1_1http__router_1ae02d3f1fe0f67380e00b897108412dd7" kindref="member">group</ref>(prefix);</highlight></codeline>
+<codeline lineno="763"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>unused[]<sp/>=<sp/>{0,<sp/>(<ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>.use(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Middlewares&gt;</ref>(middlewares)),<sp/>0)...};</highlight></codeline>
+<codeline lineno="764"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(unused);</highlight></codeline>
+<codeline lineno="765"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>;</highlight></codeline>
+<codeline lineno="766"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="767"><highlight class="normal"></highlight></codeline>
+<codeline lineno="768"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal">...<sp/>Middlewares&gt;</highlight></codeline>
+<codeline lineno="769" refid="group___h_t_t_p_1gad57c9f37d25cf46b759b1962ccf0feba" refkind="member"><highlight class="normal">http_route_group<sp/><ref refid="classneforce_1_1http_1_1http__route__group_1a2425225dd95f9d25c2bd855f14dc92d9" kindref="member">http_route_group::group</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__group_1abe4324fb6506b8369753fcd6297faad4" kindref="member">prefix</ref>,<sp/>Middlewares&amp;&amp;...<sp/>middlewares)<sp/>{</highlight></codeline>
+<codeline lineno="770"><highlight class="normal"><sp/><sp/><sp/><sp/>http_route_group<sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref><sp/>=<sp/><ref refid="classneforce_1_1http_1_1http__route__group_1a2425225dd95f9d25c2bd855f14dc92d9" kindref="member">group</ref>(<ref refid="classneforce_1_1http_1_1http__route__group_1abe4324fb6506b8369753fcd6297faad4" kindref="member">prefix</ref>);</highlight></codeline>
+<codeline lineno="771"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>unused[]<sp/>=<sp/>{0,<sp/>(<ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>.use(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Middlewares&gt;</ref>(middlewares)),<sp/>0)...};</highlight></codeline>
+<codeline lineno="772"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(unused);</highlight></codeline>
+<codeline lineno="773"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>;</highlight></codeline>
+<codeline lineno="774"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="775"><highlight class="normal"></highlight></codeline>
+<codeline lineno="776"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>First,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Second,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal">...<sp/>Rest&gt;</highlight></codeline>
+<codeline lineno="777" refid="group___h_t_t_p_1ga8ce0cf9fab48390d82851e3f4e08a18b" refkind="member"><highlight class="normal"><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1ac1d994e92597ccdab28180da3edfc0fe" kindref="member">http_route_builder::produces</ref>(First&amp;&amp;<sp/>first,<sp/>Second&amp;&amp;<sp/>second,<sp/>Rest&amp;&amp;...<sp/>rest)<sp/>{</highlight></codeline>
+<codeline lineno="778"><highlight class="normal"><sp/><sp/><sp/><sp/>add_media_type(produces_,<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;First&gt;</ref>(first)));</highlight></codeline>
+<codeline lineno="779"><highlight class="normal"><sp/><sp/><sp/><sp/>add_media_type(produces_,<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Second&gt;</ref>(second)));</highlight></codeline>
+<codeline lineno="780"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>unused[]<sp/>=<sp/>{0,<sp/>(add_media_type(produces_,<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Rest&gt;</ref>(rest))),<sp/>0)...};</highlight></codeline>
+<codeline lineno="781"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(unused);</highlight></codeline>
+<codeline lineno="782"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="783"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="784"><highlight class="normal"></highlight></codeline>
+<codeline lineno="785"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>First,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Second,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal">...<sp/>Rest&gt;</highlight></codeline>
+<codeline lineno="786" refid="group___h_t_t_p_1ga9635a4af078859c247a015f36b194741" refkind="member"><highlight class="normal"><ref refid="classneforce_1_1http_1_1http__route__builder_1a318ab55105823d38fa691b54fc65b1ad" kindref="member">http_route_builder</ref>&amp;<sp/><ref refid="classneforce_1_1http_1_1http__route__builder_1aa764c963730ef561d3a6e3782678c01e" kindref="member">http_route_builder::consumes</ref>(First&amp;&amp;<sp/>first,<sp/>Second&amp;&amp;<sp/>second,<sp/>Rest&amp;&amp;...<sp/>rest)<sp/>{</highlight></codeline>
+<codeline lineno="787"><highlight class="normal"><sp/><sp/><sp/><sp/>add_media_type(consumes_,<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;First&gt;</ref>(first)));</highlight></codeline>
+<codeline lineno="788"><highlight class="normal"><sp/><sp/><sp/><sp/>add_media_type(consumes_,<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Second&gt;</ref>(second)));</highlight></codeline>
+<codeline lineno="789"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>unused[]<sp/>=<sp/>{0,<sp/>(add_media_type(consumes_,<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Rest&gt;</ref>(rest))),<sp/>0)...};</highlight></codeline>
+<codeline lineno="790"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">void</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(unused);</highlight></codeline>
+<codeline lineno="791"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="792"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="793"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>HTTP</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="795"><highlight class="normal"></highlight></codeline>
+<codeline lineno="796"><highlight class="normal">NEFORCE_END_HTTP__</highlight></codeline>
+<codeline lineno="797"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
+<codeline lineno="798"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_NETWORK_HTTP_HTTP_ROUTER_HPP__</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_router.hpp"/>
   </compounddef>

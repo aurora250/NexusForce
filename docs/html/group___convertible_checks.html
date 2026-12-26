@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 可转换性检查</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___convertible_checks.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___convertible_checks.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -118,26 +139,26 @@ $(function(){initNavTree('group___convertible_checks.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 类型定义</h2></td></tr>
 <tr class="memitem:ga4b07ee011940a63c49ccbf4dd78ece3e" id="r_ga4b07ee011940a63c49ccbf4dd78ece3e"><td class="memTemplParams" colspan="2">template&lt;typename ToElement, typename FromElement&gt; </td></tr>
-<tr class="memitem:ga4b07ee011940a63c49ccbf4dd78ece3e template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga4b07ee011940a63c49ccbf4dd78ece3e">neforce::is_array_convertible</a> = <a class="el" href="structneforce_1_1is__convertible.html">is_convertible</a>&lt;FromElement (*)[], ToElement (*)[]&gt;</td></tr>
+<tr class="memitem:ga4b07ee011940a63c49ccbf4dd78ece3e template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga4b07ee011940a63c49ccbf4dd78ece3e">neforce::is_array_convertible</a></td></tr>
 <tr class="memdesc:ga4b07ee011940a63c49ccbf4dd78ece3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断数组元素类型FromElement是否可以转换为ToElement  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
 <tr class="memitem:ga0c9428cfa7f4367bab026a919ffebd7d" id="r_ga0c9428cfa7f4367bab026a919ffebd7d"><td class="memTemplParams" colspan="2"><a id="ga0c9428cfa7f4367bab026a919ffebd7d" name="ga0c9428cfa7f4367bab026a919ffebd7d"></a>
 template&lt;typename From, typename To&gt; </td></tr>
-<tr class="memitem:ga0c9428cfa7f4367bab026a919ffebd7d template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_convertible_v</b> = <a class="el" href="structneforce_1_1is__convertible.html">is_convertible</a>&lt;From, To&gt;::value</td></tr>
+<tr class="memitem:ga0c9428cfa7f4367bab026a919ffebd7d template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_convertible_v</b></td></tr>
 <tr class="memdesc:ga0c9428cfa7f4367bab026a919ffebd7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_convertible的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga7c37828bbf1b26c0dfe0346cab304c39" id="r_ga7c37828bbf1b26c0dfe0346cab304c39"><td class="memTemplParams" colspan="2"><a id="ga7c37828bbf1b26c0dfe0346cab304c39" name="ga7c37828bbf1b26c0dfe0346cab304c39"></a>
 template&lt;typename ToElement, typename FromElement&gt; </td></tr>
-<tr class="memitem:ga7c37828bbf1b26c0dfe0346cab304c39 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_array_convertible_v</b> = <a class="el" href="#ga4b07ee011940a63c49ccbf4dd78ece3e">is_array_convertible</a>&lt;ToElement, FromElement&gt;::value</td></tr>
+<tr class="memitem:ga7c37828bbf1b26c0dfe0346cab304c39 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_array_convertible_v</b></td></tr>
 <tr class="memdesc:ga7c37828bbf1b26c0dfe0346cab304c39"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_array_convertible的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga22d8017969be798ceab46c14cec788e3" id="r_ga22d8017969be798ceab46c14cec788e3"><td class="memTemplParams" colspan="2"><a id="ga22d8017969be798ceab46c14cec788e3" name="ga22d8017969be798ceab46c14cec788e3"></a>
 template&lt;typename From, typename To&gt; </td></tr>
-<tr class="memitem:ga22d8017969be798ceab46c14cec788e3 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_nothrow_convertible_v</b> = <a class="el" href="structneforce_1_1is__nothrow__convertible.html">is_nothrow_convertible</a>&lt;From, To&gt;::value</td></tr>
+<tr class="memitem:ga22d8017969be798ceab46c14cec788e3 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_nothrow_convertible_v</b></td></tr>
 <tr class="memdesc:ga22d8017969be798ceab46c14cec788e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_nothrow_convertible的便捷变量模板 <br /></td></tr>
 <tr class="memitem:ga16439ed2ef14f3b9ede5f136f1a06264" id="r_ga16439ed2ef14f3b9ede5f136f1a06264"><td class="memTemplParams" colspan="2"><a id="ga16439ed2ef14f3b9ede5f136f1a06264" name="ga16439ed2ef14f3b9ede5f136f1a06264"></a>
 template&lt;typename Iterator, typename Ptr&gt; </td></tr>
-<tr class="memitem:ga16439ed2ef14f3b9ede5f136f1a06264 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_nothrow_arrow_v</b> = <a class="el" href="structneforce_1_1is__nothrow__arrow.html">is_nothrow_arrow</a>&lt;Iterator, Ptr&gt;::value</td></tr>
+<tr class="memitem:ga16439ed2ef14f3b9ede5f136f1a06264 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_nothrow_arrow_v</b></td></tr>
 <tr class="memdesc:ga16439ed2ef14f3b9ede5f136f1a06264"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_nothrow_arrow的便捷变量模板 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -152,7 +173,7 @@ template&lt;typename Iterator, typename Ptr&gt; </td></tr>
 template&lt;typename ToElement, typename FromElement&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#ga4b07ee011940a63c49ccbf4dd78ece3e">neforce::is_array_convertible</a> = <a class="el" href="structneforce_1_1is__convertible.html">is_convertible</a>&lt;FromElement (*)[], ToElement (*)[]&gt;</td>
+          <td class="memname">using <a class="el" href="#ga4b07ee011940a63c49ccbf4dd78ece3e">neforce::is_array_convertible</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -184,7 +205,7 @@ template&lt;typename ToElement, typename FromElement&gt; </div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

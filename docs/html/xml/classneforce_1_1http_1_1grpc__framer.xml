@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1http_1_1grpc__framer" kind="class" language="C++" prot="public">
     <compoundname>neforce::http::grpc_framer</compoundname>
     <includes refid="grpc_8hpp" local="no">grpc.hpp</includes>
@@ -10,15 +10,14 @@
         <argsstring></argsstring>
         <name>max_receive_size</name>
         <qualifiedname>neforce::http::grpc_framer::max_receive_size</qualifiedname>
-        <initializer>{4_MB}</initializer>
         <briefdescription>
-<para>最大接收消息大小（默认4MB） </para>
+<para>最大接收消息大小 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="107" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" bodystart="107" bodyend="107"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="409" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="409" bodyend="409"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -34,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="109" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="412" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1grpc__framer_1a80c590b5899fb9411ae261cedb796569" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -47,7 +46,7 @@
           <declname>data</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>len</declname>
         </param>
         <param>
@@ -83,13 +82,15 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>成功解码的消息数量，-1表示帧格式错误</para>
+<simplesect kind="return"><para>成功解码的消息数量，-1表示帧格式错误 </para>
 </simplesect>
-一次调用可解码多个连续帧。 </para>
+<simplesect kind="note"><para>长度前缀超过 max_receive_size、帧被截断或尾部存在残余字节时返回 -1，不会静默丢弃 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="130" column="9"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="432" column="9"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
       </memberdef>
     </sectiondef>
@@ -111,7 +112,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="114" column="24"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="417" column="24"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1grpc__framer_1afce0aa149f257d3d5f5c902f51d6c32e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
@@ -130,7 +131,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="119" column="24"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="422" column="24"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -182,7 +183,7 @@
         <link refid="structneforce_1_1istringify"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="104" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" bodystart="104" bodyend="131"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="407" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="407" bodyend="433"/>
     <listofallmembers>
       <member refid="classneforce_1_1http_1_1grpc__framer_1a80c590b5899fb9411ae261cedb796569" prot="public" virt="non-virtual"><scope>neforce::http::grpc_framer</scope><name>decode</name></member>
       <member refid="classneforce_1_1http_1_1grpc__framer_1a635f1475d74e645ab5eea594a42197c0" prot="public" virt="non-virtual"><scope>neforce::http::grpc_framer</scope><name>encode</name></member>

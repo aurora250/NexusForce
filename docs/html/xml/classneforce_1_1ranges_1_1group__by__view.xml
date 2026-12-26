@@ -1,0 +1,519 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1ranges_1_1group__by__view" kind="class" language="C++" prot="public">
+    <compoundname>neforce::ranges::group_by_view</compoundname>
+    <basecompoundref refid="structneforce_1_1ranges_1_1view__base" prot="public" virt="non-virtual">neforce::ranges::view_base&lt; group_by_view&lt; V, Key, Cmp &gt; &gt;</basecompoundref>
+    <includes refid="group__by__view_8hpp" local="no">group_by_view.hpp</includes>
+    <innerclass refid="classneforce_1_1ranges_1_1group__by__view_1_1iterator" prot="public">neforce::ranges::group_by_view::iterator</innerclass>
+    <templateparamlist>
+      <param>
+        <type>View</type>
+        <declname>V</declname>
+        <defname>V</defname>
+      </param>
+      <param>
+        <type>typename Key</type>
+      </param>
+      <param>
+        <type>typename Cmp</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1group__by__view_1acf08c3ca54572b55a8f54ca6ae804bc6" prot="public" static="no">
+        <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; <ref refid="group___remove_qualifiers_1gadd1089c72d20cd28c493bf637f0bfc68" kindref="member">remove_const_t</ref>&lt; V &gt; &amp; &gt;().<ref refid="classneforce_1_1ranges_1_1group__by__view_1a816ec50c061d9472d7c66844dc52082d" kindref="member">begin</ref>())</type>
+        <definition>using neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::base_iterator = decltype(_NEFORCE declval&lt;remove_const_t&lt;V&gt;&amp;&gt;().begin())</definition>
+        <argsstring></argsstring>
+        <name>base_iterator</name>
+        <qualifiedname>neforce::ranges::group_by_view::base_iterator</qualifiedname>
+        <briefdescription>
+<para>底层迭代器类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="87" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="87" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1group__by__view_1a93e4f28fbc8730e725820d56c95113f8" prot="public" static="no">
+        <type><ref refid="group___iterator_traits_1gadebbdd6357946ad5a66768c738e48cd2" kindref="member">iter_value_t</ref>&lt; <ref refid="classneforce_1_1ranges_1_1group__by__view_1acf08c3ca54572b55a8f54ca6ae804bc6" kindref="member">base_iterator</ref> &gt;</type>
+        <definition>using neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::value_type = iter_value_t&lt;base_iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>value_type</name>
+        <qualifiedname>neforce::ranges::group_by_view::value_type</qualifiedname>
+        <briefdescription>
+<para>元素类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="88" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="88" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1group__by__view_1a9daa89c5605e9adca0c00e6219c1c9e9" prot="public" static="no">
+        <type>typename <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1ranges_1_1group__by__view_1a93e4f28fbc8730e725820d56c95113f8" kindref="member">value_type</ref> &gt;<ref refid="classneforce_1_1ranges_1_1group__by__view_1_1iterator" kindref="compound">::iterator</ref></type>
+        <definition>using neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::buffer_iterator = typename vector&lt;value_type&gt;::iterator</definition>
+        <argsstring></argsstring>
+        <name>buffer_iterator</name>
+        <qualifiedname>neforce::ranges::group_by_view::buffer_iterator</qualifiedname>
+        <briefdescription>
+<para>缓冲区迭代器类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="89" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="89" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1group__by__view_1a74e1715b10cd7169392cf7ba3b0960ad" prot="public" static="no">
+        <type><ref refid="group___remove_qualifiers_1ga878454a8799ed6276098016ab4bd5975" kindref="member">remove_cvref_t</ref>&lt; <ref refid="group___invoke_function_1ga2d367d0c6ab0c690c67d0091d8e83c3b" kindref="member">invoke_result_t</ref>&lt; Key, <ref refid="group___iterator_traits_1ga40e6d1c7cc7b8dad6c787116a34245da" kindref="member">iter_reference_t</ref>&lt; <ref refid="classneforce_1_1ranges_1_1group__by__view_1acf08c3ca54572b55a8f54ca6ae804bc6" kindref="member">base_iterator</ref> &gt; &gt; &gt;</type>
+        <definition>using neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::key_type = remove_cvref_t&lt;invoke_result_t&lt;Key, iter_reference_t&lt;base_iterator&gt;&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>key_type</name>
+        <qualifiedname>neforce::ranges::group_by_view::key_type</qualifiedname>
+        <briefdescription>
+<para>键类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="90" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="90" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1group__by__view_1a222025aeb227f4ac35ce847e026eb7cc" prot="public" static="no">
+        <type><ref refid="classneforce_1_1ranges_1_1grouping" kindref="compound">grouping</ref>&lt; <ref refid="classneforce_1_1ranges_1_1group__by__view_1a74e1715b10cd7169392cf7ba3b0960ad" kindref="member">key_type</ref>, <ref refid="classneforce_1_1ranges_1_1group__by__view_1a9daa89c5605e9adca0c00e6219c1c9e9" kindref="member">buffer_iterator</ref>, <ref refid="classneforce_1_1ranges_1_1group__by__view_1a9daa89c5605e9adca0c00e6219c1c9e9" kindref="member">buffer_iterator</ref> &gt;</type>
+        <definition>using neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::grouping_type = grouping&lt;key_type, buffer_iterator, buffer_iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>grouping_type</name>
+        <qualifiedname>neforce::ranges::group_by_view::grouping_type</qualifiedname>
+        <briefdescription>
+<para>分组类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="91" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1group__by__view_1aa6bc4b286c29532cf8e4c7ea52bbcc9f" prot="public" static="no">
+        <type><ref refid="classneforce_1_1ranges_1_1group__by__view_1_1iterator" kindref="compound">iterator</ref></type>
+        <definition>using neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::const_iterator = iterator</definition>
+        <argsstring></argsstring>
+        <name>const_iterator</name>
+        <qualifiedname>neforce::ranges::group_by_view::const_iterator</qualifiedname>
+        <briefdescription>
+<para>常量迭代器类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="189" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="189" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1group__by__view_1a18815bdfa7c0dd06b9c41c491bb80266" prot="public" static="no">
+        <type><ref refid="classneforce_1_1ranges_1_1group__by__view_1_1iterator" kindref="compound">iterator</ref></type>
+        <definition>using neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::sentinel = iterator</definition>
+        <argsstring></argsstring>
+        <name>sentinel</name>
+        <qualifiedname>neforce::ranges::group_by_view::sentinel</qualifiedname>
+        <briefdescription>
+<para>哨兵类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="190" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="190" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1group__by__view_1a54073a5227ef2f34ca0a1f3c0bf16c1a" prot="public" static="no">
+        <type><ref refid="classneforce_1_1ranges_1_1group__by__view_1_1iterator" kindref="compound">iterator</ref></type>
+        <definition>using neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::const_sentinel = iterator</definition>
+        <argsstring></argsstring>
+        <name>const_sentinel</name>
+        <qualifiedname>neforce::ranges::group_by_view::const_sentinel</qualifiedname>
+        <briefdescription>
+<para>常量哨兵类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="191" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="191" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1ranges_1_1group__by__view_1a0d9618a653610b2a2546af53304c34b6" prot="private" static="no" mutable="no">
+        <type>V</type>
+        <definition>V neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::base_</definition>
+        <argsstring></argsstring>
+        <name>base_</name>
+        <qualifiedname>neforce::ranges::group_by_view::base_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="194" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="194" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ranges_1_1group__by__view_1a3783c2ef5032d81a7607d33b80fcbae0" prot="private" static="no" mutable="no">
+        <type>Key</type>
+        <definition>Key neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::key_</definition>
+        <argsstring></argsstring>
+        <name>key_</name>
+        <qualifiedname>neforce::ranges::group_by_view::key_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="195" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="195" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ranges_1_1group__by__view_1a1f43d57b57d22eb3d9b5243849cd30e0" prot="private" static="no" mutable="no">
+        <type>Cmp</type>
+        <definition>Cmp neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::cmp_</definition>
+        <argsstring></argsstring>
+        <name>cmp_</name>
+        <qualifiedname>neforce::ranges::group_by_view::cmp_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="196" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="196" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ranges_1_1group__by__view_1ad225700999cd62fa90a26404ea144490" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1ranges_1_1group__by__view_1a93e4f28fbc8730e725820d56c95113f8" kindref="member">value_type</ref> &gt;</type>
+        <definition>vector&lt;value_type&gt; neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::buffer_</definition>
+        <argsstring></argsstring>
+        <name>buffer_</name>
+        <qualifiedname>neforce::ranges::group_by_view::buffer_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="197" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="197" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ranges_1_1group__by__view_1a40b204a8f921602bcdd9cde0d78e5b4e" prot="private" static="no" mutable="yes">
+        <type>bool</type>
+        <definition>bool neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::built_</definition>
+        <argsstring></argsstring>
+        <name>built_</name>
+        <qualifiedname>neforce::ranges::group_by_view::built_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="198" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="198" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1group__by__view_1ada4ea65fabf4ec1f25852f9a275d8be1" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::ensure</definition>
+        <argsstring>() const</argsstring>
+        <name>ensure</name>
+        <qualifiedname>neforce::ranges::group_by_view::ensure</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="200" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="200" bodyend="213"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1group__by__view_1a775ada7a0f1c4fbb9dd4ae826c690d23" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::group_by_view</definition>
+        <argsstring>()=default</argsstring>
+        <name>group_by_view</name>
+        <qualifiedname>neforce::ranges::group_by_view::group_by_view</qualifiedname>
+        <briefdescription>
+<para>默认构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="219" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1group__by__view_1a72dd5b65e92c947cdfc47b1d47032c94" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::group_by_view</definition>
+        <argsstring>(V base, Key key, Cmp cmp)</argsstring>
+        <name>group_by_view</name>
+        <qualifiedname>neforce::ranges::group_by_view::group_by_view</qualifiedname>
+        <param>
+          <type>V</type>
+          <declname>base</declname>
+        </param>
+        <param>
+          <type>Key</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>Cmp</type>
+          <declname>cmp</declname>
+        </param>
+        <briefdescription>
+<para>构造分组视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>base</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层视图 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cmp</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键比较器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="227" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="227" bodyend="230"/>
+        <references refid="classneforce_1_1ranges_1_1group__by__view_1a6d074c0160fb0bfea065825200f88838" compoundref="group__by__view_8hpp" startline="284" endline="288">neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::base</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1group__by__view_1a816ec50c061d9472d7c66844dc52082d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ranges_1_1group__by__view_1_1iterator" kindref="compound">iterator</ref></type>
+        <definition>iterator neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::begin</definition>
+        <argsstring>()</argsstring>
+        <name>begin</name>
+        <qualifiedname>neforce::ranges::group_by_view::begin</qualifiedname>
+        <briefdescription>
+<para>获取起始迭代器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>起始迭代器 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="236" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="236" bodyend="239"/>
+        <referencedby refid="classneforce_1_1ranges_1_1group__by__view_1a1baa25d64dd331e05d269611eced0e1d" compoundref="group__by__view_8hpp" startline="272" endline="278">neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::group_count</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1group__by__view_1aecb8f909e0597fc28e9a987af5cddfa4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ranges_1_1group__by__view_1a18815bdfa7c0dd06b9c41c491bb80266" kindref="member">sentinel</ref></type>
+        <definition>sentinel neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::end</definition>
+        <argsstring>()</argsstring>
+        <name>end</name>
+        <qualifiedname>neforce::ranges::group_by_view::end</qualifiedname>
+        <briefdescription>
+<para>获取结束哨兵 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>结束哨兵 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="245" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="245" bodyend="248"/>
+        <referencedby refid="classneforce_1_1ranges_1_1group__by__view_1a1baa25d64dd331e05d269611eced0e1d" compoundref="group__by__view_8hpp" startline="272" endline="278">neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::group_count</referencedby>
+        <referencedby refid="classneforce_1_1ranges_1_1group__by__view_1_1iterator_1ab0f835d1f88c5922cfbeae93170cc3b7" compoundref="group__by__view_8hpp" startline="117" endline="124">neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::iterator::iterator</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1group__by__view_1a2a537be347cd90f3dbe516ebab3a82df" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ranges_1_1group__by__view_1aa6bc4b286c29532cf8e4c7ea52bbcc9f" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::begin</definition>
+        <argsstring>() const</argsstring>
+        <name>begin</name>
+        <qualifiedname>neforce::ranges::group_by_view::begin</qualifiedname>
+        <briefdescription>
+<para>获取起始常量迭代器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>起始常量迭代器 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="254" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="254" bodyend="257"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1group__by__view_1a95cdcf0eb80ac3563fbb4ef13a4b0ad5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ranges_1_1group__by__view_1a54073a5227ef2f34ca0a1f3c0bf16c1a" kindref="member">const_sentinel</ref></type>
+        <definition>const_sentinel neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::end</definition>
+        <argsstring>() const</argsstring>
+        <name>end</name>
+        <qualifiedname>neforce::ranges::group_by_view::end</qualifiedname>
+        <briefdescription>
+<para>获取结束常量哨兵 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>结束常量哨兵 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="263" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="263" bodyend="266"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1group__by__view_1a1baa25d64dd331e05d269611eced0e1d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::group_count</definition>
+        <argsstring>() const</argsstring>
+        <name>group_count</name>
+        <qualifiedname>neforce::ranges::group_by_view::group_count</qualifiedname>
+        <briefdescription>
+<para>获取分组个数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>分组个数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="272" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="272" bodyend="278"/>
+        <references refid="classneforce_1_1ranges_1_1group__by__view_1a816ec50c061d9472d7c66844dc52082d" compoundref="group__by__view_8hpp" startline="236" endline="239">neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::begin</references>
+        <references refid="classneforce_1_1ranges_1_1group__by__view_1aecb8f909e0597fc28e9a987af5cddfa4" compoundref="group__by__view_8hpp" startline="245" endline="248">neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::end</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1group__by__view_1a6d074c0160fb0bfea065825200f88838" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
+        <type>V</type>
+        <definition>V neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::base</definition>
+        <argsstring>() const &amp;</argsstring>
+        <name>base</name>
+        <qualifiedname>neforce::ranges::group_by_view::base</qualifiedname>
+    <requiresclause>copy_constructible&lt;V&gt;    </requiresclause>
+        <briefdescription>
+<para>获取底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>底层视图的副本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="284" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="284" bodyend="288"/>
+        <referencedby refid="classneforce_1_1ranges_1_1group__by__view_1a72dd5b65e92c947cdfc47b1d47032c94" compoundref="group__by__view_8hpp" startline="227" endline="230">neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::group_by_view</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1group__by__view_1a7d1962f8b79d59ccb9ff032e425b6601" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <type>V</type>
+        <definition>V neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;::base</definition>
+        <argsstring>() &amp;&amp;</argsstring>
+        <name>base</name>
+        <qualifiedname>neforce::ranges::group_by_view::base</qualifiedname>
+        <briefdescription>
+<para>获取底层视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>底层视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="294" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="294" bodyend="294"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>按键分组的视图 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>V</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层视图类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键函数类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Cmp</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键比较器类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;</label>
+        <link refid="classneforce_1_1ranges_1_1group__by__view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::ranges::view_base&lt; group_by_view&lt; V, Key, Cmp &gt; &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1view__base"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>neforce::ranges::group_by_view&lt; V, Key, Cmp &gt;</label>
+        <link refid="classneforce_1_1ranges_1_1group__by__view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::ranges::view_base&lt; group_by_view&lt; V, Key, Cmp &gt; &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1view__base"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" line="85" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/group_by_view.hpp" bodystart="85" bodyend="295"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a6d074c0160fb0bfea065825200f88838" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>base</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a7d1962f8b79d59ccb9ff032e425b6601" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>base</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a0d9618a653610b2a2546af53304c34b6" prot="private" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>base_</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1acf08c3ca54572b55a8f54ca6ae804bc6" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>base_iterator</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a816ec50c061d9472d7c66844dc52082d" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>begin</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a2a537be347cd90f3dbe516ebab3a82df" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>begin</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1ad225700999cd62fa90a26404ea144490" prot="private" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>buffer_</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a9daa89c5605e9adca0c00e6219c1c9e9" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>buffer_iterator</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a40b204a8f921602bcdd9cde0d78e5b4e" prot="private" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>built_</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a1f43d57b57d22eb3d9b5243849cd30e0" prot="private" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>cmp_</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1aa6bc4b286c29532cf8e4c7ea52bbcc9f" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>const_iterator</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a54073a5227ef2f34ca0a1f3c0bf16c1a" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>const_sentinel</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1aecb8f909e0597fc28e9a987af5cddfa4" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>end</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a95cdcf0eb80ac3563fbb4ef13a4b0ad5" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>end</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1ada4ea65fabf4ec1f25852f9a275d8be1" prot="private" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>ensure</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a775ada7a0f1c4fbb9dd4ae826c690d23" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>group_by_view</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a72dd5b65e92c947cdfc47b1d47032c94" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>group_by_view</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a1baa25d64dd331e05d269611eced0e1d" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>group_count</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a222025aeb227f4ac35ce847e026eb7cc" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>grouping_type</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a3783c2ef5032d81a7607d33b80fcbae0" prot="private" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>key_</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a74e1715b10cd7169392cf7ba3b0960ad" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>key_type</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a18815bdfa7c0dd06b9c41c491bb80266" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>sentinel</name></member>
+      <member refid="classneforce_1_1ranges_1_1group__by__view_1a93e4f28fbc8730e725820d56c95113f8" prot="public" virt="non-virtual"><scope>neforce::ranges::group_by_view</scope><name>value_type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,60 +1,204 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
-  <compounddef id="classneforce_1_1ini__document" kind="class" language="C++" prot="public" final="yes">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1ini__document" kind="class" language="C++" prot="public">
     <compoundname>neforce::ini_document</compoundname>
     <basecompoundref refid="structneforce_1_1istringify" prot="public" virt="non-virtual">neforce::istringify&lt; ini_document &gt;</basecompoundref>
     <includes refid="ini__value_8hpp" local="no">ini_value.hpp</includes>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1ini__document_1ad2d4dae61a24691891b5c19709b370fb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class ini_parser</definition>
+        <argsstring></argsstring>
+        <name>ini_parser</name>
+        <qualifiedname>neforce::ini_document::ini_parser</qualifiedname>
+        <param>
+          <type>ini_parser</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="936" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="936" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classneforce_1_1ini__document_1a08e104cb3f6ea475cd5e2a14b0fc1762" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class ini_builder</definition>
+        <argsstring></argsstring>
+        <name>ini_builder</name>
+        <qualifiedname>neforce::ini_document::ini_builder</qualifiedname>
+        <param>
+          <type>ini_builder</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="937" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="937" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classneforce_1_1ini__document_1a4ebd63aabdfa71c72071c18ec650290f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class ini_section_mut</definition>
+        <argsstring></argsstring>
+        <name>ini_section_mut</name>
+        <qualifiedname>neforce::ini_document::ini_section_mut</qualifiedname>
+        <param>
+          <type>ini_section_mut</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="938" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="938" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1ini__document_1a1af9351ee95396fae806f035419c5148" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1ini__section" kindref="compound">ini_section</ref> &gt; &gt;</type>
-        <definition>unordered_map&lt;string, unique_ptr&lt;ini_section&gt; &gt; neforce::ini_document::sections_</definition>
+      <memberdef kind="variable" id="classneforce_1_1ini__document_1a5f1a03d385f43b5c29dec21284c47cd3" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1bump__arena" kindref="compound">bump_arena</ref></type>
+        <definition>bump_arena neforce::ini_document::arena_</definition>
+        <argsstring></argsstring>
+        <name>arena_</name>
+        <qualifiedname>neforce::ini_document::arena_</qualifiedname>
+        <briefdescription>
+<para>文档内存池 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="952" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="952" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ini__document_1a8c6fa7f4590488482156aeb9357790ca" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1ini__value" kindref="compound">ini_value</ref></type>
+        <definition>ini_value neforce::ini_document::root_</definition>
+        <argsstring></argsstring>
+        <name>root_</name>
+        <qualifiedname>neforce::ini_document::root_</qualifiedname>
+        <briefdescription>
+<para>全局节 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="953" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="953" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ini__document_1a9a4e2fe6bc2130f9fef27a4925c96716" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1ini__value" kindref="compound">ini_value</ref> *</type>
+        <definition>ini_value* neforce::ini_document::sections_</definition>
         <argsstring></argsstring>
         <name>sections_</name>
         <qualifiedname>neforce::ini_document::sections_</qualifiedname>
         <briefdescription>
-<para>节映射表 </para>
+<para>命名节数组 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="363" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="363" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="954" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="954" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1ini__document_1a2d398ab54d084bc264fa3a43924c6f58" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1ini__section" kindref="compound">ini_section</ref> &gt;</type>
-        <definition>unique_ptr&lt;ini_section&gt; neforce::ini_document::global_section_</definition>
+      <memberdef kind="variable" id="classneforce_1_1ini__document_1a6a7bb6dc676884b1429777fd78c6a71f" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::ini_document::section_count_</definition>
         <argsstring></argsstring>
-        <name>global_section_</name>
-        <qualifiedname>neforce::ini_document::global_section_</qualifiedname>
+        <name>section_count_</name>
+        <qualifiedname>neforce::ini_document::section_count_</qualifiedname>
         <briefdescription>
-<para>全局节（无名节） </para>
+<para>命名节个数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="364" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="364" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="955" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="955" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ini__document_1aed618d97d4dd72506777609f7a5762d6" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::ini_document::section_reserved_</definition>
+        <argsstring></argsstring>
+        <name>section_reserved_</name>
+        <qualifiedname>neforce::ini_document::section_reserved_</qualifiedname>
+        <briefdescription>
+<para>命名节数组容量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="956" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="956" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1ini__document_1a1055ad75db2b36300e60db4e04d8519e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a1055ad75db2b36300e60db4e04d8519e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::ini_document::ini_document</definition>
         <argsstring>()</argsstring>
         <name>ini_document</name>
         <qualifiedname>neforce::ini_document::ini_document</qualifiedname>
         <briefdescription>
-<para>构造函数 </para>
+<para>构造空文档 </para>
         </briefdescription>
         <detaileddescription>
-<para>创建空文档，初始化全局节。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="372" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="372" bodyend="373"/>
-        <references refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" compoundref="unique__ptr_8hpp" startline="973" endline="975">neforce::make_unique</references>
-        <referencedby refid="classneforce_1_1ini__document_1a41058d3be76e573bea961c273d63525e">ini_document</referencedby>
-        <referencedby refid="classneforce_1_1ini__document_1aad44b3f02645a1fce364a35f8aec61e8">operator=</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="766" column="5"/>
+        <references refid="classneforce_1_1ini__document_1a1055ad75db2b36300e60db4e04d8519e">ini_document</references>
+        <referencedby refid="classneforce_1_1ini__document_1a1055ad75db2b36300e60db4e04d8519e">ini_document</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a774f1e1f4548467d119f56c71a9143e8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::ini_document::~ini_document</definition>
+        <argsstring>()=default</argsstring>
+        <name>~ini_document</name>
+        <qualifiedname>neforce::ini_document::~ini_document</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="768" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a045277824aeffcd1d76febdd2ad1fd2f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::ini_document::ini_document</definition>
+        <argsstring>(ini_document &amp;&amp;) noexcept=default</argsstring>
+        <name>ini_document</name>
+        <qualifiedname>neforce::ini_document::ini_document</qualifiedname>
+        <param>
+          <type>ini_document &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="770" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a1cb1093c5e5124cae8028dc7f5dd378f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ini__document_1a1055ad75db2b36300e60db4e04d8519e" kindref="member">ini_document</ref> &amp;</type>
+        <definition>ini_document &amp; neforce::ini_document::operator=</definition>
+        <argsstring>(ini_document &amp;&amp;) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::ini_document::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1ini__document_1a1055ad75db2b36300e60db4e04d8519e" kindref="member">ini_document</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="771" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ini__document_1a93606d3556ae91d03987d6268ccd2f30" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -71,7 +215,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="375" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="773" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ini__document_1aba14cbf89428a989163e34030584d8c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1ini__document_1a1055ad75db2b36300e60db4e04d8519e" kindref="member">ini_document</ref> &amp;</type>
@@ -88,86 +232,40 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="376" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="774" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__document_1a41058d3be76e573bea961c273d63525e" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type></type>
-        <definition>neforce::ini_document::ini_document</definition>
-        <argsstring>(ini_document &amp;&amp;other) noexcept=default</argsstring>
-        <name>ini_document</name>
-        <qualifiedname>neforce::ini_document::ini_document</qualifiedname>
-        <param>
-          <type>ini_document &amp;&amp;</type>
-          <declname>other</declname>
-        </param>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a0a4370fe247410b3fc4f756bd00d9be6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ini__section" kindref="compound">ini_section</ref></type>
+        <definition>ini_section neforce::ini_document::get_global_section</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_global_section</name>
+        <qualifiedname>neforce::ini_document::get_global_section</qualifiedname>
         <briefdescription>
-<para>移动构造函数 </para>
+<para>获取全局节 </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>源文档 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="382" column="5"/>
-        <references refid="classneforce_1_1ini__document_1a1055ad75db2b36300e60db4e04d8519e" compoundref="ini__value_8hpp" startline="372" endline="373">ini_document</references>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__document_1aad44b3f02645a1fce364a35f8aec61e8" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1ini__document_1a1055ad75db2b36300e60db4e04d8519e" kindref="member">ini_document</ref> &amp;</type>
-        <definition>ini_document &amp; neforce::ini_document::operator=</definition>
-        <argsstring>(ini_document &amp;&amp;other) noexcept=default</argsstring>
-        <name>operator=</name>
-        <qualifiedname>neforce::ini_document::operator=</qualifiedname>
-        <param>
-          <type><ref refid="classneforce_1_1ini__document_1a1055ad75db2b36300e60db4e04d8519e" kindref="member">ini_document</ref> &amp;&amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>移动赋值运算符 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>other</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>源文档 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>自身引用 </para>
+<para><simplesect kind="return"><para>全局节视图 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="389" column="18"/>
-        <references refid="classneforce_1_1ini__document_1a1055ad75db2b36300e60db4e04d8519e" compoundref="ini__value_8hpp" startline="372" endline="373">ini_document</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="780" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="780" bodyend="780"/>
+        <references refid="classneforce_1_1ini__document_1a0a4370fe247410b3fc4f756bd00d9be6" compoundref="ini__value_8hpp" startline="780" endline="780">get_global_section</references>
+        <referencedby refid="classneforce_1_1ini__document_1a0a4370fe247410b3fc4f756bd00d9be6" compoundref="ini__value_8hpp" startline="780" endline="780">get_global_section</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__document_1add88340bf25341e33468b4cda0da9601" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>void</type>
-        <definition>void neforce::ini_document::add_section</definition>
-        <argsstring>(const string &amp;name, unique_ptr&lt; ini_section &gt; section)</argsstring>
-        <name>add_section</name>
-        <qualifiedname>neforce::ini_document::add_section</qualifiedname>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1ad0efab586e1003991b4b11c387ef9f82" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ini__section" kindref="compound">ini_section</ref></type>
+        <definition>ini_section neforce::ini_document::get_section</definition>
+        <argsstring>(string_view name) const noexcept</argsstring>
+        <name>get_section</name>
+        <qualifiedname>neforce::ini_document::get_section</qualifiedname>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>name</declname>
         </param>
-        <param>
-          <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1ini__section" kindref="compound">ini_section</ref> &gt;</type>
-          <declname>section</declname>
-        </param>
         <briefdescription>
-<para>添加节 </para>
+<para>按名称查找节 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -178,26 +276,26 @@
 <para>节名称 </para>
 </parameterdescription>
 </parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>section</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>节智能指针</para>
-</parameterdescription>
-</parameteritem>
 </parameterlist>
-如果名称为空，则设置为全局节。 </para>
+<simplesect kind="return"><para>节视图，不存在时返回空视图 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="398" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="398" bodyend="404"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="787" column="18"/>
+        <referencedby refid="classneforce_1_1ini__document_1a7ac9e641296e4aefb413b1ddd9daee5a" compoundref="ini__value_8hpp" startline="918" endline="921">get_bool</referencedby>
+        <referencedby refid="classneforce_1_1ini__document_1a2ac8eaeab37dcf198e62b3b1bfae1bc0" compoundref="ini__value_8hpp" startline="906" endline="909">get_double</referencedby>
+        <referencedby refid="classneforce_1_1ini__document_1a9789a7ffb8743f22237e534806c833f6" compoundref="ini__value_8hpp" startline="886" endline="888">get_int</referencedby>
+        <referencedby refid="classneforce_1_1ini__document_1a5cc1c5cb24bcbc061547ab1878638ee0" compoundref="ini__value_8hpp" startline="803" endline="805">get_section</referencedby>
+        <referencedby refid="classneforce_1_1ini__document_1acfd249d1769601c209c207e4b1905f72" compoundref="ini__value_8hpp" startline="794" endline="796">get_section</referencedby>
+        <referencedby refid="classneforce_1_1ini__document_1aace7481110781474a11a0f1376dada7a" compoundref="ini__value_8hpp" startline="874" endline="877">get_string</referencedby>
+        <referencedby refid="classneforce_1_1ini__document_1a35d8352dceed28f63da8bd0c3c587db8" compoundref="ini__value_8hpp" startline="812" endline="812">has_section</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__document_1a5f45a1e8dd57664949501eddfe74840d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const <ref refid="classneforce_1_1ini__section" kindref="compound">ini_section</ref> *</type>
-        <definition>const ini_section * neforce::ini_document::get_section</definition>
-        <argsstring>(const string &amp;name) const</argsstring>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1acfd249d1769601c209c207e4b1905f72" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ini__section" kindref="compound">ini_section</ref></type>
+        <definition>ini_section neforce::ini_document::get_section</definition>
+        <argsstring>(const string &amp;name) const noexcept</argsstring>
         <name>get_section</name>
         <qualifiedname>neforce::ini_document::get_section</qualifiedname>
         <param>
@@ -205,7 +303,7 @@
           <declname>name</declname>
         </param>
         <briefdescription>
-<para>获取常量节指针 </para>
+<para>按名称查找节 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -217,30 +315,27 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>节的常量指针，不存在返回nullptr </para>
+<simplesect kind="return"><para>节视图，不存在时返回空视图 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="411" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="411" bodyend="420"/>
-        <referencedby refid="classneforce_1_1ini__document_1ab64ba2450da6eeaa913c6a4a381c1a43" compoundref="ini__value_8hpp" startline="514" endline="517">get_bool</referencedby>
-        <referencedby refid="classneforce_1_1ini__document_1a20980afa3507b23cc960d987b829898c" compoundref="ini__value_8hpp" startline="502" endline="505">get_double</referencedby>
-        <referencedby refid="classneforce_1_1ini__document_1a8d608dc2e06fdfc67ad095623e21c22d" compoundref="ini__value_8hpp" startline="490" endline="493">get_int</referencedby>
-        <referencedby refid="classneforce_1_1ini__document_1a06e9f9316beda6a47c797609d88b9454" compoundref="ini__value_8hpp" startline="477" endline="481">get_string</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="794" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="794" bodyend="796"/>
+        <references refid="classneforce_1_1ini__document_1ad0efab586e1003991b4b11c387ef9f82">get_section</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__document_1a56982f8c992b832c9f92f2f30abcc961" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1ini__section" kindref="compound">ini_section</ref> *</type>
-        <definition>ini_section * neforce::ini_document::get_section</definition>
-        <argsstring>(const string &amp;name)</argsstring>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a5cc1c5cb24bcbc061547ab1878638ee0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ini__section" kindref="compound">ini_section</ref></type>
+        <definition>ini_section neforce::ini_document::get_section</definition>
+        <argsstring>(const char *name) const noexcept</argsstring>
         <name>get_section</name>
         <qualifiedname>neforce::ini_document::get_section</qualifiedname>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type>const char *</type>
           <declname>name</declname>
         </param>
         <briefdescription>
-<para>获取节指针 </para>
+<para>按名称查找节 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -252,18 +347,52 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>节的指针，不存在返回nullptr </para>
+<simplesect kind="return"><para>节视图，不存在时返回空视图 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="427" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="427" bodyend="436"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="803" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="803" bodyend="805"/>
+        <references refid="classneforce_1_1ini__document_1ad0efab586e1003991b4b11c387ef9f82">get_section</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__document_1a624a28a344001e137b72256fa1ab417a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a35d8352dceed28f63da8bd0c3c587db8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::ini_document::has_section</definition>
-        <argsstring>(const string &amp;name) const</argsstring>
+        <argsstring>(const string_view name) const noexcept</argsstring>
+        <name>has_section</name>
+        <qualifiedname>neforce::ini_document::has_section</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+<para>检查节是否存在 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>节名称 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否存在 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="812" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="812" bodyend="812"/>
+        <references refid="classneforce_1_1ini__document_1ad0efab586e1003991b4b11c387ef9f82">get_section</references>
+        <referencedby refid="classneforce_1_1ini__document_1ae2081970ce9390e9953fd8bcaa277578" compoundref="ini__value_8hpp" startline="819" endline="821">has_section</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1ae2081970ce9390e9953fd8bcaa277578" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ini_document::has_section</definition>
+        <argsstring>(const string &amp;name) const noexcept</argsstring>
         <name>has_section</name>
         <qualifiedname>neforce::ini_document::has_section</qualifiedname>
         <param>
@@ -289,78 +418,215 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="443" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="443" bodyend="448"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="819" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="819" bodyend="821"/>
+        <references refid="classneforce_1_1ini__document_1a35d8352dceed28f63da8bd0c3c587db8" compoundref="ini__value_8hpp" startline="812" endline="812">has_section</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__document_1a9eed03dd4863b3b081cb49b377ffaf3a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>const <ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1ini__section" kindref="compound">ini_section</ref> &gt; &gt; &amp;</type>
-        <definition>const unordered_map&lt; string, unique_ptr&lt; ini_section &gt; &gt; &amp; neforce::ini_document::get_sections</definition>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a9eee7e99d9c9b484a68e42d239ece65f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ini_document::has_section</definition>
+        <argsstring>(const char *name) const noexcept</argsstring>
+        <name>has_section</name>
+        <qualifiedname>neforce::ini_document::has_section</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+<para>检查节是否存在 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>节名称 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否存在 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="828" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="828" bodyend="828"/>
+        <references refid="classneforce_1_1ini__document_1a9eee7e99d9c9b484a68e42d239ece65f" compoundref="ini__value_8hpp" startline="828" endline="828">has_section</references>
+        <referencedby refid="classneforce_1_1ini__document_1a9eee7e99d9c9b484a68e42d239ece65f" compoundref="ini__value_8hpp" startline="828" endline="828">has_section</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1af4cf836fbd63e1a350249bfcff6b82a7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ini__sections" kindref="compound">ini_sections</ref></type>
+        <definition>ini_sections neforce::ini_document::get_sections</definition>
         <argsstring>() const noexcept</argsstring>
         <name>get_sections</name>
         <qualifiedname>neforce::ini_document::get_sections</qualifiedname>
         <briefdescription>
-<para>获取所有节的常量引用 </para>
+<para>获取所有节 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>节映射表的常量引用 </para>
+<para><simplesect kind="return"><para>节列表视图 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="454" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="454" bodyend="456"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="834" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="834" bodyend="834"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__document_1a418ab23a2c2cd7d5b043be799a105eeb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>const <ref refid="classneforce_1_1ini__section" kindref="compound">ini_section</ref> *</type>
-        <definition>const ini_section * neforce::ini_document::get_global_section</definition>
-        <argsstring>() const noexcept</argsstring>
-        <name>get_global_section</name>
-        <qualifiedname>neforce::ini_document::get_global_section</qualifiedname>
-        <briefdescription>
-<para>获取全局节的常量指针 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>全局节的常量指针 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="462" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="462" bodyend="462"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__document_1a6ac9bbb797f87e9ad993a167b5b622df" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1ini__section" kindref="compound">ini_section</ref> *</type>
-        <definition>ini_section * neforce::ini_document::get_global_section</definition>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1adb175a0b50eed0504992fd603897cc8c" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>ini_section_mut</type>
+        <definition>ini_section_mut neforce::ini_document::global_section_mut</definition>
         <argsstring>() noexcept</argsstring>
-        <name>get_global_section</name>
-        <qualifiedname>neforce::ini_document::get_global_section</qualifiedname>
+        <name>global_section_mut</name>
+        <qualifiedname>neforce::ini_document::global_section_mut</qualifiedname>
         <briefdescription>
-<para>获取全局节的指针 </para>
+<para>获取全局节的可变视图 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>全局节的指针 </para>
+<para><simplesect kind="return"><para>全局节可变视图 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="468" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="468" bodyend="468"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="840" column="22"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__document_1a06e9f9316beda6a47c797609d88b9454" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a3e5acfe6e264b539a8548f10b09f9b77" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ini_section_mut</type>
+        <definition>ini_section_mut neforce::ini_document::new_section</definition>
+        <argsstring>(string_view name, bool copy=true)</argsstring>
+        <name>new_section</name>
+        <qualifiedname>neforce::ini_document::new_section</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>copy</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>创建或重置一个命名节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>节名称 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>节可变视图 </para>
+</simplesect>
+<simplesect kind="note"><para>同名节会被重置 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="848" column="22"/>
+        <references refid="group___shift_algorithms_1ga4b2c906611d9c77fbe7db696b043d1b9" compoundref="shift_8hpp" startline="110" endline="118">neforce::copy</references>
+        <references refid="classneforce_1_1ini__document_1a3e5acfe6e264b539a8548f10b09f9b77">new_section</references>
+        <referencedby refid="classneforce_1_1ini__document_1ad512501e99377f4a906dbbbe0619698a" compoundref="ini__value_8hpp" startline="856" endline="858">new_section</referencedby>
+        <referencedby refid="classneforce_1_1ini__document_1a3e5acfe6e264b539a8548f10b09f9b77">new_section</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1ad512501e99377f4a906dbbbe0619698a" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>ini_section_mut</type>
+        <definition>ini_section_mut neforce::ini_document::new_section</definition>
+        <argsstring>(const string &amp;name, const bool copy=true)</argsstring>
+        <name>new_section</name>
+        <qualifiedname>neforce::ini_document::new_section</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>copy</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>创建或重置一个命名节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>节名称 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>copy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否复制节名称 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>节可变视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="856" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="856" bodyend="858"/>
+        <references refid="group___shift_algorithms_1ga4b2c906611d9c77fbe7db696b043d1b9" compoundref="shift_8hpp" startline="110" endline="118">neforce::copy</references>
+        <references refid="classneforce_1_1ini__document_1a3e5acfe6e264b539a8548f10b09f9b77">new_section</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1ae5a1894f1e3afc81d831623ebd02e6e1" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>ini_section_mut</type>
+        <definition>ini_section_mut neforce::ini_document::new_section</definition>
+        <argsstring>(const char *name)</argsstring>
+        <name>new_section</name>
+        <qualifiedname>neforce::ini_document::new_section</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+<para>创建或重置一个命名节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>节名称 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>节可变视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="865" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="865" bodyend="865"/>
+        <references refid="classneforce_1_1ini__document_1ae5a1894f1e3afc81d831623ebd02e6e1" compoundref="ini__value_8hpp" startline="865" endline="865">new_section</references>
+        <referencedby refid="classneforce_1_1ini__document_1ae5a1894f1e3afc81d831623ebd02e6e1" compoundref="ini__value_8hpp" startline="865" endline="865">new_section</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1aace7481110781474a11a0f1376dada7a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
         <definition>string neforce::ini_document::get_string</definition>
-        <argsstring>(const string &amp;section, const string &amp;key, const string &amp;default_value=&quot;&quot;) const</argsstring>
+        <argsstring>(const string_view section, const string_view key, const string_view default_value=&quot;&quot;) const</argsstring>
         <name>get_string</name>
         <qualifiedname>neforce::ini_document::get_string</qualifiedname>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>section</declname>
         </param>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>key</declname>
         </param>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>default_value</declname>
           <defval>&quot;&quot;</defval>
         </param>
@@ -399,26 +665,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="477" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="477" bodyend="481"/>
-        <references refid="classneforce_1_1ini__document_1a5f45a1e8dd57664949501eddfe74840d" compoundref="ini__value_8hpp" startline="411" endline="420">get_section</references>
-        <references refid="classneforce_1_1ini__section_1a0ae3849e54457d5d9dc5e986855cdf66" compoundref="ini__value_8hpp" startline="314" endline="317">neforce::ini_section::get_string</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="874" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="874" bodyend="877"/>
+        <references refid="classneforce_1_1ini__document_1ad0efab586e1003991b4b11c387ef9f82">get_section</references>
+        <references refid="group___ini_config_1ggafa09fef35b407fdfd6ddea9b03715205a73d5342eba070f636ac3246f319bf77f" compoundref="ini__value_8hpp" startline="58">section</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__document_1a8d608dc2e06fdfc67ad095623e21c22d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a9789a7ffb8743f22237e534806c833f6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>int</type>
         <definition>int neforce::ini_document::get_int</definition>
-        <argsstring>(const string &amp;section, const string &amp;key, int default_value=0) const</argsstring>
+        <argsstring>(const string_view section, const string_view key, const int default_value=0) const</argsstring>
         <name>get_int</name>
         <qualifiedname>neforce::ini_document::get_int</qualifiedname>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>section</declname>
         </param>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>key</declname>
         </param>
         <param>
-          <type>int</type>
+          <type>const int</type>
           <declname>default_value</declname>
           <defval>0</defval>
         </param>
@@ -457,26 +723,82 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="490" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="490" bodyend="493"/>
-        <references refid="classneforce_1_1ini__section_1ade6e3d47999c2e341479c715f09b29ec" compoundref="ini__value_8hpp" startline="325" endline="328">neforce::ini_section::get_int</references>
-        <references refid="classneforce_1_1ini__document_1a5f45a1e8dd57664949501eddfe74840d" compoundref="ini__value_8hpp" startline="411" endline="420">get_section</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="886" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="886" bodyend="888"/>
+        <references refid="classneforce_1_1ini__document_1ad0efab586e1003991b4b11c387ef9f82">get_section</references>
+        <references refid="group___ini_config_1ggafa09fef35b407fdfd6ddea9b03715205a73d5342eba070f636ac3246f319bf77f" compoundref="ini__value_8hpp" startline="58">section</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__document_1a20980afa3507b23cc960d987b829898c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>double</type>
-        <definition>double neforce::ini_document::get_double</definition>
-        <argsstring>(const string &amp;section, const string &amp;key, double default_value=0.0) const</argsstring>
-        <name>get_double</name>
-        <qualifiedname>neforce::ini_document::get_double</qualifiedname>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1aebe840d57467523dc76815d4ad9dc1f8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
+        <definition>int64_t neforce::ini_document::get_int64</definition>
+        <argsstring>(string_view section, string_view key, int64_t default_value=0) const noexcept</argsstring>
+        <name>get_int64</name>
+        <qualifiedname>neforce::ini_document::get_int64</qualifiedname>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>section</declname>
         </param>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>key</declname>
         </param>
         <param>
-          <type>double</type>
+          <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
+          <declname>default_value</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>获取 64 位整数值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>section</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>节名称 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>属性键名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>default_value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>默认值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>指定属性的 64 位整数值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="897" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a2ac8eaeab37dcf198e62b3b1bfae1bc0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double neforce::ini_document::get_double</definition>
+        <argsstring>(const string_view section, const string_view key, const double default_value=0.0) const</argsstring>
+        <name>get_double</name>
+        <qualifiedname>neforce::ini_document::get_double</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>section</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>const double</type>
           <declname>default_value</declname>
           <defval>0.0</defval>
         </param>
@@ -515,26 +837,28 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="502" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="502" bodyend="505"/>
-        <references refid="classneforce_1_1ini__section_1af3f69f55c2b7386bb61ae63c35917156" compoundref="ini__value_8hpp" startline="336" endline="339">neforce::ini_section::get_double</references>
-        <references refid="classneforce_1_1ini__document_1a5f45a1e8dd57664949501eddfe74840d" compoundref="ini__value_8hpp" startline="411" endline="420">get_section</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="906" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="906" bodyend="909"/>
+        <references refid="classneforce_1_1ini__document_1a2ac8eaeab37dcf198e62b3b1bfae1bc0" compoundref="ini__value_8hpp" startline="906" endline="909">get_double</references>
+        <references refid="classneforce_1_1ini__document_1ad0efab586e1003991b4b11c387ef9f82">get_section</references>
+        <references refid="group___ini_config_1ggafa09fef35b407fdfd6ddea9b03715205a73d5342eba070f636ac3246f319bf77f" compoundref="ini__value_8hpp" startline="58">section</references>
+        <referencedby refid="classneforce_1_1ini__document_1a2ac8eaeab37dcf198e62b3b1bfae1bc0" compoundref="ini__value_8hpp" startline="906" endline="909">get_double</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__document_1ab64ba2450da6eeaa913c6a4a381c1a43" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a7ac9e641296e4aefb413b1ddd9daee5a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::ini_document::get_bool</definition>
-        <argsstring>(const string &amp;section, const string &amp;key, bool default_value=false) const</argsstring>
+        <argsstring>(const string_view section, const string_view key, const bool default_value=false) const</argsstring>
         <name>get_bool</name>
         <qualifiedname>neforce::ini_document::get_bool</qualifiedname>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>section</declname>
         </param>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>key</declname>
         </param>
         <param>
-          <type>bool</type>
+          <type>const bool</type>
           <declname>default_value</declname>
           <defval>false</defval>
         </param>
@@ -573,9 +897,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="514" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="514" bodyend="517"/>
-        <references refid="classneforce_1_1ini__section_1aa462120f74bf4cf5b81b540712ce99ec" compoundref="ini__value_8hpp" startline="347" endline="350">neforce::ini_section::get_bool</references>
-        <references refid="classneforce_1_1ini__document_1a5f45a1e8dd57664949501eddfe74840d" compoundref="ini__value_8hpp" startline="411" endline="420">get_section</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="918" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="918" bodyend="921"/>
+        <references refid="classneforce_1_1ini__document_1ad0efab586e1003991b4b11c387ef9f82">get_section</references>
+        <references refid="group___ini_config_1ggafa09fef35b407fdfd6ddea9b03715205a73d5342eba070f636ac3246f319bf77f" compoundref="ini__value_8hpp" startline="58">section</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ini__document_1a558262b3e264ddf6365cd5a6491049e4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -593,14 +917,178 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="523" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="927" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a2170e7e9d142fd23318255e13b99dbed" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ini_document::reserve</definition>
+        <argsstring>(size_t bytes)</argsstring>
+        <name>reserve</name>
+        <qualifiedname>neforce::ini_document::reserve</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>bytes</declname>
+        </param>
+        <briefdescription>
+<para>预留文档内存块 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望的可用字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="933" column="10"/>
+        <references refid="group___shift_algorithms_1ga4b2c906611d9c77fbe7db696b043d1b9" compoundref="shift_8hpp" startline="110" endline="118">neforce::copy</references>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a63fd112e9a2de7b3e4d98519fe64022b" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1ini__section__data" kindref="compound">ini_section_data</ref> *</type>
+        <definition>ini_section_data * neforce::ini_document::new_section_node</definition>
+        <argsstring>(string_view name, bool copy, size_t slots)</argsstring>
+        <name>new_section_node</name>
+        <qualifiedname>neforce::ini_document::new_section_node</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>copy</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>slots</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="940" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1ade1a962ed5557ba0ed1809ffb8c2c0b3" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structneforce_1_1ini__section__data" kindref="compound">ini_section_data</ref> *</type>
+        <definition>ini_section_data * neforce::ini_document::find_section_data</definition>
+        <argsstring>(string_view name) const noexcept</argsstring>
+        <name>find_section_data</name>
+        <qualifiedname>neforce::ini_document::find_section_data</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="942" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a7ab55bb042cc53690a653a0d7cb4d1a2" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structneforce_1_1ini__section__data" kindref="compound">ini_section_data</ref> *</type>
+        <definition>ini_section_data * neforce::ini_document::reset_section</definition>
+        <argsstring>(ini_section_data *data) noexcept</argsstring>
+        <name>reset_section</name>
+        <qualifiedname>neforce::ini_document::reset_section</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1ini__section__data" kindref="compound">ini_section_data</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="944" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a9ff05c4291dddbcb623e910c48660814" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ini_document::append_property</definition>
+        <argsstring>(ini_section_data *section, string_view key, string_view value, bool copy)</argsstring>
+        <name>append_property</name>
+        <qualifiedname>neforce::ini_document::append_property</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1ini__section__data" kindref="compound">ini_section_data</ref> *</type>
+          <declname>section</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>copy</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="946" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a53cece9db06bc67618b2f83e8df4fd31" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>string_view neforce::ini_document::store_string</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>store_string</name>
+        <qualifiedname>neforce::ini_document::store_string</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="948" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ini__document_1a566798615c508cc368a1ffbe398b624f" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ini__value" kindref="compound">ini_value</ref></type>
+        <definition>ini_value neforce::ini_document::make_property_value</definition>
+        <argsstring>(string_view text, bool copy)</argsstring>
+        <name>make_property_value</name>
+        <qualifiedname>neforce::ini_document::make_property_value</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>copy</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="950" column="16"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>INI文档类 </para>
+<para>拥有 DOM 内存的 INI 文档，可移动不可拷贝 </para>
     </briefdescription>
     <detaileddescription>
-<para>管理整个INI配置文件，包含多个节(section)和一个全局节。 提供节的增删改查操作和类型安全的属性访问接口。 </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
@@ -626,27 +1114,44 @@
         <link refid="structneforce_1_1istringify"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="361" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="361" bodyend="524"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="761" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="761" bodyend="957"/>
     <listofallmembers>
-      <member refid="classneforce_1_1ini__document_1add88340bf25341e33468b4cda0da9601" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>add_section</name></member>
-      <member refid="classneforce_1_1ini__document_1ab64ba2450da6eeaa913c6a4a381c1a43" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_bool</name></member>
-      <member refid="classneforce_1_1ini__document_1a20980afa3507b23cc960d987b829898c" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_double</name></member>
-      <member refid="classneforce_1_1ini__document_1a418ab23a2c2cd7d5b043be799a105eeb" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_global_section</name></member>
-      <member refid="classneforce_1_1ini__document_1a6ac9bbb797f87e9ad993a167b5b622df" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_global_section</name></member>
-      <member refid="classneforce_1_1ini__document_1a8d608dc2e06fdfc67ad095623e21c22d" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_int</name></member>
-      <member refid="classneforce_1_1ini__document_1a5f45a1e8dd57664949501eddfe74840d" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_section</name></member>
-      <member refid="classneforce_1_1ini__document_1a56982f8c992b832c9f92f2f30abcc961" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_section</name></member>
-      <member refid="classneforce_1_1ini__document_1a9eed03dd4863b3b081cb49b377ffaf3a" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_sections</name></member>
-      <member refid="classneforce_1_1ini__document_1a06e9f9316beda6a47c797609d88b9454" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_string</name></member>
-      <member refid="classneforce_1_1ini__document_1a2d398ab54d084bc264fa3a43924c6f58" prot="private" virt="non-virtual"><scope>neforce::ini_document</scope><name>global_section_</name></member>
-      <member refid="classneforce_1_1ini__document_1a624a28a344001e137b72256fa1ab417a" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>has_section</name></member>
+      <member refid="classneforce_1_1ini__document_1a9ff05c4291dddbcb623e910c48660814" prot="private" virt="non-virtual"><scope>neforce::ini_document</scope><name>append_property</name></member>
+      <member refid="classneforce_1_1ini__document_1a5f1a03d385f43b5c29dec21284c47cd3" prot="private" virt="non-virtual"><scope>neforce::ini_document</scope><name>arena_</name></member>
+      <member refid="classneforce_1_1ini__document_1ade1a962ed5557ba0ed1809ffb8c2c0b3" prot="private" virt="non-virtual"><scope>neforce::ini_document</scope><name>find_section_data</name></member>
+      <member refid="classneforce_1_1ini__document_1a7ac9e641296e4aefb413b1ddd9daee5a" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_bool</name></member>
+      <member refid="classneforce_1_1ini__document_1a2ac8eaeab37dcf198e62b3b1bfae1bc0" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_double</name></member>
+      <member refid="classneforce_1_1ini__document_1a0a4370fe247410b3fc4f756bd00d9be6" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_global_section</name></member>
+      <member refid="classneforce_1_1ini__document_1a9789a7ffb8743f22237e534806c833f6" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_int</name></member>
+      <member refid="classneforce_1_1ini__document_1aebe840d57467523dc76815d4ad9dc1f8" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_int64</name></member>
+      <member refid="classneforce_1_1ini__document_1ad0efab586e1003991b4b11c387ef9f82" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_section</name></member>
+      <member refid="classneforce_1_1ini__document_1acfd249d1769601c209c207e4b1905f72" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_section</name></member>
+      <member refid="classneforce_1_1ini__document_1a5cc1c5cb24bcbc061547ab1878638ee0" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_section</name></member>
+      <member refid="classneforce_1_1ini__document_1af4cf836fbd63e1a350249bfcff6b82a7" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_sections</name></member>
+      <member refid="classneforce_1_1ini__document_1aace7481110781474a11a0f1376dada7a" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>get_string</name></member>
+      <member refid="classneforce_1_1ini__document_1adb175a0b50eed0504992fd603897cc8c" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>global_section_mut</name></member>
+      <member refid="classneforce_1_1ini__document_1a35d8352dceed28f63da8bd0c3c587db8" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>has_section</name></member>
+      <member refid="classneforce_1_1ini__document_1ae2081970ce9390e9953fd8bcaa277578" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>has_section</name></member>
+      <member refid="classneforce_1_1ini__document_1a9eee7e99d9c9b484a68e42d239ece65f" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>has_section</name></member>
       <member refid="classneforce_1_1ini__document_1a1055ad75db2b36300e60db4e04d8519e" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>ini_document</name></member>
+      <member refid="classneforce_1_1ini__document_1a045277824aeffcd1d76febdd2ad1fd2f" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>ini_document</name></member>
       <member refid="classneforce_1_1ini__document_1a93606d3556ae91d03987d6268ccd2f30" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>ini_document</name></member>
-      <member refid="classneforce_1_1ini__document_1a41058d3be76e573bea961c273d63525e" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>ini_document</name></member>
+      <member refid="classneforce_1_1ini__document_1a566798615c508cc368a1ffbe398b624f" prot="private" virt="non-virtual"><scope>neforce::ini_document</scope><name>make_property_value</name></member>
+      <member refid="classneforce_1_1ini__document_1a3e5acfe6e264b539a8548f10b09f9b77" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>new_section</name></member>
+      <member refid="classneforce_1_1ini__document_1ad512501e99377f4a906dbbbe0619698a" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>new_section</name></member>
+      <member refid="classneforce_1_1ini__document_1ae5a1894f1e3afc81d831623ebd02e6e1" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>new_section</name></member>
+      <member refid="classneforce_1_1ini__document_1a63fd112e9a2de7b3e4d98519fe64022b" prot="private" virt="non-virtual"><scope>neforce::ini_document</scope><name>new_section_node</name></member>
+      <member refid="classneforce_1_1ini__document_1a1cb1093c5e5124cae8028dc7f5dd378f" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>operator=</name></member>
       <member refid="classneforce_1_1ini__document_1aba14cbf89428a989163e34030584d8c3" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>operator=</name></member>
-      <member refid="classneforce_1_1ini__document_1aad44b3f02645a1fce364a35f8aec61e8" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>operator=</name></member>
-      <member refid="classneforce_1_1ini__document_1a1af9351ee95396fae806f035419c5148" prot="private" virt="non-virtual"><scope>neforce::ini_document</scope><name>sections_</name></member>
+      <member refid="classneforce_1_1ini__document_1a2170e7e9d142fd23318255e13b99dbed" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>reserve</name></member>
+      <member refid="classneforce_1_1ini__document_1a7ab55bb042cc53690a653a0d7cb4d1a2" prot="private" virt="non-virtual"><scope>neforce::ini_document</scope><name>reset_section</name></member>
+      <member refid="classneforce_1_1ini__document_1a8c6fa7f4590488482156aeb9357790ca" prot="private" virt="non-virtual"><scope>neforce::ini_document</scope><name>root_</name></member>
+      <member refid="classneforce_1_1ini__document_1a6a7bb6dc676884b1429777fd78c6a71f" prot="private" virt="non-virtual"><scope>neforce::ini_document</scope><name>section_count_</name></member>
+      <member refid="classneforce_1_1ini__document_1aed618d97d4dd72506777609f7a5762d6" prot="private" virt="non-virtual"><scope>neforce::ini_document</scope><name>section_reserved_</name></member>
+      <member refid="classneforce_1_1ini__document_1a9a4e2fe6bc2130f9fef27a4925c96716" prot="private" virt="non-virtual"><scope>neforce::ini_document</scope><name>sections_</name></member>
+      <member refid="classneforce_1_1ini__document_1a53cece9db06bc67618b2f83e8df4fd31" prot="private" virt="non-virtual"><scope>neforce::ini_document</scope><name>store_string</name></member>
       <member refid="classneforce_1_1ini__document_1a558262b3e264ddf6365cd5a6491049e4" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>to_string</name></member>
+      <member refid="classneforce_1_1ini__document_1a774f1e1f4548467d119f56c71a9143e8" prot="public" virt="non-virtual"><scope>neforce::ini_document</scope><name>~ini_document</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

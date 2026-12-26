@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1local__queue" kind="class" language="C++" prot="public">
     <compoundname>neforce::local_queue</compoundname>
     <includes refid="thread__pool_8hpp" local="no">thread_pool.hpp</includes>
@@ -47,17 +47,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="90" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="90" bodyend="95"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="95" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="95" bodyend="100"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classneforce_1_1local__queue_1a138e557407fb9413f06afb3c53cc6ae7" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::local_queue::queue_size</definition>
         <argsstring></argsstring>
         <name>queue_size</name>
         <qualifiedname>neforce::local_queue::queue_size</qualifiedname>
-        <initializer>= 256</initializer>
         <briefdescription>
 <para>队列容量 </para>
         </briefdescription>
@@ -65,7 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="97" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="97" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="102" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="102" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -75,7 +74,6 @@
         <argsstring></argsstring>
         <name>steal_strategy_</name>
         <qualifiedname>neforce::local_queue::steal_strategy_</qualifiedname>
-        <initializer>{<ref refid="classneforce_1_1local__queue_1afe459baddb3762b3c5614a42f609aa5ca8cb043b2dace9afc0680e6bae5cd316f" kindref="member">steal_strategy::adaptive</ref>}</initializer>
         <briefdescription>
 <para>窃取策略 </para>
         </briefdescription>
@@ -83,7 +81,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="100" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="100" bodyend="100"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="105" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="105" bodyend="105"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1local__queue_1a295e10b4093c112beaa76e38cb7781c6" prot="private" static="no" mutable="no">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -91,7 +89,6 @@
         <argsstring></argsstring>
         <name>fixed_batch_size_</name>
         <qualifiedname>neforce::local_queue::fixed_batch_size_</qualifiedname>
-        <initializer>{4}</initializer>
         <briefdescription>
 <para>固定批次大小 </para>
         </briefdescription>
@@ -99,10 +96,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="101" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="101" bodyend="101"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="106" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="106" bodyend="106"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1local__queue_1a90ef05cfddd41df2265204a499219308" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1array" kindref="compound">array</ref>&lt; <ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void()&gt;, <ref refid="classneforce_1_1local__queue_1a138e557407fb9413f06afb3c53cc6ae7" kindref="member">queue_size</ref> &gt;</type>
+        <type><ref refid="classneforce_1_1array" kindref="compound">array</ref>&lt; function&lt; void()&gt;, <ref refid="classneforce_1_1local__queue_1a138e557407fb9413f06afb3c53cc6ae7" kindref="member">queue_size</ref> &gt;</type>
         <definition>array&lt;function&lt;void()&gt;, queue_size&gt; neforce::local_queue::tasks_</definition>
         <argsstring></argsstring>
         <name>tasks_</name>
@@ -114,15 +111,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="103" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="103" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="108" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="108" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1local__queue_1a10515229f6be8e7f1847caa710cd643e" prot="private" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref> &gt;</type>
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
         <definition>atomic&lt;uint64_t&gt; neforce::local_queue::head_</definition>
         <argsstring></argsstring>
         <name>head_</name>
         <qualifiedname>neforce::local_queue::head_</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>队列头指针 </para>
         </briefdescription>
@@ -130,7 +126,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="104" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="104" bodyend="104"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="109" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="109" bodyend="109"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1local__queue_1a318a1327bdc4eaaa8fff9e7c1e82e262" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
@@ -138,7 +134,6 @@
         <argsstring></argsstring>
         <name>tail_</name>
         <qualifiedname>neforce::local_queue::tail_</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>队列尾指针 </para>
         </briefdescription>
@@ -146,17 +141,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="105" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="105" bodyend="105"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="110" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="110" bodyend="110"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-attrib">
       <memberdef kind="variable" id="classneforce_1_1local__queue_1ac09c97db945d3545e6d58cc66e7f7476" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::local_queue::mask_</definition>
         <argsstring></argsstring>
         <name>mask_</name>
         <qualifiedname>neforce::local_queue::mask_</qualifiedname>
-        <initializer>= <ref refid="classneforce_1_1local__queue_1a138e557407fb9413f06afb3c53cc6ae7" kindref="member">queue_size</ref> - 1</initializer>
         <briefdescription>
 <para>掩码，用于环形索引计算 </para>
         </briefdescription>
@@ -164,12 +158,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="108" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="108" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="113" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="113" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
       <memberdef kind="function" id="classneforce_1_1local__queue_1a287a75fd7d8c0a4722bbbc056a0cf54a" prot="private" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
         <definition>static uint64_t neforce::local_queue::pack</definition>
         <argsstring>(const uint32_t steal, const uint32_t local_head) noexcept</argsstring>
         <name>pack</name>
@@ -188,7 +182,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="110" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="110" bodyend="112"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="115" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="115" bodyend="117"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1a780f16316bdd96db65b3326424ad8b2b" prot="private" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="structneforce_1_1pair" kindref="compound">pair</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref>, <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
@@ -197,7 +191,7 @@
         <name>unpack</name>
         <qualifiedname>neforce::local_queue::unpack</qualifiedname>
         <param>
-          <type>const <ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+          <type>const <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
           <declname>head</declname>
         </param>
         <briefdescription>
@@ -206,7 +200,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="114" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="114" bodyend="116"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="119" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="119" bodyend="121"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -230,7 +224,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="118" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="123" column="14"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -246,7 +240,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="121" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="126" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1a10b0d1256c4984b94c9b8e6994959e76" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -260,7 +254,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="122" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="127" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1a7d77fda0474b6ab23971ed2ab64d21e8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -277,7 +271,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="123" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="128" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1ae9e664457907d0be8622dba9da6a805d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>local_queue &amp;</type>
@@ -294,7 +288,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="124" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="129" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1ac254d33a1754bc0fec8a96a4964b06c3" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -312,7 +306,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="125" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="130" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1a9f51aee00f5132f605c51842ea89c6e9" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>local_queue &amp;</type>
@@ -330,10 +324,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="126" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="131" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1ada31a177a8359e473cbb497aa479672a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::local_queue::capacity</definition>
         <argsstring>() const noexcept</argsstring>
         <name>capacity</name>
@@ -348,8 +342,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="132" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="132" bodyend="132"/>
-        <referencedby refid="classneforce_1_1local__queue_1a62bddf2fa482efb1326996f5e4db0c47" compoundref="thread__pool_8hpp" startline="144" endline="151">remain_size</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="137" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="137" bodyend="137"/>
+        <referencedby refid="classneforce_1_1local__queue_1a62bddf2fa482efb1326996f5e4db0c47" compoundref="thread__pool_8hpp" startline="149" endline="156">remain_size</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1a087328cf17082b5a39a87384c4a54211" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -367,11 +361,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="138" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="138" bodyend="138"/>
-        <references refid="classneforce_1_1local__queue_1a5208c66ea317d82341e3c05fd9dcce08" compoundref="thread__pool_8hpp" startline="157" endline="162">size</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="143" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="143" bodyend="143"/>
+        <references refid="classneforce_1_1local__queue_1a5208c66ea317d82341e3c05fd9dcce08" compoundref="thread__pool_8hpp" startline="162" endline="167">size</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1a62bddf2fa482efb1326996f5e4db0c47" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::local_queue::remain_size</definition>
         <argsstring>() const noexcept</argsstring>
         <name>remain_size</name>
@@ -386,12 +380,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="144" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="144" bodyend="151"/>
-        <references refid="classneforce_1_1local__queue_1ada31a177a8359e473cbb497aa479672a" compoundref="thread__pool_8hpp" startline="132" endline="132">capacity</references>
-        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="177">neforce::memory_order_acquire</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="149" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="149" bodyend="156"/>
+        <references refid="classneforce_1_1local__queue_1ada31a177a8359e473cbb497aa479672a" compoundref="thread__pool_8hpp" startline="137" endline="137">capacity</references>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1a5208c66ea317d82341e3c05fd9dcce08" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::local_queue::size</definition>
         <argsstring>() const noexcept</argsstring>
         <name>size</name>
@@ -406,9 +400,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="157" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="157" bodyend="162"/>
-        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="177">neforce::memory_order_acquire</references>
-        <referencedby refid="classneforce_1_1local__queue_1a087328cf17082b5a39a87384c4a54211" compoundref="thread__pool_8hpp" startline="138" endline="138">empty</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="162" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="162" bodyend="167"/>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
+        <referencedby refid="classneforce_1_1local__queue_1a087328cf17082b5a39a87384c4a54211" compoundref="thread__pool_8hpp" startline="143" endline="143">empty</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1a2bb4ea8d30bd157dcf55b8e1d64936ae" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -450,7 +444,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="169" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="169" bodyend="172"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="174" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="174" bodyend="177"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1a477c781e7b5e354340e5251bb6938232" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -459,7 +453,7 @@
         <name>push_back</name>
         <qualifiedname>neforce::local_queue::push_back</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void()&gt;</type>
+          <type>function&lt; void()&gt;</type>
           <declname>task</declname>
         </param>
         <briefdescription>
@@ -479,13 +473,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="178" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="178" bodyend="182"/>
-        <references refid="group___memory_order_1gaf2fa121cd3849278f261b2c04fdf90a8" compoundref="memory__order_8hpp" startline="173">neforce::memory_order_relaxed</references>
-        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="179">neforce::memory_order_release</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="183" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="183" bodyend="187"/>
+        <references refid="group___memory_order_1gaf2fa121cd3849278f261b2c04fdf90a8" compoundref="memory__order_8hpp" startline="172">neforce::memory_order_relaxed</references>
+        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="178">neforce::memory_order_release</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1ac12661ba3ab9496dc2892d7a0492ba7f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void()&gt; &gt;</type>
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; function&lt; void()&gt; &gt;</type>
         <definition>optional&lt; function&lt; void()&gt; &gt; neforce::local_queue::try_pop</definition>
         <argsstring>()</argsstring>
         <name>try_pop</name>
@@ -500,10 +494,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="188" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="193" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1local__queue_1a6f2b3e7226ce0f8874311ab2ed9cd29a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void()&gt; &gt;</type>
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; function&lt; void()&gt; &gt;</type>
         <definition>optional&lt; function&lt; void()&gt; &gt; neforce::local_queue::be_stolen_by</definition>
         <argsstring>(local_queue &amp;dst_queue)</argsstring>
         <name>be_stolen_by</name>
@@ -531,7 +525,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="195" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="200" column="14"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -540,7 +534,7 @@
     <detaileddescription>
 <para>每个工作线程的本地任务队列，支持无锁的任务推送、弹出和任务窃取。 采用环形缓冲区实现，支持多种窃取策略。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="84" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="84" bodyend="196"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="89" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="89" bodyend="201"/>
     <listofallmembers>
       <member refid="classneforce_1_1local__queue_1a6f2b3e7226ce0f8874311ab2ed9cd29a" prot="public" virt="non-virtual"><scope>neforce::local_queue</scope><name>be_stolen_by</name></member>
       <member refid="classneforce_1_1local__queue_1abf5e479c67055c29f0415f10256ac96b" prot="private" virt="non-virtual"><scope>neforce::local_queue</scope><name>be_stolen_by_impl</name></member>

@@ -21,8 +21,12 @@ var futex_8hpp =
       [ "wake_bitset_private", "futex_8hpp.html#gga46c7c798c7a2372b1fc794f41e040bcca4744eac77e3eaa5a8c7d4d9cd30f2c49", null ],
       [ "bitset_match_any", "futex_8hpp.html#gga46c7c798c7a2372b1fc794f41e040bcca28fb4c528a4d49af012e73bc2807c4a8", null ]
     ] ],
+    [ "neforce::futex", "group___futex.html#gad51fb535c6c6ceb40208d974dcf89ed9", null ],
+    [ "neforce::futex_lock_pi", "group___futex.html#ga2beeb551e5f69a40745dfd6490d6cfff", null ],
     [ "neforce::futex_notify", "group___futex.html#ga47d00f8c3f69b3d4df4922a9f602aaaa", null ],
     [ "neforce::futex_requeue", "group___futex.html#ga55e2fabfc78bf4e8486de1242bd4274d", null ],
+    [ "neforce::futex_trylock_pi", "group___futex.html#ga0f17c605dc7ff710e6d0d887fe93044f", null ],
+    [ "neforce::futex_unlock_pi", "group___futex.html#ga026a6882c38710f313967e460e37f703", null ],
     [ "neforce::futex_wait", "group___futex.html#gac3becd0474f931575fafc2ebca61adc6", null ],
     [ "neforce::futex_wait_requeue_pi", "group___futex.html#ga7090e2b68be56689056f22249c4e4fe8", null ],
     [ "neforce::futex_wait_until", "group___futex.html#gad27c58b6aac59713973f8bbeb153b196", null ],

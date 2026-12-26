@@ -1,0 +1,271 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1http_1_1proxy__response__transform" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::http::proxy_response_transform</compoundname>
+    <includes refid="reverse__proxy_8hpp" local="no">reverse_proxy.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__response__transform_1a469e177e81749006997cfe7e6495d8e2" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::proxy_response_transform::rewrite_location</definition>
+        <argsstring></argsstring>
+        <name>rewrite_location</name>
+        <qualifiedname>neforce::http::proxy_response_transform::rewrite_location</qualifiedname>
+        <briefdescription>
+<para>是否把匹配后端 origin 的绝对 Location 改写为 public_origin </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="206" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="206" bodyend="206"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__response__transform_1a91d37cc113e20e5ff5d51c4d34bbf42c" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::proxy_response_transform::rewrite_cookies</definition>
+        <argsstring></argsstring>
+        <name>rewrite_cookies</name>
+        <qualifiedname>neforce::http::proxy_response_transform::rewrite_cookies</qualifiedname>
+        <briefdescription>
+<para>是否改写 Set-Cookie 的 Domain/Path </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="207" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="207" bodyend="207"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__response__transform_1a047fe7bf09d300270cd45be8ce717b51" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::proxy_response_transform::rewrite_body_urls</definition>
+        <argsstring></argsstring>
+        <name>rewrite_body_urls</name>
+        <qualifiedname>neforce::http::proxy_response_transform::rewrite_body_urls</qualifiedname>
+        <briefdescription>
+<para>是否对允许的内容类型做正文字面替换 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="208" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="208" bodyend="208"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__response__transform_1a27150f32438455664b341706c8e40d60" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::proxy_response_transform::public_origin</definition>
+        <argsstring></argsstring>
+        <name>public_origin</name>
+        <qualifiedname>neforce::http::proxy_response_transform::public_origin</qualifiedname>
+        <briefdescription>
+<para>前端公开 origin，为空时由入站 scheme+Host 推导 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="209" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="209" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__response__transform_1a67a5fd0198d4beb699657d8bb19bc56c" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::proxy_response_transform::backend_origin</definition>
+        <argsstring></argsstring>
+        <name>backend_origin</name>
+        <qualifiedname>neforce::http::proxy_response_transform::backend_origin</qualifiedname>
+        <briefdescription>
+<para>后端公开 origin，为空时由后端端点推导 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="210" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="210" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__response__transform_1a4bdeeb163a22a2b24c73e135c9ee7d97" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::proxy_response_transform::cookie_domain</definition>
+        <argsstring></argsstring>
+        <name>cookie_domain</name>
+        <qualifiedname>neforce::http::proxy_response_transform::cookie_domain</qualifiedname>
+        <briefdescription>
+<para>Set-Cookie 的新 Domain，为空表示清空 Domain 转为 host-only </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="211" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="211" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__response__transform_1a1b5276f8e705fc4f3f9e95c40b35cec9" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::proxy_response_transform::cookie_path</definition>
+        <argsstring></argsstring>
+        <name>cookie_path</name>
+        <qualifiedname>neforce::http::proxy_response_transform::cookie_path</qualifiedname>
+        <briefdescription>
+<para>Set-Cookie 的新 Path，为空表示保留原 Path </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="212" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="212" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__response__transform_1ad3752dc80d3613e94d6be0d1198cabfd" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1http_1_1proxy__rewrite__rule" kindref="compound">proxy_rewrite_rule</ref> &gt;</type>
+        <definition>vector&lt;proxy_rewrite_rule&gt; neforce::http::proxy_response_transform::rewrite_rules</definition>
+        <argsstring></argsstring>
+        <name>rewrite_rules</name>
+        <qualifiedname>neforce::http::proxy_response_transform::rewrite_rules</qualifiedname>
+        <briefdescription>
+<para>字面替换规则，按顺序应用于 Location 与正文 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="213" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="213" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__response__transform_1a07978c6e1e84947a2bb4bd11d71751f3" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
+        <definition>byte_size neforce::http::proxy_response_transform::max_body_size</definition>
+        <argsstring></argsstring>
+        <name>max_body_size</name>
+        <qualifiedname>neforce::http::proxy_response_transform::max_body_size</qualifiedname>
+        <briefdescription>
+<para>允许改写正文的最大字节数，超过则跳过 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="214" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="214" bodyend="214"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__response__transform_1a832007f8f4550335fccb7593468636a4" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>vector&lt;string&gt; neforce::http::proxy_response_transform::allowed_content_types</definition>
+        <argsstring></argsstring>
+        <name>allowed_content_types</name>
+        <qualifiedname>neforce::http::proxy_response_transform::allowed_content_types</qualifiedname>
+        <briefdescription>
+<para>允许改写正文的 Content-Type，为空时使用内置文本类型集合 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="215" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="215" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>反向代理响应转换配置 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>提供有限、可预期的响应改写能力。 </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>neforce::byte_size</label>
+        <link refid="classneforce_1_1byte__size"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+        <childnode refid="11" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::http::proxy_response_transform</label>
+        <link refid="structneforce_1_1http_1_1proxy__response__transform"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>backend_origin</edgelabel>
+          <edgelabel>cookie_domain</edgelabel>
+          <edgelabel>cookie_path</edgelabel>
+          <edgelabel>public_origin</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>rewrite_rules</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>max_body_size</edgelabel>
+        </childnode>
+        <childnode refid="14" relation="usage">
+          <edgelabel>allowed_content_types</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>neforce::icommon&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="12">
+        <label>neforce::icomparable&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="5">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="13">
+        <label>neforce::ihashable&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="9">
+        <label>neforce::iobject&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1iobject"/>
+        <childnode refid="10" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>neforce::istringify&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1istringify"/>
+      </node>
+      <node id="14">
+        <label>neforce::vector&lt; neforce::basic_string&lt; char &gt; &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+      </node>
+      <node id="6">
+        <label>neforce::vector&lt; neforce::http::proxy_rewrite_rule &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="205" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="205" bodyend="216"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1http_1_1proxy__response__transform_1a832007f8f4550335fccb7593468636a4" prot="public" virt="non-virtual"><scope>neforce::http::proxy_response_transform</scope><name>allowed_content_types</name></member>
+      <member refid="structneforce_1_1http_1_1proxy__response__transform_1a67a5fd0198d4beb699657d8bb19bc56c" prot="public" virt="non-virtual"><scope>neforce::http::proxy_response_transform</scope><name>backend_origin</name></member>
+      <member refid="structneforce_1_1http_1_1proxy__response__transform_1a4bdeeb163a22a2b24c73e135c9ee7d97" prot="public" virt="non-virtual"><scope>neforce::http::proxy_response_transform</scope><name>cookie_domain</name></member>
+      <member refid="structneforce_1_1http_1_1proxy__response__transform_1a1b5276f8e705fc4f3f9e95c40b35cec9" prot="public" virt="non-virtual"><scope>neforce::http::proxy_response_transform</scope><name>cookie_path</name></member>
+      <member refid="structneforce_1_1http_1_1proxy__response__transform_1a07978c6e1e84947a2bb4bd11d71751f3" prot="public" virt="non-virtual"><scope>neforce::http::proxy_response_transform</scope><name>max_body_size</name></member>
+      <member refid="structneforce_1_1http_1_1proxy__response__transform_1a27150f32438455664b341706c8e40d60" prot="public" virt="non-virtual"><scope>neforce::http::proxy_response_transform</scope><name>public_origin</name></member>
+      <member refid="structneforce_1_1http_1_1proxy__response__transform_1a047fe7bf09d300270cd45be8ce717b51" prot="public" virt="non-virtual"><scope>neforce::http::proxy_response_transform</scope><name>rewrite_body_urls</name></member>
+      <member refid="structneforce_1_1http_1_1proxy__response__transform_1a91d37cc113e20e5ff5d51c4d34bbf42c" prot="public" virt="non-virtual"><scope>neforce::http::proxy_response_transform</scope><name>rewrite_cookies</name></member>
+      <member refid="structneforce_1_1http_1_1proxy__response__transform_1a469e177e81749006997cfe7e6495d8e2" prot="public" virt="non-virtual"><scope>neforce::http::proxy_response_transform</scope><name>rewrite_location</name></member>
+      <member refid="structneforce_1_1http_1_1proxy__response__transform_1ad3752dc80d3613e94d6be0d1198cabfd" prot="public" virt="non-virtual"><scope>neforce::http::proxy_response_transform</scope><name>rewrite_rules</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

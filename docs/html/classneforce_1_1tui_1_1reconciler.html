@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::tui::reconciler类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1tui_1_1reconciler.html','','classneforce_1_1tui_1_1reconciler-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1tui_1_1reconciler.html','','classneforce_1_1tui_1_1reconciler-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,8 +121,8 @@ $(function(){initNavTree('classneforce_1_1tui_1_1reconciler.html','','classnefor
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a2dbcb5ff39adea1cf196997bc986fc54" id="r_a2dbcb5ff39adea1cf196997bc986fc54"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2dbcb5ff39adea1cf196997bc986fc54">reconciler</a> (<a class="el" href="classneforce_1_1sys__console.html">sys_console</a> &amp;<a class="el" href="group___console_i_o.html#ga6e5d10278d37ee985e2fa511123e4b2b">console</a>, <a class="el" href="classneforce_1_1strand.html">strand</a> &amp;s, <a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;ctx)</td></tr>
-<tr class="memdesc:a2dbcb5ff39adea1cf196997bc986fc54"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:a7fd1e6e8af07274b3ef4437ccbc9466a" id="r_a7fd1e6e8af07274b3ef4437ccbc9466a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a> (<a class="el" href="classsys__console.html">sys_console</a> &amp;console, <a class="el" href="classneforce_1_1serial__executor.html">serial_executor</a> &amp;s, <a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ctx)</td></tr>
+<tr class="memdesc:a7fd1e6e8af07274b3ef4437ccbc9466a"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
 <tr class="memitem:a9d9af27a1906926e73642b9fdb53186c" id="r_a9d9af27a1906926e73642b9fdb53186c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9d9af27a1906926e73642b9fdb53186c">mount</a> (<a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *root)</td></tr>
 <tr class="memdesc:a9d9af27a1906926e73642b9fdb53186c"><td class="mdescLeft">&#160;</td><td class="mdescRight">挂载根组件  <br /></td></tr>
 <tr class="memitem:ad996d2d8c1f45c1275290d9bc1208e8a" id="r_ad996d2d8c1f45c1275290d9bc1208e8a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad996d2d8c1f45c1275290d9bc1208e8a">schedule_update</a> (<a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *comp)</td></tr>
@@ -109,29 +130,86 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a91e5c1bdd87abf2b6f9bbd02c858dbc7" id="r_a91e5c1bdd87abf2b6f9bbd02c858dbc7"><td class="memItemLeft"><a id="a91e5c1bdd87abf2b6f9bbd02c858dbc7" name="a91e5c1bdd87abf2b6f9bbd02c858dbc7"></a>
 void&#160;</td><td class="memItemRight"><b>mark_dirty</b> ()</td></tr>
 <tr class="memdesc:a91e5c1bdd87abf2b6f9bbd02c858dbc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">强制全量重绘 <br /></td></tr>
+<tr class="memitem:a07c11b1c1de86e3898f2d326a5acff37" id="r_a07c11b1c1de86e3898f2d326a5acff37"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a07c11b1c1de86e3898f2d326a5acff37">invalidate</a> ()</td></tr>
+<tr class="memdesc:a07c11b1c1de86e3898f2d326a5acff37"><td class="mdescLeft">&#160;</td><td class="mdescRight">丢弃帧缓冲并强制整屏重绘  <br /></td></tr>
 <tr class="memitem:a997e324ab4fa40ed1594a9fda7681791" id="r_a997e324ab4fa40ed1594a9fda7681791"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a997e324ab4fa40ed1594a9fda7681791">dispatch_key</a> (const <a class="el" href="structneforce_1_1tui_1_1key__event.html">key_event</a> &amp;e)</td></tr>
 <tr class="memdesc:a997e324ab4fa40ed1594a9fda7681791"><td class="mdescLeft">&#160;</td><td class="mdescRight">分发键盘事件到焦点组件  <br /></td></tr>
 <tr class="memitem:a14b77cd8ae9c1b1f79e236d3036843c4" id="r_a14b77cd8ae9c1b1f79e236d3036843c4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a14b77cd8ae9c1b1f79e236d3036843c4">dispatch_mouse</a> (const <a class="el" href="structneforce_1_1tui_1_1mouse__event.html">mouse_event</a> &amp;e)</td></tr>
 <tr class="memdesc:a14b77cd8ae9c1b1f79e236d3036843c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">分发鼠标事件  <br /></td></tr>
+<tr class="memitem:a0f556b5c5d1dc2cdee6cfdfe04c3458b" id="r_a0f556b5c5d1dc2cdee6cfdfe04c3458b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0f556b5c5d1dc2cdee6cfdfe04c3458b">dispatch_paste</a> (const <a class="el" href="structneforce_1_1tui_1_1paste__event.html">paste_event</a> &amp;e)</td></tr>
+<tr class="memdesc:a0f556b5c5d1dc2cdee6cfdfe04c3458b"><td class="mdescLeft">&#160;</td><td class="mdescRight">分发粘贴事件到焦点组件  <br /></td></tr>
+<tr class="memitem:a67f339f4617e83d8a68a8f10d648ef6e" id="r_a67f339f4617e83d8a68a8f10d648ef6e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a67f339f4617e83d8a68a8f10d648ef6e">dispatch_focus</a> (const <a class="el" href="structneforce_1_1tui_1_1focus__event.html">focus_event</a> &amp;e)</td></tr>
+<tr class="memdesc:a67f339f4617e83d8a68a8f10d648ef6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">分发终端焦点事件  <br /></td></tr>
+<tr class="memitem:aa797fa3b2d5ca8ce0cb217c6277e1e2e" id="r_aa797fa3b2d5ca8ce0cb217c6277e1e2e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa797fa3b2d5ca8ce0cb217c6277e1e2e">focused</a> () const noexcept</td></tr>
+<tr class="memdesc:aa797fa3b2d5ca8ce0cb217c6277e1e2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">终端是否处于焦点  <br /></td></tr>
 <tr class="memitem:a1b6541a04c83a716841c91f3bf7304d5" id="r_a1b6541a04c83a716841c91f3bf7304d5"><td class="memItemLeft"><a id="a1b6541a04c83a716841c91f3bf7304d5" name="a1b6541a04c83a716841c91f3bf7304d5"></a>
 void&#160;</td><td class="memItemRight"><b>flush</b> ()</td></tr>
 <tr class="memdesc:a1b6541a04c83a716841c91f3bf7304d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">有脏标记则执行渲染管线 <br /></td></tr>
 <tr class="memitem:a1915226612587a15571dfb7cd8ee5b81" id="r_a1915226612587a15571dfb7cd8ee5b81"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1915226612587a15571dfb7cd8ee5b81">is_dirty</a> () const noexcept</td></tr>
 <tr class="memdesc:a1915226612587a15571dfb7cd8ee5b81"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否有待渲染的脏标记  <br /></td></tr>
+<tr class="memitem:a7813bd22ff6dd0e7129ab348688877a4" id="r_a7813bd22ff6dd0e7129ab348688877a4"><td class="memItemLeft">const <a class="el" href="classneforce_1_1tui_1_1screen.html">screen</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7813bd22ff6dd0e7129ab348688877a4">frame</a> () const noexcept</td></tr>
+<tr class="memdesc:a7813bd22ff6dd0e7129ab348688877a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最近一帧的帧缓冲  <br /></td></tr>
+<tr class="memitem:a8da45d00e3d4c7feb99b43ea28b45e49" id="r_a8da45d00e3d4c7feb99b43ea28b45e49"><td class="memItemLeft">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1tui_1_1layout__rect.html">layout_rect</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8da45d00e3d4c7feb99b43ea28b45e49">frame_layout</a> () const noexcept</td></tr>
+<tr class="memdesc:a8da45d00e3d4c7feb99b43ea28b45e49"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最近一帧的布局结果  <br /></td></tr>
+<tr class="memitem:a9a96556e14a218b2b655a3d12cb1ccf6" id="r_a9a96556e14a218b2b655a3d12cb1ccf6"><td class="memItemLeft">const <a class="el" href="classneforce_1_1tui_1_1element.html">element</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9a96556e14a218b2b655a3d12cb1ccf6">frame_tree</a> () const noexcept</td></tr>
+<tr class="memdesc:a9a96556e14a218b2b655a3d12cb1ccf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最近一帧的元素树  <br /></td></tr>
 <tr class="memitem:a42adc9b1551a8dafa55075d11b35cc5e" id="r_a42adc9b1551a8dafa55075d11b35cc5e"><td class="memItemLeft"><a id="a42adc9b1551a8dafa55075d11b35cc5e" name="a42adc9b1551a8dafa55075d11b35cc5e"></a>
-<a class="el" href="classneforce_1_1function.html">function</a>&lt; void(<a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *)&gt;&#160;</td><td class="memItemRight"><b>schedule_render_callback</b> ()</td></tr>
+function&lt; void(<a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *)&gt;&#160;</td><td class="memItemRight"><b>schedule_render_callback</b> ()</td></tr>
 <tr class="memdesc:a42adc9b1551a8dafa55075d11b35cc5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取组件调度回调 <br /></td></tr>
 <tr class="memitem:afe8660fb11f27965d65d62dcf13cae4d" id="r_afe8660fb11f27965d65d62dcf13cae4d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afe8660fb11f27965d65d62dcf13cae4d">set_theme</a> (const <a class="el" href="structneforce_1_1tui_1_1theme.html">theme</a> &amp;t)</td></tr>
 <tr class="memdesc:afe8660fb11f27965d65d62dcf13cae4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">应用主题  <br /></td></tr>
+<tr class="memitem:a5a2e5e33e8452eda1b3b6f3df22e20d1" id="r_a5a2e5e33e8452eda1b3b6f3df22e20d1"><td class="memItemLeft"><a class="el" href="classneforce_1_1tui_1_1keymap.html">keymap</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a5a2e5e33e8452eda1b3b6f3df22e20d1">shortcuts</a> () noexcept</td></tr>
+<tr class="memdesc:a5a2e5e33e8452eda1b3b6f3df22e20d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取快捷键表  <br /></td></tr>
+<tr class="memitem:a4c0b436fb86e1e58ab4089a214bb1901" id="r_a4c0b436fb86e1e58ab4089a214bb1901"><td class="memItemLeft">const <a class="el" href="classneforce_1_1tui_1_1keymap.html">keymap</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4c0b436fb86e1e58ab4089a214bb1901">shortcuts</a> () const noexcept</td></tr>
+<tr class="memdesc:a4c0b436fb86e1e58ab4089a214bb1901"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取快捷键表  <br /></td></tr>
+<tr class="memitem:a8457f97436a24e16c91ff7d31e35a541" id="r_a8457f97436a24e16c91ff7d31e35a541"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8457f97436a24e16c91ff7d31e35a541">set_color_depth</a> (<a class="el" href="group___t_u_i.html#ga2f16d8b35a2565cd68ac986a1cdf8b21">color_depth</a> depth)</td></tr>
+<tr class="memdesc:a8457f97436a24e16c91ff7d31e35a541"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置帧输出颜色深度  <br /></td></tr>
+<tr class="memitem:af65c29ecb7dd724bc1e9c9bc75d42aa5" id="r_af65c29ecb7dd724bc1e9c9bc75d42aa5"><td class="memItemLeft"><a class="el" href="group___t_u_i.html#ga2f16d8b35a2565cd68ac986a1cdf8b21">color_depth</a>&#160;</td><td class="memItemRight"><a class="el" href="#af65c29ecb7dd724bc1e9c9bc75d42aa5">color_depth_mode</a> () const noexcept</td></tr>
+<tr class="memdesc:af65c29ecb7dd724bc1e9c9bc75d42aa5"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前颜色深度  <br /></td></tr>
+<tr class="memitem:a728f68383fb4894d40682c89872ad951" id="r_a728f68383fb4894d40682c89872ad951"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a728f68383fb4894d40682c89872ad951">set_synchronized_output</a> (bool enable) noexcept</td></tr>
+<tr class="memdesc:a728f68383fb4894d40682c89872ad951"><td class="mdescLeft">&#160;</td><td class="mdescRight">开关同步输出  <br /></td></tr>
+<tr class="memitem:a605d6d93e19226f67395c21c3c71c8eb" id="r_a605d6d93e19226f67395c21c3c71c8eb"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a605d6d93e19226f67395c21c3c71c8eb">synchronized_output</a> () const noexcept</td></tr>
+<tr class="memdesc:a605d6d93e19226f67395c21c3c71c8eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否启用同步输出  <br /></td></tr>
+<tr class="memitem:a42d32b9e596930d2813342493262f59c" id="r_a42d32b9e596930d2813342493262f59c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a42d32b9e596930d2813342493262f59c">set_output_sink</a> (function&lt; void(<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>)&gt; sink)</td></tr>
+<tr class="memdesc:a42d32b9e596930d2813342493262f59c"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置帧输出接收方  <br /></td></tr>
+<tr class="memitem:a8468aabf0c7f00196adf0c849e6df893" id="r_a8468aabf0c7f00196adf0c849e6df893"><td class="memItemLeft">const <a class="el" href="structneforce_1_1tui_1_1screen__selection.html">screen_selection</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8468aabf0c7f00196adf0c849e6df893">selection</a> () const noexcept</td></tr>
+<tr class="memdesc:a8468aabf0c7f00196adf0c849e6df893"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前屏幕选区  <br /></td></tr>
+<tr class="memitem:ac53828ca464e5b3c0bbeb1f19fd5c38b" id="r_ac53828ca464e5b3c0bbeb1f19fd5c38b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac53828ca464e5b3c0bbeb1f19fd5c38b">copy_selection</a> ()</td></tr>
+<tr class="memdesc:ac53828ca464e5b3c0bbeb1f19fd5c38b"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制当前选区并清空  <br /></td></tr>
+<tr class="memitem:af63c321f50250321b5c05865cd0c2f12" id="r_af63c321f50250321b5c05865cd0c2f12"><td class="memItemLeft"><a id="af63c321f50250321b5c05865cd0c2f12" name="af63c321f50250321b5c05865cd0c2f12"></a>
+void&#160;</td><td class="memItemRight"><b>clear_selection</b> ()</td></tr>
+<tr class="memdesc:af63c321f50250321b5c05865cd0c2f12"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空选区 <br /></td></tr>
+<tr class="memitem:a1f8baf28bd436a7305a3d98521c2657f" id="r_a1f8baf28bd436a7305a3d98521c2657f"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1f8baf28bd436a7305a3d98521c2657f">selection_text</a> () const</td></tr>
+<tr class="memdesc:a1f8baf28bd436a7305a3d98521c2657f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取选区文本  <br /></td></tr>
+<tr class="memitem:a34f030a190689d723d3d093836750bbd" id="r_a34f030a190689d723d3d093836750bbd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a34f030a190689d723d3d093836750bbd">scroll_selection</a> (int delta_rows)</td></tr>
+<tr class="memdesc:a34f030a190689d723d3d093836750bbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">平移选区  <br /></td></tr>
+<tr class="memitem:aee55e7298c2d4f6ed45dc75fa1397d7a" id="r_aee55e7298c2d4f6ed45dc75fa1397d7a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aee55e7298c2d4f6ed45dc75fa1397d7a">set_copy_on_select</a> (bool enable) noexcept</td></tr>
+<tr class="memdesc:aee55e7298c2d4f6ed45dc75fa1397d7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">开关"松开鼠标即复制"  <br /></td></tr>
+<tr class="memitem:ac5d2739f11f4a2981696444c212ed251" id="r_ac5d2739f11f4a2981696444c212ed251"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac5d2739f11f4a2981696444c212ed251">copy_on_select</a> () const noexcept</td></tr>
+<tr class="memdesc:ac5d2739f11f4a2981696444c212ed251"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否启用"松开鼠标即复制"  <br /></td></tr>
+<tr class="memitem:abe60f14e00f96c9687161d32e6cb4bc7" id="r_abe60f14e00f96c9687161d32e6cb4bc7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abe60f14e00f96c9687161d32e6cb4bc7">set_clipboard_writer</a> (function&lt; void(<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>)&gt; writer)</td></tr>
+<tr class="memdesc:abe60f14e00f96c9687161d32e6cb4bc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置剪贴板写入回调  <br /></td></tr>
+<tr class="memitem:a8655805b22583a0d994f8b473dcb9add" id="r_a8655805b22583a0d994f8b473dcb9add"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8655805b22583a0d994f8b473dcb9add">set_selection_enabled</a> (bool enable) noexcept</td></tr>
+<tr class="memdesc:a8655805b22583a0d994f8b473dcb9add"><td class="mdescLeft">&#160;</td><td class="mdescRight">开关鼠标拖选  <br /></td></tr>
+<tr class="memitem:ae609b30754ddcc9909945ec6e41ca0fb" id="r_ae609b30754ddcc9909945ec6e41ca0fb"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae609b30754ddcc9909945ec6e41ca0fb">selection_enabled</a> () const noexcept</td></tr>
+<tr class="memdesc:ae609b30754ddcc9909945ec6e41ca0fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否启用鼠标拖选  <br /></td></tr>
+<tr class="memitem:a5dee15631303c90118e461372829ea00" id="r_a5dee15631303c90118e461372829ea00"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5dee15631303c90118e461372829ea00">set_term_size</a> (int width, int height) noexcept</td></tr>
+<tr class="memdesc:a5dee15631303c90118e461372829ea00"><td class="mdescLeft">&#160;</td><td class="mdescRight">强制终端尺寸  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:aac38021be1cbe7186a50a0877e6f9154" id="r_aac38021be1cbe7186a50a0877e6f9154"><td class="memItemLeft"><a id="aac38021be1cbe7186a50a0877e6f9154" name="aac38021be1cbe7186a50a0877e6f9154"></a>
+static <a class="el" href="#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a> *&#160;</td><td class="memItemRight"><b>active_instance</b> () noexcept</td></tr>
+<tr class="memdesc:aac38021be1cbe7186a50a0877e6f9154"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前进程内最近构造的 reconciler <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>差分渲染引擎 </p>
 <p>编排渲染管线：组件树 → 元素树 → 布局 → 屏幕渲染 → ANSI 输出。 最小化 ANSI 写入操作，仅更新变化区域。 </p>
 
-<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00034">34</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00036">36</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
-<a id="a2dbcb5ff39adea1cf196997bc986fc54" name="a2dbcb5ff39adea1cf196997bc986fc54"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2dbcb5ff39adea1cf196997bc986fc54">&#9670;&#160;</a></span>reconciler()</h2>
+<a id="a7fd1e6e8af07274b3ef4437ccbc9466a" name="a7fd1e6e8af07274b3ef4437ccbc9466a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fd1e6e8af07274b3ef4437ccbc9466a">&#9670;&#160;</a></span>reconciler()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -139,17 +217,17 @@ void&#160;</td><td class="memItemRight"><b>flush</b> ()</td></tr>
         <tr>
           <td class="memname">neforce::tui::reconciler::reconciler </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1sys__console.html">sys_console</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>console</em></span>, </td>
+          <td class="paramtype"><a class="el" href="classsys__console.html">sys_console</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>console</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1strand.html">strand</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1serial__executor.html">serial_executor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -164,13 +242,121 @@ void&#160;</td><td class="memItemRight"><b>flush</b> ()</td></tr>
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="group___console_i_o.html#ga6e5d10278d37ee985e2fa511123e4b2b">neforce::console</a> , 以及 <a class="el" href="#a2dbcb5ff39adea1cf196997bc986fc54">reconciler()</a>.</p>
+<p class="reference">引用了 <a class="el" href="group___console_i_o.html#ga6e5d10278d37ee985e2fa511123e4b2b">neforce::console</a> , 以及 <a class="el" href="#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#a2dbcb5ff39adea1cf196997bc986fc54">reconciler()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#aac38021be1cbe7186a50a0877e6f9154">active_instance()</a> , 以及 <a class="el" href="#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler()</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="af65c29ecb7dd724bc1e9c9bc75d42aa5" name="af65c29ecb7dd724bc1e9c9bc75d42aa5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af65c29ecb7dd724bc1e9c9bc75d42aa5">&#9670;&#160;</a></span>color_depth_mode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___t_u_i.html#ga2f16d8b35a2565cd68ac986a1cdf8b21">color_depth</a> neforce::tui::reconciler::color_depth_mode </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前颜色深度 </p>
+<dl class="section return"><dt>返回</dt><dd>颜色深度 </dd></dl>
+
+</div>
+</div>
+<a id="ac5d2739f11f4a2981696444c212ed251" name="ac5d2739f11f4a2981696444c212ed251"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5d2739f11f4a2981696444c212ed251">&#9670;&#160;</a></span>copy_on_select()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::reconciler::copy_on_select </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否启用"松开鼠标即复制" </p>
+<dl class="section return"><dt>返回</dt><dd>启用返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00248">248</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ac53828ca464e5b3c0bbeb1f19fd5c38b" name="ac53828ca464e5b3c0bbeb1f19fd5c38b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac53828ca464e5b3c0bbeb1f19fd5c38b">&#9670;&#160;</a></span>copy_selection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::reconciler::copy_selection </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>复制当前选区并清空 </p>
+<dl class="section return"><dt>返回</dt><dd>选区内有文本并已写入剪贴板返回true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ac53828ca464e5b3c0bbeb1f19fd5c38b">copy_selection()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ac53828ca464e5b3c0bbeb1f19fd5c38b">copy_selection()</a>.</p>
+
+</div>
+</div>
+<a id="a67f339f4617e83d8a68a8f10d648ef6e" name="a67f339f4617e83d8a68a8f10d648ef6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67f339f4617e83d8a68a8f10d648ef6e">&#9670;&#160;</a></span>dispatch_focus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::reconciler::dispatch_focus </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1tui_1_1focus__event.html">focus_event</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>分发终端焦点事件 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">e</td><td>焦点事件 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>事件总会分发给整棵组件树，返回 true </dd></dl>
+
+</div>
+</div>
 <a id="a997e324ab4fa40ed1594a9fda7681791" name="a997e324ab4fa40ed1594a9fda7681791"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a997e324ab4fa40ed1594a9fda7681791">&#9670;&#160;</a></span>dispatch_key()</h2>
 
@@ -223,6 +409,173 @@ void&#160;</td><td class="memItemRight"><b>flush</b> ()</td></tr>
 
 </div>
 </div>
+<a id="a0f556b5c5d1dc2cdee6cfdfe04c3458b" name="a0f556b5c5d1dc2cdee6cfdfe04c3458b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f556b5c5d1dc2cdee6cfdfe04c3458b">&#9670;&#160;</a></span>dispatch_paste()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::reconciler::dispatch_paste </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1tui_1_1paste__event.html">paste_event</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>分发粘贴事件到焦点组件 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">e</td><td>粘贴事件 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>true 表示事件已被处理 </dd></dl>
+
+</div>
+</div>
+<a id="aa797fa3b2d5ca8ce0cb217c6277e1e2e" name="aa797fa3b2d5ca8ce0cb217c6277e1e2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa797fa3b2d5ca8ce0cb217c6277e1e2e">&#9670;&#160;</a></span>focused()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::reconciler::focused </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>终端是否处于焦点 </p>
+<dl class="section return"><dt>返回</dt><dd>获得焦点返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00111">111</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a7813bd22ff6dd0e7129ab348688877a4" name="a7813bd22ff6dd0e7129ab348688877a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7813bd22ff6dd0e7129ab348688877a4">&#9670;&#160;</a></span>frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1tui_1_1screen.html">screen</a> &amp; neforce::tui::reconciler::frame </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取最近一帧的帧缓冲 </p>
+<dl class="section return"><dt>返回</dt><dd>帧缓冲引用</dd></dl>
+<p>供 headless 驱动、快照测试与调试读取渲染结果。 </p>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00130">130</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a8da45d00e3d4c7feb99b43ea28b45e49" name="a8da45d00e3d4c7feb99b43ea28b45e49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8da45d00e3d4c7feb99b43ea28b45e49">&#9670;&#160;</a></span>frame_layout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1tui_1_1layout__rect.html">layout_rect</a> &gt; &amp; neforce::tui::reconciler::frame_layout </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取最近一帧的布局结果 </p>
+<dl class="section return"><dt>返回</dt><dd>布局矩形列表 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00136">136</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9a96556e14a218b2b655a3d12cb1ccf6" name="a9a96556e14a218b2b655a3d12cb1ccf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a96556e14a218b2b655a3d12cb1ccf6">&#9670;&#160;</a></span>frame_tree()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1tui_1_1element.html">element</a> &amp; neforce::tui::reconciler::frame_tree </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取最近一帧的元素树 </p>
+<dl class="section return"><dt>返回</dt><dd>元素树引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00142">142</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a07c11b1c1de86e3898f2d326a5acff37" name="a07c11b1c1de86e3898f2d326a5acff37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07c11b1c1de86e3898f2d326a5acff37">&#9670;&#160;</a></span>invalidate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::reconciler::invalidate </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>丢弃帧缓冲并强制整屏重绘 </p>
+<p>终端内容被外部改写过后调用，下一帧会先清屏再完整重绘 </p>
+
+</div>
+</div>
 <a id="a1915226612587a15571dfb7cd8ee5b81" name="a1915226612587a15571dfb7cd8ee5b81"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1915226612587a15571dfb7cd8ee5b81">&#9670;&#160;</a></span>is_dirty()</h2>
 
@@ -249,7 +602,7 @@ void&#160;</td><td class="memItemRight"><b>flush</b> ()</td></tr>
 <p>是否有待渲染的脏标记 </p>
 <dl class="section return"><dt>返回</dt><dd>是否有脏标记 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00093">93</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00122">122</a> 行定义.</p>
 
 </div>
 </div>
@@ -304,6 +657,383 @@ void&#160;</td><td class="memItemRight"><b>flush</b> ()</td></tr>
 
 </div>
 </div>
+<a id="a34f030a190689d723d3d093836750bbd" name="a34f030a190689d723d3d093836750bbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34f030a190689d723d3d093836750bbd">&#9670;&#160;</a></span>scroll_selection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::reconciler::scroll_selection </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>delta_rows</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>平移选区 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">delta_rows</td><td>行偏移 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a34f030a190689d723d3d093836750bbd">scroll_selection()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a34f030a190689d723d3d093836750bbd">scroll_selection()</a>.</p>
+
+</div>
+</div>
+<a id="a8468aabf0c7f00196adf0c849e6df893" name="a8468aabf0c7f00196adf0c849e6df893"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8468aabf0c7f00196adf0c849e6df893">&#9670;&#160;</a></span>selection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1tui_1_1screen__selection.html">screen_selection</a> &amp; neforce::tui::reconciler::selection </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前屏幕选区 </p>
+<dl class="section return"><dt>返回</dt><dd>选区引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00208">208</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae609b30754ddcc9909945ec6e41ca0fb" name="ae609b30754ddcc9909945ec6e41ca0fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae609b30754ddcc9909945ec6e41ca0fb">&#9670;&#160;</a></span>selection_enabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::reconciler::selection_enabled </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否启用鼠标拖选 </p>
+<dl class="section return"><dt>返回</dt><dd>启用返回true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00266">266</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a1f8baf28bd436a7305a3d98521c2657f" name="a1f8baf28bd436a7305a3d98521c2657f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f8baf28bd436a7305a3d98521c2657f">&#9670;&#160;</a></span>selection_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::tui::reconciler::selection_text </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取选区文本 </p>
+<dl class="section return"><dt>返回</dt><dd>文本，无选区时为空串 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a1f8baf28bd436a7305a3d98521c2657f">selection_text()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a1f8baf28bd436a7305a3d98521c2657f">selection_text()</a>.</p>
+
+</div>
+</div>
+<a id="abe60f14e00f96c9687161d32e6cb4bc7" name="abe60f14e00f96c9687161d32e6cb4bc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe60f14e00f96c9687161d32e6cb4bc7">&#9670;&#160;</a></span>set_clipboard_writer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::reconciler::set_clipboard_writer </td>
+          <td>(</td>
+          <td class="paramtype">function&lt; void(<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>)&gt;</td>          <td class="paramname"><span class="paramname"><em>writer</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置剪贴板写入回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">writer</td><td>回调，为空表示写往终端剪贴板 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00254">254</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a id="a8457f97436a24e16c91ff7d31e35a541" name="a8457f97436a24e16c91ff7d31e35a541"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8457f97436a24e16c91ff7d31e35a541">&#9670;&#160;</a></span>set_color_depth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::reconciler::set_color_depth </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___t_u_i.html#ga2f16d8b35a2565cd68ac986a1cdf8b21">color_depth</a></td>          <td class="paramname"><span class="paramname"><em>depth</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置帧输出颜色深度 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">depth</td><td>颜色深度</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>默认按终端能力自动选择，可显式覆盖以便颜色降级测试。 </p>
+
+</div>
+</div>
+<a id="aee55e7298c2d4f6ed45dc75fa1397d7a" name="aee55e7298c2d4f6ed45dc75fa1397d7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee55e7298c2d4f6ed45dc75fa1397d7a">&#9670;&#160;</a></span>set_copy_on_select()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::reconciler::set_copy_on_select </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>开关"松开鼠标即复制" </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enable</td><td>是否启用 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00242">242</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="reconciler_8hpp_source.html#l00242">set_copy_on_select()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="reconciler_8hpp_source.html#l00242">set_copy_on_select()</a>.</p>
+
+</div>
+</div>
+<a id="a42d32b9e596930d2813342493262f59c" name="a42d32b9e596930d2813342493262f59c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42d32b9e596930d2813342493262f59c">&#9670;&#160;</a></span>set_output_sink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::reconciler::set_output_sink </td>
+          <td>(</td>
+          <td class="paramtype">function&lt; void(<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>)&gt;</td>          <td class="paramname"><span class="paramname"><em>sink</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置帧输出接收方 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sink</td><td>接收 ANSI 字符串的回调，为空表示写往控制台</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>用于无终端环境（headless 测试、录制回放）接管帧输出。 </p>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00202">202</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a id="a8655805b22583a0d994f8b473dcb9add" name="a8655805b22583a0d994f8b473dcb9add"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8655805b22583a0d994f8b473dcb9add">&#9670;&#160;</a></span>set_selection_enabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::reconciler::set_selection_enabled </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>开关鼠标拖选 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enable</td><td>是否启用 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00260">260</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a728f68383fb4894d40682c89872ad951" name="a728f68383fb4894d40682c89872ad951"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a728f68383fb4894d40682c89872ad951">&#9670;&#160;</a></span>set_synchronized_output()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::reconciler::set_synchronized_output </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>开关同步输出 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enable</td><td>是否启用</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>启用后每帧以 <span class="tt">ESC[?2026h</span> / <span class="tt">ESC[?2026l</span> 包裹， 支持该扩展的终端会把这一帧提交；不支持的终端会忽略该序列。 </p>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00188">188</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="reconciler_8hpp_source.html#l00188">set_synchronized_output()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="reconciler_8hpp_source.html#l00188">set_synchronized_output()</a>.</p>
+
+</div>
+</div>
+<a id="a5dee15631303c90118e461372829ea00" name="a5dee15631303c90118e461372829ea00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5dee15631303c90118e461372829ea00">&#9670;&#160;</a></span>set_term_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::reconciler::set_term_size </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>height</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>强制终端尺寸 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">width</td><td>列数 </td></tr>
+    <tr><td class="paramname">height</td><td>行数</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>设置为非正数表示恢复为自动探测。headless 场景下必须固定尺寸， 否则尺寸会取自控制台。 </p>
+
+<p class="reference">引用了 <a class="el" href="style_8hpp_source.html#l00235">neforce::tui::dark_theme</a>.</p>
+
+</div>
+</div>
 <a id="afe8660fb11f27965d65d62dcf13cae4d" name="afe8660fb11f27965d65d62dcf13cae4d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afe8660fb11f27965d65d62dcf13cae4d">&#9670;&#160;</a></span>set_theme()</h2>
 
@@ -327,7 +1057,95 @@ void&#160;</td><td class="memItemRight"><b>flush</b> ()</td></tr>
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="style_8hpp_source.html#l00215">neforce::tui::dark_theme</a>.</p>
+</div>
+</div>
+<a id="a4c0b436fb86e1e58ab4089a214bb1901" name="a4c0b436fb86e1e58ab4089a214bb1901"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c0b436fb86e1e58ab4089a214bb1901">&#9670;&#160;</a></span>shortcuts() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1tui_1_1keymap.html">keymap</a> &amp; neforce::tui::reconciler::shortcuts </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取快捷键表 </p>
+<dl class="section return"><dt>返回</dt><dd>快捷键表常量引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00165">165</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a5a2e5e33e8452eda1b3b6f3df22e20d1" name="a5a2e5e33e8452eda1b3b6f3df22e20d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a2e5e33e8452eda1b3b6f3df22e20d1">&#9670;&#160;</a></span>shortcuts() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1tui_1_1keymap.html">keymap</a> &amp; neforce::tui::reconciler::shortcuts </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取快捷键表 </p>
+<dl class="section return"><dt>返回</dt><dd>快捷键表引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00159">159</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a605d6d93e19226f67395c21c3c71c8eb" name="a605d6d93e19226f67395c21c3c71c8eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a605d6d93e19226f67395c21c3c71c8eb">&#9670;&#160;</a></span>synchronized_output()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::reconciler::synchronized_output </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否启用同步输出 </p>
+<dl class="section return"><dt>返回</dt><dd>是否启用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="reconciler_8hpp_source.html">reconciler.hpp</a> 第 <a class="el" href="reconciler_8hpp_source.html#l00194">194</a> 行定义.</p>
 
 </div>
 </div>
@@ -348,7 +1166,7 @@ void&#160;</td><td class="memItemRight"><b>flush</b> ()</td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><a href="classneforce_1_1tui_1_1reconciler.html">reconciler</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

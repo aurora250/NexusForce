@@ -1,72 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1dns__exception" kind="class" language="C++" prot="public" final="yes">
     <compoundname>neforce::dns_exception</compoundname>
     <basecompoundref refid="structneforce_1_1network__exception" prot="public" virt="non-virtual">neforce::network_exception</basecompoundref>
     <includes refid="dns__message_8hpp" local="no">dns_message.hpp</includes>
-    <sectiondef kind="public-type">
-      <memberdef kind="enum" id="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1" prot="public" static="no" strong="yes">
-        <type></type>
-        <name>code</name>
-        <qualifiedname>neforce::dns_exception::code</qualifiedname>
-        <enumvalue id="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1a070a0fb40f6c308ab544b227660aadff" prot="public">
-          <name>TIMEOUT</name>
-          <briefdescription>
-<para>查询超时 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1a547ba52b62f9302ee1b6950111c36f9f" prot="public">
-          <name>NETWORK_ERROR</name>
-          <briefdescription>
-<para>网络错误 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1a551530ec1af53eaa77c1bde0ca457b4b" prot="public">
-          <name>PARSE_ERROR</name>
-          <briefdescription>
-<para>解析错误 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1af3be33aa3dbdb9c86e55775e9c67ffb5" prot="public">
-          <name>SERVER_FAILURE</name>
-          <briefdescription>
-<para>服务器失败 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1ac7ba492dac2b841be722a016d670052d" prot="public">
-          <name>TRUNCATED</name>
-          <briefdescription>
-<para>响应被截断 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1abc9c5dcbadbc3c20ff3dbc637e7c284b" prot="public">
-          <name>NO_RECORD</name>
-          <briefdescription>
-<para>无记录 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <briefdescription>
-<para>DNS异常错误码 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="232" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="232" bodyend="239"/>
-      </memberdef>
-    </sectiondef>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="classneforce_1_1dns__exception_1a942f78df25da0ff34d586ac4abbf7650" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
@@ -84,12 +21,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="241" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="241" bodyend="242"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="38" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="38" bodyend="39"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1dns__exception_1a9aba6987736b1c32c1307d3380eff300" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1dns__exception_1a8671dc326426f92dedd8ebcbf7e82912" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::dns_exception::dns_exception</definition>
-        <argsstring>(const string &amp;info, const code code)</argsstring>
+        <argsstring>(const string &amp;info, const network_errc code)</argsstring>
         <name>dns_exception</name>
         <qualifiedname>neforce::dns_exception::dns_exception</qualifiedname>
         <param>
@@ -97,7 +34,7 @@
           <declname>info</declname>
         </param>
         <param>
-          <type>const <ref refid="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1" kindref="member">code</ref></type>
+          <type>const <ref refid="group___error_code_1ga32f2f9b9c9f383cfadd6afc23908fb44" kindref="member">network_errc</ref></type>
           <declname>code</declname>
         </param>
         <briefdescription>
@@ -106,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="244" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="244" bodyend="245"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="41" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="41" bodyend="42"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1dns__exception_1a56148730c0c84537bebcff4958e859e4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type>const char *</type>
@@ -125,7 +62,43 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="270" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="270" bodyend="270"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="69" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="69" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__exception_1a7e0830696c24fafd66d457ca337a027d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="structneforce_1_1exception" kindref="compound">exception</ref> *</type>
+        <definition>exception * neforce::dns_exception::clone</definition>
+        <argsstring>() const override</argsstring>
+        <name>clone</name>
+        <qualifiedname>neforce::dns_exception::clone</qualifiedname>
+        <reimplements refid="structneforce_1_1exception_1ae10e5ff34d88c32a79cd8fe7069d3598">clone</reimplements>
+        <briefdescription>
+<para>克隆当前动态类型的异常 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新分配的异常对象，调用方负责释放 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="70" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="70" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__exception_1a8c9863c3c761350d8ea10ca0436f1425" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void neforce::dns_exception::rethrow</definition>
+        <argsstring>() const override</argsstring>
+        <name>rethrow</name>
+        <qualifiedname>neforce::dns_exception::rethrow</qualifiedname>
+        <reimplements refid="structneforce_1_1exception_1a8f1dff9df0b622c026b9bf3042027f62">rethrow</reimplements>
+        <briefdescription>
+<para>按当前动态类型重新抛出异常 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="71" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="71" bodyend="71"/>
+        <references refid="group___performance_hints_1gab99eaaeea0b03af7fb2b2eac5333eb61" compoundref="c_09_09config_8hpp" startline="840">NEFORCE_NORETURN</references>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -145,13 +118,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="251" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="251" bodyend="251"/>
-        <references refid="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1a070a0fb40f6c308ab544b227660aadff" compoundref="dns__message_8hpp" startline="233">TIMEOUT</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="48" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="48" bodyend="48"/>
+        <references refid="group___error_code_1gga32f2f9b9c9f383cfadd6afc23908fb44a90272dda245ae1fb3cf197e91a8689dc" compoundref="network__exception_8hpp" startline="16">timeout</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1dns__exception_1a26097f9b6f1aa49a9f26be5d879ab175" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1dns__exception_1a795472e785c0cce820195e49da3cf10a" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>dns_exception</type>
         <definition>static dns_exception neforce::dns_exception::network_error</definition>
-        <argsstring>(const string &amp;detail, const code code=code::NETWORK_ERROR)</argsstring>
+        <argsstring>(const string &amp;detail, const network_errc code=network_errc::network_error)</argsstring>
         <name>network_error</name>
         <qualifiedname>neforce::dns_exception::network_error</qualifiedname>
         <param>
@@ -159,9 +132,9 @@
           <declname>detail</declname>
         </param>
         <param>
-          <type>const <ref refid="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1" kindref="member">code</ref></type>
+          <type>const <ref refid="group___error_code_1ga32f2f9b9c9f383cfadd6afc23908fb44" kindref="member">network_errc</ref></type>
           <declname>code</declname>
-          <defval><ref refid="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1a547ba52b62f9302ee1b6950111c36f9f" kindref="member">code::NETWORK_ERROR</ref></defval>
+          <defval><ref refid="group___error_code_1gga32f2f9b9c9f383cfadd6afc23908fb44a294ea92b1494a8527fab4be63404daec" kindref="member">network_errc::network_error</ref></defval>
         </param>
         <briefdescription>
 <para>创建网络错误异常 </para>
@@ -190,8 +163,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="259" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="259" bodyend="261"/>
-        <references refid="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1a547ba52b62f9302ee1b6950111c36f9f" compoundref="dns__message_8hpp" startline="234">NETWORK_ERROR</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="56" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="56" bodyend="58"/>
+        <references refid="group___error_code_1gga32f2f9b9c9f383cfadd6afc23908fb44a294ea92b1494a8527fab4be63404daec" compoundref="network__exception_8hpp" startline="17">network_error</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1dns__exception_1ae4c5b0749a1595cf0b1434a8260bc8f7" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>dns_exception</type>
@@ -222,15 +195,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="268" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="268" bodyend="268"/>
-        <references refid="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1a551530ec1af53eaa77c1bde0ca457b4b" compoundref="dns__message_8hpp" startline="235">PARSE_ERROR</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="65" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="65" bodyend="67"/>
+        <references refid="group___error_code_1gga32f2f9b9c9f383cfadd6afc23908fb44a456e19aeafa334241c7ff3f589547f9d" compoundref="network__exception_8hpp" startline="18">parse_error</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>DNS异常类 </para>
     </briefdescription>
     <detaileddescription>
-<para>DNS操作失败时抛出的异常，包含错误类型和详细信息。 </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
@@ -305,31 +277,38 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="226" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="226" bodyend="271"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="36" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="36" bodyend="72"/>
     <listofallmembers>
-      <member refid="classneforce_1_1dns__exception_1aaf9c3452ad0af943ea8523799f33eea1" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>code</name></member>
-      <member refid="structneforce_1_1system__exception_1ada8397813b9f1f832a2c4556b41084ff" prot="public" virt="virtual" ambiguityscope="neforce::network_exception::"><scope>neforce::dns_exception</scope><name>code</name></member>
+      <member refid="structneforce_1_1exception_1accd1509db3d1a656e018082c8a69b3fb" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>clear_trace</name></member>
+      <member refid="classneforce_1_1dns__exception_1a7e0830696c24fafd66d457ca337a027d" prot="public" virt="virtual"><scope>neforce::dns_exception</scope><name>clone</name></member>
+      <member refid="structneforce_1_1system__exception_1ada8397813b9f1f832a2c4556b41084ff" prot="public" virt="virtual"><scope>neforce::dns_exception</scope><name>code</name></member>
       <member refid="structneforce_1_1system__exception_1af2ce9019b46965c6bcd065f0efae0406" prot="protected" virt="non-virtual"><scope>neforce::dns_exception</scope><name>code_</name></member>
       <member refid="classneforce_1_1dns__exception_1a942f78df25da0ff34d586ac4abbf7650" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>dns_exception</name></member>
-      <member refid="classneforce_1_1dns__exception_1a9aba6987736b1c32c1307d3380eff300" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>dns_exception</name></member>
+      <member refid="classneforce_1_1dns__exception_1a8671dc326426f92dedd8ebcbf7e82912" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>dns_exception</name></member>
       <member refid="structneforce_1_1exception_1ae64bcc0873cb85a3b913e43b523ac45c" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>exception</name></member>
       <member refid="structneforce_1_1exception_1a9ae6ab2dc5699adfc63ec7571e87ec94" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>exception</name></member>
       <member refid="structneforce_1_1exception_1a295286b9d2ce7d9338815964b564e289" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>exception</name></member>
       <member refid="structneforce_1_1exception_1ae2992fe5862a76e5fae94c9290aca38e" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>exception</name></member>
-      <member refid="classneforce_1_1dns__exception_1a26097f9b6f1aa49a9f26be5d879ab175" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>network_error</name></member>
-      <member refid="structneforce_1_1network__exception_1a89e1d9a2788deb1e23f053d698b7f075" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>network_exception</name></member>
+      <member refid="structneforce_1_1network__exception_1af8b4f2a69ce830d482bd1ad485e4c5a3" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>last_error</name></member>
+      <member refid="classneforce_1_1dns__exception_1a795472e785c0cce820195e49da3cf10a" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>network_error</name></member>
+      <member refid="structneforce_1_1network__exception_1ad451f69021297d677abd78276c11282a" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>network_exception</name></member>
+      <member refid="structneforce_1_1network__exception_1aa4b175a597fb202e4fef9ea794b6ee41" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>network_exception</name></member>
       <member refid="structneforce_1_1network__exception_1a7591a5dbcf43452127c1a892fa412725" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>network_exception</name></member>
       <member refid="structneforce_1_1network__exception_1ad72094cf393509c6e7b407334c533384" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>network_exception</name></member>
       <member refid="structneforce_1_1exception_1a159169892770b6020d5ab0bcbf6066e5" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>operator=</name></member>
       <member refid="structneforce_1_1exception_1a9e4ddd8f9b01a26777cff21e282511a5" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>operator=</name></member>
       <member refid="classneforce_1_1dns__exception_1ae4c5b0749a1595cf0b1434a8260bc8f7" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>parse_error</name></member>
-      <member refid="structneforce_1_1system__exception_1a500e1d408cd16e8086ad3b2ace9be198" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>system_exception</name></member>
+      <member refid="classneforce_1_1dns__exception_1a8c9863c3c761350d8ea10ca0436f1425" prot="public" virt="virtual"><scope>neforce::dns_exception</scope><name>rethrow</name></member>
+      <member refid="structneforce_1_1exception_1ad79c5ef6eac39f5871dff7972f720b5b" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>set_trace</name></member>
+      <member refid="structneforce_1_1system__exception_1afec17f685e0f123020b432ac056c564b" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>system_exception</name></member>
+      <member refid="structneforce_1_1system__exception_1acf1a46301bb6603b24247b6b20b7d06a" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>system_exception</name></member>
       <member refid="structneforce_1_1system__exception_1a291b38afbef06d3012c734d098d92816" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>system_exception</name></member>
       <member refid="structneforce_1_1system__exception_1a18f794f91a1b3310bc2aa6a38c2dac59" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>system_exception</name></member>
       <member refid="classneforce_1_1dns__exception_1ae7a5f07429923b48fdac95ed1c68ba25" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>timeout</name></member>
+      <member refid="structneforce_1_1exception_1aa4f44907d7541de080b45c0721aca0a2" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>trace</name></member>
       <member refid="classneforce_1_1dns__exception_1a56148730c0c84537bebcff4958e859e4" prot="public" virt="virtual"><scope>neforce::dns_exception</scope><name>type</name></member>
       <member refid="structneforce_1_1exception_1a4c6dcdeed9716bc2d4eed8d28a9a6d14" prot="public" virt="virtual"><scope>neforce::dns_exception</scope><name>what</name></member>
-      <member refid="structneforce_1_1exception_1aaa0545c19e5f71dd3da3ef74e19c190e" prot="public" virt="virtual"><scope>neforce::dns_exception</scope><name>~exception</name></member>
+      <member refid="structneforce_1_1exception_1ad1fd1013c2e005defa9393e23287371d" prot="public" virt="virtual"><scope>neforce::dns_exception</scope><name>~exception</name></member>
       <member refid="structneforce_1_1network__exception_1a9f5acd8fe79897090ac74c1892b59650" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>~network_exception</name></member>
       <member refid="structneforce_1_1system__exception_1ac40c2ccd9ed14c2a4446ed96fec6e61f" prot="public" virt="non-virtual"><scope>neforce::dns_exception</scope><name>~system_exception</name></member>
     </listofallmembers>

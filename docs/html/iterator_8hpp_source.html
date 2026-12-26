@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: iterator.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('iterator_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('iterator_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -264,10 +285,10 @@ $(function(){initNavTree('iterator_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___base_type_properties_html_ga6fcb1c62c84e7247c26261bf2b271b56"><div class="ttname"><a href="group___base_type_properties.html#ga6fcb1c62c84e7247c26261bf2b271b56">neforce::is_arithmetic_v</a></div><div class="ttdeci">constexpr bool is_arithmetic_v</div><div class="ttdoc">is_arithmetic的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00927">type_traits.hpp:927</a></div></div>
 <div class="ttc" id="agroup___base_type_properties_html_ga85ca246ab5313b64a9cfb89fbd2a83b5"><div class="ttname"><a href="group___base_type_properties.html#ga85ca246ab5313b64a9cfb89fbd2a83b5">neforce::is_signed_v</a></div><div class="ttdeci">constexpr bool is_signed_v</div><div class="ttdoc">is_signed的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00961">type_traits.hpp:961</a></div></div>
 <div class="ttc" id="agroup___base_type_qualifier_check_html_gaa86104a58ef8a3d169d5561f25d42c36"><div class="ttname"><a href="group___base_type_qualifier_check.html#gaa86104a58ef8a3d169d5561f25d42c36">neforce::is_pointer_v</a></div><div class="ttdeci">constexpr bool is_pointer_v</div><div class="ttdoc">is_pointer的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l01565">type_traits.hpp:1565</a></div></div>
-<div class="ttc" id="agroup___iterator_category_checks_html_ga4f7b2f70ba1539ec3326d52e89698f13"><div class="ttname"><a href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">neforce::is_iter_v</a></div><div class="ttdeci">constexpr bool is_iter_v</div><div class="ttdoc">检查类型是否为迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00525">concepts.hpp:525</a></div></div>
-<div class="ttc" id="agroup___iterator_category_checks_html_ga7b4f61a999410416cb40513edf9b7c66"><div class="ttname"><a href="group___iterator_category_checks.html#ga7b4f61a999410416cb40513edf9b7c66">neforce::is_bid_iter_v</a></div><div class="ttdeci">constexpr bool is_bid_iter_v</div><div class="ttdoc">检查是否为双向迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00589">concepts.hpp:589</a></div></div>
-<div class="ttc" id="agroup___iterator_category_checks_html_gaada72ef8fb353a03d9170ae44af31744"><div class="ttname"><a href="group___iterator_category_checks.html#gaada72ef8fb353a03d9170ae44af31744">neforce::is_rnd_iter_v</a></div><div class="ttdeci">constexpr bool is_rnd_iter_v</div><div class="ttdoc">检查是否为随机访问迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00609">concepts.hpp:609</a></div></div>
-<div class="ttc" id="agroup___iterator_category_checks_html_gabca13f6df73a191ea3c980af9121f3c1"><div class="ttname"><a href="group___iterator_category_checks.html#gabca13f6df73a191ea3c980af9121f3c1">neforce::is_ranges_rnd_iter_v</a></div><div class="ttdeci">constexpr bool is_ranges_rnd_iter_v</div><div class="ttdoc">检查是否为范围随机访问迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00601">concepts.hpp:601</a></div></div>
+<div class="ttc" id="agroup___iterator_category_checks_html_ga4f7b2f70ba1539ec3326d52e89698f13"><div class="ttname"><a href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">neforce::is_iter_v</a></div><div class="ttdeci">constexpr bool is_iter_v</div><div class="ttdoc">检查类型是否为迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00537">concepts.hpp:537</a></div></div>
+<div class="ttc" id="agroup___iterator_category_checks_html_ga7b4f61a999410416cb40513edf9b7c66"><div class="ttname"><a href="group___iterator_category_checks.html#ga7b4f61a999410416cb40513edf9b7c66">neforce::is_bid_iter_v</a></div><div class="ttdeci">constexpr bool is_bid_iter_v</div><div class="ttdoc">检查是否为双向迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00601">concepts.hpp:601</a></div></div>
+<div class="ttc" id="agroup___iterator_category_checks_html_gaada72ef8fb353a03d9170ae44af31744"><div class="ttname"><a href="group___iterator_category_checks.html#gaada72ef8fb353a03d9170ae44af31744">neforce::is_rnd_iter_v</a></div><div class="ttdeci">constexpr bool is_rnd_iter_v</div><div class="ttdoc">检查是否为随机访问迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00621">concepts.hpp:621</a></div></div>
+<div class="ttc" id="agroup___iterator_category_checks_html_gabca13f6df73a191ea3c980af9121f3c1"><div class="ttname"><a href="group___iterator_category_checks.html#gabca13f6df73a191ea3c980af9121f3c1">neforce::is_ranges_rnd_iter_v</a></div><div class="ttdeci">constexpr bool is_ranges_rnd_iter_v</div><div class="ttdoc">检查是否为范围随机访问迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00613">concepts.hpp:613</a></div></div>
 <div class="ttc" id="agroup___iterator_operation_html_ga367d15a3e0b0a95902be14fcd2df4214"><div class="ttname"><a href="group___iterator_operation.html#ga367d15a3e0b0a95902be14fcd2df4214">neforce::to_pointer</a></div><div class="ttdeci">constexpr iter_pointer_t&lt; Iterator &gt; to_pointer(Iterator iter)</div><div class="ttdoc">将迭代器转换为原始指针</div><div class="ttdef"><b>定义</b> <a href="#l00047">iterator.hpp:47</a></div></div>
 <div class="ttc" id="agroup___iterator_operation_html_ga81cd39ae0fbc7198eef37acc9ff10950"><div class="ttname"><a href="group___iterator_operation.html#ga81cd39ae0fbc7198eef37acc9ff10950">neforce::distance</a></div><div class="ttdeci">constexpr iter_difference_t&lt; Iterator &gt; distance(Iterator first, Iterator last)</div><div class="ttdoc">计算两个迭代器之间的距离</div><div class="ttdef"><b>定义</b> <a href="#l00201">iterator.hpp:201</a></div></div>
 <div class="ttc" id="agroup___iterator_operation_html_gab75e73250466cd76e5b49ff5a95a6b2d"><div class="ttname"><a href="group___iterator_operation.html#gab75e73250466cd76e5b49ff5a95a6b2d">neforce::advance</a></div><div class="ttdeci">constexpr void advance(Iterator &amp;i, Distance n)</div><div class="ttdoc">将迭代器前进指定距离</div><div class="ttdef"><b>定义</b> <a href="#l00106">iterator.hpp:106</a></div></div>
@@ -282,7 +303,7 @@ $(function(){initNavTree('iterator_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>algorithm</b></li><li class="navelem"><a href="iterator_8hpp.html">iterator.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

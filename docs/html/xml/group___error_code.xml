@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___error_code" kind="group">
     <compoundname>ErrorCode</compoundname>
     <title>错误码</title>
@@ -8,7 +8,10 @@
     <innerclass refid="classneforce_1_1system__error__category" prot="public">neforce::system_error_category</innerclass>
     <innerclass refid="classneforce_1_1error__code" prot="public">neforce::error_code</innerclass>
     <innerclass refid="classneforce_1_1error__condition" prot="public">neforce::error_condition</innerclass>
+    <innerclass refid="classneforce_1_1http__error__category" prot="public">neforce::http_error_category</innerclass>
     <innerclass refid="classneforce_1_1ssl__error__category" prot="public">neforce::ssl_error_category</innerclass>
+    <innerclass refid="classneforce_1_1tls__error__category" prot="public">neforce::tls_error_category</innerclass>
+    <innerclass refid="classneforce_1_1network__error__category" prot="public">neforce::network_error_category</innerclass>
     <sectiondef kind="enum">
       <memberdef kind="enum" id="group___error_code_1ga38f004367057c8366c3e941dd4070681" prot="public" static="no" strong="yes">
         <type>int32_t</type>
@@ -708,6 +711,223 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/errc.hpp" line="29" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/errc.hpp" bodystart="29" bodyend="116"/>
       </memberdef>
+      <memberdef kind="enum" id="group___error_code_1ga0eb86ec98d7ee6646ecf1987adb80b74" prot="public" static="no" strong="yes">
+        <type>int32_t</type>
+        <name>tls_errc</name>
+        <qualifiedname>neforce::tls_errc</qualifiedname>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74a9665c745d0a9132d8da6ed55e89a0564" prot="public">
+          <name>protocol_error</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>协议错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74a597cfdb46675641f694b1f918760d432" prot="public">
+          <name>unexpected_message</name>
+          <briefdescription>
+<para>意外的握手消息 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74a3cb045915778215e2fced65afb8434d7" prot="public">
+          <name>decode_error</name>
+          <briefdescription>
+<para>解码错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74ae75cba472a2ac192de9a705aee85463e" prot="public">
+          <name>decrypt_error</name>
+          <briefdescription>
+<para>解密错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74a8fd1a30f4f67f92962d89771ec9d47af" prot="public">
+          <name>bad_record_mac</name>
+          <briefdescription>
+<para>记录认证失败 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74a2695b59c259f00730dc5b5d42ac2139c" prot="public">
+          <name>record_overflow</name>
+          <briefdescription>
+<para>记录超长 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74a79db796776246d2c3aaca8b375e662c4" prot="public">
+          <name>handshake_failure</name>
+          <briefdescription>
+<para>握手失败 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74aa122ea521767a141ab57b4d536bd096b" prot="public">
+          <name>bad_certificate</name>
+          <briefdescription>
+<para>证书非法 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74a8d63d2bcd5d2d335aafbac7d5d6853f2" prot="public">
+          <name>certificate_expired</name>
+          <briefdescription>
+<para>证书过期 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74adb7f455b40363afef20f7b4e52287086" prot="public">
+          <name>unknown_ca</name>
+          <briefdescription>
+<para>未知 CA </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74ab5cd6b545a328c9d5acbdb8188da8e63" prot="public">
+          <name>hostname_mismatch</name>
+          <briefdescription>
+<para>主机名不匹配 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74a65444c751cbdb326fe7719d61e9ebcf6" prot="public">
+          <name>no_application_protocol</name>
+          <briefdescription>
+<para>ALPN 无匹配协议 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74a2af01f2c39c66a1641045dd660e839b5" prot="public">
+          <name>unsupported_version</name>
+          <briefdescription>
+<para>不支持的协议版本 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74a3b7166ee24eabe511343c304c2189ff5" prot="public">
+          <name>unsupported_cipher</name>
+          <briefdescription>
+<para>不支持的密码套件 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74afd3cd39198976fc12fb544954ac1b394" prot="public">
+          <name>unsupported_group</name>
+          <briefdescription>
+<para>不支持的密钥交换组 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74ab8328ce74de4af0fd6e177d2f9a840ec" prot="public">
+          <name>would_block</name>
+          <briefdescription>
+<para>需要重试 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga0eb86ec98d7ee6646ecf1987adb80b74a349e686330723975502e9ef4f939a5ac" prot="public">
+          <name>closed</name>
+          <briefdescription>
+<para>连接已关闭 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>TLS 错误码 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_exception.hpp" line="53" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_exception.hpp" bodystart="53" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___error_code_1ga32f2f9b9c9f383cfadd6afc23908fb44" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>network_errc</name>
+        <qualifiedname>neforce::network_errc</qualifiedname>
+        <enumvalue id="group___error_code_1gga32f2f9b9c9f383cfadd6afc23908fb44a90272dda245ae1fb3cf197e91a8689dc" prot="public">
+          <name>timeout</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>查询超时 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga32f2f9b9c9f383cfadd6afc23908fb44a294ea92b1494a8527fab4be63404daec" prot="public">
+          <name>network_error</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>网络错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga32f2f9b9c9f383cfadd6afc23908fb44a456e19aeafa334241c7ff3f589547f9d" prot="public">
+          <name>parse_error</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+<para>解析错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga32f2f9b9c9f383cfadd6afc23908fb44a3a169f67a2b179c0dcdd889bfce54d5f" prot="public">
+          <name>server_failure</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+<para>服务器失败 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga32f2f9b9c9f383cfadd6afc23908fb44aac273a9aa2a7a6e63ef477fa7f6d1980" prot="public">
+          <name>truncated</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+<para>响应被截断 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___error_code_1gga32f2f9b9c9f383cfadd6afc23908fb44ad127767c98ad4b2df5e1ced8f906ee09" prot="public">
+          <name>no_record</name>
+          <initializer>= 6</initializer>
+          <briefdescription>
+<para>无记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>网络通用错误码 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" line="15" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" bodystart="15" bodyend="22"/>
+      </memberdef>
     </sectiondef>
     <sectiondef kind="func">
       <memberdef kind="function" id="group___error_code_1ga309a6ebbc58242dc5e090f91d55387d4" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
@@ -727,12 +947,16 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_category.hpp" line="121" column="23" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_category.hpp" declline="121" declcolumn="23"/>
-        <references refid="group___error_code_1gaeb55d836475c295566662760af609ea3" compoundref="error__code_8hpp" startline="151" endline="151">neforce::make_error_code</references>
-        <references refid="group___error_code_1ga70fff5872dd8e94ebd771535e0a95c3e" compoundref="error__condition_8hpp" startline="121" endline="121">neforce::make_error_condition</references>
+        <references refid="group___error_code_1ga309a6ebbc58242dc5e090f91d55387d4">neforce::generic_category</references>
+        <references refid="group___coroutine_1ga256f3211b785b1c332316414931818dd" compoundref="task_8hpp" startline="80" endline="82">neforce::make_error_code</references>
+        <references refid="group___error_code_1ga70fff5872dd8e94ebd771535e0a95c3e" compoundref="error__condition_8hpp" startline="130" endline="130">neforce::make_error_condition</references>
         <referencedby refid="classneforce_1_1error__condition_1a6163f025599f9d6d5a1b6e240eaa2937" compoundref="error__condition_8hpp" startline="73" endline="76">neforce::error_condition::clear</referencedby>
+        <referencedby refid="classneforce_1_1channel_1a2ab046b8bec66a5cc2840f28a53cd955" compoundref="channel_8hpp" startline="619" endline="651">neforce::channel&lt; T &gt;::close</referencedby>
         <referencedby refid="group___error_code_1ga52a4236c9579cb54331eb063e9ab38cc" compoundref="error__category_8hpp" startline="126" endline="126">neforce::error_category::generic</referencedby>
-        <referencedby refid="group___error_code_1gaeb55d836475c295566662760af609ea3" compoundref="error__code_8hpp" startline="151" endline="151">neforce::make_error_code</referencedby>
-        <referencedby refid="group___error_code_1ga70fff5872dd8e94ebd771535e0a95c3e" compoundref="error__condition_8hpp" startline="121" endline="121">neforce::make_error_condition</referencedby>
+        <referencedby refid="group___error_code_1ga309a6ebbc58242dc5e090f91d55387d4">neforce::generic_category</referencedby>
+        <referencedby refid="group___cancellation_1gabfca613ed73016e36b7047d1dcbe12c7" compoundref="cancellation_8hpp" startline="42" endline="44">neforce::make_cancellation_error</referencedby>
+        <referencedby refid="group___error_code_1gaeb55d836475c295566662760af609ea3" compoundref="error__code_8hpp" startline="160" endline="160">neforce::make_error_code</referencedby>
+        <referencedby refid="group___error_code_1ga70fff5872dd8e94ebd771535e0a95c3e" compoundref="error__condition_8hpp" startline="130" endline="130">neforce::make_error_condition</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___error_code_1gaeb55d836475c295566662760af609ea3" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>error_code</type>
@@ -763,12 +987,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" line="151" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" bodystart="151" bodyend="151" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_category.hpp" declline="123" declcolumn="19"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" line="160" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" bodystart="160" bodyend="160" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_category.hpp" declline="123" declcolumn="19"/>
         <references refid="group___error_code_1ga309a6ebbc58242dc5e090f91d55387d4">neforce::generic_category</references>
-        <references refid="group___error_code_1gaeb55d836475c295566662760af609ea3" compoundref="error__code_8hpp" startline="151" endline="151">neforce::make_error_code</references>
-        <referencedby refid="classneforce_1_1error__code_1ae8c39fa0c469e5df7ca8483a312a06a8" compoundref="error__code_8hpp" startline="54" endline="54">neforce::error_code::error_code</referencedby>
-        <referencedby refid="group___error_code_1ga309a6ebbc58242dc5e090f91d55387d4">neforce::generic_category</referencedby>
-        <referencedby refid="group___error_code_1gaeb55d836475c295566662760af609ea3" compoundref="error__code_8hpp" startline="151" endline="151">neforce::make_error_code</referencedby>
+        <references refid="group___coroutine_1ga256f3211b785b1c332316414931818dd" compoundref="task_8hpp" startline="80" endline="82">neforce::make_error_code</references>
       </memberdef>
       <memberdef kind="function" id="group___error_code_1ga70fff5872dd8e94ebd771535e0a95c3e" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>error_condition</type>
@@ -799,12 +1020,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_condition.hpp" line="121" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_condition.hpp" bodystart="121" bodyend="121" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_category.hpp" declline="124" declcolumn="24"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_condition.hpp" line="130" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_condition.hpp" bodystart="130" bodyend="130" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_category.hpp" declline="124" declcolumn="24"/>
         <references refid="group___error_code_1ga309a6ebbc58242dc5e090f91d55387d4">neforce::generic_category</references>
-        <references refid="group___error_code_1ga70fff5872dd8e94ebd771535e0a95c3e" compoundref="error__condition_8hpp" startline="121" endline="121">neforce::make_error_condition</references>
+        <references refid="group___error_code_1ga70fff5872dd8e94ebd771535e0a95c3e" compoundref="error__condition_8hpp" startline="130" endline="130">neforce::make_error_condition</references>
         <referencedby refid="classneforce_1_1error__condition_1a424f69ce854f0dfb45452af829a74270" compoundref="error__condition_8hpp" startline="56" endline="56">neforce::error_condition::error_condition</referencedby>
         <referencedby refid="group___error_code_1ga309a6ebbc58242dc5e090f91d55387d4">neforce::generic_category</referencedby>
-        <referencedby refid="group___error_code_1ga70fff5872dd8e94ebd771535e0a95c3e" compoundref="error__condition_8hpp" startline="121" endline="121">neforce::make_error_condition</referencedby>
+        <referencedby refid="group___error_code_1ga70fff5872dd8e94ebd771535e0a95c3e" compoundref="error__condition_8hpp" startline="130" endline="130">neforce::make_error_condition</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___error_code_1ga895e4a66fd0b19a4b685c2963820ec00" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>const error_category &amp;</type>
@@ -823,9 +1044,98 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_category.hpp" line="148" column="23" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_category.hpp" declline="148" declcolumn="23"/>
+        <references refid="group___error_code_1ga895e4a66fd0b19a4b685c2963820ec00">neforce::system_category</references>
         <referencedby refid="classneforce_1_1error__code_1a9b34bff78ffa0525d15f6825fc52611b" compoundref="error__code_8hpp" startline="71" endline="74">neforce::error_code::clear</referencedby>
-        <referencedby refid="structneforce_1_1socket__exception_1a9d80a91da2a8eaf7da99e104dfd5204f">neforce::socket_exception::is_would_block</referencedby>
         <referencedby refid="group___error_code_1gadbaaf9541588fa4235c8e0972ee09e6f" compoundref="error__category_8hpp" startline="150" endline="150">neforce::error_category::system</referencedby>
+        <referencedby refid="group___error_code_1ga895e4a66fd0b19a4b685c2963820ec00">neforce::system_category</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___error_code_1ga14eae8e378d4c2fa7f5165bf3a42b5fd" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::operator==</definition>
+        <argsstring>(const error_code &amp;lhs, const errc rhs) noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>neforce::operator==</qualifiedname>
+        <param>
+          <type>const error_code &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const errc</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" line="146" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" bodystart="146" bodyend="146"/>
+      </memberdef>
+      <memberdef kind="function" id="group___error_code_1gae88cd7ba5e460be73c7f708d6ca84e13" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::operator!=</definition>
+        <argsstring>(const error_code &amp;lhs, const errc rhs) noexcept</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>neforce::operator!=</qualifiedname>
+        <param>
+          <type>const error_code &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const errc</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" line="148" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" bodystart="148" bodyend="148"/>
+      </memberdef>
+      <memberdef kind="function" id="group___error_code_1ga64fc4953fba59ed8f95c9581fa0ab7a4" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::operator==</definition>
+        <argsstring>(const errc lhs, const error_code &amp;rhs) noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>neforce::operator==</qualifiedname>
+        <param>
+          <type>const errc</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const error_code &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" line="150" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" bodystart="150" bodyend="150"/>
+      </memberdef>
+      <memberdef kind="function" id="group___error_code_1ga8107fe06bd38e95db3ae63c6a0195999" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::operator!=</definition>
+        <argsstring>(const errc lhs, const error_code &amp;rhs) noexcept</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>neforce::operator!=</qualifiedname>
+        <param>
+          <type>const errc</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const error_code &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" line="152" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" bodystart="152" bodyend="152"/>
       </memberdef>
       <memberdef kind="function" id="group___error_code_1ga7da0a00b538fca01dcfea41a3feb8321" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>error_code</type>
@@ -843,9 +1153,117 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" line="157" column="13" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" declline="157" declcolumn="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" line="166" column="13" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_code.hpp" declline="166" declcolumn="13"/>
         <references refid="group___error_code_1ga7da0a00b538fca01dcfea41a3feb8321">neforce::last_error</references>
         <referencedby refid="group___error_code_1ga7da0a00b538fca01dcfea41a3feb8321">neforce::last_error</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___error_code_1ga13d9ba3378eeeb2a6d70eb2094eb88c2" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::operator==</definition>
+        <argsstring>(const error_condition &amp;lhs, const errc rhs) noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>neforce::operator==</qualifiedname>
+        <param>
+          <type>const error_condition &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const errc</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_condition.hpp" line="116" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_condition.hpp" bodystart="116" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="function" id="group___error_code_1ga64bdf56a85156ad71d8be8bd3f705ea3" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::operator!=</definition>
+        <argsstring>(const error_condition &amp;lhs, const errc rhs) noexcept</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>neforce::operator!=</qualifiedname>
+        <param>
+          <type>const error_condition &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const errc</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_condition.hpp" line="118" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_condition.hpp" bodystart="118" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="group___error_code_1ga73640bb03132d3893ba53fb73a9cbc45" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::operator==</definition>
+        <argsstring>(const errc lhs, const error_condition &amp;rhs) noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>neforce::operator==</qualifiedname>
+        <param>
+          <type>const errc</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const error_condition &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_condition.hpp" line="120" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_condition.hpp" bodystart="120" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="group___error_code_1ga62f5e7d3e645972f1bae602d08205869" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::operator!=</definition>
+        <argsstring>(const errc lhs, const error_condition &amp;rhs) noexcept</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>neforce::operator!=</qualifiedname>
+        <param>
+          <type>const errc</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const error_condition &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_condition.hpp" line="122" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_condition.hpp" bodystart="122" bodyend="122"/>
+      </memberdef>
+      <memberdef kind="function" id="group___error_code_1ga440c781a128fa1731075659d06e9a79c" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const error_category &amp;</type>
+        <definition>const error_category &amp; neforce::http_category</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>http_category</name>
+        <qualifiedname>neforce::http_category</qualifiedname>
+        <briefdescription>
+<para>获取HTTP错误类别单例 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>HTTP错误类别引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_constants.hpp" line="904" column="23" declfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_constants.hpp" declline="904" declcolumn="23"/>
+        <references refid="group___error_code_1ga440c781a128fa1731075659d06e9a79c">neforce::http_category</references>
+        <referencedby refid="group___error_code_1ga440c781a128fa1731075659d06e9a79c">neforce::http_category</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___error_code_1ga21291bf64d44470ffbd9d85fc8340fe5" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>const error_category &amp;</type>
@@ -866,8 +1284,45 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_exception.hpp" line="46" column="23" declfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_exception.hpp" declline="46" declcolumn="23"/>
         <references refid="group___error_code_1ga21291bf64d44470ffbd9d85fc8340fe5">neforce::ssl_category</references>
         <referencedby refid="group___error_code_1ga21291bf64d44470ffbd9d85fc8340fe5">neforce::ssl_category</referencedby>
-        <referencedby refid="structneforce_1_1ssl__exception_1ad484afac35d2ead93f6e96be75aa0612" compoundref="ssl__exception_8hpp" startline="80" endline="82">neforce::ssl_exception::ssl_exception</referencedby>
-        <referencedby refid="structneforce_1_1ssl__exception_1aee7c2cd1ebb544ca41c8e9bf74c9e063" compoundref="ssl__exception_8hpp" startline="89" endline="91">neforce::ssl_exception::ssl_exception</referencedby>
+        <referencedby refid="structneforce_1_1ssl__exception_1ad484afac35d2ead93f6e96be75aa0612" compoundref="ssl__exception_8hpp" startline="132" endline="133">neforce::ssl_exception::ssl_exception</referencedby>
+        <referencedby refid="structneforce_1_1ssl__exception_1aee7c2cd1ebb544ca41c8e9bf74c9e063" compoundref="ssl__exception_8hpp" startline="140" endline="141">neforce::ssl_exception::ssl_exception</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___error_code_1ga776d5ee18c09f77a55033cc4169a5fd8" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const error_category &amp;</type>
+        <definition>const error_category &amp; neforce::tls_category</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>tls_category</name>
+        <qualifiedname>neforce::tls_category</qualifiedname>
+        <briefdescription>
+<para>获取原生 TLS 错误类别单例 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_exception.hpp" line="95" column="23" declfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_exception.hpp" declline="95" declcolumn="23"/>
+        <references refid="group___error_code_1ga776d5ee18c09f77a55033cc4169a5fd8">neforce::tls_category</references>
+        <referencedby refid="group___error_code_1ga776d5ee18c09f77a55033cc4169a5fd8">neforce::tls_category</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___error_code_1ga7dbe75036a7dcaef33353baf63f8c497" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const error_category &amp;</type>
+        <definition>const error_category &amp; neforce::network_category</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>network_category</name>
+        <qualifiedname>neforce::network_category</qualifiedname>
+        <briefdescription>
+<para>获取网络错误类别单例 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>网络错误类别引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" line="51" column="23" declfile="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" declline="51" declcolumn="23"/>
+        <references refid="group___error_code_1ga7dbe75036a7dcaef33353baf63f8c497">neforce::network_category</references>
+        <referencedby refid="group___error_code_1ga7dbe75036a7dcaef33353baf63f8c497">neforce::network_category</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___error_code_1ga52a4236c9579cb54331eb063e9ab38cc" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>const error_category &amp;</type>
@@ -909,7 +1364,6 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/error_category.hpp" line="98" column="33" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/error_category.hpp" bodystart="150" bodyend="150"/>
         <references refid="group___error_code_1gadbaaf9541588fa4235c8e0972ee09e6f" compoundref="error__category_8hpp" startline="150" endline="150">neforce::error_category::system</references>
         <references refid="group___error_code_1ga895e4a66fd0b19a4b685c2963820ec00">neforce::system_category</references>
-        <referencedby refid="group___cancellation_1ga3fab4f928868bece7c1d174d6d3d5de5" compoundref="cancellation__slot_8hpp" startline="26" endline="28">neforce::make_operation_aborted</referencedby>
         <referencedby refid="group___error_code_1gadbaaf9541588fa4235c8e0972ee09e6f" compoundref="error__category_8hpp" startline="150" endline="150">neforce::error_category::system</referencedby>
       </memberdef>
     </sectiondef>

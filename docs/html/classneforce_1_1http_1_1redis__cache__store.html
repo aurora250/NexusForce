@@ -1,0 +1,486 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::http::redis_cache_store类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1redis__cache__store.html','','classneforce_1_1http_1_1redis__cache__store-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::http::redis_cache_store类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p_filter.html">HTTP 过滤器</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Redis 共享响应缓存  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="redis__cache_8hpp_source.html">redis_cache.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a5cceebc6ca1cdf9926476fa297583603" id="r_a5cceebc6ca1cdf9926476fa297583603"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5cceebc6ca1cdf9926476fa297583603">redis_cache_store</a> (<a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="classneforce_1_1http_1_1redis__transport.html">redis_transport</a> &gt; transport, <a class="el" href="structneforce_1_1http_1_1redis__cache__options.html">redis_cache_options</a> options={}, <a class="el" href="group___h_t_t_p_session.html#ga35ce4d5e20270e381c8bc16557c20a93">redis_transport_factory</a> factory={})</td></tr>
+<tr class="memdesc:a5cceebc6ca1cdf9926476fa297583603"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用已有传输构造  <br /></td></tr>
+<tr class="memitem:a88ad64d3f922038bcb1432edab10573d" id="r_a88ad64d3f922038bcb1432edab10573d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a88ad64d3f922038bcb1432edab10573d">redis_cache_store</a> (<a class="el" href="structneforce_1_1http_1_1redis__endpoint.html">redis_endpoint</a> endpoint, <a class="el" href="structneforce_1_1http_1_1redis__cache__options.html">redis_cache_options</a> options={})</td></tr>
+<tr class="memdesc:a88ad64d3f922038bcb1432edab10573d"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用节点地址构造  <br /></td></tr>
+<tr class="memitem:a7754cfd9afd38b7ecb7af43deff23052" id="r_a7754cfd9afd38b7ecb7af43deff23052"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7754cfd9afd38b7ecb7af43deff23052">set_transport</a> (<a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="classneforce_1_1http_1_1redis__transport.html">redis_transport</a> &gt; transport)</td></tr>
+<tr class="memdesc:a7754cfd9afd38b7ecb7af43deff23052"><td class="mdescLeft">&#160;</td><td class="mdescRight">替换 Redis 传输  <br /></td></tr>
+<tr class="memitem:aa9126d73c1be9128f6c0f3f5797e068b" id="r_aa9126d73c1be9128f6c0f3f5797e068b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa9126d73c1be9128f6c0f3f5797e068b">set_transport_factory</a> (<a class="el" href="group___h_t_t_p_session.html#ga35ce4d5e20270e381c8bc16557c20a93">redis_transport_factory</a> factory)</td></tr>
+<tr class="memdesc:aa9126d73c1be9128f6c0f3f5797e068b"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置重定向传输工厂  <br /></td></tr>
+<tr class="memitem:a9f2bab8bcbf175644b3df95d47a98d16" id="r_a9f2bab8bcbf175644b3df95d47a98d16"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1http_1_1response__cache_1_1cached__response.html">response_cache::cached_response</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9f2bab8bcbf175644b3df95d47a98d16">get</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key)</td></tr>
+<tr class="memdesc:a9f2bab8bcbf175644b3df95d47a98d16"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取缓存  <br /></td></tr>
+<tr class="memitem:a21368d6782bace9fe3b8990ce1cff694" id="r_a21368d6782bace9fe3b8990ce1cff694"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a21368d6782bace9fe3b8990ce1cff694">put</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key, const <a class="el" href="structneforce_1_1http_1_1response__cache_1_1cached__response.html">response_cache::cached_response</a> &amp;response, <a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> ttl=-1_s)</td></tr>
+<tr class="memdesc:a21368d6782bace9fe3b8990ce1cff694"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入缓存  <br /></td></tr>
+<tr class="memitem:aa3accc7017c2144de6c413801ed57429" id="r_aa3accc7017c2144de6c413801ed57429"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa3accc7017c2144de6c413801ed57429">remove</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key)</td></tr>
+<tr class="memdesc:aa3accc7017c2144de6c413801ed57429"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除缓存  <br /></td></tr>
+<tr class="memitem:a6da59ee80c35f571a7629f4f039e37a9" id="r_a6da59ee80c35f571a7629f4f039e37a9"><td class="memItemLeft"><a id="a6da59ee80c35f571a7629f4f039e37a9" name="a6da59ee80c35f571a7629f4f039e37a9"></a>
+<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>&#160;</td><td class="memItemRight"><b>default_ttl</b> () const noexcept</td></tr>
+<tr class="memdesc:a6da59ee80c35f571a7629f4f039e37a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取默认 TTL <br /></td></tr>
+<tr class="memitem:af454ba0385dd5144783a85ba716e704d" id="r_af454ba0385dd5144783a85ba716e704d"><td class="memItemLeft"><a id="af454ba0385dd5144783a85ba716e704d" name="af454ba0385dd5144783a85ba716e704d"></a>
+<a class="el" href="structneforce_1_1http_1_1redis__cache__stats.html">redis_cache_stats</a>&#160;</td><td class="memItemRight"><b>stats</b> () const</td></tr>
+<tr class="memdesc:af454ba0385dd5144783a85ba716e704d"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取统计快照 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a5800680775daa89cf4d4e1492458607f" id="r_a5800680775daa89cf4d4e1492458607f"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5800680775daa89cf4d4e1492458607f">serialize_response</a> (const <a class="el" href="structneforce_1_1http_1_1response__cache_1_1cached__response.html">response_cache::cached_response</a> &amp;response)</td></tr>
+<tr class="memdesc:a5800680775daa89cf4d4e1492458607f"><td class="mdescLeft">&#160;</td><td class="mdescRight">序列化缓存响应  <br /></td></tr>
+<tr class="memitem:ac4242ad96c9bc3d32d52aa5cfbb6d109" id="r_ac4242ad96c9bc3d32d52aa5cfbb6d109"><td class="memItemLeft">static <a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1http_1_1response__cache_1_1cached__response.html">response_cache::cached_response</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac4242ad96c9bc3d32d52aa5cfbb6d109">deserialize_response</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> payload)</td></tr>
+<tr class="memdesc:ac4242ad96c9bc3d32d52aa5cfbb6d109"><td class="mdescLeft">&#160;</td><td class="mdescRight">反序列化缓存响应  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>Redis 共享响应缓存 </p>
+<p>使用 GET/SETEX/DEL 存取长度前缀二进制序列化结果。 支持 MOVED/ASK 重定向重试，传输失败返回空/失败并计入统计。</p>
+<dl class="section note"><dt>注解</dt><dd>该存储不处理 <span class="tt">Vary</span> 变体，变体缓存应使用本地 <span class="tt"><a class="el" href="classneforce_1_1http_1_1response__cache.html" title="HTTP响应缓存">response_cache</a></span> </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="redis__cache_8hpp_source.html">redis_cache.hpp</a> 第 <a class="el" href="redis__cache_8hpp_source.html#l00057">57</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a5cceebc6ca1cdf9926476fa297583603" name="a5cceebc6ca1cdf9926476fa297583603"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cceebc6ca1cdf9926476fa297583603">&#9670;&#160;</a></span>redis_cache_store() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::http::redis_cache_store::redis_cache_store </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="classneforce_1_1http_1_1redis__transport.html">redis_transport</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>transport</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1http_1_1redis__cache__options.html">redis_cache_options</a></td>          <td class="paramname"><span class="paramname"><em>options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p_session.html#ga35ce4d5e20270e381c8bc16557c20a93">redis_transport_factory</a></td>          <td class="paramname"><span class="paramname"><em>factory</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用已有传输构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">transport</td><td>Redis 传输 </td></tr>
+    <tr><td class="paramname">options</td><td>缓存选项 </td></tr>
+    <tr><td class="paramname">factory</td><td>重定向时使用的传输工厂 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a88ad64d3f922038bcb1432edab10573d" name="a88ad64d3f922038bcb1432edab10573d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88ad64d3f922038bcb1432edab10573d">&#9670;&#160;</a></span>redis_cache_store() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::http::redis_cache_store::redis_cache_store </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1http_1_1redis__endpoint.html">redis_endpoint</a></td>          <td class="paramname"><span class="paramname"><em>endpoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1http_1_1redis__cache__options.html">redis_cache_options</a></td>          <td class="paramname"><span class="paramname"><em>options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用节点地址构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">endpoint</td><td>Redis 节点 </td></tr>
+    <tr><td class="paramname">options</td><td>缓存选项 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="ac4242ad96c9bc3d32d52aa5cfbb6d109" name="ac4242ad96c9bc3d32d52aa5cfbb6d109"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4242ad96c9bc3d32d52aa5cfbb6d109">&#9670;&#160;</a></span>deserialize_response()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1http_1_1response__cache_1_1cached__response.html">response_cache::cached_response</a> &gt; neforce::http::redis_cache_store::deserialize_response </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>payload</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>反序列化缓存响应 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">payload</td><td>序列化数据 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回响应，格式非法返回空 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ac4242ad96c9bc3d32d52aa5cfbb6d109">deserialize_response()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ac4242ad96c9bc3d32d52aa5cfbb6d109">deserialize_response()</a>.</p>
+
+</div>
+</div>
+<a id="a9f2bab8bcbf175644b3df95d47a98d16" name="a9f2bab8bcbf175644b3df95d47a98d16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f2bab8bcbf175644b3df95d47a98d16">&#9670;&#160;</a></span>get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1http_1_1response__cache_1_1cached__response.html">response_cache::cached_response</a> &gt; neforce::http::redis_cache_store::get </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取缓存 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>基础缓存键 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>命中且未过期返回响应，未命中、过期或传输失败返回空 </dd></dl>
+
+</div>
+</div>
+<a id="a21368d6782bace9fe3b8990ce1cff694" name="a21368d6782bace9fe3b8990ce1cff694"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21368d6782bace9fe3b8990ce1cff694">&#9670;&#160;</a></span>put()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::redis_cache_store::put </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1http_1_1response__cache_1_1cached__response.html">response_cache::cached_response</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a></td>          <td class="paramname"><span class="paramname"><em>ttl</em></span><span class="paramdefsep"> = </span><span class="paramdefval">-1_s</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>写入缓存 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>基础缓存键 </td></tr>
+    <tr><td class="paramname">response</td><td>缓存响应 </td></tr>
+    <tr><td class="paramname">ttl</td><td>有效期，&lt;=0 使用 options.default_ttl </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>写入成功返回 true </dd></dl>
+
+</div>
+</div>
+<a id="aa3accc7017c2144de6c413801ed57429" name="aa3accc7017c2144de6c413801ed57429"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3accc7017c2144de6c413801ed57429">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::redis_cache_store::remove </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>删除缓存 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>基础缓存键 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>删除命令执行成功返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a5800680775daa89cf4d4e1492458607f" name="a5800680775daa89cf4d4e1492458607f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5800680775daa89cf4d4e1492458607f">&#9670;&#160;</a></span>serialize_response()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::http::redis_cache_store::serialize_response </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1http_1_1response__cache_1_1cached__response.html">response_cache::cached_response</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>序列化缓存响应 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">response</td><td>缓存响应 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>长度前缀二进制数据 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a5800680775daa89cf4d4e1492458607f">serialize_response()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a5800680775daa89cf4d4e1492458607f">serialize_response()</a>.</p>
+
+</div>
+</div>
+<a id="a7754cfd9afd38b7ecb7af43deff23052" name="a7754cfd9afd38b7ecb7af43deff23052"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7754cfd9afd38b7ecb7af43deff23052">&#9670;&#160;</a></span>set_transport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::redis_cache_store::set_transport </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="classneforce_1_1http_1_1redis__transport.html">redis_transport</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>transport</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>替换 Redis 传输 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">transport</td><td>新传输，可为空 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa9126d73c1be9128f6c0f3f5797e068b" name="aa9126d73c1be9128f6c0f3f5797e068b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9126d73c1be9128f6c0f3f5797e068b">&#9670;&#160;</a></span>set_transport_factory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::redis_cache_store::set_transport_factory </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p_session.html#ga35ce4d5e20270e381c8bc16557c20a93">redis_transport_factory</a></td>          <td class="paramname"><span class="paramname"><em>factory</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置重定向传输工厂 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">factory</td><td>工厂，空表示使用 <span class="tt"><a class="el" href="group___h_t_t_p_session.html#ga137f3103ec21746210e1b4ffaf6adde1" title="创建默认 Redis 传输">redis_make_transport</a></span> </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="redis__cache_8hpp_source.html">redis_cache.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1redis__cache__store.html">redis_cache_store</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

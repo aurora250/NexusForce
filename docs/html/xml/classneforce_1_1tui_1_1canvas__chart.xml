@@ -1,0 +1,257 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1tui_1_1canvas__chart" kind="class" language="C++" prot="public">
+    <compoundname>neforce::tui::canvas_chart</compoundname>
+    <includes refid="canvas__chart_8hpp" local="no">canvas_chart.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1canvas__chart_1a8af7278531c5983c6783313a702facd7" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1tui_1_1canvas__painter" kindref="compound">canvas_painter</ref> &amp;</type>
+        <definition>canvas_painter&amp; neforce::tui::canvas_chart::target_</definition>
+        <argsstring></argsstring>
+        <name>target_</name>
+        <qualifiedname>neforce::tui::canvas_chart::target_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/canvas_chart.hpp" line="150" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/canvas_chart.hpp" bodystart="150" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1canvas__chart_1aff39f6aae7339cc9d2e7db31893a2a1f" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1tui_1_1canvas__chart__style" kindref="compound">canvas_chart_style</ref></type>
+        <definition>canvas_chart_style neforce::tui::canvas_chart::style_</definition>
+        <argsstring></argsstring>
+        <name>style_</name>
+        <qualifiedname>neforce::tui::canvas_chart::style_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/canvas_chart.hpp" line="151" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/canvas_chart.hpp" bodystart="151" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1canvas__chart_1a5a563a42cdba538297fda02d72fb83d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::tui::canvas_chart::canvas_chart</definition>
+        <argsstring>(canvas_painter &amp;target, canvas_chart_style style)</argsstring>
+        <name>canvas_chart</name>
+        <qualifiedname>neforce::tui::canvas_chart::canvas_chart</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1tui_1_1canvas__painter" kindref="compound">canvas_painter</ref> &amp;</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1canvas__chart__style" kindref="compound">canvas_chart_style</ref></type>
+          <declname>style</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/canvas_chart.hpp" line="123" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1canvas__chart_1a3654f6c3b28411deaf2e7a6c25ee4150" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::canvas_chart::raster</definition>
+        <argsstring>(int x, int y, int width, int height, const vector&lt; chart_series &gt; &amp;series, double maximum, const canvas_chart_window &amp;window, bool logarithmic=false, int direction=0)</argsstring>
+        <name>raster</name>
+        <qualifiedname>neforce::tui::canvas_chart::raster</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>height</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1tui_1_1chart__series" kindref="compound">chart_series</ref> &gt; &amp;</type>
+          <declname>series</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>maximum</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1tui_1_1canvas__chart__window" kindref="compound">canvas_chart_window</ref> &amp;</type>
+          <declname>window</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>logarithmic</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>direction</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>绘制纯图表 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>列 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>行 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>宽 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>height</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>高 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>series</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>maximum</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上限 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>window</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>投影窗口 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>logarithmic</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>对数刻度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>direction</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>0 普通，-1 CPU 上限，1 镜像</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+无标题/坐标轴。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/canvas_chart.hpp" line="139" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1canvas__chart_1a74fa638195528b75c8bb4282d9de9703" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::canvas_chart::raster</definition>
+        <argsstring>(int x, int y, int width, int height, const chart_spec &amp;spec, double maximum, const canvas_chart_window &amp;window, bool logarithmic=false, int direction=0)</argsstring>
+        <name>raster</name>
+        <qualifiedname>neforce::tui::canvas_chart::raster</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>height</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1tui_1_1chart__spec" kindref="compound">chart_spec</ref> &amp;</type>
+          <declname>spec</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>maximum</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1tui_1_1canvas__chart__window" kindref="compound">canvas_chart_window</ref> &amp;</type>
+          <declname>window</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>logarithmic</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>direction</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>使用统一的 <ref refid="structneforce_1_1tui_1_1chart__spec" kindref="compound">chart_spec</ref> 绘制流式图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para><computeroutput>spec.series[*].<ref refid="classneforce_1_1stream" kindref="compound">stream</ref></computeroutput> 优先；没有 stream 时使用 <computeroutput>values</computeroutput>。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/canvas_chart.hpp" line="146" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Canvas 趋势图渲染器 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/tui/chart/canvas_chart.hpp" line="121" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/chart/canvas_chart.hpp" bodystart="121" bodyend="152"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1tui_1_1canvas__chart_1a5a563a42cdba538297fda02d72fb83d9" prot="public" virt="non-virtual"><scope>neforce::tui::canvas_chart</scope><name>canvas_chart</name></member>
+      <member refid="classneforce_1_1tui_1_1canvas__chart_1a3654f6c3b28411deaf2e7a6c25ee4150" prot="public" virt="non-virtual"><scope>neforce::tui::canvas_chart</scope><name>raster</name></member>
+      <member refid="classneforce_1_1tui_1_1canvas__chart_1a74fa638195528b75c8bb4282d9de9703" prot="public" virt="non-virtual"><scope>neforce::tui::canvas_chart</scope><name>raster</name></member>
+      <member refid="classneforce_1_1tui_1_1canvas__chart_1aff39f6aae7339cc9d2e7db31893a2a1f" prot="private" virt="non-virtual"><scope>neforce::tui::canvas_chart</scope><name>style_</name></member>
+      <member refid="classneforce_1_1tui_1_1canvas__chart_1a8af7278531c5983c6783313a702facd7" prot="private" virt="non-virtual"><scope>neforce::tui::canvas_chart</scope><name>target_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

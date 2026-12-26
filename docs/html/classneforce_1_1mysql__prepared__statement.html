@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::mysql_prepared_statement类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1mysql__prepared__statement.html','','classneforce_1_1mysql__prepared__statement-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1mysql__prepared__statement.html','','classneforce_1_1mysql__prepared__statement-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -105,11 +126,11 @@ $(function(){initNavTree('classneforce_1_1mysql__prepared__statement.html','','c
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:abdb17d628769afb9c8e71cf58cfbd954" id="r_abdb17d628769afb9c8e71cf58cfbd954"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abdb17d628769afb9c8e71cf58cfbd954">mysql_prepared_statement</a> (::MYSQL *conn, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sql)</td></tr>
-<tr class="memdesc:abdb17d628769afb9c8e71cf58cfbd954"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:adfc24cad60f2247fb8a410402b062cc6" id="r_adfc24cad60f2247fb8a410402b062cc6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adfc24cad60f2247fb8a410402b062cc6">mysql_prepared_statement</a> (void *conn, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sql)</td></tr>
+<tr class="memdesc:adfc24cad60f2247fb8a410402b062cc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
 <tr class="memitem:aaa670423d85ba345c8cae6c7d4e87364" id="r_aaa670423d85ba345c8cae6c7d4e87364"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aaa670423d85ba345c8cae6c7d4e87364">mysql_prepared_statement</a> (mysql_prepared_statement &amp;&amp;other) noexcept</td></tr>
 <tr class="memdesc:aaa670423d85ba345c8cae6c7d4e87364"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
-<tr class="memitem:aaa40b5cb1031d1d7d1f0a9505bbf113f" id="r_aaa40b5cb1031d1d7d1f0a9505bbf113f"><td class="memItemLeft"><a class="el" href="#abdb17d628769afb9c8e71cf58cfbd954">mysql_prepared_statement</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aaa40b5cb1031d1d7d1f0a9505bbf113f">operator=</a> (<a class="el" href="#abdb17d628769afb9c8e71cf58cfbd954">mysql_prepared_statement</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memitem:aaa40b5cb1031d1d7d1f0a9505bbf113f" id="r_aaa40b5cb1031d1d7d1f0a9505bbf113f"><td class="memItemLeft"><a class="el" href="#adfc24cad60f2247fb8a410402b062cc6">mysql_prepared_statement</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aaa40b5cb1031d1d7d1f0a9505bbf113f">operator=</a> (<a class="el" href="#adfc24cad60f2247fb8a410402b062cc6">mysql_prepared_statement</a> &amp;&amp;other) noexcept</td></tr>
 <tr class="memdesc:aaa40b5cb1031d1d7d1f0a9505bbf113f"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
 <tr class="memitem:ab0a9db410c2d00f2ea35028b63065062" id="r_ab0a9db410c2d00f2ea35028b63065062"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab0a9db410c2d00f2ea35028b63065062">~mysql_prepared_statement</a> () override</td></tr>
 <tr class="memdesc:ab0a9db410c2d00f2ea35028b63065062"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数  <br /></td></tr>
@@ -123,12 +144,12 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a1404aaf40e6972e99387b41206f17310"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定C字符串参数  <br /></td></tr>
 <tr class="memitem:a1d33319e4848936cfaa114f30d1fc96f" id="r_a1d33319e4848936cfaa114f30d1fc96f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1d33319e4848936cfaa114f30d1fc96f">bind_param</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> index, <a class="el" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> value) override</td></tr>
 <tr class="memdesc:a1d33319e4848936cfaa114f30d1fc96f"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定32位整数参数  <br /></td></tr>
-<tr class="memitem:afe17bd730c7ca1a3dd54e4b6123b79df" id="r_afe17bd730c7ca1a3dd54e4b6123b79df"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afe17bd730c7ca1a3dd54e4b6123b79df">bind_param</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> index, <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> value) override</td></tr>
+<tr class="memitem:afe17bd730c7ca1a3dd54e4b6123b79df" id="r_afe17bd730c7ca1a3dd54e4b6123b79df"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afe17bd730c7ca1a3dd54e4b6123b79df">bind_param</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> index, <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> value) override</td></tr>
 <tr class="memdesc:afe17bd730c7ca1a3dd54e4b6123b79df"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定64位整数参数  <br /></td></tr>
 <tr class="memitem:a8bac9b73982a148e4f881262467442aa" id="r_a8bac9b73982a148e4f881262467442aa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8bac9b73982a148e4f881262467442aa">bind_param</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> index, <a class="el" href="group___core_types.html#gaaa239a2e1903add7d22b684a72e71c9a">float64_t</a> value) override</td></tr>
 <tr class="memdesc:a8bac9b73982a148e4f881262467442aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定浮点数参数  <br /></td></tr>
-<tr class="memitem:a97799d1181cab98135ab0673b6bea59d" id="r_a97799d1181cab98135ab0673b6bea59d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a97799d1181cab98135ab0673b6bea59d">bind_param</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> index, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> value) override</td></tr>
-<tr class="memdesc:a97799d1181cab98135ab0673b6bea59d"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定二进制数据参数  <br /></td></tr>
+<tr class="memitem:a624fe475493fd14485ff0154770de4ef" id="r_a624fe475493fd14485ff0154770de4ef"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a624fe475493fd14485ff0154770de4ef">bind_param</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> index, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> value) override</td></tr>
+<tr class="memdesc:a624fe475493fd14485ff0154770de4ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定二进制数据参数  <br /></td></tr>
 <tr class="memitem:a45caed2e5189494c6de00d670fa891cb" id="r_a45caed2e5189494c6de00d670fa891cb"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a45caed2e5189494c6de00d670fa891cb">execute</a> () override</td></tr>
 <tr class="memdesc:a45caed2e5189494c6de00d670fa891cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行非查询语句  <br /></td></tr>
 <tr class="memitem:a52189d3617967da71cc45deec9b81761" id="r_a52189d3617967da71cc45deec9b81761"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="structneforce_1_1idb__tb__result.html">idb_tb_result</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a52189d3617967da71cc45deec9b81761">execute_query</a> () override</td></tr>
@@ -150,10 +171,10 @@ Public 成员函数</h2></td></tr>
 </ul>
 <dl class="section note"><dt>注解</dt><dd>MySQL使用?作为参数占位符，参数索引从0开始。 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="mysql__prepared__statement_8hpp_source.html">mysql_prepared_statement.hpp</a> 第 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00043">43</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="mysql__prepared__statement_8hpp_source.html">mysql_prepared_statement.hpp</a> 第 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00042">42</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
-<a id="abdb17d628769afb9c8e71cf58cfbd954" name="abdb17d628769afb9c8e71cf58cfbd954"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abdb17d628769afb9c8e71cf58cfbd954">&#9670;&#160;</a></span>mysql_prepared_statement() <span class="overload">[1/2]</span></h2>
+<a id="adfc24cad60f2247fb8a410402b062cc6" name="adfc24cad60f2247fb8a410402b062cc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfc24cad60f2247fb8a410402b062cc6">&#9670;&#160;</a></span>mysql_prepared_statement() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -161,7 +182,7 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname">neforce::mysql_prepared_statement::mysql_prepared_statement </td>
           <td>(</td>
-          <td class="paramtype">::MYSQL *</td>          <td class="paramname"><span class="paramname"><em>conn</em></span>, </td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>conn</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -181,7 +202,7 @@ Public 成员函数</h2></td></tr>
 </dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1database__stmt__exception.html" title="数据库处理语句操作异常">database_stmt_exception</a></td><td>预处理失败时抛出</td></tr>
+    <tr><td class="paramname"><a class="el" href="structdatabase__stmt__exception.html" title="数据库处理语句操作异常">database_stmt_exception</a></td><td>预处理失败时抛出</td></tr>
   </table>
   </dd>
 </dl>
@@ -222,7 +243,7 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="#abdb17d628769afb9c8e71cf58cfbd954">mysql_prepared_statement()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#adfc24cad60f2247fb8a410402b062cc6">mysql_prepared_statement()</a>.</p>
 
 </div>
 </div>
@@ -255,49 +276,8 @@ Public 成员函数</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="a97799d1181cab98135ab0673b6bea59d" name="a97799d1181cab98135ab0673b6bea59d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a97799d1181cab98135ab0673b6bea59d">&#9670;&#160;</a></span>bind_param() <span class="overload">[1/7]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool neforce::mysql_prepared_statement::bind_param </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>绑定二进制数据参数 </p>
-<dl class="params"><dt>参数</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">index</td><td>参数索引 </td></tr>
-    <tr><td class="paramname">value</td><td>字节视图 </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>返回</dt><dd>绑定成功返回true </dd></dl>
-
-<p>实现了 <a class="el" href="structneforce_1_1idb__prepared__statement.html#ad874d16b23d0ab9bd5d4641c10b109ee">neforce::idb_prepared_statement</a>.</p>
-
-</div>
-</div>
 <a id="a1404aaf40e6972e99387b41206f17310" name="a1404aaf40e6972e99387b41206f17310"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1404aaf40e6972e99387b41206f17310">&#9670;&#160;</a></span>bind_param() <span class="overload">[2/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1404aaf40e6972e99387b41206f17310">&#9670;&#160;</a></span>bind_param() <span class="overload">[1/7]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -335,16 +315,16 @@ Public 成员函数</h2></td></tr>
 
 <p>实现了 <a class="el" href="structneforce_1_1idb__prepared__statement.html#a57a416197042b24f097827c4c2083fa4">neforce::idb_prepared_statement</a>.</p>
 
-<p class="definition">在文件 <a class="el" href="mysql__prepared__statement_8hpp_source.html">mysql_prepared_statement.hpp</a> 第 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00114">114</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="mysql__prepared__statement_8hpp_source.html">mysql_prepared_statement.hpp</a> 第 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00113">113</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00114">bind_param()</a>.</p>
+<p class="reference">引用了 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00113">bind_param()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00114">bind_param()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00113">bind_param()</a>.</p>
 
 </div>
 </div>
 <a id="ae2765b1bc26bfe84a7431df7eb8a1371" name="ae2765b1bc26bfe84a7431df7eb8a1371"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae2765b1bc26bfe84a7431df7eb8a1371">&#9670;&#160;</a></span>bind_param() <span class="overload">[3/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2765b1bc26bfe84a7431df7eb8a1371">&#9670;&#160;</a></span>bind_param() <span class="overload">[2/7]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -382,11 +362,52 @@ Public 成员函数</h2></td></tr>
 
 <p>实现了 <a class="el" href="structneforce_1_1idb__prepared__statement.html#a83d5df06b54af73d6a24adfd91e35809">neforce::idb_prepared_statement</a>.</p>
 
-<p class="definition">在文件 <a class="el" href="mysql__prepared__statement_8hpp_source.html">mysql_prepared_statement.hpp</a> 第 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00098">98</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="mysql__prepared__statement_8hpp_source.html">mysql_prepared_statement.hpp</a> 第 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00097">97</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00098">bind_param()</a> , 以及 <a class="el" href="basic__string_8hpp_source.html#l02147">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::view()</a>.</p>
+<p class="reference">引用了 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00097">bind_param()</a> , 以及 <a class="el" href="basic__string_8hpp_source.html#l01886">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::view()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00098">bind_param()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00097">bind_param()</a>.</p>
+
+</div>
+</div>
+<a id="a624fe475493fd14485ff0154770de4ef" name="a624fe475493fd14485ff0154770de4ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a624fe475493fd14485ff0154770de4ef">&#9670;&#160;</a></span>bind_param() <span class="overload">[3/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::mysql_prepared_statement::bind_param </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>绑定二进制数据参数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>参数索引 </td></tr>
+    <tr><td class="paramname">value</td><td>字节视图 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>绑定成功返回true </dd></dl>
+
+<p>实现了 <a class="el" href="structneforce_1_1idb__prepared__statement.html#a587c0ee0fe98756ab8752ba5287e020f">neforce::idb_prepared_statement</a>.</p>
 
 </div>
 </div>
@@ -489,7 +510,7 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -690,9 +711,9 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#abdb17d628769afb9c8e71cf58cfbd954">mysql_prepared_statement</a> &amp; neforce::mysql_prepared_statement::operator= </td>
+          <td class="memname"><a class="el" href="#adfc24cad60f2247fb8a410402b062cc6">mysql_prepared_statement</a> &amp; neforce::mysql_prepared_statement::operator= </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#abdb17d628769afb9c8e71cf58cfbd954">mysql_prepared_statement</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#adfc24cad60f2247fb8a410402b062cc6">mysql_prepared_statement</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -712,7 +733,7 @@ Public 成员函数</h2></td></tr>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="#abdb17d628769afb9c8e71cf58cfbd954">mysql_prepared_statement()</a> , 以及 <a class="el" href="#aaa40b5cb1031d1d7d1f0a9505bbf113f">operator=()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#adfc24cad60f2247fb8a410402b062cc6">mysql_prepared_statement()</a> , 以及 <a class="el" href="#aaa40b5cb1031d1d7d1f0a9505bbf113f">operator=()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="#aaa40b5cb1031d1d7d1f0a9505bbf113f">operator=()</a>.</p>
 
@@ -746,7 +767,7 @@ Public 成员函数</h2></td></tr>
 
 <p>实现了 <a class="el" href="structneforce_1_1idb__prepared__statement.html#ae3c779c7dd0e64b4b3f04d3abfbf004d">neforce::idb_prepared_statement</a>.</p>
 
-<p class="definition">在文件 <a class="el" href="mysql__prepared__statement_8hpp_source.html">mysql_prepared_statement.hpp</a> 第 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00090">90</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="mysql__prepared__statement_8hpp_source.html">mysql_prepared_statement.hpp</a> 第 <a class="el" href="mysql__prepared__statement_8hpp_source.html#l00089">89</a> 行定义.</p>
 
 </div>
 </div>
@@ -767,7 +788,7 @@ Public 成员函数</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1mysql__prepared__statement.html">mysql_prepared_statement</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

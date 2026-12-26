@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1basic__string.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1basic__string.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -142,6 +163,8 @@ $(function(){initNavTree('classneforce_1_1basic__string.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a9a6a8da53680b43164ffdfd7e7cf488f">capacity</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a82072f9ee910624919b44f7cdcf4d725">cbegin</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#afd0ba0423cb8c3dfcdf710ee8821fc82">cend</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ab55d215428d4097ee6a2562ee516fbf9">chomp</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ab8994f30a5bd4ad965f874064022b4bc">chomp</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#af5740f8e448899dd3d9b0c1ba4f7c131">clear</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a2874f1afed270219d3100607b698c120">compare</a>(const basic_string &amp;other) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#afaba821d8c0b2638b974d21a302099bd">compare</a>(const size_type off, const size_type n, const basic_string &amp;other) const</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
@@ -223,8 +246,8 @@ $(function(){initNavTree('classneforce_1_1basic__string.html','',''); });
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#affdde7f72b4976f9081a59e1f3d35922">insert</a>(size_type position, size_type n, value_type value)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a3245a0bef419a304236ff82d5ab80d79">insert</a>(iterator position, Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a04fdc455a991cbbbbf42a0977c5a28e4">iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#af74ad5588e6335062b1202a8a62765b4">join</a>(const vector&lt; basic_string &gt; &amp;vec, const view_type delimiter)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#acc61f101f93dafb380ef3d9d10bcb64c">join</a>(const vector&lt; view_type &gt; &amp;vec, const view_type delimiter)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a6a13ad08cbe09137c214fd702f6eb88b">join</a>(const vector&lt; basic_string &gt; &amp;vec, const view_type delimiter=&quot;&quot;)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a852cca2a9c12b9bd1833eea53f49e214">join</a>(const vector&lt; view_type &gt; &amp;vec, const view_type delimiter=&quot;&quot;)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a0474191b03b4d78dd7d95b9da5fa218c">length</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a60c05f5c25c061d8ee06a4d88288fc59">less_than</a>(const basic_string &amp;rhs) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#aabb667753e6c9735447e9e22f9c4819b">lowercase</a>() noexcept(noexcept(_NEFORCE transform(begin(), end(), begin(), _NEFORCE to_lowercase&lt; CharT &gt;)))</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
@@ -258,7 +281,11 @@ $(function(){initNavTree('classneforce_1_1basic__string.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#afa6b35ce53b71da11cc5cad158d6df34">reference</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a1cc3b638e01d808e3e8959f645a575b4">rend</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a4f1c327d33a389b2bb1a5b00362eaf24">rend</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a058cfb3f0eb9c41c50eaf77cb90b6e6c">repeat</a>(size_type n) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ad66dc94e128c66731692db1629cafced">repeat</a>(size_type n) const</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#aa9b060202a380b47e5c6bd35169a5627">repeat</a>(value_type c, size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a24fff28f2743ecec1d706fcc54ae4bf6">repeat</a>(const_pointer str, size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ae805e65a6cca6f9a0474f1559cfaea49">repeat</a>(view_type str, size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a83d325820b202a493d9130faefe87477">repeat</a>(const basic_string &amp;str, size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a207a188b9cffac4d42c6893a81248bec">replace</a>(const size_type position, const size_type n, const basic_string &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a017c9636288643d4a41e538e8538276d">replace</a>(iterator first, iterator last, const basic_string &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a46b9816ba3231e03801593ed9cba6e75">replace</a>(const size_type position, const size_type n, const_pointer str)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
@@ -270,32 +297,34 @@ $(function(){initNavTree('classneforce_1_1basic__string.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ac05c651cd86c9f848f4a3543975036f2">replace</a>(const size_type position1, const size_type n1, const basic_string &amp;str, const size_type position2, const size_type n2=npos)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ae8c2979d80f11cefb66ba1dbe24d8148">replace</a>(iterator first, iterator last, Iterator first2, Iterator last2)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#af873e19bd5a4fa9f7c5353251f83ba48">reserve</a>(const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a218677fba62afbf5d76a300ab6f111d8">resize</a>(size_type n, value_type value)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ac7717f43f67b1742d4d25554e358f3f6">resize</a>(const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ad16cee5a74cc1c96fb95895ff2e6ad46">reverse</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a742699d521addf917c68755efee24a77">reverse_iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#addbeda7aaa82d2d84d55b4719feed0da">rfind</a>(const basic_string &amp;other, const size_type off=npos) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a0bfe0d19326df676118c9fd7a10d78b0">rfind</a>(const CharT value, const size_type n=npos) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a0734b3cdaf7b37e7d7c240819939eccf">rfind</a>(const CharT *str, const size_type off, const size_type n) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a20b334189db5ccf22b48a2679e2eea67">rfind</a>(const CharT *str, const size_type off=npos) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a65d5e5c23d5606160a4a29d009379cbd">rfind</a>(const view_type &amp;view, const size_type off, const size_type count) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a27caa14f9a23811e25ee47d39be12095">rfind</a>(const view_type &amp;view, const size_type off=npos) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a55f2df28986b94f4b071eeb8ad3e15c3">shrink_to_fit</a>()</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#aa3a65c900cd0a84c741fe3e0a89662e7">size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a7c0ad2a11c916069bc0e78b898927397">size_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ad351b9999972add3d9b784b4e75359fd">split</a>(const view_type delimiters, const bool skip_empty=true) const</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a8a086286a6aa1a5135e158ae0a25d4f7">split</a>(const charset &amp;delimiters, const bool skip_empty=true) const</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a635f6529c337b4be93b971052e191a68">starts_with</a>(const basic_string &amp;other) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a12f2b80a8d9ba7f739f34d8ee99bcacc">starts_with</a>(view_type view) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ac58dc9f87dce71546c55c24d9ffea472">starts_with</a>(const value_type value) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ac253aed32a822a98715c19cbfaf043e9">starts_with</a>(const_pointer str) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a462ce687bd261b160b35d9ab6875f20c">substr</a>(const size_type off=0, const size_type count=npos) const</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a128a2e327039d7539e93b21d96dda5cb">swap</a>(basic_string &amp;other) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#afb193c8bd151238bde44153419b70b1a">tail</a>(const size_type off=0) const</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a12e922432c8b15c3a9702d93df44467e">to_hash</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1ihashable.html#a3bedfaa42740465ea8b6e58309c1f67e">to_ihash</a>() const noexcept(noexcept(derived().to_hash()))</td><td class="entry"><a class="el" href="structneforce_1_1ihashable.html">neforce::ihashable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#aca148114167743e0d9e6110bb3216b35">traits_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a29a9052fd16202c556b20a0848607166">trim</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ac00b2131c22bc916b9cac60d7910843a">reserve_grow</a>(const size_type new_cap)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a218677fba62afbf5d76a300ab6f111d8">resize</a>(size_type n, value_type value)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ac7717f43f67b1742d4d25554e358f3f6">resize</a>(const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ad16cee5a74cc1c96fb95895ff2e6ad46">reverse</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a742699d521addf917c68755efee24a77">reverse_iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#addbeda7aaa82d2d84d55b4719feed0da">rfind</a>(const basic_string &amp;other, const size_type off=npos) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a0bfe0d19326df676118c9fd7a10d78b0">rfind</a>(const CharT value, const size_type n=npos) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a0734b3cdaf7b37e7d7c240819939eccf">rfind</a>(const CharT *str, const size_type off, const size_type n) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a20b334189db5ccf22b48a2679e2eea67">rfind</a>(const CharT *str, const size_type off=npos) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a65d5e5c23d5606160a4a29d009379cbd">rfind</a>(const view_type &amp;view, const size_type off, const size_type count) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a27caa14f9a23811e25ee47d39be12095">rfind</a>(const view_type &amp;view, const size_type off=npos) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a55f2df28986b94f4b071eeb8ad3e15c3">shrink_to_fit</a>()</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#aa3a65c900cd0a84c741fe3e0a89662e7">size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a7c0ad2a11c916069bc0e78b898927397">size_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ad351b9999972add3d9b784b4e75359fd">split</a>(const view_type delimiters, const bool skip_empty=true) const</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a8a086286a6aa1a5135e158ae0a25d4f7">split</a>(const charset &amp;delimiters, const bool skip_empty=true) const</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a635f6529c337b4be93b971052e191a68">starts_with</a>(const basic_string &amp;other) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a12f2b80a8d9ba7f739f34d8ee99bcacc">starts_with</a>(view_type view) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ac58dc9f87dce71546c55c24d9ffea472">starts_with</a>(const value_type value) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#ac253aed32a822a98715c19cbfaf043e9">starts_with</a>(const_pointer str) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a462ce687bd261b160b35d9ab6875f20c">substr</a>(const size_type off=0, const size_type count=npos) const</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a128a2e327039d7539e93b21d96dda5cb">swap</a>(basic_string &amp;other) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#afb193c8bd151238bde44153419b70b1a">tail</a>(const size_type off=0) const</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a12e922432c8b15c3a9702d93df44467e">to_hash</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1ihashable.html#a3bedfaa42740465ea8b6e58309c1f67e">to_ihash</a>() const noexcept(noexcept(derived().to_hash()))</td><td class="entry"><a class="el" href="structneforce_1_1ihashable.html">neforce::ihashable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#aca148114167743e0d9e6110bb3216b35">traits_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a29a9052fd16202c556b20a0848607166">trim</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a154b27f6f5878076248d460ea5707b3f">trim</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a40d31a194e9442c8a7d408db33c36c56">trim_if</a>(const charset &amp;cs) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#aa3a5ba0198ea46d44f8c66034fe02a46">trim_if</a>(Predicate pred)</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1basic__string.html#a614fec21d4fba18d4a031860f9413968">trim_left</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1basic__string.html">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
@@ -317,7 +346,7 @@ $(function(){initNavTree('classneforce_1_1basic__string.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

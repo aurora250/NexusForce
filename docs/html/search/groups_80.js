@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['随机数生成器_0',['随机数生成器',['../group___random_generators.html',1,'']]],
-  ['随机重排算法_1',['随机重排算法',['../group___shuffle_algorithms.html',1,'']]]
+  ['辅助标签_0',['辅助标签',['../group___util_tags.html',1,'']]]
 ];

@@ -1,12 +1,5 @@
 var group___async =
 [
-    [ "neforce::future&lt; Res &gt;", "classneforce_1_1future.html", [
-      [ "future", "classneforce_1_1future.html#a485c440a65029ba0a4e267ca0d60e30e", null ],
-      [ "future", "classneforce_1_1future.html#a1b5b99d4a0f721f0070c1a6c44c75875", null ],
-      [ "get", "classneforce_1_1future.html#ac9566d603acc81ee159ec2f115a7b11d", null ],
-      [ "operator=", "classneforce_1_1future.html#a005142778831405c2e3eba7afddc807c", null ],
-      [ "share", "classneforce_1_1future.html#a0bb90cf9b8d4aca1b7141ce7656a488d", null ]
-    ] ],
     [ "neforce::shared_future&lt; Res &gt;", "classneforce_1_1shared__future.html", [
       [ "get", "classneforce_1_1shared__future.html#aced925dbae6118b105cd72930d28fab4", null ]
     ] ],
@@ -27,11 +20,21 @@ var group___async =
       [ "set_value_at_thread_exit", "classneforce_1_1promise.html#a8814032d7225bb97951f75bd98e97d6a", null ],
       [ "swap", "classneforce_1_1promise.html#a95d3a513f22e21027bf15794635eeee5", null ]
     ] ],
+    [ "neforce::future&lt; Res &gt;", "classneforce_1_1future.html", [
+      [ "future", "classneforce_1_1future.html#a485c440a65029ba0a4e267ca0d60e30e", null ],
+      [ "future", "classneforce_1_1future.html#a1b5b99d4a0f721f0070c1a6c44c75875", null ],
+      [ "get", "classneforce_1_1future.html#ac9566d603acc81ee159ec2f115a7b11d", null ],
+      [ "operator co_await", "classneforce_1_1future.html#aa9d17623f53796093d61596e2ee0ea3a", null ],
+      [ "operator=", "classneforce_1_1future.html#a005142778831405c2e3eba7afddc807c", null ],
+      [ "share", "classneforce_1_1future.html#a0bb90cf9b8d4aca1b7141ce7656a488d", null ]
+    ] ],
     [ "neforce::future&lt; Res &amp; &gt;", "classneforce_1_1future_3_01_res_01_6_01_4.html", [
-      [ "get", "classneforce_1_1future_3_01_res_01_6_01_4.html#a705aac35846414d29025f0d8f2e4219e", null ]
+      [ "get", "classneforce_1_1future_3_01_res_01_6_01_4.html#a705aac35846414d29025f0d8f2e4219e", null ],
+      [ "operator co_await", "classneforce_1_1future_3_01_res_01_6_01_4.html#ad6b55a4471331a061cc0916709facda1", null ]
     ] ],
     [ "neforce::future&lt; void &gt;", "classneforce_1_1future_3_01void_01_4.html", [
-      [ "get", "classneforce_1_1future_3_01void_01_4.html#a884499eb6dd020ced6bd363bddbc8dd3", null ]
+      [ "get", "classneforce_1_1future_3_01void_01_4.html#a884499eb6dd020ced6bd363bddbc8dd3", null ],
+      [ "operator co_await", "classneforce_1_1future_3_01void_01_4.html#aa3189ba278dcf8166ae670f787f6c859", null ]
     ] ],
     [ "neforce::shared_future&lt; Res &amp; &gt;", "classneforce_1_1shared__future_3_01_res_01_6_01_4.html", [
       [ "get", "classneforce_1_1shared__future_3_01_res_01_6_01_4.html#a8ef91979937504505d02e718a87351c1", null ]

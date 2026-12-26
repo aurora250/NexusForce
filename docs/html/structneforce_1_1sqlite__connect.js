@@ -1,5 +1,9 @@
 var structneforce_1_1sqlite__connect =
 [
+    [ "key_type", "structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825b", [
+      [ "pbkdf2", "structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0", null ],
+      [ "raw", "structneforce_1_1sqlite__connect.html#a6e061d130c56e14a29f6e20818ab825babdd166af3a63f7be696dd17a218a6ffb", null ]
+    ] ],
     [ "sqlite_connect", "structneforce_1_1sqlite__connect.html#aef0ec5104d854cb5203bf213d736ffe6", null ],
     [ "~sqlite_connect", "structneforce_1_1sqlite__connect.html#a588feeac7cb97769b4eccf3b43b53b85", null ],
     [ "close", "structneforce_1_1sqlite__connect.html#a568a4d9fea6863e8f89a9e4928fd5f51", null ],
@@ -14,5 +18,5 @@ var structneforce_1_1sqlite__connect =
     [ "reconnect", "structneforce_1_1sqlite__connect.html#a8d04c2b9bb99c8ad714c4ac1d246feba", null ],
     [ "set_character_set", "structneforce_1_1sqlite__connect.html#afc85e450674071723088a6f43d00b1f0", null ],
     [ "update", "structneforce_1_1sqlite__connect.html#a117076f9378c3dd0f4eae3fc452b346f", null ],
-    [ "link_", "structneforce_1_1sqlite__connect.html#a1a343fcf2bbaaff503d632100fc66eff", null ]
+    [ "link_", "structneforce_1_1sqlite__connect.html#ae89818a40650b50434127f3803345779", null ]
 ];

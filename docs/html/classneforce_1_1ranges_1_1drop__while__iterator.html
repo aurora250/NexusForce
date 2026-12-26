@@ -1,0 +1,550 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::ranges::drop_while_iterator&lt; BaseIter, Sentinel, Pred &gt; 模板类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1ranges_1_1drop__while__iterator.html','','classneforce_1_1ranges_1_1drop__while__iterator-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::ranges::drop_while_iterator&lt; BaseIter, Sentinel, Pred &gt; 模板类 参考<div class="ingroups"><a class="el" href="group___range_views.html">范围视图</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>丢弃满足谓词的最长前缀的 iterator  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="drop__while__view_8hpp_source.html">drop_while_view.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:ab31f14875b23362abdcba7fcdf6d2ac6" id="r_ab31f14875b23362abdcba7fcdf6d2ac6"><td class="memItemLeft"><a id="ab31f14875b23362abdcba7fcdf6d2ac6" name="ab31f14875b23362abdcba7fcdf6d2ac6"></a>
+using&#160;</td><td class="memItemRight"><b>iterator_category</b></td></tr>
+<tr class="memdesc:ab31f14875b23362abdcba7fcdf6d2ac6"><td class="mdescLeft">&#160;</td><td class="mdescRight">迭代器类别 <br /></td></tr>
+<tr class="memitem:a62886d69322ada80513b9783df36e9bb" id="r_a62886d69322ada80513b9783df36e9bb"><td class="memItemLeft"><a id="a62886d69322ada80513b9783df36e9bb" name="a62886d69322ada80513b9783df36e9bb"></a>
+using&#160;</td><td class="memItemRight"><b>value_type</b></td></tr>
+<tr class="memdesc:a62886d69322ada80513b9783df36e9bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">值类型 <br /></td></tr>
+<tr class="memitem:a34a61c999a953c4d8d031e0e3b382b39" id="r_a34a61c999a953c4d8d031e0e3b382b39"><td class="memItemLeft"><a id="a34a61c999a953c4d8d031e0e3b382b39" name="a34a61c999a953c4d8d031e0e3b382b39"></a>
+using&#160;</td><td class="memItemRight"><b>difference_type</b></td></tr>
+<tr class="memdesc:a34a61c999a953c4d8d031e0e3b382b39"><td class="mdescLeft">&#160;</td><td class="mdescRight">差值类型 <br /></td></tr>
+<tr class="memitem:a8a486cde772acd5a05a550d1a9b45400" id="r_a8a486cde772acd5a05a550d1a9b45400"><td class="memItemLeft"><a id="a8a486cde772acd5a05a550d1a9b45400" name="a8a486cde772acd5a05a550d1a9b45400"></a>
+using&#160;</td><td class="memItemRight"><b>pointer</b></td></tr>
+<tr class="memdesc:a8a486cde772acd5a05a550d1a9b45400"><td class="mdescLeft">&#160;</td><td class="mdescRight">指针类型 <br /></td></tr>
+<tr class="memitem:ae20a67a9dbd1b2f338b522da6118dea2" id="r_ae20a67a9dbd1b2f338b522da6118dea2"><td class="memItemLeft"><a id="ae20a67a9dbd1b2f338b522da6118dea2" name="ae20a67a9dbd1b2f338b522da6118dea2"></a>
+using&#160;</td><td class="memItemRight"><b>reference</b></td></tr>
+<tr class="memdesc:ae20a67a9dbd1b2f338b522da6118dea2"><td class="mdescLeft">&#160;</td><td class="mdescRight">引用类型 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ad872980fca2b1658d742c9ce1a579107" id="r_ad872980fca2b1658d742c9ce1a579107"><td class="memItemLeft"><a id="ad872980fca2b1658d742c9ce1a579107" name="ad872980fca2b1658d742c9ce1a579107"></a>
+constexpr&#160;</td><td class="memItemRight"><b>drop_while_iterator</b> ()=default</td></tr>
+<tr class="memdesc:ad872980fca2b1658d742c9ce1a579107"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数 <br /></td></tr>
+<tr class="memitem:a1f98fdaa201e47078817fddddb5214df" id="r_a1f98fdaa201e47078817fddddb5214df"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a1f98fdaa201e47078817fddddb5214df">drop_while_iterator</a> (BaseIter current, Sentinel end, const Pred *pred)</td></tr>
+<tr class="memdesc:a1f98fdaa201e47078817fddddb5214df"><td class="mdescLeft">&#160;</td><td class="mdescRight">由底层迭代器、sentinel 与谓词构造  <br /></td></tr>
+<tr class="memitem:a8f669e9ba1434a55d06974fd88de9fcd" id="r_a8f669e9ba1434a55d06974fd88de9fcd"><td class="memItemLeft">constexpr <a class="el" href="#ae20a67a9dbd1b2f338b522da6118dea2">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8f669e9ba1434a55d06974fd88de9fcd">operator*</a> () const</td></tr>
+<tr class="memdesc:a8f669e9ba1434a55d06974fd88de9fcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">解引用，访问当前元素  <br /></td></tr>
+<tr class="memitem:a1130360ea26a45b683ba17fc53fc642d" id="r_a1130360ea26a45b683ba17fc53fc642d"><td class="memItemLeft">constexpr <a class="el" href="#a8a486cde772acd5a05a550d1a9b45400">pointer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1130360ea26a45b683ba17fc53fc642d">operator-&gt;</a> () const</td></tr>
+<tr class="memdesc:a1130360ea26a45b683ba17fc53fc642d"><td class="mdescLeft">&#160;</td><td class="mdescRight">成员访问  <br /></td></tr>
+<tr class="memitem:a89780418ca5607bcb5ab73868173d2d4" id="r_a89780418ca5607bcb5ab73868173d2d4"><td class="memItemLeft">constexpr <a class="el" href="#ad872980fca2b1658d742c9ce1a579107">drop_while_iterator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a89780418ca5607bcb5ab73868173d2d4">operator++</a> ()</td></tr>
+<tr class="memdesc:a89780418ca5607bcb5ab73868173d2d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">前置递增，前进到底层下一个元素  <br /></td></tr>
+<tr class="memitem:ab6a0c62d0c4181c85e1b1df680961012" id="r_ab6a0c62d0c4181c85e1b1df680961012"><td class="memItemLeft">constexpr <a class="el" href="#ad872980fca2b1658d742c9ce1a579107">drop_while_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab6a0c62d0c4181c85e1b1df680961012">operator++</a> (int)</td></tr>
+<tr class="memdesc:ab6a0c62d0c4181c85e1b1df680961012"><td class="mdescLeft">&#160;</td><td class="mdescRight">后置递增  <br /></td></tr>
+<tr class="memitem:a423b73960a825ffad247f5edb2398acf" id="r_a423b73960a825ffad247f5edb2398acf"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a423b73960a825ffad247f5edb2398acf">operator==</a> (const <a class="el" href="#ad872980fca2b1658d742c9ce1a579107">drop_while_iterator</a> &amp;other) const</td></tr>
+<tr class="memdesc:a423b73960a825ffad247f5edb2398acf"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断两个迭代器是否相等  <br /></td></tr>
+<tr class="memitem:a5f535cd22454f10ff72bc4696e503093" id="r_a5f535cd22454f10ff72bc4696e503093"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a5f535cd22454f10ff72bc4696e503093">operator!=</a> (const <a class="el" href="#ad872980fca2b1658d742c9ce1a579107">drop_while_iterator</a> &amp;other) const</td></tr>
+<tr class="memdesc:a5f535cd22454f10ff72bc4696e503093"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断两个迭代器是否不相等  <br /></td></tr>
+<tr class="memitem:a9d158e91a502ce68a9dd2348dc580b7b" id="r_a9d158e91a502ce68a9dd2348dc580b7b"><td class="memTemplParams" colspan="2">template&lt;typename S&gt; <br />
+requires (!same_as&lt;S, <a class="el" href="#ad872980fca2b1658d742c9ce1a579107">drop_while_iterator</a>&gt;)</td></tr>
+<tr class="memitem:a9d158e91a502ce68a9dd2348dc580b7b template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a9d158e91a502ce68a9dd2348dc580b7b">operator==</a> (const S &amp;s) const</td></tr>
+<tr class="memdesc:a9d158e91a502ce68a9dd2348dc580b7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">与 sentinel 比较，判断是否已到达末尾  <br /></td></tr>
+<tr class="memitem:a4ac9378650ad35b779b5111c6e88b831" id="r_a4ac9378650ad35b779b5111c6e88b831"><td class="memTemplParams" colspan="2">template&lt;typename S&gt; <br />
+requires (!same_as&lt;S, <a class="el" href="#ad872980fca2b1658d742c9ce1a579107">drop_while_iterator</a>&gt;)</td></tr>
+<tr class="memitem:a4ac9378650ad35b779b5111c6e88b831 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a4ac9378650ad35b779b5111c6e88b831">operator!=</a> (const S &amp;s) const</td></tr>
+<tr class="memdesc:a4ac9378650ad35b779b5111c6e88b831"><td class="mdescLeft">&#160;</td><td class="mdescRight">与 sentinel 比较，判断是否未到达末尾  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;input_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel, typename Pred&gt;<br />
+class neforce::ranges::drop_while_iterator&lt; BaseIter, Sentinel, Pred &gt;</div><p>丢弃满足谓词的最长前缀的 iterator </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">BaseIter</td><td>底层迭代器类型，需满足 <a class="el" href="conceptneforce_1_1input__iterator.html" title="检查类型是否为输入迭代器">input_iterator</a> </td></tr>
+    <tr><td class="paramname">Sentinel</td><td>底层 sentinel 类型，需满足 sentinel_for&lt;BaseIter&gt; </td></tr>
+    <tr><td class="paramname">Pred</td><td>一元谓词类型，接受元素引用并返回可转换为 bool 的结果 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="drop__while__view_8hpp_source.html">drop_while_view.hpp</a> 第 <a class="el" href="drop__while__view_8hpp_source.html#l00026">26</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a1f98fdaa201e47078817fddddb5214df" name="a1f98fdaa201e47078817fddddb5214df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f98fdaa201e47078817fddddb5214df">&#9670;&#160;</a></span>drop_while_iterator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;input_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel, typename Pred&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1ranges_1_1drop__while__iterator.html">neforce::ranges::drop_while_iterator</a>&lt; BaseIter, Sentinel, Pred &gt;::drop_while_iterator </td>
+          <td>(</td>
+          <td class="paramtype">BaseIter</td>          <td class="paramname"><span class="paramname"><em>current</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Sentinel</td>          <td class="paramname"><span class="paramname"><em>end</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Pred *</td>          <td class="paramname"><span class="paramname"><em>pred</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>由底层迭代器、sentinel 与谓词构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">current</td><td>底层迭代器，作为跳过的起点 </td></tr>
+    <tr><td class="paramname">end</td><td>底层 sentinel </td></tr>
+    <tr><td class="paramname">pred</td><td>指向谓词的指针，通常指向所属视图内部的谓词 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="drop__while__view_8hpp_source.html">drop_while_view.hpp</a> 第 <a class="el" href="drop__while__view_8hpp_source.html#l00046">46</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a5f535cd22454f10ff72bc4696e503093" name="a5f535cd22454f10ff72bc4696e503093"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f535cd22454f10ff72bc4696e503093">&#9670;&#160;</a></span>operator!=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;input_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel, typename Pred&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1ranges_1_1drop__while__iterator.html">neforce::ranges::drop_while_iterator</a>&lt; BaseIter, Sentinel, Pred &gt;::operator!= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ad872980fca2b1658d742c9ce1a579107">drop_while_iterator</a>&lt; BaseIter, Sentinel, Pred &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断两个迭代器是否不相等 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>待比较的另一个 <a class="el" href="classneforce_1_1ranges_1_1drop__while__iterator.html" title="丢弃满足谓词的最长前缀的 iterator">drop_while_iterator</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>不相等时返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="drop__while__view_8hpp_source.html">drop_while_view.hpp</a> 第 <a class="el" href="drop__while__view_8hpp_source.html#l00100">100</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a4ac9378650ad35b779b5111c6e88b831" name="a4ac9378650ad35b779b5111c6e88b831"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ac9378650ad35b779b5111c6e88b831">&#9670;&#160;</a></span>operator!=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;input_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel, typename Pred&gt; </div>
+<div class="memtemplate">
+template&lt;typename S&gt; <br />
+requires (!same_as&lt;S, <a class="el" href="#ad872980fca2b1658d742c9ce1a579107">drop_while_iterator</a>&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1ranges_1_1drop__while__iterator.html">neforce::ranges::drop_while_iterator</a>&lt; BaseIter, Sentinel, Pred &gt;::operator!= </td>
+          <td>(</td>
+          <td class="paramtype">const S &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>与 sentinel 比较，判断是否未到达末尾 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">S</td><td>底层 sentinel 类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>待比较的 sentinel </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>未到达末尾时返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="drop__while__view_8hpp_source.html">drop_while_view.hpp</a> 第 <a class="el" href="drop__while__view_8hpp_source.html#l00122">122</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a8f669e9ba1434a55d06974fd88de9fcd" name="a8f669e9ba1434a55d06974fd88de9fcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f669e9ba1434a55d06974fd88de9fcd">&#9670;&#160;</a></span>operator*()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;input_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel, typename Pred&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ae20a67a9dbd1b2f338b522da6118dea2">reference</a> <a class="el" href="classneforce_1_1ranges_1_1drop__while__iterator.html">neforce::ranges::drop_while_iterator</a>&lt; BaseIter, Sentinel, Pred &gt;::operator* </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解引用，访问当前元素 </p>
+<dl class="section return"><dt>返回</dt><dd>当前元素的引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="drop__while__view_8hpp_source.html">drop_while_view.hpp</a> 第 <a class="el" href="drop__while__view_8hpp_source.html#l00057">57</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a89780418ca5607bcb5ab73868173d2d4" name="a89780418ca5607bcb5ab73868173d2d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89780418ca5607bcb5ab73868173d2d4">&#9670;&#160;</a></span>operator++() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;input_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel, typename Pred&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ad872980fca2b1658d742c9ce1a579107">drop_while_iterator</a> &amp; <a class="el" href="classneforce_1_1ranges_1_1drop__while__iterator.html">neforce::ranges::drop_while_iterator</a>&lt; BaseIter, Sentinel, Pred &gt;::operator++ </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>前置递增，前进到底层下一个元素 </p>
+<dl class="section return"><dt>返回</dt><dd>递增后的迭代器引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="drop__while__view_8hpp_source.html">drop_while_view.hpp</a> 第 <a class="el" href="drop__while__view_8hpp_source.html#l00073">73</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab6a0c62d0c4181c85e1b1df680961012" name="ab6a0c62d0c4181c85e1b1df680961012"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6a0c62d0c4181c85e1b1df680961012">&#9670;&#160;</a></span>operator++() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;input_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel, typename Pred&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ad872980fca2b1658d742c9ce1a579107">drop_while_iterator</a> <a class="el" href="classneforce_1_1ranges_1_1drop__while__iterator.html">neforce::ranges::drop_while_iterator</a>&lt; BaseIter, Sentinel, Pred &gt;::operator++ </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>后置递增 </p>
+<dl class="section return"><dt>返回</dt><dd>递增前的迭代器副本 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="drop__while__view_8hpp_source.html">drop_while_view.hpp</a> 第 <a class="el" href="drop__while__view_8hpp_source.html#l00082">82</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a1130360ea26a45b683ba17fc53fc642d" name="a1130360ea26a45b683ba17fc53fc642d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1130360ea26a45b683ba17fc53fc642d">&#9670;&#160;</a></span>operator-&gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;input_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel, typename Pred&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a8a486cde772acd5a05a550d1a9b45400">pointer</a> <a class="el" href="classneforce_1_1ranges_1_1drop__while__iterator.html">neforce::ranges::drop_while_iterator</a>&lt; BaseIter, Sentinel, Pred &gt;::operator-&gt; </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>成员访问 </p>
+<dl class="section return"><dt>返回</dt><dd>指向当前元素的指针 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="drop__while__view_8hpp_source.html">drop_while_view.hpp</a> 第 <a class="el" href="drop__while__view_8hpp_source.html#l00063">63</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a423b73960a825ffad247f5edb2398acf" name="a423b73960a825ffad247f5edb2398acf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a423b73960a825ffad247f5edb2398acf">&#9670;&#160;</a></span>operator==() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;input_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel, typename Pred&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1ranges_1_1drop__while__iterator.html">neforce::ranges::drop_while_iterator</a>&lt; BaseIter, Sentinel, Pred &gt;::operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ad872980fca2b1658d742c9ce1a579107">drop_while_iterator</a>&lt; BaseIter, Sentinel, Pred &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断两个迭代器是否相等 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>待比较的另一个 <a class="el" href="classneforce_1_1ranges_1_1drop__while__iterator.html" title="丢弃满足谓词的最长前缀的 iterator">drop_while_iterator</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>底层迭代器位置相同时返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="drop__while__view_8hpp_source.html">drop_while_view.hpp</a> 第 <a class="el" href="drop__while__view_8hpp_source.html#l00093">93</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9d158e91a502ce68a9dd2348dc580b7b" name="a9d158e91a502ce68a9dd2348dc580b7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d158e91a502ce68a9dd2348dc580b7b">&#9670;&#160;</a></span>operator==() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;input_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel, typename Pred&gt; </div>
+<div class="memtemplate">
+template&lt;typename S&gt; <br />
+requires (!same_as&lt;S, <a class="el" href="#ad872980fca2b1658d742c9ce1a579107">drop_while_iterator</a>&gt;)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1ranges_1_1drop__while__iterator.html">neforce::ranges::drop_while_iterator</a>&lt; BaseIter, Sentinel, Pred &gt;::operator== </td>
+          <td>(</td>
+          <td class="paramtype">const S &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>与 sentinel 比较，判断是否已到达末尾 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">S</td><td>底层 sentinel 类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>待比较的 sentinel </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>底层迭代器等于 sentinel 时返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="drop__while__view_8hpp_source.html">drop_while_view.hpp</a> 第 <a class="el" href="drop__while__view_8hpp_source.html#l00110">110</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="drop__while__view_8hpp_source.html">drop_while_view.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>ranges</b></li><li class="navelem"><a href="classneforce_1_1ranges_1_1drop__while__iterator.html">drop_while_iterator</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

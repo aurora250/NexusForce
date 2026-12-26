@@ -1,0 +1,222 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: canvas.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('canvas_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">canvas.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="canvas_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_TUI_DOM_CANVAS_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_TUI_DOM_CANVAS_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="codepoint_8hpp.html">NeForce/core/string/codepoint.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="style_8hpp.html">NeForce/tui/dom/style.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_TUI__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">class </span>screen;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">class </span><a class="code hl_function" href="group___components.html#ga54055a55e0c73dd6ebe0f411704c11a5">renderer</a>;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="foldopen" id="foldopen00039" data-start="{" data-end="};">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html">   39</a></span><span class="keyword">class </span>NEFORCE_API canvas_painter {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    canvas_painter(<span class="keyword">const</span> canvas_painter&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    canvas_painter&amp; operator=(<span class="keyword">const</span> canvas_painter&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    canvas_painter(canvas_painter&amp;&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    canvas_painter&amp; operator=(canvas_painter&amp;&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html#ad5614eca8a545ff2b10cbc11cda22acf">   50</a></span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1canvas__painter.html#ad5614eca8a545ff2b10cbc11cda22acf">width</a>() const noexcept { <span class="keywordflow">return</span> w_; }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html#a1c1f4eb9758d8cc5554a998757397aea">   56</a></span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1canvas__painter.html#a1c1f4eb9758d8cc5554a998757397aea">height</a>() const noexcept { <span class="keywordflow">return</span> h_; }</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html#a02b43de16031d3ec36bfb3e45be5217d">   64</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1theme.html">theme</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1canvas__painter.html#a02b43de16031d3ec36bfb3e45be5217d">theme_ref</a>() const noexcept { <span class="keywordflow">return</span> theme_; }</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html#a29dd7fed090a244106241b94e7be5cf0">   70</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">style</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1canvas__painter.html#a29dd7fed090a244106241b94e7be5cf0">base_style</a>() const noexcept { <span class="keywordflow">return</span> base_; }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html#abbd8f746c4c242902fb87747aca33366">   78</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1canvas__painter.html#abbd8f746c4c242902fb87747aca33366">contains</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html#a5f61211a4ae409b9cddff870282efac9">   87</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1canvas__painter.html#a5f61211a4ae409b9cddff870282efac9">put</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> glyph, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">style</a>&amp; over = {});</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html#a0dec3c20bc86a1f7ab27d02c5bcb5756">   96</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1canvas__painter.html#a0dec3c20bc86a1f7ab27d02c5bcb5756">put</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1codepoint.html">codepoint</a>&amp; cp, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">style</a>&amp; over = {});</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html#a1825a92e2d2a2e87d7307f4b693c09ed">  107</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1canvas__painter.html#a1825a92e2d2a2e87d7307f4b693c09ed">fill</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keywordtype">int</span> w, <span class="keywordtype">int</span> h, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> glyph, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">style</a>&amp; over = {});</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html#a04532266874a18f4b9b40a208e1fe847">  117</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1canvas__painter.html#a04532266874a18f4b9b40a208e1fe847">hline</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keywordtype">int</span> w, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> glyph, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">style</a>&amp; over = {});</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html#a4d53a831a2d308281075419697366aae">  127</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1canvas__painter.html#a4d53a831a2d308281075419697366aae">vline</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keywordtype">int</span> h, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> glyph, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">style</a>&amp; over = {});</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span></div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html#a734ce7d28f6a840809ea69e402738cb0">  139</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1canvas__painter.html#a734ce7d28f6a840809ea69e402738cb0">text</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">style</a>&amp; over = {});</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html#ac6bb38f608efd6d35880597e40e4df81">  150</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1canvas__painter.html#ac6bb38f608efd6d35880597e40e4df81">text_right</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keywordtype">int</span> w, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">style</a>&amp; over = {});</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1canvas__painter.html#af9cad04c5616b3fe554ad6cbf73918c9">  157</a></span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1canvas__painter.html#af9cad04c5616b3fe554ad6cbf73918c9">available_width</a>(<span class="keywordtype">int</span> x) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keyword">friend</span> <span class="keyword">class </span>renderer;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <a class="code hl_class" href="classneforce_1_1tui_1_1screen.html">screen</a>&amp; screen_;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1theme.html">theme</a>&amp; theme_;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">style</a> base_;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keywordtype">int</span> origin_x_;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keywordtype">int</span> origin_y_;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keywordtype">int</span> w_;</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keywordtype">int</span> h_;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keywordtype">int</span> clip_x_;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keywordtype">int</span> clip_y_;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <span class="keywordtype">int</span> clip_w_;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <span class="keywordtype">int</span> clip_h_;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    canvas_painter(<a class="code hl_class" href="classneforce_1_1tui_1_1screen.html">screen</a>&amp; target, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1theme.html">theme</a>&amp; t, <span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keywordtype">int</span> w, <span class="keywordtype">int</span> h, <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">style</a> base, <span class="keywordtype">int</span> clip_x, <span class="keywordtype">int</span> clip_y,</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>                   <span class="keywordtype">int</span> clip_w, <span class="keywordtype">int</span> clip_h);</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span> </div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> visible(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keywordtype">void</span> write_cell(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1codepoint.html">codepoint</a>&amp; cp, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">style</a>&amp; over);</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>};</div>
+</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> <span class="comment">// TUI</span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span> </div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_DOM_CANVAS_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1codepoint_html"><div class="ttname"><a href="classneforce_1_1codepoint.html">neforce::codepoint</a></div><div class="ttdoc">Unicode码点包装类</div><div class="ttdef"><b>定义</b> <a href="codepoint_8hpp_source.html#l00126">codepoint.hpp:126</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1canvas__painter_html_a02b43de16031d3ec36bfb3e45be5217d"><div class="ttname"><a href="classneforce_1_1tui_1_1canvas__painter.html#a02b43de16031d3ec36bfb3e45be5217d">neforce::tui::canvas_painter::theme_ref</a></div><div class="ttdeci">const theme &amp; theme_ref() const noexcept</div><div class="ttdoc">获取当前主题</div><div class="ttdef"><b>定义</b> <a href="#l00064">canvas.hpp:64</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1canvas__painter_html_a04532266874a18f4b9b40a208e1fe847"><div class="ttname"><a href="classneforce_1_1tui_1_1canvas__painter.html#a04532266874a18f4b9b40a208e1fe847">neforce::tui::canvas_painter::hline</a></div><div class="ttdeci">void hline(int x, int y, int w, string_view glyph, const style &amp;over={})</div><div class="ttdoc">绘制水平线</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1canvas__painter_html_a0dec3c20bc86a1f7ab27d02c5bcb5756"><div class="ttname"><a href="classneforce_1_1tui_1_1canvas__painter.html#a0dec3c20bc86a1f7ab27d02c5bcb5756">neforce::tui::canvas_painter::put</a></div><div class="ttdeci">void put(int x, int y, const codepoint &amp;cp, const style &amp;over={})</div><div class="ttdoc">写入一个码点</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1canvas__painter_html_a1825a92e2d2a2e87d7307f4b693c09ed"><div class="ttname"><a href="classneforce_1_1tui_1_1canvas__painter.html#a1825a92e2d2a2e87d7307f4b693c09ed">neforce::tui::canvas_painter::fill</a></div><div class="ttdeci">void fill(int x, int y, int w, int h, string_view glyph, const style &amp;over={})</div><div class="ttdoc">用同一个字符填充矩形</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1canvas__painter_html_a1c1f4eb9758d8cc5554a998757397aea"><div class="ttname"><a href="classneforce_1_1tui_1_1canvas__painter.html#a1c1f4eb9758d8cc5554a998757397aea">neforce::tui::canvas_painter::height</a></div><div class="ttdeci">int height() const noexcept</div><div class="ttdoc">获取画布高度</div><div class="ttdef"><b>定义</b> <a href="#l00056">canvas.hpp:56</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1canvas__painter_html_a29dd7fed090a244106241b94e7be5cf0"><div class="ttname"><a href="classneforce_1_1tui_1_1canvas__painter.html#a29dd7fed090a244106241b94e7be5cf0">neforce::tui::canvas_painter::base_style</a></div><div class="ttdeci">const style &amp; base_style() const noexcept</div><div class="ttdoc">获取画布基础样式</div><div class="ttdef"><b>定义</b> <a href="#l00070">canvas.hpp:70</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1canvas__painter_html_a4d53a831a2d308281075419697366aae"><div class="ttname"><a href="classneforce_1_1tui_1_1canvas__painter.html#a4d53a831a2d308281075419697366aae">neforce::tui::canvas_painter::vline</a></div><div class="ttdeci">void vline(int x, int y, int h, string_view glyph, const style &amp;over={})</div><div class="ttdoc">绘制垂直线</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1canvas__painter_html_a5f61211a4ae409b9cddff870282efac9"><div class="ttname"><a href="classneforce_1_1tui_1_1canvas__painter.html#a5f61211a4ae409b9cddff870282efac9">neforce::tui::canvas_painter::put</a></div><div class="ttdeci">void put(int x, int y, string_view glyph, const style &amp;over={})</div><div class="ttdoc">写入一个字符</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1canvas__painter_html_a734ce7d28f6a840809ea69e402738cb0"><div class="ttname"><a href="classneforce_1_1tui_1_1canvas__painter.html#a734ce7d28f6a840809ea69e402738cb0">neforce::tui::canvas_painter::text</a></div><div class="ttdeci">int text(int x, int y, string_view content, const style &amp;over={})</div><div class="ttdoc">绘制 UTF-8 文本</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1canvas__painter_html_abbd8f746c4c242902fb87747aca33366"><div class="ttname"><a href="classneforce_1_1tui_1_1canvas__painter.html#abbd8f746c4c242902fb87747aca33366">neforce::tui::canvas_painter::contains</a></div><div class="ttdeci">bool contains(int x, int y) const noexcept</div><div class="ttdoc">判断局部坐标是否位于可绘制区域内</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1canvas__painter_html_ac6bb38f608efd6d35880597e40e4df81"><div class="ttname"><a href="classneforce_1_1tui_1_1canvas__painter.html#ac6bb38f608efd6d35880597e40e4df81">neforce::tui::canvas_painter::text_right</a></div><div class="ttdeci">int text_right(int x, int y, int w, string_view content, const style &amp;over={})</div><div class="ttdoc">在给定宽度内右对齐绘制文本</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1canvas__painter_html_ad5614eca8a545ff2b10cbc11cda22acf"><div class="ttname"><a href="classneforce_1_1tui_1_1canvas__painter.html#ad5614eca8a545ff2b10cbc11cda22acf">neforce::tui::canvas_painter::width</a></div><div class="ttdeci">int width() const noexcept</div><div class="ttdoc">获取画布宽度</div><div class="ttdef"><b>定义</b> <a href="#l00050">canvas.hpp:50</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1canvas__painter_html_af9cad04c5616b3fe554ad6cbf73918c9"><div class="ttname"><a href="classneforce_1_1tui_1_1canvas__painter.html#af9cad04c5616b3fe554ad6cbf73918c9">neforce::tui::canvas_painter::available_width</a></div><div class="ttdeci">int available_width(int x) const noexcept</div><div class="ttdoc">计算自给定列起可写入的列数</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1screen_html"><div class="ttname"><a href="classneforce_1_1tui_1_1screen.html">neforce::tui::screen</a></div><div class="ttdoc">终端屏幕帧缓冲</div><div class="ttdef"><b>定义</b> <a href="screen_8hpp_source.html#l00366">screen.hpp:366</a></div></div>
+<div class="ttc" id="acodepoint_8hpp_html"><div class="ttname"><a href="codepoint_8hpp.html">codepoint.hpp</a></div><div class="ttdoc">Unicode码点处理类</div></div>
+<div class="ttc" id="agroup___components_html_ga54055a55e0c73dd6ebe0f411704c11a5"><div class="ttname"><a href="group___components.html#ga54055a55e0c73dd6ebe0f411704c11a5">neforce::tui::components::renderer</a></div><div class="ttdeci">unique_ptr&lt; component_base &gt; renderer(unique_ptr&lt; component_base &gt; child, function&lt; element()&gt; render_fn)</div><div class="ttdoc">使用渲染函数覆盖子组件的 render()</div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html">neforce::tui::style</a></div><div class="ttdoc">样式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00026">style.hpp:26</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1theme_html"><div class="ttname"><a href="structneforce_1_1tui_1_1theme.html">neforce::tui::theme</a></div><div class="ttdoc">主题</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00183">style.hpp:183</a></div></div>
+<div class="ttc" id="astyle_8hpp_html"><div class="ttname"><a href="style_8hpp.html">style.hpp</a></div><div class="ttdoc">TUI样式与主题系统</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>dom</b></li><li class="navelem"><a href="canvas_8hpp.html">canvas.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

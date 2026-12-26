@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="conceptneforce_1_1ranges_1_1sized__view" kind="concept">
+    <compoundname>neforce::ranges::sized_view</compoundname>
+    <includes refid="core_8hpp" local="no">core.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename V</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename V&gt;
+concept <ref refid="conceptneforce_1_1ranges_1_1sized__view" kindref="compound">neforce::ranges::sized_view</ref> =  View&lt;V&gt; &amp;&amp; requires(V&amp; v) {
+    { v.size() } -&gt; convertible_to&lt;size_t&gt;;
+}</initializer>
+    <conceptparts>
+      <codepart line="53">    <programlisting>
+<codeline><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>V&gt;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">concept<sp/></highlight><highlight class="normal">sized_view<sp/>=<sp/>View&lt;V&gt;<sp/>&amp;&amp;<sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(V&amp;<sp/>v)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>v.size()<sp/>}<sp/>-&gt;<sp/>convertible_to&lt;size_t&gt;;</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+</codepart>
+    </conceptparts>
+    <briefdescription>
+<para>有大小视图概念 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>V</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待检查的类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/core.hpp" line="53" column="1"/>
+  </compounddef>
+</doxygen>

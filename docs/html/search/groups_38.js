@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['守护进程_0',['守护进程',['../group___daemon.html',1,'']]]
+  ['合并算法_0',['合并算法',['../group___merge_algorithms.html',1,'']]]
 ];

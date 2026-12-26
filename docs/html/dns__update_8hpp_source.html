@@ -1,0 +1,251 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: dns_update.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dns__update_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">dns_update.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dns__update_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_DNS_DNS_UPDATE_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_DNS_DNS_UPDATE_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="clocks_8hpp.html">NeForce/core/time/clocks.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="dns__message_8hpp.html">NeForce/network/dns/dns_message.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="ports_8hpp.html">NeForce/network/util/ports.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>NEFORCE_BEGIN_DNS__</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="foldopen" id="foldopen00035" data-start="{" data-end="};">
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update.html">   35</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1dns__update.html#a7541022804290ffee2d91c72c8e70c71">dns_update</a> {</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordtype">string</span> zone_;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_enumeration" href="group___d_n_s.html#gacf25e2c681fec01ffd7aa44f4fc73b06">dns_class</a> zone_class_;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> id_{0};</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_record&gt;</a> prerequisites_;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_record&gt;</a> updates_;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update.html#a7541022804290ffee2d91c72c8e70c71">   50</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1dns__update.html#a7541022804290ffee2d91c72c8e70c71">dns_update</a>(<span class="keywordtype">string</span> zone, <a class="code hl_enumeration" href="group___d_n_s.html#gacf25e2c681fec01ffd7aa44f4fc73b06">dns_class</a> zone_class = <a class="code hl_enumvalue" href="group___d_n_s.html#ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e">dns_class::internet</a>, <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> <span class="keywordtype">id</span> = 0);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update.html#a980a44f9d59976a7c3d25ee9117056c2">   56</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__update.html#a980a44f9d59976a7c3d25ee9117056c2">add</a>(<a class="code hl_struct" href="structneforce_1_1dns__record.html">dns_record</a> record);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update.html#a39958f66655807620f24b4cd9736f0a2">   62</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__update.html#a39958f66655807620f24b4cd9736f0a2">remove</a>(<a class="code hl_struct" href="structneforce_1_1dns__record.html">dns_record</a> record);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update.html#ad01809a95e85017e39a0257310117743">   69</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__update.html#ad01809a95e85017e39a0257310117743">remove_rrset</a>(<span class="keywordtype">string</span> name, <a class="code hl_enumeration" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a> type);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update.html#a24183fd00c35665f448213d4dbb037f1">   75</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__update.html#a24183fd00c35665f448213d4dbb037f1">remove_name</a>(<span class="keywordtype">string</span> name);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update.html#a7e9e0846e277a8f745ca6e62fad9b685">   80</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__update.html#a7e9e0846e277a8f745ca6e62fad9b685">require_rrset</a>(<span class="keywordtype">string</span> name, <a class="code hl_enumeration" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a> type);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update.html#a5392013b0177ae4ec952846f335b3ed8">   85</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__update.html#a5392013b0177ae4ec952846f335b3ed8">require_record</a>(<a class="code hl_struct" href="structneforce_1_1dns__record.html">dns_record</a> record);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update.html#a1c21d5550c13f3c357c1e4bfc328ec92">   90</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__update.html#a1c21d5550c13f3c357c1e4bfc328ec92">require_absent</a>(<span class="keywordtype">string</span> name, <a class="code hl_enumeration" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a> type);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update.html#a7e99cb59dcad2ed05a4a3481f6815221">   95</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__update.html#a7e99cb59dcad2ed05a4a3481f6815221">require_name</a>(<span class="keywordtype">string</span> name);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update.html#ae56ba018b6d2ce3039d89305d4f8bd47">  100</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1dns__update.html#ae56ba018b6d2ce3039d89305d4f8bd47">require_name_absent</a>(<span class="keywordtype">string</span> name);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update.html#a2b7c3e264f8a7746878f1090e2c082f9">  106</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1dns__message.html">dns_message</a> <a class="code hl_function" href="classneforce_1_1dns__update.html#a2b7c3e264f8a7746878f1090e2c082f9">build</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>};</div>
+</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="foldopen" id="foldopen00114" data-start="{" data-end="};">
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__update__result.html">  114</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1dns__update__result.html">dns_update_result</a> {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__update__result.html#a4f514dd13d1dcc6e0073aa7b0494d7bd">  115</a></span>    <a class="code hl_enumeration" href="group___d_n_s.html#ga0b9f4bdc924a9cc1e31f3eef0ff95b8a">dns_response</a> <a class="code hl_variable" href="structneforce_1_1dns__update__result.html#a4f514dd13d1dcc6e0073aa7b0494d7bd">rcode</a>{<a class="code hl_enumvalue" href="group___d_n_s.html#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa7329021f2ca1ac065d61bfb192fd4c53">dns_response::non_error</a>}; </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__update__result.html#a5cbfd4ad086058a3226aca49a9efa39c">  116</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_variable" href="structneforce_1_1dns__update__result.html#a5cbfd4ad086058a3226aca49a9efa39c">extended_rcode</a>{0};                   </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__update__result.html#a9c2c28c2abbca12596f409f103b83afe">  117</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1dns__update__result.html#a9c2c28c2abbca12596f409f103b83afe">success</a>{<span class="keyword">false</span>};                         </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>};</div>
+</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span></div>
+<div class="foldopen" id="foldopen00124" data-start="{" data-end="};">
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update__client.html">  124</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1dns__update__client.html#a6a89c3c8646a52873616815590000c54">dns_update_client</a> {</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00130" data-start="{" data-end="};">
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__update__client_1_1config.html">  130</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1dns__update__client_1_1config.html">config</a> {</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__update__client_1_1config.html#a4dd8ac0f41bcb562ce65648dfe90c982">  131</a></span>        <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1dns__update__client_1_1config.html#a4dd8ac0f41bcb562ce65648dfe90c982">server</a>{<span class="stringliteral">&quot;127.0.0.1&quot;</span>}; </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__update__client_1_1config.html#ab7a6132936d0edc770ad4b18bdb796ea">  132</a></span>        <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_variable" href="structneforce_1_1dns__update__client_1_1config.html#ab7a6132936d0edc770ad4b18bdb796ea">port</a>{<a class="code hl_enumvalue" href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8">ports::dns</a>};     </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__update__client_1_1config.html#aeba0a8ba021a255891e0cd0f63888a87">  133</a></span>        <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1dns__update__client_1_1config.html#aeba0a8ba021a255891e0cd0f63888a87">timeout</a>{5000}; </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__update__client_1_1config.html#aaa55299a0d44780e332ddc845c59627c">  134</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1dns__update__client_1_1config.html#aaa55299a0d44780e332ddc845c59627c">use_tcp</a>{<span class="keyword">false</span>};        </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    };</div>
+</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    config config_;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update__client.html#a6a89c3c8646a52873616815590000c54">  146</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1dns__update__client.html#a6a89c3c8646a52873616815590000c54">dns_update_client</a>(<a class="code hl_struct" href="structneforce_1_1dns__update__client_1_1config.html">config</a> cfg);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update__client.html#ad882b1cb96f7b9be96b6aff19b19b623">  154</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1dns__update__result.html">dns_update_result</a> <a class="code hl_function" href="classneforce_1_1dns__update__client.html#ad882b1cb96f7b9be96b6aff19b19b623">send</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1dns__update.html">dns_update</a>&amp; update);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__update__client.html#a7def39145f5f668fdd4dc0d68dd240cf">  162</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1dns__update__result.html">dns_update_result</a> <a class="code hl_function" href="classneforce_1_1dns__update__client.html#a7def39145f5f668fdd4dc0d68dd240cf">notify</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> zone, <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> serial = 0);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>};</div>
+</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> <span class="comment">// DNS</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span> </div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>NEFORCE_END_DNS__</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_DNS_DNS_UPDATE_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1dns__message_html"><div class="ttname"><a href="classneforce_1_1dns__message.html">neforce::dns_message</a></div><div class="ttdoc">可读写的 DNS 报文</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00668">dns_message.hpp:668</a></div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update__client_html_a6a89c3c8646a52873616815590000c54"><div class="ttname"><a href="classneforce_1_1dns__update__client.html#a6a89c3c8646a52873616815590000c54">neforce::dns_update_client::dns_update_client</a></div><div class="ttdeci">dns_update_client(config cfg)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update__client_html_a7def39145f5f668fdd4dc0d68dd240cf"><div class="ttname"><a href="classneforce_1_1dns__update__client.html#a7def39145f5f668fdd4dc0d68dd240cf">neforce::dns_update_client::notify</a></div><div class="ttdeci">dns_update_result notify(string_view zone, uint32_t serial=0)</div><div class="ttdoc">发送 NOTIFY</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update__client_html_ad882b1cb96f7b9be96b6aff19b19b623"><div class="ttname"><a href="classneforce_1_1dns__update__client.html#ad882b1cb96f7b9be96b6aff19b19b623">neforce::dns_update_client::send</a></div><div class="ttdeci">dns_update_result send(const dns_update &amp;update)</div><div class="ttdoc">发送动态更新</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update_html"><div class="ttname"><a href="classneforce_1_1dns__update.html">neforce::dns_update</a></div><div class="ttdoc">动态更新请求构造器</div><div class="ttdef"><b>定义</b> <a href="#l00035">dns_update.hpp:35</a></div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update_html_a1c21d5550c13f3c357c1e4bfc328ec92"><div class="ttname"><a href="classneforce_1_1dns__update.html#a1c21d5550c13f3c357c1e4bfc328ec92">neforce::dns_update::require_absent</a></div><div class="ttdeci">void require_absent(string name, dns_record::raw type)</div><div class="ttdoc">前置条件 RRset 不存在（class NONE，空 RDATA）</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update_html_a24183fd00c35665f448213d4dbb037f1"><div class="ttname"><a href="classneforce_1_1dns__update.html#a24183fd00c35665f448213d4dbb037f1">neforce::dns_update::remove_name</a></div><div class="ttdeci">void remove_name(string name)</div><div class="ttdoc">删除名称下所有 RRset（class ANY，type ANY）</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update_html_a2b7c3e264f8a7746878f1090e2c082f9"><div class="ttname"><a href="classneforce_1_1dns__update.html#a2b7c3e264f8a7746878f1090e2c082f9">neforce::dns_update::build</a></div><div class="ttdeci">dns_message build() const</div><div class="ttdoc">构造更新报文</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update_html_a39958f66655807620f24b4cd9736f0a2"><div class="ttname"><a href="classneforce_1_1dns__update.html#a39958f66655807620f24b4cd9736f0a2">neforce::dns_update::remove</a></div><div class="ttdeci">void remove(dns_record record)</div><div class="ttdoc">删除指定记录（class NONE）</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update_html_a5392013b0177ae4ec952846f335b3ed8"><div class="ttname"><a href="classneforce_1_1dns__update.html#a5392013b0177ae4ec952846f335b3ed8">neforce::dns_update::require_record</a></div><div class="ttdeci">void require_record(dns_record record)</div><div class="ttdoc">前置条件 RRset 存在且值匹配（class IN）</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update_html_a7541022804290ffee2d91c72c8e70c71"><div class="ttname"><a href="classneforce_1_1dns__update.html#a7541022804290ffee2d91c72c8e70c71">neforce::dns_update::dns_update</a></div><div class="ttdeci">dns_update(string zone, dns_class zone_class=dns_class::internet, uint16_t id=0)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update_html_a7e99cb59dcad2ed05a4a3481f6815221"><div class="ttname"><a href="classneforce_1_1dns__update.html#a7e99cb59dcad2ed05a4a3481f6815221">neforce::dns_update::require_name</a></div><div class="ttdeci">void require_name(string name)</div><div class="ttdoc">前置条件 名称存在（class ANY，type ANY，空 RDATA）</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update_html_a7e9e0846e277a8f745ca6e62fad9b685"><div class="ttname"><a href="classneforce_1_1dns__update.html#a7e9e0846e277a8f745ca6e62fad9b685">neforce::dns_update::require_rrset</a></div><div class="ttdeci">void require_rrset(string name, dns_record::raw type)</div><div class="ttdoc">前置条件 RRset 存在（值无关，class ANY，空 RDATA）</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update_html_a980a44f9d59976a7c3d25ee9117056c2"><div class="ttname"><a href="classneforce_1_1dns__update.html#a980a44f9d59976a7c3d25ee9117056c2">neforce::dns_update::add</a></div><div class="ttdeci">void add(dns_record record)</div><div class="ttdoc">添加记录（class IN）</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update_html_ad01809a95e85017e39a0257310117743"><div class="ttname"><a href="classneforce_1_1dns__update.html#ad01809a95e85017e39a0257310117743">neforce::dns_update::remove_rrset</a></div><div class="ttdeci">void remove_rrset(string name, dns_record::raw type)</div><div class="ttdoc">删除一个 RRset（class ANY，空 RDATA）</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__update_html_ae56ba018b6d2ce3039d89305d4f8bd47"><div class="ttname"><a href="classneforce_1_1dns__update.html#ae56ba018b6d2ce3039d89305d4f8bd47">neforce::dns_update::require_name_absent</a></div><div class="ttdeci">void require_name_absent(string name)</div><div class="ttdoc">前置条件 名称不存在（class NONE，type ANY，空 RDATA）</div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aclocks_8hpp_html"><div class="ttname"><a href="clocks_8hpp.html">clocks.hpp</a></div><div class="ttdoc">时钟类型</div></div>
+<div class="ttc" id="adns__message_8hpp_html"><div class="ttname"><a href="dns__message_8hpp.html">dns_message.hpp</a></div><div class="ttdoc">DNS协议消息定义</div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gabca631c03e4d34e2e77587fc66d05f52"><div class="ttname"><a href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">neforce::uint16_t</a></div><div class="ttdeci">unsigned short uint16_t</div><div class="ttdoc">16位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00135">typeinfo/types.hpp:135</a></div></div>
+<div class="ttc" id="agroup___d_n_s_html_ga0b9f4bdc924a9cc1e31f3eef0ff95b8a"><div class="ttname"><a href="group___d_n_s.html#ga0b9f4bdc924a9cc1e31f3eef0ff95b8a">neforce::dns_response</a></div><div class="ttdeci">dns_response</div><div class="ttdoc">DNS 响应码枚举</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00303">dns_message.hpp:303</a></div></div>
+<div class="ttc" id="agroup___d_n_s_html_gacf25e2c681fec01ffd7aa44f4fc73b06"><div class="ttname"><a href="group___d_n_s.html#gacf25e2c681fec01ffd7aa44f4fc73b06">neforce::dns_class</a></div><div class="ttdeci">dns_class</div><div class="ttdoc">DNS 查询类枚举</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00291">dns_message.hpp:291</a></div></div>
+<div class="ttc" id="agroup___d_n_s_html_gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa7329021f2ca1ac065d61bfb192fd4c53"><div class="ttname"><a href="group___d_n_s.html#gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa7329021f2ca1ac065d61bfb192fd4c53">neforce::dns_response::non_error</a></div><div class="ttdeci">@ non_error</div><div class="ttdoc">无错误，查询成功</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00304">dns_message.hpp:304</a></div></div>
+<div class="ttc" id="agroup___d_n_s_html_ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e"><div class="ttname"><a href="group___d_n_s.html#ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e">neforce::dns_class::internet</a></div><div class="ttdeci">@ internet</div><div class="ttdoc">Internet (IN)</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00292">dns_message.hpp:292</a></div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="aports_8hpp_html"><div class="ttname"><a href="ports_8hpp.html">ports.hpp</a></div><div class="ttdoc">网络端口定义和转换工具</div></div>
+<div class="ttc" id="astructneforce_1_1dns__record_html"><div class="ttname"><a href="structneforce_1_1dns__record.html">neforce::dns_record</a></div><div class="ttdoc">DNS资源记录结构</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00316">dns_message.hpp:316</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__record_html_a03c1de9f39f60c8ee0e065f5d10fd435"><div class="ttname"><a href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">neforce::dns_record::raw</a></div><div class="ttdeci">raw</div><div class="ttdoc">DNS 记录类型枚举</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00321">dns_message.hpp:321</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__update__client_1_1config_html"><div class="ttname"><a href="structneforce_1_1dns__update__client_1_1config.html">neforce::dns_update_client::config</a></div><div class="ttdoc">客户端配置</div><div class="ttdef"><b>定义</b> <a href="#l00130">dns_update.hpp:130</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__update__client_1_1config_html_a4dd8ac0f41bcb562ce65648dfe90c982"><div class="ttname"><a href="structneforce_1_1dns__update__client_1_1config.html#a4dd8ac0f41bcb562ce65648dfe90c982">neforce::dns_update_client::config::server</a></div><div class="ttdeci">string server</div><div class="ttdoc">权威服务器 IP 或主机名</div><div class="ttdef"><b>定义</b> <a href="#l00131">dns_update.hpp:131</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__update__client_1_1config_html_aaa55299a0d44780e332ddc845c59627c"><div class="ttname"><a href="structneforce_1_1dns__update__client_1_1config.html#aaa55299a0d44780e332ddc845c59627c">neforce::dns_update_client::config::use_tcp</a></div><div class="ttdeci">bool use_tcp</div><div class="ttdoc">强制使用 TCP，UDP 截断时也会自动回退</div><div class="ttdef"><b>定义</b> <a href="#l00134">dns_update.hpp:134</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__update__client_1_1config_html_ab7a6132936d0edc770ad4b18bdb796ea"><div class="ttname"><a href="structneforce_1_1dns__update__client_1_1config.html#ab7a6132936d0edc770ad4b18bdb796ea">neforce::dns_update_client::config::port</a></div><div class="ttdeci">ports port</div><div class="ttdoc">服务器端口</div><div class="ttdef"><b>定义</b> <a href="#l00132">dns_update.hpp:132</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__update__client_1_1config_html_aeba0a8ba021a255891e0cd0f63888a87"><div class="ttname"><a href="structneforce_1_1dns__update__client_1_1config.html#aeba0a8ba021a255891e0cd0f63888a87">neforce::dns_update_client::config::timeout</a></div><div class="ttdeci">milliseconds timeout</div><div class="ttdoc">单次发送/接收超时</div><div class="ttdef"><b>定义</b> <a href="#l00133">dns_update.hpp:133</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__update__result_html"><div class="ttname"><a href="structneforce_1_1dns__update__result.html">neforce::dns_update_result</a></div><div class="ttdoc">动态更新/NOTIFY 响应</div><div class="ttdef"><b>定义</b> <a href="#l00114">dns_update.hpp:114</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__update__result_html_a4f514dd13d1dcc6e0073aa7b0494d7bd"><div class="ttname"><a href="structneforce_1_1dns__update__result.html#a4f514dd13d1dcc6e0073aa7b0494d7bd">neforce::dns_update_result::rcode</a></div><div class="ttdeci">dns_response rcode</div><div class="ttdoc">低 4 位响应码</div><div class="ttdef"><b>定义</b> <a href="#l00115">dns_update.hpp:115</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__update__result_html_a5cbfd4ad086058a3226aca49a9efa39c"><div class="ttname"><a href="structneforce_1_1dns__update__result.html#a5cbfd4ad086058a3226aca49a9efa39c">neforce::dns_update_result::extended_rcode</a></div><div class="ttdeci">uint8_t extended_rcode</div><div class="ttdoc">EDNS 扩展响应码</div><div class="ttdef"><b>定义</b> <a href="#l00116">dns_update.hpp:116</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__update__result_html_a9c2c28c2abbca12596f409f103b83afe"><div class="ttname"><a href="structneforce_1_1dns__update__result.html#a9c2c28c2abbca12596f409f103b83afe">neforce::dns_update_result::success</a></div><div class="ttdeci">bool success</div><div class="ttdoc">完整响应码为 0</div><div class="ttdef"><b>定义</b> <a href="#l00117">dns_update.hpp:117</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00125">ports.hpp:125</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html_a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8"><div class="ttname"><a href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8">neforce::ports::dns</a></div><div class="ttdeci">@ dns</div><div class="ttdoc">DNS协议端口</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00138">ports.hpp:138</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>dns</b></li><li class="navelem"><a href="dns__update_8hpp.html">dns_update.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

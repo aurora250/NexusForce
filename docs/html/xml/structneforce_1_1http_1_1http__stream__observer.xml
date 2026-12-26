@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1http_1_1http__stream__observer" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::http::http_stream_observer</compoundname>
+    <includes refid="http__client_8hpp" local="no">http_client.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__stream__observer_1a2a9d1ab40756b1fd83f6a37d181af3ef" prot="public" static="no" mutable="no">
+        <type>function&lt; void(const <ref refid="structneforce_1_1http_1_1http__client__response" kindref="compound">http_client_response</ref> &amp;)&gt;</type>
+        <definition>function&lt;void(const http_client_response&amp;)&gt; neforce::http::http_stream_observer::on_headers</definition>
+        <argsstring></argsstring>
+        <name>on_headers</name>
+        <qualifiedname>neforce::http::http_stream_observer::on_headers</qualifiedname>
+        <briefdescription>
+<para>响应头到达回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" line="79" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__stream__observer_1affb24b8c8cd143cc38e58922c0a01929" prot="public" static="no" mutable="no">
+        <type>function&lt; bool(<ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref> <ref refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" kindref="member">data</ref>)&gt;</type>
+        <definition>function&lt;bool(string_view data)&gt; neforce::http::http_stream_observer::on_data</definition>
+        <argsstring></argsstring>
+        <name>on_data</name>
+        <qualifiedname>neforce::http::http_stream_observer::on_data</qualifiedname>
+        <briefdescription>
+<para>正文片段回调，返回 false 立即中止 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" line="80" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>流式响应观察者 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="warning"><para>回调不得重入或关闭发起请求的客户端，可通过句柄取消当前流 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" line="78" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" bodystart="78" bodyend="81"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1http_1_1http__stream__observer_1affb24b8c8cd143cc38e58922c0a01929" prot="public" virt="non-virtual"><scope>neforce::http::http_stream_observer</scope><name>on_data</name></member>
+      <member refid="structneforce_1_1http_1_1http__stream__observer_1a2a9d1ab40756b1fd83f6a37d181af3ef" prot="public" virt="non-virtual"><scope>neforce::http::http_stream_observer</scope><name>on_headers</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

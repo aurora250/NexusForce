@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1byte__source" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>neforce::byte_source</compoundname>
+    <includes refid="byte__stream_8hpp" local="no">byte_stream.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1byte__source_1a5bebc22dc517e6ac5a9bb2e8f5be5b0a" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual neforce::byte_source::~byte_source</definition>
+        <argsstring>()=default</argsstring>
+        <name>~byte_source</name>
+        <qualifiedname>neforce::byte_source::~byte_source</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="27" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__source_1a7d79708eddf57bc615d63b9569d62b53" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="group___i_o_error_1gae223f0ccfce79e9877893e847b85430a" kindref="member">io_result</ref>&lt; size_t &gt;</type>
+        <definition>virtual io_result&lt; size_t &gt; neforce::byte_source::read_some</definition>
+        <argsstring>(byte_view buffer, io_deadline deadline={})=0</argsstring>
+        <name>read_some</name>
+        <qualifiedname>neforce::byte_source::read_some</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1ga2221fcc874b427ef59ef81278d2ee8e7" kindref="member">byte_view</ref></type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type><ref refid="group___i_o_error_1ga938dc9f611b18bafdd3581af9103542f" kindref="member">io_deadline</ref></type>
+          <declname>deadline</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>读取一次 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>接收缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>deadline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>截止时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>读取字节数，0 表示 EOF </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="35" column="23"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>同步字节读取源 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="25" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" bodystart="25" bodyend="36"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1byte__source_1a7d79708eddf57bc615d63b9569d62b53" prot="public" virt="pure-virtual"><scope>neforce::byte_source</scope><name>read_some</name></member>
+      <member refid="classneforce_1_1byte__source_1a5bebc22dc517e6ac5a9bb2e8f5be5b0a" prot="public" virt="virtual"><scope>neforce::byte_source</scope><name>~byte_source</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

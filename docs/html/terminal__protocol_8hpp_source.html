@@ -1,0 +1,235 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: terminal_protocol.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('terminal__protocol_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">terminal_protocol.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="terminal__protocol_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_TUI_TERMINAL_PROTOCOL_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_TUI_TERMINAL_PROTOCOL_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="color_8hpp.html">NeForce/core/utility/color.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="optional_8hpp.html">NeForce/core/utility/optional.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>NEFORCE_BEGIN_TUI__</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="};">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1terminal__profile.html">   31</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1terminal__profile.html">terminal_profile</a> {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1terminal__profile.html#a0ec90c23c537244eceee4a54dcb88c92">   32</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1terminal__profile.html#a0ec90c23c537244eceee4a54dcb88c92">truecolor</a> = <span class="keyword">false</span>;           </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1terminal__profile.html#ab53fd8f671b9b581c2bfa96b537f04db">   33</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1terminal__profile.html#ab53fd8f671b9b581c2bfa96b537f04db">ansi256</a> = <span class="keyword">false</span>;             </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1terminal__profile.html#a8b6173f9ae410f0d7e09ea3185dc022d">   34</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1terminal__profile.html#a8b6173f9ae410f0d7e09ea3185dc022d">unicode</a> = <span class="keyword">false</span>;             </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1terminal__profile.html#aa13b777c0eed0ce4c84f05d289ea3bd5">   35</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1terminal__profile.html#aa13b777c0eed0ce4c84f05d289ea3bd5">kitty_keyboard</a> = <span class="keyword">false</span>;      </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1terminal__profile.html#a3c5e632bd2842df2a2cfbd9df105fc28">   36</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1terminal__profile.html#a3c5e632bd2842df2a2cfbd9df105fc28">focus_events</a> = <span class="keyword">false</span>;        </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1terminal__profile.html#a9b603a19e1b39bb04b96ada2c85d56df">   37</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1terminal__profile.html#a9b603a19e1b39bb04b96ada2c85d56df">synchronized_output</a> = <span class="keyword">false</span>; </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1terminal__profile.html#a579a7e31e3a20fe433e6bec57814667a">   38</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1terminal__profile.html#a579a7e31e3a20fe433e6bec57814667a">kitty_graphics</a> = <span class="keyword">false</span>;      </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1terminal__profile.html#aabc59e4c634a98ac0ab8b767b0e0be3f">   39</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1terminal__profile.html#aabc59e4c634a98ac0ab8b767b0e0be3f">sixel</a> = <span class="keyword">false</span>;               </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1terminal__profile.html#a59a770ead10bed427581a158f593d94f">   40</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1terminal__profile.html#a59a770ead10bed427581a158f593d94f">tmux</a> = <span class="keyword">false</span>;                </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>};</div>
+</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="};">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga92fc83d97c90d53a909c4127c6e4e003">   46</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___t_u_i.html#ga92fc83d97c90d53a909c4127c6e4e003">notify_method</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003ae271e2d9f011df547b9b98db5a3f287a">   47</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003ae271e2d9f011df547b9b98db5a3f287a">auto_</a> = 0, </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003abd3437ccc0d74144d4c968c50b38bef1">   48</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003abd3437ccc0d74144d4c968c50b38bef1">osc9</a>,      </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003abb82d3e564a04038973e8f083f3c1899">   49</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003abb82d3e564a04038973e8f083f3c1899">osc777</a>,    </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003a0b18f3d172493496edf6bdb3cc2c0895">   50</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003a0b18f3d172493496edf6bdb3cc2c0895">osc99</a>,     </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003a49b10fbde180f30ecd23a4155ecc5a6f">   51</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003a49b10fbde180f30ecd23a4155ecc5a6f">bel</a>,       </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003a0f4137ed1502b5045d6083aa258b5c42">   52</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003a0f4137ed1502b5045d6083aa258b5c42">windows</a>,   </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>};</div>
+</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="};">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gae5a3ad2cc2b1bbdac46d5be73d2e5719">   58</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___t_u_i.html#gae5a3ad2cc2b1bbdac46d5be73d2e5719">cursor_shape</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719a172b03053216c6158fe380805998ad6c">   59</a></span>    <a class="code hl_enumvalue" href="group___format.html#ggabfe08c9a7372ae52e6005a274674b4c1a172b03053216c6158fe380805998ad6c">default_</a> = 0,    </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719a8814cebf8023d98c990a50161aada4f6">   60</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719a8814cebf8023d98c990a50161aada4f6">block_blink</a>,     </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719a14511f2f5564650d129ca7cabc333278">   61</a></span>    <a class="code hl_enumvalue" href="group___logging.html#gga74035bba10d32b5f917afed3aac51aaba14511f2f5564650d129ca7cabc333278">block</a>,           </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719acb551dbc52763357ac7cac96eb6bdf9b">   62</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719acb551dbc52763357ac7cac96eb6bdf9b">underline_blink</a>, </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719a6dc7b4483f8c2c701a48e42db552806d">   63</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719a6dc7b4483f8c2c701a48e42db552806d">underline</a>,       </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719a7fb89df08a08beabe2614bef0d7de762">   64</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719a7fb89df08a08beabe2614bef0d7de762">bar_blink</a>,       </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719a37b51d194a7513e45b56f6524f2d51f2">   65</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#ggade1c91c73d4c3b565c201b782ed70494a37b51d194a7513e45b56f6524f2d51f2">bar</a>,             </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>};</div>
+</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga0775a065cfa7536ed578fe6c476c01b4">   80</a></span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1tui_1_1terminal__profile.html">terminal_profile</a> <a class="code hl_function" href="group___t_u_i.html#ga0775a065cfa7536ed578fe6c476c01b4">detect_terminal_profile</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> term, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> colorterm, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> term_program,</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>                                                     <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> tmux, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> kitty_window_id,</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>                                                     <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> wt_session);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gaf90bda48723867da9725bb065460dd90">   88</a></span>NEFORCE_API <span class="keywordtype">string</span> <a class="code hl_function" href="group___t_u_i.html#gaf90bda48723867da9725bb065460dd90">build_osc11_query</a>();</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga5d781450ba29487d7a14a8936273b869">   98</a></span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;_NEFORCE color&gt;</a> <a class="code hl_function" href="group___t_u_i.html#ga5d781450ba29487d7a14a8936273b869">parse_osc11_reply</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> reply);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gab7775a36b5a82ca5aeede97ac5d2117b">  107</a></span>NEFORCE_API <span class="keywordtype">bool</span> <a class="code hl_function" href="group___t_u_i.html#gab7775a36b5a82ca5aeede97ac5d2117b">is_light_background</a>(_NEFORCE <a class="code hl_function" href="group___t_u_i.html#ga5a6710b179fd24c551c9b1c8c1719f0d">color</a> background) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gab1f517eb3ac662b18b8752cb34893f54">  119</a></span>NEFORCE_API <span class="keywordtype">string</span> <a class="code hl_function" href="group___t_u_i.html#gab1f517eb3ac662b18b8752cb34893f54">build_notification</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> title, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> body, <a class="code hl_enumeration" href="group___t_u_i.html#ga92fc83d97c90d53a909c4127c6e4e003">notify_method</a> method = <a class="code hl_enumvalue" href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003ae271e2d9f011df547b9b98db5a3f287a">notify_method::auto_</a>);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga07dc4c3a2f5bed47d36eeac94413f6bf">  128</a></span>NEFORCE_API <span class="keywordtype">string</span> <a class="code hl_function" href="group___t_u_i.html#ga07dc4c3a2f5bed47d36eeac94413f6bf">build_cursor_shape</a>(<a class="code hl_enumeration" href="group___t_u_i.html#gae5a3ad2cc2b1bbdac46d5be73d2e5719">cursor_shape</a> shape);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga8345097ab24f033f4975515685f0a4db">  135</a></span>NEFORCE_API <span class="keywordtype">string</span> <a class="code hl_function" href="group___t_u_i.html#ga8345097ab24f033f4975515685f0a4db">build_focus_events</a>(<span class="keywordtype">bool</span> enable);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga7511bd7a360b230d976c40b3bcaf9d1a">  145</a></span>NEFORCE_API <span class="keywordtype">string</span> <a class="code hl_function" href="group___t_u_i.html#ga7511bd7a360b230d976c40b3bcaf9d1a">build_kitty_keyboard</a>(<span class="keywordtype">bool</span> enable, <span class="keywordtype">int</span> flags = 1);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> <span class="comment">// TUI</span></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_TERMINAL_PROTOCOL_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="acolor_8hpp_html"><div class="ttname"><a href="color_8hpp.html">color.hpp</a></div><div class="ttdoc">颜色类</div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___format_html_ggabfe08c9a7372ae52e6005a274674b4c1a172b03053216c6158fe380805998ad6c"><div class="ttname"><a href="group___format.html#ggabfe08c9a7372ae52e6005a274674b4c1a172b03053216c6158fe380805998ad6c">neforce::format_align::default_</a></div><div class="ttdeci">@ default_</div><div class="ttdoc">默认（数字右对齐，其他左对齐）</div><div class="ttdef"><b>定义</b> <a href="format_8hpp_source.html#l00028">format.hpp:28</a></div></div>
+<div class="ttc" id="agroup___logging_html_gga74035bba10d32b5f917afed3aac51aaba14511f2f5564650d129ca7cabc333278"><div class="ttname"><a href="group___logging.html#gga74035bba10d32b5f917afed3aac51aaba14511f2f5564650d129ca7cabc333278">neforce::overflow_policy::block</a></div><div class="ttdeci">@ block</div><div class="ttdoc">阻塞等待直到队列有空间</div><div class="ttdef"><b>定义</b> <a href="log__event_8hpp_source.html#l00111">log_event.hpp:111</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga0775a065cfa7536ed578fe6c476c01b4"><div class="ttname"><a href="group___t_u_i.html#ga0775a065cfa7536ed578fe6c476c01b4">neforce::tui::detect_terminal_profile</a></div><div class="ttdeci">terminal_profile detect_terminal_profile(string_view term, string_view colorterm, string_view term_program, string_view tmux, string_view kitty_window_id, string_view wt_session)</div><div class="ttdoc">从环境变量字符串推断终端画像</div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga07dc4c3a2f5bed47d36eeac94413f6bf"><div class="ttname"><a href="group___t_u_i.html#ga07dc4c3a2f5bed47d36eeac94413f6bf">neforce::tui::build_cursor_shape</a></div><div class="ttdeci">string build_cursor_shape(cursor_shape shape)</div><div class="ttdoc">构造光标形状序列</div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga5a6710b179fd24c551c9b1c8c1719f0d"><div class="ttname"><a href="group___t_u_i.html#ga5a6710b179fd24c551c9b1c8c1719f0d">neforce::tui::color</a></div><div class="ttdeci">decorator color(color c)</div><div class="ttdoc">前景色装饰器</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00658">element.hpp:658</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga5d781450ba29487d7a14a8936273b869"><div class="ttname"><a href="group___t_u_i.html#ga5d781450ba29487d7a14a8936273b869">neforce::tui::parse_osc11_reply</a></div><div class="ttdeci">optional&lt; _NEFORCE color &gt; parse_osc11_reply(string_view reply)</div><div class="ttdoc">解析 OSC 11 应答</div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga7511bd7a360b230d976c40b3bcaf9d1a"><div class="ttname"><a href="group___t_u_i.html#ga7511bd7a360b230d976c40b3bcaf9d1a">neforce::tui::build_kitty_keyboard</a></div><div class="ttdeci">string build_kitty_keyboard(bool enable, int flags=1)</div><div class="ttdoc">构造启用/禁用 Kitty 键盘协议的序列</div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga8345097ab24f033f4975515685f0a4db"><div class="ttname"><a href="group___t_u_i.html#ga8345097ab24f033f4975515685f0a4db">neforce::tui::build_focus_events</a></div><div class="ttdeci">string build_focus_events(bool enable)</div><div class="ttdoc">构造启用/禁用焦点事件的序列</div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga92fc83d97c90d53a909c4127c6e4e003"><div class="ttname"><a href="group___t_u_i.html#ga92fc83d97c90d53a909c4127c6e4e003">neforce::tui::notify_method</a></div><div class="ttdeci">notify_method</div><div class="ttdoc">通知方式</div><div class="ttdef"><b>定义</b> <a href="#l00046">terminal_protocol.hpp:46</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gab1f517eb3ac662b18b8752cb34893f54"><div class="ttname"><a href="group___t_u_i.html#gab1f517eb3ac662b18b8752cb34893f54">neforce::tui::build_notification</a></div><div class="ttdeci">string build_notification(string_view title, string_view body, notify_method method=notify_method::auto_)</div><div class="ttdoc">构造通知序列</div></div>
+<div class="ttc" id="agroup___t_u_i_html_gab7775a36b5a82ca5aeede97ac5d2117b"><div class="ttname"><a href="group___t_u_i.html#gab7775a36b5a82ca5aeede97ac5d2117b">neforce::tui::is_light_background</a></div><div class="ttdeci">bool is_light_background(_NEFORCE color background) noexcept</div><div class="ttdoc">根据背景色亮度判断是否为浅色终端</div></div>
+<div class="ttc" id="agroup___t_u_i_html_gae5a3ad2cc2b1bbdac46d5be73d2e5719"><div class="ttname"><a href="group___t_u_i.html#gae5a3ad2cc2b1bbdac46d5be73d2e5719">neforce::tui::cursor_shape</a></div><div class="ttdeci">cursor_shape</div><div class="ttdoc">光标形状（DECSCUSR）</div><div class="ttdef"><b>定义</b> <a href="#l00058">terminal_protocol.hpp:58</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gaf90bda48723867da9725bb065460dd90"><div class="ttname"><a href="group___t_u_i.html#gaf90bda48723867da9725bb065460dd90">neforce::tui::build_osc11_query</a></div><div class="ttdeci">string build_osc11_query()</div><div class="ttdoc">构造 OSC 11 背景色查询序列</div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga92fc83d97c90d53a909c4127c6e4e003a0b18f3d172493496edf6bdb3cc2c0895"><div class="ttname"><a href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003a0b18f3d172493496edf6bdb3cc2c0895">neforce::tui::notify_method::osc99</a></div><div class="ttdeci">@ osc99</div><div class="ttdoc">OSC 99</div><div class="ttdef"><b>定义</b> <a href="#l00050">terminal_protocol.hpp:50</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga92fc83d97c90d53a909c4127c6e4e003a0f4137ed1502b5045d6083aa258b5c42"><div class="ttname"><a href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003a0f4137ed1502b5045d6083aa258b5c42">neforce::tui::notify_method::windows</a></div><div class="ttdeci">@ windows</div><div class="ttdoc">Windows 原生通知（非 Windows 平台退化为响铃）</div><div class="ttdef"><b>定义</b> <a href="#l00052">terminal_protocol.hpp:52</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga92fc83d97c90d53a909c4127c6e4e003a49b10fbde180f30ecd23a4155ecc5a6f"><div class="ttname"><a href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003a49b10fbde180f30ecd23a4155ecc5a6f">neforce::tui::notify_method::bel</a></div><div class="ttdeci">@ bel</div><div class="ttdoc">响铃</div><div class="ttdef"><b>定义</b> <a href="#l00051">terminal_protocol.hpp:51</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga92fc83d97c90d53a909c4127c6e4e003abb82d3e564a04038973e8f083f3c1899"><div class="ttname"><a href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003abb82d3e564a04038973e8f083f3c1899">neforce::tui::notify_method::osc777</a></div><div class="ttdeci">@ osc777</div><div class="ttdoc">OSC 777</div><div class="ttdef"><b>定义</b> <a href="#l00049">terminal_protocol.hpp:49</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga92fc83d97c90d53a909c4127c6e4e003abd3437ccc0d74144d4c968c50b38bef1"><div class="ttname"><a href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003abd3437ccc0d74144d4c968c50b38bef1">neforce::tui::notify_method::osc9</a></div><div class="ttdeci">@ osc9</div><div class="ttdoc">OSC 9</div><div class="ttdef"><b>定义</b> <a href="#l00048">terminal_protocol.hpp:48</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga92fc83d97c90d53a909c4127c6e4e003ae271e2d9f011df547b9b98db5a3f287a"><div class="ttname"><a href="group___t_u_i.html#gga92fc83d97c90d53a909c4127c6e4e003ae271e2d9f011df547b9b98db5a3f287a">neforce::tui::notify_method::auto_</a></div><div class="ttdeci">@ auto_</div><div class="ttdoc">按终端画像选择</div><div class="ttdef"><b>定义</b> <a href="#l00047">terminal_protocol.hpp:47</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggade1c91c73d4c3b565c201b782ed70494a37b51d194a7513e45b56f6524f2d51f2"><div class="ttname"><a href="group___t_u_i.html#ggade1c91c73d4c3b565c201b782ed70494a37b51d194a7513e45b56f6524f2d51f2">neforce::tui::chart_kind::bar</a></div><div class="ttdeci">@ bar</div><div class="ttdoc">分组柱状图</div><div class="ttdef"><b>定义</b> <a href="chart_8hpp_source.html#l00041">chart.hpp:41</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggae5a3ad2cc2b1bbdac46d5be73d2e5719a6dc7b4483f8c2c701a48e42db552806d"><div class="ttname"><a href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719a6dc7b4483f8c2c701a48e42db552806d">neforce::tui::cursor_shape::underline</a></div><div class="ttdeci">@ underline</div><div class="ttdoc">稳定下划线</div><div class="ttdef"><b>定义</b> <a href="#l00063">terminal_protocol.hpp:63</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggae5a3ad2cc2b1bbdac46d5be73d2e5719a7fb89df08a08beabe2614bef0d7de762"><div class="ttname"><a href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719a7fb89df08a08beabe2614bef0d7de762">neforce::tui::cursor_shape::bar_blink</a></div><div class="ttdeci">@ bar_blink</div><div class="ttdoc">闪烁竖线</div><div class="ttdef"><b>定义</b> <a href="#l00064">terminal_protocol.hpp:64</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggae5a3ad2cc2b1bbdac46d5be73d2e5719a8814cebf8023d98c990a50161aada4f6"><div class="ttname"><a href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719a8814cebf8023d98c990a50161aada4f6">neforce::tui::cursor_shape::block_blink</a></div><div class="ttdeci">@ block_blink</div><div class="ttdoc">闪烁方块</div><div class="ttdef"><b>定义</b> <a href="#l00060">terminal_protocol.hpp:60</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggae5a3ad2cc2b1bbdac46d5be73d2e5719acb551dbc52763357ac7cac96eb6bdf9b"><div class="ttname"><a href="group___t_u_i.html#ggae5a3ad2cc2b1bbdac46d5be73d2e5719acb551dbc52763357ac7cac96eb6bdf9b">neforce::tui::cursor_shape::underline_blink</a></div><div class="ttdeci">@ underline_blink</div><div class="ttdoc">闪烁下划线</div><div class="ttdef"><b>定义</b> <a href="#l00062">terminal_protocol.hpp:62</a></div></div>
+<div class="ttc" id="aoptional_8hpp_html"><div class="ttname"><a href="optional_8hpp.html">optional.hpp</a></div><div class="ttdoc">可选值类型</div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1terminal__profile_html"><div class="ttname"><a href="structneforce_1_1tui_1_1terminal__profile.html">neforce::tui::terminal_profile</a></div><div class="ttdoc">终端画像</div><div class="ttdef"><b>定义</b> <a href="#l00031">terminal_protocol.hpp:31</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1terminal__profile_html_a0ec90c23c537244eceee4a54dcb88c92"><div class="ttname"><a href="structneforce_1_1tui_1_1terminal__profile.html#a0ec90c23c537244eceee4a54dcb88c92">neforce::tui::terminal_profile::truecolor</a></div><div class="ttdeci">bool truecolor</div><div class="ttdoc">支持 24 位色</div><div class="ttdef"><b>定义</b> <a href="#l00032">terminal_protocol.hpp:32</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1terminal__profile_html_a3c5e632bd2842df2a2cfbd9df105fc28"><div class="ttname"><a href="structneforce_1_1tui_1_1terminal__profile.html#a3c5e632bd2842df2a2cfbd9df105fc28">neforce::tui::terminal_profile::focus_events</a></div><div class="ttdeci">bool focus_events</div><div class="ttdoc">支持焦点事件</div><div class="ttdef"><b>定义</b> <a href="#l00036">terminal_protocol.hpp:36</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1terminal__profile_html_a579a7e31e3a20fe433e6bec57814667a"><div class="ttname"><a href="structneforce_1_1tui_1_1terminal__profile.html#a579a7e31e3a20fe433e6bec57814667a">neforce::tui::terminal_profile::kitty_graphics</a></div><div class="ttdeci">bool kitty_graphics</div><div class="ttdoc">支持 Kitty 图形</div><div class="ttdef"><b>定义</b> <a href="#l00038">terminal_protocol.hpp:38</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1terminal__profile_html_a59a770ead10bed427581a158f593d94f"><div class="ttname"><a href="structneforce_1_1tui_1_1terminal__profile.html#a59a770ead10bed427581a158f593d94f">neforce::tui::terminal_profile::tmux</a></div><div class="ttdeci">bool tmux</div><div class="ttdoc">运行在 tmux 下</div><div class="ttdef"><b>定义</b> <a href="#l00040">terminal_protocol.hpp:40</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1terminal__profile_html_a8b6173f9ae410f0d7e09ea3185dc022d"><div class="ttname"><a href="structneforce_1_1tui_1_1terminal__profile.html#a8b6173f9ae410f0d7e09ea3185dc022d">neforce::tui::terminal_profile::unicode</a></div><div class="ttdeci">bool unicode</div><div class="ttdoc">支持 Unicode</div><div class="ttdef"><b>定义</b> <a href="#l00034">terminal_protocol.hpp:34</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1terminal__profile_html_a9b603a19e1b39bb04b96ada2c85d56df"><div class="ttname"><a href="structneforce_1_1tui_1_1terminal__profile.html#a9b603a19e1b39bb04b96ada2c85d56df">neforce::tui::terminal_profile::synchronized_output</a></div><div class="ttdeci">bool synchronized_output</div><div class="ttdoc">支持 DEC 2026 同步输出</div><div class="ttdef"><b>定义</b> <a href="#l00037">terminal_protocol.hpp:37</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1terminal__profile_html_aa13b777c0eed0ce4c84f05d289ea3bd5"><div class="ttname"><a href="structneforce_1_1tui_1_1terminal__profile.html#aa13b777c0eed0ce4c84f05d289ea3bd5">neforce::tui::terminal_profile::kitty_keyboard</a></div><div class="ttdeci">bool kitty_keyboard</div><div class="ttdoc">支持 Kitty 键盘协议</div><div class="ttdef"><b>定义</b> <a href="#l00035">terminal_protocol.hpp:35</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1terminal__profile_html_aabc59e4c634a98ac0ab8b767b0e0be3f"><div class="ttname"><a href="structneforce_1_1tui_1_1terminal__profile.html#aabc59e4c634a98ac0ab8b767b0e0be3f">neforce::tui::terminal_profile::sixel</a></div><div class="ttdeci">bool sixel</div><div class="ttdoc">支持 Sixel</div><div class="ttdef"><b>定义</b> <a href="#l00039">terminal_protocol.hpp:39</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1terminal__profile_html_ab53fd8f671b9b581c2bfa96b537f04db"><div class="ttname"><a href="structneforce_1_1tui_1_1terminal__profile.html#ab53fd8f671b9b581c2bfa96b537f04db">neforce::tui::terminal_profile::ansi256</a></div><div class="ttdeci">bool ansi256</div><div class="ttdoc">支持 256 色</div><div class="ttdef"><b>定义</b> <a href="#l00033">terminal_protocol.hpp:33</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><a href="terminal__protocol_8hpp.html">terminal_protocol.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

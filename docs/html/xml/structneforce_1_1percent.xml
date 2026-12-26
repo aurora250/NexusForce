@@ -1,0 +1,208 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1percent" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::percent</compoundname>
+    <includes refid="percent_8hpp" local="no">percent.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1percent_1ade54e88ba6d64dd88003830d63308179" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::percent::encode</definition>
+        <argsstring>(const_byte_view data, bool encode_slash=true)</argsstring>
+        <name>encode</name>
+        <qualifiedname>neforce::percent::encode</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>encode_slash</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>对字节序列进行百分号编码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入字节序列 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>encode_slash</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否编码 <computeroutput>/</computeroutput>，默认 true </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>编码后的 ASCII 字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encoding/percent.hpp" line="56" column="19"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="group___percent_1ga51047fc2e3a0e33891aaf1887ed4358c" compoundref="percent_8hpp" startline="96" endline="98">neforce::percent_encode</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1percent_1a66bce603147aa161b544a436d89d2277" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::percent::decode</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>decode</name>
+        <qualifiedname>neforce::percent::decode</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>解码百分号编码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>编码后的字符串 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解码后的字节序列 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当 <computeroutput>%</computeroutput> 后不是两位十六进制数字时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encoding/percent.hpp" line="64" column="24"/>
+        <referencedby refid="group___percent_1ga1f82ddcfa5064e22c78cdd8fcddf667f" compoundref="percent_8hpp" startline="106" endline="106">neforce::percent_decode</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1percent_1ab4f77e8db164ba1b15e8f364c46cbba9" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref> &gt;</type>
+        <definition>static optional&lt; byte_vector &gt; neforce::percent::try_decode</definition>
+        <argsstring>(string_view text) noexcept</argsstring>
+        <name>try_decode</name>
+        <qualifiedname>neforce::percent::try_decode</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>尝试解码百分号编码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>编码后的字符串 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功时返回解码后的字节序列，失败时返回空 optional </para>
+</simplesect>
+<simplesect kind="note"><para>不抛出异常，适合不可信输入 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encoding/percent.hpp" line="72" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1percent_1a025b71515372e0c3d5a19e88ad4b37a0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::percent::encode_form</definition>
+        <argsstring>(const_byte_view data)</argsstring>
+        <name>encode_form</name>
+        <qualifiedname>neforce::percent::encode_form</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>对字节序列进行表单编码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入字节序列 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>application/x-www-form-urlencoded</computeroutput> 字符串，空格编码为 <computeroutput>+</computeroutput> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encoding/percent.hpp" line="79" column="19"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="group___percent_1gaac7ff739f928bda37f281341b09c4887" compoundref="percent_8hpp" startline="113" endline="115">neforce::percent_encode_form</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1percent_1afb11ce7bc3c70b70a3781f2095c9f8a3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::percent::decode_tolerant</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>decode_tolerant</name>
+        <qualifiedname>neforce::percent::decode_tolerant</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>宽容解码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>编码后的字符串 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解码后的字符串 </para>
+</simplesect>
+<simplesect kind="note"><para>非法的 <computeroutput>%</computeroutput> 序列保持原样，<computeroutput>+</computeroutput> 还原为空格 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encoding/percent.hpp" line="87" column="19"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>百分号编码结构体 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/encoding/percent.hpp" line="49" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/encoding/percent.hpp" bodystart="49" bodyend="88"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1percent_1a66bce603147aa161b544a436d89d2277" prot="public" virt="non-virtual"><scope>neforce::percent</scope><name>decode</name></member>
+      <member refid="structneforce_1_1percent_1afb11ce7bc3c70b70a3781f2095c9f8a3" prot="public" virt="non-virtual"><scope>neforce::percent</scope><name>decode_tolerant</name></member>
+      <member refid="structneforce_1_1percent_1ade54e88ba6d64dd88003830d63308179" prot="public" virt="non-virtual"><scope>neforce::percent</scope><name>encode</name></member>
+      <member refid="structneforce_1_1percent_1a025b71515372e0c3d5a19e88ad4b37a0" prot="public" virt="non-virtual"><scope>neforce::percent</scope><name>encode_form</name></member>
+      <member refid="structneforce_1_1percent_1ab4f77e8db164ba1b15e8f364c46cbba9" prot="public" virt="non-virtual"><scope>neforce::percent</scope><name>try_decode</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

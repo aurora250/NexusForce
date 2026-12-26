@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1inline__executor" kind="class" language="C++" prot="public">
+    <compoundname>neforce::inline_executor</compoundname>
+    <includes refid="executor_8hpp" local="no">executor.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1inline__executor_1a464641f5bcb33ed4b48cc397fc502116" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::inline_executor::execute</definition>
+        <argsstring>(function&lt; void()&gt; handler) const</argsstring>
+        <name>execute</name>
+        <qualifiedname>neforce::inline_executor::execute</qualifiedname>
+        <param>
+          <type>function&lt; void()&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>立即执行 handler </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要执行的回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>恒为 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" line="55" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" bodystart="55" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1inline__executor_1a9b7d8c9a3153f69a77e3eb336f03242a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::inline_executor::schedule_at</definition>
+        <argsstring>(time_point&lt; steady_clock &gt;, function&lt; void()&gt;) const</argsstring>
+        <name>schedule_at</name>
+        <qualifiedname>neforce::inline_executor::schedule_at</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1time__point" kindref="compound">time_point</ref>&lt; <ref refid="structneforce_1_1steady__clock" kindref="compound">steady_clock</ref> &gt;</type>
+        </param>
+        <param>
+          <type>function&lt; void()&gt;</type>
+        </param>
+        <briefdescription>
+<para>不支持定时 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>恒为 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" line="65" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" bodystart="65" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1inline__executor_1aa60f282dbdeaf4f7d4fde5286ec57d85" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::inline_executor::running_in_this_thread</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>running_in_this_thread</name>
+        <qualifiedname>neforce::inline_executor::running_in_this_thread</qualifiedname>
+        <briefdescription>
+<para>始终在调用线程执行 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>恒为 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" line="71" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" bodystart="71" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1inline__executor_1a6f27d604a0f08e0c5806b48a3d36df50" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1work__handle" kindref="compound">work_handle</ref></type>
+        <definition>work_handle neforce::inline_executor::acquire_work</definition>
+        <argsstring>() const</argsstring>
+        <name>acquire_work</name>
+        <qualifiedname>neforce::inline_executor::acquire_work</qualifiedname>
+        <briefdescription>
+<para>无存活计数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>空句柄 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" line="77" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" bodystart="77" bodyend="77"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>在调用线程上同步执行 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>execute 立即执行 handler；不支持定时。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" line="47" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" bodystart="47" bodyend="78"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1inline__executor_1a6f27d604a0f08e0c5806b48a3d36df50" prot="public" virt="non-virtual"><scope>neforce::inline_executor</scope><name>acquire_work</name></member>
+      <member refid="classneforce_1_1inline__executor_1a464641f5bcb33ed4b48cc397fc502116" prot="public" virt="non-virtual"><scope>neforce::inline_executor</scope><name>execute</name></member>
+      <member refid="classneforce_1_1inline__executor_1aa60f282dbdeaf4f7d4fde5286ec57d85" prot="public" virt="non-virtual"><scope>neforce::inline_executor</scope><name>running_in_this_thread</name></member>
+      <member refid="classneforce_1_1inline__executor_1a9b7d8c9a3153f69a77e3eb336f03242a" prot="public" virt="non-virtual"><scope>neforce::inline_executor</scope><name>schedule_at</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

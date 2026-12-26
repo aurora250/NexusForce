@@ -1,17 +1,16 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1sqlite__result" kind="struct" language="C++" prot="public" final="yes">
     <compoundname>neforce::sqlite_result</compoundname>
     <basecompoundref refid="structneforce_1_1idb__tb__result" prot="public" virt="non-virtual">neforce::idb_tb_result</basecompoundref>
     <includes refid="sqlite__result_8hpp" local="no">sqlite_result.hpp</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="structneforce_1_1sqlite__result_1a5324e68027b17d5086733c96cb881aea" prot="private" static="no" mutable="no">
-        <type>::sqlite3_stmt *</type>
-        <definition>::sqlite3_stmt* neforce::sqlite_result::stmt_</definition>
+      <memberdef kind="variable" id="structneforce_1_1sqlite__result_1a78d6754951f4ee50ab1e813174aba4dc" prot="private" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* neforce::sqlite_result::stmt_</definition>
         <argsstring></argsstring>
         <name>stmt_</name>
         <qualifiedname>neforce::sqlite_result::stmt_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>SQLite预处理语句句柄 </para>
         </briefdescription>
@@ -19,15 +18,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="58" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="58" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="51" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="51" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1sqlite__result_1a79c787aabc156a822e7c6ee3920f5001" prot="private" static="no" mutable="no">
-        <type><ref refid="group___s_q_lite3_1ga5c92cf678f3a9d8b17bb8baba6dade2b" kindref="member">sqlite_cleanup_action</ref></type>
-        <definition>sqlite_cleanup_action neforce::sqlite_result::cleanup_</definition>
+      <memberdef kind="variable" id="structneforce_1_1sqlite__result_1a19ec47edb13c5b2219b74b34307cde68" prot="private" static="no" mutable="no">
+        <type><ref refid="group___s_q_lite3_1ga340a9625678b3bdc97296713a85f1c06" kindref="member">sqlite_cleanup</ref></type>
+        <definition>sqlite_cleanup neforce::sqlite_result::cleanup_</definition>
         <argsstring></argsstring>
         <name>cleanup_</name>
         <qualifiedname>neforce::sqlite_result::cleanup_</qualifiedname>
-        <initializer>= <ref refid="group___s_q_lite3_1gga5c92cf678f3a9d8b17bb8baba6dade2ba12071b81bb60f781f9eb9672c5553bf0" kindref="member">sqlite_cleanup_action::finalize</ref></initializer>
         <briefdescription>
 <para>清理方式 </para>
         </briefdescription>
@@ -35,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="59" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="59" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="52" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="52" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1sqlite__result_1a6448124143ebb42e47a917ad53048cd4" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" kindref="member">size_type</ref></type>
@@ -43,7 +41,6 @@
         <argsstring></argsstring>
         <name>cursor_</name>
         <qualifiedname>neforce::sqlite_result::cursor_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>当前行索引 </para>
         </briefdescription>
@@ -51,7 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="60" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="60" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="53" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="53" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1sqlite__result_1a823fb1e7366a56e404af10de4a1ecb04" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" kindref="member">size_type</ref></type>
@@ -59,7 +56,6 @@
         <argsstring></argsstring>
         <name>columns_</name>
         <qualifiedname>neforce::sqlite_result::columns_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>总列数 </para>
         </briefdescription>
@@ -67,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="61" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="61" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="54" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="54" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1sqlite__result_1af944bc957c6a1b9d3286917b30faf3c3" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref> &gt; &gt;</type>
@@ -82,7 +78,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="63" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="63" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="56" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="56" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1sqlite__result_1a5a9d67a858e24a2a074b4b6f9d2ac957" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; int &gt; &gt;</type>
@@ -97,7 +93,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="64" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="64" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="57" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="57" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -115,16 +111,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="72" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="65" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1sqlite__result_1aa1701d0e6300b0917332bc93000ce97c" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1sqlite__result_1a0b503a4232d43e1e9fd889515a5b3c26" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::sqlite_result::sqlite_result</definition>
-        <argsstring>(::sqlite3_stmt *statement)</argsstring>
+        <argsstring>(void *statement)</argsstring>
         <name>sqlite_result</name>
         <qualifiedname>neforce::sqlite_result::sqlite_result</qualifiedname>
         <param>
-          <type>::sqlite3_stmt *</type>
+          <type>void *</type>
           <declname>statement</declname>
         </param>
         <briefdescription>
@@ -144,24 +140,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="81" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="74" column="14"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1sqlite__result_1a9f0f5d99f32b80f622e89e52ee0a5d8c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1sqlite__result_1a0fada678eacf8f9dd0bb644ccedfb4ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::sqlite_result::sqlite_result</definition>
-        <argsstring>(::sqlite3_stmt *statement, sqlite_cleanup_action cleanup)</argsstring>
+        <argsstring>(void *statement, sqlite_cleanup cleanup)</argsstring>
         <name>sqlite_result</name>
         <qualifiedname>neforce::sqlite_result::sqlite_result</qualifiedname>
         <param>
-          <type>::sqlite3_stmt *</type>
+          <type>void *</type>
           <declname>statement</declname>
         </param>
         <param>
-          <type><ref refid="group___s_q_lite3_1ga5c92cf678f3a9d8b17bb8baba6dade2b" kindref="member">sqlite_cleanup_action</ref></type>
+          <type><ref refid="group___s_q_lite3_1ga340a9625678b3bdc97296713a85f1c06" kindref="member">sqlite_cleanup</ref></type>
           <declname>cleanup</declname>
         </param>
         <briefdescription>
-<para>构造函数（带清理方式） </para>
+<para>构造函数 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -177,15 +173,15 @@
 <parametername>cleanup</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>清理方式（finalize或reset）</para>
+<para>清理方式 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-预处理语句查询应使用reset方式，以允许语句复用。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="90" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="81" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1a87a1fb8d553b17ad1e1c493c1c9c0ca7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -197,11 +193,10 @@
 <para>析构函数 </para>
         </briefdescription>
         <detaileddescription>
-<para>根据cleanup_标志调用sqlite3_finalize或sqlite3_reset。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="97" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="86" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1a938c4f145f015aa376b132d226a19451" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type><ref refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" kindref="member">size_type</ref></type>
@@ -214,16 +209,17 @@
 <para>获取结果集行数 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>始终返回0 </para>
+<para><simplesect kind="return"><para>始终返回0</para>
 </simplesect>
-<xrefsect id="deprecated_1_deprecated000007"><xreftitle>弃用</xreftitle><xrefdescription><para>SQLite无法高效获取行数，建议使用COUNT(*) </para>
+<xrefsect id="deprecated_1_deprecated000014"><xreftitle>弃用</xreftitle><xrefdescription><para>建议使用COUNT(*) </para>
+</xrefdescription></xrefsect><xrefsect id="deprecated_1_deprecated000015"><xreftitle>弃用</xreftitle><xrefdescription><para>use COUNT(*) instead of using this function</para>
 </xrefdescription></xrefsect></para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="105" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="105" bodyend="107"/>
-        <references refid="structneforce_1_1sqlite__result_1a938c4f145f015aa376b132d226a19451" compoundref="sqlite__result_8hpp" startline="105" endline="107">row_count</references>
-        <referencedby refid="structneforce_1_1sqlite__result_1a938c4f145f015aa376b132d226a19451" compoundref="sqlite__result_8hpp" startline="105" endline="107">row_count</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="94" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="94" bodyend="96"/>
+        <references refid="structneforce_1_1sqlite__result_1a938c4f145f015aa376b132d226a19451" compoundref="sqlite__result_8hpp" startline="94" endline="96">row_count</references>
+        <referencedby refid="structneforce_1_1sqlite__result_1a938c4f145f015aa376b132d226a19451" compoundref="sqlite__result_8hpp" startline="94" endline="96">row_count</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1a072437ecb92a697a4ccd5f30525b815b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type><ref refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" kindref="member">size_type</ref></type>
@@ -242,7 +238,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="113" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="113" bodyend="113"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="102" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="102" bodyend="102"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1a97b3a1b569c67d570c6724d6d882cf94" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type>bool</type>
@@ -261,7 +257,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="119" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="119" bodyend="119"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="108" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="108" bodyend="108"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1aa5dbedf0521afdf5572f0407f676de65" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref> &gt; &amp;</type>
@@ -280,7 +276,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="125" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="125" bodyend="125"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="114" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="114" bodyend="114"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1a84d469fb36ef6a572dd7399aa5ea1ed5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="structneforce_1_1column__meta" kindref="compound">column_meta</ref></type>
@@ -312,7 +308,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="127" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="116" column="18"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1a5ce1601d296ac2896f271ebe90149671" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; int &gt; &amp;</type>
@@ -330,7 +326,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="133" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="133" bodyend="133"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="122" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="122" bodyend="122"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1aaed0e0937f7f0c4ad8aee8bb8a15928f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="virtual">
         <type>bool</type>
@@ -349,7 +345,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="139" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="128" column="11"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1a75bbebd181e53e124b87c1b1f9d94782" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="virtual">
         <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
@@ -381,7 +377,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="146" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="135" column="18"/>
         <references refid="structneforce_1_1sqlite__result_1a75bbebd181e53e124b87c1b1f9d94782">get</references>
         <referencedby refid="structneforce_1_1sqlite__result_1a75bbebd181e53e124b87c1b1f9d94782">get</referencedby>
       </memberdef>
@@ -415,7 +411,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="153" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="142" column="11"/>
         <references refid="structneforce_1_1sqlite__result_1a2f010c127c75e15a1aeff1f7de90337c">get_bool</references>
         <referencedby refid="structneforce_1_1sqlite__result_1a2f010c127c75e15a1aeff1f7de90337c">get_bool</referencedby>
       </memberdef>
@@ -449,7 +445,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="160" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="149" column="14"/>
         <references refid="structneforce_1_1sqlite__result_1ae8c2c4c8df42344b8d300884a2cc1f80">get_int16</references>
         <referencedby refid="structneforce_1_1sqlite__result_1ae8c2c4c8df42344b8d300884a2cc1f80">get_int16</referencedby>
       </memberdef>
@@ -483,12 +479,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="167" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="156" column="14"/>
         <references refid="structneforce_1_1sqlite__result_1af45312de6e11d1481fd6ba865f829d5f">get_int32</references>
         <referencedby refid="structneforce_1_1sqlite__result_1af45312de6e11d1481fd6ba865f829d5f">get_int32</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1a28e2257f2730b2e5b7c2b05b67ece933" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+        <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
         <definition>int64_t neforce::sqlite_result::get_int64</definition>
         <argsstring>(size_type n) const override</argsstring>
         <name>get_int64</name>
@@ -517,7 +513,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="174" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="163" column="14"/>
         <references refid="structneforce_1_1sqlite__result_1a28e2257f2730b2e5b7c2b05b67ece933">get_int64</references>
         <referencedby refid="structneforce_1_1sqlite__result_1a28e2257f2730b2e5b7c2b05b67ece933">get_int64</referencedby>
       </memberdef>
@@ -551,7 +547,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="181" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="170" column="16"/>
         <references refid="structneforce_1_1sqlite__result_1a4bee3c662fe1ce2185467c3a73c910c1">get_float32</references>
         <referencedby refid="structneforce_1_1sqlite__result_1a4bee3c662fe1ce2185467c3a73c910c1">get_float32</referencedby>
       </memberdef>
@@ -585,7 +581,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="188" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="177" column="16"/>
         <references refid="structneforce_1_1sqlite__result_1ae6bba9be4c50305821a78650a0f928a1">get_float64</references>
         <referencedby refid="structneforce_1_1sqlite__result_1ae6bba9be4c50305821a78650a0f928a1">get_float64</referencedby>
       </memberdef>
@@ -619,7 +615,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="195" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="184" column="16"/>
         <references refid="structneforce_1_1sqlite__result_1a5a0d70bbc3c59ac9232d43d7d224e419">get_decimal</references>
         <referencedby refid="structneforce_1_1sqlite__result_1a5a0d70bbc3c59ac9232d43d7d224e419">get_decimal</referencedby>
       </memberdef>
@@ -653,12 +649,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="202" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="191" column="13"/>
         <references refid="structneforce_1_1sqlite__result_1a4173aa12f40c19cd2ea7aebb3ffee65e">get_blob</references>
         <referencedby refid="structneforce_1_1sqlite__result_1a4173aa12f40c19cd2ea7aebb3ffee65e">get_blob</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1a0fb77bdfcd4c9a9a91137084c9c4b0d1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="virtual">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
         <definition>uint64_t neforce::sqlite_result::get_bit</definition>
         <argsstring>(size_type n) const noexcept override</argsstring>
         <name>get_bit</name>
@@ -687,7 +683,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="209" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="198" column="15"/>
         <references refid="structneforce_1_1sqlite__result_1a0fb77bdfcd4c9a9a91137084c9c4b0d1">get_bit</references>
         <referencedby refid="structneforce_1_1sqlite__result_1a0fb77bdfcd4c9a9a91137084c9c4b0d1">get_bit</referencedby>
       </memberdef>
@@ -721,11 +717,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="216" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="216" bodyend="216"/>
-        <references refid="classneforce_1_1datetime_1a7f3a23723a95296eed85cb2c296dbb1f" compoundref="datetime_8hpp" startline="935" endline="935">neforce::datetime::date</references>
-        <references refid="structneforce_1_1sqlite__result_1ac49f571063d6affe0b4951f187898455" compoundref="sqlite__result_8hpp" startline="216" endline="216">get_date</references>
-        <references refid="structneforce_1_1idb__tb__result_1af53ce2d9bb54c0d55110488bf4d3e19f">neforce::idb_tb_result::get_datetime</references>
-        <referencedby refid="structneforce_1_1sqlite__result_1ac49f571063d6affe0b4951f187898455" compoundref="sqlite__result_8hpp" startline="216" endline="216">get_date</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="205" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="205" bodyend="205"/>
+        <references refid="classneforce_1_1date_1a26407ec7e06f4f47fb02e816e0ff0ea3">neforce::date::date</references>
+        <references refid="structneforce_1_1sqlite__result_1ac49f571063d6affe0b4951f187898455" compoundref="sqlite__result_8hpp" startline="205" endline="205">get_date</references>
+        <references refid="structneforce_1_1sqlite__result_1a47e028f331aaef6f76b8e5913cb2b5e8">get_datetime</references>
+        <referencedby refid="structneforce_1_1sqlite__result_1ac49f571063d6affe0b4951f187898455" compoundref="sqlite__result_8hpp" startline="205" endline="205">get_date</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1a423520d48f146a738855fa4276628c93" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type><ref refid="classneforce_1_1time" kindref="compound">time</ref></type>
@@ -757,9 +753,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="223" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="223" bodyend="223"/>
-        <references refid="structneforce_1_1idb__tb__result_1af53ce2d9bb54c0d55110488bf4d3e19f">neforce::idb_tb_result::get_datetime</references>
-        <references refid="classneforce_1_1datetime_1a5cf8acfceb4740987effe9ddcf339222" compoundref="datetime_8hpp" startline="941" endline="941">neforce::datetime::time</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="212" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="212" bodyend="212"/>
+        <references refid="structneforce_1_1sqlite__result_1a47e028f331aaef6f76b8e5913cb2b5e8">get_datetime</references>
+        <references refid="classneforce_1_1time_1ad3ec69f8dd910ea8a64c93785fc4c03a">neforce::time::time</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1a47e028f331aaef6f76b8e5913cb2b5e8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classneforce_1_1datetime" kindref="compound">datetime</ref></type>
@@ -791,7 +787,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="232" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="221" column="15"/>
+        <referencedby refid="structneforce_1_1sqlite__result_1ac49f571063d6affe0b4951f187898455" compoundref="sqlite__result_8hpp" startline="205" endline="205">get_date</referencedby>
+        <referencedby refid="structneforce_1_1sqlite__result_1a423520d48f146a738855fa4276628c93" compoundref="sqlite__result_8hpp" startline="212" endline="212">get_time</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__result_1aa1749b640fb13c84b920a3609771655f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classneforce_1_1timestamp" kindref="compound">timestamp</ref></type>
@@ -823,7 +821,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="241" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="230" column="16"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -836,11 +834,8 @@
 </listitem><listitem><para>逐行遍历结果集</para>
 </listitem><listitem><para>支持多种数据类型转换</para>
 </listitem><listitem><para>NULL值处理</para>
-</listitem><listitem><para>自动语句资源管理（finalize或reset）</para>
+</listitem><listitem><para>自动语句资源管理 </para>
 </listitem></itemizedlist>
-</para>
-<para><simplesect kind="note"><para>普通查询使用finalize模式（默认），预处理语句查询使用reset模式以允许语句复用。 </para>
-</simplesect>
 </para>
     </detaileddescription>
     <inheritancegraph>
@@ -879,9 +874,9 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="56" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="56" bodyend="242"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" line="49" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_result.hpp" bodystart="49" bodyend="231"/>
     <listofallmembers>
-      <member refid="structneforce_1_1sqlite__result_1a79c787aabc156a822e7c6ee3920f5001" prot="private" virt="non-virtual"><scope>neforce::sqlite_result</scope><name>cleanup_</name></member>
+      <member refid="structneforce_1_1sqlite__result_1a19ec47edb13c5b2219b74b34307cde68" prot="private" virt="non-virtual"><scope>neforce::sqlite_result</scope><name>cleanup_</name></member>
       <member refid="structneforce_1_1sqlite__result_1a072437ecb92a697a4ccd5f30525b815b" prot="public" virt="virtual"><scope>neforce::sqlite_result</scope><name>column_count</name></member>
       <member refid="structneforce_1_1sqlite__result_1a84d469fb36ef6a572dd7399aa5ea1ed5" prot="public" virt="virtual"><scope>neforce::sqlite_result</scope><name>column_metadata</name></member>
       <member refid="structneforce_1_1sqlite__result_1aa5dbedf0521afdf5572f0407f676de65" prot="public" virt="virtual"><scope>neforce::sqlite_result</scope><name>column_names</name></member>
@@ -910,9 +905,9 @@
       <member refid="structneforce_1_1sqlite__result_1a938c4f145f015aa376b132d226a19451" prot="public" virt="virtual"><scope>neforce::sqlite_result</scope><name>row_count</name></member>
       <member refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" prot="public" virt="non-virtual"><scope>neforce::sqlite_result</scope><name>size_type</name></member>
       <member refid="structneforce_1_1sqlite__result_1a4e3c494cf806f51439f78a7bbc22e9bb" prot="public" virt="non-virtual"><scope>neforce::sqlite_result</scope><name>sqlite_result</name></member>
-      <member refid="structneforce_1_1sqlite__result_1aa1701d0e6300b0917332bc93000ce97c" prot="public" virt="non-virtual"><scope>neforce::sqlite_result</scope><name>sqlite_result</name></member>
-      <member refid="structneforce_1_1sqlite__result_1a9f0f5d99f32b80f622e89e52ee0a5d8c" prot="public" virt="non-virtual"><scope>neforce::sqlite_result</scope><name>sqlite_result</name></member>
-      <member refid="structneforce_1_1sqlite__result_1a5324e68027b17d5086733c96cb881aea" prot="private" virt="non-virtual"><scope>neforce::sqlite_result</scope><name>stmt_</name></member>
+      <member refid="structneforce_1_1sqlite__result_1a0b503a4232d43e1e9fd889515a5b3c26" prot="public" virt="non-virtual"><scope>neforce::sqlite_result</scope><name>sqlite_result</name></member>
+      <member refid="structneforce_1_1sqlite__result_1a0fada678eacf8f9dd0bb644ccedfb4ad" prot="public" virt="non-virtual"><scope>neforce::sqlite_result</scope><name>sqlite_result</name></member>
+      <member refid="structneforce_1_1sqlite__result_1a78d6754951f4ee50ab1e813174aba4dc" prot="private" virt="non-virtual"><scope>neforce::sqlite_result</scope><name>stmt_</name></member>
       <member refid="structneforce_1_1idb__result_1af5e886679c216c3b3d063d16d32eb9c7" prot="public" virt="virtual"><scope>neforce::sqlite_result</scope><name>~idb_result</name></member>
       <member refid="structneforce_1_1idb__tb__result_1a1803bea7393916676c9fa3079adbb59d" prot="public" virt="non-virtual"><scope>neforce::sqlite_result</scope><name>~idb_tb_result</name></member>
       <member refid="structneforce_1_1sqlite__result_1a87a1fb8d553b17ad1e1c493c1c9c0ca7" prot="public" virt="non-virtual"><scope>neforce::sqlite_result</scope><name>~sqlite_result</name></member>

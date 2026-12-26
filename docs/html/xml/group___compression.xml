@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___compression" kind="group">
     <compoundname>Compression</compoundname>
     <title>压缩解压缩</title>
-    <innerclass refid="classneforce_1_1lz4__compressor" prot="public">neforce::lz4_compressor</innerclass>
     <innerclass refid="classneforce_1_1zlib__compressor" prot="public">neforce::zlib_compressor</innerclass>
+    <innerclass refid="classlz4__compressor" prot="public">lz4_compressor</innerclass>
     <sectiondef kind="enum">
       <memberdef kind="enum" id="group___compression_1gad65e73e47b2159d5e7dbab0bf7af8e70" prot="public" static="no" strong="yes">
         <type>int8_t</type>
@@ -12,7 +12,7 @@
         <qualifiedname>neforce::compress_level</qualifiedname>
         <enumvalue id="group___compression_1ggad65e73e47b2159d5e7dbab0bf7af8e70a334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
           <name>none</name>
-          <initializer>= Z_NO_COMPRESSION</initializer>
+          <initializer>= 0</initializer>
           <briefdescription>
 <para>无压缩 </para>
           </briefdescription>
@@ -21,7 +21,7 @@
         </enumvalue>
         <enumvalue id="group___compression_1ggad65e73e47b2159d5e7dbab0bf7af8e70ad188afd04688367a1c19970e060207d4" prot="public">
           <name>best_speed</name>
-          <initializer>= Z_BEST_SPEED</initializer>
+          <initializer>= 1</initializer>
           <briefdescription>
 <para>最快速度，压缩率最低 </para>
           </briefdescription>
@@ -30,7 +30,7 @@
         </enumvalue>
         <enumvalue id="group___compression_1ggad65e73e47b2159d5e7dbab0bf7af8e70a6637b88286cba926cc1bb0ef49f9d2e8" prot="public">
           <name>default_level</name>
-          <initializer>= Z_DEFAULT_COMPRESSION</initializer>
+          <initializer>= -1</initializer>
           <briefdescription>
 <para>默认压缩级别 </para>
           </briefdescription>
@@ -39,7 +39,7 @@
         </enumvalue>
         <enumvalue id="group___compression_1ggad65e73e47b2159d5e7dbab0bf7af8e70ac7564e4a9013f0001f9041cd4b3a5cdc" prot="public">
           <name>best_compression</name>
-          <initializer>= Z_BEST_COMPRESSION</initializer>
+          <initializer>= 9</initializer>
           <briefdescription>
 <para>最佳压缩率，速度最慢 </para>
           </briefdescription>
@@ -62,7 +62,7 @@
         <qualifiedname>neforce::compress_strategy</qualifiedname>
         <enumvalue id="group___compression_1gga41c5646f4cd8aa1f2670dc479d44ecfba631738167a29f3283fb2afb8be36482d" prot="public">
           <name>default_strategy</name>
-          <initializer>= Z_DEFAULT_STRATEGY</initializer>
+          <initializer>= 0</initializer>
           <briefdescription>
 <para>默认策略，适用于通用数据 </para>
           </briefdescription>
@@ -71,7 +71,7 @@
         </enumvalue>
         <enumvalue id="group___compression_1gga41c5646f4cd8aa1f2670dc479d44ecfbadce4a640a8b606a2290c35b8d8d1e9d6" prot="public">
           <name>filtered</name>
-          <initializer>= Z_FILTERED</initializer>
+          <initializer>= 1</initializer>
           <briefdescription>
 <para>过滤策略，适用于由过滤器产生的数据 </para>
           </briefdescription>
@@ -80,7 +80,7 @@
         </enumvalue>
         <enumvalue id="group___compression_1gga41c5646f4cd8aa1f2670dc479d44ecfbaecf69a2d3837334a0776b864fcaddbb0" prot="public">
           <name>huffman_only</name>
-          <initializer>= Z_HUFFMAN_ONLY</initializer>
+          <initializer>= 2</initializer>
           <briefdescription>
 <para>仅使用霍夫曼编码 </para>
           </briefdescription>
@@ -89,7 +89,7 @@
         </enumvalue>
         <enumvalue id="group___compression_1gga41c5646f4cd8aa1f2670dc479d44ecfba5e0ba941a9750318bd93522568476ad8" prot="public">
           <name>rle</name>
-          <initializer>= Z_RLE</initializer>
+          <initializer>= 3</initializer>
           <briefdescription>
 <para>游程编码 </para>
           </briefdescription>
@@ -98,7 +98,7 @@
         </enumvalue>
         <enumvalue id="group___compression_1gga41c5646f4cd8aa1f2670dc479d44ecfbacec315e3d0975e5cc2811d5d8725f149" prot="public">
           <name>fixed</name>
-          <initializer>= Z_FIXED</initializer>
+          <initializer>= 4</initializer>
           <briefdescription>
 <para>固定霍夫曼编码 </para>
           </briefdescription>
@@ -152,6 +152,25 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" line="88" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/zlib_compress.hpp" bodystart="88" bodyend="92"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___compression_1gafc79e48a83a733a83b75f1077777d933" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>class neforce::__declspec</definition>
+        <argsstring>(dllimport) lz4_compressor</argsstring>
+        <name>__declspec</name>
+        <qualifiedname>neforce::__declspec</qualifiedname>
+        <param>
+          <type>dllimport</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/compress/lz4_compress.hpp" line="1" column="0" bodyfile="D:/Workspace/NexusForce/include/NeForce/compress/lz4_compress.hpp" bodystart="44" bodyend="365"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

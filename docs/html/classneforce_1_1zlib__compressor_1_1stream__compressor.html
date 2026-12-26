@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::zlib_compressor::stream_compressor类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1zlib__compressor_1_1stream__compressor.html','','classneforce_1_1zlib__compressor_1_1stream__compressor-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1zlib__compressor_1_1stream__compressor.html','','classneforce_1_1zlib__compressor_1_1stream__compressor-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,28 +121,28 @@ $(function(){initNavTree('classneforce_1_1zlib__compressor_1_1stream__compressor
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a15f628cfeef18be4e1310e882a437abf" id="r_a15f628cfeef18be4e1310e882a437abf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a15f628cfeef18be4e1310e882a437abf">stream_compressor</a> (<a class="el" href="group___compression.html#gad65e73e47b2159d5e7dbab0bf7af8e70">compress_level</a> level=<a class="el" href="group___compression.html#ggad65e73e47b2159d5e7dbab0bf7af8e70a6637b88286cba926cc1bb0ef49f9d2e8">compress_level::default_level</a>, <a class="el" href="group___compression.html#ga41c5646f4cd8aa1f2670dc479d44ecfb">compress_strategy</a> strategy=<a class="el" href="group___compression.html#gga41c5646f4cd8aa1f2670dc479d44ecfba631738167a29f3283fb2afb8be36482d">compress_strategy::default_strategy</a>, <a class="el" href="group___compression.html#ga1de2655b7d87272a330ca4f143da4f32">compress_format</a> <a class="el" href="group___format.html#ga0f7c7c59376bf75f938eb88185d5fa5e">format</a>=<a class="el" href="group___compression.html#gga1de2655b7d87272a330ca4f143da4f32a7a990d405d2c6fb93aa8fbb0ec1a3b23">compress_format::zlib</a>)</td></tr>
+<tr class="memitem:a15f628cfeef18be4e1310e882a437abf" id="r_a15f628cfeef18be4e1310e882a437abf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a15f628cfeef18be4e1310e882a437abf">stream_compressor</a> (<a class="el" href="group___compression.html#gad65e73e47b2159d5e7dbab0bf7af8e70">compress_level</a> level=<a class="el" href="group___compression.html#ggad65e73e47b2159d5e7dbab0bf7af8e70a6637b88286cba926cc1bb0ef49f9d2e8">compress_level::default_level</a>, <a class="el" href="group___compression.html#ga41c5646f4cd8aa1f2670dc479d44ecfb">compress_strategy</a> strategy=<a class="el" href="group___compression.html#gga41c5646f4cd8aa1f2670dc479d44ecfba631738167a29f3283fb2afb8be36482d">compress_strategy::default_strategy</a>, <a class="el" href="group___compression.html#ga1de2655b7d87272a330ca4f143da4f32">compress_format</a> format=<a class="el" href="group___compression.html#gga1de2655b7d87272a330ca4f143da4f32a7a990d405d2c6fb93aa8fbb0ec1a3b23">compress_format::zlib</a>)</td></tr>
 <tr class="memdesc:a15f628cfeef18be4e1310e882a437abf"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
-<tr class="memitem:a08156b3929cd314b65ce1f4fe9080690" id="r_a08156b3929cd314b65ce1f4fe9080690"><td class="memItemLeft"><a id="a08156b3929cd314b65ce1f4fe9080690" name="a08156b3929cd314b65ce1f4fe9080690"></a>
-&#160;</td><td class="memItemRight"><b>~stream_compressor</b> ()=default</td></tr>
-<tr class="memdesc:a08156b3929cd314b65ce1f4fe9080690"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数 <br /></td></tr>
+<tr class="memitem:ac3459ba9dd0f42f45ee9205c3e965867" id="r_ac3459ba9dd0f42f45ee9205c3e965867"><td class="memItemLeft"><a id="ac3459ba9dd0f42f45ee9205c3e965867" name="ac3459ba9dd0f42f45ee9205c3e965867"></a>
+&#160;</td><td class="memItemRight"><b>~stream_compressor</b> ()</td></tr>
+<tr class="memdesc:ac3459ba9dd0f42f45ee9205c3e965867"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数 <br /></td></tr>
 <tr class="memitem:a46c1fc77a2e3209d063944f83944a60d" id="r_a46c1fc77a2e3209d063944f83944a60d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a46c1fc77a2e3209d063944f83944a60d">stream_compressor</a> (stream_compressor &amp;&amp;other) noexcept</td></tr>
 <tr class="memdesc:a46c1fc77a2e3209d063944f83944a60d"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
 <tr class="memitem:a6684b3990f84d1899c67c824d994b622" id="r_a6684b3990f84d1899c67c824d994b622"><td class="memItemLeft"><a class="el" href="#a15f628cfeef18be4e1310e882a437abf">stream_compressor</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a6684b3990f84d1899c67c824d994b622">operator=</a> (<a class="el" href="#a15f628cfeef18be4e1310e882a437abf">stream_compressor</a> &amp;&amp;other) noexcept</td></tr>
 <tr class="memdesc:a6684b3990f84d1899c67c824d994b622"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
-<tr class="memitem:addd58e4f9307d71c819721dc33b22ee4" id="r_addd58e4f9307d71c819721dc33b22ee4"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#addd58e4f9307d71c819721dc33b22ee4">compress</a> (const <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> &amp;<a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, bool <a class="el" href="#aad4c1fd35c2df1e17cdc6974e6b20620">finish</a>=false)</td></tr>
-<tr class="memdesc:addd58e4f9307d71c819721dc33b22ee4"><td class="mdescLeft">&#160;</td><td class="mdescRight">压缩数据  <br /></td></tr>
-<tr class="memitem:a1831804b80b94dd7186b5f747eb95287" id="r_a1831804b80b94dd7186b5f747eb95287"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1831804b80b94dd7186b5f747eb95287">compress</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, bool <a class="el" href="#aad4c1fd35c2df1e17cdc6974e6b20620">finish</a>=false)</td></tr>
+<tr class="memitem:a161f39d86bfcb2164c971f8fba4963be" id="r_a161f39d86bfcb2164c971f8fba4963be"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a161f39d86bfcb2164c971f8fba4963be">compress</a> (const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> &amp;data, bool finish=false)</td></tr>
+<tr class="memdesc:a161f39d86bfcb2164c971f8fba4963be"><td class="mdescLeft">&#160;</td><td class="mdescRight">压缩数据  <br /></td></tr>
+<tr class="memitem:a1831804b80b94dd7186b5f747eb95287" id="r_a1831804b80b94dd7186b5f747eb95287"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1831804b80b94dd7186b5f747eb95287">compress</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> data, bool finish=false)</td></tr>
 <tr class="memdesc:a1831804b80b94dd7186b5f747eb95287"><td class="mdescLeft">&#160;</td><td class="mdescRight">压缩字符串视图  <br /></td></tr>
 <tr class="memitem:aad4c1fd35c2df1e17cdc6974e6b20620" id="r_aad4c1fd35c2df1e17cdc6974e6b20620"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#aad4c1fd35c2df1e17cdc6974e6b20620">finish</a> ()</td></tr>
 <tr class="memdesc:aad4c1fd35c2df1e17cdc6974e6b20620"><td class="mdescLeft">&#160;</td><td class="mdescRight">完成压缩并返回剩余数据  <br /></td></tr>
-<tr class="memitem:ac7612b50161b5ee8dbf2902ae4b463e7" id="r_ac7612b50161b5ee8dbf2902ae4b463e7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac7612b50161b5ee8dbf2902ae4b463e7">reset</a> (<a class="el" href="group___compression.html#gad65e73e47b2159d5e7dbab0bf7af8e70">compress_level</a> level=<a class="el" href="group___compression.html#ggad65e73e47b2159d5e7dbab0bf7af8e70a6637b88286cba926cc1bb0ef49f9d2e8">compress_level::default_level</a>, <a class="el" href="group___compression.html#ga41c5646f4cd8aa1f2670dc479d44ecfb">compress_strategy</a> strategy=<a class="el" href="group___compression.html#gga41c5646f4cd8aa1f2670dc479d44ecfba631738167a29f3283fb2afb8be36482d">compress_strategy::default_strategy</a>, <a class="el" href="group___compression.html#ga1de2655b7d87272a330ca4f143da4f32">compress_format</a> <a class="el" href="group___format.html#ga0f7c7c59376bf75f938eb88185d5fa5e">format</a>=<a class="el" href="group___compression.html#gga1de2655b7d87272a330ca4f143da4f32a7a990d405d2c6fb93aa8fbb0ec1a3b23">compress_format::zlib</a>)</td></tr>
+<tr class="memitem:ac7612b50161b5ee8dbf2902ae4b463e7" id="r_ac7612b50161b5ee8dbf2902ae4b463e7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac7612b50161b5ee8dbf2902ae4b463e7">reset</a> (<a class="el" href="group___compression.html#gad65e73e47b2159d5e7dbab0bf7af8e70">compress_level</a> level=<a class="el" href="group___compression.html#ggad65e73e47b2159d5e7dbab0bf7af8e70a6637b88286cba926cc1bb0ef49f9d2e8">compress_level::default_level</a>, <a class="el" href="group___compression.html#ga41c5646f4cd8aa1f2670dc479d44ecfb">compress_strategy</a> strategy=<a class="el" href="group___compression.html#gga41c5646f4cd8aa1f2670dc479d44ecfba631738167a29f3283fb2afb8be36482d">compress_strategy::default_strategy</a>, <a class="el" href="group___compression.html#ga1de2655b7d87272a330ca4f143da4f32">compress_format</a> format=<a class="el" href="group___compression.html#gga1de2655b7d87272a330ca4f143da4f32a7a990d405d2c6fb93aa8fbb0ec1a3b23">compress_format::zlib</a>)</td></tr>
 <tr class="memdesc:ac7612b50161b5ee8dbf2902ae4b463e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">重置压缩器状态  <br /></td></tr>
 <tr class="memitem:a1d15e7b41f40ae8307633be05df73d79" id="r_a1d15e7b41f40ae8307633be05df73d79"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1d15e7b41f40ae8307633be05df73d79">soft_reset</a> ()</td></tr>
 <tr class="memdesc:a1d15e7b41f40ae8307633be05df73d79"><td class="mdescLeft">&#160;</td><td class="mdescRight">软重置压缩器  <br /></td></tr>
-<tr class="memitem:a4258a0349e40291e41dfe4fdb4f6e69f" id="r_a4258a0349e40291e41dfe4fdb4f6e69f"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4258a0349e40291e41dfe4fdb4f6e69f">bytes_input</a> () const noexcept</td></tr>
+<tr class="memitem:a4258a0349e40291e41dfe4fdb4f6e69f" id="r_a4258a0349e40291e41dfe4fdb4f6e69f"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a4258a0349e40291e41dfe4fdb4f6e69f">bytes_input</a> () const noexcept</td></tr>
 <tr class="memdesc:a4258a0349e40291e41dfe4fdb4f6e69f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取输入字节数  <br /></td></tr>
-<tr class="memitem:a29a7699262b31e05808c085693272d6e" id="r_a29a7699262b31e05808c085693272d6e"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a29a7699262b31e05808c085693272d6e">bytes_output</a> () const noexcept</td></tr>
+<tr class="memitem:a29a7699262b31e05808c085693272d6e" id="r_a29a7699262b31e05808c085693272d6e"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a29a7699262b31e05808c085693272d6e">bytes_output</a> () const noexcept</td></tr>
 <tr class="memdesc:a29a7699262b31e05808c085693272d6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取输出字节数  <br /></td></tr>
 <tr class="memitem:ac83349767a2b246ae103fb4383378ce3" id="r_ac83349767a2b246ae103fb4383378ce3"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ac83349767a2b246ae103fb4383378ce3">compression_ratio</a> () const noexcept</td></tr>
 <tr class="memdesc:ac83349767a2b246ae103fb4383378ce3"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取压缩率  <br /></td></tr>
@@ -130,7 +151,7 @@ Public 成员函数</h2></td></tr>
 <div class="textblock"><p>流式压缩器 </p>
 <p>支持分块压缩数据，适用于大文件或网络传输场景。 维护压缩状态，可以多次添加数据并最终完成压缩。 </p>
 
-<p class="definition">在文件 <a class="el" href="zlib__compress_8hpp_source.html">zlib_compress.hpp</a> 第 <a class="el" href="zlib__compress_8hpp_source.html#l00264">264</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="zlib__compress_8hpp_source.html">zlib_compress.hpp</a> 第 <a class="el" href="zlib__compress_8hpp_source.html#l00242">242</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="a15f628cfeef18be4e1310e882a437abf" name="a15f628cfeef18be4e1310e882a437abf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a15f628cfeef18be4e1310e882a437abf">&#9670;&#160;</a></span>stream_compressor() <span class="overload">[1/2]</span></h2>
@@ -180,9 +201,9 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="zlib__compress_8hpp_source.html#l00064">default_level</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00075">default_strategy</a>, <a class="el" href="format_8hpp_source.html#l00805">neforce::format()</a> , 以及 <a class="el" href="zlib__compress_8hpp_source.html#l00089">zlib</a>.</p>
+<p class="reference">引用了 <a class="el" href="zlib__compress_8hpp_source.html#l00064">default_level</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00075">default_strategy</a>, <a class="el" href="format_8hpp_source.html#l01256">neforce::format()</a> , 以及 <a class="el" href="zlib__compress_8hpp_source.html#l00089">zlib</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#a6684b3990f84d1899c67c824d994b622">operator=()</a>, <a class="el" href="#a46c1fc77a2e3209d063944f83944a60d">stream_compressor()</a> , 以及 <a class="el" href="#a08156b3929cd314b65ce1f4fe9080690">~stream_compressor()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a6684b3990f84d1899c67c824d994b622">operator=()</a>, <a class="el" href="#a46c1fc77a2e3209d063944f83944a60d">stream_compressor()</a> , 以及 <a class="el" href="#ac3459ba9dd0f42f45ee9205c3e965867">~stream_compressor()</a>.</p>
 
 </div>
 </div>
@@ -232,7 +253,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::zlib_compressor::stream_compressor::bytes_input </td>
+          <td class="memname">size_t neforce::zlib_compressor::stream_compressor::bytes_input </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -248,7 +269,7 @@ Public 成员函数</h2></td></tr>
 <p>获取输入字节数 </p>
 <dl class="section return"><dt>返回</dt><dd>已处理的输入字节数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="zlib__compress_8hpp_source.html">zlib_compress.hpp</a> 第 <a class="el" href="zlib__compress_8hpp_source.html#l00353">353</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="zlib__compress_8hpp_source.html">zlib_compress.hpp</a> 第 <a class="el" href="zlib__compress_8hpp_source.html#l00332">332</a> 行定义.</p>
 
 </div>
 </div>
@@ -262,7 +283,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::zlib_compressor::stream_compressor::bytes_output </td>
+          <td class="memname">size_t neforce::zlib_compressor::stream_compressor::bytes_output </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -278,12 +299,12 @@ Public 成员函数</h2></td></tr>
 <p>获取输出字节数 </p>
 <dl class="section return"><dt>返回</dt><dd>已产生的输出字节数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="zlib__compress_8hpp_source.html">zlib_compress.hpp</a> 第 <a class="el" href="zlib__compress_8hpp_source.html#l00359">359</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="zlib__compress_8hpp_source.html">zlib_compress.hpp</a> 第 <a class="el" href="zlib__compress_8hpp_source.html#l00338">338</a> 行定义.</p>
 
 </div>
 </div>
-<a id="addd58e4f9307d71c819721dc33b22ee4" name="addd58e4f9307d71c819721dc33b22ee4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#addd58e4f9307d71c819721dc33b22ee4">&#9670;&#160;</a></span>compress() <span class="overload">[1/2]</span></h2>
+<a id="a161f39d86bfcb2164c971f8fba4963be" name="a161f39d86bfcb2164c971f8fba4963be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a161f39d86bfcb2164c971f8fba4963be">&#9670;&#160;</a></span>compress() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -291,7 +312,7 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::zlib_compressor::stream_compressor::compress </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -386,7 +407,7 @@ Public 成员函数</h2></td></tr>
 <p>获取压缩率 </p>
 <dl class="section return"><dt>返回</dt><dd>输出/输入字节比率 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="zlib__compress_8hpp_source.html">zlib_compress.hpp</a> 第 <a class="el" href="zlib__compress_8hpp_source.html#l00365">365</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="zlib__compress_8hpp_source.html">zlib_compress.hpp</a> 第 <a class="el" href="zlib__compress_8hpp_source.html#l00344">344</a> 行定义.</p>
 
 </div>
 </div>
@@ -414,7 +435,7 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 
-<p class="reference">被这些函数引用 <a class="el" href="#addd58e4f9307d71c819721dc33b22ee4">compress()</a> , 以及 <a class="el" href="#a1831804b80b94dd7186b5f747eb95287">compress()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a161f39d86bfcb2164c971f8fba4963be">compress()</a> , 以及 <a class="el" href="#a1831804b80b94dd7186b5f747eb95287">compress()</a>.</p>
 
 </div>
 </div>
@@ -494,7 +515,7 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="zlib__compress_8hpp_source.html#l00064">default_level</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00075">default_strategy</a>, <a class="el" href="format_8hpp_source.html#l00805">neforce::format()</a> , 以及 <a class="el" href="zlib__compress_8hpp_source.html#l00089">zlib</a>.</p>
+<p class="reference">引用了 <a class="el" href="zlib__compress_8hpp_source.html#l00064">default_level</a>, <a class="el" href="zlib__compress_8hpp_source.html#l00075">default_strategy</a>, <a class="el" href="format_8hpp_source.html#l01256">neforce::format()</a> , 以及 <a class="el" href="zlib__compress_8hpp_source.html#l00089">zlib</a>.</p>
 
 </div>
 </div>
@@ -541,7 +562,7 @@ Public 成员函数</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1zlib__compressor.html">zlib_compressor</a></li><li class="navelem"><a href="classneforce_1_1zlib__compressor_1_1stream__compressor.html">stream_compressor</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

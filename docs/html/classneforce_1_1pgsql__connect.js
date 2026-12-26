@@ -14,5 +14,5 @@ var classneforce_1_1pgsql__connect =
     [ "reconnect", "classneforce_1_1pgsql__connect.html#a985193c87ac0e031e6be45c54ab00feb", null ],
     [ "set_character_set", "classneforce_1_1pgsql__connect.html#acc283331857d1db16b66d21b3249f144", null ],
     [ "update", "classneforce_1_1pgsql__connect.html#aa04e24e32f9f230eea7b3507bada286d", null ],
-    [ "link_", "classneforce_1_1pgsql__connect.html#a636f497281eb901d32c4bb8ccb9b297e", null ]
+    [ "link_", "classneforce_1_1pgsql__connect.html#af5b6ef27fb61a7b3cc5cfc1a3483adf6", null ]
 ];

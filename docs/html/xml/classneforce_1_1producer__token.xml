@@ -1,0 +1,236 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1producer__token" kind="class" language="C++" prot="public">
+    <compoundname>neforce::producer_token</compoundname>
+    <includes refid="lock__free__queue_8hpp" local="no">lock_free_queue.hpp</includes>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1producer__token_1aa2c6f8c757fec6ca65eae45bfdb330ae" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename Traits</type>
+          </param>
+        </templateparamlist>
+        <type>class</type>
+        <definition>friend class lock_free_queue</definition>
+        <argsstring></argsstring>
+        <name>lock_free_queue</name>
+        <qualifiedname>neforce::producer_token::lock_free_queue</qualifiedname>
+        <param>
+          <type>lock_free_queue</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="310" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="310" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1producer__token_1abe20071ce98c892fa3ba1f1172abff86" prot="private" static="no" mutable="no">
+        <type>inner::producer_typeless_base *</type>
+        <definition>inner::producer_typeless_base* neforce::producer_token::producer_</definition>
+        <argsstring></argsstring>
+        <name>producer_</name>
+        <qualifiedname>neforce::producer_token::producer_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="312" column="35" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="312" bodyend="312"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <member refid="group___lock_free_queue_1ga0f00cee6960a6b7c28ec63a6a44b0067" kind="function"><name>producer_token</name></member>
+      <memberdef kind="function" id="classneforce_1_1producer__token_1a3ab813ae68863b90d8eeab2bc4c8587c" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::producer_token::producer_token</definition>
+        <argsstring>(producer_token &amp;&amp;other) noexcept</argsstring>
+        <name>producer_token</name>
+        <qualifiedname>neforce::producer_token::producer_token</qualifiedname>
+        <param>
+          <type>producer_token &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>移动构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被移动的令牌 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="255" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="255" bodyend="261"/>
+        <references refid="group___lock_free_queue_1ga0f00cee6960a6b7c28ec63a6a44b0067" compoundref="lock__free__queue_8hpp" startline="2908" endline="2913">producer_token</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1producer__token_1a7e76c54299cf85b412619f917820f350" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___lock_free_queue_1ga0f00cee6960a6b7c28ec63a6a44b0067" kindref="member">producer_token</ref> &amp;</type>
+        <definition>producer_token &amp; neforce::producer_token::operator=</definition>
+        <argsstring>(producer_token &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::producer_token::operator=</qualifiedname>
+        <param>
+          <type><ref refid="group___lock_free_queue_1ga0f00cee6960a6b7c28ec63a6a44b0067" kindref="member">producer_token</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>移动赋值运算符 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被移动的令牌 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>自身引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="268" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="268" bodyend="271"/>
+        <references refid="group___lock_free_queue_1ga0f00cee6960a6b7c28ec63a6a44b0067" compoundref="lock__free__queue_8hpp" startline="2908" endline="2913">producer_token</references>
+        <references refid="classneforce_1_1producer__token_1afc6c788ba47d76cf859752060f9fc7ce" compoundref="lock__free__queue_8hpp" startline="277" endline="285">swap</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1producer__token_1afc6c788ba47d76cf859752060f9fc7ce" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::producer_token::swap</definition>
+        <argsstring>(producer_token &amp;other) noexcept</argsstring>
+        <name>swap</name>
+        <qualifiedname>neforce::producer_token::swap</qualifiedname>
+        <param>
+          <type><ref refid="group___lock_free_queue_1ga0f00cee6960a6b7c28ec63a6a44b0067" kindref="member">producer_token</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>交换两个令牌 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一个令牌 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="277" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="277" bodyend="285"/>
+        <references refid="group___lock_free_queue_1ga0f00cee6960a6b7c28ec63a6a44b0067" compoundref="lock__free__queue_8hpp" startline="2908" endline="2913">producer_token</references>
+        <references refid="classneforce_1_1producer__token_1afc6c788ba47d76cf859752060f9fc7ce" compoundref="lock__free__queue_8hpp" startline="277" endline="285">swap</references>
+        <referencedby refid="classneforce_1_1producer__token_1a7e76c54299cf85b412619f917820f350" compoundref="lock__free__queue_8hpp" startline="268" endline="271">operator=</referencedby>
+        <referencedby refid="classneforce_1_1producer__token_1afc6c788ba47d76cf859752060f9fc7ce" compoundref="lock__free__queue_8hpp" startline="277" endline="285">swap</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1producer__token_1ae7aa6f8b9afe86bf07224e42975c141a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::producer_token::valid</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>valid</name>
+        <qualifiedname>neforce::producer_token::valid</qualifiedname>
+        <briefdescription>
+<para>检查令牌是否有效 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>有效返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="291" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="291" bodyend="291"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1producer__token_1ae982cdb77545d7afc6c88802ccab4b0c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::producer_token::~producer_token</definition>
+        <argsstring>()</argsstring>
+        <name>~producer_token</name>
+        <qualifiedname>neforce::producer_token::~producer_token</qualifiedname>
+        <briefdescription>
+<para>析构函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>将关联的生产者标记为可回收，供其他线程复用。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="298" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="298" bodyend="303"/>
+        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="178">neforce::memory_order_release</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1producer__token_1a587d7963f125ac632d1516a430d940a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::producer_token::producer_token</definition>
+        <argsstring>(const producer_token &amp;)=delete</argsstring>
+        <name>producer_token</name>
+        <qualifiedname>neforce::producer_token::producer_token</qualifiedname>
+        <param>
+          <type>const producer_token &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="305" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1producer__token_1ac06a93d4f974459f6a0babaec1c9afad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___lock_free_queue_1ga0f00cee6960a6b7c28ec63a6a44b0067" kindref="member">producer_token</ref> &amp;</type>
+        <definition>producer_token &amp; neforce::producer_token::operator=</definition>
+        <argsstring>(const producer_token &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::producer_token::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="group___lock_free_queue_1ga0f00cee6960a6b7c28ec63a6a44b0067" kindref="member">producer_token</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="306" column="20"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>显式生产者令牌 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>通过令牌入队可避免每次入队时按线程 ID 查找隐式生产者， 适用于高频生产场景。一个线程通常最多持有一个生产者令牌。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="240" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="240" bodyend="313"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1producer__token_1a7e76c54299cf85b412619f917820f350" prot="public" virt="non-virtual"><scope>neforce::producer_token</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1producer__token_1ac06a93d4f974459f6a0babaec1c9afad" prot="public" virt="non-virtual"><scope>neforce::producer_token</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1producer__token_1abe20071ce98c892fa3ba1f1172abff86" prot="private" virt="non-virtual"><scope>neforce::producer_token</scope><name>producer_</name></member>
+      <member refid="group___lock_free_queue_1ga0f00cee6960a6b7c28ec63a6a44b0067" prot="public" virt="non-virtual"><scope>neforce::producer_token</scope><name>producer_token</name></member>
+      <member refid="classneforce_1_1producer__token_1a3ab813ae68863b90d8eeab2bc4c8587c" prot="public" virt="non-virtual"><scope>neforce::producer_token</scope><name>producer_token</name></member>
+      <member refid="classneforce_1_1producer__token_1a587d7963f125ac632d1516a430d940a8" prot="public" virt="non-virtual"><scope>neforce::producer_token</scope><name>producer_token</name></member>
+      <member refid="classneforce_1_1producer__token_1afc6c788ba47d76cf859752060f9fc7ce" prot="public" virt="non-virtual"><scope>neforce::producer_token</scope><name>swap</name></member>
+      <member refid="classneforce_1_1producer__token_1ae7aa6f8b9afe86bf07224e42975c141a" prot="public" virt="non-virtual"><scope>neforce::producer_token</scope><name>valid</name></member>
+      <member refid="classneforce_1_1producer__token_1ae982cdb77545d7afc6c88802ccab4b0c" prot="public" virt="non-virtual"><scope>neforce::producer_token</scope><name>~producer_token</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

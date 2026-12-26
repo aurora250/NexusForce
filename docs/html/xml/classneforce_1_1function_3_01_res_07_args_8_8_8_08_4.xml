@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4" kind="class" language="C++" prot="public">
     <compoundname>neforce::function&lt; Res(Args...)&gt;</compoundname>
     <basecompoundref prot="private" virt="non-virtual">inner::__function_base</basecompoundref>
@@ -17,9 +17,10 @@
       </param>
     </templateparamlist>
     <sectiondef kind="private-type">
-      <memberdef kind="typedef" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a24f2619af6428b6958f9d1184b5308e0" prot="private" static="no">
-        <type>Res(*)(const inner::storage_data &amp;, Args...)</type>
-        <definition>using neforce::function&lt; Res(Args...)&gt;::invoker_type = Res (*)(const inner::storage_data&amp;, Args...)</definition>
+      <memberdef kind="typedef" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1ab8c0c25cb4479c0157fab4c159abe481" prot="private" static="no">
+        <type>typename inner::__function_invoker_result&lt; Res &gt;::type(*)(const inner::storage_data &amp;, Args...)</type>
+        <definition>using neforce::function&lt; Res(Args...)&gt;::invoker_type = typename inner::__function_invoker_result&lt;Res&gt;::type (*)(const inner::storage_data&amp;,
+                                                                                 Args...)</definition>
         <argsstring></argsstring>
         <name>invoker_type</name>
         <qualifiedname>neforce::function&lt; Res(Args...)&gt;::invoker_type</qualifiedname>
@@ -30,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="282" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="282" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="358" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="358" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1aaeefe755246fe35f3dda0a0a18306436" prot="private" static="no">
         <templateparamlist>
@@ -55,7 +56,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="289" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="289" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="366" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="366" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a7eaed647981001e91e9290ccdbf15abf" prot="private" static="no">
         <templateparamlist>
@@ -74,7 +75,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="300" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="300" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="377" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="377" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-type">
@@ -91,7 +92,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="318" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="318" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="395" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="395" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -101,7 +102,6 @@
         <argsstring></argsstring>
         <name>invoker_</name>
         <qualifiedname>neforce::function&lt; Res(Args...)&gt;::invoker_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>调用器函数指针 </para>
         </briefdescription>
@@ -109,7 +109,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="285" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="285" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="362" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="362" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -134,7 +134,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="303" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="303" bodyend="310"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="380" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="380" bodyend="387"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a798b72d75f3487429a74f6fca5002d66" prot="private" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -157,7 +157,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="313" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="313" bodyend="315"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="390" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="390" bodyend="392"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -189,16 +189,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="324" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="324" bodyend="325"/>
-        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1ab5f8153cae8408a110e6efe14204a761" compoundref="functional_2function_8hpp" startline="331" endline="338">function</referencedby>
-        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a10db05374f8ca6f0d032e9edf0fb4222" compoundref="functional_2function_8hpp" startline="344" endline="351">function</referencedby>
-        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a11338121ae3aaa52cae78bfd319b14af" compoundref="functional_2function_8hpp" startline="377" endline="380">operator=</referencedby>
-        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1af4762fd047889011d152c14e9bb47cbe" compoundref="functional_2function_8hpp" startline="413" endline="416">operator=</referencedby>
-        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a22ed7dfeecdedf917daa7b6be6347167" compoundref="functional_2function_8hpp" startline="387" endline="390">operator=</referencedby>
-        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a8a57efe7acdc066947808203709556d4" compoundref="functional_2function_8hpp" startline="397" endline="404">operator=</referencedby>
-        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a3a997320892453c6184ec2054a60f48a" compoundref="functional_2function_8hpp" startline="425" endline="428">operator=</referencedby>
-        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a9eaa12ee3167920ae3efbb830a21c49f" compoundref="functional_2function_8hpp" startline="434" endline="438">swap</referencedby>
-        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a79f3364c82fd2449ef596d3f2893b199" compoundref="functional_2function_8hpp" startline="490" endline="493">target</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="401" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="401" bodyend="402"/>
+        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1ab5f8153cae8408a110e6efe14204a761" compoundref="functional_2function_8hpp" startline="408" endline="415">function</referencedby>
+        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a10db05374f8ca6f0d032e9edf0fb4222" compoundref="functional_2function_8hpp" startline="421" endline="428">function</referencedby>
+        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a11338121ae3aaa52cae78bfd319b14af" compoundref="functional_2function_8hpp" startline="454" endline="457">operator=</referencedby>
+        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1af4762fd047889011d152c14e9bb47cbe" compoundref="functional_2function_8hpp" startline="490" endline="493">operator=</referencedby>
+        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1acb62ffeaca70cc266d97116a3173c6bb" compoundref="functional_2function_8hpp" startline="464" endline="467">operator=</referencedby>
+        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a8a57efe7acdc066947808203709556d4" compoundref="functional_2function_8hpp" startline="474" endline="481">operator=</referencedby>
+        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a3a997320892453c6184ec2054a60f48a" compoundref="functional_2function_8hpp" startline="502" endline="505">operator=</referencedby>
+        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a9eaa12ee3167920ae3efbb830a21c49f" compoundref="functional_2function_8hpp" startline="511" endline="515">swap</referencedby>
+        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a79f3364c82fd2449ef596d3f2893b199" compoundref="functional_2function_8hpp" startline="568" endline="571">target</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1ab5f8153cae8408a110e6efe14204a761" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -227,8 +227,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="331" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="331" bodyend="338"/>
-        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="324" endline="325">function</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="408" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="408" bodyend="415"/>
+        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="401" endline="402">function</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a10db05374f8ca6f0d032e9edf0fb4222" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -257,8 +257,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="344" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="344" bodyend="351"/>
-        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="324" endline="325">function</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="421" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="421" bodyend="428"/>
+        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="401" endline="402">function</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a78f27874c38a1855a2628fb00d46342d" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="handler_t&lt; F &gt;::template nothrow_init&lt; F &gt;()" virt="non-virtual">
         <templateparamlist>
@@ -305,7 +305,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="359" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="359" bodyend="370"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="436" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="436" bodyend="447"/>
         <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
         <references refid="group___type_special_member_function_checks_1ga12720172ab726e4cf98a10c97b913f6d" compoundref="type__traits_8hpp" startline="2374">neforce::is_constructible_v</references>
         <references refid="group___type_special_member_function_checks_1ga69f65e60be3587bd4cac30425301c8b8" compoundref="type__traits_8hpp" startline="2392">neforce::is_copy_constructible_v</references>
@@ -339,13 +339,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="377" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="377" bodyend="380"/>
-        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="324" endline="325">function</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="454" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="454" bodyend="457"/>
+        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="401" endline="402">function</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a22ed7dfeecdedf917daa7b6be6347167" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1acb62ffeaca70cc266d97116a3173c6bb" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="is_nothrow_move_constructible_v&lt; function &gt;" virt="non-virtual">
         <type><ref refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" kindref="member">function</ref> &amp;</type>
         <definition>function &amp; neforce::function&lt; Res(Args...)&gt;::operator=</definition>
-        <argsstring>(function &amp;&amp;other) noexcept</argsstring>
+        <argsstring>(function &amp;&amp;other)</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::function&lt; Res(Args...)&gt;::operator=</qualifiedname>
         <param>
@@ -371,9 +371,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="387" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="387" bodyend="390"/>
-        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="324" endline="325">function</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="464" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="464" bodyend="467"/>
+        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="401" endline="402">function</references>
+        <references refid="group___type_special_member_function_checks_1gae20ac6ad74f8179d6959c23cbda15965" compoundref="type__traits_8hpp" startline="2862">neforce::is_nothrow_move_constructible_v</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a8a57efe7acdc066947808203709556d4" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" kindref="member">function</ref> &amp;</type>
@@ -404,8 +405,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="397" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="397" bodyend="404"/>
-        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="324" endline="325">function</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="474" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="474" bodyend="481"/>
+        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="401" endline="402">function</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1af4762fd047889011d152c14e9bb47cbe" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="handler_t&lt; F &gt;::template nothrow_init&lt; F &gt;()" virt="non-virtual">
         <templateparamlist>
@@ -454,9 +455,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="413" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="413" bodyend="416"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="490" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="490" bodyend="493"/>
         <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
-        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="324" endline="325">function</references>
+        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="401" endline="402">function</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a3a997320892453c6184ec2054a60f48a" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -501,8 +502,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="425" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="425" bodyend="428"/>
-        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="324" endline="325">function</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="502" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="502" bodyend="505"/>
+        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="401" endline="402">function</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a9eaa12ee3167920ae3efbb830a21c49f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -531,10 +532,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="434" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="434" bodyend="438"/>
-        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="324" endline="325">function</references>
-        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a9eaa12ee3167920ae3efbb830a21c49f" compoundref="functional_2function_8hpp" startline="434" endline="438">swap</references>
-        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a9eaa12ee3167920ae3efbb830a21c49f" compoundref="functional_2function_8hpp" startline="434" endline="438">swap</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="511" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="511" bodyend="515"/>
+        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="401" endline="402">function</references>
+        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a9eaa12ee3167920ae3efbb830a21c49f" compoundref="functional_2function_8hpp" startline="511" endline="515">swap</references>
+        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a9eaa12ee3167920ae3efbb830a21c49f" compoundref="functional_2function_8hpp" startline="511" endline="515">swap</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a9b326b1e25a858be4bc8a6568a9a4ee9" prot="public" static="no" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -552,7 +553,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="444" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="444" bodyend="444"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="521" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="521" bodyend="521"/>
         <references refid="group___type_erasure_functions_1ga0d0e3b4ad71e2ddc4fb24ab18b15c3e2" compoundref="type__erase_8hpp" startline="362" endline="364">neforce::empty</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a7939838de0602c3124cfd7f61278b5b5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
@@ -593,7 +594,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="452" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="452" bodyend="457"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="529" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="529" bodyend="535"/>
         <references refid="group___type_erasure_functions_1ga0d0e3b4ad71e2ddc4fb24ab18b15c3e2" compoundref="type__erase_8hpp" startline="362" endline="364">neforce::empty</references>
         <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
       </memberdef>
@@ -613,7 +614,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="463" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="463" bodyend="472"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="541" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="541" bodyend="550"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1ad784dd6f79d4bca484839a79fb05851b" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -645,8 +646,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="480" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="480" bodyend="482"/>
-        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a79f3364c82fd2449ef596d3f2893b199" compoundref="functional_2function_8hpp" startline="490" endline="493">target</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="558" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="558" bodyend="560"/>
+        <referencedby refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a79f3364c82fd2449ef596d3f2893b199" compoundref="functional_2function_8hpp" startline="568" endline="571">target</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a79f3364c82fd2449ef596d3f2893b199" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -678,9 +679,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="490" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="490" bodyend="493"/>
-        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="324" endline="325">function</references>
-        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1ad784dd6f79d4bca484839a79fb05851b" compoundref="functional_2function_8hpp" startline="480" endline="482">target</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="568" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="568" bodyend="571"/>
+        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a37f5618342d9434336def560d4a27c0a" compoundref="functional_2function_8hpp" startline="401" endline="402">function</references>
+        <references refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1ad784dd6f79d4bca484839a79fb05851b" compoundref="functional_2function_8hpp" startline="558" endline="560">target</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -706,7 +707,7 @@
 </parameterlist>
 提供类型安全的函数包装，支持存储、复制和调用任意可调用对象。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="280" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="280" bodyend="494"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" line="356" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/function.hpp" bodystart="356" bodyend="572"/>
     <listofallmembers>
       <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a798b72d75f3487429a74f6fca5002d66" prot="private" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>__target_impl</name></member>
       <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a798b72d75f3487429a74f6fca5002d66" prot="private" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>__target_impl</name></member>
@@ -717,11 +718,11 @@
       <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a78f27874c38a1855a2628fb00d46342d" prot="public" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>function</name></member>
       <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a7eaed647981001e91e9290ccdbf15abf" prot="private" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>handler_t</name></member>
       <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a843109cea5d12235c93966947137a431" prot="private" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>invoker_</name></member>
-      <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a24f2619af6428b6958f9d1184b5308e0" prot="private" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>invoker_type</name></member>
+      <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1ab8c0c25cb4479c0157fab4c159abe481" prot="private" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>invoker_type</name></member>
       <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a9b326b1e25a858be4bc8a6568a9a4ee9" prot="public" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>operator bool</name></member>
       <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a7939838de0602c3124cfd7f61278b5b5" prot="public" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>operator()</name></member>
       <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a11338121ae3aaa52cae78bfd319b14af" prot="public" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>operator=</name></member>
-      <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a22ed7dfeecdedf917daa7b6be6347167" prot="public" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1acb62ffeaca70cc266d97116a3173c6bb" prot="public" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>operator=</name></member>
       <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a8a57efe7acdc066947808203709556d4" prot="public" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>operator=</name></member>
       <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1af4762fd047889011d152c14e9bb47cbe" prot="public" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>operator=</name></member>
       <member refid="classneforce_1_1function_3_01_res_07_args_8_8_8_08_4_1a3a997320892453c6184ec2054a60f48a" prot="public" virt="non-virtual"><scope>neforce::function&lt; Res(Args...)&gt;</scope><name>operator=</name></member>

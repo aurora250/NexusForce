@@ -1,51 +1,123 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1arp" kind="class" language="C++" prot="public">
     <compoundname>neforce::arp</compoundname>
     <includes refid="arp_8hpp" local="no">arp.hpp</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1arp_1a67d0d19ee07c7b5d43106b7d4057bc90" prot="private" static="no" mutable="no">
-        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
-        <definition>string neforce::arp::iface_</definition>
+      <memberdef kind="variable" id="classneforce_1_1arp_1a11c4be4c21d4434955ffa2baec4dae5f" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; impl &gt;</type>
+        <definition>unique_ptr&lt;impl&gt; neforce::arp::impl_</definition>
         <argsstring></argsstring>
-        <name>iface_</name>
-        <qualifiedname>neforce::arp::iface_</qualifiedname>
+        <name>impl_</name>
+        <qualifiedname>neforce::arp::impl_</qualifiedname>
         <briefdescription>
-<para>网络接口名称 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="38" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" bodystart="38" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1arp_1a15ebd5b3c291bc5b8510ba9c9be81b63" prot="private" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool neforce::arp::opened_</definition>
-        <argsstring></argsstring>
-        <name>opened_</name>
-        <qualifiedname>neforce::arp::opened_</qualifiedname>
-        <initializer>= false</initializer>
-        <briefdescription>
-<para>是否已打开 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="41" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" bodystart="41" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="37" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" bodystart="37" bodyend="-1"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="private-func">
-      <memberdef kind="function" id="classneforce_1_1arp_1a934c3dbfc65204b91ae0de0612d9a61b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool neforce::arp::local_info</definition>
-        <argsstring>(const char *iface)</argsstring>
-        <name>local_info</name>
-        <qualifiedname>neforce::arp::local_info</qualifiedname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1arp_1ad6084afefdc682e5dfc6b6d5ed6e1f32" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::arp::arp</definition>
+        <argsstring>()</argsstring>
+        <name>arp</name>
+        <qualifiedname>neforce::arp::arp</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="40" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1arp_1a485d8f4cfbe222af85c3fb7496b565f8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::arp::~arp</definition>
+        <argsstring>()</argsstring>
+        <name>~arp</name>
+        <qualifiedname>neforce::arp::~arp</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="41" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1arp_1ac4dd657ed73dddef6b0c4497dcf92897" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::arp::arp</definition>
+        <argsstring>(arp &amp;&amp;other) noexcept</argsstring>
+        <name>arp</name>
+        <qualifiedname>neforce::arp::arp</qualifiedname>
         <param>
-          <type>const char *</type>
-          <declname>iface</declname>
+          <type>arp &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>移动构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="47" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1arp_1adf9c7d5cb11018ea4217feb89b253e89" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>arp &amp;</type>
+        <definition>arp &amp; neforce::arp::operator=</definition>
+        <argsstring>(arp &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::arp::operator=</qualifiedname>
+        <param>
+          <type>arp &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>移动赋值运算符 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>自身引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="54" column="9"/>
+        <references refid="classneforce_1_1arp_1adf9c7d5cb11018ea4217feb89b253e89">operator=</references>
+        <referencedby refid="classneforce_1_1arp_1adf9c7d5cb11018ea4217feb89b253e89">operator=</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1arp_1a7ee783fdb9e8d58b1c89f6c496349bf4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::arp::arp</definition>
+        <argsstring>(const arp &amp;)=delete</argsstring>
+        <name>arp</name>
+        <qualifiedname>neforce::arp::arp</qualifiedname>
+        <param>
+          <type>const arp &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -53,39 +125,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="50" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="56" column="5"/>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1arp_1a3c289af4315ff71433a6e80f25b5799b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>neforce::arp::arp</definition>
-        <argsstring>()=default</argsstring>
-        <name>arp</name>
-        <qualifiedname>neforce::arp::arp</qualifiedname>
+      <memberdef kind="function" id="classneforce_1_1arp_1a74a1c1246c96fca8fe1303a28ee8cfb7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>arp &amp;</type>
+        <definition>arp &amp; neforce::arp::operator=</definition>
+        <argsstring>(const arp &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::arp::operator=</qualifiedname>
+        <param>
+          <type>const arp &amp;</type>
+        </param>
         <briefdescription>
-<para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="57" column="5"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1arp_1a37086e4bec03cf0864c194062eb0bbef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>neforce::arp::~arp</definition>
-        <argsstring>()=default</argsstring>
-        <name>~arp</name>
-        <qualifiedname>neforce::arp::~arp</qualifiedname>
-        <briefdescription>
-<para>析构函数 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="62" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="57" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1arp_1a842c70b95ecbde162e8913cdf8a026aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -111,13 +168,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>成功返回true</para>
+<simplesect kind="return"><para>成功返回true </para>
 </simplesect>
-初始化ARP解析器，获取本地网络接口信息。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="71" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="64" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1arp_1aead9a360248a11835f9895e736468686" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -132,7 +189,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="76" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="69" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1arp_1a02e7db0f2c5271dc3827250efb844a76" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1mac__address" kindref="compound">mac_address</ref> &gt;</type>
@@ -150,7 +207,7 @@
           <defval><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref>(1000)</defval>
         </param>
         <briefdescription>
-<para>解析IP地址对应的MAC地址 </para>
+<para>解析 IP 地址对应的 MAC 地址 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -158,7 +215,7 @@
 <parametername>target</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>目标IPv4地址 </para>
+<para>目标 IPv4 地址 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -166,18 +223,19 @@
 <parametername>timeout</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>超时时间（毫秒），默认1000ms </para>
+<para>超时时间，默认 1000ms </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>成功返回MAC地址，失败返回none</para>
+<simplesect kind="return"><para>MAC 地址 </para>
 </simplesect>
-发送ARP请求并等待ARP应答，获取目标IP的MAC地址。 如果超时未收到应答，返回none。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="87" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="77" column="14"/>
         <references refid="classneforce_1_1arp_1a02e7db0f2c5271dc3827250efb844a76">resolve</references>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
         <referencedby refid="classneforce_1_1arp_1a02e7db0f2c5271dc3827250efb844a76">resolve</referencedby>
       </memberdef>
     </sectiondef>
@@ -193,16 +251,18 @@
 </listitem></itemizedlist>
 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="36" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" bodystart="36" bodyend="88"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" line="34" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/arp.hpp" bodystart="34" bodyend="78"/>
     <listofallmembers>
-      <member refid="classneforce_1_1arp_1a3c289af4315ff71433a6e80f25b5799b" prot="public" virt="non-virtual"><scope>neforce::arp</scope><name>arp</name></member>
+      <member refid="classneforce_1_1arp_1ad6084afefdc682e5dfc6b6d5ed6e1f32" prot="public" virt="non-virtual"><scope>neforce::arp</scope><name>arp</name></member>
+      <member refid="classneforce_1_1arp_1ac4dd657ed73dddef6b0c4497dcf92897" prot="public" virt="non-virtual"><scope>neforce::arp</scope><name>arp</name></member>
+      <member refid="classneforce_1_1arp_1a7ee783fdb9e8d58b1c89f6c496349bf4" prot="public" virt="non-virtual"><scope>neforce::arp</scope><name>arp</name></member>
       <member refid="classneforce_1_1arp_1aead9a360248a11835f9895e736468686" prot="public" virt="non-virtual"><scope>neforce::arp</scope><name>close</name></member>
-      <member refid="classneforce_1_1arp_1a67d0d19ee07c7b5d43106b7d4057bc90" prot="private" virt="non-virtual"><scope>neforce::arp</scope><name>iface_</name></member>
-      <member refid="classneforce_1_1arp_1a934c3dbfc65204b91ae0de0612d9a61b" prot="private" virt="non-virtual"><scope>neforce::arp</scope><name>local_info</name></member>
+      <member refid="classneforce_1_1arp_1a11c4be4c21d4434955ffa2baec4dae5f" prot="private" virt="non-virtual"><scope>neforce::arp</scope><name>impl_</name></member>
       <member refid="classneforce_1_1arp_1a842c70b95ecbde162e8913cdf8a026aa" prot="public" virt="non-virtual"><scope>neforce::arp</scope><name>open</name></member>
-      <member refid="classneforce_1_1arp_1a15ebd5b3c291bc5b8510ba9c9be81b63" prot="private" virt="non-virtual"><scope>neforce::arp</scope><name>opened_</name></member>
+      <member refid="classneforce_1_1arp_1adf9c7d5cb11018ea4217feb89b253e89" prot="public" virt="non-virtual"><scope>neforce::arp</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1arp_1a74a1c1246c96fca8fe1303a28ee8cfb7" prot="public" virt="non-virtual"><scope>neforce::arp</scope><name>operator=</name></member>
       <member refid="classneforce_1_1arp_1a02e7db0f2c5271dc3827250efb844a76" prot="public" virt="non-virtual"><scope>neforce::arp</scope><name>resolve</name></member>
-      <member refid="classneforce_1_1arp_1a37086e4bec03cf0864c194062eb0bbef" prot="public" virt="non-virtual"><scope>neforce::arp</scope><name>~arp</name></member>
+      <member refid="classneforce_1_1arp_1a485d8f4cfbe222af85c3fb7496b565f8" prot="public" virt="non-virtual"><scope>neforce::arp</scope><name>~arp</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

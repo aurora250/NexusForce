@@ -1,0 +1,508 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http__jwt__verifier" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::http_jwt_verifier</compoundname>
+    <includes refid="http__auth_8hpp" local="no">http_auth.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__jwt__verifier_1a622dece1c3ba5f614f04e489191b6c59" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::http_jwt_verifier::secret_</definition>
+        <argsstring></argsstring>
+        <name>secret_</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::secret_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="96" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" bodystart="96" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__jwt__verifier_1a1044e3b930cdbf47f6f21ee765668467" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1http_1_1http__jwks" kindref="compound">http_jwks</ref></type>
+        <definition>http_jwks neforce::http::http_jwt_verifier::jwks_</definition>
+        <argsstring></argsstring>
+        <name>jwks_</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::jwks_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="97" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" bodystart="97" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__jwt__verifier_1ac4ba22cf5af612b7f8ec84c7131a0084" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::http_jwt_verifier::issuer_</definition>
+        <argsstring></argsstring>
+        <name>issuer_</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::issuer_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="98" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__jwt__verifier_1a65dc4f4a2e35b2b7e9e40956ece223a6" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::http_jwt_verifier::audience_</definition>
+        <argsstring></argsstring>
+        <name>audience_</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::audience_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="99" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__jwt__verifier_1af88077e6fe8632c6a88c21ac5f1aa100" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>vector&lt;string&gt; neforce::http::http_jwt_verifier::audiences_</definition>
+        <argsstring></argsstring>
+        <name>audiences_</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::audiences_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="100" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__jwt__verifier_1ae8ff46e1d73b620672bf7da34a3dbd53" prot="private" static="no" mutable="no">
+        <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+        <definition>seconds neforce::http::http_jwt_verifier::clock_skew_</definition>
+        <argsstring></argsstring>
+        <name>clock_skew_</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::clock_skew_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="101" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" bodystart="101" bodyend="101"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__jwt__verifier_1aae160e5c3856bf8e0e5f64c3bcab3239" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_jwt_verifier::http_jwt_verifier</definition>
+        <argsstring>()</argsstring>
+        <name>http_jwt_verifier</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::http_jwt_verifier</qualifiedname>
+        <briefdescription>
+<para>构造未配置任何密钥的校验器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="107" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__jwt__verifier_1a98c3ce279687bd4fd5f141f9acc97af3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_jwt_verifier::http_jwt_verifier</definition>
+        <argsstring>(string secret, string issuer={}, string audience={})</argsstring>
+        <name>http_jwt_verifier</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::http_jwt_verifier</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>secret</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>issuer</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>audience</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>使用 HS256 共享密钥构造 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>secret</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>共享密钥 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>issuer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望的 iss，空表示不校验 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>audience</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望的 aud，空表示不校验 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="115" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__jwt__verifier_1adb897517f29c4e824ab11abdcb86755c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_jwt_verifier::http_jwt_verifier</definition>
+        <argsstring>(http_jwks keys, string issuer={}, string audience={})</argsstring>
+        <name>http_jwt_verifier</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::http_jwt_verifier</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http__jwks" kindref="compound">http_jwks</ref></type>
+          <declname>keys</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>issuer</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>audience</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>使用 JWKS 构造 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>keys</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>公钥集合 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>issuer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望的 iss，空表示不校验 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>audience</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望的 aud，空表示不校验 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="123" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__jwt__verifier_1ad26a2318e56cea8aa832ae5d696aefeb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_jwt_verifier::set_secret</definition>
+        <argsstring>(string secret)</argsstring>
+        <name>set_secret</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::set_secret</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>secret</declname>
+        </param>
+        <briefdescription>
+<para>设置 HS256 共享密钥 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>secret</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>共享密钥 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="129" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__jwt__verifier_1ab55d58445254fbcc87d6405d5122b6ce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_jwt_verifier::set_jwks</definition>
+        <argsstring>(http_jwks keys)</argsstring>
+        <name>set_jwks</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::set_jwks</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http__jwks" kindref="compound">http_jwks</ref></type>
+          <declname>keys</declname>
+        </param>
+        <briefdescription>
+<para>设置 JWKS </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>keys</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>公钥集合 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="135" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__jwt__verifier_1a89c0cad4bd3c9453cde85a15f3b15016" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_jwt_verifier::set_jwks_json</definition>
+        <argsstring>(string_view json)</argsstring>
+        <name>set_jwks_json</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::set_jwks_json</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>json</declname>
+        </param>
+        <briefdescription>
+<para>从 JSON 设置 JWKS </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>json</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>JWKS 文档 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析并设置成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="142" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__jwt__verifier_1a09aba593ce0bb8eeedc60a2df2e41503" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_jwt_verifier::set_issuer</definition>
+        <argsstring>(string issuer)</argsstring>
+        <name>set_issuer</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::set_issuer</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>issuer</declname>
+        </param>
+        <briefdescription>
+<para>设置期望的 iss </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>issuer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望值，空表示不校验 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="148" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__jwt__verifier_1a6736a1c33d8e87b5cdb7c117d463179c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_jwt_verifier::set_audience</definition>
+        <argsstring>(string audience)</argsstring>
+        <name>set_audience</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::set_audience</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>audience</declname>
+        </param>
+        <briefdescription>
+<para>设置期望的 aud </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>audience</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望值，空表示不校验 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="154" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__jwt__verifier_1a44afc6841fcd438b1b7b59511ba1e20c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_jwt_verifier::set_audiences</definition>
+        <argsstring>(vector&lt; string &gt; audiences)</argsstring>
+        <name>set_audiences</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::set_audiences</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+          <declname>audiences</declname>
+        </param>
+        <briefdescription>
+<para>设置多个可接受的 aud </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>audiences</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望值列表，非空时优先于单个 audience </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="160" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__jwt__verifier_1a587f464878f5d53df865febb0fbdd3f2" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_jwt_verifier::set_clock_skew</definition>
+        <argsstring>(seconds sec) noexcept</argsstring>
+        <name>set_clock_skew</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::set_clock_skew</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+          <declname>sec</declname>
+        </param>
+        <briefdescription>
+<para>设置时钟容差 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sec</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>允许的秒数偏差 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="166" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__jwt__verifier_1a8c5f1849af50afd49d9682c7ef1294b8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_jwt_verifier::verify</definition>
+        <argsstring>(string_view token, http_jwt_claims &amp;claims, uint64_t now=0) const</argsstring>
+        <name>verify</name>
+        <qualifiedname>neforce::http::http_jwt_verifier::verify</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http__jwt__claims" kindref="compound">http_jwt_claims</ref> &amp;</type>
+          <declname>claims</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>now</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>校验 JWT </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>token</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>JWT 紧凑序列化字符串 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>claims</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出声明，校验失败时不保证内容有意义 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>now</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unix 秒，0 表示当前时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>验签与声明校验全部通过返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="175" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>JWT 校验器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>支持 HS256 共享密钥与 RS256/ES256 JWKS 公钥验签。</para>
+<para>同时配置共享密钥与 JWKS 时，按 JWT 头部 <computeroutput>alg</computeroutput> 选择密钥来源， 共享密钥永远不能用于 RS256/ES256，JWKS 公钥永远不能用于 HS256。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="94" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" bodystart="94" bodyend="176"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1a65dc4f4a2e35b2b7e9e40956ece223a6" prot="private" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>audience_</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1af88077e6fe8632c6a88c21ac5f1aa100" prot="private" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>audiences_</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1ae8ff46e1d73b620672bf7da34a3dbd53" prot="private" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>clock_skew_</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1aae160e5c3856bf8e0e5f64c3bcab3239" prot="public" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>http_jwt_verifier</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1a98c3ce279687bd4fd5f141f9acc97af3" prot="public" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>http_jwt_verifier</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1adb897517f29c4e824ab11abdcb86755c" prot="public" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>http_jwt_verifier</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1ac4ba22cf5af612b7f8ec84c7131a0084" prot="private" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>issuer_</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1a1044e3b930cdbf47f6f21ee765668467" prot="private" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>jwks_</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1a622dece1c3ba5f614f04e489191b6c59" prot="private" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>secret_</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1a6736a1c33d8e87b5cdb7c117d463179c" prot="public" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>set_audience</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1a44afc6841fcd438b1b7b59511ba1e20c" prot="public" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>set_audiences</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1a587f464878f5d53df865febb0fbdd3f2" prot="public" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>set_clock_skew</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1a09aba593ce0bb8eeedc60a2df2e41503" prot="public" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>set_issuer</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1ab55d58445254fbcc87d6405d5122b6ce" prot="public" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>set_jwks</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1a89c0cad4bd3c9453cde85a15f3b15016" prot="public" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>set_jwks_json</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1ad26a2318e56cea8aa832ae5d696aefeb" prot="public" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>set_secret</name></member>
+      <member refid="classneforce_1_1http_1_1http__jwt__verifier_1a8c5f1849af50afd49d9682c7ef1294b8" prot="public" virt="non-virtual"><scope>neforce::http::http_jwt_verifier</scope><name>verify</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

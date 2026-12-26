@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::exception结构体 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1exception.html','','structneforce_1_1exception-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1exception.html','','structneforce_1_1exception-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,7 +121,7 @@ $(function(){initNavTree('structneforce_1_1exception.html','','structneforce_1_1
 <div class="dynheader">
 类 neforce::exception 继承关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structneforce_1_1exception__inherit__graph.svg" width="836" height="1486"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structneforce_1_1exception__inherit__graph.svg" width="828" height="494"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -122,18 +143,30 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:ae2992fe5862a76e5fae94c9290aca38e" id="r_ae2992fe5862a76e5fae94c9290aca38e"><td class="memTemplParams" colspan="2">template&lt;typename Error, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___base_type_qualifier_check.html#gaf587c525b5f808c49df5c82b74e7400c">is_base_of_v</a>&lt; exception, Error &gt;, int &gt; = 0&gt; </td></tr>
 <tr class="memitem:ae2992fe5862a76e5fae94c9290aca38e template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae2992fe5862a76e5fae94c9290aca38e">exception</a> (const Error &amp;error)</td></tr>
 <tr class="memdesc:ae2992fe5862a76e5fae94c9290aca38e"><td class="mdescLeft">&#160;</td><td class="mdescRight">模板构造函数  <br /></td></tr>
-<tr class="memitem:aaa0545c19e5f71dd3da3ef74e19c190e" id="r_aaa0545c19e5f71dd3da3ef74e19c190e"><td class="memItemLeft"><a id="aaa0545c19e5f71dd3da3ef74e19c190e" name="aaa0545c19e5f71dd3da3ef74e19c190e"></a>
-virtual&#160;</td><td class="memItemRight"><b>~exception</b> ()=default</td></tr>
-<tr class="memdesc:aaa0545c19e5f71dd3da3ef74e19c190e"><td class="mdescLeft">&#160;</td><td class="mdescRight">虚析构函数 <br /></td></tr>
+<tr class="memitem:ad1fd1013c2e005defa9393e23287371d" id="r_ad1fd1013c2e005defa9393e23287371d"><td class="memItemLeft"><a id="ad1fd1013c2e005defa9393e23287371d" name="ad1fd1013c2e005defa9393e23287371d"></a>
+virtual&#160;</td><td class="memItemRight"><b>~exception</b> ()</td></tr>
+<tr class="memdesc:ad1fd1013c2e005defa9393e23287371d"><td class="mdescLeft">&#160;</td><td class="mdescRight">虚析构函数 <br /></td></tr>
 <tr class="memitem:a4c6dcdeed9716bc2d4eed8d28a9a6d14" id="r_a4c6dcdeed9716bc2d4eed8d28a9a6d14"><td class="memItemLeft">virtual const char *&#160;</td><td class="memItemRight"><a class="el" href="#a4c6dcdeed9716bc2d4eed8d28a9a6d14">what</a> () const noexcept</td></tr>
 <tr class="memdesc:a4c6dcdeed9716bc2d4eed8d28a9a6d14"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取错误信息  <br /></td></tr>
 <tr class="memitem:a894b80a406db269fa18cde6422101197" id="r_a894b80a406db269fa18cde6422101197"><td class="memItemLeft">virtual const char *&#160;</td><td class="memItemRight"><a class="el" href="#a894b80a406db269fa18cde6422101197">type</a> () const noexcept</td></tr>
 <tr class="memdesc:a894b80a406db269fa18cde6422101197"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取异常类型  <br /></td></tr>
+<tr class="memitem:ae10e5ff34d88c32a79cd8fe7069d3598" id="r_ae10e5ff34d88c32a79cd8fe7069d3598"><td class="memItemLeft">virtual <a class="el" href="#ae64bcc0873cb85a3b913e43b523ac45c">exception</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ae10e5ff34d88c32a79cd8fe7069d3598">clone</a> () const</td></tr>
+<tr class="memdesc:ae10e5ff34d88c32a79cd8fe7069d3598"><td class="mdescLeft">&#160;</td><td class="mdescRight">克隆当前动态类型的异常  <br /></td></tr>
+<tr class="memitem:a8f1dff9df0b622c026b9bf3042027f62" id="r_a8f1dff9df0b622c026b9bf3042027f62"><td class="memItemLeft"><a id="a8f1dff9df0b622c026b9bf3042027f62" name="a8f1dff9df0b622c026b9bf3042027f62"></a>
+virtual void&#160;</td><td class="memItemRight"><b>rethrow</b> () const</td></tr>
+<tr class="memdesc:a8f1dff9df0b622c026b9bf3042027f62"><td class="mdescLeft">&#160;</td><td class="mdescRight">按当前动态类型重新抛出异常 <br /></td></tr>
+<tr class="memitem:ad79c5ef6eac39f5871dff7972f720b5b" id="r_ad79c5ef6eac39f5871dff7972f720b5b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad79c5ef6eac39f5871dff7972f720b5b">set_trace</a> (const <a class="el" href="classneforce_1_1stacktrace.html">stacktrace</a> &amp;trace)</td></tr>
+<tr class="memdesc:ad79c5ef6eac39f5871dff7972f720b5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置可选的抛出点堆栈  <br /></td></tr>
+<tr class="memitem:aa4f44907d7541de080b45c0721aca0a2" id="r_aa4f44907d7541de080b45c0721aca0a2"><td class="memItemLeft">const <a class="el" href="classneforce_1_1stacktrace.html">stacktrace</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aa4f44907d7541de080b45c0721aca0a2">trace</a> () const noexcept</td></tr>
+<tr class="memdesc:aa4f44907d7541de080b45c0721aca0a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取已保存的抛出点堆栈  <br /></td></tr>
+<tr class="memitem:accd1509db3d1a656e018082c8a69b3fb" id="r_accd1509db3d1a656e018082c8a69b3fb"><td class="memItemLeft"><a id="accd1509db3d1a656e018082c8a69b3fb" name="accd1509db3d1a656e018082c8a69b3fb"></a>
+void&#160;</td><td class="memItemRight"><b>clear_trace</b> () noexcept</td></tr>
+<tr class="memdesc:accd1509db3d1a656e018082c8a69b3fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">清除已保存的抛出点堆栈 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>异常基类 </p>
 
-<p class="definition">在文件 <a class="el" href="exception_8hpp_source.html">exception.hpp</a> 第 <a class="el" href="exception_8hpp_source.html#l00077">77</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="exception_8hpp_source.html">exception.hpp</a> 第 <a class="el" href="exception_8hpp_source.html#l00078">78</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="ae64bcc0873cb85a3b913e43b523ac45c" name="ae64bcc0873cb85a3b913e43b523ac45c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae64bcc0873cb85a3b913e43b523ac45c">&#9670;&#160;</a></span>exception() <span class="overload">[1/2]</span></h2>
@@ -153,7 +186,7 @@ virtual&#160;</td><td class="memItemRight"><b>~exception</b> ()=default</td></tr
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -166,11 +199,7 @@ virtual&#160;</td><td class="memItemRight"><b>~exception</b> ()=default</td></tr
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="exception_8hpp_source.html">exception.hpp</a> 第 <a class="el" href="exception_8hpp_source.html#l00088">88</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="memory_2memory_8hpp_source.html#l00392">neforce::string_copy()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="exception_8hpp_source.html#l00143">exception()</a>, <a class="el" href="exception_8hpp_source.html#l00097">exception()</a>, <a class="el" href="exception_8hpp_source.html#l00115">exception()</a>, <a class="el" href="exception_8hpp_source.html#l00102">operator=()</a>, <a class="el" href="exception_8hpp_source.html#l00123">operator=()</a>, <a class="el" href="exception_8hpp_source.html#l00168">neforce::memory_exception::type()</a>, <a class="el" href="exception_8hpp_source.html#l00204">neforce::thirdparty_exception::type()</a> , 以及 <a class="el" href="exception_8hpp_source.html#l00192">neforce::value_exception::type()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="exception_8hpp_source.html#l00148">clone()</a>, <a class="el" href="grpc_8hpp_source.html#l00145">neforce::grpc_exception::clone()</a>, <a class="el" href="exception_8hpp_source.html#l00177">neforce::memory_exception::clone()</a>, <a class="el" href="system__exception_8hpp_source.html#l00034">neforce::system_exception::clone()</a>, <a class="el" href="exception_8hpp_source.html#l00219">neforce::thirdparty_exception::clone()</a>, <a class="el" href="exception_8hpp_source.html#l00183">neforce::thread_exception::clone()</a>, <a class="el" href="exception_8hpp_source.html#l00207">neforce::value_exception::clone()</a>, <a class="el" href="exception_8hpp_source.html#l00122">exception()</a>, <a class="el" href="#a9ae6ab2dc5699adfc63ec7571e87ec94">exception()</a>, <a class="el" href="#a295286b9d2ce7d9338815964b564e289">exception()</a>, <a class="el" href="grpc_8hpp_source.html#l00140">neforce::grpc_exception::grpc_exception()</a>, <a class="el" href="#a159169892770b6020d5ab0bcbf6066e5">operator=()</a> , 以及 <a class="el" href="#a9e4ddd8f9b01a26777cff21e282511a5">operator=()</a>.</p>
 
 </div>
 </div>
@@ -214,13 +243,106 @@ template&lt;typename Error, <a class="el" href="group___type_traits_utilities.ht
 </dl>
 <p>从其他异常类型构造。 </p>
 
-<p class="definition">在文件 <a class="el" href="exception_8hpp_source.html">exception.hpp</a> 第 <a class="el" href="exception_8hpp_source.html#l00143">143</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="exception_8hpp_source.html">exception.hpp</a> 第 <a class="el" href="exception_8hpp_source.html#l00122">122</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="exception_8hpp_source.html#l00088">exception()</a>, <a class="el" href="exception_8hpp_source.html#l00161">type()</a> , 以及 <a class="el" href="exception_8hpp_source.html#l00155">what()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#ae64bcc0873cb85a3b913e43b523ac45c">exception()</a> , 以及 <a class="el" href="exception_8hpp_source.html#l00136">what()</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="ae10e5ff34d88c32a79cd8fe7069d3598" name="ae10e5ff34d88c32a79cd8fe7069d3598"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae10e5ff34d88c32a79cd8fe7069d3598">&#9670;&#160;</a></span>clone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="#ae64bcc0873cb85a3b913e43b523ac45c">exception</a> * neforce::exception::clone </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>克隆当前动态类型的异常 </p>
+<dl class="section return"><dt>返回</dt><dd>新分配的异常对象，调用方负责释放 </dd></dl>
+
+<p>被 <a class="el" href="structneforce_1_1allocate__exception.html#a897fa7a78adbade950e08530183940e9">neforce::allocate_exception</a>, <a class="el" href="structneforce_1_1database__exception.html#a1378b368ab758e9b3818509281c1c52f">neforce::database_exception</a>, <a class="el" href="structneforce_1_1device__exception.html#a8c1ddfcbac6528a1e5e720c6ecc0f54e">neforce::device_exception</a>, <a class="el" href="classneforce_1_1dns__exception.html#a7e0830696c24fafd66d457ca337a027d">neforce::dns_exception</a>, <a class="el" href="structneforce_1_1file__exception.html#af6612bb4b80ed62b34e250d3b20b2825">neforce::file_exception</a>, <a class="el" href="structneforce_1_1grpc__exception.html#a92b210e35025007696cc04225f27c990">neforce::grpc_exception</a>, <a class="el" href="structneforce_1_1http__exception.html#a5f2ff74f5d902ebb290bf878f356c676">neforce::http_exception</a>, <a class="el" href="structneforce_1_1iterator__exception.html#a52e3143cd7b22c35f78c8a28fcd4cf17">neforce::iterator_exception</a>, <a class="el" href="structneforce_1_1math__exception.html#a049cb5af2c8e98baa43f732ad93195a0">neforce::math_exception</a>, <a class="el" href="structneforce_1_1memory__exception.html#a5660de293cced713759c43984a8da8ee">neforce::memory_exception</a>, <a class="el" href="structneforce_1_1network__exception.html#ae6bb323e6546eaec48c38fb115477353">neforce::network_exception</a>, <a class="el" href="structneforce_1_1socket__exception.html#a3ebdb15a92f16ae684036c6a096eb293">neforce::socket_exception</a>, <a class="el" href="structneforce_1_1system__exception.html#a07c3f4a161e523113c88e2ff1c3a33ac">neforce::system_exception</a>, <a class="el" href="structneforce_1_1thirdparty__exception.html#a966b8ae710dbebb80b369e81e4a7194c">neforce::thirdparty_exception</a>, <a class="el" href="structneforce_1_1thread__exception.html#aeb1c27e1c1263c5cca40b66e673339cd">neforce::thread_exception</a>, <a class="el" href="structneforce_1_1typecast__exception.html#ad3e4b41095cda27039451e16510c0120">neforce::typecast_exception</a>, <a class="el" href="structneforce_1_1value__exception.html#aa0e7f3e50014d8594dd9d2e2e32d992c">neforce::value_exception</a> , 以及 <a class="el" href="structneforce_1_1zlib__exception.html#afa23a43c89bfaf7708d9f72b2d668b5b">neforce::zlib_exception</a> 重载.</p>
+
+<p class="definition">在文件 <a class="el" href="exception_8hpp_source.html">exception.hpp</a> 第 <a class="el" href="exception_8hpp_source.html#l00148">148</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="#ae64bcc0873cb85a3b913e43b523ac45c">exception()</a>.</p>
+
+</div>
+</div>
+<a id="ad79c5ef6eac39f5871dff7972f720b5b" name="ad79c5ef6eac39f5871dff7972f720b5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad79c5ef6eac39f5871dff7972f720b5b">&#9670;&#160;</a></span>set_trace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::exception::set_trace </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1stacktrace.html">stacktrace</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>trace</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置可选的抛出点堆栈 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">trace</td><td>要保存的堆栈跟踪 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="exception_8hpp_source.html#l00165">trace()</a>.</p>
+
+</div>
+</div>
+<a id="aa4f44907d7541de080b45c0721aca0a2" name="aa4f44907d7541de080b45c0721aca0a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4f44907d7541de080b45c0721aca0a2">&#9670;&#160;</a></span>trace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1stacktrace.html">stacktrace</a> * neforce::exception::trace </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取已保存的抛出点堆栈 </p>
+<dl class="section return"><dt>返回</dt><dd>指向已保存堆栈的指针，未设置时返回空指针 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="exception_8hpp_source.html">exception.hpp</a> 第 <a class="el" href="exception_8hpp_source.html#l00165">165</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ad79c5ef6eac39f5871dff7972f720b5b">set_trace()</a>.</p>
+
+</div>
+</div>
 <a id="a894b80a406db269fa18cde6422101197" name="a894b80a406db269fa18cde6422101197"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a894b80a406db269fa18cde6422101197">&#9670;&#160;</a></span>type()</h2>
 
@@ -247,11 +369,9 @@ template&lt;typename Error, <a class="el" href="group___type_traits_utilities.ht
 <p>获取异常类型 </p>
 <dl class="section return"><dt>返回</dt><dd>异常类型字符串 </dd></dl>
 
-<p>被 <a class="el" href="structneforce_1_1allocate__exception.html#ad3c1d8d296b78a9d482f3fd923574586">neforce::allocate_exception</a>, <a class="el" href="structneforce_1_1anycast__exception.html#aa3f7b3bc2bba98fff378ed79ed72595f">neforce::anycast_exception</a>, <a class="el" href="structneforce_1_1cmdline__exception.html#a99327ea78b1a3b1522a8b844ec0d564b">neforce::cmdline_exception</a>, <a class="el" href="structneforce_1_1console__exception.html#a5e8ba6fdd9cb697954dc080f31dfffda">neforce::console_exception</a>, <a class="el" href="structneforce_1_1daemon__exception.html#ab83190e529d595f01372001490c75cad">neforce::daemon_exception</a>, <a class="el" href="structneforce_1_1database__exception.html#a2d320f969ac8eeaa71ea4acac9b3cd28">neforce::database_exception</a>, <a class="el" href="structneforce_1_1database__stmt__exception.html#ad52e6559ffa20a86c8f6f3d3a8795711">neforce::database_stmt_exception</a>, <a class="el" href="structneforce_1_1database__typecast__exception.html#ae6eb0507201f23a08e3a0c31975a11df">neforce::database_typecast_exception</a>, <a class="el" href="structneforce_1_1device__exception.html#a1b71d8aaea3fb6313e9d2ae8db692a62">neforce::device_exception</a>, <a class="el" href="classneforce_1_1dns__exception.html#a56148730c0c84537bebcff4958e859e4">neforce::dns_exception</a>, <a class="el" href="structneforce_1_1dynamic__library__exception.html#a00d4f509f041b75c163f08bcfc55dfca">neforce::dynamic_library_exception</a>, <a class="el" href="structneforce_1_1env__exception.html#a71eb76cfc2b22b9ea0e26fdcfd13517f">neforce::env_exception</a>, <a class="el" href="structneforce_1_1file__exception.html#a98d27f4b4bedaeb6e88965aa1cc39a63">neforce::file_exception</a>, <a class="el" href="structneforce_1_1ftp__exception.html#a357aeee8cf872cba95b97b94d4222abc">neforce::ftp_exception</a>, <a class="el" href="structneforce_1_1future__exception.html#aaf81a3ccf94b0e79926ef42e25f982bd">neforce::future_exception</a>, <a class="el" href="structneforce_1_1ini__exception.html#a302a4ea0cda40e660f3999735bfa288a">neforce::ini_exception</a>, <a class="el" href="structneforce_1_1iterator__exception.html#a8a174dd0d330d632aab8708cec309d0e">neforce::iterator_exception</a>, <a class="el" href="structneforce_1_1json__exception.html#a99ae151cb5cbb421c3a541d9c6c8b3f3">neforce::json_exception</a>, <a class="el" href="structneforce_1_1locale__exception.html#ae381550ce20de7b7a9896cfacd5d74be">neforce::locale_exception</a>, <a class="el" href="structneforce_1_1lz4__exception.html#a87d8b65f33ad19e48892adab64ce8042">neforce::lz4_exception</a>, <a class="el" href="structneforce_1_1math__exception.html#acd3aa39bf86d680c23c6fc40e11d45ae">neforce::math_exception</a>, <a class="el" href="structneforce_1_1memory__exception.html#a25860b523f855d2724822fae3a2afe21">neforce::memory_exception</a>, <a class="el" href="structneforce_1_1network__exception.html#adaa452d850f60ddb05ac7ccaa779894c">neforce::network_exception</a>, <a class="el" href="structneforce_1_1optional__exception.html#a2540e86f880ce6b8a55a7bd7bb49f256">neforce::optional_exception</a>, <a class="el" href="structneforce_1_1pipe__exception.html#ac7ac826dcc3f5456dff6f9fdce34cbe6">neforce::pipe_exception</a>, <a class="el" href="structneforce_1_1process__exception.html#af2285bf6bc397cd8ef2e4ee180692e03">neforce::process_exception</a>, <a class="el" href="structneforce_1_1regex__exception.html#a049c32a123008a2f50e9f4963c4ccdfb">neforce::regex_exception</a>, <a class="el" href="structneforce_1_1registry__key__exception.html#a507ef9f4fb3930a2997b3d54efaaca97">neforce::registry_key_exception</a>, <a class="el" href="structneforce_1_1share__memory__exception.html#a5cbbcc92f8cda9b1ac7247fd703fbc46">neforce::share_memory_exception</a>, <a class="el" href="structneforce_1_1smtp__exception.html#aa7f5b93362cc985672b7b359719e3c02">neforce::smtp_exception</a>, <a class="el" href="structneforce_1_1socket__exception.html#a5c1b97cbcdfe219a89e8c2aa33dbb01e">neforce::socket_exception</a>, <a class="el" href="structneforce_1_1ssl__exception.html#ae09501a02f12c4843f297616b246e16c">neforce::ssl_exception</a>, <a class="el" href="structneforce_1_1system__exception.html#af33697640e7f367631a5c5b14c40766f">neforce::system_exception</a>, <a class="el" href="structneforce_1_1thirdparty__exception.html#a3f4a3406fd59ea1df1217158ed4c7ef1">neforce::thirdparty_exception</a>, <a class="el" href="structneforce_1_1thread__exception.html#ab2dcd07f8ede6e209bbd4d9cb942318f">neforce::thread_exception</a>, <a class="el" href="structneforce_1_1toml__exception.html#a7d6027b593a3480e67573d779e047726">neforce::toml_exception</a>, <a class="el" href="structneforce_1_1typecast__exception.html#ac53629ea675e9e7ed9b1cbb196dc758d">neforce::typecast_exception</a>, <a class="el" href="structneforce_1_1value__exception.html#ad807907886f323a3ec2156959be81722">neforce::value_exception</a>, <a class="el" href="structneforce_1_1yaml__exception.html#a98df3de51b796d41812c1863ec118e56">neforce::yaml_exception</a> , 以及 <a class="el" href="structneforce_1_1zlib__exception.html#aec88985658bbc441ab5319213301040a">neforce::zlib_exception</a> 重载.</p>
+<p>被 <a class="el" href="structneforce_1_1allocate__exception.html#ad3c1d8d296b78a9d482f3fd923574586">neforce::allocate_exception</a>, <a class="el" href="structneforce_1_1database__exception.html#a2d320f969ac8eeaa71ea4acac9b3cd28">neforce::database_exception</a>, <a class="el" href="structneforce_1_1device__exception.html#a1b71d8aaea3fb6313e9d2ae8db692a62">neforce::device_exception</a>, <a class="el" href="classneforce_1_1dns__exception.html#a56148730c0c84537bebcff4958e859e4">neforce::dns_exception</a>, <a class="el" href="structneforce_1_1file__exception.html#a98d27f4b4bedaeb6e88965aa1cc39a63">neforce::file_exception</a>, <a class="el" href="structneforce_1_1grpc__exception.html#ade89175a1f59de912d424743f0f08f2e">neforce::grpc_exception</a>, <a class="el" href="structneforce_1_1http__exception.html#a2cad340d668e7b2c0af9825f9093f3b0">neforce::http_exception</a>, <a class="el" href="structneforce_1_1iterator__exception.html#a8a174dd0d330d632aab8708cec309d0e">neforce::iterator_exception</a>, <a class="el" href="structneforce_1_1math__exception.html#acd3aa39bf86d680c23c6fc40e11d45ae">neforce::math_exception</a>, <a class="el" href="structneforce_1_1memory__exception.html#a25860b523f855d2724822fae3a2afe21">neforce::memory_exception</a>, <a class="el" href="structneforce_1_1network__exception.html#adaa452d850f60ddb05ac7ccaa779894c">neforce::network_exception</a>, <a class="el" href="structneforce_1_1socket__exception.html#a5c1b97cbcdfe219a89e8c2aa33dbb01e">neforce::socket_exception</a>, <a class="el" href="structneforce_1_1ssl__exception.html#ae09501a02f12c4843f297616b246e16c">neforce::ssl_exception</a>, <a class="el" href="structneforce_1_1system__exception.html#af33697640e7f367631a5c5b14c40766f">neforce::system_exception</a>, <a class="el" href="structneforce_1_1thirdparty__exception.html#a3f4a3406fd59ea1df1217158ed4c7ef1">neforce::thirdparty_exception</a>, <a class="el" href="structneforce_1_1thread__exception.html#ab2dcd07f8ede6e209bbd4d9cb942318f">neforce::thread_exception</a>, <a class="el" href="structneforce_1_1typecast__exception.html#ac53629ea675e9e7ed9b1cbb196dc758d">neforce::typecast_exception</a>, <a class="el" href="structneforce_1_1value__exception.html#ad807907886f323a3ec2156959be81722">neforce::value_exception</a> , 以及 <a class="el" href="structneforce_1_1zlib__exception.html#aec88985658bbc441ab5319213301040a">neforce::zlib_exception</a> 重载.</p>
 
-<p class="definition">在文件 <a class="el" href="exception_8hpp_source.html">exception.hpp</a> 第 <a class="el" href="exception_8hpp_source.html#l00161">161</a> 行定义.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="exception_8hpp_source.html#l00143">exception()</a>.</p>
+<p class="definition">在文件 <a class="el" href="exception_8hpp_source.html">exception.hpp</a> 第 <a class="el" href="exception_8hpp_source.html#l00142">142</a> 行定义.</p>
 
 </div>
 </div>
@@ -281,9 +401,9 @@ template&lt;typename Error, <a class="el" href="group___type_traits_utilities.ht
 <p>获取错误信息 </p>
 <dl class="section return"><dt>返回</dt><dd>错误信息字符串 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="exception_8hpp_source.html">exception.hpp</a> 第 <a class="el" href="exception_8hpp_source.html#l00155">155</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="exception_8hpp_source.html">exception.hpp</a> 第 <a class="el" href="exception_8hpp_source.html#l00136">136</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="exception_8hpp_source.html#l00143">exception()</a> , 以及 <a class="el" href="group___thread_pool.html#gac0f18cc77f10e8256399e872c945265d">neforce::get_current_task_group()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="exception_8hpp_source.html#l00122">exception()</a>.</p>
 
 </div>
 </div>
@@ -304,7 +424,7 @@ template&lt;typename Error, <a class="el" href="group___type_traits_utilities.ht
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="structneforce_1_1exception.html">exception</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

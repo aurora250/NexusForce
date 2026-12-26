@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http3__stream__assembler" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::http3_stream_assembler</compoundname>
+    <includes refid="http3__protocol_8hpp" local="no">http3_protocol.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http3__stream__assembler_1aef9f5e3a13e19c611681f1df35047b97" prot="private" static="no" mutable="no">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::http::http3_stream_assembler::buffer_</definition>
+        <argsstring></argsstring>
+        <name>buffer_</name>
+        <qualifiedname>neforce::http::http3_stream_assembler::buffer_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="284" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="284" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__stream__assembler_1a37e9a996b9e86c675dba517550a6d4d7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http3_stream_assembler::feed</definition>
+        <argsstring>(const byte_t *data, size_t len)</argsstring>
+        <name>feed</name>
+        <qualifiedname>neforce::http::http3_stream_assembler::feed</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+<para>追加 QUIC 流字节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>长度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="292" column="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__stream__assembler_1a468e4981b55b98e07b7c5837c1c95e6e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http3_stream_assembler::next</definition>
+        <argsstring>(http3_frame &amp;frame, http3_error &amp;error)</argsstring>
+        <name>next</name>
+        <qualifiedname>neforce::http::http3_stream_assembler::next</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http3__frame" kindref="compound">http3_frame</ref> &amp;</type>
+          <declname>frame</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p3_1ga60970e0db5a69fc0d5bb0bcb7d48054e" kindref="member">http3_error</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+<para>取出下一个完整帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出帧 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出错误 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>有完整帧返回 true，数据不足返回 false 且不设置错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="300" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__stream__assembler_1aaead7ea45ff8b09ed97d78cf13f7d577" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::http::http3_stream_assembler::buffered_bytes</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>buffered_bytes</name>
+        <qualifiedname>neforce::http::http3_stream_assembler::buffered_bytes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="302" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__stream__assembler_1ac4a1ec1dfeb61c7b1e3f4428bc3a57dd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>optional&lt; uint64_t &gt; neforce::http::http3_stream_assembler::pending_frame_length</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>pending_frame_length</name>
+        <qualifiedname>neforce::http::http3_stream_assembler::pending_frame_length</qualifiedname>
+        <briefdescription>
+<para>读取缓冲中尚未完成的帧声明长度 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已包含完整类型与长度字段时返回长度，否则返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="308" column="15"/>
+        <references refid="classneforce_1_1http_1_1http3__stream__assembler_1ac4a1ec1dfeb61c7b1e3f4428bc3a57dd">pending_frame_length</references>
+        <referencedby refid="classneforce_1_1http_1_1http3__stream__assembler_1ac4a1ec1dfeb61c7b1e3f4428bc3a57dd">pending_frame_length</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__stream__assembler_1a3ca090d5f935f07e9b0c46ca6247791a" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http3_stream_assembler::clear</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>clear</name>
+        <qualifiedname>neforce::http::http3_stream_assembler::clear</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="310" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>QUIC 字节流到 HTTP/3 帧的增量重组器 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="282" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="282" bodyend="311"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http3__stream__assembler_1aef9f5e3a13e19c611681f1df35047b97" prot="private" virt="non-virtual"><scope>neforce::http::http3_stream_assembler</scope><name>buffer_</name></member>
+      <member refid="classneforce_1_1http_1_1http3__stream__assembler_1aaead7ea45ff8b09ed97d78cf13f7d577" prot="public" virt="non-virtual"><scope>neforce::http::http3_stream_assembler</scope><name>buffered_bytes</name></member>
+      <member refid="classneforce_1_1http_1_1http3__stream__assembler_1a3ca090d5f935f07e9b0c46ca6247791a" prot="public" virt="non-virtual"><scope>neforce::http::http3_stream_assembler</scope><name>clear</name></member>
+      <member refid="classneforce_1_1http_1_1http3__stream__assembler_1a37e9a996b9e86c675dba517550a6d4d7" prot="public" virt="non-virtual"><scope>neforce::http::http3_stream_assembler</scope><name>feed</name></member>
+      <member refid="classneforce_1_1http_1_1http3__stream__assembler_1a468e4981b55b98e07b7c5837c1c95e6e" prot="public" virt="non-virtual"><scope>neforce::http::http3_stream_assembler</scope><name>next</name></member>
+      <member refid="classneforce_1_1http_1_1http3__stream__assembler_1ac4a1ec1dfeb61c7b1e3f4428bc3a57dd" prot="public" virt="non-virtual"><scope>neforce::http::http3_stream_assembler</scope><name>pending_frame_length</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

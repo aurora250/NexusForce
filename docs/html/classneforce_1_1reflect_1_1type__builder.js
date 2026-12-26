@@ -15,6 +15,7 @@ var classneforce_1_1reflect_1_1type__builder =
     [ "property", "classneforce_1_1reflect_1_1type__builder.html#a1960ff53060cd1d15aeb6c2f590947ca", null ],
     [ "property", "classneforce_1_1reflect_1_1type__builder.html#aec7e4d35bee58f5e791d7dbfcfb7283f", null ],
     [ "readonly_property", "classneforce_1_1reflect_1_1type__builder.html#a93c4773b98864c239079273ca361e5bc", null ],
+    [ "signal", "classneforce_1_1reflect_1_1type__builder.html#a06e100ec7f58e3a72873fd3f494d9d0d", null ],
     [ "static_function", "classneforce_1_1reflect_1_1type__builder.html#aa3e2ba6db484d67c24c9ac9745912854", null ],
     [ "table_name", "classneforce_1_1reflect_1_1type__builder.html#aaa5ec023eb5c3de2e30a0ebecf6b00ed", null ]
 ];

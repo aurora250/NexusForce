@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1dns__resolver_1_1pending__entry" kind="struct" language="C++" prot="private">
+    <compoundname>neforce::dns_resolver::pending_entry</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1dns__resolver_1_1pending__entry_1ac9bf80d744d472467e47da3ddd0fe664" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1weak__ptr" kindref="compound">weak_ptr</ref>&lt; dns_query_state &gt;</type>
+        <definition>weak_ptr&lt;dns_query_state&gt; neforce::dns_resolver::pending_entry::op</definition>
+        <argsstring></argsstring>
+        <name>op</name>
+        <qualifiedname>neforce::dns_resolver::pending_entry::op</qualifiedname>
+        <briefdescription>
+<para>待处理查询操作 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" line="122" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__resolver_1_1pending__entry_1aa34f1e3e2419b4eae4f8009e1f853a2b" prot="public" static="no" mutable="no">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::dns_resolver::pending_entry::query_data</definition>
+        <argsstring></argsstring>
+        <name>query_data</name>
+        <qualifiedname>neforce::dns_resolver::pending_entry::query_data</qualifiedname>
+        <briefdescription>
+<para>查询数据 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" line="123" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__resolver_1_1pending__entry_1a529616c1400b06ec94b3adac6ae5d22b" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">steady_clock::time_point</ref></type>
+        <definition>steady_clock::time_point neforce::dns_resolver::pending_entry::created_at</definition>
+        <argsstring></argsstring>
+        <name>created_at</name>
+        <qualifiedname>neforce::dns_resolver::pending_entry::created_at</qualifiedname>
+        <briefdescription>
+<para>创建时间 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" line="124" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" bodystart="124" bodyend="124"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>neforce::dns_resolver::pending_entry</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>op</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>query_data</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>created_at</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="6">
+        <label>neforce::time_point&lt; steady_clock &gt;</label>
+        <link refid="structneforce_1_1time__point"/>
+      </node>
+      <node id="3">
+        <label>neforce::vector&lt; byte_t &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::weak_ptr&lt; dns_query_state &gt;</label>
+        <link refid="classneforce_1_1weak__ptr"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" line="121" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" bodystart="121" bodyend="125"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1dns__resolver_1_1pending__entry_1a529616c1400b06ec94b3adac6ae5d22b" prot="public" virt="non-virtual"><scope>neforce::dns_resolver::pending_entry</scope><name>created_at</name></member>
+      <member refid="structneforce_1_1dns__resolver_1_1pending__entry_1ac9bf80d744d472467e47da3ddd0fe664" prot="public" virt="non-virtual"><scope>neforce::dns_resolver::pending_entry</scope><name>op</name></member>
+      <member refid="structneforce_1_1dns__resolver_1_1pending__entry_1aa34f1e3e2419b4eae4f8009e1f853a2b" prot="public" virt="non-virtual"><scope>neforce::dns_resolver::pending_entry</scope><name>query_data</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

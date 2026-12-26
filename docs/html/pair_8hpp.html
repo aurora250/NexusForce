@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: pair.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('pair_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('pair_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -102,7 +123,7 @@ $(function(){initNavTree('pair_8hpp.html','',''); });
 </div><div class="textblock"><div class="dynheader">
 pair.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="pair_8hpp__incl.svg" width="528" height="672"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="pair_8hpp__incl.svg" width="558" height="582"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="pair_8hpp_source.html">浏览该文件的源代码.</a></p>
@@ -122,34 +143,34 @@ pair.hpp 的引用(Include)关系图:</div>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 类型定义</h2></td></tr>
-<tr class="memitem:ga097530af97a9274d9c9a35853cb9f31b" id="r_ga097530af97a9274d9c9a35853cb9f31b"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Index, typename... Types&gt; </td></tr>
-<tr class="memitem:ga097530af97a9274d9c9a35853cb9f31b template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="group___tuple.html#ga097530af97a9274d9c9a35853cb9f31b">neforce::tuple_element_t</a> = typename <a class="el" href="structneforce_1_1tuple__element.html">tuple_element</a>&lt;Index, Types...&gt;::type</td></tr>
+<tr class="memitem:ga097530af97a9274d9c9a35853cb9f31b" id="r_ga097530af97a9274d9c9a35853cb9f31b"><td class="memTemplParams" colspan="2">template&lt;size_t Index, typename... Types&gt; </td></tr>
+<tr class="memitem:ga097530af97a9274d9c9a35853cb9f31b template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="group___tuple.html#ga097530af97a9274d9c9a35853cb9f31b">neforce::tuple_element_t</a></td></tr>
 <tr class="memdesc:ga097530af97a9274d9c9a35853cb9f31b"><td class="mdescLeft">&#160;</td><td class="mdescRight">tuple_element的类型别名  <br /></td></tr>
-<tr class="memitem:ga5feed6585276180f8f2491c86ad79f16" id="r_ga5feed6585276180f8f2491c86ad79f16"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Index, typename... Types&gt; </td></tr>
-<tr class="memitem:ga5feed6585276180f8f2491c86ad79f16 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="group___tuple.html#ga5feed6585276180f8f2491c86ad79f16">neforce::tuple_extract_base_t</a> = typename <a class="el" href="structneforce_1_1tuple__element.html">tuple_element</a>&lt;Index, Types...&gt;::tuple_type</td></tr>
+<tr class="memitem:ga5feed6585276180f8f2491c86ad79f16" id="r_ga5feed6585276180f8f2491c86ad79f16"><td class="memTemplParams" colspan="2">template&lt;size_t Index, typename... Types&gt; </td></tr>
+<tr class="memitem:ga5feed6585276180f8f2491c86ad79f16 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="group___tuple.html#ga5feed6585276180f8f2491c86ad79f16">neforce::tuple_extract_base_t</a></td></tr>
 <tr class="memdesc:ga5feed6585276180f8f2491c86ad79f16"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取tuple元素基类型的类型别名  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:ga43dc955ddfb55d7bd1a4189d5e0c5901" id="r_ga43dc955ddfb55d7bd1a4189d5e0c5901"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Index, typename... Types&gt; </td></tr>
+<tr class="memitem:ga43dc955ddfb55d7bd1a4189d5e0c5901" id="r_ga43dc955ddfb55d7bd1a4189d5e0c5901"><td class="memTemplParams" colspan="2">template&lt;size_t Index, typename... Types&gt; </td></tr>
 <tr class="memitem:ga43dc955ddfb55d7bd1a4189d5e0c5901 template"><td class="memItemLeft">constexpr <a class="el" href="group___tuple.html#ga097530af97a9274d9c9a35853cb9f31b">tuple_element_t</a>&lt; Index, Types... &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="group___tuple.html#ga43dc955ddfb55d7bd1a4189d5e0c5901">neforce::get</a> (tuple&lt; Types... &gt; &amp;t)</td></tr>
 <tr class="memdesc:ga43dc955ddfb55d7bd1a4189d5e0c5901"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取元组中指定位置的元素引用  <br /></td></tr>
-<tr class="memitem:gaa263d280bd6deea8caaa192b92e2f03c" id="r_gaa263d280bd6deea8caaa192b92e2f03c"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Index, typename... Types&gt; </td></tr>
+<tr class="memitem:gaa263d280bd6deea8caaa192b92e2f03c" id="r_gaa263d280bd6deea8caaa192b92e2f03c"><td class="memTemplParams" colspan="2">template&lt;size_t Index, typename... Types&gt; </td></tr>
 <tr class="memitem:gaa263d280bd6deea8caaa192b92e2f03c template"><td class="memItemLeft">constexpr const <a class="el" href="group___tuple.html#ga097530af97a9274d9c9a35853cb9f31b">tuple_element_t</a>&lt; Index, Types... &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="group___tuple.html#gaa263d280bd6deea8caaa192b92e2f03c">neforce::get</a> (const tuple&lt; Types... &gt; &amp;t)</td></tr>
 <tr class="memdesc:gaa263d280bd6deea8caaa192b92e2f03c"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取元组中指定位置的元素常量引用  <br /></td></tr>
-<tr class="memitem:gafdb2684f2052a905f65b5630fdb8a85a" id="r_gafdb2684f2052a905f65b5630fdb8a85a"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Index, typename... Types&gt; </td></tr>
+<tr class="memitem:gafdb2684f2052a905f65b5630fdb8a85a" id="r_gafdb2684f2052a905f65b5630fdb8a85a"><td class="memTemplParams" colspan="2">template&lt;size_t Index, typename... Types&gt; </td></tr>
 <tr class="memitem:gafdb2684f2052a905f65b5630fdb8a85a template"><td class="memItemLeft">constexpr <a class="el" href="group___tuple.html#ga097530af97a9274d9c9a35853cb9f31b">tuple_element_t</a>&lt; Index, Types... &gt; &amp;&amp;&#160;</td><td class="memItemRight"><a class="el" href="group___tuple.html#gafdb2684f2052a905f65b5630fdb8a85a">neforce::get</a> (tuple&lt; Types... &gt; &amp;&amp;t)</td></tr>
 <tr class="memdesc:gafdb2684f2052a905f65b5630fdb8a85a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取元组中指定位置的元素右值引用  <br /></td></tr>
-<tr class="memitem:gac33b0b5b0e8f4792d827ed770a6ff9fc" id="r_gac33b0b5b0e8f4792d827ed770a6ff9fc"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Index, typename... Types&gt; </td></tr>
+<tr class="memitem:gac33b0b5b0e8f4792d827ed770a6ff9fc" id="r_gac33b0b5b0e8f4792d827ed770a6ff9fc"><td class="memTemplParams" colspan="2">template&lt;size_t Index, typename... Types&gt; </td></tr>
 <tr class="memitem:gac33b0b5b0e8f4792d827ed770a6ff9fc template"><td class="memItemLeft">constexpr const <a class="el" href="group___tuple.html#ga097530af97a9274d9c9a35853cb9f31b">tuple_element_t</a>&lt; Index, Types... &gt; &amp;&amp;&#160;</td><td class="memItemRight"><a class="el" href="group___tuple.html#gac33b0b5b0e8f4792d827ed770a6ff9fc">neforce::get</a> (const tuple&lt; Types... &gt; &amp;&amp;t)</td></tr>
 <tr class="memdesc:gac33b0b5b0e8f4792d827ed770a6ff9fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取元组中指定位置的元素常量右值引用  <br /></td></tr>
 <tr class="memitem:ga8ba7be57322c36c8bc13d6c50dbc0c4c" id="r_ga8ba7be57322c36c8bc13d6c50dbc0c4c"><td class="memTemplParams" colspan="2">template&lt;typename T1, typename T2&gt; </td></tr>
 <tr class="memitem:ga8ba7be57322c36c8bc13d6c50dbc0c4c template"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; <a class="el" href="group___reference_wrapper.html#ga956c157e4c8b4f329dbc718f411ac82d">unwrap_ref_decay_t</a>&lt; T1 &gt;, <a class="el" href="group___reference_wrapper.html#ga956c157e4c8b4f329dbc718f411ac82d">unwrap_ref_decay_t</a>&lt; T2 &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="group___pair.html#ga8ba7be57322c36c8bc13d6c50dbc0c4c">neforce::make_pair</a> (T1 &amp;&amp;x, T2 &amp;&amp;y) noexcept(<a class="el" href="structneforce_1_1conjunction.html">conjunction</a>&lt; <a class="el" href="structneforce_1_1is__nothrow__constructible.html">is_nothrow_constructible</a>&lt; <a class="el" href="group___reference_wrapper.html#ga956c157e4c8b4f329dbc718f411ac82d">unwrap_ref_decay_t</a>&lt; T1 &gt;, T1 &gt;, <a class="el" href="structneforce_1_1is__nothrow__constructible.html">is_nothrow_constructible</a>&lt; <a class="el" href="group___reference_wrapper.html#ga956c157e4c8b4f329dbc718f411ac82d">unwrap_ref_decay_t</a>&lt; T2 &gt;, T2 &gt; &gt;::value)</td></tr>
 <tr class="memdesc:ga8ba7be57322c36c8bc13d6c50dbc0c4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建pair的辅助函数  <br /></td></tr>
-<tr class="memitem:ga99595d1f405e40ccf972afe97ed9a9d5" id="r_ga99595d1f405e40ccf972afe97ed9a9d5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___tuple.html#ga99595d1f405e40ccf972afe97ed9a9d5">neforce::NEFORCE_MACRO_RANGES_CV</a> (__NEFORCE_BUILD_PAIR_TUPLE_SIZE) template&lt; <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Index</td></tr>
+<tr class="memitem:ga99595d1f405e40ccf972afe97ed9a9d5" id="r_ga99595d1f405e40ccf972afe97ed9a9d5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___tuple.html#ga99595d1f405e40ccf972afe97ed9a9d5">neforce::NEFORCE_MACRO_RANGES_CV</a> (__NEFORCE_BUILD_PAIR_TUPLE_SIZE) template&lt; size_t Index</td></tr>
 <tr class="memdesc:ga99595d1f405e40ccf972afe97ed9a9d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">pair的tuple_element特化  <br /></td></tr>
 <tr class="memitem:ga0bd58441fee15a185828d62a7eb6ac9a" id="r_ga0bd58441fee15a185828d62a7eb6ac9a"><td class="memTemplParams" colspan="2">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Index, typename T1, typename T2&gt; </td></tr>
+template&lt;size_t Index, typename T1, typename T2&gt; </td></tr>
 <tr class="memitem:ga0bd58441fee15a185828d62a7eb6ac9a template"><td class="memItemLeft">constexpr <a class="el" href="group___tuple.html#ga097530af97a9274d9c9a35853cb9f31b">tuple_element_t</a>&lt; Index, <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; T1, T2 &gt; &gt; &amp;&#160;</td><td class="memItemRight"><b>neforce::get</b> (<a class="el" href="structneforce_1_1pair.html">pair</a>&lt; T1, T2 &gt; &amp;pir) noexcept</td></tr>
 <tr class="memdesc:ga0bd58441fee15a185828d62a7eb6ac9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">按索引获取pair元素的左值引用 <br /></td></tr>
 <tr class="memitem:ga122d6745f41620c9a7ac052eb3fd77d8" id="r_ga122d6745f41620c9a7ac052eb3fd77d8"><td class="memTemplParams" colspan="2">
@@ -161,7 +182,7 @@ template&lt;typename T2, typename T1&gt; </td></tr>
 <tr class="memitem:ga122d6745f41620c9a7ac052eb3fd77d8 template"><td class="memItemLeft">constexpr T2 &amp;&#160;</td><td class="memItemRight"><b>neforce::get</b> (<a class="el" href="structneforce_1_1pair.html">pair</a>&lt; T1, T2 &gt; &amp;pir) noexcept</td></tr>
 <tr class="memdesc:ga122d6745f41620c9a7ac052eb3fd77d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">按类型获取pair第二个元素的左值引用 <br /></td></tr>
 <tr class="memitem:ga18e7bb52f761110c0b16adb5f7be2f3c" id="r_ga18e7bb52f761110c0b16adb5f7be2f3c"><td class="memTemplParams" colspan="2">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Index, typename T1, typename T2&gt; </td></tr>
+template&lt;size_t Index, typename T1, typename T2&gt; </td></tr>
 <tr class="memitem:ga18e7bb52f761110c0b16adb5f7be2f3c template"><td class="memItemLeft">constexpr const <a class="el" href="group___tuple.html#ga097530af97a9274d9c9a35853cb9f31b">tuple_element_t</a>&lt; Index, <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; T1, T2 &gt; &gt; &amp;&#160;</td><td class="memItemRight"><b>neforce::get</b> (const <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; T1, T2 &gt; &amp;pir) noexcept</td></tr>
 <tr class="memdesc:ga18e7bb52f761110c0b16adb5f7be2f3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">按索引获取pair元素的const左值引用 <br /></td></tr>
 <tr class="memitem:gaa122cd0a4bb22bb24360975dfd903aae" id="r_gaa122cd0a4bb22bb24360975dfd903aae"><td class="memTemplParams" colspan="2">
@@ -173,7 +194,7 @@ template&lt;typename T2, typename T1&gt; </td></tr>
 <tr class="memitem:gaa122cd0a4bb22bb24360975dfd903aae template"><td class="memItemLeft">constexpr const T2 &amp;&#160;</td><td class="memItemRight"><b>neforce::get</b> (const <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; T1, T2 &gt; &amp;pir) noexcept</td></tr>
 <tr class="memdesc:gaa122cd0a4bb22bb24360975dfd903aae"><td class="mdescLeft">&#160;</td><td class="mdescRight">按类型获取pair第二个元素的const左值引用 <br /></td></tr>
 <tr class="memitem:gac464109c4cb1b73411031e7f25d97173" id="r_gac464109c4cb1b73411031e7f25d97173"><td class="memTemplParams" colspan="2">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Index, typename T1, typename T2&gt; </td></tr>
+template&lt;size_t Index, typename T1, typename T2&gt; </td></tr>
 <tr class="memitem:gac464109c4cb1b73411031e7f25d97173 template"><td class="memItemLeft">constexpr <a class="el" href="group___tuple.html#ga097530af97a9274d9c9a35853cb9f31b">tuple_element_t</a>&lt; Index, <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; T1, T2 &gt; &gt; &amp;&amp;&#160;</td><td class="memItemRight"><b>neforce::get</b> (<a class="el" href="structneforce_1_1pair.html">pair</a>&lt; T1, T2 &gt; &amp;&amp;pir) noexcept</td></tr>
 <tr class="memdesc:gac464109c4cb1b73411031e7f25d97173"><td class="mdescLeft">&#160;</td><td class="mdescRight">按索引获取pair元素的右值引用 <br /></td></tr>
 <tr class="memitem:ga1fbf970cff0e7b43cfcd5498f4c84de9" id="r_ga1fbf970cff0e7b43cfcd5498f4c84de9"><td class="memTemplParams" colspan="2">
@@ -185,7 +206,7 @@ template&lt;typename T2, typename T1&gt; </td></tr>
 <tr class="memitem:ga1fbf970cff0e7b43cfcd5498f4c84de9 template"><td class="memItemLeft">constexpr T2 &amp;&amp;&#160;</td><td class="memItemRight"><b>neforce::get</b> (<a class="el" href="structneforce_1_1pair.html">pair</a>&lt; T1, T2 &gt; &amp;&amp;pir) noexcept</td></tr>
 <tr class="memdesc:ga1fbf970cff0e7b43cfcd5498f4c84de9"><td class="mdescLeft">&#160;</td><td class="mdescRight">按类型获取pair第二个元素的右值引用 <br /></td></tr>
 <tr class="memitem:gad84565a22b875db0bd83b67050ea28d9" id="r_gad84565a22b875db0bd83b67050ea28d9"><td class="memTemplParams" colspan="2">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Index, typename T1, typename T2&gt; </td></tr>
+template&lt;size_t Index, typename T1, typename T2&gt; </td></tr>
 <tr class="memitem:gad84565a22b875db0bd83b67050ea28d9 template"><td class="memItemLeft">constexpr const <a class="el" href="group___tuple.html#ga097530af97a9274d9c9a35853cb9f31b">tuple_element_t</a>&lt; Index, <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; T1, T2 &gt; &gt; &amp;&amp;&#160;</td><td class="memItemRight"><b>neforce::get</b> (const <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; T1, T2 &gt; &amp;&amp;pir) noexcept</td></tr>
 <tr class="memdesc:gad84565a22b875db0bd83b67050ea28d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">按索引获取pair元素的const右值引用 <br /></td></tr>
 <tr class="memitem:ga3a99d4d92b310a98e797e1d3faf90b23" id="r_ga3a99d4d92b310a98e797e1d3faf90b23"><td class="memTemplParams" colspan="2">
@@ -200,7 +221,7 @@ template&lt;typename T2, typename T1&gt; </td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
 <tr class="memitem:ga0f12ee48accc173d7dc0448503e819a6" id="r_ga0f12ee48accc173d7dc0448503e819a6"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga0f12ee48accc173d7dc0448503e819a6 template"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___tuple.html#ga0f12ee48accc173d7dc0448503e819a6">neforce::tuple_size_v</a> = <a class="el" href="structneforce_1_1tuple__size.html">tuple_size</a>&lt;<a class="el" href="group___remove_qualifiers.html#ga878454a8799ed6276098016ab4bd5975">remove_cvref_t</a>&lt;T&gt;&gt;::value</td></tr>
+<tr class="memitem:ga0f12ee48accc173d7dc0448503e819a6 template"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="group___tuple.html#ga0f12ee48accc173d7dc0448503e819a6">neforce::tuple_size_v</a></td></tr>
 <tr class="memdesc:ga0f12ee48accc173d7dc0448503e819a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">tuple_size的类型别名  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -222,7 +243,7 @@ template&lt;typename T2, typename T1&gt; </td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>utility</b></li><li class="navelem"><a href="pair_8hpp.html">pair.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

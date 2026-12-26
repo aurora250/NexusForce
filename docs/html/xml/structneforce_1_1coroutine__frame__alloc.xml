@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1coroutine__frame__alloc" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::coroutine_frame_alloc</compoundname>
+    <derivedcompoundref refid="structneforce_1_1generator_1_1promise__type" prot="public" virt="non-virtual">neforce::generator&lt; T &gt;::promise_type</derivedcompoundref>
+    <derivedcompoundref refid="structneforce_1_1task_1_1promise__type" prot="public" virt="non-virtual">neforce::task&lt; T &gt;::promise_type</derivedcompoundref>
+    <derivedcompoundref refid="structneforce_1_1task_3_01void_01_4_1_1promise__type" prot="public" virt="non-virtual">neforce::task&lt; void &gt;::promise_type</derivedcompoundref>
+    <includes refid="frame__alloc_8hpp" local="no">frame_alloc.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1coroutine__frame__alloc_1ae661d9213bd8f56575b7a7dff953d3e7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>static void * neforce::coroutine_frame_alloc::operator new</definition>
+        <argsstring>(size_t size)</argsstring>
+        <name>operator new</name>
+        <qualifiedname>neforce::coroutine_frame_alloc::operator new</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>分配协程帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>帧大小 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>对齐到 64 字节的帧地址 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1allocate__exception" kindref="compound">allocate_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/frame_alloc.hpp" line="25" column="17"/>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1coroutine__frame__alloc_1aca11f05cdc90fce55bda637d7f96c501" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::coroutine_frame_alloc::operator delete</definition>
+        <argsstring>(void *ptr, size_t size) noexcept</argsstring>
+        <name>operator delete</name>
+        <qualifiedname>neforce::coroutine_frame_alloc::operator delete</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>ptr</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>释放协程帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ptr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>帧地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>帧大小 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/frame_alloc.hpp" line="32" column="17"/>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>协程帧分配器基类 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="warning"><para>协程帧按 64 字节对齐，协程体内不要使用对齐要求超过 64 字节的局部对象 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>neforce::coroutine_frame_alloc</label>
+        <link refid="structneforce_1_1coroutine__frame__alloc"/>
+      </node>
+      <node id="2">
+        <label>neforce::generator&lt; T &gt;::promise_type</label>
+        <link refid="structneforce_1_1generator_1_1promise__type"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::task&lt; T &gt;::promise_type</label>
+        <link refid="structneforce_1_1task_1_1promise__type"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/frame_alloc.hpp" line="18" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/frame_alloc.hpp" bodystart="18" bodyend="33"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1coroutine__frame__alloc_1aca11f05cdc90fce55bda637d7f96c501" prot="public" virt="non-virtual"><scope>neforce::coroutine_frame_alloc</scope><name>operator delete</name></member>
+      <member refid="structneforce_1_1coroutine__frame__alloc_1ae661d9213bd8f56575b7a7dff953d3e7" prot="public" virt="non-virtual"><scope>neforce::coroutine_frame_alloc</scope><name>operator new</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

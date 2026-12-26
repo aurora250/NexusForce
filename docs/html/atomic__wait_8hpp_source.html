@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: atomic_wait.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('atomic__wait_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('atomic__wait_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -92,13 +113,13 @@ $(function(){initNavTree('atomic__wait_8hpp_source.html','',''); });
   <div class="headertitle"><div class="title">atomic_wait.hpp</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="atomic__wait_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_ATOMIC_WAIT_HPP__</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_ATOMIC_WAIT_HPP__</span></div>
+<a href="atomic__wait_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ATOMIC_ATOMIC_WAIT_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ATOMIC_ATOMIC_WAIT_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="futex_8hpp.html">NeForce/core/async/futex.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="this__thread_8hpp.html">NeForce/core/async/this_thread.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="memory_2memory_8hpp.html">NeForce/core/memory/memory.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="memory_2memory_8hpp.html">NeForce/core/memory/memory.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="futex_8hpp.html">NeForce/core/sync/futex.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="this__thread_8hpp.html">NeForce/core/thread/this_thread.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
@@ -177,7 +198,7 @@ $(function(){initNavTree('atomic__wait_8hpp_source.html','',''); });
 <div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="preprocessor">#else</span></div>
 <div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>            __atomic_fetch_add(addr, 1, __ATOMIC_SEQ_CST);</div>
 <div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>            all = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>            <a class="code hl_variable" href="group___range_views.html#gaed0b852006bf1c8967f6988113cd2f63">all</a> = <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        }</div>
 <div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        <span class="keywordflow">if</span> (bare || waiter_waiting()) {</div>
 <div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>            <a class="code hl_function" href="group___futex.html#ga47d00f8c3f69b3d4df4922a9f602aaaa">futex_notify</a>(addr, all);</div>
@@ -185,15 +206,15 @@ $(function(){initNavTree('atomic__wait_8hpp_source.html','',''); });
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    }</div>
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span></div>
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keyword">static</span> waiter_pool_base&amp; waiter_for(<span class="keyword">const</span> <span class="keywordtype">void</span>* addr) <span class="keyword">noexcept</span> {</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> pool_size = 16;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <span class="keyword">constexpr</span> uintptr_t pool_size = 16;</div>
 <div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        <span class="keyword">static</span> waiter_pool_base waiter[pool_size];</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        <span class="keyword">const</span> <span class="keyword">auto</span> key = (<span class="keyword">reinterpret_cast&lt;</span><a class="code hl_typedef" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a><span class="keyword">&gt;</span>(addr) &gt;&gt; 2) % pool_size;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        <span class="keyword">const</span> <span class="keyword">auto</span> key = (<span class="keyword">reinterpret_cast&lt;</span>uintptr_t<span class="keyword">&gt;</span>(addr) &gt;&gt; 2) % pool_size;</div>
 <div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        <span class="keywordflow">return</span> waiter[key];</div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    }</div>
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>};</div>
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span></div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="keyword">struct </span>waiter_pool : waiter_pool_base {</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    NEFORCE_ALWAYS_INLINE <span class="keywordtype">void</span> waiter_do_wait(platform_wait_t* addr, <span class="keyword">const</span> platform_wait_t old) <span class="keyword">const</span> <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keywordtype">void</span> waiter_do_wait(platform_wait_t* addr, <span class="keyword">const</span> platform_wait_t old) <span class="keyword">const</span> <span class="keyword">noexcept</span> {</div>
 <div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        _NEFORCE <a class="code hl_function" href="group___futex.html#gac3becd0474f931575fafc2ebca61adc6">futex_wait</a>(addr, old);</div>
 <div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    }</div>
 <div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>};</div>
@@ -207,12 +228,12 @@ $(function(){initNavTree('atomic__wait_8hpp_source.html','',''); });
 <div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>            is_scalar_v&lt;U&gt; &amp;&amp; <span class="keyword">sizeof</span>(U) == <span class="keyword">sizeof</span>(platform_wait_t) &amp;&amp; <span class="keyword">alignof</span>(U*) &gt;= <span class="keyword">alignof</span>(platform_wait_t);</div>
 <div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
 <div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U, enable_if_t&lt;platform_wait_val<span class="keywordtype">id</span>_v&lt;U&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    NEFORCE_ALWAYS_INLINE <span class="keyword">static</span> <span class="keywordtype">void</span> waiter_do_spin_v_impl(platform_wait_t* <span class="comment">/*unused*/</span>, <span class="keyword">const</span> U&amp; old,</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">static</span> <span class="keywordtype">void</span> waiter_do_spin_v_impl(platform_wait_t* <span class="comment">/*unused*/</span>, <span class="keyword">const</span> U&amp; old,</div>
 <div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>                                                            platform_wait_t&amp; value) {</div>
 <div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        _NEFORCE <a class="code hl_function" href="group___memory_functions.html#ga5e08d60da165a1ac99e892d9efa6626f">memory_copy</a>(&amp;value, &amp;old, <span class="keyword">sizeof</span>(value));</div>
 <div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    }</div>
 <div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U, enable_if_t&lt;!platform_wait_val<span class="keywordtype">id</span>_v&lt;U&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    NEFORCE_ALWAYS_INLINE <span class="keyword">static</span> <span class="keywordtype">void</span> waiter_do_spin_v_impl(platform_wait_t* addr, <span class="keyword">const</span> U&amp; <span class="comment">/*unused*/</span>,</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">static</span> <span class="keywordtype">void</span> waiter_do_spin_v_impl(platform_wait_t* addr, <span class="keyword">const</span> U&amp; <span class="comment">/*unused*/</span>,</div>
 <div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>                                                            platform_wait_t&amp; value) {</div>
 <div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="preprocessor">#ifdef NEFORCE_PLATFORM_WINDOWS</span></div>
 <div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        value = ::_InterlockedExchangeAdd(addr, 0);</div>
@@ -290,18 +311,18 @@ $(function(){initNavTree('atomic__wait_8hpp_source.html','',''); });
 <div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span> </div>
 <div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span><span class="keyword">private</span>:</div>
 <div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> Wait = EntersWait::value, enable_if_t&lt;Wait, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    NEFORCE_ALWAYS_INLINE <span class="keywordtype">void</span> enter() const noexcept {</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keywordtype">void</span> enter() const noexcept {</div>
 <div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>        waiter_.waiter_enter_wait();</div>
 <div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    }</div>
 <div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> Wait = EntersWait::value, enable_if_t&lt;!Wait, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    NEFORCE_ALWAYS_INLINE <span class="keywordtype">void</span> enter() const noexcept {}</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keywordtype">void</span> enter() const noexcept {}</div>
 <div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span> </div>
 <div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> Wait = EntersWait::value, enable_if_t&lt;Wait, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    NEFORCE_ALWAYS_INLINE <span class="keywordtype">void</span> leave() const noexcept {</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keywordtype">void</span> leave() const noexcept {</div>
 <div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>        waiter_.waiter_leave_wait();</div>
 <div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    }</div>
 <div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    <span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> Wait = EntersWait::value, enable_if_t&lt;!Wait, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    NEFORCE_ALWAYS_INLINE <span class="keywordtype">void</span> leave() const noexcept {}</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keywordtype">void</span> leave() const noexcept {}</div>
 <div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span> </div>
 <div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span><span class="keyword">public</span>:</div>
 <div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
@@ -368,7 +389,7 @@ $(function(){initNavTree('atomic__wait_8hpp_source.html','',''); });
 <div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span> <span class="comment">// AsyncComponents</span></div>
 <div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span> </div>
 <div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_ATOMIC_WAIT_HPP__</span></div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ATOMIC_ATOMIC_WAIT_HPP__</span></div>
 <div class="ttc" id="afutex_8hpp_html"><div class="ttname"><a href="futex_8hpp.html">futex.hpp</a></div><div class="ttdoc">快速用户空间互斥锁</div></div>
 <div class="ttc" id="agroup___atomic_operations_html_ga8c89443dcfc10dc33425c5e39196cf09"><div class="ttname"><a href="group___atomic_operations.html#ga8c89443dcfc10dc33425c5e39196cf09">neforce::atomic_wait_address_v</a></div><div class="ttdeci">void atomic_wait_address_v(const T *addr, T old, Func f) noexcept</div><div class="ttdoc">基于值的原子等待</div><div class="ttdef"><b>定义</b> <a href="#l00418">atomic_wait.hpp:418</a></div></div>
 <div class="ttc" id="agroup___atomic_operations_html_gae06adb4c7ce500e642f4fa53f1c5411d"><div class="ttname"><a href="group___atomic_operations.html#gae06adb4c7ce500e642f4fa53f1c5411d">neforce::atomic_wait_address</a></div><div class="ttdeci">void atomic_wait_address(const T *addr, Pred pred) noexcept</div><div class="ttdoc">基于谓词的原子等待</div><div class="ttdef"><b>定义</b> <a href="#l00433">atomic_wait.hpp:433</a></div></div>
@@ -378,8 +399,9 @@ $(function(){initNavTree('atomic__wait_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___futex_html_ga6f85f98f5266663425a7c56be8ecda52"><div class="ttname"><a href="group___futex.html#ga6f85f98f5266663425a7c56be8ecda52">neforce::platform_wait_t</a></div><div class="ttdeci">long platform_wait_t</div><div class="ttdoc">平台等待类型别名</div><div class="ttdef"><b>定义</b> <a href="futex_8hpp_source.html#l00032">futex.hpp:32</a></div></div>
 <div class="ttc" id="agroup___futex_html_gac3becd0474f931575fafc2ebca61adc6"><div class="ttname"><a href="group___futex.html#gac3becd0474f931575fafc2ebca61adc6">neforce::futex_wait</a></div><div class="ttdeci">void futex_wait(void *addr, platform_wait_t value) noexcept</div><div class="ttdoc">无限期等待FUTEX</div></div>
 <div class="ttc" id="agroup___futex_html_gga46c7c798c7a2372b1fc794f41e040bcca49256b9819abacbb8e6e031a03abe81b"><div class="ttname"><a href="group___futex.html#gga46c7c798c7a2372b1fc794f41e040bcca49256b9819abacbb8e6e031a03abe81b">neforce::futex_wait_flags::wait</a></div><div class="ttdeci">@ wait</div><div class="ttdoc">等待操作</div><div class="ttdef"><b>定义</b> <a href="futex_8hpp_source.html#l00052">futex.hpp:52</a></div></div>
-<div class="ttc" id="agroup___memory_functions_html_ga5e08d60da165a1ac99e892d9efa6626f"><div class="ttname"><a href="group___memory_functions.html#ga5e08d60da165a1ac99e892d9efa6626f">neforce::memory_copy</a></div><div class="ttdeci">constexpr void * memory_copy(void *__restrict dest, const void *__restrict src, size_t count) noexcept</div><div class="ttdoc">从源内存复制到目标内存</div><div class="ttdef"><b>定义</b> <a href="memory_2memory_8hpp_source.html#l00029">memory/memory.hpp:29</a></div></div>
-<div class="ttc" id="agroup___platform_dependent_types_html_gaa03798c82727c805d232ff715aa36c1d"><div class="ttname"><a href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">neforce::uintptr_t</a></div><div class="ttdeci">uint64_t uintptr_t</div><div class="ttdoc">可容纳指针的无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00193">typeinfo/types.hpp:193</a></div></div>
+<div class="ttc" id="agroup___memory_functions_html_ga5e08d60da165a1ac99e892d9efa6626f"><div class="ttname"><a href="group___memory_functions.html#ga5e08d60da165a1ac99e892d9efa6626f">neforce::memory_copy</a></div><div class="ttdeci">constexpr void * memory_copy(void *__restrict dest, const void *__restrict src, size_t count) noexcept</div><div class="ttdoc">从源内存复制到目标内存</div><div class="ttdef"><b>定义</b> <a href="memory_2memory_8hpp_source.html#l00031">memory/memory.hpp:31</a></div></div>
+<div class="ttc" id="agroup___performance_hints_html_gaadb356601f82fbef50459825de7f5ebf"><div class="ttname"><a href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a></div><div class="ttdeci">#define NEFORCE_ALWAYS_INLINE</div><div class="ttdoc">强制编译器内联函数</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00797">c++config.hpp:797</a></div></div>
+<div class="ttc" id="agroup___range_views_html_gaed0b852006bf1c8967f6988113cd2f63"><div class="ttname"><a href="group___range_views.html#gaed0b852006bf1c8967f6988113cd2f63">neforce::ranges::all</a></div><div class="ttdeci">constexpr all_view_factory all</div><div class="ttdoc">全局 all 视图工厂对象，用于把任意 range 统一转换为 view</div><div class="ttdef"><b>定义</b> <a href="ref__view_8hpp_source.html#l00284">ref_view.hpp:284</a></div></div>
 <div class="ttc" id="amemory_2memory_8hpp_html"><div class="ttname"><a href="memory_2memory_8hpp.html">memory.hpp</a></div><div class="ttdoc">内存操作函数</div></div>
 <div class="ttc" id="astructneforce_1_1default__spin__policy_html"><div class="ttname"><a href="structneforce_1_1default__spin__policy.html">neforce::default_spin_policy</a></div><div class="ttdoc">默认自旋策略</div><div class="ttdef"><b>定义</b> <a href="#l00034">atomic_wait.hpp:34</a></div></div>
 <div class="ttc" id="athis__thread_8hpp_html"><div class="ttname"><a href="this__thread_8hpp.html">this_thread.hpp</a></div><div class="ttdoc">当前线程操作</div></div>
@@ -389,8 +411,8 @@ $(function(){initNavTree('atomic__wait_8hpp_source.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><a href="atomic__wait_8hpp.html">atomic_wait.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>atomic</b></li><li class="navelem"><a href="atomic__wait_8hpp.html">atomic_wait.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

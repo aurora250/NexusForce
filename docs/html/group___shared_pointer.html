@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 共享智能指针</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___shared_pointer.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___shared_pointer.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -156,7 +177,7 @@ template&lt;typename T, typename U&gt; </td></tr>
 <tr class="memitem:gacdaa04ead5936b6c9e0f024297dcf54f template"><td class="memItemLeft"><a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;!<a class="el" href="group___base_type_qualifier_check.html#gadd4cbcadd3a736cf8023337e4fd2c095">is_unbounded_array_v</a>&lt; T &gt; &amp;&amp;<a class="el" href="group___type_special_member_function_checks.html#ga12720172ab726e4cf98a10c97b913f6d">is_constructible_v</a>&lt; T, Args... &gt;, <a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; T &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gacdaa04ead5936b6c9e0f024297dcf54f">neforce::make_shared</a> (Args &amp;&amp;... args)</td></tr>
 <tr class="memdesc:gacdaa04ead5936b6c9e0f024297dcf54f"><td class="mdescLeft">&#160;</td><td class="mdescRight">融合分配创建共享指针  <br /></td></tr>
 <tr class="memitem:gad4c587b912dbadc84d237239630fc303" id="r_gad4c587b912dbadc84d237239630fc303"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gad4c587b912dbadc84d237239630fc303 template"><td class="memItemLeft"><a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___base_type_qualifier_check.html#gadd4cbcadd3a736cf8023337e4fd2c095">is_unbounded_array_v</a>&lt; T &gt;, <a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; T &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gad4c587b912dbadc84d237239630fc303">neforce::make_shared</a> (const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> len)</td></tr>
+<tr class="memitem:gad4c587b912dbadc84d237239630fc303 template"><td class="memItemLeft"><a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___base_type_qualifier_check.html#gadd4cbcadd3a736cf8023337e4fd2c095">is_unbounded_array_v</a>&lt; T &gt;, <a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; T &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gad4c587b912dbadc84d237239630fc303">neforce::make_shared</a> (const size_t len)</td></tr>
 <tr class="memdesc:gad4c587b912dbadc84d237239630fc303"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建动态数组的共享指针  <br /></td></tr>
 <tr class="memitem:gac6f725779c1020a14ca9faf6f99223cc" id="r_gac6f725779c1020a14ca9faf6f99223cc"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Alloc, typename... Args&gt; </td></tr>
 <tr class="memitem:gac6f725779c1020a14ca9faf6f99223cc template"><td class="memItemLeft"><a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;!<a class="el" href="group___base_type_qualifier_check.html#gadb7549069d9c2c3522c7dbf74547d4db">is_array_v</a>&lt; T &gt; &amp;&amp;<a class="el" href="group___type_special_member_function_checks.html#ga12720172ab726e4cf98a10c97b913f6d">is_constructible_v</a>&lt; T, Args... &gt;, <a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; T &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gac6f725779c1020a14ca9faf6f99223cc">neforce::allocate_shared</a> (Alloc &amp;alloc, Args &amp;&amp;... args)</td></tr>
@@ -225,7 +246,7 @@ template&lt;typename T, typename Alloc, typename... Args&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="shared__ptr_8hpp_source.html">shared_ptr.hpp</a> 第 <a class="el" href="shared__ptr_8hpp_source.html#l00913">913</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="allocator__traits_8hpp_source.html#l00180">neforce::allocator_traits&lt; Alloc &gt;::allocate()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00913">allocate_shared()</a>, <a class="el" href="allocator__traits_8hpp_source.html#l00201">neforce::allocator_traits&lt; Alloc &gt;::construct()</a>, <a class="el" href="construct_8hpp_source.html#l00033">construct()</a>, <a class="el" href="allocator__traits_8hpp_source.html#l00190">neforce::allocator_traits&lt; Alloc &gt;::deallocate()</a>, <a class="el" href="allocator__traits_8hpp_source.html#l00213">neforce::allocator_traits&lt; Alloc &gt;::destroy()</a>, <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>, <a class="el" href="type__traits_8hpp_source.html#l02374">is_constructible_v</a> , 以及 <a class="el" href="algorithm_2compare_8hpp_source.html#l00133">max()</a>.</p>
+<p class="reference">引用了 <a class="el" href="allocator__traits_8hpp_source.html#l00226">neforce::allocator_traits&lt; Alloc &gt;::allocate()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00913">allocate_shared()</a>, <a class="el" href="allocator__traits_8hpp_source.html#l00247">neforce::allocator_traits&lt; Alloc &gt;::construct()</a>, <a class="el" href="construct_8hpp_source.html#l00039">construct()</a>, <a class="el" href="allocator__traits_8hpp_source.html#l00236">neforce::allocator_traits&lt; Alloc &gt;::deallocate()</a>, <a class="el" href="allocator__traits_8hpp_source.html#l00259">neforce::allocator_traits&lt; Alloc &gt;::destroy()</a>, <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>, <a class="el" href="type__traits_8hpp_source.html#l02374">is_constructible_v</a> , 以及 <a class="el" href="algorithm_2compare_8hpp_source.html#l00133">max()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="shared__ptr_8hpp_source.html#l00913">allocate_shared()</a>.</p>
 
@@ -268,7 +289,7 @@ template&lt;typename T, typename U&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="shared__ptr_8hpp_source.html#l00976">const_pointer_cast()</a> , 以及 <a class="el" href="shared__ptr_8hpp_source.html#l00580">neforce::shared_ptr&lt; T &gt;::get()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="shared__ptr_8hpp_source.html#l00976">const_pointer_cast()</a>, <a class="el" href="group___unique_pointer.html#ga30c55b284981feaf524811a4acc244c1">const_pointer_cast()</a> , 以及 <a class="el" href="unique__ptr_8hpp_source.html#l00894">const_pointer_cast()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="shared__ptr_8hpp_source.html#l00976">const_pointer_cast()</a>, <a class="el" href="group___unique_pointer.html#ga30c55b284981feaf524811a4acc244c1">const_pointer_cast()</a> , 以及 <a class="el" href="unique__ptr_8hpp_source.html#l00897">const_pointer_cast()</a>.</p>
 
 </div>
 </div>
@@ -309,7 +330,7 @@ template&lt;typename T, typename U&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="shared__ptr_8hpp_source.html#l01000">dynamic_pointer_cast()</a> , 以及 <a class="el" href="shared__ptr_8hpp_source.html#l00580">neforce::shared_ptr&lt; T &gt;::get()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="shared__ptr_8hpp_source.html#l01000">dynamic_pointer_cast()</a>, <a class="el" href="group___unique_pointer.html#ga9f551d47c8cc9a02ca758cd00ed7cae9">dynamic_pointer_cast()</a> , 以及 <a class="el" href="unique__ptr_8hpp_source.html#l00926">dynamic_pointer_cast()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="shared__ptr_8hpp_source.html#l01000">dynamic_pointer_cast()</a>, <a class="el" href="group___unique_pointer.html#ga9f551d47c8cc9a02ca758cd00ed7cae9">dynamic_pointer_cast()</a> , 以及 <a class="el" href="unique__ptr_8hpp_source.html#l00929">dynamic_pointer_cast()</a>.</p>
 
 </div>
 </div>
@@ -355,9 +376,9 @@ template&lt;typename T, typename... Args&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="shared__ptr_8hpp_source.html">shared_ptr.hpp</a> 第 <a class="el" href="shared__ptr_8hpp_source.html#l00849">849</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="construct_8hpp_source.html#l00033">construct()</a>, <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>, <a class="el" href="type__traits_8hpp_source.html#l02374">is_constructible_v</a>, <a class="el" href="type__traits_8hpp_source.html#l02987">is_nothrow_destructible_v</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00849">make_shared()</a>, <a class="el" href="algorithm_2compare_8hpp_source.html#l00133">max()</a>, <a class="el" href="shift_8hpp_source.html#l00312">move()</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00292">size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="construct_8hpp_source.html#l00039">construct()</a>, <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>, <a class="el" href="type__traits_8hpp_source.html#l02374">is_constructible_v</a>, <a class="el" href="type__traits_8hpp_source.html#l02987">is_nothrow_destructible_v</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00849">make_shared()</a>, <a class="el" href="algorithm_2compare_8hpp_source.html#l00133">max()</a>, <a class="el" href="shift_8hpp_source.html#l00347">move()</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00292">size()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="timer_8hpp_source.html#l00188">neforce::timer_scheduler&lt; Clock &gt;::add_task()</a>, <a class="el" href="cancellation__slot_8hpp_source.html#l00073">neforce::cancellation_slot::assign()</a>, <a class="el" href="async_8hpp_source.html#l00043">async()</a>, <a class="el" href="use__awaitable_8hpp_source.html#l00148">neforce::awaitable&lt; void &gt;::awaitable()</a>, <a class="el" href="signals_8hpp_source.html#l00133">neforce::connection::connection()</a>, <a class="el" href="component_8hpp_source.html#l00378">neforce::tui::component&lt; P &gt;::create_state()</a>, <a class="el" href="executor_8hpp_source.html#l00061">neforce::executor::executor()</a>, <a class="el" href="group___thread_pool.html#gac0f18cc77f10e8256399e872c945265d">get_current_task_group()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00849">make_shared()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00887">make_shared()</a>, <a class="el" href="path__tree_8hpp_source.html#l00211">neforce::path_tree::path_tree()</a>, <a class="el" href="promise_8hpp_source.html#l00070">neforce::promise&lt; Res &gt;::promise()</a>, <a class="el" href="promise_8hpp_source.html#l00183">neforce::promise&lt; Res &amp; &gt;::promise()</a>, <a class="el" href="promise_8hpp_source.html#l00287">neforce::promise&lt; void &gt;::promise()</a>, <a class="el" href="component_8hpp_source.html#l00295">neforce::tui::component_base::provide_context()</a>, <a class="el" href="strand_8hpp_source.html#l00072">neforce::strand::strand()</a>, <a class="el" href="yaml__builder_8hpp_source.html#l00242">neforce::yaml_builder::value()</a>, <a class="el" href="yaml__builder_8hpp_source.html#l00263">neforce::yaml_builder::value()</a>, <a class="el" href="yaml__builder_8hpp_source.html#l00256">neforce::yaml_builder::value()</a>, <a class="el" href="yaml__builder_8hpp_source.html#l00249">neforce::yaml_builder::value()</a>, <a class="el" href="yaml__builder_8hpp_source.html#l00235">neforce::yaml_builder::value()</a> , 以及 <a class="el" href="yaml__builder_8hpp_source.html#l00270">neforce::yaml_builder::value()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="adapters_8hpp_source.html#l00189">as_future()</a>, <a class="el" href="adapters_8hpp_source.html#l00162">as_future()</a>, <a class="el" href="adapters_8hpp_source.html#l00174">as_future()</a>, <a class="el" href="async_8hpp_source.html#l00043">async()</a>, <a class="el" href="timer_8hpp_source.html#l00115">neforce::sleep_awaiter::await_suspend()</a>, <a class="el" href="signals_8hpp_source.html#l00134">neforce::connection::connection()</a>, <a class="el" href="component_8hpp_source.html#l00430">neforce::tui::component_base::create_state()</a>, <a class="el" href="group___thread.html#gac0f18cc77f10e8256399e872c945265d">get_current_task_group()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00849">make_shared()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00887">make_shared()</a>, <a class="el" href="path__tree_8hpp_source.html#l00210">neforce::path_tree::path_tree()</a>, <a class="el" href="promise_8hpp_source.html#l00070">neforce::promise&lt; Res &gt;::promise()</a>, <a class="el" href="promise_8hpp_source.html#l00183">neforce::promise&lt; Res &amp; &gt;::promise()</a>, <a class="el" href="promise_8hpp_source.html#l00287">neforce::promise&lt; void &gt;::promise()</a>, <a class="el" href="component_8hpp_source.html#l00394">neforce::tui::component_base::provide_context()</a>, <a class="el" href="structneforce_1_1http_1_1http__session.html#a533103a3a05fe89d602978b478224f7b">neforce::http::http_session::set_last_access()</a>, <a class="el" href="compose_8hpp_source.html#l00355">timeout()</a>, <a class="el" href="trace__memory_8hpp_source.html#l00074">neforce::trace_allocator&lt; U, typename allocator_traits&lt; Alloc &gt;::template rebind_alloc&lt; U &gt; &gt;::trace_allocator()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00320">when_any()</a>.</p>
 
 </div>
 </div>
@@ -372,7 +393,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="memname"><a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___base_type_qualifier_check.html#gadd4cbcadd3a736cf8023337e4fd2c095">is_unbounded_array_v</a>&lt; T &gt;, <a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; T &gt; &gt; neforce::make_shared </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>len</em></span></td><td>)</td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -401,7 +422,7 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="shared__ptr_8hpp_source.html">shared_ptr.hpp</a> 第 <a class="el" href="shared__ptr_8hpp_source.html#l00887">887</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shared__ptr_8hpp_source.html#l00849">make_shared()</a> , 以及 <a class="el" href="debug_8hpp_source.html#l00068">unreachable()</a>.</p>
+<p class="reference">引用了 <a class="el" href="shared__ptr_8hpp_source.html#l00849">make_shared()</a> , 以及 <a class="el" href="debug_8hpp_source.html#l00070">unreachable()</a>.</p>
 
 </div>
 </div>
@@ -446,8 +467,6 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="shared__ptr_8hpp_source.html">shared_ptr.hpp</a> 第 <a class="el" href="shared__ptr_8hpp_source.html#l00716">716</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="functional_2function_8hpp_source.html#l00556">operator!=()</a>.</p>
-
 </div>
 </div>
 <a id="gaf9daf4cd7e7c057766f65b87c3c21f50" name="gaf9daf4cd7e7c057766f65b87c3c21f50"></a>
@@ -490,8 +509,6 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>是否不为空 </dd></dl>
 
 <p class="definition">在文件 <a class="el" href="shared__ptr_8hpp_source.html">shared_ptr.hpp</a> 第 <a class="el" href="shared__ptr_8hpp_source.html#l00727">727</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="functional_2function_8hpp_source.html#l00556">operator!=()</a>.</p>
 
 </div>
 </div>
@@ -536,8 +553,6 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="shared__ptr_8hpp_source.html">shared_ptr.hpp</a> 第 <a class="el" href="shared__ptr_8hpp_source.html#l00694">694</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="functional_2function_8hpp_source.html#l00530">operator==()</a>.</p>
-
 </div>
 </div>
 <a id="ga2dc6895d90b390ced66273c8bab1365a" name="ga2dc6895d90b390ced66273c8bab1365a"></a>
@@ -581,8 +596,6 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="shared__ptr_8hpp_source.html">shared_ptr.hpp</a> 第 <a class="el" href="shared__ptr_8hpp_source.html#l00705">705</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="functional_2function_8hpp_source.html#l00530">operator==()</a>.</p>
-
 </div>
 </div>
 <a id="ga450de0f5cca1b72bd39f63114ff0492b" name="ga450de0f5cca1b72bd39f63114ff0492b"></a>
@@ -622,7 +635,7 @@ template&lt;typename T, typename U&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="shared__ptr_8hpp_source.html#l00580">neforce::shared_ptr&lt; T &gt;::get()</a> , 以及 <a class="el" href="shared__ptr_8hpp_source.html#l00988">reinterpret_pointer_cast()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="shared__ptr_8hpp_source.html#l00988">reinterpret_pointer_cast()</a>, <a class="el" href="group___unique_pointer.html#ga0b1814e7ce4a41ea77cc8d8b099e4ae7">reinterpret_pointer_cast()</a> , 以及 <a class="el" href="unique__ptr_8hpp_source.html#l00910">reinterpret_pointer_cast()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="shared__ptr_8hpp_source.html#l00988">reinterpret_pointer_cast()</a>, <a class="el" href="group___unique_pointer.html#ga0b1814e7ce4a41ea77cc8d8b099e4ae7">reinterpret_pointer_cast()</a> , 以及 <a class="el" href="unique__ptr_8hpp_source.html#l00913">reinterpret_pointer_cast()</a>.</p>
 
 </div>
 </div>
@@ -663,7 +676,7 @@ template&lt;typename T, typename U&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="shared__ptr_8hpp_source.html#l00580">neforce::shared_ptr&lt; T &gt;::get()</a> , 以及 <a class="el" href="shared__ptr_8hpp_source.html#l00964">static_pointer_cast()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="shared__ptr_8hpp_source.html#l00964">static_pointer_cast()</a>, <a class="el" href="group___unique_pointer.html#ga626bf49ac327ec287aa2b677dbffbfa8">static_pointer_cast()</a> , 以及 <a class="el" href="unique__ptr_8hpp_source.html#l00878">static_pointer_cast()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="shared__ptr_8hpp_source.html#l00964">static_pointer_cast()</a>, <a class="el" href="group___unique_pointer.html#ga626bf49ac327ec287aa2b677dbffbfa8">static_pointer_cast()</a> , 以及 <a class="el" href="unique__ptr_8hpp_source.html#l00881">static_pointer_cast()</a>.</p>
 
 </div>
 </div>
@@ -680,7 +693,7 @@ template&lt;typename T, typename U&gt; </div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

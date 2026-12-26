@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1http_1_1compress__filter" kind="class" language="C++" prot="public" final="yes">
     <compoundname>neforce::http::compress_filter</compoundname>
     <basecompoundref refid="classneforce_1_1http_1_1http__filter" prot="public" virt="non-virtual">neforce::http::http_filter</basecompoundref>
@@ -11,7 +11,6 @@
         <argsstring></argsstring>
         <name>enabled</name>
         <qualifiedname>neforce::http::compress_filter::enabled</qualifiedname>
-        <initializer>= true</initializer>
         <briefdescription>
 <para>是否启用压缩 </para>
         </briefdescription>
@@ -19,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="30" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" bodystart="30" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="36" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" bodystart="36" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1compress__filter_1a28bf0fd8ff0bfeb283dcf5a0e3195f4c" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
@@ -27,7 +26,6 @@
         <argsstring></argsstring>
         <name>min_size</name>
         <qualifiedname>neforce::http::compress_filter::min_size</qualifiedname>
-        <initializer>{1_KB}</initializer>
         <briefdescription>
 <para>最小压缩阈值 </para>
         </briefdescription>
@@ -35,7 +33,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="31" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" bodystart="31" bodyend="31"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="37" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" bodystart="37" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1compress__filter_1a74958bf863295dede628b1305072d26a" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int neforce::http::compress_filter::brotli_quality</definition>
+        <argsstring></argsstring>
+        <name>brotli_quality</name>
+        <qualifiedname>neforce::http::compress_filter::brotli_quality</qualifiedname>
+        <briefdescription>
+<para>Brotli 压缩质量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="38" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" bodystart="38" bodyend="38"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -51,7 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="33" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="40" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1compress__filter_1a33e575cfebb2a74762449e3681aba837" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -85,15 +98,15 @@
 <parametername>response</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>HTTP响应</para>
+<para>HTTP响应 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-执行实际的过滤逻辑。通常由具体处理器实现， 中间件过滤器可能不实现此方法。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="35" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" bodystart="35" bodyend="35"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="42" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" bodystart="42" bodyend="42"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1compress__filter_1ab7578d6060c49b8e3d0be2031efebd39" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -127,15 +140,15 @@
 <parametername>response</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>HTTP响应</para>
+<para>HTTP响应 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-在响应发送前调用，可以修改响应头或正文。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="36" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="43" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1compress__filter_1a33408713076b98491edeb80afddc48cc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -154,14 +167,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="37" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" bodystart="37" bodyend="37"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="44" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" bodystart="44" bodyend="44"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>HTTP响应压缩过滤器 </para>
     </briefdescription>
     <detaileddescription>
-<para>根据请求的Accept-Encoding头部，自动压缩响应体。 支持gzip和deflate编码。 </para>
+<para>根据请求的Accept-Encoding头部，自动压缩响应体。 支持 Brotli、gzip 与 deflate 编码， 按 q 值选择最优编码，同 q 时优先级为 br &gt; gzip &gt; deflate。 </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
@@ -224,8 +237,9 @@
         <link refid="structneforce_1_1istringify"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="28" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" bodystart="28" bodyend="40"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" line="34" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_compress.hpp" bodystart="34" bodyend="45"/>
     <listofallmembers>
+      <member refid="classneforce_1_1http_1_1compress__filter_1a74958bf863295dede628b1305072d26a" prot="public" virt="non-virtual"><scope>neforce::http::compress_filter</scope><name>brotli_quality</name></member>
       <member refid="classneforce_1_1http_1_1compress__filter_1a29e2b7ec54dbc4e15dff300a823bd2ae" prot="public" virt="non-virtual"><scope>neforce::http::compress_filter</scope><name>compress_filter</name></member>
       <member refid="classneforce_1_1http_1_1compress__filter_1a33e575cfebb2a74762449e3681aba837" prot="public" virt="virtual"><scope>neforce::http::compress_filter</scope><name>do_filter</name></member>
       <member refid="classneforce_1_1http_1_1compress__filter_1add50c1b7407fa48cb93ae671d655a7e9" prot="public" virt="non-virtual"><scope>neforce::http::compress_filter</scope><name>enabled</name></member>

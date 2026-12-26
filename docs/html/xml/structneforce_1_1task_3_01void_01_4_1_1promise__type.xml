@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1task_3_01void_01_4_1_1promise__type" kind="struct" language="C++" prot="public">
     <compoundname>neforce::task&lt; void &gt;::promise_type</compoundname>
-    <innerclass refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1_1final__awaiter" prot="public">neforce::task&lt; void &gt;::promise_type::final_awaiter</innerclass>
+    <basecompoundref refid="structneforce_1_1coroutine__frame__alloc" prot="public" virt="non-virtual">neforce::coroutine_frame_alloc</basecompoundref>
     <templateparamlist>
     </templateparamlist>
     <sectiondef kind="public-type">
@@ -13,65 +13,52 @@
         <name>value_type</name>
         <qualifiedname>neforce::task&lt; void &gt;::promise_type::value_type</qualifiedname>
         <briefdescription>
-<para>任务结果类型别名 </para>
+<para>结果类型别名 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="751" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="751" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="648" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="648" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1aa5e687f401444f1a3ec5027ebb873891" prot="public" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1exception__ptr" kindref="compound">exception_ptr</ref></type>
-        <definition>exception_ptr neforce::task&lt; void &gt;::promise_type::exception</definition>
+      <memberdef kind="variable" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a07cbebb067a5ac2a885f72f794cc1ba0" prot="public" static="no" mutable="no">
+        <type>inner::task_state</type>
+        <definition>inner::task_state neforce::task&lt; void &gt;::promise_type::state_</definition>
         <argsstring></argsstring>
-        <name>exception</name>
-        <qualifiedname>neforce::task&lt; void &gt;::promise_type::exception</qualifiedname>
+        <name>state_</name>
+        <qualifiedname>neforce::task&lt; void &gt;::promise_type::state_</qualifiedname>
         <briefdescription>
+<para>共享状态 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="753" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="753" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="650" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="650" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a1814fce344ec48c010c7241445cf880d" prot="public" static="no" mutable="no">
-        <type><ref refid="group___coroutine_1gaeab1ef2c1054244fa37d634f805cf95d" kindref="member">coroutine_handle</ref></type>
-        <definition>coroutine_handle neforce::task&lt; void &gt;::promise_type::continuation</definition>
+      <memberdef kind="variable" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a78eb70bdbb852d9c662c5826c7e38fbb" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1cancellation__state" kindref="compound">cancellation_state</ref></type>
+        <definition>cancellation_state neforce::task&lt; void &gt;::promise_type::cancel_</definition>
         <argsstring></argsstring>
-        <name>continuation</name>
-        <qualifiedname>neforce::task&lt; void &gt;::promise_type::continuation</qualifiedname>
+        <name>cancel_</name>
+        <qualifiedname>neforce::task&lt; void &gt;::promise_type::cancel_</qualifiedname>
         <briefdescription>
+<para>取消状态 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="754" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="754" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="651" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="651" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a484a2a33c6e72a9f96c9850f394ed9ff" prot="public" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1cancellation__token" kindref="compound">cancellation_token</ref> *</type>
-        <definition>cancellation_token* neforce::task&lt; void &gt;::promise_type::token</definition>
-        <argsstring></argsstring>
-        <name>token</name>
-        <qualifiedname>neforce::task&lt; void &gt;::promise_type::token</qualifiedname>
-        <initializer>= nullptr</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="755" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="755" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1task_1_1promise__type_1a7652f068f133f839adb238c53871a694" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="structneforce_1_1task_1_1promise__type_1af86c7db986201d1c111010880520f6b8" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; void &gt;</type>
-        <definition>optional&lt;void&gt; neforce::task&lt; void &gt;::promise_type::result</definition>
+        <definition>optional&lt;void&gt; neforce::task&lt; void &gt;::promise_type::result_</definition>
         <argsstring></argsstring>
-        <name>result</name>
-        <qualifiedname>neforce::task&lt; void &gt;::promise_type::result</qualifiedname>
+        <name>result_</name>
+        <qualifiedname>neforce::task&lt; void &gt;::promise_type::result_</qualifiedname>
         <briefdescription>
 <para>结果值 </para>
         </briefdescription>
@@ -79,7 +66,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="558" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="558" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="308" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="308" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -95,39 +82,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="757" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="757" bodyend="757"/>
-      </memberdef>
-      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1ae1dacd90f05b9077e75322cec5bfcfaf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>void</type>
-        <definition>void neforce::task&lt; void &gt;::promise_type::set_cancellation_token</definition>
-        <argsstring>(cancellation_token *t)</argsstring>
-        <name>set_cancellation_token</name>
-        <qualifiedname>neforce::task&lt; void &gt;::promise_type::set_cancellation_token</qualifiedname>
-        <param>
-          <type><ref refid="classneforce_1_1cancellation__token" kindref="compound">cancellation_token</ref> *</type>
-          <declname>t</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="759" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="759" bodyend="759"/>
-      </memberdef>
-      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1ad3289b44b1b8af7715847fcbd937d3ab" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool neforce::task&lt; void &gt;::promise_type::is_cancelled</definition>
-        <argsstring>() const</argsstring>
-        <name>is_cancelled</name>
-        <qualifiedname>neforce::task&lt; void &gt;::promise_type::is_cancelled</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="761" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="761" bodyend="761"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="653" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="653" bodyend="653"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1affe618a1d41b276735f014f2e44a27d0" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="structneforce_1_1suspend__always" kindref="compound">suspend_always</ref></type>
@@ -141,11 +96,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="763" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="763" bodyend="763"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="655" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="655" bodyend="655"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a766861cfc7c3ab7cf5309513d75ec1aa" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>final_awaiter</type>
-        <definition>final_awaiter neforce::task&lt; void &gt;::promise_type::final_suspend</definition>
+      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a556e5ce83b5939d529df0a63614b692f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::task&lt; void &gt;::promise_type::final_suspend</definition>
         <argsstring>() noexcept</argsstring>
         <name>final_suspend</name>
         <qualifiedname>neforce::task&lt; void &gt;::promise_type::final_suspend</qualifiedname>
@@ -155,7 +110,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="778" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="778" bodyend="778"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="657" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="657" bodyend="657"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a46c3f34d2dfde7c91b7d19c7cc33a46c" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -169,12 +124,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="780" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="780" bodyend="780"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="659" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="659" bodyend="659"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a1e378b1d982cb5be25c4bee10ba44951" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a3e69082aa3996467d90df464f3401673" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::task&lt; void &gt;::promise_type::unhandled_exception</definition>
-        <argsstring>()</argsstring>
+        <argsstring>() noexcept</argsstring>
         <name>unhandled_exception</name>
         <qualifiedname>neforce::task&lt; void &gt;::promise_type::unhandled_exception</qualifiedname>
         <briefdescription>
@@ -183,7 +138,168 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="782" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="782" bodyend="782"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="661" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="661" bodyend="661"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a2ba91860dbc1aed5fac30cd3ad81aa46" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::task&lt; void &gt;::promise_type::set_cancellation_slot</definition>
+        <argsstring>(const cancellation_slot &amp;slot)</argsstring>
+        <name>set_cancellation_slot</name>
+        <qualifiedname>neforce::task&lt; void &gt;::promise_type::set_cancellation_slot</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref> &amp;</type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="663" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="663" bodyend="663"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a4949fb9cc66c9fe93d3b407574f5461d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::task&lt; void &gt;::promise_type::is_cancelled</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_cancelled</name>
+        <qualifiedname>neforce::task&lt; void &gt;::promise_type::is_cancelled</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="665" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="665" bodyend="665"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a05d199377ceb5583d871849a9468a882" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref></type>
+        <definition>error_code neforce::task&lt; void &gt;::promise_type::cancellation_reason</definition>
+        <argsstring>() const</argsstring>
+        <name>cancellation_reason</name>
+        <qualifiedname>neforce::task&lt; void &gt;::promise_type::cancellation_reason</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="667" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="667" bodyend="667"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a1825d432fbce9f7ee3b5b6654d57e810" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+        <definition>cancellation_slot neforce::task&lt; void &gt;::promise_type::get_cancellation_slot</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_cancellation_slot</name>
+        <qualifiedname>neforce::task&lt; void &gt;::promise_type::get_cancellation_slot</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="669" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="669" bodyend="669"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a4830149dc1f331a1fa0a42239145c005" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1any__executor" kindref="compound">any_executor</ref></type>
+        <definition>any_executor neforce::task&lt; void &gt;::promise_type::get_executor</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_executor</name>
+        <qualifiedname>neforce::task&lt; void &gt;::promise_type::get_executor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="671" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="671" bodyend="671"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1ac0061580bbb28d5328598a68f6991a48" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+        <definition>cancellation_slot neforce::task&lt; void &gt;::promise_type::make_cancellation_slot</definition>
+        <argsstring>() const</argsstring>
+        <name>make_cancellation_slot</name>
+        <qualifiedname>neforce::task&lt; void &gt;::promise_type::make_cancellation_slot</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="673" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="673" bodyend="673"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a814e83dde6ac5f43e047b659f9437bf4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::task&lt; void &gt;::promise_type::await_transform</definition>
+        <argsstring>(task&lt; U &gt; &amp;child)</argsstring>
+        <name>await_transform</name>
+        <qualifiedname>neforce::task&lt; void &gt;::promise_type::await_transform</qualifiedname>
+        <param>
+          <type>task&lt; U &gt; &amp;</type>
+          <declname>child</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="676" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="676" bodyend="680"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a2d9c5e632683492b2ed97378d5405c47" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::task&lt; void &gt;::promise_type::await_transform</definition>
+        <argsstring>(task&lt; U &gt; &amp;&amp;child)</argsstring>
+        <name>await_transform</name>
+        <qualifiedname>neforce::task&lt; void &gt;::promise_type::await_transform</qualifiedname>
+        <param>
+          <type>task&lt; U &gt; &amp;&amp;</type>
+          <declname>child</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="683" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="683" bodyend="687"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1task_3_01void_01_4_1_1promise__type_1aaa55445eb8b8981175f6e06c3cb87052" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Awaitable</type>
+          </param>
+          <param>
+            <type><ref refid="group___type_traits_utilities_1ga92c50bf8e7847d7337041d7de81c3336" kindref="member">enable_if_t</ref>&lt;!inner::is_task&lt; <ref refid="group___type_attribute_operations_1ga63500a8dd0f79ce1c721aebb8023ce89" kindref="member">decay_t</ref>&lt; Awaitable &gt; &gt;::value, int &gt;</type>
+            <defval>0</defval>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) neforce::task&lt; void &gt;::promise_type::await_transform</definition>
+        <argsstring>(Awaitable &amp;&amp;awaitable)</argsstring>
+        <name>await_transform</name>
+        <qualifiedname>neforce::task&lt; void &gt;::promise_type::await_transform</qualifiedname>
+        <param>
+          <type>Awaitable &amp;&amp;</type>
+          <declname>awaitable</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="690" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="690" bodyend="692"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1task_1_1promise__type_1a53ed0d7271d6030918a02aa4c39c3d46" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -196,62 +312,69 @@
           <declname>value</declname>
         </param>
         <briefdescription>
-<para>设置返回值 </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>value</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>返回值 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="597" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="597" bodyend="597"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="317" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="317" bodyend="317"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <collaborationgraph>
-      <node id="3">
-        <label>neforce::cancellation_token</label>
-        <link refid="classneforce_1_1cancellation__token"/>
-      </node>
+    <inheritancegraph>
       <node id="2">
-        <label>neforce::exception_ptr</label>
-        <link refid="classneforce_1_1exception__ptr"/>
+        <label>neforce::coroutine_frame_alloc</label>
+        <link refid="structneforce_1_1coroutine__frame__alloc"/>
       </node>
       <node id="1">
         <label>neforce::task&lt; void &gt;::promise_type</label>
-        <childnode refid="2" relation="usage">
-          <edgelabel>exception</edgelabel>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="3">
+        <label>neforce::cancellation_state</label>
+        <link refid="classneforce_1_1cancellation__state"/>
+      </node>
+      <node id="2">
+        <label>neforce::coroutine_frame_alloc</label>
+        <link refid="structneforce_1_1coroutine__frame__alloc"/>
+      </node>
+      <node id="1">
+        <label>neforce::task&lt; void &gt;::promise_type</label>
+        <childnode refid="2" relation="public-inheritance">
         </childnode>
         <childnode refid="3" relation="usage">
-          <edgelabel>token</edgelabel>
+          <edgelabel>cancel_</edgelabel>
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="750" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="750" bodyend="783"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="647" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="647" bodyend="693"/>
     <listofallmembers>
-      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a1814fce344ec48c010c7241445cf880d" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>continuation</name></member>
-      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1aa5e687f401444f1a3ec5027ebb873891" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>exception</name></member>
-      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a766861cfc7c3ab7cf5309513d75ec1aa" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>final_suspend</name></member>
+      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a814e83dde6ac5f43e047b659f9437bf4" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>await_transform</name></member>
+      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a2d9c5e632683492b2ed97378d5405c47" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>await_transform</name></member>
+      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1aaa55445eb8b8981175f6e06c3cb87052" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>await_transform</name></member>
+      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a78eb70bdbb852d9c662c5826c7e38fbb" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>cancel_</name></member>
+      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a05d199377ceb5583d871849a9468a882" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>cancellation_reason</name></member>
+      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a556e5ce83b5939d529df0a63614b692f" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>final_suspend</name></member>
+      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a1825d432fbce9f7ee3b5b6654d57e810" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>get_cancellation_slot</name></member>
+      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a4830149dc1f331a1fa0a42239145c005" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>get_executor</name></member>
       <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1aed7b15779147230cc44576581a6bf2f7" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>get_return_object</name></member>
       <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1affe618a1d41b276735f014f2e44a27d0" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>initial_suspend</name></member>
-      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1ad3289b44b1b8af7715847fcbd937d3ab" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>is_cancelled</name></member>
-      <member refid="structneforce_1_1task_1_1promise__type_1a7652f068f133f839adb238c53871a694" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>result</name></member>
+      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a4949fb9cc66c9fe93d3b407574f5461d" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>is_cancelled</name></member>
+      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1ac0061580bbb28d5328598a68f6991a48" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>make_cancellation_slot</name></member>
+      <member refid="structneforce_1_1coroutine__frame__alloc_1aca11f05cdc90fce55bda637d7f96c501" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>operator delete</name></member>
+      <member refid="structneforce_1_1coroutine__frame__alloc_1ae661d9213bd8f56575b7a7dff953d3e7" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>operator new</name></member>
+      <member refid="structneforce_1_1task_1_1promise__type_1af86c7db986201d1c111010880520f6b8" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>result_</name></member>
       <member refid="structneforce_1_1task_1_1promise__type_1a53ed0d7271d6030918a02aa4c39c3d46" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>return_value</name></member>
       <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a46c3f34d2dfde7c91b7d19c7cc33a46c" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>return_void</name></member>
-      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1ae1dacd90f05b9077e75322cec5bfcfaf" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>set_cancellation_token</name></member>
-      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a484a2a33c6e72a9f96c9850f394ed9ff" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>token</name></member>
-      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a1e378b1d982cb5be25c4bee10ba44951" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>unhandled_exception</name></member>
+      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a2ba91860dbc1aed5fac30cd3ad81aa46" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>set_cancellation_slot</name></member>
+      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a07cbebb067a5ac2a885f72f794cc1ba0" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>state_</name></member>
+      <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a3e69082aa3996467d90df464f3401673" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>unhandled_exception</name></member>
       <member refid="structneforce_1_1task_3_01void_01_4_1_1promise__type_1a0d4d758e6ddb15fa4a26b2a74ea24df0" prot="public" virt="non-virtual"><scope>neforce::task&lt; void &gt;::promise_type</scope><name>value_type</name></member>
     </listofallmembers>
   </compounddef>

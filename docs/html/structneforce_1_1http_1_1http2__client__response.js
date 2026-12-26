@@ -1,0 +1,26 @@
+var structneforce_1_1http_1_1http2__client__response =
+[
+    [ "content_type", "structneforce_1_1http_1_1http2__client__response.html#a7bc2910add9053e7808222d3aa0bfdf6", null ],
+    [ "has_header", "structneforce_1_1http_1_1http2__client__response.html#a6a83b266489b973370fc448b19da2296", null ],
+    [ "has_trailer", "structneforce_1_1http_1_1http2__client__response.html#a2e16179beb859d8835b17b636eb2a8d9", null ],
+    [ "header", "structneforce_1_1http_1_1http2__client__response.html#a38267a970feea260b68abda31ce203e7", null ],
+    [ "headers_all", "structneforce_1_1http_1_1http2__client__response.html#ad2b0263d10d39f9deb2cdc47ca00cb62", null ],
+    [ "is_client_error", "structneforce_1_1http_1_1http2__client__response.html#a3ed2342766f3e9a21eb5301a3d3ac5a9", null ],
+    [ "is_redirect", "structneforce_1_1http_1_1http2__client__response.html#aec0593e112fb4efc33439726460a0b25", null ],
+    [ "is_server_error", "structneforce_1_1http_1_1http2__client__response.html#a5c27a0d58065d4dde06dbac2358a60e5", null ],
+    [ "is_success", "structneforce_1_1http_1_1http2__client__response.html#a8731e9d19e215794b4a087f82a5d27a5", null ],
+    [ "trailer", "structneforce_1_1http_1_1http2__client__response.html#ac145fc3d409a70f800d403d541c63c4d", null ],
+    [ "trailers_all", "structneforce_1_1http_1_1http2__client__response.html#a8f821afac1b8381c3accf3e619413d41", null ],
+    [ "body", "structneforce_1_1http_1_1http2__client__response.html#a02563f5bf4f976b9e1d0e50b72308925", null ],
+    [ "error_message", "structneforce_1_1http_1_1http2__client__response.html#a84f0040b717a708b495b64e81995a196", null ],
+    [ "failure", "structneforce_1_1http_1_1http2__client__response.html#a2e855d13089cc4b3597b36096017b344", null ],
+    [ "headers", "structneforce_1_1http_1_1http2__client__response.html#ae2773942d99d4c13ab9abb760560895e", null ],
+    [ "ok", "structneforce_1_1http_1_1http2__client__response.html#a208efab24c9a6eedd4a4bf1e8bb531bc", null ],
+    [ "retryable", "structneforce_1_1http_1_1http2__client__response.html#a6f5aaf50eab024f25126b00d8f4c31b9", null ],
+    [ "status", "structneforce_1_1http_1_1http2__client__response.html#a5dd2202fe628823fcd1968ad40c6f373", null ],
+    [ "status_message", "structneforce_1_1http_1_1http2__client__response.html#a8e1503dae6e40518e0d02f2245c255cc", null ],
+    [ "stream_completion", "structneforce_1_1http_1_1http2__client__response.html#a6cde3e6b66e4fdda0cc8e9e9a10c2646", null ],
+    [ "stream_error", "structneforce_1_1http_1_1http2__client__response.html#a53d20f1a584c691f961569f0f55c0a3a", null ],
+    [ "stream_id", "structneforce_1_1http_1_1http2__client__response.html#a5b11f8f437bec881d8117aebac83c75f", null ],
+    [ "trailers", "structneforce_1_1http_1_1http2__client__response.html#a7469b0c90e94b3ca087018aa59d646b4", null ]
+];

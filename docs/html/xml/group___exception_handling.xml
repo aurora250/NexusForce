@@ -1,11 +1,13 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___exception_handling" kind="group">
     <compoundname>ExceptionHandling</compoundname>
     <title>异常处理</title>
     <innerclass refid="classneforce_1_1exception__wrapper" prot="public">neforce::exception_wrapper</innerclass>
     <innerclass refid="classneforce_1_1typed__exception__wrapper" prot="public">neforce::typed_exception_wrapper</innerclass>
+    <innerclass refid="classneforce_1_1owned__exception__wrapper" prot="public">neforce::owned_exception_wrapper</innerclass>
     <innerclass refid="classneforce_1_1exception__ptr" prot="public">neforce::exception_ptr</innerclass>
+    <innerclass refid="classneforce_1_1traced__exception__wrapper" prot="public">neforce::traced_exception_wrapper</innerclass>
     <innergroup refid="group___exceptions">异常类集</innergroup>
     <sectiondef kind="func">
       <memberdef kind="function" id="group___exception_handling_1ga5cc7001b98ddceb9b2dfa92adb683d21" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
@@ -24,13 +26,47 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="220" column="6" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" declline="220" declcolumn="6"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="235" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" declline="235" declcolumn="7"/>
+        <references refid="group___performance_hints_1ga57f5b8bc73dede46895fd107b82475d3" compoundref="c_09_09config_8hpp" startline="855">NEFORCE_PURE_FUNCTION</references>
         <references refid="group___exception_handling_1ga5cc7001b98ddceb9b2dfa92adb683d21">neforce::uncaught_exceptions</references>
         <referencedby refid="classneforce_1_1scope__fail_1a56b3aa082ff0903f29640a2d3000c629" compoundref="scope_8hpp" startline="151" endline="155">neforce::scope_fail&lt; Func &gt;::scope_fail</referencedby>
         <referencedby refid="classneforce_1_1scope__success_1ad94dcc052454cd8a53901ae651320e07" compoundref="scope_8hpp" startline="237" endline="241">neforce::scope_success&lt; Func &gt;::scope_success</referencedby>
         <referencedby refid="group___exception_handling_1ga5cc7001b98ddceb9b2dfa92adb683d21">neforce::uncaught_exceptions</referencedby>
         <referencedby refid="classneforce_1_1scope__fail_1a3c51fe3e5c157bf178f0131314e49dac" compoundref="scope_8hpp" startline="188" endline="197">neforce::scope_fail&lt; Func &gt;::~scope_fail</referencedby>
         <referencedby refid="classneforce_1_1scope__success_1a3fc365aaa00f317485fb7fbe686918bb" compoundref="scope_8hpp" startline="274" endline="283">neforce::scope_success&lt; Func &gt;::~scope_success</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___exception_handling_1ga421eb961ffc96eac4b7eafb22e4c9073" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::report_with_stack</definition>
+        <argsstring>(const exception &amp;err) noexcept</argsstring>
+        <name>report_with_stack</name>
+        <qualifiedname>neforce::report_with_stack</qualifiedname>
+        <param>
+          <type>const exception &amp;</type>
+          <declname>err</declname>
+        </param>
+        <briefdescription>
+<para>输出异常并打印堆栈信息 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>err</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要输出的异常对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>异常会被消费，不再抛出 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="242" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" declline="242" declcolumn="7"/>
+        <references refid="group___exception_handling_1ga421eb961ffc96eac4b7eafb22e4c9073">neforce::report_with_stack</references>
+        <referencedby refid="group___exception_handling_1ga421eb961ffc96eac4b7eafb22e4c9073">neforce::report_with_stack</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___exception_handling_1gaac49cfce086124c4f4833fd5ecf06da9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -59,7 +95,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="226" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" declline="226" declcolumn="8"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="248" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" declline="248" declcolumn="8"/>
+        <references refid="group___performance_hints_1gab99eaaeea0b03af7fb2b2eac5333eb61" compoundref="c_09_09config_8hpp" startline="840">NEFORCE_NORETURN</references>
         <references refid="group___exception_handling_1gaac49cfce086124c4f4833fd5ecf06da9">neforce::throw_with_stack</references>
         <referencedby refid="group___exception_handling_1gaac49cfce086124c4f4833fd5ecf06da9">neforce::throw_with_stack</referencedby>
       </memberdef>
@@ -93,16 +130,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception_ptr.hpp" line="112" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception_ptr.hpp" declline="112" declcolumn="8"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception_ptr.hpp" line="180" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception_ptr.hpp" declline="180" declcolumn="8"/>
+        <references refid="group___performance_hints_1gab99eaaeea0b03af7fb2b2eac5333eb61" compoundref="c_09_09config_8hpp" startline="840">NEFORCE_NORETURN</references>
         <references refid="group___exception_handling_1ga09d5c2dc1625675845c99869cc8a916c">neforce::rethrow_exception</references>
-        <referencedby refid="structneforce_1_1task_1_1awaiter_1ade39b2a78b1bf1c03159d719cdfd3ba9" compoundref="generator_8hpp" startline="632" endline="637">neforce::task&lt; T &gt;::awaiter::await_resume</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1a6a9252819e36caa899a8c5d06bc2f4c9" compoundref="virtual__thread_8hpp" startline="751" endline="756">neforce::virtual_thread_task&lt; T &gt;::await_resume</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1ad7722c22cae477f4a2502fd41515184e" compoundref="virtual__thread_8hpp" startline="468" endline="472">neforce::virtual_thread_task&lt; void &gt;::await_resume</referencedby>
-        <referencedby refid="classneforce_1_1generator_1a181f1f5f2dd31082e38790ea81fc9c79" compoundref="generator_8hpp" startline="362" endline="373">neforce::generator&lt; T &gt;::begin</referencedby>
-        <referencedby refid="classneforce_1_1task_1aa7f6a3b9550bcc79330cb14fbcb7d372" compoundref="generator_8hpp" startline="716" endline="724">neforce::task&lt; T &gt;::get</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1a97fe6af22ede724f813ca02c249bbaf7" compoundref="virtual__thread_8hpp" startline="764" endline="773">neforce::virtual_thread_task&lt; T &gt;::get_result</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1a8ec89e444fd0d82075cbaea3c08d4193" compoundref="virtual__thread_8hpp" startline="480" endline="488">neforce::virtual_thread_task&lt; void &gt;::get_result</referencedby>
+        <referencedby refid="classneforce_1_1generator_1a181f1f5f2dd31082e38790ea81fc9c79" compoundref="generator_8hpp" startline="245" endline="256">neforce::generator&lt; T &gt;::begin</referencedby>
         <referencedby refid="group___exception_handling_1ga09d5c2dc1625675845c99869cc8a916c">neforce::rethrow_exception</referencedby>
+        <referencedby refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</referencedby>
+        <referencedby refid="group___coroutine_1ga282c42c1a3a532adad7e40a4f50ff60e" compoundref="compose_8hpp" startline="284" endline="308">neforce::when_all</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___exception_handling_1ga7044ffcc3b8e51921c44ebc9a78bfbad" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -141,13 +175,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>异常指针</para>
+<simplesect kind="return"><para>异常指针 </para>
 </simplesect>
-创建引用指定异常的异常指针。 如果内存分配失败，返回空的异常指针。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception_ptr.hpp" line="325" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception_ptr.hpp" bodystart="325" bodyend="335"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception_ptr.hpp" line="395" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception_ptr.hpp" bodystart="395" bodyend="405"/>
       </memberdef>
       <memberdef kind="function" id="group___exception_handling_1gaf0efe4ba1751e45e66d3311a3fd348c2" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>exception_ptr</type>
@@ -165,13 +199,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception_ptr.hpp" line="344" column="16" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception_ptr.hpp" declline="344" declcolumn="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception_ptr.hpp" line="414" column="16" declfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception_ptr.hpp" declline="414" declcolumn="16"/>
         <references refid="group___exception_handling_1gaf0efe4ba1751e45e66d3311a3fd348c2">neforce::current_exception</references>
         <referencedby refid="group___exception_handling_1gaf0efe4ba1751e45e66d3311a3fd348c2">neforce::current_exception</referencedby>
-        <referencedby refid="structneforce_1_1generator_1_1promise__type_1ab8465289c407d0230219b198554205d9" compoundref="generator_8hpp" startline="232" endline="232">neforce::generator&lt; T &gt;::promise_type::unhandled_exception</referencedby>
-        <referencedby refid="structneforce_1_1task_1_1promise__type_1af4bef66998c337056baa81e803cf6f44" compoundref="generator_8hpp" startline="602" endline="602">neforce::task&lt; T &gt;::promise_type::unhandled_exception</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1_1promise__type_1abab75eb64465eb5754e365ea629be471" compoundref="virtual__thread_8hpp" startline="646" endline="646">neforce::virtual_thread_task&lt; T &gt;::promise_type::unhandled_exception</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1_1promise__type_1a22d1ff7b293dd86555c6c17daf8c5166" compoundref="virtual__thread_8hpp" startline="357" endline="357">neforce::virtual_thread_task&lt; void &gt;::promise_type::unhandled_exception</referencedby>
+        <referencedby refid="structneforce_1_1generator_1_1promise__type_1ab8465289c407d0230219b198554205d9" compoundref="generator_8hpp" startline="115" endline="115">neforce::generator&lt; T &gt;::promise_type::unhandled_exception</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="define">
@@ -180,65 +211,30 @@
         <param><defname>THIS</defname></param>
         <param><defname>BASE</defname></param>
         <param><defname>INFO</defname></param>
-        <initializer>explicit THIS(const char* info = INFO) noexcept : \
-BASE(info) {}                                     \
-                                                  \
-explicit THIS(const exception&amp; e) :               \
-BASE(e) {}</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="21" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="21" bodyend="26"/>
-      </memberdef>
-      <memberdef kind="define" id="group___exception_handling_1gad1d1f545fb56f3b3894f8661dda823a1" prot="public" static="no">
-        <name>__NEFORCE_ERROR_DERIVED_DESTRUCTOR</name>
-        <param><defname>CLASS</defname></param>
-        <initializer>~CLASS() override = default;</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="28" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="28" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="define" id="group___exception_handling_1ga7812a0cd7056aa5f2b533278b85c93e5" prot="public" static="no">
-        <name>__NEFORCE_ERROR_FINAL_DESTRUCTOR</name>
-        <param><defname>CLASS</defname></param>
-        <initializer>~CLASS() override = default;</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="30" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="30" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="24" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="24" bodyend="31"/>
       </memberdef>
       <memberdef kind="define" id="group___exception_handling_1ga7b9007b6051e7998c5ca452e1ac91d8a" prot="public" static="no">
         <name>__NEFORCE_ERROR_TYPE</name>
         <param><defname>CLASS</defname></param>
-        <initializer>NEFORCE_NODISCARD const char* type() const noexcept override { return #CLASS; }</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="32" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="32" bodyend="33"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="33" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="33" bodyend="36"/>
       </memberdef>
       <memberdef kind="define" id="group___exception_handling_1gae678474841c27ba5f9d8215c812fefae" prot="public" static="no">
         <name>NEFORCE_ERROR_BUILD_DERIVED_CLASS</name>
         <param><defname>THIS</defname></param>
         <param><defname>BASE</defname></param>
         <param><defname>INFO</defname></param>
-        <initializer>struct THIS : BASE {                                    \
-    __NEFORCE_ERROR_CONSTRUCTOR(THIS, BASE, INFO)       \
-    __NEFORCE_ERROR_DERIVED_DESTRUCTOR(THIS)            \
-    __NEFORCE_ERROR_TYPE(THIS)                          \
-};</initializer>
         <briefdescription>
 <para>构建可派生的异常类宏 </para>
         </briefdescription>
@@ -272,23 +268,19 @@ BASE(e) {}</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="44" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="44" bodyend="49"/>
-        <referencedby refid="structneforce_1_1allocate__exception_1ad3c1d8d296b78a9d482f3fd923574586" compoundref="exception_8hpp" startline="174" endline="174">neforce::allocate_exception::type</referencedby>
-        <referencedby refid="structneforce_1_1database__exception_1a2d320f969ac8eeaa71ea4acac9b3cd28" compoundref="exception_8hpp" startline="210" endline="210">neforce::database_exception::type</referencedby>
-        <referencedby refid="structneforce_1_1thirdparty__exception_1a3f4a3406fd59ea1df1217158ed4c7ef1" compoundref="exception_8hpp" startline="204" endline="204">neforce::thirdparty_exception::type</referencedby>
-        <referencedby refid="structneforce_1_1typecast__exception_1ac53629ea675e9e7ed9b1cbb196dc758d" compoundref="exception_8hpp" startline="186" endline="186">neforce::typecast_exception::type</referencedby>
-        <referencedby refid="structneforce_1_1value__exception_1ad807907886f323a3ec2156959be81722" compoundref="exception_8hpp" startline="192" endline="192">neforce::value_exception::type</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="47" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="47" bodyend="51"/>
+        <referencedby refid="structneforce_1_1allocate__exception_1a897fa7a78adbade950e08530183940e9" compoundref="exception_8hpp" startline="189" endline="189">neforce::allocate_exception::clone</referencedby>
+        <referencedby refid="structneforce_1_1database__exception_1a1378b368ab758e9b3818509281c1c52f" compoundref="exception_8hpp" startline="225" endline="225">neforce::database_exception::clone</referencedby>
+        <referencedby refid="structneforce_1_1memory__exception_1a5660de293cced713759c43984a8da8ee" compoundref="exception_8hpp" startline="177" endline="177">neforce::memory_exception::clone</referencedby>
+        <referencedby refid="structneforce_1_1thirdparty__exception_1a966b8ae710dbebb80b369e81e4a7194c" compoundref="exception_8hpp" startline="219" endline="219">neforce::thirdparty_exception::clone</referencedby>
+        <referencedby refid="structneforce_1_1typecast__exception_1ad3e4b41095cda27039451e16510c0120" compoundref="exception_8hpp" startline="201" endline="201">neforce::typecast_exception::clone</referencedby>
+        <referencedby refid="structneforce_1_1value__exception_1aa0e7f3e50014d8594dd9d2e2e32d992c" compoundref="exception_8hpp" startline="207" endline="207">neforce::value_exception::clone</referencedby>
       </memberdef>
       <memberdef kind="define" id="group___exception_handling_1ga438313508830676344f6ccbfad172758" prot="public" static="no">
         <name>NEFORCE_ERROR_BUILD_FINAL_CLASS</name>
         <param><defname>THIS</defname></param>
         <param><defname>BASE</defname></param>
         <param><defname>INFO</defname></param>
-        <initializer>struct THIS final : BASE {                            \
-    __NEFORCE_ERROR_CONSTRUCTOR(THIS, BASE, INFO)     \
-    __NEFORCE_ERROR_FINAL_DESTRUCTOR(THIS)            \
-    __NEFORCE_ERROR_TYPE(THIS)                        \
-};</initializer>
         <briefdescription>
 <para>构建最终异常类宏 </para>
         </briefdescription>
@@ -322,33 +314,29 @@ BASE(e) {}</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="60" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="60" bodyend="65"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="62" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="62" bodyend="66"/>
       </memberdef>
       <memberdef kind="define" id="group___exception_handling_1ga68249361ffc8d150053285c070c426b9" prot="public" static="no">
         <name>NEFORCE_THROW_EXCEPTION</name>
         <param><defname>err</defname></param>
-        <initializer>throw err</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="231" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="231" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="253" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="253" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="define" id="group___exception_handling_1gab8d2a61217d1d4200f90aefe0e99a813" prot="public" static="no">
-        <name>NEFORCE_ASSERTION</name>
-        <param><defname>COND</defname></param>
-        <initializer>if (!(COND)) {              \
-    _NEFORCE terminate();   \
-}</initializer>
+      <memberdef kind="define" id="group___exception_handling_1gac47356839a6620ad6db9513de13eca3c" prot="public" static="no">
+        <name>NEFORCE_REPORT_EXCEPTION</name>
+        <param><defname>err</defname></param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="234" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="234" bodyend="237"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="257" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="257" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

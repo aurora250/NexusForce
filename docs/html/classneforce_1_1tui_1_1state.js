@@ -1,7 +1,7 @@
 var classneforce_1_1tui_1_1state =
 [
     [ "changed_signal", "classneforce_1_1tui_1_1state.html#aa1cc59eb60bf17a577c88556254bcb51", null ],
-    [ "state", "classneforce_1_1tui_1_1state.html#ad56513dd4b154384f7682bb231519d9d", null ],
+    [ "state", "classneforce_1_1tui_1_1state.html#a3758a072336e57785bfd7b67640b6786", null ],
     [ "modify", "classneforce_1_1tui_1_1state.html#ac05bea4d70173264afb175af4f67e8c9", null ],
     [ "notify", "classneforce_1_1tui_1_1state.html#afa3ee274572ebe8bd4920877a69a9e14", null ],
     [ "on_change", "classneforce_1_1tui_1_1state.html#a29ca0b1cb2e43a530b232a0f1ec1a4f0", null ],

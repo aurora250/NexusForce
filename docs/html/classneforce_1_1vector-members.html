@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1vector.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1vector.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -99,20 +120,24 @@ $(function(){initNavTree('classneforce_1_1vector.html','',''); });
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a1addaafdf4da6b366935a461eb6bf4be">assign</a>(size_type n, const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a91b7622e185f3757d31c64c1f9ff5d34">assign</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a89b3e4095878dbc12c10fb831d40cf06">assign</a>(std::initializer_list&lt; value_type &gt; ilist)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a10bb2961d7d9884a6f173672972ab3c8">at</a>(const size_type position) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a95124ad3a0109f76a1f1fe56ce15d9cc">at</a>(const size_type position) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a1bb961a84d4c6278841da0e1bd857150">back</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a4bb560ae5cd11f0d75cbb7eb78de825a">back</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a3287516e5473ede1a2ca09b1d4a567e8">begin</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a761bc93de559bffb2c445b81fd36e58b">begin</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a110160596c31b56e890f18f291adfaa5">capacity</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a98c1ee1e0ab537e33b8ef270da5e482f">cbegin</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#aee3f8e42a723f15000eb581f40394de3">cend</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ac7d0ceb24491b666e63dc8ef970eed26">clear</a>() noexcept(is_nothrow_destructible_v&lt; value_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a7725fe01091f40353ff50b50c7573677">const_iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ae2dd2d66effbaecb184d93e25f73bf25">const_pointer</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ac326bd8e87daed5b57992beff200ac01">const_reference</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#abb0c3f3c7959818dce1e0db9a02184f2">const_reverse_iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a4572cec62a41c22bc5173545dc1b2187">assign</a>(view_type view)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a95fc1c9745e016ea71d710d46fd85197">assign</a>(const_view_type view)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#aae7ff987594ddeea73efb6e1e6dcdeaf">assign</a>(const vector &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a10bb2961d7d9884a6f173672972ab3c8">at</a>(const size_type position) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a95124ad3a0109f76a1f1fe56ce15d9cc">at</a>(const size_type position) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a1bb961a84d4c6278841da0e1bd857150">back</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a4bb560ae5cd11f0d75cbb7eb78de825a">back</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a3287516e5473ede1a2ca09b1d4a567e8">begin</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a761bc93de559bffb2c445b81fd36e58b">begin</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a110160596c31b56e890f18f291adfaa5">capacity</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a98c1ee1e0ab537e33b8ef270da5e482f">cbegin</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#aee3f8e42a723f15000eb581f40394de3">cend</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ac7d0ceb24491b666e63dc8ef970eed26">clear</a>() noexcept(is_nothrow_destructible_v&lt; value_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a7725fe01091f40353ff50b50c7573677">const_iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ae2dd2d66effbaecb184d93e25f73bf25">const_pointer</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ac326bd8e87daed5b57992beff200ac01">const_reference</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#abb0c3f3c7959818dce1e0db9a02184f2">const_reverse_iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ab435a4205c780cb27838efe6ae4a2045">const_view_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#abf38c4b73750c5e26ba8f946841392e8">crbegin</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#af07e930138a3a671261253efd65ab22b">crend</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a4592e5d1e7d162d109a1682b209fb62f">data</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
@@ -128,11 +153,15 @@ $(function(){initNavTree('classneforce_1_1vector.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a1e429ac841c21e30e52aa24dc9e02bf7">erase</a>(iterator position) noexcept(is_nothrow_move_assignable_v&lt; value_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a4188fd05030b9f8e1b708ac0879a5007">front</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a0c67b81c74f1a66822ceb366856d8269">front</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a40ff5705e17867e295d585ffc847a885">insert</a>(iterator position, const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#aa90daebbc223d273a8615338e3a8438c">insert</a>(iterator position, value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ac2b20bfa35eec1425bc3396243036dea">insert</a>(iterator position)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a07b7a18a598ba244354cf8b19e262275">insert</a>(iterator position, Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a48a94131caa75d36dbd9f109cd7057af">insert</a>(iterator position, std::initializer_list&lt; value_type &gt; ilist)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a4a654276718e84e0232425629c69cf6d">get_allocator</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a40ff5705e17867e295d585ffc847a885">insert</a>(iterator position, const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#aa90daebbc223d273a8615338e3a8438c">insert</a>(iterator position, value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ac2b20bfa35eec1425bc3396243036dea">insert</a>(iterator position)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a07b7a18a598ba244354cf8b19e262275">insert</a>(iterator position, Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a48a94131caa75d36dbd9f109cd7057af">insert</a>(iterator position, std::initializer_list&lt; value_type &gt; ilist)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#aeb9150815d1f622d06ffbb8899046101">insert</a>(iterator position, view_type view)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ad4426c937a537752dc0c8bf2c93163e8">insert</a>(iterator position, const_view_type view)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#aa119b016197d54af99dfb7848870c51c">insert</a>(iterator position, const vector &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ad0cacb702cb3a02dd720991c5c813c48">insert</a>(iterator position, size_type n, const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a42d229bcbbffe458ca6a0711ea7c5550">iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ab215a4a536ea590210f3c157b32c4f1d">less_than</a>(const vector &amp;rhs) const noexcept(noexcept(_NEFORCE lexicographical_compare(cbegin(), cend(), rhs.cbegin(), rhs.cend())))</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
@@ -142,7 +171,7 @@ $(function(){initNavTree('classneforce_1_1vector.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a>(const T &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a>(const T &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a81a51aa4adf185ab9634f1a8a3855abe">operator=</a>(const vector &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a7d6c41fc98179ef1c1eb5be036429c61">operator=</a>(vector &amp;&amp;other) noexcept(is_nothrow_destructible_v&lt; value_type &gt; &amp;&amp;is_nothrow_swappable_v&lt; compressed_pair&lt; allocator_type, pointer &gt; &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a7864b8874964d8346a8470c673b91e9f">operator=</a>(vector &amp;&amp;other) noexcept((allocator_traits&lt; allocator_type &gt;::propagate_on_container_move_assignment::value||allocator_traits&lt; allocator_type &gt;::is_always_equal::value) &amp;&amp;is_nothrow_destructible_v&lt; value_type &gt; &amp;&amp;is_nothrow_swappable_v&lt; compressed_pair&lt; allocator_type, pointer &gt; &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ae7b42354efddc2f226b7d4e40f9afdb9">operator=</a>(std::initializer_list&lt; T &gt; ilist)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a>(const T &amp;rhs) const noexcept(noexcept(derived().equal_to(rhs)))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a>(const T &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
@@ -166,31 +195,42 @@ $(function(){initNavTree('classneforce_1_1vector.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a427135ec17014082493b2436dec6a84d">shrink_to_fit</a>()</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a3b6ecc9f87fa5acf62afbfa70b2d0365">size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a9302ed6a8f058c4c264c229a43e97923">size_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a34029f65d5a10d1af2d644850cc911a1">swap</a>(vector &amp;other) noexcept(is_nothrow_swappable_v&lt; allocator_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ae5bddd4d1bdbbbfd3f0e2627128b87b1">swap</a>(vector &amp;other) noexcept(is_nothrow_swappable_v&lt; compressed_pair&lt; allocator_type, pointer &gt; &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a8bf50e8e15b5f1bb43474ae413f57026">value_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a879519866f14abc683e9a3e0ceeb427b">vector</a>()</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ab5cdf17b9a7867770d2a949f3049c7f8">vector</a>()=default</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a8693d287ccbf820d0f5a864725924891">vector</a>(const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a9be492df9a51667e21c668dc8f12ed6e">vector</a>(const size_type n, const T &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ae711fcb86cb8f6cf04c40d6014762a38">vector</a>(const int32_t n, const T &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ac76da7ef6c0244146fca3187efc73b91">vector</a>(const int64_t n, const T &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a59188c30fc8809c3ef099f4c132a5047">vector</a>(const vector &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a74cd96d939fb82c7e3a7ec994df9e757">vector</a>(vector &amp;&amp;other) noexcept(is_nothrow_swappable_v&lt; compressed_pair&lt; allocator_type, pointer &gt; &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a89c9ee103f3699d114c9e4d92a3bba98">vector</a>(vector &amp;&amp;other) noexcept(is_nothrow_move_constructible_v&lt; compressed_pair&lt; allocator_type, pointer &gt; &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a912b5191eb11d67b8a8eb54bdb6ef1ea">vector</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#aaf76f30e7a625f4cc1542c8af26e87ce">vector</a>(Iterator first, const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a9d96c26a6fb89337e41a04ee1d18bfd4">vector</a>(Iterator first, const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a7f1eff804b16f892df572448d0986fdd">vector</a>(std::initializer_list&lt; T &gt; ilist)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a734b1744e37ef0f0c8ad4bf4eeda4baa">vector</a>(memory_view&lt; T &gt; view)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a0806ed4f09aeb07be59c6376e7a3a513">view</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a84a8f1c36547c899484974b7d63a2d3f">view</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ad52b550d5573b5f9052dbfab3ebe36b6">view</a>(const size_type off, size_type count=npos) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a0f7410eac014d66732d14ddc464fcbc2">view</a>(const size_type off, size_type count=npos) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a51195127d5ece4ac923298cff0c71518">~vector</a>()</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a89288f7d6afb5b643c5354130e88c2b6">vector</a>(view_type view)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a58f162169f0d7d11f3158d805ae878cd">vector</a>(const_view_type view)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a05f3e049fd576ca5b30a67719e7cf37d">vector</a>(const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#af6f857e0068a36f3ddb133edd0e3c596">vector</a>(const size_type n, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#abeb8c9b590a4559d3e9748257e56fdab">vector</a>(const size_type n, const T &amp;value, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ac6b0da8d3aaac4a65692056f83607367">vector</a>(const vector &amp;other, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ae210578f30cff894e42bc490f3c625a6">vector</a>(vector &amp;&amp;other, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#aad6a84b0a0de7bc66bbe7f8263ed7a4a">vector</a>(Iterator first, Iterator last, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a3c0027680a50e85609145c218a52cadb">vector</a>(std::initializer_list&lt; T &gt; ilist, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a022527b6334e319d3ac0a6f0d7846856">vector</a>(view_type view, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#abb58cf323591229eebfcb3c04c3af74a">vector</a>(const_view_type view, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a92baa38f458399ec4e21c5fc8b870761">view</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a23e5daa4bee498931ff93ac7732bade3">view</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a4a27e180d2a7a1558ced19427eefdb2d">view</a>(const size_type off, size_type count=npos) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#ada90ef5e3d86b61d8b4038222ea77b21">view</a>(const size_type off, size_type count=npos) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1vector.html#af624c3042d8defcf096f1bb3563560db">view_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1vector.html#a51195127d5ece4ac923298cff0c71518">~vector</a>()</td><td class="entry"><a class="el" href="classneforce_1_1vector.html">neforce::vector&lt; T, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

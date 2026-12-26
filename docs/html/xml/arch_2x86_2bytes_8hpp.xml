@@ -1,0 +1,4512 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="arch_2x86_2bytes_8hpp" kind="file" language="C++">
+    <compoundname>arch/x86/bytes.hpp</compoundname>
+    <includes refid="bit_8hpp" local="yes">NeForce/core/memory/bit.hpp</includes>
+    <includes refid="scalar_2bytes_8hpp" local="yes">NeForce/core/simd/scalar/bytes.hpp</includes>
+    <includedby refid="bytes_8hpp" local="yes">bytes.hpp</includedby>
+    <incdepgraph>
+      <node id="4">
+        <label>NeForce/core/config/c++config.hpp</label>
+        <link refid="c_09_09config_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>NeForce/core/config/version.hpp</label>
+        <link refid="version_8hpp_source"/>
+      </node>
+      <node id="2">
+        <label>NeForce/core/memory/bit.hpp</label>
+        <link refid="bit_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>bytes.hpp</label>
+        <link refid="arch_2x86_2bytes_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>NeForce/core/simd/scalar/bytes.hpp</label>
+        <link refid="scalar_2bytes_8hpp_source"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>NeForce/core/simd/scalar/lane.hpp</label>
+        <link refid="lane_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>NeForce/core/simd/types.hpp</label>
+        <link refid="simd_2types_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>NeForce/core/typeinfo/types.hpp</label>
+        <link refid="typeinfo_2types_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>cassert</label>
+      </node>
+      <node id="10">
+        <label>immintrin.h</label>
+      </node>
+      <node id="11">
+        <label>intrin.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="361">
+        <label>lz4_compress.hpp</label>
+        <link refid="lz4__compress_8hpp"/>
+      </node>
+      <node id="377">
+        <label>zlib_compress.hpp</label>
+        <link refid="zlib__compress_8hpp"/>
+        <childnode refid="87" relation="include">
+        </childnode>
+      </node>
+      <node id="378">
+        <label>zstd_compress.hpp</label>
+        <link refid="zstd__compress_8hpp"/>
+      </node>
+      <node id="410">
+        <label>algorithm.hpp</label>
+        <link refid="algorithm_8hpp"/>
+      </node>
+      <node id="225">
+        <label>compare.hpp</label>
+        <link refid="algorithm_2compare_8hpp"/>
+        <childnode refid="226" relation="include">
+        </childnode>
+        <childnode refid="418" relation="include">
+        </childnode>
+        <childnode refid="420" relation="include">
+        </childnode>
+        <childnode refid="423" relation="include">
+        </childnode>
+        <childnode refid="424" relation="include">
+        </childnode>
+        <childnode refid="191" relation="include">
+        </childnode>
+        <childnode refid="409" relation="include">
+        </childnode>
+        <childnode refid="413" relation="include">
+        </childnode>
+        <childnode refid="429" relation="include">
+        </childnode>
+        <childnode refid="430" relation="include">
+        </childnode>
+      </node>
+      <node id="407">
+        <label>leonardo_heap.hpp</label>
+        <link refid="leonardo__heap_8hpp"/>
+      </node>
+      <node id="408">
+        <label>merge.hpp</label>
+        <link refid="merge_8hpp"/>
+        <childnode refid="409" relation="include">
+        </childnode>
+      </node>
+      <node id="461">
+        <label>parallel.hpp</label>
+        <link refid="parallel_8hpp"/>
+        <childnode refid="410" relation="include">
+        </childnode>
+      </node>
+      <node id="451">
+        <label>partition.hpp</label>
+        <link refid="partition_8hpp"/>
+        <childnode refid="409" relation="include">
+        </childnode>
+      </node>
+      <node id="452">
+        <label>permutation.hpp</label>
+        <link refid="permutation_8hpp"/>
+        <childnode refid="410" relation="include">
+        </childnode>
+      </node>
+      <node id="453">
+        <label>set.hpp</label>
+        <link refid="algorithm_2set_8hpp"/>
+        <childnode refid="410" relation="include">
+        </childnode>
+      </node>
+      <node id="450">
+        <label>shift.hpp</label>
+        <link refid="shift_8hpp"/>
+        <childnode refid="226" relation="include">
+        </childnode>
+        <childnode refid="255" relation="include">
+        </childnode>
+        <childnode refid="420" relation="include">
+        </childnode>
+        <childnode refid="408" relation="include">
+        </childnode>
+        <childnode refid="451" relation="include">
+        </childnode>
+        <childnode refid="452" relation="include">
+        </childnode>
+        <childnode refid="453" relation="include">
+        </childnode>
+        <childnode refid="443" relation="include">
+        </childnode>
+        <childnode refid="454" relation="include">
+        </childnode>
+      </node>
+      <node id="443">
+        <label>shuffle.hpp</label>
+        <link refid="shuffle_8hpp"/>
+        <childnode refid="410" relation="include">
+        </childnode>
+      </node>
+      <node id="409">
+        <label>sort.hpp</label>
+        <link refid="sort_8hpp"/>
+        <childnode refid="410" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="396" relation="include">
+        </childnode>
+        <childnode refid="401" relation="include">
+        </childnode>
+        <childnode refid="185" relation="include">
+        </childnode>
+        <childnode refid="411" relation="include">
+        </childnode>
+      </node>
+      <node id="138">
+        <label>async_scope.hpp</label>
+        <link refid="async__scope_8hpp"/>
+      </node>
+      <node id="150">
+        <label>callback_awaiter.hpp</label>
+        <link refid="callback__awaiter_8hpp"/>
+      </node>
+      <node id="137">
+        <label>cancellation.hpp</label>
+        <link refid="cancellation_8hpp"/>
+        <childnode refid="138" relation="include">
+        </childnode>
+        <childnode refid="139" relation="include">
+        </childnode>
+        <childnode refid="140" relation="include">
+        </childnode>
+        <childnode refid="144" relation="include">
+        </childnode>
+        <childnode refid="145" relation="include">
+        </childnode>
+        <childnode refid="146" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+      </node>
+      <node id="151">
+        <label>channel.hpp</label>
+        <link refid="channel_8hpp"/>
+        <childnode refid="152" relation="include">
+        </childnode>
+      </node>
+      <node id="139">
+        <label>compose.hpp</label>
+        <link refid="compose_8hpp"/>
+      </node>
+      <node id="141">
+        <label>await.hpp</label>
+        <link refid="await_8hpp"/>
+        <childnode refid="142" relation="include">
+        </childnode>
+        <childnode refid="143" relation="include">
+        </childnode>
+      </node>
+      <node id="180">
+        <label>context.hpp</label>
+        <link refid="context_8hpp"/>
+        <childnode refid="142" relation="include">
+        </childnode>
+      </node>
+      <node id="142">
+        <label>fiber_frame.hpp</label>
+        <link refid="fiber__frame_8hpp"/>
+      </node>
+      <node id="140">
+        <label>frame.hpp</label>
+        <link refid="frame_8hpp"/>
+        <childnode refid="141" relation="include">
+        </childnode>
+        <childnode refid="142" relation="include">
+        </childnode>
+        <childnode refid="143" relation="include">
+        </childnode>
+      </node>
+      <node id="183">
+        <label>result_slot.hpp</label>
+        <link refid="result__slot_8hpp"/>
+        <childnode refid="142" relation="include">
+        </childnode>
+      </node>
+      <node id="143">
+        <label>task.hpp</label>
+        <link refid="fiber_2task_8hpp"/>
+        <childnode refid="142" relation="include">
+        </childnode>
+      </node>
+      <node id="144">
+        <label>generator.hpp</label>
+        <link refid="generator_8hpp"/>
+      </node>
+      <node id="63">
+        <label>pool.hpp</label>
+        <link refid="pool_8hpp"/>
+      </node>
+      <node id="152">
+        <label>select.hpp</label>
+        <link refid="select_8hpp"/>
+      </node>
+      <node id="178">
+        <label>sync_await.hpp</label>
+        <link refid="sync__await_8hpp"/>
+      </node>
+      <node id="146">
+        <label>task.hpp</label>
+        <link refid="task_8hpp"/>
+        <childnode refid="134" relation="include">
+        </childnode>
+        <childnode refid="138" relation="include">
+        </childnode>
+        <childnode refid="147" relation="include">
+        </childnode>
+        <childnode refid="150" relation="include">
+        </childnode>
+        <childnode refid="151" relation="include">
+        </childnode>
+        <childnode refid="139" relation="include">
+        </childnode>
+        <childnode refid="144" relation="include">
+        </childnode>
+        <childnode refid="153" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="156" relation="include">
+        </childnode>
+        <childnode refid="157" relation="include">
+        </childnode>
+        <childnode refid="178" relation="include">
+        </childnode>
+        <childnode refid="179" relation="include">
+        </childnode>
+      </node>
+      <node id="179">
+        <label>timer.hpp</label>
+        <link refid="timer_8hpp"/>
+        <childnode refid="139" relation="include">
+        </childnode>
+        <childnode refid="158" relation="include">
+        </childnode>
+        <childnode refid="153" relation="include">
+        </childnode>
+        <childnode refid="156" relation="include">
+        </childnode>
+        <childnode refid="152" relation="include">
+        </childnode>
+      </node>
+      <node id="208">
+        <label>any_executor.hpp</label>
+        <link refid="any__executor_8hpp"/>
+        <childnode refid="138" relation="include">
+        </childnode>
+        <childnode refid="150" relation="include">
+        </childnode>
+        <childnode refid="139" relation="include">
+        </childnode>
+        <childnode refid="140" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="174" relation="include">
+        </childnode>
+        <childnode refid="143" relation="include">
+        </childnode>
+        <childnode refid="146" relation="include">
+        </childnode>
+      </node>
+      <node id="207">
+        <label>executor.hpp</label>
+        <link refid="executor_8hpp"/>
+        <childnode refid="208" relation="include">
+        </childnode>
+        <childnode refid="209" relation="include">
+        </childnode>
+        <childnode refid="143" relation="include">
+        </childnode>
+      </node>
+      <node id="60">
+        <label>heap_timer.hpp</label>
+        <link refid="heap__timer_8hpp"/>
+        <childnode refid="61" relation="include">
+        </childnode>
+      </node>
+      <node id="157">
+        <label>reactor.hpp</label>
+        <link refid="reactor_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="158" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="149" relation="include">
+        </childnode>
+        <childnode refid="162" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="174" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="164" relation="include">
+        </childnode>
+        <childnode refid="106" relation="include">
+        </childnode>
+        <childnode refid="172" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="177" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="64">
+        <label>runtime.hpp</label>
+        <link refid="runtime_8hpp"/>
+      </node>
+      <node id="174">
+        <label>serial_executor.hpp</label>
+        <link refid="serial__executor_8hpp"/>
+        <childnode refid="175" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="176" relation="include">
+        </childnode>
+        <childnode refid="149" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="61">
+        <label>thread_pool.hpp</label>
+        <link refid="thread__pool_8hpp"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+      </node>
+      <node id="134">
+        <label>adapters.hpp</label>
+        <link refid="adapters_8hpp"/>
+      </node>
+      <node id="136">
+        <label>async.hpp</label>
+        <link refid="async_8hpp"/>
+      </node>
+      <node id="132">
+        <label>future.hpp</label>
+        <link refid="future_8hpp"/>
+        <childnode refid="133" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+      </node>
+      <node id="135">
+        <label>packaged_task.hpp</label>
+        <link refid="packaged__task_8hpp"/>
+        <childnode refid="136" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+      </node>
+      <node id="133">
+        <label>promise.hpp</label>
+        <link refid="promise_8hpp"/>
+        <childnode refid="134" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="135" relation="include">
+        </childnode>
+      </node>
+      <node id="156">
+        <label>process.hpp</label>
+        <link refid="async_2io_2process_8hpp"/>
+      </node>
+      <node id="162">
+        <label>registered_buffer.hpp</label>
+        <link refid="registered__buffer_8hpp"/>
+        <childnode refid="163" relation="include">
+        </childnode>
+      </node>
+      <node id="163">
+        <label>stream.hpp</label>
+        <link refid="stream_8hpp"/>
+        <childnode refid="164" relation="include">
+        </childnode>
+        <childnode refid="172" relation="include">
+        </childnode>
+      </node>
+      <node id="129">
+        <label>atomic.hpp</label>
+        <link refid="atomic_8hpp"/>
+        <childnode refid="130" relation="include">
+        </childnode>
+        <childnode refid="137" relation="include">
+        </childnode>
+        <childnode refid="151" relation="include">
+        </childnode>
+        <childnode refid="180" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="181" relation="include">
+        </childnode>
+        <childnode refid="182" relation="include">
+        </childnode>
+        <childnode refid="140" relation="include">
+        </childnode>
+        <childnode refid="144" relation="include">
+        </childnode>
+        <childnode refid="185" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="186" relation="include">
+        </childnode>
+        <childnode refid="187" relation="include">
+        </childnode>
+        <childnode refid="98" relation="include">
+        </childnode>
+        <childnode refid="188" relation="include">
+        </childnode>
+        <childnode refid="189" relation="include">
+        </childnode>
+        <childnode refid="190" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
+        </childnode>
+        <childnode refid="86" relation="include">
+        </childnode>
+        <childnode refid="191" relation="include">
+        </childnode>
+        <childnode refid="107" relation="include">
+        </childnode>
+        <childnode refid="108" relation="include">
+        </childnode>
+        <childnode refid="218" relation="include">
+        </childnode>
+        <childnode refid="219" relation="include">
+        </childnode>
+        <childnode refid="102" relation="include">
+        </childnode>
+        <childnode refid="220" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="128">
+        <label>atomic_base.hpp</label>
+        <link refid="atomic__base_8hpp"/>
+        <childnode refid="129" relation="include">
+        </childnode>
+        <childnode refid="221" relation="include">
+        </childnode>
+        <childnode refid="222" relation="include">
+        </childnode>
+        <childnode refid="223" relation="include">
+        </childnode>
+      </node>
+      <node id="130">
+        <label>atomic_futex.hpp</label>
+        <link refid="atomic__futex_8hpp"/>
+        <childnode refid="131" relation="include">
+        </childnode>
+        <childnode refid="132" relation="include">
+        </childnode>
+      </node>
+      <node id="224">
+        <label>atomic_timed_wait.hpp</label>
+        <link refid="atomic__timed__wait_8hpp"/>
+        <childnode refid="223" relation="include">
+        </childnode>
+      </node>
+      <node id="127">
+        <label>atomic_wait.hpp</label>
+        <link refid="atomic__wait_8hpp"/>
+        <childnode refid="128" relation="include">
+        </childnode>
+        <childnode refid="224" relation="include">
+        </childnode>
+      </node>
+      <node id="226">
+        <label>array.hpp</label>
+        <link refid="array_8hpp"/>
+        <childnode refid="221" relation="include">
+        </childnode>
+        <childnode refid="227" relation="include">
+        </childnode>
+        <childnode refid="187" relation="include">
+        </childnode>
+        <childnode refid="228" relation="include">
+        </childnode>
+        <childnode refid="230" relation="include">
+        </childnode>
+      </node>
+      <node id="335">
+        <label>bitmap.hpp</label>
+        <link refid="bitmap_8hpp"/>
+        <childnode refid="336" relation="include">
+        </childnode>
+      </node>
+      <node id="227">
+        <label>bitset.hpp</label>
+        <link refid="bitset_8hpp"/>
+      </node>
+      <node id="336">
+        <label>bloom_filter.hpp</label>
+        <link refid="bloom__filter_8hpp"/>
+      </node>
+      <node id="264">
+        <label>buffer_chain.hpp</label>
+        <link refid="buffer__chain_8hpp_source"/>
+      </node>
+      <node id="420">
+        <label>deque.hpp</label>
+        <link refid="deque_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="151" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="421" relation="include">
+        </childnode>
+        <childnode refid="174" relation="include">
+        </childnode>
+        <childnode refid="422" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>flat_hashtable.hpp</label>
+        <link refid="flat__hashtable_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="119" relation="include">
+        </childnode>
+        <childnode refid="120" relation="include">
+        </childnode>
+        <childnode refid="121" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>flat_unordered_map.hpp</label>
+        <link refid="flat__unordered__map_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+        <childnode refid="96" relation="include">
+        </childnode>
+        <childnode refid="100" relation="include">
+        </childnode>
+        <childnode refid="103" relation="include">
+        </childnode>
+        <childnode refid="91" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="104" relation="include">
+        </childnode>
+        <childnode refid="108" relation="include">
+        </childnode>
+        <childnode refid="109" relation="include">
+        </childnode>
+        <childnode refid="110" relation="include">
+        </childnode>
+        <childnode refid="118" relation="include">
+        </childnode>
+      </node>
+      <node id="119">
+        <label>flat_unordered_multimap.hpp</label>
+        <link refid="flat__unordered__multimap_8hpp"/>
+      </node>
+      <node id="120">
+        <label>flat_unordered_multiset.hpp</label>
+        <link refid="flat__unordered__multiset_8hpp"/>
+      </node>
+      <node id="121">
+        <label>flat_unordered_set.hpp</label>
+        <link refid="flat__unordered__set_8hpp"/>
+      </node>
+      <node id="401">
+        <label>hashtable.hpp</label>
+        <link refid="hashtable_8hpp"/>
+        <childnode refid="402" relation="include">
+        </childnode>
+        <childnode refid="403" relation="include">
+        </childnode>
+        <childnode refid="404" relation="include">
+        </childnode>
+        <childnode refid="405" relation="include">
+        </childnode>
+      </node>
+      <node id="423">
+        <label>list.hpp</label>
+        <link refid="list_8hpp"/>
+        <childnode refid="397" relation="include">
+        </childnode>
+        <childnode refid="100" relation="include">
+        </childnode>
+      </node>
+      <node id="187">
+        <label>lock_free_queue.hpp</label>
+        <link refid="lock__free__queue_8hpp"/>
+        <childnode refid="61" relation="include">
+        </childnode>
+      </node>
+      <node id="100">
+        <label>lru_cache.hpp</label>
+        <link refid="lru__cache_8hpp"/>
+        <childnode refid="101" relation="include">
+        </childnode>
+        <childnode refid="102" relation="include">
+        </childnode>
+      </node>
+      <node id="425">
+        <label>map.hpp</label>
+        <link refid="map_8hpp"/>
+        <childnode refid="397" relation="include">
+        </childnode>
+        <childnode refid="190" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="322" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+      </node>
+      <node id="426">
+        <label>multimap.hpp</label>
+        <link refid="multimap_8hpp"/>
+      </node>
+      <node id="427">
+        <label>multiset.hpp</label>
+        <link refid="multiset_8hpp"/>
+      </node>
+      <node id="412">
+        <label>priority_queue.hpp</label>
+        <link refid="priority__queue_8hpp"/>
+        <childnode refid="61" relation="include">
+        </childnode>
+      </node>
+      <node id="421">
+        <label>queue.hpp</label>
+        <link refid="queue_8hpp"/>
+        <childnode refid="181" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="424">
+        <label>rb_tree.hpp</label>
+        <link refid="rb__tree_8hpp"/>
+        <childnode refid="425" relation="include">
+        </childnode>
+        <childnode refid="426" relation="include">
+        </childnode>
+        <childnode refid="427" relation="include">
+        </childnode>
+        <childnode refid="428" relation="include">
+        </childnode>
+      </node>
+      <node id="428">
+        <label>set.hpp</label>
+        <link refid="container_2set_8hpp"/>
+        <childnode refid="397" relation="include">
+        </childnode>
+        <childnode refid="399" relation="include">
+        </childnode>
+      </node>
+      <node id="414">
+        <label>sparse_map.hpp</label>
+        <link refid="sparse__map_8hpp"/>
+      </node>
+      <node id="415">
+        <label>sparse_multimap.hpp</label>
+        <link refid="sparse__multimap_8hpp"/>
+      </node>
+      <node id="416">
+        <label>sparse_multiset.hpp</label>
+        <link refid="sparse__multiset_8hpp"/>
+      </node>
+      <node id="417">
+        <label>sparse_set.hpp</label>
+        <link refid="sparse__set_8hpp"/>
+      </node>
+      <node id="413">
+        <label>sparse_vector.hpp</label>
+        <link refid="sparse__vector_8hpp"/>
+        <childnode refid="414" relation="include">
+        </childnode>
+        <childnode refid="415" relation="include">
+        </childnode>
+        <childnode refid="416" relation="include">
+        </childnode>
+        <childnode refid="417" relation="include">
+        </childnode>
+      </node>
+      <node id="422">
+        <label>stack.hpp</label>
+        <link refid="container_2stack_8hpp"/>
+      </node>
+      <node id="102">
+        <label>ttl_cache.hpp</label>
+        <link refid="ttl__cache_8hpp"/>
+      </node>
+      <node id="402">
+        <label>unordered_map.hpp</label>
+        <link refid="unordered__map_8hpp"/>
+        <childnode refid="278" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="403">
+        <label>unordered_multimap.hpp</label>
+        <link refid="unordered__multimap_8hpp"/>
+      </node>
+      <node id="404">
+        <label>unordered_multiset.hpp</label>
+        <link refid="unordered__multiset_8hpp"/>
+      </node>
+      <node id="405">
+        <label>unordered_set.hpp</label>
+        <link refid="unordered__set_8hpp"/>
+      </node>
+      <node id="387">
+        <label>vector.hpp</label>
+        <link refid="vector_8hpp"/>
+        <childnode refid="388" relation="include">
+        </childnode>
+        <childnode refid="257" relation="include">
+        </childnode>
+        <childnode refid="389" relation="include">
+        </childnode>
+        <childnode refid="260" relation="include">
+        </childnode>
+        <childnode refid="255" relation="include">
+        </childnode>
+        <childnode refid="390" relation="include">
+        </childnode>
+        <childnode refid="115" relation="include">
+        </childnode>
+        <childnode refid="336" relation="include">
+        </childnode>
+        <childnode refid="392" relation="include">
+        </childnode>
+        <childnode refid="393" relation="include">
+        </childnode>
+        <childnode refid="379" relation="include">
+        </childnode>
+        <childnode refid="137" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="394" relation="include">
+        </childnode>
+        <childnode refid="151" relation="include">
+        </childnode>
+        <childnode refid="395" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="283" relation="include">
+        </childnode>
+        <childnode refid="252" relation="include">
+        </childnode>
+        <childnode refid="353" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="253" relation="include">
+        </childnode>
+        <childnode refid="396" relation="include">
+        </childnode>
+        <childnode refid="401" relation="include">
+        </childnode>
+        <childnode refid="185" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="237" relation="include">
+        </childnode>
+        <childnode refid="383" relation="include">
+        </childnode>
+        <childnode refid="406" relation="include">
+        </childnode>
+        <childnode refid="320" relation="include">
+        </childnode>
+        <childnode refid="397" relation="include">
+        </childnode>
+        <childnode refid="407" relation="include">
+        </childnode>
+        <childnode refid="241" relation="include">
+        </childnode>
+        <childnode refid="186" relation="include">
+        </childnode>
+        <childnode refid="318" relation="include">
+        </childnode>
+        <childnode refid="97" relation="include">
+        </childnode>
+        <childnode refid="98" relation="include">
+        </childnode>
+        <childnode refid="363" relation="include">
+        </childnode>
+        <childnode refid="408" relation="include">
+        </childnode>
+        <childnode refid="411" relation="include">
+        </childnode>
+        <childnode refid="351" relation="include">
+        </childnode>
+        <childnode refid="412" relation="include">
+        </childnode>
+        <childnode refid="190" relation="include">
+        </childnode>
+        <childnode refid="233" relation="include">
+        </childnode>
+        <childnode refid="212" relation="include">
+        </childnode>
+        <childnode refid="113" relation="include">
+        </childnode>
+        <childnode refid="369" relation="include">
+        </childnode>
+        <childnode refid="384" relation="include">
+        </childnode>
+        <childnode refid="209" relation="include">
+        </childnode>
+        <childnode refid="413" relation="include">
+        </childnode>
+        <childnode refid="374" relation="include">
+        </childnode>
+        <childnode refid="108" relation="include">
+        </childnode>
+        <childnode refid="172" relation="include">
+        </childnode>
+        <childnode refid="214" relation="include">
+        </childnode>
+        <childnode refid="217" relation="include">
+        </childnode>
+        <childnode refid="303" relation="include">
+        </childnode>
+        <childnode refid="304" relation="include">
+        </childnode>
+      </node>
+      <node id="258">
+        <label>asn1.hpp</label>
+        <link refid="asn1_8hpp"/>
+        <childnode refid="192" relation="include">
+        </childnode>
+        <childnode refid="211" relation="include">
+        </childnode>
+        <childnode refid="217" relation="include">
+        </childnode>
+      </node>
+      <node id="390">
+        <label>bigint.hpp</label>
+        <link refid="bigint_8hpp"/>
+        <childnode refid="258" relation="include">
+        </childnode>
+        <childnode refid="391" relation="include">
+        </childnode>
+        <childnode refid="381" relation="include">
+        </childnode>
+      </node>
+      <node id="192">
+        <label>crl.hpp</label>
+        <link refid="crl_8hpp"/>
+        <childnode refid="193" relation="include">
+        </childnode>
+      </node>
+      <node id="234">
+        <label>curve25519.hpp</label>
+        <link refid="curve25519_8hpp"/>
+        <childnode refid="235" relation="include">
+        </childnode>
+      </node>
+      <node id="380">
+        <label>digest.hpp</label>
+        <link refid="digest_8hpp"/>
+        <childnode refid="211" relation="include">
+        </childnode>
+        <childnode refid="381" relation="include">
+        </childnode>
+        <childnode refid="382" relation="include">
+        </childnode>
+      </node>
+      <node id="391">
+        <label>ecc.hpp</label>
+        <link refid="ecc_8hpp"/>
+        <childnode refid="235" relation="include">
+        </childnode>
+      </node>
+      <node id="236">
+        <label>ed448.hpp</label>
+        <link refid="ed448_8hpp"/>
+      </node>
+      <node id="235">
+        <label>key.hpp</label>
+        <link refid="key_8hpp"/>
+        <childnode refid="217" relation="include">
+        </childnode>
+      </node>
+      <node id="211">
+        <label>ocsp.hpp</label>
+        <link refid="ocsp_8hpp"/>
+        <childnode refid="164" relation="include">
+        </childnode>
+        <childnode refid="193" relation="include">
+        </childnode>
+      </node>
+      <node id="366">
+        <label>pem.hpp</label>
+        <link refid="pem_8hpp"/>
+      </node>
+      <node id="381">
+        <label>rsa.hpp</label>
+        <link refid="rsa_8hpp"/>
+        <childnode refid="235" relation="include">
+        </childnode>
+      </node>
+      <node id="382">
+        <label>signature.hpp</label>
+        <link refid="signature_8hpp"/>
+        <childnode refid="235" relation="include">
+        </childnode>
+      </node>
+      <node id="217">
+        <label>x509.hpp</label>
+        <link refid="x509_8hpp"/>
+        <childnode refid="192" relation="include">
+        </childnode>
+        <childnode refid="211" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="164" relation="include">
+        </childnode>
+        <childnode refid="193" relation="include">
+        </childnode>
+      </node>
+      <node id="193">
+        <label>x509_store.hpp</label>
+        <link refid="x509__store_8hpp"/>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+      </node>
+      <node id="259">
+        <label>base32.hpp</label>
+        <link refid="base32_8hpp"/>
+      </node>
+      <node id="260">
+        <label>base64.hpp</label>
+        <link refid="base64_8hpp"/>
+      </node>
+      <node id="367">
+        <label>percent.hpp</label>
+        <link refid="percent_8hpp"/>
+      </node>
+      <node id="388">
+        <label>aes128.hpp</label>
+        <link refid="aes128_8hpp"/>
+      </node>
+      <node id="257">
+        <label>aes256.hpp</label>
+        <link refid="aes256_8hpp"/>
+      </node>
+      <node id="389">
+        <label>aes_gcm.hpp</label>
+        <link refid="aes__gcm_8hpp"/>
+      </node>
+      <node id="394">
+        <label>chacha20_poly1305.hpp</label>
+        <link refid="chacha20__poly1305_8hpp"/>
+      </node>
+      <node id="352">
+        <label>crash_dump.hpp</label>
+        <link refid="crash__dump_8hpp"/>
+      </node>
+      <node id="310">
+        <label>error_category.hpp</label>
+        <link refid="error__category_8hpp"/>
+        <childnode refid="311" relation="include">
+        </childnode>
+        <childnode refid="143" relation="include">
+        </childnode>
+      </node>
+      <node id="312">
+        <label>error_code.hpp</label>
+        <link refid="error__code_8hpp"/>
+        <childnode refid="137" relation="include">
+        </childnode>
+        <childnode refid="151" relation="include">
+        </childnode>
+        <childnode refid="158" relation="include">
+        </childnode>
+        <childnode refid="313" relation="include">
+        </childnode>
+        <childnode refid="314" relation="include">
+        </childnode>
+        <childnode refid="157" relation="include">
+        </childnode>
+        <childnode refid="315" relation="include">
+        </childnode>
+      </node>
+      <node id="311">
+        <label>error_condition.hpp</label>
+        <link refid="error__condition_8hpp"/>
+        <childnode refid="312" relation="include">
+        </childnode>
+      </node>
+      <node id="431">
+        <label>exception.hpp</label>
+        <link refid="exception_8hpp"/>
+        <childnode refid="251" relation="include">
+        </childnode>
+        <childnode refid="432" relation="include">
+        </childnode>
+        <childnode refid="137" relation="include">
+        </childnode>
+        <childnode refid="182" relation="include">
+        </childnode>
+        <childnode refid="433" relation="include">
+        </childnode>
+        <childnode refid="434" relation="include">
+        </childnode>
+        <childnode refid="439" relation="include">
+        </childnode>
+        <childnode refid="348" relation="include">
+        </childnode>
+        <childnode refid="440" relation="include">
+        </childnode>
+        <childnode refid="188" relation="include">
+        </childnode>
+        <childnode refid="455" relation="include">
+        </childnode>
+        <childnode refid="456" relation="include">
+        </childnode>
+        <childnode refid="191" relation="include">
+        </childnode>
+        <childnode refid="457" relation="include">
+        </childnode>
+        <childnode refid="315" relation="include">
+        </childnode>
+        <childnode refid="460" relation="include">
+        </childnode>
+        <childnode refid="430" relation="include">
+        </childnode>
+      </node>
+      <node id="182">
+        <label>exception_ptr.hpp</label>
+        <link refid="exception__ptr_8hpp"/>
+        <childnode refid="138" relation="include">
+        </childnode>
+        <childnode refid="180" relation="include">
+        </childnode>
+        <childnode refid="140" relation="include">
+        </childnode>
+        <childnode refid="132" relation="include">
+        </childnode>
+        <childnode refid="144" relation="include">
+        </childnode>
+        <childnode refid="183" relation="include">
+        </childnode>
+        <childnode refid="174" relation="include">
+        </childnode>
+        <childnode refid="184" relation="include">
+        </childnode>
+        <childnode refid="146" relation="include">
+        </childnode>
+      </node>
+      <node id="315">
+        <label>system_exception.hpp</label>
+        <link refid="system__exception_8hpp_source"/>
+        <childnode refid="239" relation="include">
+        </childnode>
+        <childnode refid="316" relation="include">
+        </childnode>
+        <childnode refid="142" relation="include">
+        </childnode>
+        <childnode refid="318" relation="include">
+        </childnode>
+        <childnode refid="319" relation="include">
+        </childnode>
+        <childnode refid="326" relation="include">
+        </childnode>
+        <childnode refid="148" relation="include">
+        </childnode>
+        <childnode refid="327" relation="include">
+        </childnode>
+        <childnode refid="328" relation="include">
+        </childnode>
+        <childnode refid="143" relation="include">
+        </childnode>
+        <childnode refid="146" relation="include">
+        </childnode>
+      </node>
+      <node id="338">
+        <label>env_builder.hpp</label>
+        <link refid="env__builder_8hpp"/>
+      </node>
+      <node id="339">
+        <label>env_parser.hpp</label>
+        <link refid="env__parser_8hpp"/>
+      </node>
+      <node id="337">
+        <label>env_value.hpp</label>
+        <link refid="env__value_8hpp"/>
+        <childnode refid="338" relation="include">
+        </childnode>
+        <childnode refid="339" relation="include">
+        </childnode>
+      </node>
+      <node id="159">
+        <label>file.hpp</label>
+        <link refid="file_8hpp"/>
+        <childnode refid="160" relation="include">
+        </childnode>
+        <childnode refid="161" relation="include">
+        </childnode>
+      </node>
+      <node id="158">
+        <label>file_async.hpp</label>
+        <link refid="file__async_8hpp"/>
+        <childnode refid="159" relation="include">
+        </childnode>
+      </node>
+      <node id="353">
+        <label>file_diff.hpp</label>
+        <link refid="file__diff_8hpp"/>
+        <childnode refid="159" relation="include">
+        </childnode>
+      </node>
+      <node id="298">
+        <label>file_info.hpp</label>
+        <link refid="file__info_8hpp"/>
+        <childnode refid="159" relation="include">
+        </childnode>
+      </node>
+      <node id="354">
+        <label>file_watcher.hpp</label>
+        <link refid="file__watcher_8hpp"/>
+      </node>
+      <node id="274">
+        <label>filesystem.hpp</label>
+        <link refid="filesystem_8hpp"/>
+      </node>
+      <node id="341">
+        <label>ini_builder.hpp</label>
+        <link refid="ini__builder_8hpp"/>
+      </node>
+      <node id="342">
+        <label>ini_parser.hpp</label>
+        <link refid="ini__parser_8hpp"/>
+      </node>
+      <node id="340">
+        <label>ini_value.hpp</label>
+        <link refid="ini__value_8hpp"/>
+        <childnode refid="341" relation="include">
+        </childnode>
+        <childnode refid="342" relation="include">
+        </childnode>
+      </node>
+      <node id="358">
+        <label>json_builder.hpp</label>
+        <link refid="json__builder_8hpp"/>
+        <childnode refid="116" relation="include">
+        </childnode>
+      </node>
+      <node id="359">
+        <label>json_parser.hpp</label>
+        <link refid="json__parser_8hpp"/>
+      </node>
+      <node id="357">
+        <label>json_value.hpp</label>
+        <link refid="json__value_8hpp"/>
+        <childnode refid="358" relation="include">
+        </childnode>
+        <childnode refid="359" relation="include">
+        </childnode>
+      </node>
+      <node id="349">
+        <label>markdown_builder.hpp</label>
+        <link refid="markdown__builder_8hpp"/>
+      </node>
+      <node id="350">
+        <label>markdown_parser.hpp</label>
+        <link refid="markdown__parser_8hpp"/>
+      </node>
+      <node id="348">
+        <label>markdown_value.hpp</label>
+        <link refid="markdown__value_8hpp"/>
+        <childnode refid="349" relation="include">
+        </childnode>
+        <childnode refid="350" relation="include">
+        </childnode>
+      </node>
+      <node id="364">
+        <label>mermaid.hpp</label>
+        <link refid="mermaid_8hpp"/>
+      </node>
+      <node id="351">
+        <label>path.hpp</label>
+        <link refid="path_8hpp"/>
+        <childnode refid="352" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="347" relation="include">
+        </childnode>
+        <childnode refid="353" relation="include">
+        </childnode>
+        <childnode refid="354" relation="include">
+        </childnode>
+        <childnode refid="274" relation="include">
+        </childnode>
+        <childnode refid="166" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="216" relation="include">
+        </childnode>
+        <childnode refid="190" relation="include">
+        </childnode>
+        <childnode refid="148" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="160" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="213" relation="include">
+        </childnode>
+        <childnode refid="193" relation="include">
+        </childnode>
+      </node>
+      <node id="216">
+        <label>path_tree.hpp</label>
+        <link refid="path__tree_8hpp"/>
+      </node>
+      <node id="160">
+        <label>rotating_file.hpp</label>
+        <link refid="rotating__file_8hpp"/>
+        <childnode refid="99" relation="include">
+        </childnode>
+      </node>
+      <node id="161">
+        <label>temp_file.hpp</label>
+        <link refid="temp__file_8hpp"/>
+      </node>
+      <node id="301">
+        <label>toml_builder.hpp</label>
+        <link refid="toml__builder_8hpp"/>
+      </node>
+      <node id="268">
+        <label>toml_parser.hpp</label>
+        <link refid="toml__parser_8hpp"/>
+      </node>
+      <node id="300">
+        <label>toml_value.hpp</label>
+        <link refid="toml__value_8hpp"/>
+        <childnode refid="301" relation="include">
+        </childnode>
+        <childnode refid="268" relation="include">
+        </childnode>
+      </node>
+      <node id="303">
+        <label>yaml_builder.hpp</label>
+        <link refid="yaml__builder_8hpp"/>
+      </node>
+      <node id="304">
+        <label>yaml_parser.hpp</label>
+        <link refid="yaml__parser_8hpp"/>
+      </node>
+      <node id="302">
+        <label>yaml_value.hpp</label>
+        <link refid="yaml__value_8hpp"/>
+        <childnode refid="303" relation="include">
+        </childnode>
+        <childnode refid="304" relation="include">
+        </childnode>
+      </node>
+      <node id="434">
+        <label>function.hpp</label>
+        <link refid="functional_2function_8hpp"/>
+        <childnode refid="435" relation="include">
+        </childnode>
+        <childnode refid="175" relation="include">
+        </childnode>
+        <childnode refid="150" relation="include">
+        </childnode>
+        <childnode refid="137" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="180" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="309" relation="include">
+        </childnode>
+        <childnode refid="194" relation="include">
+        </childnode>
+        <childnode refid="195" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="207" relation="include">
+        </childnode>
+        <childnode refid="354" relation="include">
+        </childnode>
+        <childnode refid="166" relation="include">
+        </childnode>
+        <childnode refid="253" relation="include">
+        </childnode>
+        <childnode refid="132" relation="include">
+        </childnode>
+        <childnode refid="144" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="92" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+        <childnode refid="341" relation="include">
+        </childnode>
+        <childnode refid="314" relation="include">
+        </childnode>
+        <childnode refid="358" relation="include">
+        </childnode>
+        <childnode refid="267" relation="include">
+        </childnode>
+        <childnode refid="436" relation="include">
+        </childnode>
+        <childnode refid="186" relation="include">
+        </childnode>
+        <childnode refid="216" relation="include">
+        </childnode>
+        <childnode refid="254" relation="include">
+        </childnode>
+        <childnode refid="157" relation="include">
+        </childnode>
+        <childnode refid="212" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="160" relation="include">
+        </childnode>
+        <childnode refid="174" relation="include">
+        </childnode>
+        <childnode refid="94" relation="include">
+        </childnode>
+        <childnode refid="95" relation="include">
+        </childnode>
+        <childnode refid="437" relation="include">
+        </childnode>
+        <childnode refid="384" relation="include">
+        </childnode>
+        <childnode refid="301" relation="include">
+        </childnode>
+        <childnode refid="177" relation="include">
+        </childnode>
+        <childnode refid="438" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+        <childnode refid="303" relation="include">
+        </childnode>
+      </node>
+      <node id="437">
+        <label>shared_function.hpp</label>
+        <link refid="shared__function_8hpp"/>
+      </node>
+      <node id="209">
+        <label>signals.hpp</label>
+        <link refid="signals_8hpp"/>
+        <childnode refid="210" relation="include">
+        </childnode>
+      </node>
+      <node id="438">
+        <label>unique_function.hpp</label>
+        <link refid="unique__function_8hpp"/>
+      </node>
+      <node id="262">
+        <label>blake2.hpp</label>
+        <link refid="blake2_8hpp"/>
+      </node>
+      <node id="263">
+        <label>blake3.hpp</label>
+        <link refid="blake3_8hpp"/>
+      </node>
+      <node id="329">
+        <label>hmac.hpp</label>
+        <link refid="hmac_8hpp"/>
+      </node>
+      <node id="363">
+        <label>md5.hpp</label>
+        <link refid="md5_8hpp"/>
+      </node>
+      <node id="369">
+        <label>sha1.hpp</label>
+        <link refid="sha1_8hpp"/>
+      </node>
+      <node id="370">
+        <label>sha256.hpp</label>
+        <link refid="sha256_8hpp"/>
+      </node>
+      <node id="371">
+        <label>sha384.hpp</label>
+        <link refid="sha384_8hpp"/>
+      </node>
+      <node id="372">
+        <label>sha512.hpp</label>
+        <link refid="sha512_8hpp"/>
+      </node>
+      <node id="373">
+        <label>shake256.hpp</label>
+        <link refid="shake256_8hpp"/>
+      </node>
+      <node id="330">
+        <label>icharacter.hpp</label>
+        <link refid="icharacter_8hpp"/>
+        <childnode refid="269" relation="include">
+        </childnode>
+      </node>
+      <node id="343">
+        <label>iobject.hpp</label>
+        <link refid="iobject_8hpp"/>
+        <childnode refid="237" relation="include">
+        </childnode>
+        <childnode refid="280" relation="include">
+        </childnode>
+        <childnode refid="344" relation="include">
+        </childnode>
+      </node>
+      <node id="449">
+        <label>ipackage.hpp</label>
+        <link refid="ipackage_8hpp"/>
+        <childnode refid="330" relation="include">
+        </childnode>
+      </node>
+      <node id="397">
+        <label>iqueryable.hpp</label>
+        <link refid="iqueryable_8hpp"/>
+        <childnode refid="398" relation="include">
+        </childnode>
+      </node>
+      <node id="334">
+        <label>istringify.hpp</label>
+        <link refid="istringify_8hpp"/>
+        <childnode refid="335" relation="include">
+        </childnode>
+        <childnode refid="227" relation="include">
+        </childnode>
+        <childnode refid="337" relation="include">
+        </childnode>
+        <childnode refid="299" relation="include">
+        </childnode>
+        <childnode refid="340" relation="include">
+        </childnode>
+        <childnode refid="343" relation="include">
+        </childnode>
+        <childnode refid="346" relation="include">
+        </childnode>
+        <childnode refid="348" relation="include">
+        </childnode>
+        <childnode refid="351" relation="include">
+        </childnode>
+        <childnode refid="184" relation="include">
+        </childnode>
+        <childnode refid="355" relation="include">
+        </childnode>
+        <childnode refid="271" relation="include">
+        </childnode>
+        <childnode refid="300" relation="include">
+        </childnode>
+        <childnode refid="356" relation="include">
+        </childnode>
+      </node>
+      <node id="147">
+        <label>byte_stream.hpp</label>
+        <link refid="byte__stream_8hpp"/>
+        <childnode refid="148" relation="include">
+        </childnode>
+      </node>
+      <node id="313">
+        <label>io_error.hpp</label>
+        <link refid="io__error_8hpp"/>
+        <childnode refid="147" relation="include">
+        </childnode>
+      </node>
+      <node id="398">
+        <label>query.hpp</label>
+        <link refid="query_8hpp"/>
+      </node>
+      <node id="400">
+        <label>ranges.hpp</label>
+        <link refid="ranges_8hpp"/>
+      </node>
+      <node id="396">
+        <label>group_by_view.hpp</label>
+        <link refid="group__by__view_8hpp"/>
+        <childnode refid="397" relation="include">
+        </childnode>
+        <childnode refid="399" relation="include">
+        </childnode>
+      </node>
+      <node id="411">
+        <label>order_by_view.hpp</label>
+        <link refid="order__by__view_8hpp"/>
+        <childnode refid="397" relation="include">
+        </childnode>
+        <childnode refid="399" relation="include">
+        </childnode>
+      </node>
+      <node id="399">
+        <label>views.hpp</label>
+        <link refid="views_8hpp"/>
+        <childnode refid="397" relation="include">
+        </childnode>
+        <childnode refid="400" relation="include">
+        </childnode>
+      </node>
+      <node id="261">
+        <label>bcrypt.hpp</label>
+        <link refid="bcrypt_8hpp"/>
+      </node>
+      <node id="406">
+        <label>hkdf.hpp</label>
+        <link refid="hkdf_8hpp"/>
+      </node>
+      <node id="318">
+        <label>locale.hpp</label>
+        <link refid="locale_8hpp"/>
+        <childnode refid="272" relation="include">
+        </childnode>
+      </node>
+      <node id="392">
+        <label>bounded_queue.hpp</label>
+        <link refid="bounded__queue_8hpp_source"/>
+        <childnode refid="62" relation="include">
+        </childnode>
+      </node>
+      <node id="393">
+        <label>buffer.hpp</label>
+        <link refid="buffer_8hpp"/>
+        <childnode refid="163" relation="include">
+        </childnode>
+      </node>
+      <node id="458">
+        <label>bump_arena.hpp</label>
+        <link refid="bump__arena_8hpp"/>
+        <childnode refid="337" relation="include">
+        </childnode>
+        <childnode refid="340" relation="include">
+        </childnode>
+        <childnode refid="357" relation="include">
+        </childnode>
+        <childnode refid="348" relation="include">
+        </childnode>
+        <childnode refid="300" relation="include">
+        </childnode>
+        <childnode refid="302" relation="include">
+        </childnode>
+      </node>
+      <node id="231">
+        <label>byte_reader.hpp</label>
+        <link refid="byte__reader_8hpp"/>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="232" relation="include">
+        </childnode>
+        <childnode refid="233" relation="include">
+        </childnode>
+      </node>
+      <node id="379">
+        <label>byte_writer.hpp</label>
+        <link refid="byte__writer_8hpp"/>
+      </node>
+      <node id="185">
+        <label>hazard_ptr.hpp</label>
+        <link refid="hazard__ptr_8hpp"/>
+      </node>
+      <node id="126">
+        <label>memory.hpp</label>
+        <link refid="memory_2memory_8hpp"/>
+        <childnode refid="127" relation="include">
+        </childnode>
+        <childnode refid="225" relation="include">
+        </childnode>
+        <childnode refid="431" relation="include">
+        </childnode>
+        <childnode refid="348" relation="include">
+        </childnode>
+        <childnode refid="230" relation="include">
+        </childnode>
+        <childnode refid="462" relation="include">
+        </childnode>
+      </node>
+      <node id="188">
+        <label>memory_pool.hpp</label>
+        <link refid="memory__pool_8hpp"/>
+      </node>
+      <node id="230">
+        <label>memory_view.hpp</label>
+        <link refid="memory__view_8hpp"/>
+        <childnode refid="231" relation="include">
+        </childnode>
+        <childnode refid="234" relation="include">
+        </childnode>
+        <childnode refid="236" relation="include">
+        </childnode>
+        <childnode refid="237" relation="include">
+        </childnode>
+        <childnode refid="162" relation="include">
+        </childnode>
+        <childnode refid="250" relation="include">
+        </childnode>
+        <childnode refid="177" relation="include">
+        </childnode>
+        <childnode refid="356" relation="include">
+        </childnode>
+        <childnode refid="387" relation="include">
+        </childnode>
+      </node>
+      <node id="459">
+        <label>secure_allocator.hpp</label>
+        <link refid="secure__allocator_8hpp_source"/>
+        <childnode refid="390" relation="include">
+        </childnode>
+      </node>
+      <node id="191">
+        <label>shared_ptr.hpp</label>
+        <link refid="shared__ptr_8hpp"/>
+        <childnode refid="134" relation="include">
+        </childnode>
+        <childnode refid="138" relation="include">
+        </childnode>
+        <childnode refid="150" relation="include">
+        </childnode>
+        <childnode refid="139" relation="include">
+        </childnode>
+        <childnode refid="192" relation="include">
+        </childnode>
+        <childnode refid="181" relation="include">
+        </childnode>
+        <childnode refid="194" relation="include">
+        </childnode>
+        <childnode refid="195" relation="include">
+        </childnode>
+        <childnode refid="207" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+        <childnode refid="186" relation="include">
+        </childnode>
+        <childnode refid="96" relation="include">
+        </childnode>
+        <childnode refid="98" relation="include">
+        </childnode>
+        <childnode refid="211" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+        <childnode refid="212" relation="include">
+        </childnode>
+        <childnode refid="162" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="174" relation="include">
+        </childnode>
+        <childnode refid="105" relation="include">
+        </childnode>
+        <childnode refid="213" relation="include">
+        </childnode>
+        <childnode refid="214" relation="include">
+        </childnode>
+        <childnode refid="109" relation="include">
+        </childnode>
+        <childnode refid="215" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+        <childnode refid="217" relation="include">
+        </childnode>
+      </node>
+      <node id="457">
+        <label>standard_allocator.hpp</label>
+        <link refid="standard__allocator_8hpp"/>
+        <childnode refid="458" relation="include">
+        </childnode>
+        <childnode refid="420" relation="include">
+        </childnode>
+        <childnode refid="132" relation="include">
+        </childnode>
+        <childnode refid="423" relation="include">
+        </childnode>
+        <childnode refid="424" relation="include">
+        </childnode>
+        <childnode refid="459" relation="include">
+        </childnode>
+        <childnode refid="413" relation="include">
+        </childnode>
+        <childnode refid="429" relation="include">
+        </childnode>
+        <childnode refid="387" relation="include">
+        </childnode>
+      </node>
+      <node id="429">
+        <label>temporary_buffer.hpp</label>
+        <link refid="temporary__buffer_8hpp"/>
+      </node>
+      <node id="109">
+        <label>trace_memory.hpp</label>
+        <link refid="trace__memory_8hpp"/>
+      </node>
+      <node id="454">
+        <label>uninitialized.hpp</label>
+        <link refid="uninitialized_8hpp"/>
+        <childnode refid="420" relation="include">
+        </childnode>
+        <childnode refid="429" relation="include">
+        </childnode>
+        <childnode refid="387" relation="include">
+        </childnode>
+      </node>
+      <node id="215">
+        <label>weak_ptr.hpp</label>
+        <link refid="weak__ptr_8hpp"/>
+        <childnode refid="137" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="132" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="216" relation="include">
+        </childnode>
+        <childnode refid="209" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="439">
+        <label>int128.hpp</label>
+        <link refid="int128_8hpp"/>
+        <childnode refid="280" relation="include">
+        </childnode>
+        <childnode refid="386" relation="include">
+        </childnode>
+      </node>
+      <node id="440">
+        <label>math.hpp</label>
+        <link refid="math_8hpp"/>
+        <childnode refid="336" relation="include">
+        </childnode>
+        <childnode refid="395" relation="include">
+        </childnode>
+        <childnode refid="441" relation="include">
+        </childnode>
+        <childnode refid="444" relation="include">
+        </childnode>
+        <childnode refid="449" relation="include">
+        </childnode>
+        <childnode refid="407" relation="include">
+        </childnode>
+        <childnode refid="450" relation="include">
+        </childnode>
+        <childnode refid="386" relation="include">
+        </childnode>
+        <childnode refid="271" relation="include">
+        </childnode>
+      </node>
+      <node id="462">
+        <label>numeric_types.hpp</label>
+        <link refid="numeric__types_8hpp"/>
+        <childnode refid="395" relation="include">
+        </childnode>
+        <childnode refid="440" relation="include">
+        </childnode>
+        <childnode refid="271" relation="include">
+        </childnode>
+      </node>
+      <node id="442">
+        <label>random.hpp</label>
+        <link refid="random_8hpp"/>
+        <childnode refid="443" relation="include">
+        </childnode>
+        <childnode refid="356" relation="include">
+        </childnode>
+      </node>
+      <node id="441">
+        <label>distribution.hpp</label>
+        <link refid="distribution_8hpp"/>
+        <childnode refid="442" relation="include">
+        </childnode>
+      </node>
+      <node id="251">
+        <label>any.hpp</label>
+        <link refid="reflect_2any_8hpp"/>
+        <childnode refid="252" relation="include">
+        </childnode>
+        <childnode refid="253" relation="include">
+        </childnode>
+        <childnode refid="254" relation="include">
+        </childnode>
+        <childnode refid="209" relation="include">
+        </childnode>
+      </node>
+      <node id="252">
+        <label>enum.hpp</label>
+        <link refid="enum_8hpp"/>
+        <childnode refid="110" relation="include">
+        </childnode>
+      </node>
+      <node id="253">
+        <label>function.hpp</label>
+        <link refid="reflect_2function_8hpp"/>
+        <childnode refid="112" relation="include">
+        </childnode>
+        <childnode refid="110" relation="include">
+        </childnode>
+      </node>
+      <node id="254">
+        <label>property.hpp</label>
+        <link refid="property_8hpp"/>
+        <childnode refid="110" relation="include">
+        </childnode>
+      </node>
+      <node id="112">
+        <label>reflect.hpp</label>
+        <link refid="reflect_8hpp"/>
+        <childnode refid="113" relation="include">
+        </childnode>
+        <childnode refid="114" relation="include">
+        </childnode>
+        <childnode refid="117" relation="include">
+        </childnode>
+      </node>
+      <node id="111">
+        <label>registry.hpp</label>
+        <link refid="registry_8hpp"/>
+        <childnode refid="112" relation="include">
+        </childnode>
+      </node>
+      <node id="110">
+        <label>type.hpp</label>
+        <link refid="type_8hpp"/>
+        <childnode refid="111" relation="include">
+        </childnode>
+      </node>
+      <node id="115">
+        <label>binary_serializer.hpp</label>
+        <link refid="binary__serializer_8hpp"/>
+      </node>
+      <node id="116">
+        <label>json_serializer.hpp</label>
+        <link refid="json__serializer_8hpp"/>
+      </node>
+      <node id="368">
+        <label>serialize_exception.hpp</label>
+        <link refid="serialize__exception_8hpp"/>
+        <childnode refid="116" relation="include">
+        </childnode>
+      </node>
+      <node id="114">
+        <label>serializer_base.hpp</label>
+        <link refid="serializer__base_8hpp"/>
+        <childnode refid="115" relation="include">
+        </childnode>
+        <childnode refid="116" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>block.hpp</label>
+        <link refid="arch_2arm_2block_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="466">
+        <label>memory.hpp</label>
+        <link refid="simd_2arch_2arm_2memory_8hpp_source"/>
+        <childnode refid="125" relation="include">
+        </childnode>
+      </node>
+      <node id="465">
+        <label>sve_memory.hpp</label>
+        <link refid="sve__memory_8hpp"/>
+        <childnode refid="466" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>block.hpp</label>
+        <link refid="arch_2loongarch_2block_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="124">
+        <label>memory.hpp</label>
+        <link refid="simd_2arch_2loongarch_2memory_8hpp_source"/>
+        <childnode refid="125" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>block.hpp</label>
+        <link refid="arch_2riscv_2block_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="463">
+        <label>memory.hpp</label>
+        <link refid="simd_2arch_2riscv_2memory_8hpp_source"/>
+        <childnode refid="125" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>block.hpp</label>
+        <link refid="arch_2x86_2block_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>bytes.hpp</label>
+        <link refid="arch_2x86_2bytes_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="464">
+        <label>memory.hpp</label>
+        <link refid="simd_2arch_2x86_2memory_8hpp_source"/>
+        <childnode refid="125" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>block.hpp</label>
+        <link refid="block_8hpp"/>
+      </node>
+      <node id="2">
+        <label>bytes.hpp</label>
+        <link refid="bytes_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="122" relation="include">
+        </childnode>
+      </node>
+      <node id="125">
+        <label>memory.hpp</label>
+        <link refid="simd_2memory_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="126" relation="include">
+        </childnode>
+      </node>
+      <node id="123">
+        <label>block.hpp</label>
+        <link refid="scalar_2block_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="122">
+        <label>memory.hpp</label>
+        <link refid="simd_2scalar_2memory_8hpp_source"/>
+        <childnode refid="123" relation="include">
+        </childnode>
+        <childnode refid="124" relation="include">
+        </childnode>
+        <childnode refid="463" relation="include">
+        </childnode>
+        <childnode refid="464" relation="include">
+        </childnode>
+        <childnode refid="465" relation="include">
+        </childnode>
+      </node>
+      <node id="255">
+        <label>basic_string.hpp</label>
+        <link refid="basic__string_8hpp"/>
+        <childnode refid="256" relation="include">
+        </childnode>
+      </node>
+      <node id="419">
+        <label>basic_string_view.hpp</label>
+        <link refid="basic__string__view_8hpp"/>
+        <childnode refid="250" relation="include">
+        </childnode>
+      </node>
+      <node id="418">
+        <label>char_traits.hpp</label>
+        <link refid="char__traits_8hpp"/>
+        <childnode refid="419" relation="include">
+        </childnode>
+      </node>
+      <node id="265">
+        <label>codepoint.hpp</label>
+        <link refid="codepoint_8hpp"/>
+        <childnode refid="246" relation="include">
+        </childnode>
+        <childnode refid="266" relation="include">
+        </childnode>
+        <childnode refid="243" relation="include">
+        </childnode>
+        <childnode refid="268" relation="include">
+        </childnode>
+        <childnode refid="269" relation="include">
+        </childnode>
+        <childnode refid="305" relation="include">
+        </childnode>
+        <childnode refid="304" relation="include">
+        </childnode>
+      </node>
+      <node id="272">
+        <label>format.hpp</label>
+        <link refid="format_8hpp"/>
+        <childnode refid="273" relation="include">
+        </childnode>
+        <childnode refid="237" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="280" relation="include">
+        </childnode>
+      </node>
+      <node id="212">
+        <label>regex.hpp</label>
+        <link refid="regex_8hpp"/>
+        <childnode refid="75" relation="include">
+        </childnode>
+        <childnode refid="91" relation="include">
+        </childnode>
+      </node>
+      <node id="256">
+        <label>string.hpp</label>
+        <link refid="string_8hpp"/>
+        <childnode refid="257" relation="include">
+        </childnode>
+        <childnode refid="258" relation="include">
+        </childnode>
+        <childnode refid="259" relation="include">
+        </childnode>
+        <childnode refid="260" relation="include">
+        </childnode>
+        <childnode refid="261" relation="include">
+        </childnode>
+        <childnode refid="262" relation="include">
+        </childnode>
+        <childnode refid="263" relation="include">
+        </childnode>
+        <childnode refid="264" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="265" relation="include">
+        </childnode>
+        <childnode refid="192" relation="include">
+        </childnode>
+        <childnode refid="306" relation="include">
+        </childnode>
+        <childnode refid="194" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="310" relation="include">
+        </childnode>
+        <childnode refid="158" relation="include">
+        </childnode>
+        <childnode refid="329" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="330" relation="include">
+        </childnode>
+        <childnode refid="331" relation="include">
+        </childnode>
+        <childnode refid="332" relation="include">
+        </childnode>
+        <childnode refid="334" relation="include">
+        </childnode>
+        <childnode refid="357" relation="include">
+        </childnode>
+        <childnode refid="360" relation="include">
+        </childnode>
+        <childnode refid="361" relation="include">
+        </childnode>
+        <childnode refid="362" relation="include">
+        </childnode>
+        <childnode refid="348" relation="include">
+        </childnode>
+        <childnode refid="363" relation="include">
+        </childnode>
+        <childnode refid="364" relation="include">
+        </childnode>
+        <childnode refid="278" relation="include">
+        </childnode>
+        <childnode refid="365" relation="include">
+        </childnode>
+        <childnode refid="211" relation="include">
+        </childnode>
+        <childnode refid="366" relation="include">
+        </childnode>
+        <childnode refid="367" relation="include">
+        </childnode>
+        <childnode refid="254" relation="include">
+        </childnode>
+        <childnode refid="232" relation="include">
+        </childnode>
+        <childnode refid="212" relation="include">
+        </childnode>
+        <childnode refid="368" relation="include">
+        </childnode>
+        <childnode refid="369" relation="include">
+        </childnode>
+        <childnode refid="370" relation="include">
+        </childnode>
+        <childnode refid="371" relation="include">
+        </childnode>
+        <childnode refid="372" relation="include">
+        </childnode>
+        <childnode refid="373" relation="include">
+        </childnode>
+        <childnode refid="374" relation="include">
+        </childnode>
+        <childnode refid="117" relation="include">
+        </childnode>
+        <childnode refid="218" relation="include">
+        </childnode>
+        <childnode refid="375" relation="include">
+        </childnode>
+        <childnode refid="110" relation="include">
+        </childnode>
+        <childnode refid="279" relation="include">
+        </childnode>
+        <childnode refid="376" relation="include">
+        </childnode>
+        <childnode refid="217" relation="include">
+        </childnode>
+        <childnode refid="377" relation="include">
+        </childnode>
+        <childnode refid="378" relation="include">
+        </childnode>
+      </node>
+      <node id="355">
+        <label>string_builder.hpp</label>
+        <link refid="string__builder_8hpp"/>
+        <childnode refid="239" relation="include">
+        </childnode>
+      </node>
+      <node id="250">
+        <label>string_view.hpp</label>
+        <link refid="string__view_8hpp"/>
+        <childnode refid="251" relation="include">
+        </childnode>
+        <childnode refid="255" relation="include">
+        </childnode>
+        <childnode refid="231" relation="include">
+        </childnode>
+        <childnode refid="379" relation="include">
+        </childnode>
+        <childnode refid="380" relation="include">
+        </childnode>
+        <childnode refid="383" relation="include">
+        </childnode>
+        <childnode refid="190" relation="include">
+        </childnode>
+        <childnode refid="233" relation="include">
+        </childnode>
+        <childnode refid="384" relation="include">
+        </childnode>
+        <childnode refid="247" relation="include">
+        </childnode>
+        <childnode refid="385" relation="include">
+        </childnode>
+        <childnode refid="386" relation="include">
+        </childnode>
+      </node>
+      <node id="386">
+        <label>to_numerics.hpp</label>
+        <link refid="to__numerics_8hpp"/>
+        <childnode refid="273" relation="include">
+        </childnode>
+        <childnode refid="280" relation="include">
+        </childnode>
+      </node>
+      <node id="271">
+        <label>to_string.hpp</label>
+        <link refid="to__string_8hpp"/>
+        <childnode refid="272" relation="include">
+        </childnode>
+      </node>
+      <node id="269">
+        <label>utf.hpp</label>
+        <link refid="utf_8hpp"/>
+        <childnode refid="270" relation="include">
+        </childnode>
+        <childnode refid="271" relation="include">
+        </childnode>
+      </node>
+      <node id="305">
+        <label>utf_iterator.hpp</label>
+        <link refid="utf__iterator_8hpp"/>
+      </node>
+      <node id="376">
+        <label>width.hpp</label>
+        <link refid="width_8hpp"/>
+        <childnode refid="243" relation="include">
+        </childnode>
+        <childnode refid="247" relation="include">
+        </childnode>
+      </node>
+      <node id="221">
+        <label>barrier.hpp</label>
+        <link refid="barrier_8hpp"/>
+      </node>
+      <node id="131">
+        <label>call_once.hpp</label>
+        <link refid="call__once_8hpp"/>
+        <childnode refid="132" relation="include">
+        </childnode>
+      </node>
+      <node id="448">
+        <label>condition_variable.hpp</label>
+        <link refid="condition__variable_8hpp"/>
+        <childnode refid="138" relation="include">
+        </childnode>
+        <childnode refid="137" relation="include">
+        </childnode>
+        <childnode refid="151" relation="include">
+        </childnode>
+        <childnode refid="181" relation="include">
+        </childnode>
+        <childnode refid="140" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="189" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="102" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="222">
+        <label>latch.hpp</label>
+        <link refid="latch_8hpp"/>
+      </node>
+      <node id="365">
+        <label>named_mutex.hpp</label>
+        <link refid="named__mutex_8hpp"/>
+      </node>
+      <node id="189">
+        <label>notification.hpp</label>
+        <link refid="notification_8hpp"/>
+      </node>
+      <node id="223">
+        <label>semaphore.hpp</label>
+        <link refid="semaphore_8hpp"/>
+      </node>
+      <node id="220">
+        <label>waitable_event.hpp</label>
+        <link refid="waitable__event_8hpp"/>
+        <childnode refid="44" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>cmdline.hpp</label>
+        <link refid="cmdline_8hpp"/>
+      </node>
+      <node id="239">
+        <label>console.hpp</label>
+        <link refid="console_8hpp"/>
+        <childnode refid="175" relation="include">
+        </childnode>
+        <childnode refid="176" relation="include">
+        </childnode>
+        <childnode refid="240" relation="include">
+        </childnode>
+        <childnode refid="148" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="109" relation="include">
+        </childnode>
+      </node>
+      <node id="44">
+        <label>daemon.hpp</label>
+        <link refid="daemon_8hpp"/>
+      </node>
+      <node id="316">
+        <label>dynamic_library.hpp</label>
+        <link refid="dynamic__library_8hpp"/>
+        <childnode refid="317" relation="include">
+        </childnode>
+        <childnode refid="103" relation="include">
+        </childnode>
+      </node>
+      <node id="317">
+        <label>dynamic_library_import.hpp</label>
+        <link refid="dynamic__library__import_8hpp"/>
+      </node>
+      <node id="59">
+        <label>environment.hpp</label>
+        <link refid="environment_8hpp"/>
+      </node>
+      <node id="314">
+        <label>io_queue.hpp</label>
+        <link refid="io__queue_8hpp"/>
+      </node>
+      <node id="326">
+        <label>pipe.hpp</label>
+        <link refid="pipe_8hpp"/>
+        <childnode refid="190" relation="include">
+        </childnode>
+        <childnode refid="149" relation="include">
+        </childnode>
+      </node>
+      <node id="190">
+        <label>process.hpp</label>
+        <link refid="system_2process_8hpp"/>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="156" relation="include">
+        </childnode>
+        <childnode refid="149" relation="include">
+        </childnode>
+      </node>
+      <node id="149">
+        <label>process_watcher.hpp</label>
+        <link refid="process__watcher_8hpp"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="148">
+        <label>pseudo_terminal.hpp</label>
+        <link refid="pseudo__terminal_8hpp"/>
+        <childnode refid="149" relation="include">
+        </childnode>
+      </node>
+      <node id="327">
+        <label>registry_key.hpp</label>
+        <link refid="registry__key_8hpp"/>
+      </node>
+      <node id="328">
+        <label>share_memory.hpp</label>
+        <link refid="share__memory_8hpp"/>
+      </node>
+      <node id="384">
+        <label>signal.hpp</label>
+        <link refid="signal_8hpp"/>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="148" relation="include">
+        </childnode>
+      </node>
+      <node id="184">
+        <label>stacktrace.hpp</label>
+        <link refid="stacktrace_8hpp"/>
+        <childnode refid="109" relation="include">
+        </childnode>
+      </node>
+      <node id="218">
+        <label>sysinfo.hpp</label>
+        <link refid="sysinfo_8hpp"/>
+        <childnode refid="106" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+      </node>
+      <node id="436">
+        <label>lazy_thread.hpp</label>
+        <link refid="lazy__thread_8hpp"/>
+        <childnode refid="61" relation="include">
+        </childnode>
+      </node>
+      <node id="145">
+        <label>scope_thread.hpp</label>
+        <link refid="scope__thread_8hpp"/>
+      </node>
+      <node id="460">
+        <label>thread.hpp</label>
+        <link refid="thread_8hpp"/>
+        <childnode refid="221" relation="include">
+        </childnode>
+        <childnode refid="137" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="181" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="436" relation="include">
+        </childnode>
+        <childnode refid="187" relation="include">
+        </childnode>
+        <childnode refid="96" relation="include">
+        </childnode>
+        <childnode refid="135" relation="include">
+        </childnode>
+        <childnode refid="461" relation="include">
+        </childnode>
+        <childnode refid="190" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="145" relation="include">
+        </childnode>
+        <childnode refid="102" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="219">
+        <label>thread_tracker.hpp</label>
+        <link refid="thread__tracker_8hpp"/>
+      </node>
+      <node id="447">
+        <label>click.hpp</label>
+        <link refid="click_8hpp"/>
+      </node>
+      <node id="446">
+        <label>clocks.hpp</label>
+        <link refid="clocks_8hpp"/>
+        <childnode refid="130" relation="include">
+        </childnode>
+        <childnode refid="224" relation="include">
+        </childnode>
+        <childnode refid="447" relation="include">
+        </childnode>
+        <childnode refid="448" relation="include">
+        </childnode>
+        <childnode refid="192" relation="include">
+        </childnode>
+        <childnode refid="283" relation="include">
+        </childnode>
+        <childnode refid="101" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="307" relation="include">
+        </childnode>
+        <childnode refid="308" relation="include">
+        </childnode>
+        <childnode refid="207" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="321" relation="include">
+        </childnode>
+        <childnode refid="313" relation="include">
+        </childnode>
+        <childnode refid="98" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="100" relation="include">
+        </childnode>
+        <childnode refid="211" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
+        </childnode>
+        <childnode refid="157" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="174" relation="include">
+        </childnode>
+        <childnode refid="384" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="164" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="214" relation="include">
+        </childnode>
+        <childnode refid="102" relation="include">
+        </childnode>
+        <childnode refid="217" relation="include">
+        </childnode>
+      </node>
+      <node id="282">
+        <label>datetime.hpp</label>
+        <link refid="datetime_8hpp"/>
+        <childnode refid="283" relation="include">
+        </childnode>
+        <childnode refid="194" relation="include">
+        </childnode>
+        <childnode refid="298" relation="include">
+        </childnode>
+        <childnode refid="299" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+        <childnode refid="96" relation="include">
+        </childnode>
+        <childnode refid="98" relation="include">
+        </childnode>
+        <childnode refid="94" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="300" relation="include">
+        </childnode>
+        <childnode refid="302" relation="include">
+        </childnode>
+      </node>
+      <node id="444">
+        <label>duration.hpp</label>
+        <link refid="duration_8hpp"/>
+        <childnode refid="435" relation="include">
+        </childnode>
+        <childnode refid="229" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="239" relation="include">
+        </childnode>
+        <childnode refid="306" relation="include">
+        </childnode>
+        <childnode refid="347" relation="include">
+        </childnode>
+        <childnode refid="165" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+        <childnode refid="186" relation="include">
+        </childnode>
+        <childnode refid="242" relation="include">
+        </childnode>
+        <childnode refid="326" relation="include">
+        </childnode>
+        <childnode refid="190" relation="include">
+        </childnode>
+        <childnode refid="148" relation="include">
+        </childnode>
+        <childnode refid="233" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+        <childnode refid="327" relation="include">
+        </childnode>
+        <childnode refid="323" relation="include">
+        </childnode>
+        <childnode refid="213" relation="include">
+        </childnode>
+        <childnode refid="218" relation="include">
+        </childnode>
+        <childnode refid="445" relation="include">
+        </childnode>
+        <childnode refid="220" relation="include">
+        </childnode>
+      </node>
+      <node id="445">
+        <label>time_point.hpp</label>
+        <link refid="time__point_8hpp"/>
+        <childnode refid="446" relation="include">
+        </childnode>
+      </node>
+      <node id="281">
+        <label>check_type.hpp</label>
+        <link refid="check__type_8hpp"/>
+      </node>
+      <node id="432">
+        <label>any.hpp</label>
+        <link refid="utility_2any_8hpp"/>
+        <childnode refid="81" relation="include">
+        </childnode>
+      </node>
+      <node id="273">
+        <label>byte_size.hpp</label>
+        <link refid="byte__size_8hpp"/>
+        <childnode refid="101" relation="include">
+        </childnode>
+        <childnode refid="99" relation="include">
+        </childnode>
+        <childnode refid="274" relation="include">
+        </childnode>
+        <childnode refid="275" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="87" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="278" relation="include">
+        </childnode>
+        <childnode refid="190" relation="include">
+        </childnode>
+        <childnode refid="232" relation="include">
+        </childnode>
+        <childnode refid="233" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="169" relation="include">
+        </childnode>
+        <childnode refid="213" relation="include">
+        </childnode>
+        <childnode refid="279" relation="include">
+        </childnode>
+      </node>
+      <node id="238">
+        <label>color.hpp</label>
+        <link refid="color_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="239" relation="include">
+        </childnode>
+        <childnode refid="241" relation="include">
+        </childnode>
+        <childnode refid="98" relation="include">
+        </childnode>
+        <childnode refid="242" relation="include">
+        </childnode>
+        <childnode refid="243" relation="include">
+        </childnode>
+        <childnode refid="245" relation="include">
+        </childnode>
+        <childnode refid="249" relation="include">
+        </childnode>
+      </node>
+      <node id="433">
+        <label>expected.hpp</label>
+        <link refid="expected_8hpp_source"/>
+        <childnode refid="313" relation="include">
+        </childnode>
+        <childnode refid="162" relation="include">
+        </childnode>
+        <childnode refid="143" relation="include">
+        </childnode>
+        <childnode refid="146" relation="include">
+        </childnode>
+      </node>
+      <node id="237">
+        <label>hexadecimal.hpp</label>
+        <link refid="hexadecimal_8hpp"/>
+        <childnode refid="238" relation="include">
+        </childnode>
+      </node>
+      <node id="455">
+        <label>optional.hpp</label>
+        <link refid="optional_8hpp"/>
+        <childnode refid="390" relation="include">
+        </childnode>
+        <childnode refid="231" relation="include">
+        </childnode>
+        <childnode refid="150" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="151" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="395" relation="include">
+        </childnode>
+        <childnode refid="306" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="347" relation="include">
+        </childnode>
+        <childnode refid="194" relation="include">
+        </childnode>
+        <childnode refid="339" relation="include">
+        </childnode>
+        <childnode refid="144" relation="include">
+        </childnode>
+        <childnode refid="237" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+        <childnode refid="331" relation="include">
+        </childnode>
+        <childnode refid="342" relation="include">
+        </childnode>
+        <childnode refid="346" relation="include">
+        </childnode>
+        <childnode refid="397" relation="include">
+        </childnode>
+        <childnode refid="359" relation="include">
+        </childnode>
+        <childnode refid="360" relation="include">
+        </childnode>
+        <childnode refid="241" relation="include">
+        </childnode>
+        <childnode refid="100" relation="include">
+        </childnode>
+        <childnode refid="362" relation="include">
+        </childnode>
+        <childnode refid="364" relation="include">
+        </childnode>
+        <childnode refid="278" relation="include">
+        </childnode>
+        <childnode refid="366" relation="include">
+        </childnode>
+        <childnode refid="367" relation="include">
+        </childnode>
+        <childnode refid="190" relation="include">
+        </childnode>
+        <childnode refid="183" relation="include">
+        </childnode>
+        <childnode refid="94" relation="include">
+        </childnode>
+        <childnode refid="384" relation="include">
+        </childnode>
+        <childnode refid="209" relation="include">
+        </childnode>
+        <childnode refid="382" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="245" relation="include">
+        </childnode>
+        <childnode refid="146" relation="include">
+        </childnode>
+        <childnode refid="249" relation="include">
+        </childnode>
+        <childnode refid="385" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="375" relation="include">
+        </childnode>
+        <childnode refid="268" relation="include">
+        </childnode>
+        <childnode refid="118" relation="include">
+        </childnode>
+        <childnode refid="356" relation="include">
+        </childnode>
+        <childnode refid="304" relation="include">
+        </childnode>
+      </node>
+      <node id="280">
+        <label>packages.hpp</label>
+        <link refid="packages_8hpp"/>
+        <childnode refid="273" relation="include">
+        </childnode>
+        <childnode refid="281" relation="include">
+        </childnode>
+        <childnode refid="238" relation="include">
+        </childnode>
+        <childnode refid="282" relation="include">
+        </childnode>
+      </node>
+      <node id="456">
+        <label>scope.hpp</label>
+        <link refid="scope_8hpp"/>
+      </node>
+      <node id="356">
+        <label>uuid.hpp</label>
+        <link refid="uuid_8hpp"/>
+      </node>
+      <node id="430">
+        <label>variant.hpp</label>
+        <link refid="variant_8hpp"/>
+        <childnode refid="346" relation="include">
+        </childnode>
+        <childnode refid="270" relation="include">
+        </childnode>
+      </node>
+      <node id="181">
+        <label>database_pool.hpp</label>
+        <link refid="database__pool_8hpp"/>
+      </node>
+      <node id="345">
+        <label>db_config.hpp</label>
+        <link refid="db__config_8hpp"/>
+        <childnode refid="283" relation="include">
+        </childnode>
+      </node>
+      <node id="283">
+        <label>db_interface.hpp</label>
+        <link refid="db__interface_8hpp"/>
+        <childnode refid="181" relation="include">
+        </childnode>
+        <childnode refid="284" relation="include">
+        </childnode>
+        <childnode refid="285" relation="include">
+        </childnode>
+        <childnode refid="286" relation="include">
+        </childnode>
+        <childnode refid="287" relation="include">
+        </childnode>
+        <childnode refid="288" relation="include">
+        </childnode>
+        <childnode refid="289" relation="include">
+        </childnode>
+        <childnode refid="290" relation="include">
+        </childnode>
+        <childnode refid="113" relation="include">
+        </childnode>
+        <childnode refid="291" relation="include">
+        </childnode>
+        <childnode refid="292" relation="include">
+        </childnode>
+        <childnode refid="117" relation="include">
+        </childnode>
+        <childnode refid="296" relation="include">
+        </childnode>
+        <childnode refid="297" relation="include">
+        </childnode>
+      </node>
+      <node id="293">
+        <label>mysql_connect.hpp</label>
+        <link refid="mysql__connect_8hpp"/>
+      </node>
+      <node id="284">
+        <label>mysql_prepared_result.hpp</label>
+        <link refid="mysql__prepared__result_8hpp"/>
+      </node>
+      <node id="285">
+        <label>mysql_prepared_statement.hpp</label>
+        <link refid="mysql__prepared__statement_8hpp"/>
+      </node>
+      <node id="286">
+        <label>mysql_result.hpp</label>
+        <link refid="mysql__result_8hpp"/>
+      </node>
+      <node id="294">
+        <label>pgsql_connect.hpp</label>
+        <link refid="pgsql__connect_8hpp"/>
+      </node>
+      <node id="287">
+        <label>pgsql_prepared_statement.hpp</label>
+        <link refid="pgsql__prepared__statement_8hpp"/>
+      </node>
+      <node id="288">
+        <label>pgsql_result.hpp</label>
+        <link refid="pgsql__result_8hpp"/>
+      </node>
+      <node id="289">
+        <label>redis_connect.hpp</label>
+        <link refid="redis__connect_8hpp"/>
+        <childnode refid="95" relation="include">
+        </childnode>
+      </node>
+      <node id="290">
+        <label>redis_result.hpp</label>
+        <link refid="redis__result_8hpp"/>
+      </node>
+      <node id="113">
+        <label>repository.hpp</label>
+        <link refid="repository_8hpp"/>
+      </node>
+      <node id="291">
+        <label>scope_transaction.hpp</label>
+        <link refid="scope__transaction_8hpp"/>
+      </node>
+      <node id="374">
+        <label>sql_builder.hpp</label>
+        <link refid="sql__builder_8hpp"/>
+        <childnode refid="113" relation="include">
+        </childnode>
+        <childnode refid="117" relation="include">
+        </childnode>
+      </node>
+      <node id="292">
+        <label>sql_connect_base.hpp</label>
+        <link refid="sql__connect__base_8hpp"/>
+        <childnode refid="293" relation="include">
+        </childnode>
+        <childnode refid="294" relation="include">
+        </childnode>
+        <childnode refid="295" relation="include">
+        </childnode>
+      </node>
+      <node id="117">
+        <label>sql_mapper.hpp</label>
+        <link refid="sql__mapper_8hpp"/>
+        <childnode refid="113" relation="include">
+        </childnode>
+      </node>
+      <node id="295">
+        <label>sqlite_connect.hpp</label>
+        <link refid="sqlite__connect_8hpp"/>
+      </node>
+      <node id="296">
+        <label>sqlite_prepared_statement.hpp</label>
+        <link refid="sqlite__prepared__statement_8hpp"/>
+      </node>
+      <node id="297">
+        <label>sqlite_result.hpp</label>
+        <link refid="sqlite__result_8hpp"/>
+      </node>
+      <node id="99">
+        <label>file_sink.hpp</label>
+        <link refid="file__sink_8hpp"/>
+      </node>
+      <node id="96">
+        <label>log_event.hpp</label>
+        <link refid="log__event_8hpp"/>
+        <childnode refid="97" relation="include">
+        </childnode>
+        <childnode refid="98" relation="include">
+        </childnode>
+      </node>
+      <node id="97">
+        <label>log_formatter.hpp</label>
+        <link refid="log__formatter_8hpp"/>
+        <childnode refid="98" relation="include">
+        </childnode>
+      </node>
+      <node id="98">
+        <label>log_sink.hpp</label>
+        <link refid="log__sink_8hpp"/>
+        <childnode refid="99" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+      </node>
+      <node id="62">
+        <label>logger.hpp</label>
+        <link refid="logger_8hpp"/>
+      </node>
+      <node id="101">
+        <label>dns_cache.hpp</label>
+        <link refid="dns__cache_8hpp"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+      </node>
+      <node id="306">
+        <label>dns_message.hpp</label>
+        <link refid="dns__message_8hpp"/>
+        <childnode refid="101" relation="include">
+        </childnode>
+        <childnode refid="307" relation="include">
+        </childnode>
+        <childnode refid="308" relation="include">
+        </childnode>
+        <childnode refid="309" relation="include">
+        </childnode>
+        <childnode refid="194" relation="include">
+        </childnode>
+      </node>
+      <node id="45">
+        <label>dns_resolver.hpp</label>
+        <link refid="dns__resolver_8hpp"/>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+      </node>
+      <node id="307">
+        <label>dns_server_pool.hpp</label>
+        <link refid="dns__server__pool_8hpp"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+      </node>
+      <node id="347">
+        <label>dns_system_config.hpp</label>
+        <link refid="dns__system__config_8hpp"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+      </node>
+      <node id="308">
+        <label>dns_update.hpp</label>
+        <link refid="dns__update_8hpp"/>
+      </node>
+      <node id="309">
+        <label>dns_zone_transfer.hpp</label>
+        <link refid="dns__zone__transfer_8hpp"/>
+      </node>
+      <node id="194">
+        <label>dnssec.hpp</label>
+        <link refid="dnssec_8hpp"/>
+      </node>
+      <node id="46">
+        <label>ftp_client.hpp</label>
+        <link refid="ftp__client_8hpp"/>
+      </node>
+      <node id="275">
+        <label>ftp_constants.hpp</label>
+        <link refid="ftp__constants_8hpp"/>
+        <childnode refid="276" relation="include">
+        </childnode>
+      </node>
+      <node id="165">
+        <label>ftp_data_channel.hpp</label>
+        <link refid="ftp__data__channel_8hpp"/>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="166" relation="include">
+        </childnode>
+      </node>
+      <node id="277">
+        <label>ftp_list_parser.hpp</label>
+        <link refid="ftp__list__parser_8hpp"/>
+        <childnode refid="46" relation="include">
+        </childnode>
+      </node>
+      <node id="276">
+        <label>ftp_protocol.hpp</label>
+        <link refid="ftp__protocol_8hpp"/>
+        <childnode refid="165" relation="include">
+        </childnode>
+        <childnode refid="277" relation="include">
+        </childnode>
+        <childnode refid="168" relation="include">
+        </childnode>
+      </node>
+      <node id="167">
+        <label>ftp_server.hpp</label>
+        <link refid="ftp__server_8hpp"/>
+      </node>
+      <node id="166">
+        <label>ftp_session.hpp</label>
+        <link refid="ftp__session_8hpp"/>
+        <childnode refid="167" relation="include">
+        </childnode>
+      </node>
+      <node id="168">
+        <label>ftp_socket.hpp</label>
+        <link refid="ftp__socket_8hpp"/>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="166" relation="include">
+        </childnode>
+      </node>
+      <node id="83">
+        <label>async_filter.hpp</label>
+        <link refid="async__filter_8hpp"/>
+        <childnode refid="57" relation="include">
+        </childnode>
+      </node>
+      <node id="77">
+        <label>csrf_filter.hpp</label>
+        <link refid="csrf__filter_8hpp"/>
+      </node>
+      <node id="84">
+        <label>health_check.hpp</label>
+        <link refid="health__check_8hpp"/>
+      </node>
+      <node id="82">
+        <label>http_filter.hpp</label>
+        <link refid="http__filter_8hpp"/>
+        <childnode refid="83" relation="include">
+        </childnode>
+        <childnode refid="77" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="85" relation="include">
+        </childnode>
+        <childnode refid="87" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+        <childnode refid="88" relation="include">
+        </childnode>
+        <childnode refid="80" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
+        </childnode>
+        <childnode refid="91" relation="include">
+        </childnode>
+      </node>
+      <node id="88">
+        <label>http_security.hpp</label>
+        <link refid="http__security_8hpp"/>
+      </node>
+      <node id="80">
+        <label>oidc_filter.hpp</label>
+        <link refid="oidc__filter_8hpp"/>
+      </node>
+      <node id="89">
+        <label>rate_limiter.hpp</label>
+        <link refid="rate__limiter_8hpp"/>
+        <childnode refid="90" relation="include">
+        </childnode>
+      </node>
+      <node id="86">
+        <label>redis_cache.hpp</label>
+        <link refid="redis__cache_8hpp"/>
+      </node>
+      <node id="90">
+        <label>redis_rate_limiter.hpp</label>
+        <link refid="redis__rate__limiter_8hpp"/>
+      </node>
+      <node id="91">
+        <label>request_validator.hpp</label>
+        <link refid="request__validator_8hpp"/>
+      </node>
+      <node id="54">
+        <label>grpc.hpp</label>
+        <link refid="grpc_8hpp"/>
+      </node>
+      <node id="53">
+        <label>http2_client.hpp</label>
+        <link refid="http2__client_8hpp"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+      </node>
+      <node id="66">
+        <label>http2_connection.hpp</label>
+        <link refid="http2__connection_8hpp"/>
+      </node>
+      <node id="65">
+        <label>http2_protocol.hpp</label>
+        <link refid="http2__protocol_8hpp"/>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+      </node>
+      <node id="68">
+        <label>http3_client.hpp</label>
+        <link refid="http3__client_8hpp"/>
+      </node>
+      <node id="67">
+        <label>http3_protocol.hpp</label>
+        <link refid="http3__protocol_8hpp"/>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="70" relation="include">
+        </childnode>
+      </node>
+      <node id="69">
+        <label>http3_server.hpp</label>
+        <link refid="http3__server_8hpp"/>
+      </node>
+      <node id="70">
+        <label>http3_transport.hpp</label>
+        <link refid="http3__transport_8hpp"/>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+      </node>
+      <node id="232">
+        <label>qpack.hpp</label>
+        <link refid="qpack_8hpp"/>
+        <childnode refid="67" relation="include">
+        </childnode>
+      </node>
+      <node id="233">
+        <label>quic_protocol.hpp</label>
+        <link refid="quic__protocol_8hpp"/>
+        <childnode refid="67" relation="include">
+        </childnode>
+      </node>
+      <node id="71">
+        <label>quic_udp_transport.hpp</label>
+        <link refid="quic__udp__transport_8hpp"/>
+      </node>
+      <node id="79">
+        <label>http_auth.hpp</label>
+        <link refid="http__auth_8hpp"/>
+        <childnode refid="80" relation="include">
+        </childnode>
+      </node>
+      <node id="85">
+        <label>http_cache.hpp</label>
+        <link refid="http__cache_8hpp"/>
+        <childnode refid="86" relation="include">
+        </childnode>
+      </node>
+      <node id="55">
+        <label>http_client.hpp</label>
+        <link refid="http__client_8hpp"/>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+      </node>
+      <node id="78">
+        <label>http_client_message.hpp</label>
+        <link refid="http__client__message_8hpp"/>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+      </node>
+      <node id="56">
+        <label>http_client_pool.hpp</label>
+        <link refid="http__client__pool_8hpp"/>
+      </node>
+      <node id="87">
+        <label>http_compress.hpp</label>
+        <link refid="http__compress_8hpp"/>
+      </node>
+      <node id="299">
+        <label>http_constants.hpp</label>
+        <link refid="http__constants_8hpp"/>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+        <childnode refid="186" relation="include">
+        </childnode>
+      </node>
+      <node id="72">
+        <label>http_metrics.hpp</label>
+        <link refid="http__metrics_8hpp"/>
+        <childnode refid="73" relation="include">
+        </childnode>
+      </node>
+      <node id="92">
+        <label>http_range.hpp</label>
+        <link refid="http__range_8hpp"/>
+      </node>
+      <node id="75">
+        <label>http_router.hpp</label>
+        <link refid="http__router_8hpp"/>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+      </node>
+      <node id="73">
+        <label>http_server.hpp</label>
+        <link refid="http__server_8hpp"/>
+        <childnode refid="74" relation="include">
+        </childnode>
+      </node>
+      <node id="81">
+        <label>http_server_message.hpp</label>
+        <link refid="http__server__message_8hpp"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="92" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="76">
+        <label>http_session.hpp</label>
+        <link refid="http__session_8hpp"/>
+        <childnode refid="77" relation="include">
+        </childnode>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+        <childnode refid="94" relation="include">
+        </childnode>
+      </node>
+      <node id="278">
+        <label>multipart_parser.hpp</label>
+        <link refid="multipart__parser_8hpp"/>
+      </node>
+      <node id="186">
+        <label>load_balancer.hpp</label>
+        <link refid="load__balancer_8hpp"/>
+      </node>
+      <node id="57">
+        <label>reverse_proxy.hpp</label>
+        <link refid="reverse__proxy_8hpp"/>
+      </node>
+      <node id="74">
+        <label>websocket_proxy.hpp</label>
+        <link refid="websocket__proxy_8hpp"/>
+      </node>
+      <node id="94">
+        <label>session_store.hpp</label>
+        <link refid="session__store_8hpp"/>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="95" relation="include">
+        </childnode>
+      </node>
+      <node id="95">
+        <label>session_store_redis.hpp</label>
+        <link refid="session__store__redis_8hpp"/>
+        <childnode refid="86" relation="include">
+        </childnode>
+        <childnode refid="90" relation="include">
+        </childnode>
+      </node>
+      <node id="93">
+        <label>websocket.hpp</label>
+        <link refid="websocket_8hpp"/>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+      </node>
+      <node id="58">
+        <label>websocket_client.hpp</label>
+        <link refid="websocket__client_8hpp"/>
+      </node>
+      <node id="279">
+        <label>websocket_deflate.hpp</label>
+        <link refid="websocket__deflate_8hpp"/>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="320">
+        <label>icmp_message.hpp</label>
+        <link refid="icmp__message_8hpp"/>
+        <childnode refid="153" relation="include">
+        </childnode>
+        <childnode refid="321" relation="include">
+        </childnode>
+      </node>
+      <node id="154">
+        <label>icmp_ping.hpp</label>
+        <link refid="icmp__ping_8hpp"/>
+      </node>
+      <node id="153">
+        <label>icmp_socket.hpp</label>
+        <link refid="icmp__socket_8hpp"/>
+        <childnode refid="154" relation="include">
+        </childnode>
+        <childnode refid="155" relation="include">
+        </childnode>
+      </node>
+      <node id="155">
+        <label>icmp_traceroute.hpp</label>
+        <link refid="icmp__traceroute_8hpp"/>
+      </node>
+      <node id="321">
+        <label>icmp_types.hpp</label>
+        <link refid="icmp__types_8hpp"/>
+        <childnode refid="153" relation="include">
+        </childnode>
+      </node>
+      <node id="324">
+        <label>ip_socket.hpp</label>
+        <link refid="ip__socket_8hpp"/>
+        <childnode refid="153" relation="include">
+        </childnode>
+        <childnode refid="172" relation="include">
+        </childnode>
+        <childnode refid="177" relation="include">
+        </childnode>
+      </node>
+      <node id="47">
+        <label>smtp_client.hpp</label>
+        <link refid="smtp__client_8hpp"/>
+        <childnode refid="48" relation="include">
+        </childnode>
+      </node>
+      <node id="322">
+        <label>smtp_mime.hpp</label>
+        <link refid="smtp__mime_8hpp"/>
+      </node>
+      <node id="48">
+        <label>smtp_queue.hpp</label>
+        <link refid="smtp__queue_8hpp"/>
+        <childnode refid="49" relation="include">
+        </childnode>
+      </node>
+      <node id="49">
+        <label>smtp_relay.hpp</label>
+        <link refid="smtp__relay_8hpp"/>
+      </node>
+      <node id="50">
+        <label>smtp_security.hpp</label>
+        <link refid="smtp__security_8hpp"/>
+      </node>
+      <node id="107">
+        <label>smtp_server.hpp</label>
+        <link refid="smtp__server_8hpp"/>
+      </node>
+      <node id="170">
+        <label>smtp_session.hpp</label>
+        <link refid="smtp__session_8hpp"/>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="107" relation="include">
+        </childnode>
+      </node>
+      <node id="169">
+        <label>smtp_socket.hpp</label>
+        <link refid="smtp__socket_8hpp"/>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="170" relation="include">
+        </childnode>
+      </node>
+      <node id="51">
+        <label>smtp_transport_policy.hpp</label>
+        <link refid="smtp__transport__policy_8hpp"/>
+      </node>
+      <node id="323">
+        <label>socket_base.hpp</label>
+        <link refid="socket__base_8hpp"/>
+        <childnode refid="324" relation="include">
+        </childnode>
+      </node>
+      <node id="104">
+        <label>sni_manager.hpp</label>
+        <link refid="sni__manager_8hpp"/>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="105" relation="include">
+        </childnode>
+      </node>
+      <node id="105">
+        <label>ssl_acceptor.hpp</label>
+        <link refid="ssl__acceptor_8hpp"/>
+        <childnode refid="106" relation="include">
+        </childnode>
+      </node>
+      <node id="213">
+        <label>ssl_context.hpp</label>
+        <link refid="ssl__context_8hpp"/>
+        <childnode refid="104" relation="include">
+        </childnode>
+        <childnode refid="164" relation="include">
+        </childnode>
+      </node>
+      <node id="325">
+        <label>ssl_exception.hpp</label>
+        <link refid="ssl__exception_8hpp"/>
+        <childnode refid="213" relation="include">
+        </childnode>
+        <childnode refid="171" relation="include">
+        </childnode>
+      </node>
+      <node id="108">
+        <label>ssl_session_cache.hpp</label>
+        <link refid="ssl__session__cache_8hpp"/>
+        <childnode refid="52" relation="include">
+        </childnode>
+      </node>
+      <node id="171">
+        <label>ssl_socket.hpp</label>
+        <link refid="ssl__socket_8hpp"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="105" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="164">
+        <label>ssl_stream.hpp</label>
+        <link refid="ssl__stream_8hpp"/>
+        <childnode refid="165" relation="include">
+        </childnode>
+        <childnode refid="168" relation="include">
+        </childnode>
+        <childnode refid="169" relation="include">
+        </childnode>
+        <childnode refid="171" relation="include">
+        </childnode>
+      </node>
+      <node id="214">
+        <label>tls_session.hpp</label>
+        <link refid="tls__session_8hpp"/>
+        <childnode refid="108" relation="include">
+        </childnode>
+        <childnode refid="164" relation="include">
+        </childnode>
+      </node>
+      <node id="375">
+        <label>tls_types.hpp</label>
+        <link refid="tls__types_8hpp"/>
+        <childnode refid="213" relation="include">
+        </childnode>
+        <childnode refid="214" relation="include">
+        </childnode>
+      </node>
+      <node id="173">
+        <label>tcp_acceptor.hpp</label>
+        <link refid="tcp__acceptor_8hpp"/>
+        <childnode refid="165" relation="include">
+        </childnode>
+        <childnode refid="167" relation="include">
+        </childnode>
+        <childnode refid="105" relation="include">
+        </childnode>
+      </node>
+      <node id="52">
+        <label>tcp_client.hpp</label>
+        <link refid="tcp__client_8hpp"/>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+      </node>
+      <node id="106">
+        <label>tcp_server.hpp</label>
+        <link refid="tcp__server_8hpp"/>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="107" relation="include">
+        </childnode>
+      </node>
+      <node id="172">
+        <label>tcp_socket.hpp</label>
+        <link refid="tcp__socket_8hpp"/>
+        <childnode refid="168" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="169" relation="include">
+        </childnode>
+        <childnode refid="171" relation="include">
+        </childnode>
+        <childnode refid="173" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+      </node>
+      <node id="177">
+        <label>udp_socket.hpp</label>
+        <link refid="udp__socket_8hpp"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+      </node>
+      <node id="229">
+        <label>arp.hpp</label>
+        <link refid="arp_8hpp"/>
+      </node>
+      <node id="346">
+        <label>ip_address.hpp</label>
+        <link refid="ip__address_8hpp"/>
+        <childnode refid="347" relation="include">
+        </childnode>
+        <childnode refid="320" relation="include">
+        </childnode>
+        <childnode refid="228" relation="include">
+        </childnode>
+        <childnode refid="323" relation="include">
+        </childnode>
+      </node>
+      <node id="228">
+        <label>mac_address.hpp</label>
+        <link refid="mac__address_8hpp"/>
+        <childnode refid="229" relation="include">
+        </childnode>
+      </node>
+      <node id="362">
+        <label>mail_address.hpp</label>
+        <link refid="mail__address_8hpp"/>
+      </node>
+      <node id="319">
+        <label>network_exception.hpp</label>
+        <link refid="network__exception_8hpp_source"/>
+        <childnode refid="306" relation="include">
+        </childnode>
+        <childnode refid="276" relation="include">
+        </childnode>
+        <childnode refid="299" relation="include">
+        </childnode>
+        <childnode refid="320" relation="include">
+        </childnode>
+        <childnode refid="322" relation="include">
+        </childnode>
+        <childnode refid="323" relation="include">
+        </childnode>
+        <childnode refid="325" relation="include">
+        </childnode>
+      </node>
+      <node id="344">
+        <label>ports.hpp</label>
+        <link refid="ports_8hpp"/>
+        <childnode refid="345" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="307" relation="include">
+        </childnode>
+        <childnode refid="308" relation="include">
+        </childnode>
+        <childnode refid="309" relation="include">
+        </childnode>
+        <childnode refid="275" relation="include">
+        </childnode>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="346" relation="include">
+        </childnode>
+        <childnode refid="186" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="95" relation="include">
+        </childnode>
+        <childnode refid="108" relation="include">
+        </childnode>
+        <childnode refid="118" relation="include">
+        </childnode>
+      </node>
+      <node id="118">
+        <label>url.hpp</label>
+        <link refid="url_8hpp"/>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+      </node>
+      <node id="332">
+        <label>iplugin.hpp</label>
+        <link refid="iplugin_8hpp"/>
+        <childnode refid="333" relation="include">
+        </childnode>
+      </node>
+      <node id="333">
+        <label>plugin_entry.hpp</label>
+        <link refid="plugin__entry_8hpp"/>
+        <childnode refid="103" relation="include">
+        </childnode>
+      </node>
+      <node id="103">
+        <label>plugin_manager.hpp</label>
+        <link refid="plugin__manager_8hpp"/>
+      </node>
+      <node id="175">
+        <label>application.hpp</label>
+        <link refid="application_8hpp"/>
+      </node>
+      <node id="14">
+        <label>canvas_chart.hpp</label>
+        <link refid="canvas__chart_8hpp"/>
+      </node>
+      <node id="13">
+        <label>chart.hpp</label>
+        <link refid="chart_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="395">
+        <label>chart_geometry.hpp</label>
+        <link refid="chart__geometry_8hpp"/>
+      </node>
+      <node id="435">
+        <label>animation.hpp</label>
+        <link refid="animation_8hpp"/>
+      </node>
+      <node id="12">
+        <label>approve_prompt.hpp</label>
+        <link refid="approve__prompt_8hpp"/>
+      </node>
+      <node id="15">
+        <label>collapsible.hpp</label>
+        <link refid="collapsible_8hpp"/>
+      </node>
+      <node id="11">
+        <label>component.hpp</label>
+        <link refid="component_8hpp"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>composer.hpp</label>
+        <link refid="composer_8hpp"/>
+      </node>
+      <node id="17">
+        <label>containers.hpp</label>
+        <link refid="containers_8hpp"/>
+      </node>
+      <node id="18">
+        <label>dropdown.hpp</label>
+        <link refid="dropdown_8hpp"/>
+      </node>
+      <node id="24">
+        <label>hoverable.hpp</label>
+        <link refid="hoverable_8hpp"/>
+      </node>
+      <node id="25">
+        <label>log_view.hpp</label>
+        <link refid="log__view_8hpp"/>
+      </node>
+      <node id="26">
+        <label>menu.hpp</label>
+        <link refid="menu_8hpp"/>
+      </node>
+      <node id="27">
+        <label>modal.hpp</label>
+        <link refid="modal_8hpp"/>
+      </node>
+      <node id="242">
+        <label>motion.hpp</label>
+        <link refid="motion_8hpp"/>
+      </node>
+      <node id="28">
+        <label>output_block.hpp</label>
+        <link refid="output__block_8hpp"/>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>radiobox.hpp</label>
+        <link refid="radiobox_8hpp"/>
+      </node>
+      <node id="32">
+        <label>renderer.hpp</label>
+        <link refid="component_2renderer_8hpp"/>
+      </node>
+      <node id="33">
+        <label>resizable_split.hpp</label>
+        <link refid="resizable__split_8hpp"/>
+      </node>
+      <node id="34">
+        <label>scroll_view.hpp</label>
+        <link refid="scroll__view_8hpp"/>
+      </node>
+      <node id="35">
+        <label>select_list.hpp</label>
+        <link refid="select__list_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>slider.hpp</label>
+        <link refid="slider_8hpp"/>
+      </node>
+      <node id="37">
+        <label>status_indicator.hpp</label>
+        <link refid="status__indicator_8hpp"/>
+      </node>
+      <node id="38">
+        <label>streaming_text.hpp</label>
+        <link refid="streaming__text_8hpp"/>
+      </node>
+      <node id="39">
+        <label>text_area.hpp</label>
+        <link refid="text__area_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>text_input.hpp</label>
+        <link refid="text__input_8hpp"/>
+      </node>
+      <node id="41">
+        <label>toggle.hpp</label>
+        <link refid="toggle_8hpp"/>
+      </node>
+      <node id="29">
+        <label>tool_card.hpp</label>
+        <link refid="tool__card_8hpp"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>tool_runner.hpp</label>
+        <link refid="tool__runner_8hpp"/>
+      </node>
+      <node id="42">
+        <label>virtual_list.hpp</label>
+        <link refid="virtual__list_8hpp"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>window.hpp</label>
+        <link refid="window_8hpp"/>
+      </node>
+      <node id="246">
+        <label>canvas.hpp</label>
+        <link refid="canvas_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="195" relation="include">
+        </childnode>
+      </node>
+      <node id="196">
+        <label>code_block.hpp</label>
+        <link refid="code__block_8hpp"/>
+      </node>
+      <node id="197">
+        <label>diff.hpp</label>
+        <link refid="diff_8hpp"/>
+      </node>
+      <node id="195">
+        <label>element.hpp</label>
+        <link refid="element_8hpp"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="196" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="197" relation="include">
+        </childnode>
+        <childnode refid="198" relation="include">
+        </childnode>
+        <childnode refid="199" relation="include">
+        </childnode>
+        <childnode refid="200" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="201" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="202" relation="include">
+        </childnode>
+        <childnode refid="203" relation="include">
+        </childnode>
+        <childnode refid="204" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="205" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="206" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+      </node>
+      <node id="198">
+        <label>gauge.hpp</label>
+        <link refid="gauge_8hpp"/>
+      </node>
+      <node id="199">
+        <label>graph.hpp</label>
+        <link refid="graph_8hpp"/>
+      </node>
+      <node id="383">
+        <label>highlight.hpp</label>
+        <link refid="highlight_8hpp"/>
+      </node>
+      <node id="360">
+        <label>latex.hpp</label>
+        <link refid="latex_8hpp"/>
+      </node>
+      <node id="200">
+        <label>layout.hpp</label>
+        <link refid="layout_8hpp"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="241">
+        <label>linear_gradient.hpp</label>
+        <link refid="linear__gradient_8hpp"/>
+      </node>
+      <node id="201">
+        <label>markdown.hpp</label>
+        <link refid="markdown_8hpp"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="202">
+        <label>paragraph.hpp</label>
+        <link refid="paragraph_8hpp"/>
+      </node>
+      <node id="270">
+        <label>ref.hpp</label>
+        <link refid="ref_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="204">
+        <label>scroll_indicator.hpp</label>
+        <link refid="scroll__indicator_8hpp"/>
+      </node>
+      <node id="205">
+        <label>spinner.hpp</label>
+        <link refid="spinner_8hpp"/>
+      </node>
+      <node id="210">
+        <label>state.hpp</label>
+        <link refid="state_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="245">
+        <label>style.hpp</label>
+        <link refid="style_8hpp"/>
+        <childnode refid="175" relation="include">
+        </childnode>
+        <childnode refid="246" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="195" relation="include">
+        </childnode>
+        <childnode refid="203" relation="include">
+        </childnode>
+        <childnode refid="247" relation="include">
+        </childnode>
+        <childnode refid="248" relation="include">
+        </childnode>
+      </node>
+      <node id="206">
+        <label>table.hpp</label>
+        <link refid="table_8hpp"/>
+      </node>
+      <node id="247">
+        <label>text_layout.hpp</label>
+        <link refid="text__layout_8hpp"/>
+        <childnode refid="203" relation="include">
+        </childnode>
+      </node>
+      <node id="248">
+        <label>theme.hpp</label>
+        <link refid="theme_8hpp"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="385">
+        <label>theme_role.hpp</label>
+        <link refid="theme__role_8hpp"/>
+        <childnode refid="245" relation="include">
+        </childnode>
+        <childnode refid="248" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>event_dispatcher.hpp</label>
+        <link refid="event__dispatcher_8hpp"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="266">
+        <label>events.hpp</label>
+        <link refid="events_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="176" relation="include">
+        </childnode>
+        <childnode refid="240" relation="include">
+        </childnode>
+        <childnode refid="267" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>focus_manager.hpp</label>
+        <link refid="focus__manager_8hpp"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>headless.hpp</label>
+        <link refid="headless_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="331">
+        <label>image.hpp</label>
+        <link refid="image_8hpp"/>
+      </node>
+      <node id="176">
+        <label>input.hpp</label>
+        <link refid="input_8hpp"/>
+      </node>
+      <node id="240">
+        <label>input_parser.hpp</label>
+        <link refid="input__parser_8hpp"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="176" relation="include">
+        </childnode>
+      </node>
+      <node id="267">
+        <label>keymap.hpp</label>
+        <link refid="keymap_8hpp"/>
+        <childnode refid="175" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>reconciler.hpp</label>
+        <link refid="reconciler_8hpp"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>recorder.hpp</label>
+        <link refid="recorder_8hpp"/>
+      </node>
+      <node id="203">
+        <label>renderer.hpp</label>
+        <link refid="renderer_8hpp"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="243">
+        <label>screen.hpp</label>
+        <link refid="screen_8hpp"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="203" relation="include">
+        </childnode>
+        <childnode refid="244" relation="include">
+        </childnode>
+      </node>
+      <node id="244">
+        <label>selection.hpp</label>
+        <link refid="selection_8hpp"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="249">
+        <label>terminal_protocol.hpp</label>
+        <link refid="terminal__protocol_8hpp"/>
+      </node>
+    </invincdepgraph>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>NEFORCE_CORE_SIMD_BYTES_X86_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_CORE_SIMD_BYTES_X86_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="bit_8hpp" kindref="compound">NeForce/core/memory/bit.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeForce/core/simd/scalar/bytes.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>NEFORCE_SIMD_BRANCH_X86</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
+<codeline lineno="7"><highlight class="normal">NEFORCE_BEGIN_SIMD__</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga1ab30da2b5ac579b2f8ea2a1c8ea4001" kindref="member">fill_i8</ref>(uint8_t<sp/>c)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_set1_epi8(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(c));</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::fill_i8(c);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga27b4530dc0a1c902467a4155724592f5" kindref="member">fill_i16</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_set1_epi16(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">short</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(v));</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::fill_i16(v);</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga971d0d53a34eec26dcbb28b41faeb21f" kindref="member">fill_i32</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint32_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_set1_epi32(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(v));</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::fill_i32(v);</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga668a2856d511e647e1d62bc6f4562912" kindref="member">fill_i</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_assert</highlight><highlight class="normal">(</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(T)<sp/>&lt;=<sp/>4,<sp/></highlight><highlight class="stringliteral">&quot;fill_i<sp/>not<sp/>supports<sp/>value<sp/>types<sp/>upper<sp/>than<sp/>4<sp/>bytes&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_IF_CONSTEXPR(</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(T)<sp/>==<sp/>1)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___s_i_m_d_1ga1ab30da2b5ac579b2f8ea2a1c8ea4001" kindref="member">fill_i8</ref>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(v));<sp/>}</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_IF_CONSTEXPR(</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(T)<sp/>==<sp/>2)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___s_i_m_d_1ga27b4530dc0a1c902467a4155724592f5" kindref="member">fill_i16</ref>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(v));<sp/>}</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___s_i_m_d_1ga971d0d53a34eec26dcbb28b41faeb21f" kindref="member">fill_i32</ref>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(v));</highlight></codeline>
+<codeline lineno="65"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gae4c2fe3d46f8fa2f488e7a409368b9bf" kindref="member">load_unaligned</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>ptr)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_loadu_si128(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal"><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref>*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(ptr));</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::load_unaligned(ptr);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gaed0c4de133b63662bb9f41f2b388afc9" kindref="member">match_bytes</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_cmpeq_epi8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::match_bytes(a,<sp/>b);</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="group___s_i_m_d_1ga2dc1266058fc3107ecbf2f0b634df3af" kindref="member">to_bitmask</ref>(vec128_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_movemask_epi8(v);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::to_bitmask(v);</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___s_i_m_d_1gabb2caf44be27806af0652707d9e6a988" kindref="member">contains_byte</ref>(vec128_t<sp/>v,<sp/>byte_t<sp/>c)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_movemask_epi8(::_mm_cmpeq_epi8(v,<sp/>::_mm_set1_epi8(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(c))))<sp/>!=<sp/>0;</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::contains_byte(v,<sp/>c);</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="group___s_i_m_d_1gad2840be2bd6ea06478afe812c2d7d961" kindref="member">find_first_byte</ref>(vec128_t<sp/>v,<sp/>byte_t<sp/>c)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>mask<sp/>=<sp/>::_mm_movemask_epi8(::_mm_cmpeq_epi8(v,<sp/>::_mm_set1_epi8(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(c))));</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(mask<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___bit_manipulation_1gafd5516f052ecd858e67befc314ee4a56" kindref="member">countr_zero</ref>(mask);</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::find_first_byte(v,<sp/>c);</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="group___s_i_m_d_1gae66b143e0586dd7e01c1df7b56591b1e" kindref="member">find_last_byte</ref>(vec128_t<sp/>v,<sp/>byte_t<sp/>c)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>mask<sp/>=<sp/>::_mm_movemask_epi8(::_mm_cmpeq_epi8(v,<sp/>::_mm_set1_epi8(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(c))));</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(mask<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___bit_manipulation_1gaddd653cabc44ae5c6b870a28fc6e8c0e" kindref="member">highest_set_bit_pos</ref>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">intptr_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(mask));</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::find_last_byte(v,<sp/>c);</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="group___s_i_m_d_1gad72ae66ec8c8d37cdfe42d1344a2cbb1" kindref="member">count_byte</ref>(vec128_t<sp/>v,<sp/>byte_t<sp/>c)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>match<sp/>=<sp/>::_mm_cmpeq_epi8(v,<sp/>::_mm_set1_epi8(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(c)));</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>ones<sp/>=<sp/>::_mm_and_si128(match,<sp/>::_mm_set1_epi8(1));</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>sums<sp/>=<sp/>::_mm_sad_epu8(ones,<sp/>::_mm_setzero_si128());</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_mm_extract_epi16(sums,<sp/>0)<sp/>+<sp/>_mm_extract_epi16(sums,<sp/>4);</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::count_byte(v,<sp/>c);</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="173"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"></highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___s_i_m_d_1gac2411dcad77c7177bb29742a082de63f" kindref="member">is_all_zero</ref>(vec128_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_movemask_epi8(::_mm_cmpeq_epi8(v,<sp/>::_mm_setzero_si128()))<sp/>==<sp/>0xFFFF;</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::is_all_zero(v);</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="186"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"></highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___s_i_m_d_1gaa0c68e4541650c909e9915107a5aa2f7" kindref="member">has_any_zero</ref>(vec128_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_movemask_epi8(::_mm_cmpeq_epi8(v,<sp/>::_mm_setzero_si128()))<sp/>!=<sp/>0;</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::has_any_zero(v);</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="199"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"></highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga2292447417c02cb89a91792eddd7f1d5" kindref="member">reverse_bytes</ref>(vec128_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSSE3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>indices<sp/>=<sp/>::_mm_set_epi8(0,<sp/>1,<sp/>2,<sp/>3,<sp/>4,<sp/>5,<sp/>6,<sp/>7,<sp/>8,<sp/>9,<sp/>10,<sp/>11,<sp/>12,<sp/>13,<sp/>14,<sp/>15);</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_shuffle_epi8(v,<sp/>indices);</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">*<sp/>src<sp/>=<sp/></highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal"><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref>*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(&amp;v);</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">alignas</highlight><highlight class="normal">(16)<sp/>byte_t<sp/>buf[16];</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>16;<sp/>++i)<sp/>{</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>buf[15<sp/>-<sp/>i]<sp/>=<sp/>src[i];</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_loadu_si128(</highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal">::__m128i*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(buf));</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::reverse_bytes(v);</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="220"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga63fa9014eaea5d7be5445a295776058d" kindref="member">shuffle_bytes</ref>(vec128_t<sp/>v,<sp/>vec128_t<sp/>indices)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSSE3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_shuffle_epi8(v,<sp/>indices);</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">alignas</highlight><highlight class="normal">(16)<sp/>byte_t<sp/>src[16];</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">alignas</highlight><highlight class="normal">(16)<sp/>byte_t<sp/>idx[16];</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/>::_mm_store_si128(</highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="normal">::__m128i*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(src),<sp/>v);</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/>::_mm_store_si128(</highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="normal">::__m128i*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(idx),<sp/>indices);</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">alignas</highlight><highlight class="normal">(16)<sp/>byte_t<sp/>result[16]<sp/>=<sp/>{};</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>16;<sp/>++i)<sp/>{</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>index<sp/>=<sp/>idx[i]<sp/>&amp;<sp/>0x0F;</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>[i]<sp/>=<sp/>src[index];</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_load_si128(</highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal">::__m128i*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(result));</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::shuffle_bytes(v,<sp/>indices);</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="246"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"></highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gaa0bf40fb2afec5d5e5ea00da98998d35" kindref="member">blend_bytes</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b,<sp/>vec128_t<sp/>mask)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>ifdef<sp/>NEFORCE_SIMD_SSE4_1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_blendv_epi8(a,<sp/>b,<sp/>mask);</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>sel<sp/>=<sp/>::_mm_cmpgt_epi8(::_mm_setzero_si128(),<sp/>mask);</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_or_si128(::_mm_and_si128(sel,<sp/>b),<sp/>::_mm_andnot_si128(sel,<sp/>a));</highlight></codeline>
+<codeline lineno="261"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::blend_bytes(a,<sp/>b,<sp/>mask);</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="264"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="265"><highlight class="normal"></highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="group___s_i_m_d_1ga3bbaab5ef43277ad4e17516482bea1f7" kindref="member">store_bytes_n</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>ptr,<sp/>vec128_t<sp/>v,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>n)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">alignas</highlight><highlight class="normal">(16)<sp/>byte_t<sp/>buf[16];</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/>::_mm_store_si128(</highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="normal">::__m128i*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(buf),<sp/>v);</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>n;<sp/>++i)<sp/>{</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref>*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(ptr)[i]<sp/>=<sp/>buf[i];</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::store_bytes_n(ptr,<sp/>v,<sp/>n);</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="283"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"></highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gabc43691b99079422911e8339e34da013" kindref="member">load_bytes_n</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>ptr,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>n)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="293"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="294"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">alignas</highlight><highlight class="normal">(16)<sp/>byte_t<sp/>buf[16]<sp/>=<sp/>{};</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">*<sp/>src<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal"><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref>*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(ptr);</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>n;<sp/>++i)<sp/>{</highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>buf[i]<sp/>=<sp/>src[i];</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_load_si128(</highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal">::__m128i*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(buf));</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="301"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::load_bytes_n(ptr,<sp/>n);</highlight></codeline>
+<codeline lineno="302"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="303"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>SIMD</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="306"><highlight class="normal"></highlight></codeline>
+<codeline lineno="307"><highlight class="normal">NEFORCE_END_SIMD__</highlight></codeline>
+<codeline lineno="308"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="310"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_SIMD_BYTES_X86_HPP__</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/simd/arch/x86/bytes.hpp"/>
+  </compounddef>
+</doxygen>

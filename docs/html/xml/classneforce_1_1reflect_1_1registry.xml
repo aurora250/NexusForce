@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1reflect_1_1registry" kind="class" language="C++" prot="public">
     <compoundname>neforce::reflect::registry</compoundname>
     <includes refid="registry_8hpp" local="no">registry.hpp</includes>
@@ -19,9 +19,9 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="35" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="35" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1reflect_1_1registry_1aea88aa5237c2d685c5dfb7be45bffe41" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___reflection_1ga3680b21ef08e8497fc7255d54c682211" kindref="member">type_id</ref>, <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1reflect_1_1meta__type" kindref="compound">meta_type</ref> &gt; &gt;</type>
-        <definition>unordered_map&lt;type_id, unique_ptr&lt;meta_type&gt; &gt; neforce::reflect::registry::types_</definition>
+      <memberdef kind="variable" id="classneforce_1_1reflect_1_1registry_1a1e73110a7dda66f3055041f9bd9764b6" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___reflection_1ga3680b21ef08e8497fc7255d54c682211" kindref="member">type_id</ref>, <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1reflect_1_1meta__type" kindref="compound">meta_type</ref> &gt; &gt;</type>
+        <definition>flat_unordered_map&lt;type_id, unique_ptr&lt;meta_type&gt; &gt; neforce::reflect::registry::types_</definition>
         <argsstring></argsstring>
         <name>types_</name>
         <qualifiedname>neforce::reflect::registry::types_</qualifiedname>
@@ -32,11 +32,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="36" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="36" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="36" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="36" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1reflect_1_1registry_1aa64c8bbbe35295e5a6fdf44210724a5f" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___reflection_1ga3680b21ef08e8497fc7255d54c682211" kindref="member">type_id</ref>, <ref refid="group___reflection_1ga3680b21ef08e8497fc7255d54c682211" kindref="member">type_id</ref> &gt;</type>
-        <definition>unordered_map&lt;type_id, type_id&gt; neforce::reflect::registry::name_hash_to_type_id_</definition>
+      <memberdef kind="variable" id="classneforce_1_1reflect_1_1registry_1a6c7e808dca086e357943eeb3f52528cb" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___reflection_1ga3680b21ef08e8497fc7255d54c682211" kindref="member">type_id</ref>, <ref refid="group___reflection_1ga3680b21ef08e8497fc7255d54c682211" kindref="member">type_id</ref> &gt;</type>
+        <definition>flat_unordered_map&lt;type_id, type_id&gt; neforce::reflect::registry::name_hash_to_type_id_</definition>
         <argsstring></argsstring>
         <name>name_hash_to_type_id_</name>
         <qualifiedname>neforce::reflect::registry::name_hash_to_type_id_</qualifiedname>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="37" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="37" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="37" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="37" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -85,13 +85,12 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="46" column="21"/>
         <referencedby refid="classneforce_1_1reflect_1_1type__builder_1ad4fa8eca10cc22ed0148e2167cdaebe3" compoundref="reflect_8hpp" startline="55" endline="58">neforce::reflect::type_builder&lt; T &gt;::base</referencedby>
-        <referencedby refid="classneforce_1_1reflect_1_1registry_1a2806fb03c1417a00645e5cd7a9294bd9" compoundref="registry_8hpp" startline="155" endline="175">dynamic_connect</referencedby>
         <referencedby refid="classneforce_1_1repository_1a6ff637ae99146b64b1232083741cec0b" compoundref="repository_8hpp" startline="218" endline="233">neforce::repository&lt; T, Connect &gt;::find_all</referencedby>
         <referencedby refid="classneforce_1_1repository_1a09f0a8bf874c099db3b1904f12eaba6a" compoundref="repository_8hpp" startline="177" endline="212">neforce::repository&lt; T, Connect &gt;::find_by_id</referencedby>
         <referencedby refid="classneforce_1_1repository_1a4f3828ed8a07aec91bd8786c468135aa" compoundref="repository_8hpp" startline="265" endline="286">neforce::repository&lt; T, Connect &gt;::find_page</referencedby>
         <referencedby refid="classneforce_1_1repository_1a40bf5aab09a10cf2c4e83b49871db763" compoundref="repository_8hpp" startline="240" endline="256">neforce::repository&lt; T, Connect &gt;::find_where</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1reflect_1_1registry_1a2806fb03c1417a00645e5cd7a9294bd9" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1reflect_1_1registry_1a2806fb03c1417a00645e5cd7a9294bd9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>static bool neforce::reflect::registry::dynamic_connect</definition>
         <argsstring>(void *sender_obj, string_view sender_type, string_view signal_name, size_t signal_offset, void *receiver_obj, string_view receiver_type, string_view slot_name)</argsstring>
@@ -110,7 +109,7 @@
           <declname>signal_name</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>signal_offset</declname>
         </param>
         <param>
@@ -195,9 +194,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="155" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="155" bodyend="175"/>
-        <references refid="classneforce_1_1reflect_1_1registry_1acb8a11b6ba7f99b3bfd21ea7254ab6e8">connect_signal_to_slot</references>
-        <references refid="classneforce_1_1reflect_1_1registry_1a31671654870ac8859f0f969a935d63cc">instance</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="135" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1registry_1acb8a11b6ba7f99b3bfd21ea7254ab6e8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -252,8 +249,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="186" column="17"/>
-        <referencedby refid="classneforce_1_1reflect_1_1registry_1a2806fb03c1417a00645e5cd7a9294bd9" compoundref="registry_8hpp" startline="155" endline="175">dynamic_connect</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="148" column="17"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -301,10 +297,10 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="58" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="58" bodyend="71"/>
-        <references refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" compoundref="unique__ptr_8hpp" startline="973" endline="975">neforce::make_unique</references>
-        <references refid="group___reflection_1ga44db0edaa0dbe2c60cb04e815b0a498e" compoundref="reflect_2any_8hpp" startline="60" endline="70">neforce::reflect::type_id_for</references>
+        <references refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" compoundref="unique__ptr_8hpp" startline="976" endline="978">neforce::make_unique</references>
+        <references refid="group___reflection_1ga44db0edaa0dbe2c60cb04e815b0a498e" compoundref="reflect_2any_8hpp" startline="61" endline="71">neforce::reflect::type_id_for</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1reflect_1_1registry_1ae4e8793591df85bbe4f0a66642b87d46" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1reflect_1_1registry_1ae4e8793591df85bbe4f0a66642b87d46" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1reflect_1_1meta__type" kindref="compound">meta_type</ref> *</type>
         <definition>meta_type * neforce::reflect::registry::find_unlocked</definition>
         <argsstring>(string_view name)</argsstring>
@@ -335,10 +331,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="80" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="80" bodyend="88"/>
-        <referencedby refid="classneforce_1_1reflect_1_1registry_1a22e80e06445900ae061c502d4769a43b" compoundref="registry_8hpp" startline="95" endline="98">find</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="80" column="15"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1reflect_1_1registry_1a22e80e06445900ae061c502d4769a43b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1reflect_1_1registry_1a22e80e06445900ae061c502d4769a43b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1reflect_1_1meta__type" kindref="compound">meta_type</ref> *</type>
         <definition>meta_type * neforce::reflect::registry::find</definition>
         <argsstring>(string_view name)</argsstring>
@@ -367,10 +362,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="95" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="95" bodyend="98"/>
-        <references refid="classneforce_1_1reflect_1_1registry_1ae4e8793591df85bbe4f0a66642b87d46" compoundref="registry_8hpp" startline="80" endline="88">find_unlocked</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="87" column="15"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1reflect_1_1registry_1a11a0ea900d06d1fe6b201ecf7ea3cda0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1reflect_1_1registry_1a11a0ea900d06d1fe6b201ecf7ea3cda0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1reflect_1_1meta__type" kindref="compound">meta_type</ref> *</type>
         <definition>meta_type * neforce::reflect::registry::find</definition>
         <argsstring>(type_id id)</argsstring>
@@ -399,7 +393,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="105" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="105" bodyend="109"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="94" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1registry_1a00a7deaf144858457e5b94b0a0003772" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -442,9 +436,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="119" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="119" bodyend="124"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="104" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="104" bodyend="109"/>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1reflect_1_1registry_1a396681128113460f66cb9535eeb026a9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1reflect_1_1registry_1a396681128113460f66cb9535eeb026a9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::reflect::registry::resolve_all_bases</definition>
         <argsstring>()</argsstring>
@@ -458,7 +453,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="132" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="132" bodyend="137"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="117" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -467,7 +462,7 @@
     <detaileddescription>
 <para>全局唯一的类型注册表，存储所有已注册的反射类型元数据。 提供类型查找、遍历和基类解析功能。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="33" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="33" bodyend="187"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" line="33" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/registry.hpp" bodystart="33" bodyend="149"/>
     <listofallmembers>
       <member refid="classneforce_1_1reflect_1_1registry_1acb8a11b6ba7f99b3bfd21ea7254ab6e8" prot="public" virt="non-virtual"><scope>neforce::reflect::registry</scope><name>connect_signal_to_slot</name></member>
       <member refid="classneforce_1_1reflect_1_1registry_1a2806fb03c1417a00645e5cd7a9294bd9" prot="public" virt="non-virtual"><scope>neforce::reflect::registry</scope><name>dynamic_connect</name></member>
@@ -477,11 +472,11 @@
       <member refid="classneforce_1_1reflect_1_1registry_1a00a7deaf144858457e5b94b0a0003772" prot="public" virt="non-virtual"><scope>neforce::reflect::registry</scope><name>for_each</name></member>
       <member refid="classneforce_1_1reflect_1_1registry_1a31671654870ac8859f0f969a935d63cc" prot="public" virt="non-virtual"><scope>neforce::reflect::registry</scope><name>instance</name></member>
       <member refid="classneforce_1_1reflect_1_1registry_1a820f5d5567927ca45341566df85ddb33" prot="private" virt="non-virtual"><scope>neforce::reflect::registry</scope><name>mutex_</name></member>
-      <member refid="classneforce_1_1reflect_1_1registry_1aa64c8bbbe35295e5a6fdf44210724a5f" prot="private" virt="non-virtual"><scope>neforce::reflect::registry</scope><name>name_hash_to_type_id_</name></member>
+      <member refid="classneforce_1_1reflect_1_1registry_1a6c7e808dca086e357943eeb3f52528cb" prot="private" virt="non-virtual"><scope>neforce::reflect::registry</scope><name>name_hash_to_type_id_</name></member>
       <member refid="classneforce_1_1reflect_1_1registry_1a61e51d8b7c9eba9b254f4c58820a7098" prot="public" virt="non-virtual"><scope>neforce::reflect::registry</scope><name>register_type</name></member>
       <member refid="classneforce_1_1reflect_1_1registry_1a3b9c9d4937ffef099da0e5c85bee0ed9" prot="private" virt="non-virtual"><scope>neforce::reflect::registry</scope><name>registry</name></member>
       <member refid="classneforce_1_1reflect_1_1registry_1a396681128113460f66cb9535eeb026a9" prot="public" virt="non-virtual"><scope>neforce::reflect::registry</scope><name>resolve_all_bases</name></member>
-      <member refid="classneforce_1_1reflect_1_1registry_1aea88aa5237c2d685c5dfb7be45bffe41" prot="private" virt="non-virtual"><scope>neforce::reflect::registry</scope><name>types_</name></member>
+      <member refid="classneforce_1_1reflect_1_1registry_1a1e73110a7dda66f3055041f9bd9764b6" prot="private" virt="non-virtual"><scope>neforce::reflect::registry</scope><name>types_</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

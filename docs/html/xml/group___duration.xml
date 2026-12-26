@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___duration" kind="group">
     <compoundname>Duration</compoundname>
     <title>持续时间</title>
@@ -170,7 +170,6 @@
         <argsstring></argsstring>
         <name>is_duration_v</name>
         <qualifiedname>neforce::is_duration_v</qualifiedname>
-        <initializer>= is_duration&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_duration的便捷变量模板 </para>
         </briefdescription>
@@ -257,13 +256,16 @@
         <referencedby refid="group___time_point_1gabd89e5a8fb583cff79555dd36150b0f1" compoundref="time__point_8hpp" startline="208" endline="209">neforce::duration&lt; Rep, Period &gt;::duration</referencedby>
         <referencedby refid="structneforce_1_1duration_1a631b1210c8c6a84388aca51d9a0e8718" compoundref="duration_8hpp" startline="247" endline="248">neforce::duration&lt; common_type_t&lt; Rep &gt;, typename Period::type &gt;::duration</referencedby>
         <referencedby refid="group___duration_1ga62d8b473b2c6c55cde909701b3c754c4" compoundref="duration_8hpp" startline="688" endline="694">neforce::floor</referencedby>
-        <referencedby refid="structneforce_1_1system__clock_1ac332a06740fb40d728194c575f327824" compoundref="clocks_8hpp" startline="66" endline="69">neforce::system_clock::from_seconds</referencedby>
+        <referencedby refid="structneforce_1_1system__clock_1ac332a06740fb40d728194c575f327824" compoundref="clocks_8hpp" startline="84" endline="87">neforce::system_clock::from_seconds</referencedby>
         <referencedby refid="structneforce_1_1idb__connect_1ab19c064add26edacd224ec8f106561c5" compoundref="db__interface_8hpp" startline="276" endline="278">neforce::idb_connect::get_alive</referencedby>
         <referencedby refid="structneforce_1_1idb__connect_1a31a6f186564ed8fba7ce897b657cc50b" compoundref="db__interface_8hpp" startline="270" endline="270">neforce::idb_connect::refresh_alive</referencedby>
+        <referencedby refid="classneforce_1_1reactor_1_1executor_1a1d6494b32e6b695b8767f963b7262ffe" compoundref="reactor_8hpp" startline="403" endline="411">neforce::reactor::executor::schedule_at</referencedby>
+        <referencedby refid="structneforce_1_1thread__pool__executor_1a7521471f929c4a7885ab2b99227ffc28" compoundref="thread__pool_8hpp" startline="1199" endline="1207">neforce::thread_pool_executor::schedule_at</referencedby>
         <referencedby refid="group___duration_1ga89d9c0e7540c0ac580481c7de279ad3b" compoundref="duration_8hpp" startline="144" endline="152">neforce::time_cast</referencedby>
         <referencedby refid="group___time_point_1ga3e4e77b0f8de52bf943f3d35c81b84c0" compoundref="time__point_8hpp" startline="71" endline="73">neforce::time_cast</referencedby>
-        <referencedby refid="structneforce_1_1steady__clock_1a9d4e2993abe871b321d8ba641b0b99f2" compoundref="clocks_8hpp" startline="105" endline="111">neforce::steady_clock::to_system</referencedby>
-        <referencedby refid="classneforce_1_1semaphore_1a3d68506d378eb87769c368988d0ab273" compoundref="semaphore_8hpp" startline="245" endline="251">neforce::semaphore::try_acquire_for</referencedby>
+        <referencedby refid="structneforce_1_1steady__clock_1a9d4e2993abe871b321d8ba641b0b99f2" compoundref="clocks_8hpp" startline="141" endline="147">neforce::steady_clock::to_system</referencedby>
+        <referencedby refid="classneforce_1_1semaphore_1a3d68506d378eb87769c368988d0ab273" compoundref="semaphore_8hpp" startline="240" endline="246">neforce::semaphore::try_acquire_for</referencedby>
+        <referencedby refid="classneforce_1_1notification_1a5e3b768ab88d94013dad5d3d43f73ae9" compoundref="notification_8hpp" startline="101" endline="103">neforce::notification::wait</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___duration_1gab6d600da22e5f765433596dca34a2b55" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -355,7 +357,6 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" line="456" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" bodystart="456" bodyend="461"/>
         <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
-        <references refid="group___normal_iterators_1gad76d2365c04436d22dcec3d28287f159" compoundref="normal__iterator_8hpp" startline="314" endline="317">neforce::operator+</references>
       </memberdef>
       <memberdef kind="function" id="group___duration_1gae98bf1ded9ee64ddb27662270fd261e7" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -447,7 +448,6 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" line="475" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" bodystart="475" bodyend="480"/>
         <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
-        <references refid="group___normal_iterators_1gab2a31b6b3c5af6fd89f265a2fb9bd113" compoundref="normal__iterator_8hpp" startline="289" endline="293">neforce::operator-</references>
       </memberdef>
       <memberdef kind="function" id="group___duration_1ga538a50d2d34abd146fbb554b33e64e37" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -529,9 +529,9 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" line="492" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" bodystart="492" bodyend="496"/>
         <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
         <references refid="group___duration_1ga538a50d2d34abd146fbb554b33e64e37" compoundref="duration_8hpp" startline="492" endline="496">neforce::operator*</references>
-        <referencedby refid="group___color_1ga28e568e404295a59d8a67cc246c22016" compoundref="color_8hpp" startline="849" endline="849">neforce::operator*</referencedby>
+        <referencedby refid="group___color_1ga28e568e404295a59d8a67cc246c22016" compoundref="color_8hpp" startline="850" endline="850">neforce::operator*</referencedby>
         <referencedby refid="group___duration_1ga538a50d2d34abd146fbb554b33e64e37" compoundref="duration_8hpp" startline="492" endline="496">neforce::operator*</referencedby>
-        <referencedby refid="group___color_1ga04f591b10c6cada0cd3668e2a8f473c4" compoundref="color_8hpp" startline="857" endline="857">neforce::operator*</referencedby>
+        <referencedby refid="group___color_1ga04f591b10c6cada0cd3668e2a8f473c4" compoundref="color_8hpp" startline="858" endline="858">neforce::operator*</referencedby>
         <referencedby refid="group___duration_1ga18ee521f1ad2403a81a58235a711df47" compoundref="duration_8hpp" startline="508" endline="511">neforce::operator*</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___duration_1ga18ee521f1ad2403a81a58235a711df47" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -786,6 +786,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" line="540" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" bodystart="540" bodyend="545"/>
+        <references refid="structneforce_1_1duration_1a584154c5ff25bd86179dd3fd78f29d56" compoundref="duration_8hpp" startline="266" endline="266">neforce::duration&lt; Rep, Period &gt;::count</references>
         <references refid="group___duration_1ga108c1ccc10933661b25b6ac4b91c2249" compoundref="duration_8hpp" startline="524" endline="527">neforce::operator/</references>
       </memberdef>
       <memberdef kind="function" id="group___duration_1gacd9a404fea397ebaf8b71c423b9f5639" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -1052,7 +1053,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" line="593" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" bodystart="593" bodyend="598"/>
-        <references refid="group___function_wrapper_1ga6a8b8801c0a30a7e84b4b051aa943b64" compoundref="functional_2function_8hpp" startline="530" endline="532">neforce::operator==</references>
+        <references refid="structneforce_1_1duration_1a584154c5ff25bd86179dd3fd78f29d56" compoundref="duration_8hpp" startline="266" endline="266">neforce::duration&lt; Rep, Period &gt;::count</references>
       </memberdef>
       <memberdef kind="function" id="group___duration_1gab0d923c47f792de7f855a488a2aafb3c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1143,7 +1144,6 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" line="611" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" bodystart="611" bodyend="613"/>
-        <references refid="group___function_wrapper_1ga245168fc07a7b8f6d303ddab962e1bea" compoundref="functional_2function_8hpp" startline="556" endline="558">neforce::operator!=</references>
       </memberdef>
       <memberdef kind="function" id="group___duration_1gaae6e9c960926133fc5c188debff7da07" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1234,6 +1234,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" line="626" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" bodystart="626" bodyend="631"/>
+        <references refid="structneforce_1_1duration_1a584154c5ff25bd86179dd3fd78f29d56" compoundref="duration_8hpp" startline="266" endline="266">neforce::duration&lt; Rep, Period &gt;::count</references>
       </memberdef>
       <memberdef kind="function" id="group___duration_1ga36fc598b9a31ae5813b46099b8a36e99" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1571,7 +1572,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" line="688" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" bodystart="688" bodyend="694"/>
-        <references refid="group___math_functions_1ga8cf50bd734047468de42681ec383e1d3" compoundref="math_8hpp" startline="586" endline="609">neforce::floor</references>
+        <references refid="group___math_functions_1gaa8240fe0940251097c148f8f6774795d" compoundref="math_8hpp" startline="767" endline="791">neforce::floor</references>
         <references refid="group___duration_1ga89d9c0e7540c0ac580481c7de279ad3b" compoundref="duration_8hpp" startline="144" endline="152">neforce::time_cast</references>
       </memberdef>
       <memberdef kind="function" id="group___duration_1ga77736cc86606a3829e12b1d7ace94753" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -1640,7 +1641,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" line="705" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" bodystart="705" bodyend="711"/>
-        <references refid="group___math_functions_1ga41e02cdd039ccd8b93a379fcc590b9ad" compoundref="math_8hpp" startline="632" endline="656">neforce::ceil</references>
+        <references refid="group___math_functions_1ga8d73cc7b23ca931b30a98fd44d4eebb7" compoundref="math_8hpp" startline="821" endline="846">neforce::ceil</references>
         <references refid="group___duration_1ga89d9c0e7540c0ac580481c7de279ad3b" compoundref="duration_8hpp" startline="144" endline="152">neforce::time_cast</references>
       </memberdef>
     </sectiondef>

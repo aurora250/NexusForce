@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['预定义颜色常量_0',['预定义颜色常量',['../group___color.html#named_colors',1,'']]]
+  ['配置文件格式_0',['📁 配置文件格式',['../index.html#autotoc_md12',1,'']]]
 ];

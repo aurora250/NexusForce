@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 字符串转换</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___string_converts.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___string_converts.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,31 +122,31 @@ $(function(){initNavTree('group___string_converts.html','',''); });
 <tr class="memitem:ga90e1583389e8edade08d488c8ee7a0b9" id="r_ga90e1583389e8edade08d488c8ee7a0b9"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___base_type_qualifier_check.html#gaf587c525b5f808c49df5c82b74e7400c">is_base_of_v</a>&lt; <a class="el" href="structneforce_1_1istringify.html">istringify</a>&lt; T &gt;, T &gt;, int &gt; = 0&gt; </td></tr>
 <tr class="memitem:ga90e1583389e8edade08d488c8ee7a0b9 template"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga90e1583389e8edade08d488c8ee7a0b9">neforce::to_string</a> (const T &amp;obj)</td></tr>
 <tr class="memdesc:ga90e1583389e8edade08d488c8ee7a0b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">将实现了istringify接口的对象转换为字符串  <br /></td></tr>
-<tr class="memitem:ga141538a1444721bb77e5c6b718825fa3" id="r_ga141538a1444721bb77e5c6b718825fa3"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga1b74ac5b55adeb973d712d64e95c9a88">float32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga141538a1444721bb77e5c6b718825fa3">neforce::to_float32</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr)</td></tr>
+<tr class="memitem:ga141538a1444721bb77e5c6b718825fa3" id="r_ga141538a1444721bb77e5c6b718825fa3"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga1b74ac5b55adeb973d712d64e95c9a88">float32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga141538a1444721bb77e5c6b718825fa3">neforce::to_float32</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr)</td></tr>
 <tr class="memdesc:ga141538a1444721bb77e5c6b718825fa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为32位浮点数  <br /></td></tr>
-<tr class="memitem:ga2af00ddb50d85f89f9a6a7a95bb68bf5" id="r_ga2af00ddb50d85f89f9a6a7a95bb68bf5"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaaa239a2e1903add7d22b684a72e71c9a">float64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga2af00ddb50d85f89f9a6a7a95bb68bf5">neforce::to_float64</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr)</td></tr>
+<tr class="memitem:ga2af00ddb50d85f89f9a6a7a95bb68bf5" id="r_ga2af00ddb50d85f89f9a6a7a95bb68bf5"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaaa239a2e1903add7d22b684a72e71c9a">float64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga2af00ddb50d85f89f9a6a7a95bb68bf5">neforce::to_float64</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr)</td></tr>
 <tr class="memdesc:ga2af00ddb50d85f89f9a6a7a95bb68bf5"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为64位浮点数  <br /></td></tr>
-<tr class="memitem:gac5f096f2aef6794ccf21d88c31ed5b0a" id="r_gac5f096f2aef6794ccf21d88c31ed5b0a"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gac5f096f2aef6794ccf21d88c31ed5b0a">neforce::to_decimal</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr)</td></tr>
+<tr class="memitem:gac5f096f2aef6794ccf21d88c31ed5b0a" id="r_gac5f096f2aef6794ccf21d88c31ed5b0a"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gac5f096f2aef6794ccf21d88c31ed5b0a">neforce::to_decimal</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr)</td></tr>
 <tr class="memdesc:gac5f096f2aef6794ccf21d88c31ed5b0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为decimal浮点数  <br /></td></tr>
-<tr class="memitem:ga9342e74294843357e40ab2f0bdb08650" id="r_ga9342e74294843357e40ab2f0bdb08650"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga9342e74294843357e40ab2f0bdb08650">neforce::to_int64</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:ga9342e74294843357e40ab2f0bdb08650" id="r_ga9342e74294843357e40ab2f0bdb08650"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga9342e74294843357e40ab2f0bdb08650">neforce::to_int64</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:ga9342e74294843357e40ab2f0bdb08650"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为64位有符号整数  <br /></td></tr>
-<tr class="memitem:gabd28f88d0c2d487858bd5ad0b97fb361" id="r_gabd28f88d0c2d487858bd5ad0b97fb361"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gabd28f88d0c2d487858bd5ad0b97fb361">neforce::to_uint64</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:gabd28f88d0c2d487858bd5ad0b97fb361" id="r_gabd28f88d0c2d487858bd5ad0b97fb361"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gabd28f88d0c2d487858bd5ad0b97fb361">neforce::to_uint64</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:gabd28f88d0c2d487858bd5ad0b97fb361"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为64位无符号整数  <br /></td></tr>
-<tr class="memitem:ga081bff6f8919b89a419cd33ec5df2c8e" id="r_ga081bff6f8919b89a419cd33ec5df2c8e"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga081bff6f8919b89a419cd33ec5df2c8e">neforce::to_int32</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:ga081bff6f8919b89a419cd33ec5df2c8e" id="r_ga081bff6f8919b89a419cd33ec5df2c8e"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga081bff6f8919b89a419cd33ec5df2c8e">neforce::to_int32</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:ga081bff6f8919b89a419cd33ec5df2c8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为32位有符号整数  <br /></td></tr>
-<tr class="memitem:ga749955188e7f6dc19e6a64a217f27fe0" id="r_ga749955188e7f6dc19e6a64a217f27fe0"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga749955188e7f6dc19e6a64a217f27fe0">neforce::to_uint32</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:ga749955188e7f6dc19e6a64a217f27fe0" id="r_ga749955188e7f6dc19e6a64a217f27fe0"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga749955188e7f6dc19e6a64a217f27fe0">neforce::to_uint32</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:ga749955188e7f6dc19e6a64a217f27fe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为32位无符号整数  <br /></td></tr>
-<tr class="memitem:gaebff5af4dc2a494a986f0a89187c1a15" id="r_gaebff5af4dc2a494a986f0a89187c1a15"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gac6f134e56c47f0f3a9e09fe035862ce1">int16_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaebff5af4dc2a494a986f0a89187c1a15">neforce::to_int16</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:gaebff5af4dc2a494a986f0a89187c1a15" id="r_gaebff5af4dc2a494a986f0a89187c1a15"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gac6f134e56c47f0f3a9e09fe035862ce1">int16_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaebff5af4dc2a494a986f0a89187c1a15">neforce::to_int16</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:gaebff5af4dc2a494a986f0a89187c1a15"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为16位有符号整数  <br /></td></tr>
-<tr class="memitem:ga1f8dcb810456058a814da2522875d1fe" id="r_ga1f8dcb810456058a814da2522875d1fe"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga1f8dcb810456058a814da2522875d1fe">neforce::to_uint16</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:ga1f8dcb810456058a814da2522875d1fe" id="r_ga1f8dcb810456058a814da2522875d1fe"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga1f8dcb810456058a814da2522875d1fe">neforce::to_uint16</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:ga1f8dcb810456058a814da2522875d1fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为16位无符号整数  <br /></td></tr>
-<tr class="memitem:gab62bb893d506b443f843429f998f9708" id="r_gab62bb893d506b443f843429f998f9708"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaf78d727d795c78f04880103b6258af39">int8_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab62bb893d506b443f843429f998f9708">neforce::to_int8</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:gab62bb893d506b443f843429f998f9708" id="r_gab62bb893d506b443f843429f998f9708"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaf78d727d795c78f04880103b6258af39">int8_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab62bb893d506b443f843429f998f9708">neforce::to_int8</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:gab62bb893d506b443f843429f998f9708"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为8位有符号整数  <br /></td></tr>
-<tr class="memitem:gade251f5df5f9ad1749e475c4ad902cdf" id="r_gade251f5df5f9ad1749e475c4ad902cdf"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gade251f5df5f9ad1749e475c4ad902cdf">neforce::to_uint8</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:gade251f5df5f9ad1749e475c4ad902cdf" id="r_gade251f5df5f9ad1749e475c4ad902cdf"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gade251f5df5f9ad1749e475c4ad902cdf">neforce::to_uint8</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:gade251f5df5f9ad1749e475c4ad902cdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为8位无符号整数  <br /></td></tr>
-<tr class="memitem:gaaff36ae675ef62856730749bdd4ed783" id="r_gaaff36ae675ef62856730749bdd4ed783"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1uint128__t.html">uint128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaaff36ae675ef62856730749bdd4ed783">neforce::to_uint128</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:gaaff36ae675ef62856730749bdd4ed783" id="r_gaaff36ae675ef62856730749bdd4ed783"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1uint128__t.html">uint128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaaff36ae675ef62856730749bdd4ed783">neforce::to_uint128</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:gaaff36ae675ef62856730749bdd4ed783"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为128位无符号整数  <br /></td></tr>
-<tr class="memitem:ga5a57f1923b2d94798fa725d53c786119" id="r_ga5a57f1923b2d94798fa725d53c786119"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1int128__t.html">int128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga5a57f1923b2d94798fa725d53c786119">neforce::to_int128</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *idx=nullptr, const int base=10)</td></tr>
+<tr class="memitem:ga5a57f1923b2d94798fa725d53c786119" id="r_ga5a57f1923b2d94798fa725d53c786119"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1int128__t.html">int128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga5a57f1923b2d94798fa725d53c786119">neforce::to_int128</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sv, size_t *idx=nullptr, const int base=10)</td></tr>
 <tr class="memdesc:ga5a57f1923b2d94798fa725d53c786119"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串转换为128位有符号整数  <br /></td></tr>
 <tr class="memitem:gac11ad638deb7014420abcafe7a46237b" id="r_gac11ad638deb7014420abcafe7a46237b"><td class="memTemplParams" colspan="2">template&lt;typename T, typename P = package_t&lt;T&gt;, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___base_type_properties.html#gabda05f85eb9f49982d40dae64b1af1d8">is_packaged_v</a>&lt; T &gt; &amp;&amp;<a class="el" href="group___base_type_qualifier_check.html#gaf587c525b5f808c49df5c82b74e7400c">is_base_of_v</a>&lt; <a class="el" href="structneforce_1_1istringify.html">istringify</a>&lt; P &gt;, P &gt;, int &gt; = 0&gt; </td></tr>
 <tr class="memitem:gac11ad638deb7014420abcafe7a46237b template"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gac11ad638deb7014420abcafe7a46237b">neforce::to_string</a> (const T &amp;value)</td></tr>
@@ -144,18 +165,18 @@ $(function(){initNavTree('group___string_converts.html','',''); });
 <tr class="memitem:ga80e3113c6dbd89060b34bd10116a7c70" id="r_ga80e3113c6dbd89060b34bd10116a7c70"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
 <tr class="memitem:ga80e3113c6dbd89060b34bd10116a7c70 template"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga80e3113c6dbd89060b34bd10116a7c70">neforce::to_string</a> (const tuple&lt; Args... &gt; &amp;tup)</td></tr>
 <tr class="memdesc:ga80e3113c6dbd89060b34bd10116a7c70"><td class="mdescLeft">&#160;</td><td class="mdescRight">将元组转换为字符串  <br /></td></tr>
-<tr class="memitem:ga385e239feb3767ea91a259f9ba9af9f2" id="r_ga385e239feb3767ea91a259f9ba9af9f2"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="structneforce_1_1is__floating__point.html">is_floating_point</a>&lt; T &gt;::value, int &gt; = 0&gt; </td></tr>
-<tr class="memitem:ga385e239feb3767ea91a259f9ba9af9f2 template"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga385e239feb3767ea91a259f9ba9af9f2">neforce::to_string_with_precision</a> (T x, int precision, bool scientific=false)</td></tr>
-<tr class="memdesc:ga385e239feb3767ea91a259f9ba9af9f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">将浮点数转换为字符串（带精度控制）  <br /></td></tr>
-<tr class="memitem:ga4a5fbf67ce7cd01770cd126e8138717d" id="r_ga4a5fbf67ce7cd01770cd126e8138717d"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="structneforce_1_1is__floating__point.html">is_floating_point</a>&lt; T &gt;::value, int &gt; = 0&gt; </td></tr>
-<tr class="memitem:ga4a5fbf67ce7cd01770cd126e8138717d template"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga4a5fbf67ce7cd01770cd126e8138717d">neforce::to_string_general</a> (T x, int precision=6)</td></tr>
-<tr class="memdesc:ga4a5fbf67ce7cd01770cd126e8138717d"><td class="mdescLeft">&#160;</td><td class="mdescRight">将浮点数转换为字符串（通用格式）  <br /></td></tr>
-<tr class="memitem:gab0b750c57a2b52ac1af2c29d73112a9b" id="r_gab0b750c57a2b52ac1af2c29d73112a9b"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="structneforce_1_1is__floating__point.html">is_floating_point</a>&lt; T &gt;::value, int &gt; = 0&gt; </td></tr>
-<tr class="memitem:gab0b750c57a2b52ac1af2c29d73112a9b template"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab0b750c57a2b52ac1af2c29d73112a9b">neforce::to_string_fixed</a> (T x, int precision=6)</td></tr>
-<tr class="memdesc:gab0b750c57a2b52ac1af2c29d73112a9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">将浮点数转换为字符串（固定小数格式）  <br /></td></tr>
-<tr class="memitem:gad30589a6aee2c934202b1b707fd883b6" id="r_gad30589a6aee2c934202b1b707fd883b6"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="structneforce_1_1is__floating__point.html">is_floating_point</a>&lt; T &gt;::value, int &gt; = 0&gt; </td></tr>
-<tr class="memitem:gad30589a6aee2c934202b1b707fd883b6 template"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gad30589a6aee2c934202b1b707fd883b6">neforce::to_string_scientific</a> (T x, int precision=6)</td></tr>
-<tr class="memdesc:gad30589a6aee2c934202b1b707fd883b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">将浮点数转换为字符串（科学计数法格式）  <br /></td></tr>
+<tr class="memitem:ga191737a398ae0ec41889652a9d8c4b63" id="r_ga191737a398ae0ec41889652a9d8c4b63"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="structneforce_1_1is__floating__point.html">is_floating_point</a>&lt; T &gt;::value, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ga191737a398ae0ec41889652a9d8c4b63 template"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga191737a398ae0ec41889652a9d8c4b63">neforce::to_string_with_precision</a> (T x, int precision, bool scientific=false)</td></tr>
+<tr class="memdesc:ga191737a398ae0ec41889652a9d8c4b63"><td class="mdescLeft">&#160;</td><td class="mdescRight">将浮点数转换为字符串（带精度控制）  <br /></td></tr>
+<tr class="memitem:gaed22288b9a74b0a17c48e6b735434970" id="r_gaed22288b9a74b0a17c48e6b735434970"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="structneforce_1_1is__floating__point.html">is_floating_point</a>&lt; T &gt;::value, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:gaed22288b9a74b0a17c48e6b735434970 template"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaed22288b9a74b0a17c48e6b735434970">neforce::to_string_general</a> (T x, int precision=6)</td></tr>
+<tr class="memdesc:gaed22288b9a74b0a17c48e6b735434970"><td class="mdescLeft">&#160;</td><td class="mdescRight">将浮点数转换为字符串（通用格式）  <br /></td></tr>
+<tr class="memitem:ga33b9ad32d96db468108dba35cc27eec6" id="r_ga33b9ad32d96db468108dba35cc27eec6"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="structneforce_1_1is__floating__point.html">is_floating_point</a>&lt; T &gt;::value, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ga33b9ad32d96db468108dba35cc27eec6 template"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga33b9ad32d96db468108dba35cc27eec6">neforce::to_string_fixed</a> (T x, int precision=6)</td></tr>
+<tr class="memdesc:ga33b9ad32d96db468108dba35cc27eec6"><td class="mdescLeft">&#160;</td><td class="mdescRight">将浮点数转换为字符串（固定小数格式）  <br /></td></tr>
+<tr class="memitem:ga0472cde520ba99151822581d751a5841" id="r_ga0472cde520ba99151822581d751a5841"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="structneforce_1_1is__floating__point.html">is_floating_point</a>&lt; T &gt;::value, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ga0472cde520ba99151822581d751a5841 template"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga0472cde520ba99151822581d751a5841">neforce::to_string_scientific</a> (T x, int precision=6)</td></tr>
+<tr class="memdesc:ga0472cde520ba99151822581d751a5841"><td class="mdescLeft">&#160;</td><td class="mdescRight">将浮点数转换为字符串（科学计数法格式）  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>字符串与数据类型之间的转换功能 </p>
@@ -177,7 +198,7 @@ $(function(){initNavTree('group___string_converts.html','',''); });
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -203,11 +224,11 @@ $(function(){initNavTree('group___string_converts.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00547">547</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00581">581</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00547">to_decimal()</a>.</p>
+<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00581">to_decimal()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00547">to_decimal()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00581">to_decimal()</a>.</p>
 
 </div>
 </div>
@@ -228,7 +249,7 @@ $(function(){initNavTree('group___string_converts.html','',''); });
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -254,11 +275,11 @@ $(function(){initNavTree('group___string_converts.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00509">509</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00543">543</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00509">to_float32()</a>.</p>
+<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00543">to_float32()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00509">to_float32()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00543">to_float32()</a>.</p>
 
 </div>
 </div>
@@ -279,7 +300,7 @@ $(function(){initNavTree('group___string_converts.html','',''); });
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -305,11 +326,11 @@ $(function(){initNavTree('group___string_converts.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00528">528</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00562">562</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00528">to_float64()</a>.</p>
+<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00562">to_float64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00528">to_float64()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00562">to_float64()</a>.</p>
 
 </div>
 </div>
@@ -330,7 +351,7 @@ $(function(){initNavTree('group___string_converts.html','',''); });
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -362,11 +383,11 @@ $(function(){initNavTree('group___string_converts.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00733">733</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00767">767</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00733">to_int128()</a>.</p>
+<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00767">to_int128()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="packages_8hpp_source.html#l00460">neforce::integer128::integer128()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00773">operator&quot;&quot;_i128()</a>, <a class="el" href="packages_8hpp_source.html#l00431">neforce::integer128::parse()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00733">to_int128()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="packages_8hpp_source.html#l00469">neforce::integer128::integer128()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00807">operator&quot;&quot;_i128()</a>, <a class="el" href="packages_8hpp_source.html#l00440">neforce::integer128::parse()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00767">to_int128()</a>.</p>
 
 </div>
 </div>
@@ -387,7 +408,7 @@ $(function(){initNavTree('group___string_converts.html','',''); });
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -419,11 +440,11 @@ $(function(){initNavTree('group___string_converts.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00647">647</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00681">681</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="numeric__traits_8hpp_source.html#l00153">neforce::numeric_traits&lt; T, Dummy &gt;::max()</a>, <a class="el" href="numeric__traits_8hpp_source.html#l00148">neforce::numeric_traits&lt; T, Dummy &gt;::min()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00647">to_int16()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00607">to_int32()</a>.</p>
+<p class="reference">引用了 <a class="el" href="numeric__traits_8hpp_source.html#l00155">neforce::numeric_traits&lt; T, Dummy &gt;::max()</a>, <a class="el" href="numeric__traits_8hpp_source.html#l00150">neforce::numeric_traits&lt; T, Dummy &gt;::min()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00681">to_int16()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00641">to_int32()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00647">to_int16()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00681">to_int16()</a>.</p>
 
 </div>
 </div>
@@ -444,7 +465,7 @@ $(function(){initNavTree('group___string_converts.html','',''); });
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -476,11 +497,11 @@ $(function(){initNavTree('group___string_converts.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00607">607</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00641">641</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00607">to_int32()</a>.</p>
+<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00641">to_int32()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="packages_8hpp_source.html#l00075">neforce::boolean::parse()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00647">to_int16()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00607">to_int32()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00680">to_int8()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="packages_8hpp_source.html#l00075">neforce::boolean::parse()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00681">to_int16()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00641">to_int32()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00714">to_int8()</a>.</p>
 
 </div>
 </div>
@@ -494,14 +515,14 @@ $(function(){initNavTree('group___string_converts.html','',''); });
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> neforce::to_int64 </td>
+          <td class="memname"><a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> neforce::to_int64 </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>sv</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -533,11 +554,11 @@ $(function(){initNavTree('group___string_converts.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00567">567</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00601">601</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00567">to_int64()</a>.</p>
+<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00601">to_int64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00567">to_int64()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00601">to_int64()</a>.</p>
 
 </div>
 </div>
@@ -558,7 +579,7 @@ $(function(){initNavTree('group___string_converts.html','',''); });
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -590,11 +611,11 @@ $(function(){initNavTree('group___string_converts.html','',''); });
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00680">680</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00714">714</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="numeric__traits_8hpp_source.html#l00153">neforce::numeric_traits&lt; T, Dummy &gt;::max()</a>, <a class="el" href="numeric__traits_8hpp_source.html#l00148">neforce::numeric_traits&lt; T, Dummy &gt;::min()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00607">to_int32()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00680">to_int8()</a>.</p>
+<p class="reference">引用了 <a class="el" href="numeric__traits_8hpp_source.html#l00155">neforce::numeric_traits&lt; T, Dummy &gt;::max()</a>, <a class="el" href="numeric__traits_8hpp_source.html#l00150">neforce::numeric_traits&lt; T, Dummy &gt;::min()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00641">to_int32()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00714">to_int8()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00680">to_int8()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00714">to_int8()</a>.</p>
 
 </div>
 </div>
@@ -641,7 +662,7 @@ template&lt;typename IfEmpty, typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00159">159</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="icharacter_8hpp_source.html#l00115">to_string()</a> , 以及 <a class="el" href="compressed__pair_8hpp_source.html#l00034">neforce::compressed_pair&lt; IfEmpty, T, Compressed &gt;::value</a>.</p>
+<p class="reference">引用了 <a class="el" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">to_string()</a> , 以及 <a class="el" href="compressed__pair_8hpp_source.html#l00034">neforce::compressed_pair&lt; IfEmpty, T, Compressed &gt;::value</a>.</p>
 
 </div>
 </div>
@@ -688,7 +709,7 @@ template&lt;typename IfEmpty, typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00147">147</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="icharacter_8hpp_source.html#l00115">to_string()</a> , 以及 <a class="el" href="compressed__pair_8hpp_source.html#l00034">neforce::compressed_pair&lt; IfEmpty, T, Compressed &gt;::value</a>.</p>
+<p class="reference">引用了 <a class="el" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">to_string()</a> , 以及 <a class="el" href="compressed__pair_8hpp_source.html#l00034">neforce::compressed_pair&lt; IfEmpty, T, Compressed &gt;::value</a>.</p>
 
 </div>
 </div>
@@ -735,7 +756,7 @@ template&lt;typename T1, typename T2&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00171">171</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="pair_8hpp_source.html#l00100">neforce::pair&lt; T1, T2 &gt;::first</a>, <a class="el" href="pair_8hpp_source.html#l00101">neforce::pair&lt; T1, T2 &gt;::second</a> , 以及 <a class="el" href="icharacter_8hpp_source.html#l00115">to_string()</a>.</p>
+<p class="reference">引用了 <a class="el" href="pair_8hpp_source.html#l00100">neforce::pair&lt; T1, T2 &gt;::first</a>, <a class="el" href="pair_8hpp_source.html#l00101">neforce::pair&lt; T1, T2 &gt;::second</a> , 以及 <a class="el" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">to_string()</a>.</p>
 
 </div>
 </div>
@@ -782,7 +803,7 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
 
 <p class="definition">在文件 <a class="el" href="istringify_8hpp_source.html">istringify.hpp</a> 第 <a class="el" href="istringify_8hpp_source.html#l00068">68</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="icharacter_8hpp_source.html#l00115">to_string()</a>.</p>
+<p class="reference">引用了 <a class="el" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">to_string()</a>.</p>
 
 </div>
 </div>
@@ -829,7 +850,7 @@ template&lt;typename T, typename P = package_t&lt;T&gt;, <a class="el" href="gro
 
 <p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00036">36</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="icharacter_8hpp_source.html#l00115">to_string()</a>.</p>
+<p class="reference">引用了 <a class="el" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">to_string()</a>.</p>
 
 </div>
 </div>
@@ -875,7 +896,7 @@ template&lt;typename... Args&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00214">214</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="icharacter_8hpp_source.html#l00115">to_string()</a>.</p>
+<p class="reference">引用了 <a class="el" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">to_string()</a>.</p>
 
 </div>
 </div>
@@ -913,12 +934,12 @@ template&lt;typename... Args&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00045">45</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="icharacter_8hpp_source.html#l00115">to_string()</a>.</p>
+<p class="reference">引用了 <a class="el" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2">to_string()</a>.</p>
 
 </div>
 </div>
-<a id="gab0b750c57a2b52ac1af2c29d73112a9b" name="gab0b750c57a2b52ac1af2c29d73112a9b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gab0b750c57a2b52ac1af2c29d73112a9b">&#9670;&#160;</a></span>to_string_fixed()</h2>
+<a id="ga33b9ad32d96db468108dba35cc27eec6" name="ga33b9ad32d96db468108dba35cc27eec6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga33b9ad32d96db468108dba35cc27eec6">&#9670;&#160;</a></span>to_string_fixed()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -941,7 +962,7 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -962,16 +983,16 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
 </dl>
 <dl class="section return"><dt>返回</dt><dd>字符串表示 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00503">503</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00458">458</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="to__string_8hpp_source.html#l00503">to_string_fixed()</a>.</p>
+<p class="reference">引用了 <a class="el" href="to__string_8hpp_source.html#l00458">to_string_fixed()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="format_8hpp_source.html#l00402">neforce::formatter&lt; T, enable_if_t&lt; is_floating_point_v&lt; T &gt; &gt; &gt;::operator()()</a> , 以及 <a class="el" href="to__string_8hpp_source.html#l00503">to_string_fixed()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="format_8hpp_source.html#l00505">neforce::formatter&lt; T, enable_if_t&lt; is_floating_point_v&lt; T &gt; &gt; &gt;::operator()()</a> , 以及 <a class="el" href="to__string_8hpp_source.html#l00458">to_string_fixed()</a>.</p>
 
 </div>
 </div>
-<a id="ga4a5fbf67ce7cd01770cd126e8138717d" name="ga4a5fbf67ce7cd01770cd126e8138717d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga4a5fbf67ce7cd01770cd126e8138717d">&#9670;&#160;</a></span>to_string_general()</h2>
+<a id="gaed22288b9a74b0a17c48e6b735434970" name="gaed22288b9a74b0a17c48e6b735434970"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaed22288b9a74b0a17c48e6b735434970">&#9670;&#160;</a></span>to_string_general()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -994,7 +1015,7 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1015,16 +1036,16 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
 </dl>
 <dl class="section return"><dt>返回</dt><dd>字符串表示 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00491">491</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00446">446</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="to__string_8hpp_source.html#l00491">to_string_general()</a>.</p>
+<p class="reference">引用了 <a class="el" href="to__string_8hpp_source.html#l00446">to_string_general()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="format_8hpp_source.html#l00402">neforce::formatter&lt; T, enable_if_t&lt; is_floating_point_v&lt; T &gt; &gt; &gt;::operator()()</a> , 以及 <a class="el" href="to__string_8hpp_source.html#l00491">to_string_general()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="to__string_8hpp_source.html#l00446">to_string_general()</a>.</p>
 
 </div>
 </div>
-<a id="gad30589a6aee2c934202b1b707fd883b6" name="gad30589a6aee2c934202b1b707fd883b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gad30589a6aee2c934202b1b707fd883b6">&#9670;&#160;</a></span>to_string_scientific()</h2>
+<a id="ga0472cde520ba99151822581d751a5841" name="ga0472cde520ba99151822581d751a5841"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0472cde520ba99151822581d751a5841">&#9670;&#160;</a></span>to_string_scientific()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1047,7 +1068,7 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1068,16 +1089,16 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
 </dl>
 <dl class="section return"><dt>返回</dt><dd>字符串表示 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00515">515</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00470">470</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="to__string_8hpp_source.html#l00515">to_string_scientific()</a>.</p>
+<p class="reference">引用了 <a class="el" href="to__string_8hpp_source.html#l00470">to_string_scientific()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="format_8hpp_source.html#l00402">neforce::formatter&lt; T, enable_if_t&lt; is_floating_point_v&lt; T &gt; &gt; &gt;::operator()()</a> , 以及 <a class="el" href="to__string_8hpp_source.html#l00515">to_string_scientific()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="format_8hpp_source.html#l00505">neforce::formatter&lt; T, enable_if_t&lt; is_floating_point_v&lt; T &gt; &gt; &gt;::operator()()</a> , 以及 <a class="el" href="to__string_8hpp_source.html#l00470">to_string_scientific()</a>.</p>
 
 </div>
 </div>
-<a id="ga385e239feb3767ea91a259f9ba9af9f2" name="ga385e239feb3767ea91a259f9ba9af9f2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga385e239feb3767ea91a259f9ba9af9f2">&#9670;&#160;</a></span>to_string_with_precision()</h2>
+<a id="ga191737a398ae0ec41889652a9d8c4b63" name="ga191737a398ae0ec41889652a9d8c4b63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga191737a398ae0ec41889652a9d8c4b63">&#9670;&#160;</a></span>to_string_with_precision()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1105,7 +1126,7 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1127,11 +1148,11 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
 </dl>
 <dl class="section return"><dt>返回</dt><dd>字符串表示 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00479">479</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__string_8hpp_source.html">to_string.hpp</a> 第 <a class="el" href="to__string_8hpp_source.html#l00434">434</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="to__string_8hpp_source.html#l00479">to_string_with_precision()</a>.</p>
+<p class="reference">引用了 <a class="el" href="format_8hpp_source.html#l00045">scientific</a> , 以及 <a class="el" href="to__string_8hpp_source.html#l00434">to_string_with_precision()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="to__string_8hpp_source.html#l00479">to_string_with_precision()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="to__string_8hpp_source.html#l00434">to_string_with_precision()</a>.</p>
 
 </div>
 </div>
@@ -1152,7 +1173,7 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1184,11 +1205,11 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00713">713</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00747">747</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00713">to_uint128()</a>.</p>
+<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00747">to_uint128()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00762">operator&quot;&quot;_u128()</a>, <a class="el" href="packages_8hpp_source.html#l00330">neforce::uinteger128::parse()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00713">to_uint128()</a> , 以及 <a class="el" href="packages_8hpp_source.html#l00456">neforce::uinteger128::uinteger128()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00796">operator&quot;&quot;_u128()</a>, <a class="el" href="packages_8hpp_source.html#l00339">neforce::uinteger128::parse()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00747">to_uint128()</a> , 以及 <a class="el" href="packages_8hpp_source.html#l00465">neforce::uinteger128::uinteger128()</a>.</p>
 
 </div>
 </div>
@@ -1209,7 +1230,7 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1241,11 +1262,11 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00664">664</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00698">698</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="numeric__traits_8hpp_source.html#l00153">neforce::numeric_traits&lt; T, Dummy &gt;::max()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00664">to_uint16()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00627">to_uint32()</a>.</p>
+<p class="reference">引用了 <a class="el" href="numeric__traits_8hpp_source.html#l00155">neforce::numeric_traits&lt; T, Dummy &gt;::max()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00698">to_uint16()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00661">to_uint32()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00664">to_uint16()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00698">to_uint16()</a>.</p>
 
 </div>
 </div>
@@ -1266,7 +1287,7 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1298,11 +1319,11 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00627">627</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00661">661</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00627">to_uint32()</a>.</p>
+<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00661">to_uint32()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00664">to_uint16()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00627">to_uint32()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00697">to_uint8()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00698">to_uint16()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00661">to_uint32()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00731">to_uint8()</a>.</p>
 
 </div>
 </div>
@@ -1316,14 +1337,14 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> neforce::to_uint64 </td>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::to_uint64 </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>sv</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1355,11 +1376,11 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00587">587</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00621">621</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00587">to_uint64()</a>.</p>
+<p class="reference">引用了 <a class="el" href="basic__string__view_8hpp_source.html#l00335">neforce::basic_string_view&lt; CharT, Traits &gt;::data()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00621">to_uint64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00587">to_uint64()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00621">to_uint64()</a>.</p>
 
 </div>
 </div>
@@ -1380,7 +1401,7 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>idx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1412,11 +1433,11 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00697">697</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="to__numerics_8hpp_source.html">to_numerics.hpp</a> 第 <a class="el" href="to__numerics_8hpp_source.html#l00731">731</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="numeric__traits_8hpp_source.html#l00153">neforce::numeric_traits&lt; T, Dummy &gt;::max()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00627">to_uint32()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00697">to_uint8()</a>.</p>
+<p class="reference">引用了 <a class="el" href="numeric__traits_8hpp_source.html#l00155">neforce::numeric_traits&lt; T, Dummy &gt;::max()</a>, <a class="el" href="to__numerics_8hpp_source.html#l00661">to_uint32()</a> , 以及 <a class="el" href="to__numerics_8hpp_source.html#l00731">to_uint8()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00697">to_uint8()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="to__numerics_8hpp_source.html#l00731">to_uint8()</a>.</p>
 
 </div>
 </div>
@@ -1433,7 +1454,7 @@ template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#g
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

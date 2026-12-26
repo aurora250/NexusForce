@@ -1,0 +1,536 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: 调试、断言与优化</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___debug_a_assertions_a_optimize.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">调试、断言与优化 </div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>调试、断言与优化工具  
+<a href="#details">更多...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Asource_5Flocation" id="r_neforce_3A_3Asource_5Flocation"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1source__location.html">neforce::source_location</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">源码位置信息  <a href="structneforce_1_1source__location.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+宏定义</h2></td></tr>
+<tr class="memitem:gaeb5cd7dd15c349020f35d669e0e7dd73" id="r_gaeb5cd7dd15c349020f35d669e0e7dd73"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#gaeb5cd7dd15c349020f35d669e0e7dd73">NEFORCE_CONSTEXPR_ASSERT</a>(COND)</td></tr>
+<tr class="memdesc:gaeb5cd7dd15c349020f35d669e0e7dd73"><td class="mdescLeft">&#160;</td><td class="mdescRight">编译时常量断言  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:gada10310a069c1ff44c3b724e69421c32" id="r_gada10310a069c1ff44c3b724e69421c32"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gada10310a069c1ff44c3b724e69421c32">neforce::unreachable</a> () noexcept</td></tr>
+<tr class="memdesc:gada10310a069c1ff44c3b724e69421c32"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记不可达代码路径  <br /></td></tr>
+<tr class="memitem:ga950af480e43d1a317f53db8545704130" id="r_ga950af480e43d1a317f53db8545704130"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga950af480e43d1a317f53db8545704130">neforce::likely</a> (bool x) noexcept</td></tr>
+<tr class="memdesc:ga950af480e43d1a317f53db8545704130"><td class="mdescLeft">&#160;</td><td class="mdescRight">向编译器提示条件表达式很可能为真  <br /></td></tr>
+<tr class="memitem:ga4a7fea6d1ef20ed4f7d92454f276157a" id="r_ga4a7fea6d1ef20ed4f7d92454f276157a"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga4a7fea6d1ef20ed4f7d92454f276157a">neforce::unlikely</a> (bool x) noexcept</td></tr>
+<tr class="memdesc:ga4a7fea6d1ef20ed4f7d92454f276157a"><td class="mdescLeft">&#160;</td><td class="mdescRight">向编译器提示条件表达式很可能为假  <br /></td></tr>
+<tr class="memitem:gafecd82bf49ca7a61bf972378b73139b9" id="r_gafecd82bf49ca7a61bf972378b73139b9"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#gafecd82bf49ca7a61bf972378b73139b9">neforce::is_constant_evaluated</a> () noexcept</td></tr>
+<tr class="memdesc:gafecd82bf49ca7a61bf972378b73139b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查当前上下文是否在常量求值中  <br /></td></tr>
+<tr class="memitem:ga1c62b3995928a77a9bb54c1716ce4b7c" id="r_ga1c62b3995928a77a9bb54c1716ce4b7c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga1c62b3995928a77a9bb54c1716ce4b7c">neforce::is_debugger_present</a> () noexcept</td></tr>
+<tr class="memdesc:ga1c62b3995928a77a9bb54c1716ce4b7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">检测当前进程是否正在被调试器附加  <br /></td></tr>
+<tr class="memitem:ga2a7d9c34aa5897ad025790114d2c0447" id="r_ga2a7d9c34aa5897ad025790114d2c0447"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga2a7d9c34aa5897ad025790114d2c0447">neforce::debug_breakpoint</a> (bool condition, const char *message=nullptr) noexcept</td></tr>
+<tr class="memdesc:ga2a7d9c34aa5897ad025790114d2c0447"><td class="mdescLeft">&#160;</td><td class="mdescRight">断言失败时触发断点  <br /></td></tr>
+<tr class="memitem:ga7a79dd4e81d435a03d2f8ffc6546e788" id="r_ga7a79dd4e81d435a03d2f8ffc6546e788"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga7a79dd4e81d435a03d2f8ffc6546e788">neforce::assert_stacktrace</a> (bool condition, const char *message=nullptr) noexcept</td></tr>
+<tr class="memdesc:ga7a79dd4e81d435a03d2f8ffc6546e788"><td class="mdescLeft">&#160;</td><td class="mdescRight">断言失败时触发 assert 并输出堆栈信息  <br /></td></tr>
+<tr class="memitem:ga38849e265e10a944488307a520b481ed" id="r_ga38849e265e10a944488307a520b481ed"><td class="memItemLeft"><a id="ga38849e265e10a944488307a520b481ed" name="ga38849e265e10a944488307a520b481ed"></a>
+void&#160;</td><td class="memItemRight"><b>neforce::debug_stacktrace</b> () noexcept</td></tr>
+<tr class="memdesc:ga38849e265e10a944488307a520b481ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">输出堆栈信息 <br /></td></tr>
+<tr class="memitem:gae58ae1dc4317bc26a1200c373477e381" id="r_gae58ae1dc4317bc26a1200c373477e381"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gae58ae1dc4317bc26a1200c373477e381">neforce::breakpoint</a> () noexcept</td></tr>
+<tr class="memdesc:gae58ae1dc4317bc26a1200c373477e381"><td class="mdescLeft">&#160;</td><td class="mdescRight">触发调试断点  <br /></td></tr>
+<tr class="memitem:gada91341b8a66439ae7e9902008288542" id="r_gada91341b8a66439ae7e9902008288542"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gada91341b8a66439ae7e9902008288542">neforce::breakpoint_if_debugging</a> () noexcept</td></tr>
+<tr class="memdesc:gada91341b8a66439ae7e9902008288542"><td class="mdescLeft">&#160;</td><td class="mdescRight">如果正在调试则触发断点  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>调试、断言与优化工具 </p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">宏定义说明</h2>
+<a id="gaeb5cd7dd15c349020f35d669e0e7dd73" name="gaeb5cd7dd15c349020f35d669e0e7dd73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaeb5cd7dd15c349020f35d669e0e7dd73">&#9670;&#160;</a></span>NEFORCE_CONSTEXPR_ASSERT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NEFORCE_CONSTEXPR_ASSERT</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>COND</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>编译时常量断言 </p>
+<p>在常量求值上下文中进行断言，如果条件为false则触发不可达代码。 仅在C++20及以上版本有效。 </p>
+
+<p class="definition">在文件 <a class="el" href="debug_8hpp_source.html">debug.hpp</a> 第 <a class="el" href="debug_8hpp_source.html#l00049">49</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l00720">neforce::atomic_cmpexch_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01095">neforce::atomic_cmpexch_strong_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00579">neforce::atomic_cmpexch_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l00974">neforce::atomic_cmpexch_weak_any()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03089">neforce::atomic_ref_base&lt; Float, false, true &gt;::atomic_ref_base()</a>, <a class="el" href="atomic__base_8hpp_source.html#l03288">neforce::atomic_ref_base&lt; T *, false, false &gt;::atomic_ref_base()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02681">neforce::atomic_ref_base&lt; T, false, false &gt;::atomic_ref_base()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02832">neforce::atomic_ref_base&lt; T, true, false &gt;::atomic_ref_base()</a>, <a class="el" href="semaphore_8hpp_source.html#l00079">neforce::atomic_semaphore&lt; 1 &gt;::atomic_semaphore()</a>, <a class="el" href="memory__view_8hpp_source.html#l00331">neforce::memory_view&lt; T &gt;::back()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01423">neforce::atomic_flag::clear()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01445">neforce::atomic_flag::clear()</a>, <a class="el" href="atomic_8hpp_source.html#l00201">neforce::atomic&lt; T &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic_8hpp_source.html#l00211">neforce::atomic&lt; T &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02279">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02290">neforce::atomic_base&lt; T * &gt;::compare_exchange_strong()</a>, <a class="el" href="atomic_8hpp_source.html#l00160">neforce::atomic&lt; T &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic_8hpp_source.html#l00169">neforce::atomic&lt; T &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02233">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02243">neforce::atomic_base&lt; T * &gt;::compare_exchange_weak()</a>, <a class="el" href="memory__view_8hpp_source.html#l00393">neforce::memory_view&lt; T &gt;::first()</a>, <a class="el" href="memory__view_8hpp_source.html#l00322">neforce::memory_view&lt; T &gt;::front()</a>, <a class="el" href="memory__view_8hpp_source.html#l00415">neforce::memory_view&lt; T &gt;::last()</a>, <a class="el" href="latch_8hpp_source.html#l00053">neforce::latch::latch()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01702">neforce::atomic_base&lt; char &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01717">neforce::atomic_base&lt; char &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02143">neforce::atomic_base&lt; T * &gt;::load()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02167">neforce::atomic_base&lt; T * &gt;::load()</a>, <a class="el" href="generator_8hpp_source.html#l00164">neforce::generator&lt; T &gt;::iterator::operator*()</a>, <a class="el" href="memory__view_8hpp_source.html#l00341">neforce::memory_view&lt; T &gt;::operator[]()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01666">neforce::atomic_base&lt; char &gt;::store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l01683">neforce::atomic_base&lt; char &gt;::store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02115">neforce::atomic_base&lt; T * &gt;::store()</a>, <a class="el" href="atomic__base_8hpp_source.html#l02090">neforce::atomic_base&lt; T * &gt;::store()</a> , 以及 <a class="el" href="memory__view_8hpp_source.html#l00438">neforce::memory_view&lt; T &gt;::view()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="ga7a79dd4e81d435a03d2f8ffc6546e788" name="ga7a79dd4e81d435a03d2f8ffc6546e788"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7a79dd4e81d435a03d2f8ffc6546e788">&#9670;&#160;</a></span>assert_stacktrace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::assert_stacktrace </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>condition</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>message</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>断言失败时触发 assert 并输出堆栈信息 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">condition</td><td>条件表达式 </td></tr>
+    <tr><td class="paramname">message</td><td>断言失败时的消息 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ga7a79dd4e81d435a03d2f8ffc6546e788">assert_stacktrace()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga7a79dd4e81d435a03d2f8ffc6546e788">assert_stacktrace()</a>.</p>
+
+</div>
+</div>
+<a id="gae58ae1dc4317bc26a1200c373477e381" name="gae58ae1dc4317bc26a1200c373477e381"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae58ae1dc4317bc26a1200c373477e381">&#9670;&#160;</a></span>breakpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::breakpoint </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>触发调试断点 </p>
+<p>此函数会直接触发断点，无论是否有调试器附加。 </p>
+
+<p class="definition">在文件 <a class="el" href="debug_8hpp_source.html">debug.hpp</a> 第 <a class="el" href="debug_8hpp_source.html#l00148">148</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="debug_8hpp_source.html#l00148">breakpoint()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="debug_8hpp_source.html#l00148">breakpoint()</a> , 以及 <a class="el" href="debug_8hpp_source.html#l00176">breakpoint_if_debugging()</a>.</p>
+
+</div>
+</div>
+<a id="gada91341b8a66439ae7e9902008288542" name="gada91341b8a66439ae7e9902008288542"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gada91341b8a66439ae7e9902008288542">&#9670;&#160;</a></span>breakpoint_if_debugging()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::breakpoint_if_debugging </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>如果正在调试则触发断点 </p>
+<p>首先检查是否有调试器附加，如果有则触发断点。 适用于条件性断点，避免在非调试环境中意外中断。 </p>
+
+<p class="definition">在文件 <a class="el" href="debug_8hpp_source.html">debug.hpp</a> 第 <a class="el" href="debug_8hpp_source.html#l00176">176</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="debug_8hpp_source.html#l00148">breakpoint()</a>, <a class="el" href="debug_8hpp_source.html#l00176">breakpoint_if_debugging()</a>, <a class="el" href="#ga1c62b3995928a77a9bb54c1716ce4b7c">is_debugger_present()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="debug_8hpp_source.html#l00176">breakpoint_if_debugging()</a>.</p>
+
+</div>
+</div>
+<a id="ga2a7d9c34aa5897ad025790114d2c0447" name="ga2a7d9c34aa5897ad025790114d2c0447"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2a7d9c34aa5897ad025790114d2c0447">&#9670;&#160;</a></span>debug_breakpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::debug_breakpoint </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>condition</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>message</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>断言失败时触发断点 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">condition</td><td>条件表达式 </td></tr>
+    <tr><td class="paramname">message</td><td>断言失败时的消息 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ga2a7d9c34aa5897ad025790114d2c0447">debug_breakpoint()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga2a7d9c34aa5897ad025790114d2c0447">debug_breakpoint()</a>.</p>
+
+</div>
+</div>
+<a id="gafecd82bf49ca7a61bf972378b73139b9" name="gafecd82bf49ca7a61bf972378b73139b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafecd82bf49ca7a61bf972378b73139b9">&#9670;&#160;</a></span>is_constant_evaluated()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::is_constant_evaluated </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查当前上下文是否在常量求值中 </p>
+<dl class="section return"><dt>返回</dt><dd>如果在常量求值上下文中返回true，否则返回false</dd></dl>
+<p>用于区分编译时和运行时 </p>
+
+<p class="definition">在文件 <a class="el" href="debug_8hpp_source.html">debug.hpp</a> 第 <a class="el" href="debug_8hpp_source.html#l00114">114</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="debug_8hpp_source.html#l00114">is_constant_evaluated()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="standard__allocator_8hpp_source.html#l00174">allocate()</a>, <a class="el" href="standard__allocator_8hpp_source.html#l00278">deallocate()</a>, <a class="el" href="debug_8hpp_source.html#l00114">is_constant_evaluated()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00177">memory_compare()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00031">memory_copy()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00121">memory_copy_offset()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00376">memory_find()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00401">memory_find_pattern()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00243">memory_move()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00275">memory_set()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00341">memory_zero()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00640">string_compare()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00676">string_compare()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00842">string_find()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00870">string_find()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00799">string_length()</a>.</p>
+
+</div>
+</div>
+<a id="ga1c62b3995928a77a9bb54c1716ce4b7c" name="ga1c62b3995928a77a9bb54c1716ce4b7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1c62b3995928a77a9bb54c1716ce4b7c">&#9670;&#160;</a></span>is_debugger_present()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::is_debugger_present </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检测当前进程是否正在被调试器附加 </p>
+<dl class="section return"><dt>返回</dt><dd>如果正在调试则返回true，否则返回false </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga1c62b3995928a77a9bb54c1716ce4b7c">is_debugger_present()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="debug_8hpp_source.html#l00176">breakpoint_if_debugging()</a> , 以及 <a class="el" href="#ga1c62b3995928a77a9bb54c1716ce4b7c">is_debugger_present()</a>.</p>
+
+</div>
+</div>
+<a id="ga950af480e43d1a317f53db8545704130" name="ga950af480e43d1a317f53db8545704130"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga950af480e43d1a317f53db8545704130">&#9670;&#160;</a></span>likely()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::likely </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>向编译器提示条件表达式很可能为真 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>条件表达式 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>条件表达式的值 </dd></dl>
+<dl class="section warning"><dt>警告</dt><dd>错误使用可能降低性能，仅在确实有概率偏差时使用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="debug_8hpp_source.html">debug.hpp</a> 第 <a class="el" href="debug_8hpp_source.html#l00085">85</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="debug_8hpp_source.html#l00085">likely()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="debug_8hpp_source.html#l00085">likely()</a>.</p>
+
+</div>
+</div>
+<a id="ga4a7fea6d1ef20ed4f7d92454f276157a" name="ga4a7fea6d1ef20ed4f7d92454f276157a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4a7fea6d1ef20ed4f7d92454f276157a">&#9670;&#160;</a></span>unlikely()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::unlikely </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>向编译器提示条件表达式很可能为假 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>条件表达式 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>条件表达式的值 </dd></dl>
+<dl class="section warning"><dt>警告</dt><dd>错误使用可能降低性能，仅在确实有概率偏差时使用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="debug_8hpp_source.html">debug.hpp</a> 第 <a class="el" href="debug_8hpp_source.html#l00099">99</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a> , 以及 <a class="el" href="debug_8hpp_source.html#l00099">unlikely()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="debug_8hpp_source.html#l00099">unlikely()</a>.</p>
+
+</div>
+</div>
+<a id="gada10310a069c1ff44c3b724e69421c32" name="gada10310a069c1ff44c3b724e69421c32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gada10310a069c1ff44c3b724e69421c32">&#9670;&#160;</a></span>unreachable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::unreachable </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>标记不可达代码路径 </p>
+<p>该函数用于向编译器指示当前代码路径永远不会被执行。当编译器遇到此调用时， 可以进行激进的优化，假设此后的代码永远不会运行。如果实际执行到了此函数， 将导致未定义行为（通常是程序崩溃或产生不可预测的结果）。</p>
+<dl class="section note"><dt>注解</dt><dd>此函数永远不会返回，调用后程序行为未定义。 </dd></dl>
+<dl class="section warning"><dt>警告</dt><dd>仅在确定代码路径绝对不可达时使用，否则会导致严重的运行时问题。 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="debug_8hpp_source.html">debug.hpp</a> 第 <a class="el" href="debug_8hpp_source.html#l00070">70</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>, <a class="el" href="c_09_09config_8hpp_source.html#l00840">NEFORCE_NORETURN</a> , 以及 <a class="el" href="debug_8hpp_source.html#l00070">unreachable()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="standard__allocator_8hpp_source.html#l00344">neforce::standard_allocator&lt; U &gt;::allocate()</a>, <a class="el" href="utility_2any_8hpp_source.html#l00465">any_cast()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00887">make_shared()</a>, <a class="el" href="color_8hpp_source.html#l00631">neforce::color::parse()</a>, <a class="el" href="exception__ptr_8hpp_source.html#l00141">neforce::owned_exception_wrapper::rethrow()</a>, <a class="el" href="log__event_8hpp_source.html#l00082">to_string()</a> , 以及 <a class="el" href="debug_8hpp_source.html#l00070">unreachable()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

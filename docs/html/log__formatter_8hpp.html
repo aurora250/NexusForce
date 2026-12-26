@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: log_formatter.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('log__formatter_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('log__formatter_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,7 +121,7 @@ $(function(){initNavTree('log__formatter_8hpp.html','',''); });
 </div><div class="textblock"><div class="dynheader">
 log_formatter.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="log__formatter_8hpp__incl.svg" width="3540" height="2214"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="log__formatter_8hpp__incl.svg" width="3336" height="2288"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="log__formatter_8hpp_source.html">浏览该文件的源代码.</a></p>
@@ -109,6 +130,27 @@ log_formatter.hpp 的引用(Include)关系图:</div>
 类</h2></td></tr>
 <tr class="memitem:neforce_3A_3Alog_5Fformatter" id="r_neforce_3A_3Alog_5Fformatter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1log__formatter.html">neforce::log_formatter</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">日志格式化器  <a href="classneforce_1_1log__formatter.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:gaa3ca4d0ed3cceac4749571e13edcd5d1" id="r_gaa3ca4d0ed3cceac4749571e13edcd5d1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___logging.html#gaa3ca4d0ed3cceac4749571e13edcd5d1">neforce::log_placeholder_kind</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1af0d674f1e0ed4292267f149c5983db02">log_placeholder_kind::literal</a>
+, <a class="el" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a5c18ef72771564b7f43c497dc507aeab">log_placeholder_kind::context</a>
+, <a class="el" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a07cc694b9b3fc636710fa08b6922c42b">log_placeholder_kind::time</a>
+, <a class="el" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d">log_placeholder_kind::level</a>
+, <br />
+&#160;&#160;<a class="el" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a8c7dd922ad47494fc02c388e12c00eac">log_placeholder_kind::file</a>
+, <a class="el" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a6a2a431fe8b621037ea949531c28551d">log_placeholder_kind::filepath</a>
+, <a class="el" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a6438c669e0d0de98e6929c2cc0fac474">log_placeholder_kind::line</a>
+, <a class="el" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">log_placeholder_kind::func</a>
+, <br />
+&#160;&#160;<a class="el" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1adc127f5d2483352fd20eaddb38feb6d2">log_placeholder_kind::thread</a>
+, <a class="el" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1ab068931cc450442b63f5b3d276ea4297">log_placeholder_kind::name</a>
+, <a class="el" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">log_placeholder_kind::message</a>
+, <a class="el" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1aad921d60486366258809553a3db49a4a">log_placeholder_kind::unknown</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:gaa3ca4d0ed3cceac4749571e13edcd5d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">日志格式占位符类型  <a href="group___logging.html#gaa3ca4d0ed3cceac4749571e13edcd5d1">更多...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>日志格式化器 </p>
@@ -129,7 +171,7 @@ log_formatter.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>logging</b></li><li class="navelem"><a href="log__formatter_8hpp.html">log_formatter.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

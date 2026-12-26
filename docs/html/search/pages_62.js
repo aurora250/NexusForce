@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['桶大小策略_0',['桶大小策略',['../group___hash_table.html#bucket_size_strategy',1,'']]]
+  ['查询类（class）_0',['查询类（CLASS）',['../group___d_n_s.html#dns_classes',1,'']]],
+  ['查询_1',['反向 DNS 查询',['../group___d_n_s.html#reverse_dns',1,'']]]
 ];

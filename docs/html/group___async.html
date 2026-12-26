@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 异步调用</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___async.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___async.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -103,12 +124,12 @@ $(function(){initNavTree('group___async.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
-<tr class="memitem:neforce_3A_3Afuture_3C_20Res_20_3E" id="r_neforce_3A_3Afuture_3C_20Res_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1future.html">neforce::future&lt; Res &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">独占future类模板  <a href="classneforce_1_1future.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ashared_5Ffuture_3C_20Res_20_3E" id="r_neforce_3A_3Ashared_5Ffuture_3C_20Res_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1shared__future.html">neforce::shared_future&lt; Res &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">共享future类模板  <a href="classneforce_1_1shared__future.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Apromise_3C_20Res_20_3E" id="r_neforce_3A_3Apromise_3C_20Res_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1promise.html">neforce::promise&lt; Res &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Promise类模板  <a href="classneforce_1_1promise.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Afuture_3C_20Res_20_3E" id="r_neforce_3A_3Afuture_3C_20Res_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1future.html">neforce::future&lt; Res &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">独占future类模板  <a href="classneforce_1_1future.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Afuture_3C_20Res_20_26_20_3E" id="r_neforce_3A_3Afuture_3C_20Res_20_26_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1future_3_01_res_01_6_01_4.html">neforce::future&lt; Res &amp; &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">引用类型的future特化  <a href="classneforce_1_1future_3_01_res_01_6_01_4.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Afuture_3C_20void_20_3E" id="r_neforce_3A_3Afuture_3C_20void_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1future_3_01void_01_4.html">neforce::future&lt; void &gt;</a></td></tr>
@@ -131,15 +152,15 @@ $(function(){initNavTree('group___async.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 类型定义</h2></td></tr>
 <tr class="memitem:gac8262c6cb66019c2802377e25ab562ab" id="r_gac8262c6cb66019c2802377e25ab562ab"><td class="memTemplParams" colspan="2">template&lt;typename Func, typename... Args&gt; </td></tr>
-<tr class="memitem:gac8262c6cb66019c2802377e25ab562ab template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gac8262c6cb66019c2802377e25ab562ab">neforce::async_result_t</a> = <a class="el" href="group___invoke_function.html#ga2d367d0c6ab0c690c67d0091d8e83c3b">invoke_result_t</a>&lt;<a class="el" href="group___type_attribute_operations.html#ga63500a8dd0f79ce1c721aebb8023ce89">decay_t</a>&lt;Func&gt;, <a class="el" href="group___type_attribute_operations.html#ga63500a8dd0f79ce1c721aebb8023ce89">decay_t</a>&lt;Args&gt;...&gt;</td></tr>
+<tr class="memitem:gac8262c6cb66019c2802377e25ab562ab template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gac8262c6cb66019c2802377e25ab562ab">neforce::async_result_t</a></td></tr>
 <tr class="memdesc:gac8262c6cb66019c2802377e25ab562ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步调用结果类型推导  <br /></td></tr>
 <tr class="memitem:gae41bda7414d7dca6209c6c2c024871eb" id="r_gae41bda7414d7dca6209c6c2c024871eb"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gae41bda7414d7dca6209c6c2c024871eb template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gae41bda7414d7dca6209c6c2c024871eb">neforce::future_result_t</a> = typename <a class="el" href="structneforce_1_1future__result.html">future_result</a>&lt;T&gt;::type</td></tr>
+<tr class="memitem:gae41bda7414d7dca6209c6c2c024871eb template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gae41bda7414d7dca6209c6c2c024871eb">neforce::future_result_t</a></td></tr>
 <tr class="memdesc:gae41bda7414d7dca6209c6c2c024871eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">future结果类型别名  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
-<tr class="memitem:ga1dce1bf12e0792df3298c9988d0c9994" id="r_ga1dce1bf12e0792df3298c9988d0c9994"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga1dce1bf12e0792df3298c9988d0c9994">neforce::future_errc</a> { <a class="el" href="#gga1dce1bf12e0792df3298c9988d0c9994a829037befd349f04ff71ddea385bdb9a">future_errc::future_already_retrieved</a> = 1
+<tr class="memitem:ga1dce1bf12e0792df3298c9988d0c9994" id="r_ga1dce1bf12e0792df3298c9988d0c9994"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga1dce1bf12e0792df3298c9988d0c9994">neforce::future_errc</a> { <a class="el" href="#gga1dce1bf12e0792df3298c9988d0c9994a829037befd349f04ff71ddea385bdb9a">future_errc::future_already_retrieved</a>
 , <a class="el" href="#gga1dce1bf12e0792df3298c9988d0c9994a9327d6f7b9aca59b62b436696fd17a00">future_errc::promise_already_satisfied</a>
 , <a class="el" href="#gga1dce1bf12e0792df3298c9988d0c9994ac537dcef56fd6ff75592c0220fd3dae1">future_errc::no_state</a>
 , <a class="el" href="#gga1dce1bf12e0792df3298c9988d0c9994a2c6bc6062e72db1c0915032943cb6452">future_errc::broken_promise</a>
@@ -150,18 +171,18 @@ $(function(){initNavTree('group___async.html','',''); });
 , <a class="el" href="#ggaf9cba7882097ae4b1058450190d9dd8da43fff3df3fc0b3417c86dc3040fb2d86">future_status::deferred</a>
  }</td></tr>
 <tr class="memdesc:gaf9cba7882097ae4b1058450190d9dd8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">期值状态枚举  <a href="#gaf9cba7882097ae4b1058450190d9dd8d">更多...</a><br /></td></tr>
-<tr class="memitem:ga5cb3a59f429bfc428307430ce64f8e5f" id="r_ga5cb3a59f429bfc428307430ce64f8e5f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga5cb3a59f429bfc428307430ce64f8e5f">neforce::launch</a> { <a class="el" href="#gga5cb3a59f429bfc428307430ce64f8e5fa0df93e34273b367bb63bad28c94c78d5">launch::async</a> = 1
-, <a class="el" href="#gga5cb3a59f429bfc428307430ce64f8e5fa43fff3df3fc0b3417c86dc3040fb2d86">launch::deferred</a> = 2
+<tr class="memitem:ga5cb3a59f429bfc428307430ce64f8e5f" id="r_ga5cb3a59f429bfc428307430ce64f8e5f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga5cb3a59f429bfc428307430ce64f8e5f">neforce::launch</a> { <a class="el" href="#gga5cb3a59f429bfc428307430ce64f8e5fa0df93e34273b367bb63bad28c94c78d5">launch::async</a>
+, <a class="el" href="#gga5cb3a59f429bfc428307430ce64f8e5fa43fff3df3fc0b3417c86dc3040fb2d86">launch::deferred</a>
  }</td></tr>
 <tr class="memdesc:ga5cb3a59f429bfc428307430ce64f8e5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步启动策略枚举  <a href="#ga5cb3a59f429bfc428307430ce64f8e5f">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
 <tr class="memitem:ga3b100cc284ba1351140d99912b389764" id="r_ga3b100cc284ba1351140d99912b389764"><td class="memTemplParams" colspan="2">template&lt;typename Func, typename... Args&gt; </td></tr>
-<tr class="memitem:ga3b100cc284ba1351140d99912b389764 template"><td class="memItemLeft"><a class="el" href="classneforce_1_1future.html">future</a>&lt; <a class="el" href="#gac8262c6cb66019c2802377e25ab562ab">async_result_t</a>&lt; Func, Args... &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga3b100cc284ba1351140d99912b389764">neforce::async</a> (<a class="el" href="#ga5cb3a59f429bfc428307430ce64f8e5f">launch</a> policy, Func &amp;&amp;<a class="el" href="classneforce_1_1function.html">function</a>, Args &amp;&amp;... args)</td></tr>
+<tr class="memitem:ga3b100cc284ba1351140d99912b389764 template"><td class="memItemLeft"><a class="el" href="classneforce_1_1future.html">future</a>&lt; <a class="el" href="#gac8262c6cb66019c2802377e25ab562ab">async_result_t</a>&lt; Func, Args... &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga3b100cc284ba1351140d99912b389764">neforce::async</a> (<a class="el" href="#ga5cb3a59f429bfc428307430ce64f8e5f">launch</a> policy, Func &amp;&amp;function, Args &amp;&amp;... args)</td></tr>
 <tr class="memdesc:ga3b100cc284ba1351140d99912b389764"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步执行函数（指定策略）  <br /></td></tr>
 <tr class="memitem:ga1e0319f6a6950bfda67d4a1eb2e31ebb" id="r_ga1e0319f6a6950bfda67d4a1eb2e31ebb"><td class="memTemplParams" colspan="2">template&lt;typename Func, typename... Args&gt; </td></tr>
-<tr class="memitem:ga1e0319f6a6950bfda67d4a1eb2e31ebb template"><td class="memItemLeft"><a class="el" href="classneforce_1_1future.html">future</a>&lt; <a class="el" href="#gac8262c6cb66019c2802377e25ab562ab">async_result_t</a>&lt; Func, Args... &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga1e0319f6a6950bfda67d4a1eb2e31ebb">neforce::async</a> (Func &amp;&amp;<a class="el" href="classneforce_1_1function.html">function</a>, Args &amp;&amp;... args)</td></tr>
+<tr class="memitem:ga1e0319f6a6950bfda67d4a1eb2e31ebb template"><td class="memItemLeft"><a class="el" href="classneforce_1_1future.html">future</a>&lt; <a class="el" href="#gac8262c6cb66019c2802377e25ab562ab">async_result_t</a>&lt; Func, Args... &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga1e0319f6a6950bfda67d4a1eb2e31ebb">neforce::async</a> (Func &amp;&amp;function, Args &amp;&amp;... args)</td></tr>
 <tr class="memdesc:ga1e0319f6a6950bfda67d4a1eb2e31ebb"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步执行函数（默认策略）  <br /></td></tr>
 <tr class="memitem:ga62fae7780686a01cf8f94a914db3e161" id="r_ga62fae7780686a01cf8f94a914db3e161"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga62fae7780686a01cf8f94a914db3e161 template"><td class="memItemLeft"><a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___base_type_properties.html#gab2bec1334cb4a7c0ffcbf73e88b170e1">is_void_v</a>&lt; T &gt;, <a class="el" href="#gae41bda7414d7dca6209c6c2c024871eb">future_result_t</a>&lt; T &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga62fae7780686a01cf8f94a914db3e161">neforce::get</a> (<a class="el" href="classneforce_1_1future.html">future</a>&lt; T &gt; &amp;f)</td></tr>
@@ -179,7 +200,7 @@ $(function(){initNavTree('group___async.html','',''); });
 template&lt;typename Func, typename... Args&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#gac8262c6cb66019c2802377e25ab562ab">neforce::async_result_t</a> = <a class="el" href="group___invoke_function.html#ga2d367d0c6ab0c690c67d0091d8e83c3b">invoke_result_t</a>&lt;<a class="el" href="group___type_attribute_operations.html#ga63500a8dd0f79ce1c721aebb8023ce89">decay_t</a>&lt;Func&gt;, <a class="el" href="group___type_attribute_operations.html#ga63500a8dd0f79ce1c721aebb8023ce89">decay_t</a>&lt;Args&gt;...&gt;</td>
+          <td class="memname">using <a class="el" href="#gac8262c6cb66019c2802377e25ab562ab">neforce::async_result_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -194,7 +215,7 @@ template&lt;typename Func, typename... Args&gt; </div>
 </dl>
 <dl class="section note"><dt>注解</dt><dd>用于async函数返回类型的推导 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="future_8hpp_source.html">future.hpp</a> 第 <a class="el" href="future_8hpp_source.html#l00133">133</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="future_8hpp_source.html">future.hpp</a> 第 <a class="el" href="future_8hpp_source.html#l00123">123</a> 行定义.</p>
 
 </div>
 </div>
@@ -207,7 +228,7 @@ template&lt;typename Func, typename... Args&gt; </div>
 template&lt;typename T&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#gae41bda7414d7dca6209c6c2c024871eb">neforce::future_result_t</a> = typename <a class="el" href="structneforce_1_1future__result.html">future_result</a>&lt;T&gt;::type</td>
+          <td class="memname">using <a class="el" href="#gae41bda7414d7dca6209c6c2c024871eb">neforce::future_result_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -220,7 +241,7 @@ template&lt;typename T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="future_8hpp_source.html">future.hpp</a> 第 <a class="el" href="future_8hpp_source.html#l01179">1179</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="future_8hpp_source.html">future.hpp</a> 第 <a class="el" href="future_8hpp_source.html#l01360">1360</a> 行定义.</p>
 
 </div>
 </div>
@@ -258,7 +279,7 @@ template&lt;typename T&gt; </div>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="future_8hpp_source.html">future.hpp</a> 第 <a class="el" href="future_8hpp_source.html#l00079">79</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="future_8hpp_source.html">future.hpp</a> 第 <a class="el" href="future_8hpp_source.html#l00069">69</a> 行定义.</p>
 
 </div>
 </div>
@@ -293,7 +314,7 @@ template&lt;typename T&gt; </div>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="future_8hpp_source.html">future.hpp</a> 第 <a class="el" href="future_8hpp_source.html#l00092">92</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="future_8hpp_source.html">future.hpp</a> 第 <a class="el" href="future_8hpp_source.html#l00082">82</a> 行定义.</p>
 
 </div>
 </div>
@@ -326,7 +347,7 @@ template&lt;typename T&gt; </div>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="future_8hpp_source.html">future.hpp</a> 第 <a class="el" href="future_8hpp_source.html#l00105">105</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="future_8hpp_source.html">future.hpp</a> 第 <a class="el" href="future_8hpp_source.html#l00095">95</a> 行定义.</p>
 
 </div>
 </div>
@@ -380,7 +401,7 @@ template&lt;typename Func, typename... Args&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="async_8hpp_source.html">async.hpp</a> 第 <a class="el" href="async_8hpp_source.html#l00070">70</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="async_8hpp_source.html#l00043">async()</a>, <a class="el" href="future_8hpp_source.html#l00106">async</a>, <a class="el" href="future_8hpp_source.html#l00107">deferred</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>.</p>
+<p class="reference">引用了 <a class="el" href="async_8hpp_source.html#l00043">async()</a>, <a class="el" href="future_8hpp_source.html#l00096">async</a>, <a class="el" href="future_8hpp_source.html#l00097">deferred</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>.</p>
 
 </div>
 </div>
@@ -443,9 +464,9 @@ template&lt;typename Func, typename... Args&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="async_8hpp_source.html">async.hpp</a> 第 <a class="el" href="async_8hpp_source.html#l00043">43</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="async_8hpp_source.html#l00043">async()</a>, <a class="el" href="future_8hpp_source.html#l00106">async</a>, <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00849">make_shared()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="async_8hpp_source.html#l00043">async()</a>, <a class="el" href="future_8hpp_source.html#l00096">async</a>, <a class="el" href="type__traits_8hpp_source.html#l03028">forward()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00849">make_shared()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">move()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="async_8hpp_source.html#l00070">async()</a>, <a class="el" href="async_8hpp_source.html#l00043">async()</a>, <a class="el" href="classneforce_1_1file__mapper.html#aec636fb0486d7b064e3740a799c6c2dd">neforce::file_mapper::flush()</a> , 以及 <a class="el" href="classneforce_1_1share__memory.html#a1a7c5e3784804e0d181a79f7ce93be06">neforce::share_memory::flush()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="async_8hpp_source.html#l00070">async()</a>, <a class="el" href="async_8hpp_source.html#l00043">async()</a>, <a class="el" href="classneforce_1_1rotating__file.html#a9b2a7ac1124a055f664377fc743ae2b7">neforce::rotating_file::current_path()</a> , 以及 <a class="el" href="classneforce_1_1file__mapper.html#aec636fb0486d7b064e3740a799c6c2dd">neforce::file_mapper::flush()</a>.</p>
 
 </div>
 </div>
@@ -481,11 +502,11 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd><a class="el" href="structneforce_1_1none__t.html" title="空状态类型">none_t</a> </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="future_8hpp_source.html">future.hpp</a> 第 <a class="el" href="future_8hpp_source.html#l01189">1189</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="future_8hpp_source.html">future.hpp</a> 第 <a class="el" href="future_8hpp_source.html#l01370">1370</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="future_8hpp_source.html#l00910">neforce::future&lt; Res &gt;::get()</a>, <a class="el" href="future_8hpp_source.html#l01189">get()</a> , 以及 <a class="el" href="none_8hpp_source.html#l00073">none</a>.</p>
+<p class="reference">引用了 <a class="el" href="future_8hpp_source.html#l01064">neforce::future&lt; Res &gt;::get()</a>, <a class="el" href="future_8hpp_source.html#l01370">get()</a> , 以及 <a class="el" href="none_8hpp_source.html#l00074">none</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="array_8hpp_source.html#l00603">get()</a>, <a class="el" href="array_8hpp_source.html#l00575">get()</a>, <a class="el" href="array_8hpp_source.html#l00617">get()</a>, <a class="el" href="array_8hpp_source.html#l00589">get()</a>, <a class="el" href="optional_8hpp_source.html#l01368">get()</a>, <a class="el" href="optional_8hpp_source.html#l01344">get()</a>, <a class="el" href="pair_8hpp_source.html#l00742">get()</a>, <a class="el" href="pair_8hpp_source.html#l00663">get()</a>, <a class="el" href="variant_8hpp_source.html#l00711">get()</a>, <a class="el" href="variant_8hpp_source.html#l00683">get()</a>, <a class="el" href="future_8hpp_source.html#l01189">get()</a>, <a class="el" href="optional_8hpp_source.html#l01380">get()</a>, <a class="el" href="optional_8hpp_source.html#l01356">get()</a>, <a class="el" href="pair_8hpp_source.html#l00702">get()</a>, <a class="el" href="pair_8hpp_source.html#l00624">get()</a>, <a class="el" href="variant_8hpp_source.html#l00697">get()</a>, <a class="el" href="variant_8hpp_source.html#l00669">get()</a>, <a class="el" href="ref_8hpp_source.html#l00148">neforce::tui::const_ref&lt; T &gt;::operator*()</a>, <a class="el" href="thread__pool_8hpp_source.html#l00608">neforce::thread_pool::wait()</a> , 以及 <a class="el" href="generator_8hpp_source.html#l00875">when_all()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="array_8hpp_source.html#l00605">get()</a>, <a class="el" href="array_8hpp_source.html#l00577">get()</a>, <a class="el" href="array_8hpp_source.html#l00619">get()</a>, <a class="el" href="array_8hpp_source.html#l00591">get()</a>, <a class="el" href="optional_8hpp_source.html#l01367">get()</a>, <a class="el" href="optional_8hpp_source.html#l01343">get()</a>, <a class="el" href="pair_8hpp_source.html#l00742">get()</a>, <a class="el" href="pair_8hpp_source.html#l00663">get()</a>, <a class="el" href="variant_8hpp_source.html#l00711">get()</a>, <a class="el" href="variant_8hpp_source.html#l00683">get()</a>, <a class="el" href="future_8hpp_source.html#l01370">get()</a>, <a class="el" href="optional_8hpp_source.html#l01379">get()</a>, <a class="el" href="optional_8hpp_source.html#l01355">get()</a>, <a class="el" href="pair_8hpp_source.html#l00702">get()</a>, <a class="el" href="pair_8hpp_source.html#l00624">get()</a>, <a class="el" href="variant_8hpp_source.html#l00697">get()</a>, <a class="el" href="variant_8hpp_source.html#l00669">get()</a>, <a class="el" href="element__view_8hpp_source.html#l00058">neforce::ranges::element_iterator&lt; N, base_iterator &gt;::operator*()</a>, <a class="el" href="ref_8hpp_source.html#l00148">neforce::tui::const_ref&lt; T &gt;::operator*()</a>, <a class="el" href="element__view_8hpp_source.html#l00065">neforce::ranges::element_iterator&lt; N, base_iterator &gt;::operator-&gt;()</a>, <a class="el" href="iqueryable_8hpp_source.html#l00733">neforce::iqueryable&lt; Derived &gt;::to_map()</a>, <a class="el" href="thread__pool_8hpp_source.html#l00897">neforce::thread_pool::wait()</a>, <a class="el" href="compose_8hpp_source.html#l00284">when_all()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00320">when_any()</a>.</p>
 
 </div>
 </div>
@@ -502,7 +523,7 @@ template&lt;typename T&gt; </div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

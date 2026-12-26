@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1temp__file" kind="class" language="C++" prot="public">
     <compoundname>neforce::temp_file</compoundname>
     <includes refid="temp__file_8hpp" local="no">temp_file.hpp</includes>
@@ -8,24 +8,24 @@
         <type></type>
         <name>delete_policy</name>
         <qualifiedname>neforce::temp_file::delete_policy</qualifiedname>
-        <enumvalue id="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a0b50bc869285e32ee020adfb4bbf6be3" prot="public">
-          <name>AUTO_DELETE</name>
+        <enumvalue id="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a6daf4d08952ee247a223c46ad555c76e" prot="public">
+          <name>auto_delete</name>
           <briefdescription>
 <para>析构自动删除 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a826068b2bd64b20514626d0163dd5d9e" prot="public">
-          <name>MANUAL_DELETE</name>
+        <enumvalue id="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a65db3e64037395f4800238540f737fcf" prot="public">
+          <name>manual_delete</name>
           <briefdescription>
 <para>手动删除 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a7c9e034a3c48134bebebc66e362a6221" prot="public">
-          <name>KEEP_ON_EXIT</name>
+        <enumvalue id="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a81bd350c7618af740fbc984a55aa5ba5" prot="public">
+          <name>keep_on_exit</name>
           <briefdescription>
 <para>程序退出时保留 </para>
           </briefdescription>
@@ -64,7 +64,6 @@
         <argsstring></argsstring>
         <name>delete_policy_</name>
         <qualifiedname>neforce::temp_file::delete_policy_</qualifiedname>
-        <initializer>= <ref refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a0b50bc869285e32ee020adfb4bbf6be3" kindref="member">delete_policy::AUTO_DELETE</ref></initializer>
         <briefdescription>
 <para>删除策略 </para>
         </briefdescription>
@@ -76,10 +75,10 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1temp__file_1a51df0c71b757b35b027b4cf09cb9a08c" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1temp__file_1a9b206bdb783ed0eb0c95673ef1af5fbd" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::temp_file::temp_file</definition>
-        <argsstring>(const string &amp;prefix=&quot;tmp&quot;, const string &amp;suffix=&quot;.tmp&quot;, file_creation mode=file_creation::CREATE_FORCE, delete_policy policy=delete_policy::AUTO_DELETE)</argsstring>
+        <argsstring>(const string &amp;prefix=&quot;tmp&quot;, const string &amp;suffix=&quot;.tmp&quot;, file_creation mode=file_creation::create_force, delete_policy policy=delete_policy::auto_delete)</argsstring>
         <name>temp_file</name>
         <qualifiedname>neforce::temp_file::temp_file</qualifiedname>
         <param>
@@ -93,14 +92,14 @@
           <defval>&quot;.tmp&quot;</defval>
         </param>
         <param>
-          <type><ref refid="group___file_1ga02c9507077ab0817ada742f77992ce56" kindref="member">file_creation</ref></type>
+          <type><ref refid="group___file_1gaae93d8a9cc427ebe31c4338343292b40" kindref="member">file_creation</ref></type>
           <declname>mode</declname>
-          <defval><ref refid="group___file_1gga02c9507077ab0817ada742f77992ce56a2f44c48596198fcb93b5224b0d1d1e80" kindref="member">file_creation::CREATE_FORCE</ref></defval>
+          <defval><ref refid="group___file_1ggaae93d8a9cc427ebe31c4338343292b40a2bfc15f0b70dab26624090f1196ca9e6" kindref="member">file_creation::create_force</ref></defval>
         </param>
         <param>
           <type><ref refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715" kindref="member">delete_policy</ref></type>
           <declname>policy</declname>
-          <defval><ref refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a0b50bc869285e32ee020adfb4bbf6be3" kindref="member">delete_policy::AUTO_DELETE</ref></defval>
+          <defval><ref refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a6daf4d08952ee247a223c46ad555c76e" kindref="member">delete_policy::auto_delete</ref></defval>
         </param>
         <briefdescription>
 <para>构造函数：创建新的临时文件 </para>
@@ -127,7 +126,7 @@
 <parametername>mode</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>文件创建模式（默认 CREATE_FORCE） </para>
+<para>文件创建模式（默认 create_force） </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -135,7 +134,7 @@
 <parametername>policy</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>删除策略（默认 AUTO_DELETE） </para>
+<para>删除策略（默认 auto_delete） </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -153,18 +152,18 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="56" column="14"/>
-        <references refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a0b50bc869285e32ee020adfb4bbf6be3" compoundref="temp__file_8hpp" startline="35">AUTO_DELETE</references>
-        <references refid="group___file_1gga02c9507077ab0817ada742f77992ce56a2f44c48596198fcb93b5224b0d1d1e80" compoundref="file__constants_8hpp" startline="119">CREATE_FORCE</references>
-        <references refid="classneforce_1_1temp__file_1a4621546b99a17edca3a70a2cd9e73667" compoundref="temp__file_8hpp" startline="128" endline="128">policy</references>
-        <referencedby refid="classneforce_1_1temp__file_1a76e40e5b3baa5a767972a99a28529f63">create_temp_file</referencedby>
+        <references refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a6daf4d08952ee247a223c46ad555c76e" compoundref="temp__file_8hpp" startline="35">auto_delete</references>
+        <references refid="group___file_1ggaae93d8a9cc427ebe31c4338343292b40a2bfc15f0b70dab26624090f1196ca9e6" compoundref="file__constants_8hpp" startline="107">create_force</references>
+        <references refid="classneforce_1_1temp__file_1a4621546b99a17edca3a70a2cd9e73667" compoundref="temp__file_8hpp" startline="126" endline="126">policy</references>
+        <referencedby refid="classneforce_1_1temp__file_1a7f6741ab3a029d9a66537c62af083843">create</referencedby>
         <referencedby refid="classneforce_1_1temp__file_1a429f53734838846adda67a27f86d434c">operator=</referencedby>
         <referencedby refid="classneforce_1_1temp__file_1a7859d662530e4fcd789237f753677ae1">temp_file</referencedby>
         <referencedby refid="classneforce_1_1temp__file_1a13fca269357947a44a589fdc6ea6bb47">~temp_file</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1temp__file_1a1814656a3c82cbd44f682a41dff3b6aa" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1temp__file_1a0f11969606fd31b3cf2722dba6441414" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::temp_file::temp_file</definition>
-        <argsstring>(const path &amp;existing_path, delete_policy policy=delete_policy::AUTO_DELETE)</argsstring>
+        <argsstring>(const path &amp;existing_path, delete_policy policy=delete_policy::auto_delete)</argsstring>
         <name>temp_file</name>
         <qualifiedname>neforce::temp_file::temp_file</qualifiedname>
         <param>
@@ -174,7 +173,7 @@
         <param>
           <type><ref refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715" kindref="member">delete_policy</ref></type>
           <declname>policy</declname>
-          <defval><ref refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a0b50bc869285e32ee020adfb4bbf6be3" kindref="member">delete_policy::AUTO_DELETE</ref></defval>
+          <defval><ref refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a6daf4d08952ee247a223c46ad555c76e" kindref="member">delete_policy::auto_delete</ref></defval>
         </param>
         <briefdescription>
 <para>构造函数：接管已有的文件作为临时文件 </para>
@@ -193,7 +192,7 @@
 <parametername>policy</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>删除策略（默认 AUTO_DELETE） </para>
+<para>删除策略（默认 auto_delete） </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -211,8 +210,8 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="68" column="14"/>
-        <references refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a0b50bc869285e32ee020adfb4bbf6be3" compoundref="temp__file_8hpp" startline="35">AUTO_DELETE</references>
-        <references refid="classneforce_1_1temp__file_1a4621546b99a17edca3a70a2cd9e73667" compoundref="temp__file_8hpp" startline="128" endline="128">policy</references>
+        <references refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a6daf4d08952ee247a223c46ad555c76e" compoundref="temp__file_8hpp" startline="35">auto_delete</references>
+        <references refid="classneforce_1_1temp__file_1a4621546b99a17edca3a70a2cd9e73667" compoundref="temp__file_8hpp" startline="126" endline="126">policy</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1temp__file_1a13fca269357947a44a589fdc6ea6bb47" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -224,16 +223,12 @@
 <para>析构函数 </para>
         </briefdescription>
         <detaileddescription>
-<para>根据删除策略决定是否删除临时文件：<itemizedlist>
-<listitem><para>AUTO_DELETE: 立即删除文件并从全局注册表中移除</para>
-</listitem><listitem><para>MANUAL_DELETE/KEEP_ON_EXIT: 仅关闭文件，不删除 </para>
-</listitem></itemizedlist>
-</para>
+<para>根据删除策略决定是否删除临时文件 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="77" column="5"/>
-        <references refid="classneforce_1_1temp__file_1a51df0c71b757b35b027b4cf09cb9a08c">temp_file</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="75" column="5"/>
+        <references refid="classneforce_1_1temp__file_1a9b206bdb783ed0eb0c95673ef1af5fbd">temp_file</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1temp__file_1ac12f950c1df91dfbe83e9d76717fef47" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -250,16 +245,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="79" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="77" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1temp__file_1a9d2c193a33d3ca5d4902d1a89b28d2be" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1temp__file_1a51df0c71b757b35b027b4cf09cb9a08c" kindref="member">temp_file</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1temp__file_1a9b206bdb783ed0eb0c95673ef1af5fbd" kindref="member">temp_file</ref> &amp;</type>
         <definition>temp_file &amp; neforce::temp_file::operator=</definition>
         <argsstring>(const temp_file &amp;)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::temp_file::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classneforce_1_1temp__file_1a51df0c71b757b35b027b4cf09cb9a08c" kindref="member">temp_file</ref> &amp;</type>
+          <type>const <ref refid="classneforce_1_1temp__file_1a9b206bdb783ed0eb0c95673ef1af5fbd" kindref="member">temp_file</ref> &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -267,7 +262,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="80" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="78" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1temp__file_1a7859d662530e4fcd789237f753677ae1" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -296,17 +291,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="88" column="5"/>
-        <references refid="classneforce_1_1temp__file_1a51df0c71b757b35b027b4cf09cb9a08c">temp_file</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="86" column="5"/>
+        <references refid="classneforce_1_1temp__file_1a9b206bdb783ed0eb0c95673ef1af5fbd">temp_file</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1temp__file_1a429f53734838846adda67a27f86d434c" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1temp__file_1a51df0c71b757b35b027b4cf09cb9a08c" kindref="member">temp_file</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1temp__file_1a9b206bdb783ed0eb0c95673ef1af5fbd" kindref="member">temp_file</ref> &amp;</type>
         <definition>temp_file &amp; neforce::temp_file::operator=</definition>
         <argsstring>(temp_file &amp;&amp;other) noexcept</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::temp_file::operator=</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1temp__file_1a51df0c71b757b35b027b4cf09cb9a08c" kindref="member">temp_file</ref> &amp;&amp;</type>
+          <type><ref refid="classneforce_1_1temp__file_1a9b206bdb783ed0eb0c95673ef1af5fbd" kindref="member">temp_file</ref> &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -328,8 +323,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="97" column="15"/>
-        <references refid="classneforce_1_1temp__file_1a51df0c71b757b35b027b4cf09cb9a08c">temp_file</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="95" column="15"/>
+        <references refid="classneforce_1_1temp__file_1a9b206bdb783ed0eb0c95673ef1af5fbd">temp_file</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1temp__file_1aa16bbd2eb15fb969ee481d2621ea6931" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>_NEFORCE file &amp;</type>
@@ -347,10 +342,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="103" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" bodystart="103" bodyend="103"/>
-        <references refid="classneforce_1_1temp__file_1aa16bbd2eb15fb969ee481d2621ea6931" compoundref="temp__file_8hpp" startline="103" endline="103">file</references>
-        <referencedby refid="classneforce_1_1temp__file_1a8a6e959edcf99ae9e0aa3a2af969b035" compoundref="temp__file_8hpp" startline="109" endline="109">file</referencedby>
-        <referencedby refid="classneforce_1_1temp__file_1aa16bbd2eb15fb969ee481d2621ea6931" compoundref="temp__file_8hpp" startline="103" endline="103">file</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="101" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" bodystart="101" bodyend="101"/>
+        <references refid="classneforce_1_1temp__file_1aa16bbd2eb15fb969ee481d2621ea6931" compoundref="temp__file_8hpp" startline="101" endline="101">file</references>
+        <referencedby refid="classneforce_1_1temp__file_1a8a6e959edcf99ae9e0aa3a2af969b035" compoundref="temp__file_8hpp" startline="107" endline="107">file</referencedby>
+        <referencedby refid="classneforce_1_1temp__file_1aa16bbd2eb15fb969ee481d2621ea6931" compoundref="temp__file_8hpp" startline="101" endline="101">file</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1temp__file_1a8a6e959edcf99ae9e0aa3a2af969b035" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>const _NEFORCE file &amp;</type>
@@ -368,8 +363,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="109" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" bodystart="109" bodyend="109"/>
-        <references refid="classneforce_1_1temp__file_1aa16bbd2eb15fb969ee481d2621ea6931" compoundref="temp__file_8hpp" startline="103" endline="103">file</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="107" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" bodystart="107" bodyend="107"/>
+        <references refid="classneforce_1_1temp__file_1aa16bbd2eb15fb969ee481d2621ea6931" compoundref="temp__file_8hpp" startline="101" endline="101">file</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1temp__file_1a32af545109a01b60ddda9338d936ffeb" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -378,15 +373,15 @@
         <name>keep</name>
         <qualifiedname>neforce::temp_file::keep</qualifiedname>
         <briefdescription>
-<para>设置删除策略为 KEEP_ON_EXIT </para>
+<para>设置删除策略为 keep_on_exit </para>
         </briefdescription>
         <detaileddescription>
 <para>调用后，析构时不会删除文件，也不从全局注册表中移除。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="116" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" bodystart="116" bodyend="116"/>
-        <references refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a7c9e034a3c48134bebebc66e362a6221" compoundref="temp__file_8hpp" startline="37">KEEP_ON_EXIT</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="114" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" bodystart="114" bodyend="114"/>
+        <references refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715a81bd350c7618af740fbc984a55aa5ba5" compoundref="temp__file_8hpp" startline="37">keep_on_exit</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1temp__file_1a606a0ea498adf48142c0b6179a1a6c5e" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -415,8 +410,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="122" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" bodystart="122" bodyend="122"/>
-        <references refid="classneforce_1_1temp__file_1a4621546b99a17edca3a70a2cd9e73667" compoundref="temp__file_8hpp" startline="128" endline="128">policy</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="120" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" bodystart="120" bodyend="120"/>
+        <references refid="classneforce_1_1temp__file_1a4621546b99a17edca3a70a2cd9e73667" compoundref="temp__file_8hpp" startline="126" endline="126">policy</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1temp__file_1a4621546b99a17edca3a70a2cd9e73667" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715" kindref="member">delete_policy</ref></type>
@@ -434,10 +429,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="128" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" bodystart="128" bodyend="128"/>
-        <referencedby refid="classneforce_1_1temp__file_1a606a0ea498adf48142c0b6179a1a6c5e" compoundref="temp__file_8hpp" startline="122" endline="122">set_delete_policy</referencedby>
-        <referencedby refid="classneforce_1_1temp__file_1a1814656a3c82cbd44f682a41dff3b6aa">temp_file</referencedby>
-        <referencedby refid="classneforce_1_1temp__file_1a51df0c71b757b35b027b4cf09cb9a08c">temp_file</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="126" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" bodystart="126" bodyend="126"/>
+        <referencedby refid="classneforce_1_1temp__file_1a606a0ea498adf48142c0b6179a1a6c5e" compoundref="temp__file_8hpp" startline="120" endline="120">set_delete_policy</referencedby>
+        <referencedby refid="classneforce_1_1temp__file_1a0f11969606fd31b3cf2722dba6441414">temp_file</referencedby>
+        <referencedby refid="classneforce_1_1temp__file_1a9b206bdb783ed0eb0c95673ef1af5fbd">temp_file</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1temp__file_1a91a8d93e747d0b403f888e4f36ec3cba" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -450,14 +445,14 @@
         </briefdescription>
         <detaileddescription>
 <para>根据当前删除策略执行清理：<itemizedlist>
-<listitem><para>如果策略为 AUTO_DELETE，则删除文件并从注册表中移除</para>
+<listitem><para>如果策略为 auto_delete，则删除文件并从注册表中移除</para>
 </listitem><listitem><para>其他策略仅关闭文件 此操作后文件对象将处于关闭状态。 </para>
 </listitem></itemizedlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="138" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="136" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1temp__file_1a9452b4b7c7df75d15803a841a950a0b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -469,22 +464,22 @@
 <para>释放临时文件的所有权 </para>
         </briefdescription>
         <detaileddescription>
-<para>将删除策略设置为 MANUAL_DELETE，并从全局注册表中移除， 但保持文件打开状态，析构时不会自动删除。 </para>
+<para>将删除策略设置为 manual_delete，并从全局注册表中移除， 但保持文件打开状态，析构时不会自动删除。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="146" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="144" column="10"/>
         <references refid="classneforce_1_1temp__file_1a9452b4b7c7df75d15803a841a950a0b9">release</references>
         <referencedby refid="classneforce_1_1temp__file_1a9452b4b7c7df75d15803a841a950a0b9">release</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="classneforce_1_1temp__file_1a76e40e5b3baa5a767972a99a28529f63" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1temp__file_1a51df0c71b757b35b027b4cf09cb9a08c" kindref="member">temp_file</ref></type>
-        <definition>static temp_file neforce::temp_file::create_temp_file</definition>
-        <argsstring>(const string &amp;prefix=&quot;tmp&quot;, const string &amp;suffix=&quot;.tmp&quot;, file_creation mode=file_creation::CREATE_FORCE)</argsstring>
-        <name>create_temp_file</name>
-        <qualifiedname>neforce::temp_file::create_temp_file</qualifiedname>
+      <memberdef kind="function" id="classneforce_1_1temp__file_1a7f6741ab3a029d9a66537c62af083843" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1temp__file_1a9b206bdb783ed0eb0c95673ef1af5fbd" kindref="member">temp_file</ref></type>
+        <definition>static temp_file neforce::temp_file::create</definition>
+        <argsstring>(const string &amp;prefix=&quot;tmp&quot;, const string &amp;suffix=&quot;.tmp&quot;, file_creation mode=file_creation::create_force)</argsstring>
+        <name>create</name>
+        <qualifiedname>neforce::temp_file::create</qualifiedname>
         <param>
           <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
           <declname>prefix</declname>
@@ -496,12 +491,12 @@
           <defval>&quot;.tmp&quot;</defval>
         </param>
         <param>
-          <type><ref refid="group___file_1ga02c9507077ab0817ada742f77992ce56" kindref="member">file_creation</ref></type>
+          <type><ref refid="group___file_1gaae93d8a9cc427ebe31c4338343292b40" kindref="member">file_creation</ref></type>
           <declname>mode</declname>
-          <defval><ref refid="group___file_1gga02c9507077ab0817ada742f77992ce56a2f44c48596198fcb93b5224b0d1d1e80" kindref="member">file_creation::CREATE_FORCE</ref></defval>
+          <defval><ref refid="group___file_1ggaae93d8a9cc427ebe31c4338343292b40a2bfc15f0b70dab26624090f1196ca9e6" kindref="member">file_creation::create_force</ref></defval>
         </param>
         <briefdescription>
-<para>创建临时文件（工厂函数） </para>
+<para>创建临时文件 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -525,38 +520,37 @@
 <parametername>mode</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>文件创建模式（默认 CREATE_FORCE） </para>
+<para>文件创建模式（默认 create_force） </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
 <simplesect kind="return"><para>新创建的临时文件对象</para>
 </simplesect>
-等价于调用带 AUTO_DELETE 策略的构造函数。 </para>
+等价于调用带 auto_delete 策略的构造函数。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="157" column="23"/>
-        <references refid="classneforce_1_1temp__file_1a76e40e5b3baa5a767972a99a28529f63">create_temp_file</references>
-        <references refid="classneforce_1_1temp__file_1a51df0c71b757b35b027b4cf09cb9a08c">temp_file</references>
-        <referencedby refid="classneforce_1_1temp__file_1a76e40e5b3baa5a767972a99a28529f63">create_temp_file</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="155" column="23"/>
+        <references refid="classneforce_1_1temp__file_1a7f6741ab3a029d9a66537c62af083843">create</references>
+        <references refid="classneforce_1_1temp__file_1a9b206bdb783ed0eb0c95673ef1af5fbd">temp_file</references>
+        <referencedby refid="classneforce_1_1temp__file_1a7f6741ab3a029d9a66537c62af083843">create</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1temp__file_1a60083c92205be4594219b13e82f1335f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1temp__file_1a2f2449f961c9fb93eafa1d9bf97ffa23" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>static void neforce::temp_file::cleanup_all_temp_files</definition>
+        <definition>static void neforce::temp_file::cleanup_all</definition>
         <argsstring>()</argsstring>
-        <name>cleanup_all_temp_files</name>
-        <qualifiedname>neforce::temp_file::cleanup_all_temp_files</qualifiedname>
+        <name>cleanup_all</name>
+        <qualifiedname>neforce::temp_file::cleanup_all</qualifiedname>
         <briefdescription>
 <para>清理所有已注册的临时文件 </para>
         </briefdescription>
         <detaileddescription>
-<para>遍历全局注册表，删除所有记录的临时文件。 通常在程序退出时由atexit注册的函数调用。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="166" column="17"/>
-        <references refid="classneforce_1_1temp__file_1a60083c92205be4594219b13e82f1335f">cleanup_all_temp_files</references>
-        <referencedby refid="classneforce_1_1temp__file_1a60083c92205be4594219b13e82f1335f">cleanup_all_temp_files</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="161" column="17"/>
+        <references refid="classneforce_1_1temp__file_1a2f2449f961c9fb93eafa1d9bf97ffa23">cleanup_all</references>
+        <referencedby refid="classneforce_1_1temp__file_1a2f2449f961c9fb93eafa1d9bf97ffa23">cleanup_all</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1temp__file_1a0fc31cdff7912d0cf3330a27aeefc857" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -577,15 +571,15 @@
 <parametername>temp_path</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>临时文件路径</para>
+<para>临时文件路径 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-将路径添加到全局注册表，在 cleanup_all_temp_files 中被清理。 通常由 <ref refid="classneforce_1_1temp__file" kindref="compound">temp_file</ref> 构造函数自动调用。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="175" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="167" column="17"/>
         <references refid="classneforce_1_1temp__file_1a0fc31cdff7912d0cf3330a27aeefc857">register_for_cleanup</references>
         <referencedby refid="classneforce_1_1temp__file_1a0fc31cdff7912d0cf3330a27aeefc857">register_for_cleanup</referencedby>
       </memberdef>
@@ -596,11 +590,11 @@
     <detaileddescription>
 <para>自动创建和销毁临时文件。 所有创建的临时文件会在程序退出时通过全局清理函数尝试删除。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="28" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" bodystart="28" bodyend="176"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" line="28" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/temp_file.hpp" bodystart="28" bodyend="168"/>
     <listofallmembers>
       <member refid="classneforce_1_1temp__file_1a91a8d93e747d0b403f888e4f36ec3cba" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>cleanup</name></member>
-      <member refid="classneforce_1_1temp__file_1a60083c92205be4594219b13e82f1335f" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>cleanup_all_temp_files</name></member>
-      <member refid="classneforce_1_1temp__file_1a76e40e5b3baa5a767972a99a28529f63" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>create_temp_file</name></member>
+      <member refid="classneforce_1_1temp__file_1a2f2449f961c9fb93eafa1d9bf97ffa23" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>cleanup_all</name></member>
+      <member refid="classneforce_1_1temp__file_1a7f6741ab3a029d9a66537c62af083843" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>create</name></member>
       <member refid="classneforce_1_1temp__file_1a8a079333c239b8aac120d5c7f40e2715" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>delete_policy</name></member>
       <member refid="classneforce_1_1temp__file_1ac7b3480accf971c57b755b055bbdcd1f" prot="private" virt="non-virtual"><scope>neforce::temp_file</scope><name>delete_policy_</name></member>
       <member refid="classneforce_1_1temp__file_1aa16bbd2eb15fb969ee481d2621ea6931" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>file</name></member>
@@ -613,8 +607,8 @@
       <member refid="classneforce_1_1temp__file_1a0fc31cdff7912d0cf3330a27aeefc857" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>register_for_cleanup</name></member>
       <member refid="classneforce_1_1temp__file_1a9452b4b7c7df75d15803a841a950a0b9" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>release</name></member>
       <member refid="classneforce_1_1temp__file_1a606a0ea498adf48142c0b6179a1a6c5e" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>set_delete_policy</name></member>
-      <member refid="classneforce_1_1temp__file_1a51df0c71b757b35b027b4cf09cb9a08c" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>temp_file</name></member>
-      <member refid="classneforce_1_1temp__file_1a1814656a3c82cbd44f682a41dff3b6aa" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>temp_file</name></member>
+      <member refid="classneforce_1_1temp__file_1a9b206bdb783ed0eb0c95673ef1af5fbd" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>temp_file</name></member>
+      <member refid="classneforce_1_1temp__file_1a0f11969606fd31b3cf2722dba6441414" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>temp_file</name></member>
       <member refid="classneforce_1_1temp__file_1ac12f950c1df91dfbe83e9d76717fef47" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>temp_file</name></member>
       <member refid="classneforce_1_1temp__file_1a7859d662530e4fcd789237f753677ae1" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>temp_file</name></member>
       <member refid="classneforce_1_1temp__file_1a13fca269357947a44a589fdc6ea6bb47" prot="public" virt="non-virtual"><scope>neforce::temp_file</scope><name>~temp_file</name></member>

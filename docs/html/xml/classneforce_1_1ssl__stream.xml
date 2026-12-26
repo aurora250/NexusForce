@@ -1,61 +1,54 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ssl__stream" kind="class" language="C++" prot="public" final="yes">
     <compoundname>neforce::ssl_stream</compoundname>
-    <basecompoundref refid="classneforce_1_1async__stream" prot="public" virt="non-virtual">neforce::async_stream</basecompoundref>
+    <basecompoundref refid="classneforce_1_1stream" prot="public" virt="non-virtual">neforce::stream</basecompoundref>
     <includes refid="ssl__stream_8hpp" local="no">ssl_stream.hpp</includes>
-    <innerclass refid="structneforce_1_1ssl__stream_1_1ssl__deleter" prot="private">neforce::ssl_stream::ssl_deleter</innerclass>
-    <innerclass refid="structneforce_1_1ssl__stream_1_1x509__deleter" prot="private">neforce::ssl_stream::x509_deleter</innerclass>
-    <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="classneforce_1_1ssl__stream_1a16f5cd9762f7b18f6ec76ebac704a978" prot="public" static="no">
-        <type><ref refid="group___platform_dependent_types_1gaa03798c82727c805d232ff715aa36c1d" kindref="member">uintptr_t</ref></type>
-        <definition>using neforce::ssl_stream::native_handle_type = 
-
-uintptr_t</definition>
-        <argsstring></argsstring>
-        <name>native_handle_type</name>
-        <qualifiedname>neforce::ssl_stream::native_handle_type</qualifiedname>
-        <briefdescription>
-<para>原生文件描述符类型 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="44" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="44" bodyend="-1"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-type">
-      <memberdef kind="typedef" id="classneforce_1_1ssl__stream_1a4cb9f8ad0142523d1bf404de3adc2ecc" prot="private" static="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt;::X509, x509_deleter &gt;</type>
-        <definition>using neforce::ssl_stream::x509_ptr = unique_ptr&lt;::X509, x509_deleter&gt;</definition>
-        <argsstring></argsstring>
-        <name>x509_ptr</name>
-        <qualifiedname>neforce::ssl_stream::x509_ptr</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="67" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="67" bodyend="-1"/>
-      </memberdef>
-    </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1ssl__stream_1a4620eb55b97f7acbf9d7067cca784018" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt;::SSL, ssl_deleter &gt;</type>
-        <definition>unique_ptr&lt;::SSL, ssl_deleter&gt; neforce::ssl_stream::ssl_</definition>
+      <memberdef kind="variable" id="classneforce_1_1ssl__stream_1ad5d16350aa57a3f32f490b3b6ff18c54" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; ssl_context::tls_context_config &gt;</type>
+        <definition>shared_ptr&lt;ssl_context::tls_context_config&gt; neforce::ssl_stream::config_</definition>
         <argsstring></argsstring>
-        <name>ssl_</name>
-        <qualifiedname>neforce::ssl_stream::ssl_</qualifiedname>
+        <name>config_</name>
+        <qualifiedname>neforce::ssl_stream::config_</qualifiedname>
         <briefdescription>
-<para>SSL对象 </para>
+<para>原生 TLS 上下文配置 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="69" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="69" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="45" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ssl__stream_1abbbe8d628acdad70d36b4ad7fadc6d50" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; ssl_context::tls_connection &gt;</type>
+        <definition>unique_ptr&lt;ssl_context::tls_connection&gt; neforce::ssl_stream::connection_</definition>
+        <argsstring></argsstring>
+        <name>connection_</name>
+        <qualifiedname>neforce::ssl_stream::connection_</qualifiedname>
+        <briefdescription>
+<para>原生 TLS 连接 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="46" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ssl__stream_1a62aef7570c6cd7ce7e1a97e295135f26" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; ssl_context::dtls_interface &gt;</type>
+        <definition>unique_ptr&lt;ssl_context::dtls_interface&gt; neforce::ssl_stream::dtls_</definition>
+        <argsstring></argsstring>
+        <name>dtls_</name>
+        <qualifiedname>neforce::ssl_stream::dtls_</qualifiedname>
+        <briefdescription>
+<para>原生 DTLS 连接 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="47" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="47" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1ssl__stream_1a82a438628a054fef96b4ae730812510b" prot="private" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -70,53 +63,106 @@ uintptr_t</definition>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="70" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="70" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="48" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="48" bodyend="-1"/>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-func">
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a73741daa6da4491e85d2c108bcde99c5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void neforce::ssl_stream::handle_ssl_error</definition>
-        <argsstring>(int ret, const char *operation)</argsstring>
-        <name>handle_ssl_error</name>
-        <qualifiedname>neforce::ssl_stream::handle_ssl_error</qualifiedname>
-        <param>
-          <type>int</type>
-          <declname>ret</declname>
-        </param>
-        <param>
-          <type>const char *</type>
-          <declname>operation</declname>
-        </param>
+      <memberdef kind="variable" id="classneforce_1_1ssl__stream_1a6dfd02b1b54f97cec1e039813aed7a8a" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::ssl_stream::is_server_</definition>
+        <argsstring></argsstring>
+        <name>is_server_</name>
+        <qualifiedname>neforce::ssl_stream::is_server_</qualifiedname>
         <briefdescription>
+<para>是否为服务端 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="72" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="49" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ssl__stream_1a6521be61c8e28349fef5b16774bc70ae" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::ssl_stream::is_dtls_</definition>
+        <argsstring></argsstring>
+        <name>is_dtls_</name>
+        <qualifiedname>neforce::ssl_stream::is_dtls_</qualifiedname>
+        <briefdescription>
+<para>是否使用 DTLS </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="50" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="50" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ssl__stream_1abff6bf6fa142b250c875cd205319c7b3" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::ssl_stream::is_dtls13_</definition>
+        <argsstring></argsstring>
+        <name>is_dtls13_</name>
+        <qualifiedname>neforce::ssl_stream::is_dtls13_</qualifiedname>
+        <briefdescription>
+<para>是否使用 DTLS 1.3 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="51" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="51" bodyend="51"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1ac0dbc6ed0b8747eeb2dcc367c16346b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1afac23afb32f11394dda7ec46e9fc69fb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::ssl_stream::ssl_stream</definition>
-        <argsstring>()=default</argsstring>
+        <argsstring>()</argsstring>
         <name>ssl_stream</name>
         <qualifiedname>neforce::ssl_stream::ssl_stream</qualifiedname>
         <briefdescription>
-<para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
-<para>创建未初始化的SSL流对象。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="80" column="5"/>
-        <referencedby refid="classneforce_1_1ssl__stream_1a944c009bbe6e26d50026288b9fb4ecd2">operator=</referencedby>
-        <referencedby refid="classneforce_1_1ssl__stream_1ad2d42cd37616423c10f9bdbdbdb63189">ssl_stream</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="54" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a42482764780b1f4fb5163c87ef6534ae" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a4d8d99a218742ffcd037f51792e7d3c0" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::ssl_stream::ssl_stream</definition>
+        <argsstring>(ssl_stream &amp;&amp;other) noexcept</argsstring>
+        <name>ssl_stream</name>
+        <qualifiedname>neforce::ssl_stream::ssl_stream</qualifiedname>
+        <param>
+          <type>ssl_stream &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="55" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1ab43b1409ce4d2ed8f37471b7b1ea4bb0" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>ssl_stream &amp;</type>
+        <definition>ssl_stream &amp; neforce::ssl_stream::operator=</definition>
+        <argsstring>(ssl_stream &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::ssl_stream::operator=</qualifiedname>
+        <param>
+          <type>ssl_stream &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="56" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a42482764780b1f4fb5163c87ef6534ae" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::ssl_stream::ssl_stream</definition>
         <argsstring>(const ssl_context &amp;ctx)</argsstring>
@@ -127,7 +173,7 @@ uintptr_t</definition>
           <declname>ctx</declname>
         </param>
         <briefdescription>
-<para>从SSL上下文构造 </para>
+<para>从 SSL 上下文构造 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -135,7 +181,7 @@ uintptr_t</definition>
 <parametername>ctx</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>SSL上下文 </para>
+<para>SSL 上下文 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -144,7 +190,7 @@ uintptr_t</definition>
 <parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>SSL对象创建失败时抛出 </para>
+<para>SSL 对象创建失败时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -152,48 +198,25 @@ uintptr_t</definition>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="87" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="87" bodyend="87"/>
-        <references refid="group___s_q_lite3_1gga5c92cf678f3a9d8b17bb8baba6dade2ba86266ee937d97f812a8e57d22b62ee29" compoundref="sqlite__result_8hpp" startline="37">reset</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="63" column="14"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1ad2d42cd37616423c10f9bdbdbdb63189" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1af0487dac94c52bd1e8758e9fab956312" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
-        <definition>neforce::ssl_stream::ssl_stream</definition>
-        <argsstring>(ssl_stream &amp;&amp;other) noexcept=default</argsstring>
-        <name>ssl_stream</name>
-        <qualifiedname>neforce::ssl_stream::ssl_stream</qualifiedname>
-        <param>
-          <type>ssl_stream &amp;&amp;</type>
-          <declname>other</declname>
-        </param>
+        <definition>neforce::ssl_stream::~ssl_stream</definition>
+        <argsstring>() override</argsstring>
+        <name>~ssl_stream</name>
+        <qualifiedname>neforce::ssl_stream::~ssl_stream</qualifiedname>
         <briefdescription>
-<para>移动构造函数 </para>
+<para>析构函数 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="note"><para>释放 SSL 对象不会关闭底层文件描述符 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="92" column="5"/>
-        <references refid="classneforce_1_1ssl__stream_1ac0dbc6ed0b8747eeb2dcc367c16346b8">ssl_stream</references>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a944c009bbe6e26d50026288b9fb4ecd2" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1ssl__stream_1ac0dbc6ed0b8747eeb2dcc367c16346b8" kindref="member">ssl_stream</ref> &amp;</type>
-        <definition>ssl_stream &amp; neforce::ssl_stream::operator=</definition>
-        <argsstring>(ssl_stream &amp;&amp;other) noexcept=default</argsstring>
-        <name>operator=</name>
-        <qualifiedname>neforce::ssl_stream::operator=</qualifiedname>
-        <param>
-          <type><ref refid="classneforce_1_1ssl__stream_1ac0dbc6ed0b8747eeb2dcc367c16346b8" kindref="member">ssl_stream</ref> &amp;&amp;</type>
-          <declname>other</declname>
-        </param>
-        <briefdescription>
-<para>移动赋值运算符 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="97" column="16"/>
-        <references refid="classneforce_1_1ssl__stream_1ac0dbc6ed0b8747eeb2dcc367c16346b8">ssl_stream</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="69" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__stream_1aa96b723c1449573b471e6809567e0d95" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -206,7 +229,7 @@ uintptr_t</definition>
           <declname>ctx</declname>
         </param>
         <briefdescription>
-<para>重置SSL流 </para>
+<para>重置 SSL 流 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -214,7 +237,7 @@ uintptr_t</definition>
 <parametername>ctx</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>SSL上下文 </para>
+<para>SSL 上下文 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -223,28 +246,28 @@ uintptr_t</definition>
 <parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>SSL对象创建失败时抛出</para>
+<para>SSL 对象创建失败时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-创建新的SSL对象并关联到指定的上下文。 如果已有SSL对象，会先关闭并释放。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="107" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="76" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1ac713e7d3ea5e9db690050a35ee300ae0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a3cb51b5969d1070ccf338b94e32fbcbb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::ssl_stream::set_fd</definition>
-        <argsstring>(native_handle_type fd)</argsstring>
+        <argsstring>(native_socket_type fd)</argsstring>
         <name>set_fd</name>
         <qualifiedname>neforce::ssl_stream::set_fd</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1ssl__stream_1a16f5cd9762f7b18f6ec76ebac704a978" kindref="member">native_handle_type</ref></type>
+          <type><ref refid="group___core_types_1ga0bba73620340c4784419a6cad108552b" kindref="member">native_socket_type</ref></type>
           <declname>fd</declname>
         </param>
         <briefdescription>
-<para>设置底层socket文件描述符 </para>
+<para>设置底层 socket 文件描述符 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -252,7 +275,7 @@ uintptr_t</definition>
 <parametername>fd</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>socket文件描述符 </para>
+<para>socket 文件描述符 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -269,15 +292,149 @@ uintptr_t</definition>
 <parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>文件描述符无效时抛出</para>
+<para>文件描述符无效时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-将SSL对象关联到已连接的TCP socket。 必须在握手之前调用。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="118" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="84" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a1cbba3c897805c072e45070e042c66a3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_stream::set_peer_identity</definition>
+        <argsstring>(const string &amp;identity)</argsstring>
+        <name>set_peer_identity</name>
+        <qualifiedname>neforce::ssl_stream::set_peer_identity</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>identity</declname>
+        </param>
+        <briefdescription>
+<para>设置 TLS 服务端证书的校验身份，独立于 SNI。 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>identity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标 DNS 名称或 IP 地址 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="90" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a4fb18c5a700966fac4548ae050ec4f69" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_stream::set_io_deadline</definition>
+        <argsstring>(optional&lt; steady_clock::time_point &gt; deadline)</argsstring>
+        <name>set_io_deadline</name>
+        <qualifiedname>neforce::ssl_stream::set_io_deadline</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">steady_clock::time_point</ref> &gt;</type>
+          <declname>deadline</declname>
+        </param>
+        <briefdescription>
+<para>设置 TLS 记录读写的单调时钟截止时间。 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>deadline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>截止时间，空值表示清除 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>仅在独占流时设置；须配合非阻塞套接字使用。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="97" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1ae92a6ff9bc414ab4a5eb273ce5140b04" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_stream::set_io_deadline</definition>
+        <argsstring>(optional&lt; steady_clock::time_point &gt; deadline, const atomic&lt; bool &gt; *running)</argsstring>
+        <name>set_io_deadline</name>
+        <qualifiedname>neforce::ssl_stream::set_io_deadline</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">steady_clock::time_point</ref> &gt;</type>
+          <declname>deadline</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt; *</type>
+          <declname>running</declname>
+        </param>
+        <briefdescription>
+<para>设置可取消的 TLS 记录读写截止时间。 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>deadline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>截止时间，空值表示不设时限 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>running</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标志变为 false 时取消读写；在清除前须保持有效 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>仅在独占非阻塞流时使用。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="105" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a77813766b6a59b280233d67719a56ac7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_stream::set_server_sni</definition>
+        <argsstring>(const sni_manager *manager)</argsstring>
+        <name>set_server_sni</name>
+        <qualifiedname>neforce::ssl_stream::set_server_sni</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1sni__manager" kindref="compound">sni_manager</ref> *</type>
+          <declname>manager</declname>
+        </param>
+        <briefdescription>
+<para>设置本次服务端握手可用的 SNI 证书表。 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>manager</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>必须在握手期间保持有效的证书表，可空 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>只选择证书和私钥，其他安全策略仍来自监听上下文。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="112" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__stream_1a8a83740a3ce385d9362fda5f47e87a38" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -286,7 +443,7 @@ uintptr_t</definition>
         <name>accept</name>
         <qualifiedname>neforce::ssl_stream::accept</qualifiedname>
         <briefdescription>
-<para>执行服务器端TLS握手 </para>
+<para>执行服务器端 TLS 握手 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="exception"><parameteritem>
@@ -294,15 +451,15 @@ uintptr_t</definition>
 <parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>握手失败时抛出</para>
+<para>握手失败时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-作为服务器端接受TLS连接，执行SSL/TLS握手。 需要在set_fd()之后调用。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="127" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="118" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__stream_1ac03c6ab2f02b8f34741fc670a326e0a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -311,25 +468,25 @@ uintptr_t</definition>
         <name>connect</name>
         <qualifiedname>neforce::ssl_stream::connect</qualifiedname>
         <briefdescription>
-<para>执行客户端TLS握手 </para>
+<para>执行客户端 TLS 握手 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>握手成功返回true </para>
+<para><simplesect kind="return"><para>握手成功返回 true </para>
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
 <parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>握手失败时抛出</para>
+<para>握手失败时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-作为客户端发起TLS连接，执行SSL/TLS握手。 需要在set_fd()和set_sni_hostname()（可选）之后调用。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="137" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="125" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__stream_1a1ace10d145ebdb53c818422ef316e447" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -338,17 +495,39 @@ uintptr_t</definition>
         <name>close</name>
         <qualifiedname>neforce::ssl_stream::close</qualifiedname>
         <briefdescription>
-<para>关闭SSL连接 </para>
+<para>关闭 SSL 连接 </para>
         </briefdescription>
         <detaileddescription>
-<para>发送close_notify告警，释放SSL对象。 底层的socket不会关闭，需要单独关闭。 </para>
+<para><simplesect kind="note"><para>释放 SSL 对象不会关闭底层文件描述符 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="145" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="131" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a85ecc022a3a4fb76d6fa56e51211e0f9" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_stream::shutdown</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>shutdown</name>
+        <qualifiedname>neforce::ssl_stream::shutdown</qualifiedname>
+        <briefdescription>
+<para>优雅关闭 TLS，交换 close_notify 后释放 SSL 对象 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>可能阻塞等待对端 close_notify </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="137" column="10"/>
+        <references refid="classneforce_1_1ssl__stream_1a85ecc022a3a4fb76d6fa56e51211e0f9">shutdown</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1a85ecc022a3a4fb76d6fa56e51211e0f9">shutdown</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__stream_1a6da6c9e456f0b4529d409c2011d2d2bd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1gaee9aeee261c91caa424e5eb0ec5bb749" kindref="member">ssize_t</ref></type>
+        <type>ssize_t</type>
         <definition>ssize_t neforce::ssl_stream::read</definition>
         <argsstring>(void *buffer, size_t size)</argsstring>
         <name>read</name>
@@ -358,7 +537,7 @@ uintptr_t</definition>
           <declname>buffer</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>size</declname>
         </param>
         <briefdescription>
@@ -382,19 +561,19 @@ uintptr_t</definition>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>实际读取的字节数，-1表示错误，0表示需要重试（非阻塞模式）</para>
+<simplesect kind="return"><para>实际读取的字节数，-1 表示错误，0 表示需要重试（非阻塞模式） </para>
 </simplesect>
-从SSL连接读取解密后的数据。 非阻塞模式下，如果没有数据可读返回0。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="156" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="145" column="13"/>
         <references refid="classneforce_1_1ssl__stream_1a6da6c9e456f0b4529d409c2011d2d2bd">read</references>
         <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
         <referencedby refid="classneforce_1_1ssl__stream_1a6da6c9e456f0b4529d409c2011d2d2bd">read</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__stream_1ad9628109a1c35ce537909f9bdb8b4788" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1gaee9aeee261c91caa424e5eb0ec5bb749" kindref="member">ssize_t</ref></type>
+        <type>ssize_t</type>
         <definition>ssize_t neforce::ssl_stream::write</definition>
         <argsstring>(const void *buffer, size_t size)</argsstring>
         <name>write</name>
@@ -404,7 +583,7 @@ uintptr_t</definition>
           <declname>buffer</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>size</declname>
         </param>
         <briefdescription>
@@ -428,13 +607,13 @@ uintptr_t</definition>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>实际写入的字节数，-1表示错误，0表示需要重试（非阻塞模式）</para>
+<simplesect kind="return"><para>实际写入的字节数，-1 表示错误，0 表示需要重试（非阻塞模式） </para>
 </simplesect>
-加密并发送数据到SSL连接。 非阻塞模式下，如果无法立即发送返回0。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="167" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="153" column="13"/>
         <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
         <references refid="classneforce_1_1ssl__stream_1ad9628109a1c35ce537909f9bdb8b4788">write</references>
         <referencedby refid="classneforce_1_1ssl__stream_1ad9628109a1c35ce537909f9bdb8b4788">write</referencedby>
@@ -446,7 +625,7 @@ uintptr_t</definition>
         <name>read_all</name>
         <qualifiedname>neforce::ssl_stream::read_all</qualifiedname>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>max_size</declname>
           <defval>8192</defval>
         </param>
@@ -470,15 +649,15 @@ uintptr_t</definition>
 <parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>读取失败时抛出</para>
+<para>读取失败时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-持续读取直到连接关闭或达到最大大小。 适用于阻塞模式下的完整响应读取。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="178" column="12"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="161" column="12"/>
         <references refid="classneforce_1_1ssl__stream_1a5cf435013e4c1a6848c405232acee4a1">read_all</references>
         <referencedby refid="classneforce_1_1ssl__stream_1a5cf435013e4c1a6848c405232acee4a1">read_all</referencedby>
       </memberdef>
@@ -493,7 +672,7 @@ uintptr_t</definition>
           <declname>data</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>size</declname>
         </param>
         <briefdescription>
@@ -517,13 +696,13 @@ uintptr_t</definition>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>成功返回true</para>
+<simplesect kind="return"><para>成功返回 true </para>
 </simplesect>
-持续写入直到所有数据发送完毕。 适用于阻塞模式下的完整数据发送。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="189" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="169" column="10"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
         <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
         <references refid="classneforce_1_1ssl__stream_1a7e47052521b63a0c5fcef5c237a02f4d">write_all</references>
@@ -539,13 +718,13 @@ uintptr_t</definition>
 <para>获取缓冲区中可读字节数 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>可读字节数</para>
+<para><simplesect kind="return"><para>内部缓冲区中已解密但未读取的字节数 </para>
 </simplesect>
-返回SSL对象内部缓冲区中已解密但未读取的字节数。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="197" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="175" column="10"/>
         <references refid="classneforce_1_1ssl__stream_1ae6a1f29bf44ddbd33b4d458e01eaf361">pending</references>
         <referencedby refid="classneforce_1_1ssl__stream_1ae6a1f29bf44ddbd33b4d458e01eaf361">pending</referencedby>
       </memberdef>
@@ -560,7 +739,7 @@ uintptr_t</definition>
           <declname>hostname</declname>
         </param>
         <briefdescription>
-<para>设置SNI主机名（客户端） </para>
+<para>设置 SNI 主机名 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -585,37 +764,37 @@ uintptr_t</definition>
 <parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>主机名为空时抛出</para>
+<para>主机名为空时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-在客户端TLS握手中设置服务器名称指示（SNI）扩展。 用于指示客户端想要连接的服务器名称。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="208" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="183" column="10"/>
         <references refid="classneforce_1_1ssl__stream_1ad829f33b8a41fa5924fcae06683ab505">set_sni_hostname</references>
         <referencedby refid="classneforce_1_1ssl__stream_1ad829f33b8a41fa5924fcae06683ab505">set_sni_hostname</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a8df9837246593e6360f36c7cb22cdcc1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>x509_ptr</type>
-        <definition>x509_ptr neforce::ssl_stream::get_peer_certificate</definition>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1abaefb04f40f1f1cf13922c00db59bbf3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref></type>
+        <definition>x509_cert neforce::ssl_stream::peer_certificate</definition>
         <argsstring>() const</argsstring>
-        <name>get_peer_certificate</name>
-        <qualifiedname>neforce::ssl_stream::get_peer_certificate</qualifiedname>
+        <name>peer_certificate</name>
+        <qualifiedname>neforce::ssl_stream::peer_certificate</qualifiedname>
         <briefdescription>
 <para>获取对等方证书 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>X509证书指针</para>
+<para><simplesect kind="return"><para>X509 证书 </para>
 </simplesect>
-获取TLS握手时对等方提供的证书。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="216" column="15"/>
-        <references refid="classneforce_1_1ssl__stream_1a8df9837246593e6360f36c7cb22cdcc1">get_peer_certificate</references>
-        <referencedby refid="classneforce_1_1ssl__stream_1a8df9837246593e6360f36c7cb22cdcc1">get_peer_certificate</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="189" column="16"/>
+        <references refid="classneforce_1_1ssl__stream_1abaefb04f40f1f1cf13922c00db59bbf3">peer_certificate</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1abaefb04f40f1f1cf13922c00db59bbf3">peer_certificate</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__stream_1af044703307b11705fcc3fa11535e5a80" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -624,80 +803,269 @@ uintptr_t</definition>
         <name>verify_peer</name>
         <qualifiedname>neforce::ssl_stream::verify_peer</qualifiedname>
         <briefdescription>
-<para>验证对等方证书 </para>
+<para>验证对等方证书有效性 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>验证通过返回true</para>
-</simplesect>
-检查对等方证书是否有效（未过期、链完整、信任CA）。 需要在握手完成后调用。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="225" column="11"/>
-        <references refid="classneforce_1_1ssl__stream_1af044703307b11705fcc3fa11535e5a80">verify_peer</references>
-        <referencedby refid="classneforce_1_1ssl__stream_1af044703307b11705fcc3fa11535e5a80">verify_peer</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1ac9a08fe1effacd1e41af93b051fad6d8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
-        <definition>string neforce::ssl_stream::get_cipher_name</definition>
-        <argsstring>() const</argsstring>
-        <name>get_cipher_name</name>
-        <qualifiedname>neforce::ssl_stream::get_cipher_name</qualifiedname>
-        <briefdescription>
-<para>获取密码套件名称 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>密码套件名称</para>
-</simplesect>
-返回当前TLS连接使用的密码套件名称。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="233" column="13"/>
-        <references refid="classneforce_1_1ssl__stream_1ac9a08fe1effacd1e41af93b051fad6d8">get_cipher_name</references>
-        <referencedby refid="classneforce_1_1ssl__stream_1ac9a08fe1effacd1e41af93b051fad6d8">get_cipher_name</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a255352a61072fb564cca3555da29f8a4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
-        <definition>string neforce::ssl_stream::get_version</definition>
-        <argsstring>() const</argsstring>
-        <name>get_version</name>
-        <qualifiedname>neforce::ssl_stream::get_version</qualifiedname>
-        <briefdescription>
-<para>获取TLS协议版本 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>协议版本字符串（如&quot;TLSv1.2&quot;） </para>
+<para><simplesect kind="return"><para>验证通过返回 true </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="239" column="13"/>
-        <references refid="classneforce_1_1ssl__stream_1a255352a61072fb564cca3555da29f8a4">get_version</references>
-        <referencedby refid="classneforce_1_1ssl__stream_1a255352a61072fb564cca3555da29f8a4">get_version</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="195" column="11"/>
+        <references refid="classneforce_1_1ssl__stream_1af044703307b11705fcc3fa11535e5a80">verify_peer</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1af044703307b11705fcc3fa11535e5a80">verify_peer</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1aac225879636aa24a1b5628eda6f09703" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
-        <definition>string neforce::ssl_stream::get_alpn_negotiated</definition>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a308e5b015e9320750aa6550987afb6db" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1ocsp__response" kindref="compound">ocsp_response</ref> &gt;</type>
+        <definition>vector&lt; ocsp_response &gt; neforce::ssl_stream::peer_ocsp_responses</definition>
         <argsstring>() const</argsstring>
-        <name>get_alpn_negotiated</name>
-        <qualifiedname>neforce::ssl_stream::get_alpn_negotiated</qualifiedname>
+        <name>peer_ocsp_responses</name>
+        <qualifiedname>neforce::ssl_stream::peer_ocsp_responses</qualifiedname>
         <briefdescription>
-<para>获取ALPN协商的协议名称 </para>
+<para>获取对等方提供的 OCSP stapling 响应 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>协议名称字符串（如&quot;h2&quot;、&quot;http/1.1&quot;），未协商返回空字符串</para>
+<para><simplesect kind="return"><para>按证书链索引排列的 OCSP 响应，未收到返回空，缺失响应的链位置为无效响应 </para>
 </simplesect>
-返回TLS握手期间通过ALPN（Application-Layer Protocol Negotiation） 协商确定的应用层协议。需要在TLS握手（accept/connect）完成后调用。 </para>
+<simplesect kind="note"><para>仅 TLS 1.2/1.3 支持 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="248" column="13"/>
-        <references refid="classneforce_1_1ssl__stream_1aac225879636aa24a1b5628eda6f09703">get_alpn_negotiated</references>
-        <referencedby refid="classneforce_1_1ssl__stream_1aac225879636aa24a1b5628eda6f09703">get_alpn_negotiated</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="202" column="13"/>
+        <references refid="classneforce_1_1ssl__stream_1a308e5b015e9320750aa6550987afb6db">peer_ocsp_responses</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1a308e5b015e9320750aa6550987afb6db">peer_ocsp_responses</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1afc8b8b9e85e203c0013fbeb617f068c3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1acb2479dd9a620431616fcc5980a7fa8c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::ssl_stream::cipher_name</definition>
+        <argsstring>() const</argsstring>
+        <name>cipher_name</name>
+        <qualifiedname>neforce::ssl_stream::cipher_name</qualifiedname>
+        <briefdescription>
+<para>获取密码套件名称 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>密码套件名称 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="208" column="13"/>
+        <references refid="classneforce_1_1ssl__stream_1acb2479dd9a620431616fcc5980a7fa8c">cipher_name</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1acb2479dd9a620431616fcc5980a7fa8c">cipher_name</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a108922dd50574dca420ae17ff181a3bb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::ssl_stream::version</definition>
+        <argsstring>() const</argsstring>
+        <name>version</name>
+        <qualifiedname>neforce::ssl_stream::version</qualifiedname>
+        <briefdescription>
+<para>获取TLS协议版本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>协议版本字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="214" column="13"/>
+        <references refid="classneforce_1_1ssl__stream_1a108922dd50574dca420ae17ff181a3bb">version</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1a108922dd50574dca420ae17ff181a3bb">version</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1ab272f96b18c4104f1777144996015b67" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___s_s_l_1ga18504448b938337cdb1caf83650bca2c" kindref="member">tls_version</ref></type>
+        <definition>tls_version neforce::ssl_stream::protocol_version</definition>
+        <argsstring>() const</argsstring>
+        <name>protocol_version</name>
+        <qualifiedname>neforce::ssl_stream::protocol_version</qualifiedname>
+        <briefdescription>
+<para>获取协商的 TLS 协议版本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>握手后返回协商版本，握手前返回上下文的最大版本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="220" column="18"/>
+        <references refid="classneforce_1_1ssl__stream_1ab272f96b18c4104f1777144996015b67">protocol_version</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1ab272f96b18c4104f1777144996015b67">protocol_version</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a1e390d2bca53e3c65c6845510154c8f0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1tls__session" kindref="compound">tls_session</ref> &gt;</type>
+        <definition>shared_ptr&lt; tls_session &gt; neforce::ssl_stream::session</definition>
+        <argsstring>() const</argsstring>
+        <name>session</name>
+        <qualifiedname>neforce::ssl_stream::session</qualifiedname>
+        <briefdescription>
+<para>获取当前 TLS 会话 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>会话共享指针，无会话返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="226" column="17"/>
+        <references refid="classneforce_1_1ssl__stream_1a1e390d2bca53e3c65c6845510154c8f0">session</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1a1e390d2bca53e3c65c6845510154c8f0">session</referencedby>
+        <referencedby refid="classneforce_1_1ssl__stream_1a91eaca10de0d070d5a06814c7b2aab20">set_session</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a91eaca10de0d070d5a06814c7b2aab20" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_stream::set_session</definition>
+        <argsstring>(shared_ptr&lt; tls_session &gt; session)</argsstring>
+        <name>set_session</name>
+        <qualifiedname>neforce::ssl_stream::set_session</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1tls__session" kindref="compound">tls_session</ref> &gt;</type>
+          <declname>session</declname>
+        </param>
+        <briefdescription>
+<para>设置待恢复的 TLS 会话 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>session</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>会话 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="232" column="10"/>
+        <references refid="classneforce_1_1ssl__stream_1a1e390d2bca53e3c65c6845510154c8f0">session</references>
+        <references refid="classneforce_1_1ssl__stream_1a91eaca10de0d070d5a06814c7b2aab20">set_session</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1a91eaca10de0d070d5a06814c7b2aab20">set_session</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1afefbba61ad7a7e28ccb6f2253dc104d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_stream::poll_session_tickets</definition>
+        <argsstring>()</argsstring>
+        <name>poll_session_tickets</name>
+        <qualifiedname>neforce::ssl_stream::poll_session_tickets</qualifiedname>
+        <briefdescription>
+<para>非阻塞收取 TLS 1.3 会话票据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>不读取应用数据；接收到的应用数据会保留在内部缓冲区 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="238" column="10"/>
+        <references refid="classneforce_1_1ssl__stream_1afefbba61ad7a7e28ccb6f2253dc104d5">poll_session_tickets</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1afefbba61ad7a7e28ccb6f2253dc104d5">poll_session_tickets</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1ab70c835438977468d415beb403b38f9f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::ssl_stream::alpn_negotiated</definition>
+        <argsstring>() const</argsstring>
+        <name>alpn_negotiated</name>
+        <qualifiedname>neforce::ssl_stream::alpn_negotiated</qualifiedname>
+        <briefdescription>
+<para>获取 ALPN 协商的协议名称 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>TLS 握手期间通过 ALPN 协商确定的应用层协议名称字符串，未协商返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="244" column="13"/>
+        <references refid="classneforce_1_1ssl__stream_1ab70c835438977468d415beb403b38f9f">alpn_negotiated</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1ab70c835438977468d415beb403b38f9f">alpn_negotiated</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a7442d311f251a2ad8efe35beb44f5205" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::ssl_stream::export_keying_material</definition>
+        <argsstring>(string_view label, const_byte_view context, size_t length) const</argsstring>
+        <name>export_keying_material</name>
+        <qualifiedname>neforce::ssl_stream::export_keying_material</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>label</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>length</declname>
+        </param>
+        <briefdescription>
+<para>导出 TLS 密钥材料 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>label</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>导出标签，RFC 8446 直接使用，RFC 5705 由实现添加 EXPORTER- 前缀 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>context</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上下文数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>length</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>导出长度，不能超过当前套件哈希长度乘以 255 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>导出的密钥材料 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标签、上下文或长度非法时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>握手未完成、流未初始化、DTLS 不支持或导出状态不可用时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="255" column="18"/>
+        <references refid="classneforce_1_1ssl__stream_1a7442d311f251a2ad8efe35beb44f5205">export_keying_material</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1a7442d311f251a2ad8efe35beb44f5205">export_keying_material</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1afc8b8b9e85e203c0013fbeb617f068c3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
         <definition>const string &amp; neforce::ssl_stream::last_error</definition>
         <argsstring>() const</argsstring>
@@ -713,11 +1081,11 @@ uintptr_t</definition>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="254" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="254" bodyend="254"/>
-        <references refid="classneforce_1_1ssl__stream_1afc8b8b9e85e203c0013fbeb617f068c3" compoundref="ssl__stream_8hpp" startline="254" endline="254">last_error</references>
-        <referencedby refid="classneforce_1_1ssl__stream_1afc8b8b9e85e203c0013fbeb617f068c3" compoundref="ssl__stream_8hpp" startline="254" endline="254">last_error</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="262" column="19"/>
+        <references refid="classneforce_1_1ssl__stream_1afc8b8b9e85e203c0013fbeb617f068c3">last_error</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1afc8b8b9e85e203c0013fbeb617f068c3">last_error</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1acc1af28e5bd4f43ca276b6632557c2fa" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1acc1af28e5bd4f43ca276b6632557c2fa" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::ssl_stream::is_valid</definition>
         <argsstring>() const noexcept</argsstring>
@@ -733,10 +1101,11 @@ uintptr_t</definition>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="260" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="260" bodyend="260"/>
-        <referencedby refid="classneforce_1_1ssl__stream_1aa4ad0e9c9d5f30a84795d4035c7f934e" compoundref="ssl__stream_8hpp" startline="266" endline="266">operator bool</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="268" column="11"/>
+        <references refid="classneforce_1_1ssl__stream_1acc1af28e5bd4f43ca276b6632557c2fa">is_valid</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1acc1af28e5bd4f43ca276b6632557c2fa">is_valid</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1aa4ad0e9c9d5f30a84795d4035c7f934e" prot="public" static="no" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1aa4ad0e9c9d5f30a84795d4035c7f934e" prot="public" static="no" const="yes" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::ssl_stream::operator bool</definition>
         <argsstring>() const noexcept</argsstring>
@@ -752,134 +1121,218 @@ uintptr_t</definition>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="266" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="266" bodyend="266"/>
-        <references refid="classneforce_1_1ssl__stream_1acc1af28e5bd4f43ca276b6632557c2fa" compoundref="ssl__stream_8hpp" startline="260" endline="260">is_valid</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="274" column="14"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1abaa8729846f6360bbd55aa7409ae519c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>::SSL *</type>
-        <definition>::SSL * neforce::ssl_stream::native_handle</definition>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a25b0e8589abb288c2e4057794c1a8dc7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ssl_stream::is_dtls</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_dtls</name>
+        <qualifiedname>neforce::ssl_stream::is_dtls</qualifiedname>
+        <briefdescription>
+<para>检查流是否使用 DTLS </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>使用 DTLS 返回 true </para>
+</simplesect>
+<simplesect kind="note"><para>DTLS 流使用已连接的 UDP socket，记录层与握手语义由 DTLS 1.2 实现 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="281" column="11"/>
+        <references refid="classneforce_1_1ssl__stream_1a25b0e8589abb288c2e4057794c1a8dc7">is_dtls</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1a25b0e8589abb288c2e4057794c1a8dc7">is_dtls</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1ae2d02d22fa0a957ddd76e423fcdd4dd9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ssl_stream::is_dtls13</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_dtls13</name>
+        <qualifiedname>neforce::ssl_stream::is_dtls13</qualifiedname>
+        <briefdescription>
+<para>检查流是否使用 DTLS 1.3 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>使用 DTLS 1.3 返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="287" column="11"/>
+        <references refid="classneforce_1_1ssl__stream_1ae2d02d22fa0a957ddd76e423fcdd4dd9">is_dtls13</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1ae2d02d22fa0a957ddd76e423fcdd4dd9">is_dtls13</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a91307787749120681c21e91540c59400" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ssl_stream::write_early_data</definition>
+        <argsstring>(const void *buffer, size_t size)</argsstring>
+        <name>write_early_data</name>
+        <qualifiedname>neforce::ssl_stream::write_early_data</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>在 DTLS 1.3 握手完成前发送 0-RTT early data </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据大小 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>已接受发送返回 true </para>
+</simplesect>
+<simplesect kind="note"><para>调用方必须保证数据幂等 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="296" column="10"/>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+        <references refid="classneforce_1_1ssl__stream_1a91307787749120681c21e91540c59400">write_early_data</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1a91307787749120681c21e91540c59400">write_early_data</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1af8fa5998fa14e35f977247437ec18c08" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ssl_stream::early_data_accepted</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>early_data_accepted</name>
+        <qualifiedname>neforce::ssl_stream::early_data_accepted</qualifiedname>
+        <briefdescription>
+<para>查询 DTLS 1.3 服务端是否接受了 0-RTT early data </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>接受返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="302" column="11"/>
+        <references refid="classneforce_1_1ssl__stream_1af8fa5998fa14e35f977247437ec18c08">early_data_accepted</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1af8fa5998fa14e35f977247437ec18c08">early_data_accepted</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1aa8ab65040b4fbc32d182166dd1d6b797" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * neforce::ssl_stream::native_handle</definition>
         <argsstring>() const noexcept</argsstring>
         <name>native_handle</name>
         <qualifiedname>neforce::ssl_stream::native_handle</qualifiedname>
         <briefdescription>
-<para>获取原生SSL对象指针 </para>
+<para>获取原生 SSL 对象指针 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>SSL指针 </para>
+<para><simplesect kind="return"><para>SSL 指针 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="272" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="272" bodyend="272"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="308" column="11"/>
+        <references refid="classneforce_1_1ssl__stream_1aa8ab65040b4fbc32d182166dd1d6b797">native_handle</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1aa8ab65040b4fbc32d182166dd1d6b797">native_handle</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a821da86e788403077dcbad481eba648f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>::SSL *</type>
-        <definition>::SSL * neforce::ssl_stream::release</definition>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1af5cad4e4b1ca2dded8110c9b30392666" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ssl_stream::session_reused</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>session_reused</name>
+        <qualifiedname>neforce::ssl_stream::session_reused</qualifiedname>
+        <briefdescription>
+<para>当前连接是否复用了已有会话 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>复用了会话返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="314" column="11"/>
+        <references refid="classneforce_1_1ssl__stream_1af5cad4e4b1ca2dded8110c9b30392666">session_reused</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1af5cad4e4b1ca2dded8110c9b30392666">session_reused</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a7cd439e90b5cf8776de3a847cdcda3c1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ssl_stream::session_resumable</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>session_resumable</name>
+        <qualifiedname>neforce::ssl_stream::session_resumable</qualifiedname>
+        <briefdescription>
+<para>当前会话是否可复用 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>可复用返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="320" column="11"/>
+        <references refid="classneforce_1_1ssl__stream_1a7cd439e90b5cf8776de3a847cdcda3c1">session_resumable</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1a7cd439e90b5cf8776de3a847cdcda3c1">session_resumable</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a5ff13d3cc8daa1f7aa06690ba337391e" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * neforce::ssl_stream::release</definition>
         <argsstring>() noexcept</argsstring>
         <name>release</name>
         <qualifiedname>neforce::ssl_stream::release</qualifiedname>
         <briefdescription>
-<para>释放SSL对象所有权 </para>
+<para>释放 SSL 对象所有权 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>SSL指针</para>
+<para><simplesect kind="return"><para>SSL 指针 </para>
 </simplesect>
-释放SSL对象的所有权，调用方负责释放。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="280" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="280" bodyend="280"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="326" column="11"/>
+        <references refid="classneforce_1_1ssl__stream_1a5ff13d3cc8daa1f7aa06690ba337391e">release</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1a5ff13d3cc8daa1f7aa06690ba337391e">release</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a74f539c35ba79655c095ed9b3f1acf26" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a007aace1610114208122a803c0a037b7" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
-        <definition>void neforce::ssl_stream::async_handshake</definition>
-        <argsstring>(io_context &amp;ctx, function&lt; void(error_code)&gt; handler)</argsstring>
-        <name>async_handshake</name>
-        <qualifiedname>neforce::ssl_stream::async_handshake</qualifiedname>
+        <definition>void neforce::ssl_stream::destroy_released</definition>
+        <argsstring>(void *handle) noexcept</argsstring>
+        <name>destroy_released</name>
+        <qualifiedname>neforce::ssl_stream::destroy_released</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
-          <declname>ctx</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(<ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref>)&gt;</type>
-          <declname>handler</declname>
+          <type>void *</type>
+          <declname>handle</declname>
         </param>
         <briefdescription>
-<para>异步TLS握手 </para>
+<para>销毁由 <ref refid="classneforce_1_1ssl__stream_1a5ff13d3cc8daa1f7aa06690ba337391e" kindref="member">release()</ref> 转移所有权的连接对象 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>ctx</parametername>
+<parametername>handle</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>异步 I/O 执行上下文 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>handler</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>完成回调 void(error_code)</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-执行非阻塞TLS握手，由 <ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> 驱动 WANT_READ/WANT_WRITE 重试。 handler 在 <ref refid="classneforce_1_1io__context_1a2d0b05ac1c73237ad2056ef4ed07bc66" kindref="member">io_context::run()</ref> 线程中执行。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="290" column="10"/>
-        <referencedby refid="classneforce_1_1ssl__stream_1a9d4aebad577d1776de8ab9fb770bee28" compoundref="ssl__stream_8hpp" startline="369" endline="371">async_handshake</referencedby>
-        <referencedby refid="classneforce_1_1ssl__stream_1a55dfc5a74e8be66ff00b0b03582925c1" compoundref="ssl__stream_8hpp" startline="350" endline="352">async_handshake</referencedby>
-        <referencedby refid="classneforce_1_1ssl__stream_1a1aa517f49604d9a07e1d2b8e8a8a4e3e" compoundref="ssl__stream_8hpp" startline="379" endline="383">async_handshake</referencedby>
-        <referencedby refid="classneforce_1_1ssl__stream_1a6444a5e1b340e04e20d8db922394e1ba" compoundref="ssl__stream_8hpp" startline="359" endline="363">async_handshake</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a2296f0683b134a71bf4356d6abafeeac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void neforce::ssl_stream::async_handshake</definition>
-        <argsstring>(io_context &amp;ctx, cancellation_slot &amp;slot, function&lt; void(error_code)&gt; handler)</argsstring>
-        <name>async_handshake</name>
-        <qualifiedname>neforce::ssl_stream::async_handshake</qualifiedname>
-        <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
-          <declname>ctx</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref> &amp;</type>
-          <declname>slot</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(<ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref>)&gt;</type>
-          <declname>handler</declname>
-        </param>
-        <briefdescription>
-<para>异步TLS握手（带取消槽） </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>ctx</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>异步 I/O 执行上下文 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>slot</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>取消槽 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>handler</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>完成回调 void(error_code) </para>
+<para><ref refid="classneforce_1_1ssl__stream_1a5ff13d3cc8daa1f7aa06690ba337391e" kindref="member">release()</ref> 返回的句柄，可为空 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -887,106 +1340,26 @@ uintptr_t</definition>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="298" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="332" column="10"/>
+        <references refid="classneforce_1_1ssl__stream_1a007aace1610114208122a803c0a037b7">destroy_released</references>
+        <referencedby refid="classneforce_1_1ssl__stream_1a007aace1610114208122a803c0a037b7">destroy_released</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1aa182b58bffd104f15dda3b7b73eeccbc" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
-        <type>void</type>
-        <definition>void neforce::ssl_stream::async_read</definition>
-        <argsstring>(io_context &amp;ctx, memory_view&lt; char &gt; buffer, function&lt; void(error_code, size_t)&gt; handler) override</argsstring>
-        <name>async_read</name>
-        <qualifiedname>neforce::ssl_stream::async_read</qualifiedname>
-        <reimplements refid="classneforce_1_1async__stream_1a7f845e8b1a117c2f5033603d007f0c38">async_read</reimplements>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a40f6c4a451a3b7ec3b8465c7f71895a9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; void &gt; &gt;</type>
+        <definition>task&lt; result&lt; void &gt; &gt; neforce::ssl_stream::async_handshake</definition>
+        <argsstring>(cancellation_slot slot={})</argsstring>
+        <name>async_handshake</name>
+        <qualifiedname>neforce::ssl_stream::async_handshake</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
-          <declname>ctx</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; char &gt;</type>
-          <declname>buffer</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(<ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref>, <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref>)&gt;</type>
-          <declname>handler</declname>
-        </param>
-        <briefdescription>
-<para>异步SSL读取 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>ctx</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>异步 I/O 执行上下文 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>buffer</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>接收缓冲区 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>handler</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>完成回调 void(error_code, size_t bytes_transferred)</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-从SSL流异步读取解密数据。 handler 在 <ref refid="classneforce_1_1io__context_1a2d0b05ac1c73237ad2056ef4ed07bc66" kindref="member">io_context::run()</ref> 线程中执行。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="309" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a4e7622ba70d0a1cdfa1e03d369e50e9f" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
-        <type>void</type>
-        <definition>void neforce::ssl_stream::async_read</definition>
-        <argsstring>(io_context &amp;ctx, memory_view&lt; char &gt; buffer, cancellation_slot &amp;slot, function&lt; void(error_code, size_t)&gt; handler) override</argsstring>
-        <name>async_read</name>
-        <qualifiedname>neforce::ssl_stream::async_read</qualifiedname>
-        <reimplements refid="classneforce_1_1async__stream_1ac2ec44c1f9dda962b027aeaa44047684">async_read</reimplements>
-        <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
-          <declname>ctx</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; char &gt;</type>
-          <declname>buffer</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref> &amp;</type>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
           <declname>slot</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(<ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref>, <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref>)&gt;</type>
-          <declname>handler</declname>
+          <defval>{}</defval>
         </param>
         <briefdescription>
-<para>异步SSL读取（带取消槽） </para>
+<para>异步 TLS 握手 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>ctx</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>异步 I/O 执行上下文 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>buffer</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>接收缓冲区 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
 <parameternamelist>
 <parametername>slot</parametername>
 </parameternamelist>
@@ -994,339 +1367,137 @@ uintptr_t</definition>
 <para>取消槽 </para>
 </parameterdescription>
 </parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>handler</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>完成回调 void(error_code, size_t bytes_transferred) </para>
-</parameterdescription>
-</parameteritem>
 </parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="318" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a4fe64ed7d3e54e6a44108da02237b0c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
-        <type>void</type>
-        <definition>void neforce::ssl_stream::async_write</definition>
-        <argsstring>(io_context &amp;ctx, memory_view&lt; const char &gt; buffer, function&lt; void(error_code, size_t)&gt; handler) override</argsstring>
-        <name>async_write</name>
-        <qualifiedname>neforce::ssl_stream::async_write</qualifiedname>
-        <reimplements refid="classneforce_1_1async__stream_1a91ccbec10a037c057e0a4441e640f347">async_write</reimplements>
-        <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
-          <declname>ctx</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const char &gt;</type>
-          <declname>buffer</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(<ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref>, <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref>)&gt;</type>
-          <declname>handler</declname>
-        </param>
-        <briefdescription>
-<para>异步SSL写入 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>ctx</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>异步 I/O 执行上下文 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>buffer</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>发送缓冲区 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>handler</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>完成回调 void(error_code, size_t bytes_transferred)</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-向SSL流异步写入加密数据。 handler 在 <ref refid="classneforce_1_1io__context_1a2d0b05ac1c73237ad2056ef4ed07bc66" kindref="member">io_context::run()</ref> 线程中执行。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="330" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a0f2bb74e6ba00553a0e328034d4122c6" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
-        <type>void</type>
-        <definition>void neforce::ssl_stream::async_write</definition>
-        <argsstring>(io_context &amp;ctx, memory_view&lt; const char &gt; buffer, cancellation_slot &amp;slot, function&lt; void(error_code, size_t)&gt; handler) override</argsstring>
-        <name>async_write</name>
-        <qualifiedname>neforce::ssl_stream::async_write</qualifiedname>
-        <reimplements refid="classneforce_1_1async__stream_1ab02da40de9fb90b4db5acc4a3efad235">async_write</reimplements>
-        <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
-          <declname>ctx</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const char &gt;</type>
-          <declname>buffer</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref> &amp;</type>
-          <declname>slot</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(<ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref>, <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref>)&gt;</type>
-          <declname>handler</declname>
-        </param>
-        <briefdescription>
-<para>异步SSL写入（带取消槽） </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>ctx</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>异步 I/O 执行上下文 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>buffer</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>发送缓冲区 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>slot</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>取消槽 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>handler</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>完成回调 void(error_code, size_t bytes_transferred) </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
+<simplesect kind="return"><para>握手成功返回空，失败返回错误码 </para>
+</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="340" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a55dfc5a74e8be66ff00b0b03582925c1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename Token</type>
-          </param>
-          <param>
-            <type><ref refid="group___type_traits_utilities_1ga92c50bf8e7847d7337041d7de81c3336" kindref="member">enable_if_t</ref>&lt;!<ref refid="group___type_traits_utilities_1gaa8a9c7168b974b877ec67d99e9bf5d8c" kindref="member">is_same_v</ref>&lt; <ref refid="group___type_attribute_operations_1ga63500a8dd0f79ce1c721aebb8023ce89" kindref="member">decay_t</ref>&lt; Token &gt;, <ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(<ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref>)&gt; &gt;, int &gt;</type>
-            <defval>0</defval>
-          </param>
-        </templateparamlist>
-        <type>void</type>
-        <definition>void neforce::ssl_stream::async_handshake</definition>
-        <argsstring>(io_context &amp;ctx, Token &amp;&amp;token)</argsstring>
-        <name>async_handshake</name>
-        <qualifiedname>neforce::ssl_stream::async_handshake</qualifiedname>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a81cb6899f95db60b42c3db403f116bb3" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; result&lt; size_t &gt; &gt; neforce::ssl_stream::async_read_some</definition>
+        <argsstring>(memory_view&lt; char &gt; buffer, cancellation_slot slot={}) override</argsstring>
+        <name>async_read_some</name>
+        <qualifiedname>neforce::ssl_stream::async_read_some</qualifiedname>
+        <reimplements refid="classneforce_1_1stream_1a4d24e7f4ee7179a02f7cb2b76c48dce7">async_read_some</reimplements>
         <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
-          <declname>ctx</declname>
+          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; char &gt;</type>
+          <declname>buffer</declname>
         </param>
         <param>
-          <type>Token &amp;&amp;</type>
-          <declname>token</declname>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+          <defval>{}</defval>
         </param>
         <briefdescription>
-<para>异步TLS握手—任意可调用对象 </para>
+<para>异步 SSL 读取 </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
+<para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>Token</parametername>
+<parametername>buffer</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>可调用对象类型，需满足 void(error_code) 签名 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>ctx</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>异步 I/O 执行上下文 </para>
+<para>接收缓冲区 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>token</parametername>
+<parametername>slot</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>完成令牌 </para>
+<para>取消槽 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="350" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="350" bodyend="352"/>
-        <references refid="classneforce_1_1ssl__stream_1a74f539c35ba79655c095ed9b3f1acf26">async_handshake</references>
-        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a6444a5e1b340e04e20d8db922394e1ba" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>auto</type>
-        <definition>auto neforce::ssl_stream::async_handshake</definition>
-        <argsstring>(io_context &amp;ctx, use_future_t)</argsstring>
-        <name>async_handshake</name>
-        <qualifiedname>neforce::ssl_stream::async_handshake</qualifiedname>
-        <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
-          <declname>ctx</declname>
-        </param>
-        <param>
-          <type><ref refid="structneforce_1_1use__future__t" kindref="compound">use_future_t</ref></type>
-        </param>
-        <briefdescription>
-<para>异步TLS握手—use_future </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>ctx</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>异步 I/O 执行上下文 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><ref refid="classneforce_1_1future_3_01void_01_4" kindref="compound">future&lt;void&gt;</ref> 异步操作结果 </para>
+<simplesect kind="return"><para>读取字节数或错误码，返回 0 表示对端已关闭 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="359" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="359" bodyend="363"/>
-        <references refid="classneforce_1_1ssl__stream_1a74f539c35ba79655c095ed9b3f1acf26">async_handshake</references>
-        <references refid="group___completion_tokens_1gaafbc7286fd3f854ce9cd93be9ade5a0f" compoundref="async__result_8hpp" startline="37" endline="37">neforce::use_future</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="348" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a9d4aebad577d1776de8ab9fb770bee28" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>void</type>
-        <definition>void neforce::ssl_stream::async_handshake</definition>
-        <argsstring>(io_context &amp;ctx, detached_t)</argsstring>
-        <name>async_handshake</name>
-        <qualifiedname>neforce::ssl_stream::async_handshake</qualifiedname>
+      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a6567fefc8ceadbd802673b63acba50c9" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; result&lt; size_t &gt; &gt; neforce::ssl_stream::async_write_some</definition>
+        <argsstring>(memory_view&lt; const char &gt; buffer, cancellation_slot slot={}) override</argsstring>
+        <name>async_write_some</name>
+        <qualifiedname>neforce::ssl_stream::async_write_some</qualifiedname>
+        <reimplements refid="classneforce_1_1stream_1adbaf5253e30887b2fa8dc616c29b896b">async_write_some</reimplements>
         <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
-          <declname>ctx</declname>
+          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const char &gt;</type>
+          <declname>buffer</declname>
         </param>
         <param>
-          <type><ref refid="structneforce_1_1detached__t" kindref="compound">detached_t</ref></type>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+          <defval>{}</defval>
         </param>
         <briefdescription>
-<para>异步TLS握手—detached（即发即忘） </para>
+<para>异步 SSL 写入 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>ctx</parametername>
+<parametername>buffer</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>异步 I/O 执行上下文 </para>
+<para>发送缓冲区 </para>
 </parameterdescription>
 </parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="369" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="369" bodyend="371"/>
-        <references refid="classneforce_1_1ssl__stream_1a74f539c35ba79655c095ed9b3f1acf26">async_handshake</references>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__stream_1a1aa517f49604d9a07e1d2b8e8a8a4e3e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>auto</type>
-        <definition>auto neforce::ssl_stream::async_handshake</definition>
-        <argsstring>(io_context &amp;ctx, use_awaitable_t)</argsstring>
-        <name>async_handshake</name>
-        <qualifiedname>neforce::ssl_stream::async_handshake</qualifiedname>
-        <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
-          <declname>ctx</declname>
-        </param>
-        <param>
-          <type><ref refid="structneforce_1_1use__awaitable__t" kindref="compound">use_awaitable_t</ref></type>
-        </param>
-        <briefdescription>
-<para>异步TLS握手—use_awaitable </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
+<parameteritem>
 <parameternamelist>
-<parametername>ctx</parametername>
+<parametername>slot</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>异步 I/O 执行上下文 </para>
+<para>取消槽 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="classneforce_1_1awaitable_3_01void_01_4" kindref="compound">awaitable&lt;void&gt;</ref> 可协程等待的结果 </para>
+<simplesect kind="return"><para>写入字节数或错误码 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="379" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="379" bodyend="383"/>
-        <references refid="classneforce_1_1ssl__stream_1a74f539c35ba79655c095ed9b3f1acf26">async_handshake</references>
-        <references refid="group___completion_tokens_1ga0bccacf234e02a99dde8373671701a74" compoundref="use__awaitable_8hpp" startline="27" endline="27">neforce::use_awaitable</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="356" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>SSL/TLS流封装类 </para>
+<para>SSL/TLS 流封装类 </para>
     </briefdescription>
     <detaileddescription>
-<para>提供加密通信流的接口。 需要先建立TCP连接，然后在连接上建立SSL/TLS会话。</para>
+<para>提供加密通信流的接口。 需要先建立 TCP 连接，然后在连接上建立 SSL/TLS 会话。</para>
 <para>主要功能：<itemizedlist>
-<listitem><para>SSL/TLS握手</para>
+<listitem><para>SSL/TLS 握手</para>
 </listitem><listitem><para>加密数据读写</para>
 </listitem><listitem><para>证书验证</para>
-</listitem><listitem><para>SNI（服务器名称指示）支持</para>
+</listitem><listitem><para>SNI 支持</para>
 </listitem><listitem><para>密码套件和协议版本查询</para>
-</listitem><listitem><para>非阻塞I/O支持 </para>
+</listitem><listitem><para>非阻塞 I/O 支持 </para>
 </listitem></itemizedlist>
 </para>
     </detaileddescription>
     <inheritancegraph>
-      <node id="2">
-        <label>neforce::async_stream</label>
-        <link refid="classneforce_1_1async__stream"/>
-      </node>
       <node id="1">
         <label>neforce::ssl_stream</label>
         <link refid="classneforce_1_1ssl__stream"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::stream</label>
+        <link refid="classneforce_1_1stream"/>
       </node>
     </inheritancegraph>
     <collaborationgraph>
-      <node id="2">
-        <label>neforce::async_stream</label>
-        <link refid="classneforce_1_1async__stream"/>
+      <node id="3">
+        <label>neforce::reactor</label>
+        <link refid="classneforce_1_1reactor"/>
       </node>
       <node id="1">
         <label>neforce::ssl_stream</label>
@@ -1334,61 +1505,76 @@ uintptr_t</definition>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
+      <node id="2">
+        <label>neforce::stream</label>
+        <link refid="classneforce_1_1stream"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>reactor_</edgelabel>
+        </childnode>
+      </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="39" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="39" bodyend="385"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" line="43" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_stream.hpp" bodystart="43" bodyend="358"/>
     <listofallmembers>
       <member refid="classneforce_1_1ssl__stream_1a8a83740a3ce385d9362fda5f47e87a38" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>accept</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a74f539c35ba79655c095ed9b3f1acf26" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>async_handshake</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a2296f0683b134a71bf4356d6abafeeac" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>async_handshake</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a55dfc5a74e8be66ff00b0b03582925c1" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>async_handshake</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a6444a5e1b340e04e20d8db922394e1ba" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>async_handshake</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a9d4aebad577d1776de8ab9fb770bee28" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>async_handshake</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a1aa517f49604d9a07e1d2b8e8a8a4e3e" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>async_handshake</name></member>
-      <member refid="classneforce_1_1ssl__stream_1aa182b58bffd104f15dda3b7b73eeccbc" prot="public" virt="virtual"><scope>neforce::ssl_stream</scope><name>async_read</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a4e7622ba70d0a1cdfa1e03d369e50e9f" prot="public" virt="virtual"><scope>neforce::ssl_stream</scope><name>async_read</name></member>
-      <member refid="classneforce_1_1async__stream_1af363ab413274c2c921e5c85f439fe531" prot="public" virt="non-virtual" ambiguityscope="neforce::async_stream::"><scope>neforce::ssl_stream</scope><name>async_read</name></member>
-      <member refid="classneforce_1_1async__stream_1aac0411a9c4cfcf3e3acf2db55fe45067" prot="public" virt="non-virtual" ambiguityscope="neforce::async_stream::"><scope>neforce::ssl_stream</scope><name>async_read</name></member>
-      <member refid="classneforce_1_1async__stream_1ab6d9164d88a6c26d6bac7c0c8ad9a994" prot="public" virt="non-virtual" ambiguityscope="neforce::async_stream::"><scope>neforce::ssl_stream</scope><name>async_read</name></member>
-      <member refid="classneforce_1_1async__stream_1af7234d2a618f53a94eefc322dc2396ba" prot="public" virt="non-virtual" ambiguityscope="neforce::async_stream::"><scope>neforce::ssl_stream</scope><name>async_read</name></member>
-      <member refid="classneforce_1_1async__stream_1a254b55f24e99e42840788a11ee73b5b6" prot="public" virt="non-virtual" ambiguityscope="neforce::async_stream::"><scope>neforce::ssl_stream</scope><name>async_read</name></member>
-      <member refid="classneforce_1_1async__stream_1a469997cca6e819b2312d6c87d9a48af1" prot="public" virt="non-virtual" ambiguityscope="neforce::async_stream::"><scope>neforce::ssl_stream</scope><name>async_read</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a4fe64ed7d3e54e6a44108da02237b0c3" prot="public" virt="virtual"><scope>neforce::ssl_stream</scope><name>async_write</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a0f2bb74e6ba00553a0e328034d4122c6" prot="public" virt="virtual"><scope>neforce::ssl_stream</scope><name>async_write</name></member>
-      <member refid="classneforce_1_1async__stream_1a624256deadc1e290301e2d69e94cfc21" prot="public" virt="non-virtual" ambiguityscope="neforce::async_stream::"><scope>neforce::ssl_stream</scope><name>async_write</name></member>
-      <member refid="classneforce_1_1async__stream_1aa17076a09efe79ef5b838d79ea74a4c3" prot="public" virt="non-virtual" ambiguityscope="neforce::async_stream::"><scope>neforce::ssl_stream</scope><name>async_write</name></member>
-      <member refid="classneforce_1_1async__stream_1af6891cdbbaec583e9c834e53c2858aad" prot="public" virt="non-virtual" ambiguityscope="neforce::async_stream::"><scope>neforce::ssl_stream</scope><name>async_write</name></member>
-      <member refid="classneforce_1_1async__stream_1a4c44a6f32907354ef70a018a7d0ea38c" prot="public" virt="non-virtual" ambiguityscope="neforce::async_stream::"><scope>neforce::ssl_stream</scope><name>async_write</name></member>
-      <member refid="classneforce_1_1async__stream_1ad26516ab34705abca0a29a8489bcb610" prot="public" virt="non-virtual" ambiguityscope="neforce::async_stream::"><scope>neforce::ssl_stream</scope><name>async_write</name></member>
+      <member refid="classneforce_1_1ssl__stream_1ab70c835438977468d415beb403b38f9f" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>alpn_negotiated</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a40f6c4a451a3b7ec3b8465c7f71895a9" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>async_handshake</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a81cb6899f95db60b42c3db403f116bb3" prot="public" virt="virtual"><scope>neforce::ssl_stream</scope><name>async_read_some</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a6567fefc8ceadbd802673b63acba50c9" prot="public" virt="virtual"><scope>neforce::ssl_stream</scope><name>async_write_some</name></member>
+      <member refid="classneforce_1_1stream_1afcdd767ffc3cfda52723b70bb6ad8e6a" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>bind_reactor</name></member>
+      <member refid="classneforce_1_1ssl__stream_1acb2479dd9a620431616fcc5980a7fa8c" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>cipher_name</name></member>
       <member refid="classneforce_1_1ssl__stream_1a1ace10d145ebdb53c818422ef316e447" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>close</name></member>
+      <member refid="classneforce_1_1ssl__stream_1ad5d16350aa57a3f32f490b3b6ff18c54" prot="private" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>config_</name></member>
       <member refid="classneforce_1_1ssl__stream_1ac03c6ab2f02b8f34741fc670a326e0a8" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>connect</name></member>
-      <member refid="classneforce_1_1ssl__stream_1aac225879636aa24a1b5628eda6f09703" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>get_alpn_negotiated</name></member>
-      <member refid="classneforce_1_1ssl__stream_1ac9a08fe1effacd1e41af93b051fad6d8" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>get_cipher_name</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a8df9837246593e6360f36c7cb22cdcc1" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>get_peer_certificate</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a255352a61072fb564cca3555da29f8a4" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>get_version</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a73741daa6da4491e85d2c108bcde99c5" prot="private" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>handle_ssl_error</name></member>
+      <member refid="classneforce_1_1ssl__stream_1abbbe8d628acdad70d36b4ad7fadc6d50" prot="private" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>connection_</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a007aace1610114208122a803c0a037b7" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>destroy_released</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a62aef7570c6cd7ce7e1a97e295135f26" prot="private" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>dtls_</name></member>
+      <member refid="classneforce_1_1ssl__stream_1af8fa5998fa14e35f977247437ec18c08" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>early_data_accepted</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a7442d311f251a2ad8efe35beb44f5205" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>export_keying_material</name></member>
+      <member refid="classneforce_1_1stream_1aba1e2fac2fe4894e12ae8a6739ffff54" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>get_reactor</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a25b0e8589abb288c2e4057794c1a8dc7" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>is_dtls</name></member>
+      <member refid="classneforce_1_1ssl__stream_1ae2d02d22fa0a957ddd76e423fcdd4dd9" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>is_dtls13</name></member>
+      <member refid="classneforce_1_1ssl__stream_1abff6bf6fa142b250c875cd205319c7b3" prot="private" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>is_dtls13_</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a6521be61c8e28349fef5b16774bc70ae" prot="private" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>is_dtls_</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a6dfd02b1b54f97cec1e039813aed7a8a" prot="private" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>is_server_</name></member>
       <member refid="classneforce_1_1ssl__stream_1acc1af28e5bd4f43ca276b6632557c2fa" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>is_valid</name></member>
       <member refid="classneforce_1_1ssl__stream_1afc8b8b9e85e203c0013fbeb617f068c3" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>last_error</name></member>
       <member refid="classneforce_1_1ssl__stream_1a82a438628a054fef96b4ae730812510b" prot="private" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>last_error_</name></member>
-      <member refid="classneforce_1_1ssl__stream_1abaa8729846f6360bbd55aa7409ae519c" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>native_handle</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a16f5cd9762f7b18f6ec76ebac704a978" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>native_handle_type</name></member>
+      <member refid="classneforce_1_1stream_1aa9b03fc4c37d90077ad53c516dd03856" prot="public" virt="virtual"><scope>neforce::ssl_stream</scope><name>model</name></member>
+      <member refid="classneforce_1_1ssl__stream_1aa8ab65040b4fbc32d182166dd1d6b797" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>native_handle</name></member>
       <member refid="classneforce_1_1ssl__stream_1aa4ad0e9c9d5f30a84795d4035c7f934e" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>operator bool</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a944c009bbe6e26d50026288b9fb4ecd2" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1ssl__stream_1ab43b1409ce4d2ed8f37471b7b1ea4bb0" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1ssl__stream_1abaefb04f40f1f1cf13922c00db59bbf3" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>peer_certificate</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a308e5b015e9320750aa6550987afb6db" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>peer_ocsp_responses</name></member>
       <member refid="classneforce_1_1ssl__stream_1ae6a1f29bf44ddbd33b4d458e01eaf361" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>pending</name></member>
+      <member refid="classneforce_1_1ssl__stream_1afefbba61ad7a7e28ccb6f2253dc104d5" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>poll_session_tickets</name></member>
+      <member refid="classneforce_1_1ssl__stream_1ab272f96b18c4104f1777144996015b67" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>protocol_version</name></member>
+      <member refid="classneforce_1_1stream_1a97d884f6b26279f1e5ee3bb172629e65" prot="protected" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>reactor_</name></member>
       <member refid="classneforce_1_1ssl__stream_1a6da6c9e456f0b4529d409c2011d2d2bd" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>read</name></member>
       <member refid="classneforce_1_1ssl__stream_1a5cf435013e4c1a6848c405232acee4a1" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>read_all</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a821da86e788403077dcbad481eba648f" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>release</name></member>
+      <member refid="classneforce_1_1stream_1af5ca91e4d5cb76efe2185a7ea1e4f313" prot="public" virt="virtual"><scope>neforce::ssl_stream</scope><name>read_into</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a5ff13d3cc8daa1f7aa06690ba337391e" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>release</name></member>
       <member refid="classneforce_1_1ssl__stream_1aa96b723c1449573b471e6809567e0d95" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>reset</name></member>
-      <member refid="classneforce_1_1ssl__stream_1ac713e7d3ea5e9db690050a35ee300ae0" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>set_fd</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a1e390d2bca53e3c65c6845510154c8f0" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>session</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a7cd439e90b5cf8776de3a847cdcda3c1" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>session_resumable</name></member>
+      <member refid="classneforce_1_1ssl__stream_1af5cad4e4b1ca2dded8110c9b30392666" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>session_reused</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a3cb51b5969d1070ccf338b94e32fbcbb" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>set_fd</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a4fb18c5a700966fac4548ae050ec4f69" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>set_io_deadline</name></member>
+      <member refid="classneforce_1_1ssl__stream_1ae92a6ff9bc414ab4a5eb273ce5140b04" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>set_io_deadline</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a1cbba3c897805c072e45070e042c66a3" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>set_peer_identity</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a77813766b6a59b280233d67719a56ac7" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>set_server_sni</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a91eaca10de0d070d5a06814c7b2aab20" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>set_session</name></member>
       <member refid="classneforce_1_1ssl__stream_1ad829f33b8a41fa5924fcae06683ab505" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>set_sni_hostname</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a4620eb55b97f7acbf9d7067cca784018" prot="private" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>ssl_</name></member>
-      <member refid="classneforce_1_1ssl__stream_1ac0dbc6ed0b8747eeb2dcc367c16346b8" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>ssl_stream</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a85ecc022a3a4fb76d6fa56e51211e0f9" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>shutdown</name></member>
+      <member refid="classneforce_1_1ssl__stream_1afac23afb32f11394dda7ec46e9fc69fb" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>ssl_stream</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a4d8d99a218742ffcd037f51792e7d3c0" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>ssl_stream</name></member>
       <member refid="classneforce_1_1ssl__stream_1a42482764780b1f4fb5163c87ef6534ae" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>ssl_stream</name></member>
-      <member refid="classneforce_1_1ssl__stream_1ad2d42cd37616423c10f9bdbdbdb63189" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>ssl_stream</name></member>
       <member refid="classneforce_1_1ssl__stream_1af044703307b11705fcc3fa11535e5a80" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>verify_peer</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a108922dd50574dca420ae17ff181a3bb" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>version</name></member>
       <member refid="classneforce_1_1ssl__stream_1ad9628109a1c35ce537909f9bdb8b4788" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>write</name></member>
       <member refid="classneforce_1_1ssl__stream_1a7e47052521b63a0c5fcef5c237a02f4d" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>write_all</name></member>
-      <member refid="classneforce_1_1ssl__stream_1a4cb9f8ad0142523d1bf404de3adc2ecc" prot="private" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>x509_ptr</name></member>
-      <member refid="classneforce_1_1async__stream_1a5f85f4f4606e9d26f269ee668daf041c" prot="public" virt="virtual"><scope>neforce::ssl_stream</scope><name>~async_stream</name></member>
+      <member refid="classneforce_1_1ssl__stream_1a91307787749120681c21e91540c59400" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>write_early_data</name></member>
+      <member refid="classneforce_1_1ssl__stream_1af0487dac94c52bd1e8758e9fab956312" prot="public" virt="non-virtual"><scope>neforce::ssl_stream</scope><name>~ssl_stream</name></member>
+      <member refid="classneforce_1_1stream_1a6cc45e24dbad80418d3b5bc9e28b6477" prot="public" virt="virtual"><scope>neforce::ssl_stream</scope><name>~stream</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

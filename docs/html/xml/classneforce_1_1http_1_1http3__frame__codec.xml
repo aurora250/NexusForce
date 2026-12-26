@@ -1,0 +1,302 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http3__frame__codec" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::http3_frame_codec</compoundname>
+    <includes refid="http3__protocol_8hpp" local="no">http3_protocol.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__frame__codec_1a2021964e81f6b1461ff30e82b884ef55" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::http::http3_frame_codec::encode</definition>
+        <argsstring>(http3_frame_type type, string_view payload)</argsstring>
+        <name>encode</name>
+        <qualifiedname>neforce::http::http3_frame_codec::encode</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p3_1ga8b28c5c2dea9a4f1bc8b887a8dbb3b8e" kindref="member">http3_frame_type</ref></type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>payload</declname>
+        </param>
+        <briefdescription>
+<para>编码一个 HTTP/3 帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>帧类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>payload</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>帧负载 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>线上字节 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="129" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__frame__codec_1aff73324a8ce23df5f25903b9ca4383d0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::http::http3_frame_codec::decode</definition>
+        <argsstring>(byte_reader &amp;cursor, http3_frame &amp;frame, http3_error &amp;error)</argsstring>
+        <name>decode</name>
+        <qualifiedname>neforce::http::http3_frame_codec::decode</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1byte__reader" kindref="compound">byte_reader</ref> &amp;</type>
+          <declname>cursor</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http3__frame" kindref="compound">http3_frame</ref> &amp;</type>
+          <declname>frame</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p3_1ga60970e0db5a69fc0d5bb0bcb7d48054e" kindref="member">http3_error</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+<para>从字节读取器解码一个帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cursor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入读取器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出帧 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出错误码 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回 true，数据不足返回 false，格式错误返回 false 并设置错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="138" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__frame__codec_1a4463fcc9eb59ff0d82c21b857959dfba" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::http::http3_frame_codec::encode_settings</definition>
+        <argsstring>(const http3_settings &amp;settings)</argsstring>
+        <name>encode_settings</name>
+        <qualifiedname>neforce::http::http3_frame_codec::encode_settings</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http3__settings" kindref="compound">http3_settings</ref> &amp;</type>
+          <declname>settings</declname>
+        </param>
+        <briefdescription>
+<para>编码 SETTINGS 帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>settings</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>设置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>SETTINGS 帧字节 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="145" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__frame__codec_1a82ae94182db58514dfd8bd3914c0efb5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::http::http3_frame_codec::decode_settings</definition>
+        <argsstring>(string_view payload, http3_settings &amp;settings, http3_error &amp;error)</argsstring>
+        <name>decode_settings</name>
+        <qualifiedname>neforce::http::http3_frame_codec::decode_settings</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>payload</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http3__settings" kindref="compound">http3_settings</ref> &amp;</type>
+          <declname>settings</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p3_1ga60970e0db5a69fc0d5bb0bcb7d48054e" kindref="member">http3_error</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+<para>解码 SETTINGS 帧负载 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>payload</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>帧负载 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>settings</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出设置 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出错误码 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="154" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__frame__codec_1aee1d53517979b94172742cf7a22439ba" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::http::http3_frame_codec::encode_data</definition>
+        <argsstring>(string_view data)</argsstring>
+        <name>encode_data</name>
+        <qualifiedname>neforce::http::http3_frame_codec::encode_data</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>构造 DATA 帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>正文字节 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>帧字节 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="161" column="24"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__frame__codec_1ab5c557fb74ae63e9b6c5568aab5930ad" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::http::http3_frame_codec::encode_goaway</definition>
+        <argsstring>(uint64_t stream_id)</argsstring>
+        <name>encode_goaway</name>
+        <qualifiedname>neforce::http::http3_frame_codec::encode_goaway</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <briefdescription>
+<para>构造 GOAWAY 帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最后一个可处理流 ID </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>帧字节 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="168" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__frame__codec_1a5569148fc6c47e9d03acdcc169edb8d0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::http::http3_frame_codec::encode_max_push_id</definition>
+        <argsstring>(uint64_t push_id)</argsstring>
+        <name>encode_max_push_id</name>
+        <qualifiedname>neforce::http::http3_frame_codec::encode_max_push_id</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>push_id</declname>
+        </param>
+        <briefdescription>
+<para>构造 MAX_PUSH_ID 帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>push_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最大推送 ID </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>帧字节 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="175" column="24"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>HTTP/3 帧与 SETTINGS 编解码 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="121" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="121" bodyend="176"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http3__frame__codec_1aff73324a8ce23df5f25903b9ca4383d0" prot="public" virt="non-virtual"><scope>neforce::http::http3_frame_codec</scope><name>decode</name></member>
+      <member refid="classneforce_1_1http_1_1http3__frame__codec_1a82ae94182db58514dfd8bd3914c0efb5" prot="public" virt="non-virtual"><scope>neforce::http::http3_frame_codec</scope><name>decode_settings</name></member>
+      <member refid="classneforce_1_1http_1_1http3__frame__codec_1a2021964e81f6b1461ff30e82b884ef55" prot="public" virt="non-virtual"><scope>neforce::http::http3_frame_codec</scope><name>encode</name></member>
+      <member refid="classneforce_1_1http_1_1http3__frame__codec_1aee1d53517979b94172742cf7a22439ba" prot="public" virt="non-virtual"><scope>neforce::http::http3_frame_codec</scope><name>encode_data</name></member>
+      <member refid="classneforce_1_1http_1_1http3__frame__codec_1ab5c557fb74ae63e9b6c5568aab5930ad" prot="public" virt="non-virtual"><scope>neforce::http::http3_frame_codec</scope><name>encode_goaway</name></member>
+      <member refid="classneforce_1_1http_1_1http3__frame__codec_1a5569148fc6c47e9d03acdcc169edb8d0" prot="public" virt="non-virtual"><scope>neforce::http::http3_frame_codec</scope><name>encode_max_push_id</name></member>
+      <member refid="classneforce_1_1http_1_1http3__frame__codec_1a4463fcc9eb59ff0d82c21b857959dfba" prot="public" virt="non-virtual"><scope>neforce::http::http3_frame_codec</scope><name>encode_settings</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

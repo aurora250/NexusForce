@@ -19,6 +19,7 @@ var group___code_point =
       [ "to_char32", "classneforce_1_1codepoint.html#a2ea69f0e57815353fd0909be9ca57798", null ],
       [ "utf16_length", "classneforce_1_1codepoint.html#a3084a68b878b2bfe0eef83fb512cd707", null ],
       [ "utf8_length", "classneforce_1_1codepoint.html#aa02370baaf68b6543230e62836e42c25", null ],
-      [ "value", "classneforce_1_1codepoint.html#a7cee39f969dc9deb67e693d455e50c1f", null ]
+      [ "value", "classneforce_1_1codepoint.html#a7cee39f969dc9deb67e693d455e50c1f", null ],
+      [ "write_utf8", "classneforce_1_1codepoint.html#a6ef8de2a8aea2d2735875683a98db8df", null ]
     ] ]
 ];

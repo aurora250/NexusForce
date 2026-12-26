@@ -1,31 +1,14 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="shared__mutex_8hpp" kind="file" language="C++">
     <compoundname>shared_mutex.hpp</compoundname>
-    <includes refid="mutex_8hpp" local="yes">mutex.hpp</includes>
-    <includedby refid="dns__client_8hpp" local="yes">dns_client.hpp</includedby>
+    <includes refid="mutex_8hpp" local="yes">NeForce/core/sync/mutex.hpp</includes>
+    <includedby refid="dns__resolver_8hpp" local="yes">dns_resolver.hpp</includedby>
     <includedby refid="http__cache_8hpp" local="yes">http_cache.hpp</includedby>
+    <includedby refid="http__server_8hpp" local="yes">http_server.hpp</includedby>
     <includedby refid="session__store_8hpp" local="yes">session_store.hpp</includedby>
     <includedby refid="tcp__server_8hpp" local="yes">tcp_server.hpp</includedby>
     <incdepgraph>
-      <node id="2">
-        <label>mutex.hpp</label>
-        <link refid="mutex_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="1">
-        <label>shared_mutex.hpp</label>
-        <link refid="shared__mutex_8hpp"/>
-        <childnode refid="2" relation="include">
-        </childnode>
-      </node>
       <node id="5">
         <label>NeForce/core/config/c++config.hpp</label>
         <link refid="c_09_09config_8hpp"/>
@@ -44,6 +27,22 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
+      <node id="2">
+        <label>NeForce/core/sync/mutex.hpp</label>
+        <link refid="mutex_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>shared_mutex.hpp</label>
+        <link refid="shared__mutex_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
       <node id="3">
         <label>NeForce/core/typeinfo/type_traits.hpp</label>
         <link refid="type__traits_8hpp"/>
@@ -59,9 +58,6 @@
       <node id="6">
         <label>cassert</label>
       </node>
-      <node id="10">
-        <label>pthread.h</label>
-      </node>
       <node id="9">
         <label>synchapi.h</label>
       </node>
@@ -72,71 +68,147 @@
         <link refid="shared__mutex_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
         </childnode>
       </node>
       <node id="2">
-        <label>dns_client.hpp</label>
-        <link refid="dns__client_8hpp"/>
+        <label>dns_resolver.hpp</label>
+        <link refid="dns__resolver_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="5" relation="include">
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
         </childnode>
       </node>
       <node id="3">
         <label>ftp_client.hpp</label>
-        <link refid="ftp__client_8hpp_source"/>
+        <link refid="ftp__client_8hpp"/>
       </node>
-      <node id="8">
-        <label>http_cache.hpp</label>
-        <link refid="http__cache_8hpp"/>
+      <node id="17">
+        <label>redis_cache.hpp</label>
+        <link refid="redis__cache_8hpp"/>
       </node>
-      <node id="6">
-        <label>http_client.hpp</label>
-        <link refid="http__client_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
+      <node id="22">
+        <label>redis_rate_limiter.hpp</label>
+        <link refid="redis__rate__limiter_8hpp"/>
+      </node>
+      <node id="11">
+        <label>grpc.hpp</label>
+        <link refid="grpc_8hpp"/>
       </node>
       <node id="10">
-        <label>http_server.hpp</label>
-        <link refid="http__server_8hpp"/>
-      </node>
-      <node id="7">
-        <label>reverse_proxy.hpp</label>
-        <link refid="reverse__proxy_8hpp"/>
-      </node>
-      <node id="9">
-        <label>session_store.hpp</label>
-        <link refid="session__store_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
+        <label>http2_client.hpp</label>
+        <link refid="http2__client_8hpp"/>
         <childnode refid="11" relation="include">
         </childnode>
       </node>
-      <node id="11">
-        <label>session_store_redis.hpp</label>
-        <link refid="session__store__redis_8hpp"/>
-      </node>
-      <node id="4">
-        <label>smtp_socket.hpp</label>
-        <link refid="smtp__socket_8hpp"/>
-      </node>
-      <node id="5">
-        <label>tcp_client.hpp</label>
-        <link refid="tcp__client_8hpp"/>
-        <childnode refid="6" relation="include">
+      <node id="16">
+        <label>http_cache.hpp</label>
+        <link refid="http__cache_8hpp"/>
+        <childnode refid="17" relation="include">
         </childnode>
       </node>
       <node id="12">
+        <label>http_client.hpp</label>
+        <link refid="http__client_8hpp"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>http_client_pool.hpp</label>
+        <link refid="http__client__pool_8hpp"/>
+      </node>
+      <node id="18">
+        <label>http_server.hpp</label>
+        <link refid="http__server_8hpp"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>reverse_proxy.hpp</label>
+        <link refid="reverse__proxy_8hpp"/>
+      </node>
+      <node id="19">
+        <label>websocket_proxy.hpp</label>
+        <link refid="websocket__proxy_8hpp"/>
+      </node>
+      <node id="20">
+        <label>session_store.hpp</label>
+        <link refid="session__store_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>session_store_redis.hpp</label>
+        <link refid="session__store__redis_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>websocket_client.hpp</label>
+        <link refid="websocket__client_8hpp"/>
+      </node>
+      <node id="4">
+        <label>smtp_client.hpp</label>
+        <link refid="smtp__client_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>smtp_queue.hpp</label>
+        <link refid="smtp__queue_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>smtp_relay.hpp</label>
+        <link refid="smtp__relay_8hpp"/>
+      </node>
+      <node id="7">
+        <label>smtp_security.hpp</label>
+        <link refid="smtp__security_8hpp"/>
+      </node>
+      <node id="24">
+        <label>smtp_server.hpp</label>
+        <link refid="smtp__server_8hpp"/>
+      </node>
+      <node id="8">
+        <label>smtp_transport_policy.hpp</label>
+        <link refid="smtp__transport__policy_8hpp"/>
+      </node>
+      <node id="9">
+        <label>tcp_client.hpp</label>
+        <link refid="tcp__client_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
         <label>tcp_server.hpp</label>
         <link refid="tcp__server_8hpp"/>
-        <childnode refid="10" relation="include">
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
         </childnode>
       </node>
     </invincdepgraph>
@@ -151,11 +223,11 @@
 <para>此文件提供了共享互斥锁和共享锁的实现。 </para>
     </detaileddescription>
     <programlisting>
-<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>NEFORCE_CORE_ASYNC_SHARED_MUTEX_HPP__</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_CORE_ASYNC_SHARED_MUTEX_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>NEFORCE_CORE_SYNC_SHARED_MUTEX_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_CORE_SYNC_SHARED_MUTEX_HPP__</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
 <codeline lineno="10"><highlight class="normal"></highlight></codeline>
-<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="mutex_8hpp" kindref="compound">mutex.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="mutex_8hpp" kindref="compound">NeForce/core/sync/mutex.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="12"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
 <codeline lineno="13"><highlight class="normal"></highlight></codeline>
 <codeline lineno="19"><highlight class="normal"></highlight></codeline>
@@ -163,7 +235,7 @@
 <codeline lineno="26"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">shared_mutex_base<sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>mutex_base<sp/>{};</highlight></codeline>
 <codeline lineno="27"><highlight class="normal"></highlight></codeline>
 <codeline lineno="28"><highlight class="normal"></highlight></codeline>
-<codeline lineno="36" refid="classneforce_1_1shared__mutex" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">NEFORCE_API<sp/><ref refid="classneforce_1_1shared__mutex_1a5e2c44aa6ff8fd3f98b5a9374321a2bb" kindref="member">shared_mutex</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>shared_mutex_base<sp/>{</highlight></codeline>
+<codeline lineno="36" refid="classneforce_1_1shared__mutex" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">NEFORCE_API<sp/><ref refid="classneforce_1_1shared__mutex_1a40f73b67aea8b42ba07fa118850dd601" kindref="member">shared_mutex</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>shared_mutex_base<sp/>{</highlight></codeline>
 <codeline lineno="37"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="41" refid="classneforce_1_1shared__mutex_1ab39c13207214f1984c5ae10649fd4233" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1shared__mutex_1ab39c13207214f1984c5ae10649fd4233" kindref="member">native_handle_type</ref><sp/>=</highlight></codeline>
 <codeline lineno="42"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>NEFORCE_PLATFORM_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
@@ -176,35 +248,35 @@
 <codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1ab39c13207214f1984c5ae10649fd4233" kindref="member">native_handle_type</ref><sp/>shared_mutex_;<sp/></highlight></codeline>
 <codeline lineno="50"><highlight class="normal"></highlight></codeline>
 <codeline lineno="51"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="55" refid="classneforce_1_1shared__mutex_1a5e2c44aa6ff8fd3f98b5a9374321a2bb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__mutex_1a5e2c44aa6ff8fd3f98b5a9374321a2bb" kindref="member">shared_mutex</ref>();</highlight></codeline>
+<codeline lineno="55" refid="classneforce_1_1shared__mutex_1a40f73b67aea8b42ba07fa118850dd601" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__mutex_1a40f73b67aea8b42ba07fa118850dd601" kindref="member">shared_mutex</ref>()<sp/>noexcept;</highlight></codeline>
 <codeline lineno="56"><highlight class="normal"></highlight></codeline>
-<codeline lineno="60" refid="classneforce_1_1shared__mutex_1a152c87e714a60279da4e7a1afe81b6db" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__mutex_1a152c87e714a60279da4e7a1afe81b6db" kindref="member">~shared_mutex</ref>();</highlight></codeline>
+<codeline lineno="60" refid="classneforce_1_1shared__mutex_1a152c87e714a60279da4e7a1afe81b6db" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>~<ref refid="classneforce_1_1shared__mutex_1a40f73b67aea8b42ba07fa118850dd601" kindref="member">shared_mutex</ref>();</highlight></codeline>
 <codeline lineno="61"><highlight class="normal"></highlight></codeline>
-<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__mutex_1a5e2c44aa6ff8fd3f98b5a9374321a2bb" kindref="member">shared_mutex</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1a5e2c44aa6ff8fd3f98b5a9374321a2bb" kindref="member">shared_mutex</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__mutex_1a5e2c44aa6ff8fd3f98b5a9374321a2bb" kindref="member">shared_mutex</ref>&amp;<sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1a5e2c44aa6ff8fd3f98b5a9374321a2bb" kindref="member">shared_mutex</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__mutex_1a40f73b67aea8b42ba07fa118850dd601" kindref="member">shared_mutex</ref>(const<sp/><ref refid="classneforce_1_1shared__mutex_1a40f73b67aea8b42ba07fa118850dd601" kindref="member">shared_mutex</ref>&amp;)<sp/>=<sp/>delete;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__mutex_1a40f73b67aea8b42ba07fa118850dd601" kindref="member">shared_mutex</ref>&amp;<sp/>operator=(const<sp/><ref refid="classneforce_1_1shared__mutex_1a40f73b67aea8b42ba07fa118850dd601" kindref="member">shared_mutex</ref>&amp;)<sp/>=<sp/>delete;</highlight></codeline>
 <codeline lineno="64"><highlight class="normal"></highlight></codeline>
-<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__mutex_1a5e2c44aa6ff8fd3f98b5a9374321a2bb" kindref="member">shared_mutex</ref>(<ref refid="classneforce_1_1shared__mutex_1a5e2c44aa6ff8fd3f98b5a9374321a2bb" kindref="member">shared_mutex</ref>&amp;&amp;)<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__mutex_1a5e2c44aa6ff8fd3f98b5a9374321a2bb" kindref="member">shared_mutex</ref>&amp;<sp/>operator=(<ref refid="classneforce_1_1shared__mutex_1a5e2c44aa6ff8fd3f98b5a9374321a2bb" kindref="member">shared_mutex</ref>&amp;&amp;)<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__mutex_1a40f73b67aea8b42ba07fa118850dd601" kindref="member">shared_mutex</ref>(<ref refid="classneforce_1_1shared__mutex_1a40f73b67aea8b42ba07fa118850dd601" kindref="member">shared_mutex</ref>&amp;&amp;)<sp/>=<sp/>default;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__mutex_1a40f73b67aea8b42ba07fa118850dd601" kindref="member">shared_mutex</ref>&amp;<sp/>operator=(<ref refid="classneforce_1_1shared__mutex_1a40f73b67aea8b42ba07fa118850dd601" kindref="member">shared_mutex</ref>&amp;&amp;)<sp/>=<sp/>default;</highlight></codeline>
 <codeline lineno="67"><highlight class="normal"></highlight></codeline>
 <codeline lineno="72" refid="classneforce_1_1shared__mutex_1aee3b810ed8911b5688c0b5474a653dec" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__mutex_1ab39c13207214f1984c5ae10649fd4233" kindref="member">native_handle_type</ref>*<sp/><ref refid="classneforce_1_1shared__mutex_1aee3b810ed8911b5688c0b5474a653dec" kindref="member">native_handle</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>&amp;shared_mutex_;<sp/>}</highlight></codeline>
 <codeline lineno="73"><highlight class="normal"></highlight></codeline>
 <codeline lineno="78" refid="classneforce_1_1shared__mutex_1ac46798dfc2311466e365d33592d27780" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1ab39c13207214f1984c5ae10649fd4233" kindref="member">native_handle_type</ref>*<sp/><ref refid="classneforce_1_1shared__mutex_1ac46798dfc2311466e365d33592d27780" kindref="member">native_handle</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>&amp;shared_mutex_;<sp/>}</highlight></codeline>
 <codeline lineno="79"><highlight class="normal"></highlight></codeline>
-<codeline lineno="86" refid="classneforce_1_1shared__mutex_1a2cb1903290dc824d963d3d16ba4e822b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1a2cb1903290dc824d963d3d16ba4e822b" kindref="member">lock</ref>();</highlight></codeline>
+<codeline lineno="86" refid="classneforce_1_1shared__mutex_1a76ffd3ed4509c5a015b682a7d290d316" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1a76ffd3ed4509c5a015b682a7d290d316" kindref="member">lock</ref>()<sp/>noexcept;</highlight></codeline>
 <codeline lineno="87"><highlight class="normal"></highlight></codeline>
-<codeline lineno="93" refid="classneforce_1_1shared__mutex_1a457e2a219ab3fe0f16c70c994519a1ea" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1a457e2a219ab3fe0f16c70c994519a1ea" kindref="member">unlock</ref>();</highlight></codeline>
+<codeline lineno="93" refid="classneforce_1_1shared__mutex_1a61dce379806e0dd1bbfd905c924bf53a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1a61dce379806e0dd1bbfd905c924bf53a" kindref="member">unlock</ref>()<sp/>noexcept;</highlight></codeline>
 <codeline lineno="94"><highlight class="normal"></highlight></codeline>
 <codeline lineno="101" refid="classneforce_1_1shared__mutex_1a65430c30a69236174f36152ad421678f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1a65430c30a69236174f36152ad421678f" kindref="member">try_lock</ref>()<sp/>noexcept;</highlight></codeline>
 <codeline lineno="102"><highlight class="normal"></highlight></codeline>
-<codeline lineno="109" refid="classneforce_1_1shared__mutex_1af4a46e00135ef78bbde5a58118496024" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1af4a46e00135ef78bbde5a58118496024" kindref="member">lock_shared</ref>();</highlight></codeline>
+<codeline lineno="109" refid="classneforce_1_1shared__mutex_1a5943c814e540dc60c062425265115d8d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1a5943c814e540dc60c062425265115d8d" kindref="member">lock_shared</ref>()<sp/>noexcept;</highlight></codeline>
 <codeline lineno="110"><highlight class="normal"></highlight></codeline>
-<codeline lineno="116" refid="classneforce_1_1shared__mutex_1a18274b742d4fed223165b3fc5d16377a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1a18274b742d4fed223165b3fc5d16377a" kindref="member">unlock_shared</ref>();</highlight></codeline>
+<codeline lineno="116" refid="classneforce_1_1shared__mutex_1aca516592d2bb5bec8fa2aa4304d19e25" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1aca516592d2bb5bec8fa2aa4304d19e25" kindref="member">unlock_shared</ref>()<sp/>noexcept;</highlight></codeline>
 <codeline lineno="117"><highlight class="normal"></highlight></codeline>
 <codeline lineno="124" refid="classneforce_1_1shared__mutex_1a2dd7b18aee4fa838a762ff42d62cfe45" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__mutex_1a2dd7b18aee4fa838a762ff42d62cfe45" kindref="member">try_lock_shared</ref>()<sp/>noexcept;</highlight></codeline>
 <codeline lineno="125"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="126"><highlight class="normal"></highlight></codeline>
 <codeline lineno="134"><highlight class="normal">template<sp/>&lt;typename<sp/>SharedMutex&gt;</highlight></codeline>
-<codeline lineno="135" refid="classneforce_1_1shared__lock" refkind="compound"><highlight class="normal">class<sp/><ref refid="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e" kindref="member">shared_lock</ref><sp/>{</highlight></codeline>
+<codeline lineno="135" refid="classneforce_1_1shared__lock" refkind="compound"><highlight class="normal">class<sp/><ref refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" kindref="member">shared_lock</ref><sp/>{</highlight></codeline>
 <codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_assert</highlight><highlight class="normal">(<ref refid="group___base_type_qualifier_check_1gaf587c525b5f808c49df5c82b74e7400c" kindref="member">is_base_of_v&lt;shared_mutex_base, SharedMutex&gt;</ref>,</highlight></codeline>
 <codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;SharedMutex<sp/>type<sp/>must<sp/>be<sp/>derived<sp/>from<sp/>shared_mutex_base&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="138"><highlight class="normal"></highlight></codeline>
@@ -216,9 +288,9 @@
 <codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>owns_lock_<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="145"><highlight class="normal"></highlight></codeline>
 <codeline lineno="146"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="152" refid="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e" kindref="member">shared_lock</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="152" refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" kindref="member">shared_lock</ref>()<sp/>noexcept<sp/>=<sp/>default;</highlight></codeline>
 <codeline lineno="153"><highlight class="normal"></highlight></codeline>
-<codeline lineno="160" refid="classneforce_1_1shared__lock_1a68ee36dd7a8a24114e87233221203d10" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__lock_1a68ee36dd7a8a24114e87233221203d10" kindref="member">shared_lock</ref>(<ref refid="classneforce_1_1shared__lock_1a94b2f0f31d246dbc3be3234900a711d7" kindref="member">mutex_type</ref>&amp;<sp/>m)<sp/>:</highlight></codeline>
+<codeline lineno="160" refid="classneforce_1_1shared__lock_1aadf3597182efdc41a4eb2b6b4ae40254" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>explicit<sp/><ref refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" kindref="member">shared_lock</ref>(<ref refid="classneforce_1_1shared__lock_1a94b2f0f31d246dbc3be3234900a711d7" kindref="member">mutex_type</ref>&amp;<sp/>m)<sp/>noexcept<sp/>:</highlight></codeline>
 <codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/>mutex_(&amp;m),</highlight></codeline>
 <codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/>owns_lock_(true)<sp/>{</highlight></codeline>
 <codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>mutex_-&gt;lock_shared();</highlight></codeline>
@@ -231,17 +303,17 @@
 <codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/>mutex_(&amp;m),</highlight></codeline>
 <codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/>owns_lock_(m.try_lock_shared())<sp/>{}</highlight></codeline>
 <codeline lineno="186"><highlight class="normal"></highlight></codeline>
-<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__lock" kindref="compound">shared_lock</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__lock" kindref="compound">shared_lock</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" kindref="member">shared_lock</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__lock" kindref="compound">shared_lock</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__lock" kindref="compound">shared_lock</ref>&amp;<sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__lock" kindref="compound">shared_lock</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="189"><highlight class="normal"></highlight></codeline>
-<codeline lineno="196" refid="classneforce_1_1shared__lock_1ab66e15006905d62af4246a8d926272eb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__lock_1ab66e15006905d62af4246a8d926272eb" kindref="member">shared_lock</ref>(<ref refid="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e" kindref="member">shared_lock</ref>&amp;&amp;<sp/>other)<sp/>noexcept<sp/>:</highlight></codeline>
+<codeline lineno="196" refid="classneforce_1_1shared__lock_1ab66e15006905d62af4246a8d926272eb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__lock_1ab66e15006905d62af4246a8d926272eb" kindref="member">shared_lock</ref>(<ref refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" kindref="member">shared_lock</ref>&amp;&amp;<sp/>other)<sp/>noexcept<sp/>:</highlight></codeline>
 <codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/>mutex_(other.mutex_),</highlight></codeline>
 <codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/>owns_lock_(other.owns_lock_)<sp/>{</highlight></codeline>
 <codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>other.mutex_<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>other.owns_lock_<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="202"><highlight class="normal"></highlight></codeline>
-<codeline lineno="210" refid="classneforce_1_1shared__lock_1a070a8e5c8922743c2fc666dbabacd99f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e" kindref="member">shared_lock</ref>&amp;<sp/><ref refid="classneforce_1_1shared__lock_1a070a8e5c8922743c2fc666dbabacd99f" kindref="member">operator=</ref>(<ref refid="classneforce_1_1shared__lock_1a8babdb32b71a7eb48e70f69177550b2e" kindref="member">shared_lock</ref>&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="210" refid="classneforce_1_1shared__lock_1a070a8e5c8922743c2fc666dbabacd99f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" kindref="member">shared_lock</ref>&amp;<sp/><ref refid="classneforce_1_1shared__lock_1a070a8e5c8922743c2fc666dbabacd99f" kindref="member">operator=</ref>(<ref refid="classneforce_1_1shared__lock_1a6af6ad79c9f1a499e180f3871685cd2f" kindref="member">shared_lock</ref>&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
 <codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(_NEFORCE<sp/><ref refid="group___args_forward_functions_1ga57a2cf85645286e20c82caae70cd13dc" kindref="member">addressof</ref>(other)<sp/>==<sp/></highlight><highlight class="keyword">this</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
 <codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
@@ -267,7 +339,7 @@
 <codeline lineno="246"><highlight class="normal"></highlight></codeline>
 <codeline lineno="251" refid="classneforce_1_1shared__lock_1adb775bace444e793b42498f8f7ea622c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1shared__lock_1a94b2f0f31d246dbc3be3234900a711d7" kindref="member">mutex_type</ref>*<sp/><ref refid="classneforce_1_1shared__lock_1adb775bace444e793b42498f8f7ea622c" kindref="member">mutex</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>mutex_;<sp/>}</highlight></codeline>
 <codeline lineno="252"><highlight class="normal"></highlight></codeline>
-<codeline lineno="258" refid="classneforce_1_1shared__lock_1ae014cb0d199ce72c02d3194cade74fad" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__lock_1ae014cb0d199ce72c02d3194cade74fad" kindref="member">lock</ref>()<sp/>{</highlight></codeline>
+<codeline lineno="258" refid="classneforce_1_1shared__lock_1a0956e835078ed7c5e2affaf6b6d9e0a2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__lock_1a0956e835078ed7c5e2affaf6b6d9e0a2" kindref="member">lock</ref>()<sp/>noexcept<sp/>{</highlight></codeline>
 <codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(mutex_<sp/>==<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
 <codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
@@ -278,7 +350,7 @@
 <codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>owns_lock_<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="268"><highlight class="normal"></highlight></codeline>
-<codeline lineno="274" refid="classneforce_1_1shared__lock_1a90ce4308e79c84c0545e895a044d0f2a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__lock_1a90ce4308e79c84c0545e895a044d0f2a" kindref="member">unlock</ref>()<sp/>{</highlight></codeline>
+<codeline lineno="274" refid="classneforce_1_1shared__lock_1a5ff14f53e8f7a4fed9582ea6db06df92" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1shared__lock_1a5ff14f53e8f7a4fed9582ea6db06df92" kindref="member">unlock</ref>()<sp/>noexcept<sp/>{</highlight></codeline>
 <codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(mutex_<sp/>==<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
 <codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
@@ -311,8 +383,8 @@
 <codeline lineno="317"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>AsyncComponents</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="319"><highlight class="normal"></highlight></codeline>
 <codeline lineno="320"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
-<codeline lineno="321"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_ASYNC_SHARED_MUTEX_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="321"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_SYNC_SHARED_MUTEX_HPP__</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/shared_mutex.hpp"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/shared_mutex.hpp"/>
   </compounddef>
 </doxygen>

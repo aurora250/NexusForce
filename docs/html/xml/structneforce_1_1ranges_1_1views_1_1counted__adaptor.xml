@@ -1,9 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1views_1_1counted__adaptor" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::views::counted_adaptor</compoundname>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1counted__adaptor_1aa056dbfd0cf5a3267b63d1d5d428b8f7" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1counted__adaptor_1a0da986071a20ff0dc6c9078d75d710ae" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename Iter</type>
@@ -25,22 +26,63 @@
           <type>N</type>
           <declname>count</declname>
         </param>
+    <requiresclause>input_iterator&lt;Iter&gt; &amp;&amp; <ref refid="group___base_type_properties_1gae89b1cceebf060e6fc2c22b76bc69869" kindref="member">is_integral_v</ref>&lt;N&gt;    </requiresclause>
         <briefdescription>
+<para>以迭代器与计数构造视图 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Iter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>迭代器类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>N</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>整型计数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>iter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>起始迭代器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>元素个数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>含 count 个元素的 <ref refid="classneforce_1_1ranges_1_1counted__view" kindref="compound">counted_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2172" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2172" bodyend="2174"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="728" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="728" bodyend="730"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>counted 适配器，由迭代器与计数构造视图 </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2169" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2169" bodyend="2175"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="717" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="717" bodyend="731"/>
     <listofallmembers>
-      <member refid="structneforce_1_1ranges_1_1views_1_1counted__adaptor_1aa056dbfd0cf5a3267b63d1d5d428b8f7" prot="public" virt="non-virtual"><scope>neforce::ranges::views::counted_adaptor</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1views_1_1counted__adaptor_1a0da986071a20ff0dc6c9078d75d710ae" prot="public" virt="non-virtual"><scope>neforce::ranges::views::counted_adaptor</scope><name>operator()</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

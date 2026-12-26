@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: text_input.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('text__input_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('text__input_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -107,7 +128,7 @@ $(function(){initNavTree('text__input_8hpp_source.html','',''); });
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1text__input__option.html">   29</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1text__input__option.html">text_input_option</a> {</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1text__input__option.html#ac996a9e0122caf5aa9457bb37fc1228b">   30</a></span>    <a class="code hl_class" href="classneforce_1_1tui_1_1state.html">state&lt;string&gt;</a>* <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1text__input__option.html#ac996a9e0122caf5aa9457bb37fc1228b">text</a> = <span class="keyword">nullptr</span>;                            </div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1text__input__option.html#abc401c7916d283f3ba2b99b3fb06f7f1">   31</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1text__input__option.html#abc401c7916d283f3ba2b99b3fb06f7f1">placeholder</a>;                                       </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1text__input__option.html#a0f96653787defa74e7acd92976581a64">   32</a></span>    <a class="code hl_class" href="classneforce_1_1function.html">function</a>&lt;void()&gt; <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1text__input__option.html#a0f96653787defa74e7acd92976581a64">on_enter</a>;                                </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1text__input__option.html#a0f96653787defa74e7acd92976581a64">   32</a></span>    function&lt;void()&gt; <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1text__input__option.html#a0f96653787defa74e7acd92976581a64">on_enter</a>;                                </div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1text__input__option.html#a9041dab17be6ff83e2e4f459aff465c2">   33</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1text__input__option.html#a9041dab17be6ff83e2e4f459aff465c2">style</a>;                                         </div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1text__input__option.html#aa1219ec1ba4919024739a64302f134e3">   34</a></span>    <a class="code hl_enumeration" href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4">tui::style::wrap_mode</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1text__input__option.html#aa1219ec1ba4919024739a64302f134e3">wrap</a> = <a class="code hl_enumvalue" href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4ac47d187067c6cf953245f128b5fde62a">tui::style::wrap_mode::word</a>; </div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>};</div>
@@ -121,9 +142,8 @@ $(function(){initNavTree('text__input_8hpp_source.html','',''); });
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>NEFORCE_END_TUI__</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>NEFORCE_END_NAMESPACE__</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_COMPONENT_TEXT_INPUT_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1function_html"><div class="ttname"><a href="classneforce_1_1function.html">neforce::function</a></div><div class="ttdoc">函数包装器主模板声明</div><div class="ttdef"><b>定义</b> <a href="functional_2function_8hpp_source.html#l00030">functional/function.hpp:30</a></div></div>
-<div class="ttc" id="aclassneforce_1_1tui_1_1state_html"><div class="ttname"><a href="classneforce_1_1tui_1_1state.html">neforce::tui::state</a></div><div class="ttdoc">响应式状态变量</div><div class="ttdef"><b>定义</b> <a href="state_8hpp_source.html#l00036">state.hpp:36</a></div></div>
-<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00206">unique_ptr.hpp:206</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1state_html"><div class="ttname"><a href="classneforce_1_1tui_1_1state.html">neforce::tui::state</a></div><div class="ttdoc">响应式状态变量</div><div class="ttdef"><b>定义</b> <a href="state_8hpp_source.html#l00035">state.hpp:35</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
 <div class="ttc" id="acomponent_8hpp_html"><div class="ttname"><a href="component_8hpp.html">component.hpp</a></div><div class="ttdoc">TUI组件基类</div></div>
 <div class="ttc" id="agroup___components_html_ga8b43da997af65520e142fda4c756131e"><div class="ttname"><a href="group___components.html#ga8b43da997af65520e142fda4c756131e">neforce::tui::components::text_input</a></div><div class="ttdeci">unique_ptr&lt; component_base &gt; text_input(text_input_option opt)</div><div class="ttdoc">创建文本输入组件</div></div>
 <div class="ttc" id="astructneforce_1_1tui_1_1components_1_1text__input__option_html"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1text__input__option.html">neforce::tui::components::text_input_option</a></div><div class="ttdoc">文本输入组件配置</div><div class="ttdef"><b>定义</b> <a href="#l00029">text_input.hpp:29</a></div></div>
@@ -132,9 +152,9 @@ $(function(){initNavTree('text__input_8hpp_source.html','',''); });
 <div class="ttc" id="astructneforce_1_1tui_1_1components_1_1text__input__option_html_aa1219ec1ba4919024739a64302f134e3"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1text__input__option.html#aa1219ec1ba4919024739a64302f134e3">neforce::tui::components::text_input_option::wrap</a></div><div class="ttdeci">tui::style::wrap_mode wrap</div><div class="ttdoc">文本换行模式</div><div class="ttdef"><b>定义</b> <a href="#l00034">text_input.hpp:34</a></div></div>
 <div class="ttc" id="astructneforce_1_1tui_1_1components_1_1text__input__option_html_abc401c7916d283f3ba2b99b3fb06f7f1"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1text__input__option.html#abc401c7916d283f3ba2b99b3fb06f7f1">neforce::tui::components::text_input_option::placeholder</a></div><div class="ttdeci">string placeholder</div><div class="ttdoc">占位提示</div><div class="ttdef"><b>定义</b> <a href="#l00031">text_input.hpp:31</a></div></div>
 <div class="ttc" id="astructneforce_1_1tui_1_1components_1_1text__input__option_html_ac996a9e0122caf5aa9457bb37fc1228b"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1text__input__option.html#ac996a9e0122caf5aa9457bb37fc1228b">neforce::tui::components::text_input_option::text</a></div><div class="ttdeci">state&lt; string &gt; * text</div><div class="ttdoc">文本状态</div><div class="ttdef"><b>定义</b> <a href="#l00030">text_input.hpp:30</a></div></div>
-<div class="ttc" id="astructneforce_1_1tui_1_1style_html"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html">neforce::tui::style</a></div><div class="ttdoc">样式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00025">style.hpp:25</a></div></div>
-<div class="ttc" id="astructneforce_1_1tui_1_1style_html_aa500f23e2f8cfb586733561897fe2ad4"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4">neforce::tui::style::wrap_mode</a></div><div class="ttdeci">wrap_mode</div><div class="ttdoc">文本换行模式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00099">style.hpp:99</a></div></div>
-<div class="ttc" id="astructneforce_1_1tui_1_1style_html_aa500f23e2f8cfb586733561897fe2ad4ac47d187067c6cf953245f128b5fde62a"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4ac47d187067c6cf953245f128b5fde62a">neforce::tui::style::wrap_mode::word</a></div><div class="ttdeci">@ word</div><div class="ttdoc">按单词边界换行</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00101">style.hpp:101</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html">neforce::tui::style</a></div><div class="ttdoc">样式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00026">style.hpp:26</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html_aa500f23e2f8cfb586733561897fe2ad4"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4">neforce::tui::style::wrap_mode</a></div><div class="ttdeci">wrap_mode</div><div class="ttdoc">文本换行模式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00101">style.hpp:101</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html_aa500f23e2f8cfb586733561897fe2ad4ac47d187067c6cf953245f128b5fde62a"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4ac47d187067c6cf953245f128b5fde62a">neforce::tui::style::wrap_mode::word</a></div><div class="ttdeci">@ word</div><div class="ttdoc">按单词边界换行</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00103">style.hpp:103</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -142,7 +162,7 @@ $(function(){initNavTree('text__input_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>component</b></li><li class="navelem"><a href="text__input_8hpp.html">text_input.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

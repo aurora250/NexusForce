@@ -1,0 +1,362 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: engine.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('engine_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">engine.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="engine_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_NUMERIC_RANDOM_ENGINE_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_NUMERIC_RANDOM_ENGINE_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="msvc__intrinsic_8hpp.html">NeForce/core/config/msvc_intrinsic.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="numeric__traits_8hpp.html">NeForce/core/numeric/numeric_traits.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="type__traits_8hpp.html">NeForce/core/typeinfo/type_traits.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Generator&gt;</div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="group___random_generators.html#ga1e5233a05d7780be1a4831bbaa5bab45">   31</a></span><span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="group___random_generators.html#ga1e5233a05d7780be1a4831bbaa5bab45">lemire_bounded</a>(Generator&amp;&amp; gen, <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>) <span class="keyword">noexcept</span>(<span class="keyword">noexcept</span>(gen())) {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> hi = 0;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> lo = _NEFORCE <a class="code hl_function" href="group___m_s_v_c_compiler_intrinsics.html#ga21b0dbf9ccb844a937336db8f3c24e22">__umul128</a>(gen(), <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>, &amp;hi);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">if</span> (lo &gt;= <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>) {</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">return</span> hi;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    }</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> threshold = (<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a><span class="keyword">&gt;</span>(0) - <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>) % <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordflow">while</span> (lo &lt; threshold) {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        lo = _NEFORCE <a class="code hl_function" href="group___m_s_v_c_compiler_intrinsics.html#ga21b0dbf9ccb844a937336db8f3c24e22">__umul128</a>(gen(), <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>, &amp;hi);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">return</span> hi;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}</div>
+</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="group___random_generators.html#gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">   53</a></span>NEFORCE_API <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="group___random_generators.html#gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">random_seed</a>() noexcept;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="foldopen" id="foldopen00063" data-start="{" data-end="}">
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="group___random_generators.html#ga003ff55050b4dd3ed330ff799c968043">   63</a></span>NEFORCE_NODISCARD constexpr <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="group___random_generators.html#ga003ff55050b4dd3ed330ff799c968043">splitmix64</a>(<a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&amp; state) noexcept {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    state += 0x9e3779b97f4a7c15ULL;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> z = state;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    z = (z ^ (z &gt;&gt; 30)) * 0xbf58476d1ce4e5b9ULL;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    z = (z ^ (z &gt;&gt; 27)) * 0x94d049bb133111ebULL;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordflow">return</span> z ^ (z &gt;&gt; 31);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>}</div>
+</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="foldopen" id="foldopen00081" data-start="{" data-end="}">
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="group___random_generators.html#ga406d5d3b26a660ecb1147ef173537d68">   81</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___random_generators.html#ga406d5d3b26a660ecb1147ef173537d68">random_range_bits</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> min_value, <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_struct" href="structneforce_1_1max__value.html">max_value</a>,</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>                                                     <span class="keyword">const</span> <span class="keywordtype">size_t</span> type_bits) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> range = <a class="code hl_struct" href="structneforce_1_1max__value.html">max_value</a> - min_value + 1;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">if</span> (range == 0) {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">return</span> type_bits;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    }</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordtype">size_t</span> bits = 0;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> value = range;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">while</span> (value &gt; 1) {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        value &gt;&gt;= 1;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        ++bits;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    }</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordflow">return</span> bits;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>}</div>
+</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Engine&gt;</div>
+<div class="foldopen" id="foldopen00104" data-start="{" data-end="}">
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="group___random_generators.html#ga8792ed7c3df7f3edabc6e488f402277b">  104</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___random_generators.html#ga8792ed7c3df7f3edabc6e488f402277b">engine_word_bits</a>() noexcept {</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group___random_generators.html#ga406d5d3b26a660ecb1147ef173537d68">random_range_bits</a>(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a><span class="keyword">&gt;</span>(Engine::min()), <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a><span class="keyword">&gt;</span>(Engine::max()),</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>                             <span class="keyword">sizeof</span>(<span class="keyword">typename</span> Engine::result_type) * 8);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>}</div>
+</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Engine&gt;</div>
+<div class="foldopen" id="foldopen00119" data-start="{" data-end="}">
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="group___random_generators.html#gaebb4d096b4589e56eee6f2d237a569c0">  119</a></span><a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="group___random_generators.html#gaebb4d096b4589e56eee6f2d237a569c0">extract_bits</a>(<a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&amp; buffer, <span class="keywordtype">size_t</span>&amp; available, Engine&amp; engine, <span class="keyword">const</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> source_bits = <a class="code hl_function" href="group___random_generators.html#ga8792ed7c3df7f3edabc6e488f402277b">engine_word_bits&lt;Engine&gt;</a>();</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> value = 0;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordtype">size_t</span> filled = 0;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keywordflow">while</span> (filled &lt; <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) {</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keywordflow">if</span> (available == 0) {</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>            <span class="keyword">const</span> <span class="keyword">auto</span> draw = <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a><span class="keyword">&gt;</span>(engine());</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>            <span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> full_mask = ~static_cast&lt;uint64_t&gt;(0);</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>            buffer = source_bits &gt;= 64 ? draw : (draw &amp; (full_mask &gt;&gt; (64 - source_bits)));</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>            available = source_bits;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        }</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> take = (<a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> - filled &lt; available) ? (<a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> - filled) : available;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> mask = (take &gt;= 64) ? ~<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a><span class="keyword">&gt;</span>(0) : ((<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a><span class="keyword">&gt;</span>(1) &lt;&lt; take) - 1);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        value |= (buffer &amp; mask) &lt;&lt; (<a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> - filled - take);</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        buffer = take &gt;= 64 ? 0 : (buffer &gt;&gt; take);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        available -= take;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        filled += take;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    }</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordflow">return</span> value;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>}</div>
+</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span></div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Derived&gt;</div>
+<div class="foldopen" id="foldopen00159" data-start="{" data-end="};">
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="classneforce_1_1random__engine.html">  159</a></span><span class="keyword">class </span><a class="code hl_class" href="classneforce_1_1random__engine.html">random_engine</a> {</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno"><a class="line" href="classneforce_1_1random__engine.html#ad0970a0490a33eb958e5169476a19a32">  165</a></span>    NEFORCE_NODISCARD <span class="keyword">decltype</span>(<span class="keyword">auto</span>) <span class="keyword">operator</span>()() <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> derive()-&gt;generate_word(); }</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
+<div class="foldopen" id="foldopen00171" data-start="{" data-end="}">
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">  171</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keyword">decltype</span>(<span class="keyword">auto</span>) <a class="code hl_function" href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">min</a>() noexcept {</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>typename Derived::result_type<span class="keyword">&gt;</span>(0);</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    }</div>
+</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span></div>
+<div class="foldopen" id="foldopen00179" data-start="{" data-end="}">
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">  179</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keyword">decltype</span>(<span class="keyword">auto</span>) <a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a>() noexcept {</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        <span class="keyword">using </span>word_type = <span class="keyword">typename</span> Derived::result_type;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>word_type<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>word_type<span class="keyword">&gt;</span>(~static_cast&lt;word_type&gt;(0)) &gt;&gt;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>                                      (<span class="keyword">sizeof</span>(word_type) * 8 - Derived::word_bits()));</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    }</div>
+</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
+<div class="foldopen" id="foldopen00189" data-start="{" data-end="}">
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="classneforce_1_1random__engine.html#acda16235d5e0feb9be9d092329cc9dcc">  189</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1random__engine.html#acda16235d5e0feb9be9d092329cc9dcc">discard</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        <span class="keywordflow">for</span> (<a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> i = 0; i &lt; <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>; ++i) {</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>            <span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(derive()-&gt;generate_word());</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        }</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    }</div>
+</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00202" data-start="{" data-end="}">
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="classneforce_1_1random__engine.html#ac579c504b1e609d3533bc955b1f85d9f">  202</a></span>    NEFORCE_NODISCARD T <a class="code hl_function" href="classneforce_1_1random__engine.html#ac579c504b1e609d3533bc955b1f85d9f">next_int</a>(T <a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        <span class="keyword">static_assert</span>(<a class="code hl_variable" href="group___base_type_properties.html#gae89b1cceebf060e6fc2c22b76bc69869">is_integral_v&lt;T&gt;</a>, <span class="stringliteral">&quot;only integral types are supported&quot;</span>);</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span> </div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a> &lt;= 0 || <a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a> == 1) {</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>            <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        }</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>                _NEFORCE <a class="code hl_function" href="group___random_generators.html#ga1e5233a05d7780be1a4831bbaa5bab45">lemire_bounded</a>([<span class="keyword">this</span>]() <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> this-&gt;next_raw(64); }, <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a><span class="keyword">&gt;</span>(<a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a>)));</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    }</div>
+</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00220" data-start="{" data-end="}">
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno"><a class="line" href="classneforce_1_1random__engine.html#a2c7f899c4eaa5b64a4e6f52e6b1d8586">  220</a></span>    NEFORCE_NODISCARD T <a class="code hl_function" href="classneforce_1_1random__engine.html#a2c7f899c4eaa5b64a4e6f52e6b1d8586">next_int</a>(T <a class="code hl_function" href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">min</a>, T <a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">min</a> &gt;= <a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a>) {</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">min</a>;</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        }</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">min</a> + this-&gt;<a class="code hl_function" href="classneforce_1_1random__engine.html#ac579c504b1e609d3533bc955b1f85d9f">next_int&lt;T&gt;</a>(<a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a> - <a class="code hl_function" href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">min</a>);</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    }</div>
+</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00233" data-start="{" data-end="}">
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno"><a class="line" href="classneforce_1_1random__engine.html#a86153bbd920601ab8ed5d48452a5b2b1">  233</a></span>    NEFORCE_NODISCARD T <a class="code hl_function" href="classneforce_1_1random__engine.html#a86153bbd920601ab8ed5d48452a5b2b1">next_int</a>() noexcept {</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="keyword">static_assert</span>(<a class="code hl_variable" href="group___base_type_properties.html#gae89b1cceebf060e6fc2c22b76bc69869">is_integral_v&lt;T&gt;</a>, <span class="stringliteral">&quot;only integral types are supported&quot;</span>);</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(<span class="keyword">sizeof</span>(T) &lt;= 4 ? this-&gt;next_raw(32) : this-&gt;next_raw(64));</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    }</div>
+</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span></div>
+<div class="foldopen" id="foldopen00243" data-start="{" data-end="}">
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno"><a class="line" href="classneforce_1_1random__engine.html#afae9bd4c55f0bd0eadb358c740216d49">  243</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="classneforce_1_1random__engine.html#afae9bd4c55f0bd0eadb358c740216d49">next_uint64</a>(<a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a> == 0 || <a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a> == 1) {</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>            <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        }</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___random_generators.html#ga1e5233a05d7780be1a4831bbaa5bab45">lemire_bounded</a>([<span class="keyword">this</span>]() <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> this-&gt;next_raw(64); }, <a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a>);</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    }</div>
+</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span></div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno"><a class="line" href="classneforce_1_1random__engine.html#a5f87718ae5ae5f1c46838d2439d5f05c">  254</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="classneforce_1_1random__engine.html#a5f87718ae5ae5f1c46838d2439d5f05c">next_uint64</a>() noexcept { <span class="keywordflow">return</span> next_raw(64); }</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span></div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00262" data-start="{" data-end="}">
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno"><a class="line" href="classneforce_1_1random__engine.html#a4862ef33e2e41fa6953b97bd487b9377">  262</a></span>    NEFORCE_NODISCARD T <a class="code hl_function" href="classneforce_1_1random__engine.html#a4862ef33e2e41fa6953b97bd487b9377">next_float</a>() noexcept {</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <span class="keyword">static_assert</span>(<a class="code hl_variable" href="group___base_type_properties.html#ga8b5cedfb6bc5a8e7a388a8cbdab82573">is_floating_point_v&lt;T&gt;</a>, <span class="stringliteral">&quot;only floating point types are supported&quot;</span>);</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        <span class="keywordflow">return</span> <span class="keyword">sizeof</span>(T) &lt;= 4 ? <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(next_raw(32)) / <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(<a class="code hl_function" href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">numeric_traits&lt;uint32_t&gt;::max</a>())</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>                              : <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(next_raw(64)) / <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(<a class="code hl_function" href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">numeric_traits&lt;uint64_t&gt;::max</a>());</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    }</div>
+</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span></div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00276" data-start="{" data-end="}">
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno"><a class="line" href="classneforce_1_1random__engine.html#a93aeb4a818ac228006cd2f68222edc7d">  276</a></span>    NEFORCE_NODISCARD T <a class="code hl_function" href="classneforce_1_1random__engine.html#a93aeb4a818ac228006cd2f68222edc7d">next_float</a>(T <a class="code hl_function" href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">min</a>, T <a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">min</a> &gt;= <a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a>) {</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">min</a>;</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>        }</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">min</a> + (<a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a> - <a class="code hl_function" href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">min</a>) * <a class="code hl_function" href="classneforce_1_1random__engine.html#a4862ef33e2e41fa6953b97bd487b9377">next_float&lt;T&gt;</a>();</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    }</div>
+</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span></div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00290" data-start="{" data-end="}">
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno"><a class="line" href="classneforce_1_1random__engine.html#afd5c9ecf486e1c704437c348ef4b5a2d">  290</a></span>    NEFORCE_NODISCARD T <a class="code hl_function" href="classneforce_1_1random__engine.html#afd5c9ecf486e1c704437c348ef4b5a2d">next_float</a>(T <a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        <span class="keywordflow">return</span> this-&gt;<a class="code hl_function" href="classneforce_1_1random__engine.html#a4862ef33e2e41fa6953b97bd487b9377">next_float</a>(<span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(0), <a class="code hl_function" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a>);</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    }</div>
+</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span> </div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> buffer_ = 0;  </div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    <span class="keywordtype">size_t</span> available_ = 0; </div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span> </div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    Derived* derive() noexcept { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>Derived*<span class="keyword">&gt;</span>(<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span> </div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    uint64_t next_raw(<span class="keyword">const</span> <span class="keywordtype">size_t</span> count) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> bits = Derived::word_bits();</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>        <span class="keywordflow">return</span> bits &gt;= count ? <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(derive()-&gt;generate_word()) &gt;&gt; (bits - count)</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>                             : _NEFORCE extract_bits(buffer_, available_, *derive(), count);</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    }</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>};</div>
+</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span> <span class="comment">// RandomGenerators</span></div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span> </div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_NUMERIC_RANDOM_ENGINE_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1numeric__traits_html_a3a4cc2bdbf7e98a487d29367781db135"><div class="ttname"><a href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">neforce::numeric_traits::max</a></div><div class="ttdeci">static constexpr T max() noexcept</div><div class="ttdoc">获取类型的最大值</div><div class="ttdef"><b>定义</b> <a href="numeric__traits_8hpp_source.html#l00155">numeric_traits.hpp:155</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__engine_html"><div class="ttname"><a href="classneforce_1_1random__engine.html">neforce::random_engine</a></div><div class="ttdoc">随机数引擎公共基类</div><div class="ttdef"><b>定义</b> <a href="#l00159">engine.hpp:159</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__engine_html_a2c7f899c4eaa5b64a4e6f52e6b1d8586"><div class="ttname"><a href="classneforce_1_1random__engine.html#a2c7f899c4eaa5b64a4e6f52e6b1d8586">neforce::random_engine::next_int</a></div><div class="ttdeci">T next_int(T min, T max) noexcept</div><div class="ttdoc">生成 [min, max) 范围内的随机整数</div><div class="ttdef"><b>定义</b> <a href="#l00220">engine.hpp:220</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__engine_html_a4862ef33e2e41fa6953b97bd487b9377"><div class="ttname"><a href="classneforce_1_1random__engine.html#a4862ef33e2e41fa6953b97bd487b9377">neforce::random_engine::next_float</a></div><div class="ttdeci">T next_float() noexcept</div><div class="ttdoc">生成 [0, 1) 范围内的随机浮点数</div><div class="ttdef"><b>定义</b> <a href="#l00262">engine.hpp:262</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__engine_html_a5f87718ae5ae5f1c46838d2439d5f05c"><div class="ttname"><a href="classneforce_1_1random__engine.html#a5f87718ae5ae5f1c46838d2439d5f05c">neforce::random_engine::next_uint64</a></div><div class="ttdeci">uint64_t next_uint64() noexcept</div><div class="ttdoc">生成完整范围的随机 64 位整数</div><div class="ttdef"><b>定义</b> <a href="#l00254">engine.hpp:254</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__engine_html_a86153bbd920601ab8ed5d48452a5b2b1"><div class="ttname"><a href="classneforce_1_1random__engine.html#a86153bbd920601ab8ed5d48452a5b2b1">neforce::random_engine::next_int</a></div><div class="ttdeci">T next_int() noexcept</div><div class="ttdoc">生成完整范围的随机整数</div><div class="ttdef"><b>定义</b> <a href="#l00233">engine.hpp:233</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__engine_html_a93aeb4a818ac228006cd2f68222edc7d"><div class="ttname"><a href="classneforce_1_1random__engine.html#a93aeb4a818ac228006cd2f68222edc7d">neforce::random_engine::next_float</a></div><div class="ttdeci">T next_float(T min, T max) noexcept</div><div class="ttdoc">生成 [min, max) 范围内的随机浮点数</div><div class="ttdef"><b>定义</b> <a href="#l00276">engine.hpp:276</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__engine_html_a9f466a830a07fdcef93da8a795a765fa"><div class="ttname"><a href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">neforce::random_engine::max</a></div><div class="ttdeci">static constexpr decltype(auto) max() noexcept</div><div class="ttdoc">获取引擎字的最大值</div><div class="ttdef"><b>定义</b> <a href="#l00179">engine.hpp:179</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__engine_html_aa56b5be446f85ddc5767168d6d2e7e7a"><div class="ttname"><a href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">neforce::random_engine::min</a></div><div class="ttdeci">static constexpr decltype(auto) min() noexcept</div><div class="ttdoc">获取引擎字的最小值</div><div class="ttdef"><b>定义</b> <a href="#l00171">engine.hpp:171</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__engine_html_ac579c504b1e609d3533bc955b1f85d9f"><div class="ttname"><a href="classneforce_1_1random__engine.html#ac579c504b1e609d3533bc955b1f85d9f">neforce::random_engine::next_int</a></div><div class="ttdeci">T next_int(T max) noexcept</div><div class="ttdoc">生成 [0, max) 范围内的随机整数</div><div class="ttdef"><b>定义</b> <a href="#l00202">engine.hpp:202</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__engine_html_acda16235d5e0feb9be9d092329cc9dcc"><div class="ttname"><a href="classneforce_1_1random__engine.html#acda16235d5e0feb9be9d092329cc9dcc">neforce::random_engine::discard</a></div><div class="ttdeci">void discard(const uint64_t count) noexcept</div><div class="ttdoc">丢弃指定数量的引擎字</div><div class="ttdef"><b>定义</b> <a href="#l00189">engine.hpp:189</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__engine_html_afae9bd4c55f0bd0eadb358c740216d49"><div class="ttname"><a href="classneforce_1_1random__engine.html#afae9bd4c55f0bd0eadb358c740216d49">neforce::random_engine::next_uint64</a></div><div class="ttdeci">uint64_t next_uint64(uint64_t max) noexcept</div><div class="ttdoc">生成 [0, max) 范围内的随机 64 位整数</div><div class="ttdef"><b>定义</b> <a href="#l00243">engine.hpp:243</a></div></div>
+<div class="ttc" id="aclassneforce_1_1random__engine_html_afd5c9ecf486e1c704437c348ef4b5a2d"><div class="ttname"><a href="classneforce_1_1random__engine.html#afd5c9ecf486e1c704437c348ef4b5a2d">neforce::random_engine::next_float</a></div><div class="ttdeci">T next_float(T max) noexcept</div><div class="ttdoc">生成 [0, max) 范围内的随机浮点数</div><div class="ttdef"><b>定义</b> <a href="#l00290">engine.hpp:290</a></div></div>
+<div class="ttc" id="agroup___base_type_properties_html_ga8b5cedfb6bc5a8e7a388a8cbdab82573"><div class="ttname"><a href="group___base_type_properties.html#ga8b5cedfb6bc5a8e7a388a8cbdab82573">neforce::is_floating_point_v</a></div><div class="ttdeci">constexpr bool is_floating_point_v</div><div class="ttdoc">is_floating_point的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00907">type_traits.hpp:907</a></div></div>
+<div class="ttc" id="agroup___base_type_properties_html_gae89b1cceebf060e6fc2c22b76bc69869"><div class="ttname"><a href="group___base_type_properties.html#gae89b1cceebf060e6fc2c22b76bc69869">neforce::is_integral_v</a></div><div class="ttdeci">constexpr bool is_integral_v</div><div class="ttdoc">is_integral的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00889">type_traits.hpp:889</a></div></div>
+<div class="ttc" id="agroup___compare_algorithms_html_gacc7ec6cd2134fb437b992f481b7e5057"><div class="ttname"><a href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">neforce::max</a></div><div class="ttdeci">constexpr const T &amp; max(const T &amp;a, const T &amp;b, Compare comp) noexcept(noexcept(comp(a, b)))</div><div class="ttdoc">返回两个值中的较大者</div><div class="ttdef"><b>定义</b> <a href="algorithm_2compare_8hpp_source.html#l00133">algorithm/compare.hpp:133</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga33de6a1cba865b86a4bc63036a465c0f"><div class="ttname"><a href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">neforce::uint64_t</a></div><div class="ttdeci">unsigned long long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00150">typeinfo/types.hpp:150</a></div></div>
+<div class="ttc" id="agroup___counting_algorithms_html_ga74557c5cb91a609183df695efc54ba60"><div class="ttname"><a href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">neforce::count</a></div><div class="ttdeci">constexpr iter_difference_t&lt; Iterator &gt; count(Iterator first, Iterator last, const T &amp;value)</div><div class="ttdoc">统计范围内等于指定值的元素数量</div><div class="ttdef"><b>定义</b> <a href="search_8hpp_source.html#l00391">search.hpp:391</a></div></div>
+<div class="ttc" id="agroup___m_s_v_c_compiler_intrinsics_html_ga21b0dbf9ccb844a937336db8f3c24e22"><div class="ttname"><a href="group___m_s_v_c_compiler_intrinsics.html#ga21b0dbf9ccb844a937336db8f3c24e22">neforce::__umul128</a></div><div class="ttdeci">constexpr uint64_t __umul128(const uint64_t a, const uint64_t b, uint64_t *hi_out) noexcept</div><div class="ttdoc">64位无符号乘法</div><div class="ttdef"><b>定义</b> <a href="msvc__intrinsic_8hpp_source.html#l00086">msvc_intrinsic.hpp:86</a></div></div>
+<div class="ttc" id="agroup___random_generators_html_ga003ff55050b4dd3ed330ff799c968043"><div class="ttname"><a href="group___random_generators.html#ga003ff55050b4dd3ed330ff799c968043">neforce::splitmix64</a></div><div class="ttdeci">constexpr uint64_t splitmix64(uint64_t &amp;state) noexcept</div><div class="ttdoc">SplitMix64 种子扩展</div><div class="ttdef"><b>定义</b> <a href="#l00063">engine.hpp:63</a></div></div>
+<div class="ttc" id="agroup___random_generators_html_ga1e5233a05d7780be1a4831bbaa5bab45"><div class="ttname"><a href="group___random_generators.html#ga1e5233a05d7780be1a4831bbaa5bab45">neforce::lemire_bounded</a></div><div class="ttdeci">constexpr uint64_t lemire_bounded(Generator &amp;&amp;gen, const uint64_t max) noexcept(noexcept(gen()))</div><div class="ttdoc">使用 Lemire 算法将均匀 64 位随机数无偏映射到 [0, max)</div><div class="ttdef"><b>定义</b> <a href="#l00031">engine.hpp:31</a></div></div>
+<div class="ttc" id="agroup___random_generators_html_ga406d5d3b26a660ecb1147ef173537d68"><div class="ttname"><a href="group___random_generators.html#ga406d5d3b26a660ecb1147ef173537d68">neforce::random_range_bits</a></div><div class="ttdeci">constexpr size_t random_range_bits(const uint64_t min_value, const uint64_t max_value, const size_t type_bits) noexcept</div><div class="ttdoc">根据均匀随机数范围计算均匀随机位数</div><div class="ttdef"><b>定义</b> <a href="#l00081">engine.hpp:81</a></div></div>
+<div class="ttc" id="agroup___random_generators_html_ga8792ed7c3df7f3edabc6e488f402277b"><div class="ttname"><a href="group___random_generators.html#ga8792ed7c3df7f3edabc6e488f402277b">neforce::engine_word_bits</a></div><div class="ttdeci">constexpr size_t engine_word_bits() noexcept</div><div class="ttdoc">获取满足 UniformRandomBitGenerator 的引擎单次输出的均匀随机位数</div><div class="ttdef"><b>定义</b> <a href="#l00104">engine.hpp:104</a></div></div>
+<div class="ttc" id="agroup___random_generators_html_gaae0fe3b7cfd676e8aa4a7b81a3b3b5af"><div class="ttname"><a href="group___random_generators.html#gaae0fe3b7cfd676e8aa4a7b81a3b3b5af">neforce::random_seed</a></div><div class="ttdeci">uint64_t random_seed() noexcept</div><div class="ttdoc">生成默认随机种子</div></div>
+<div class="ttc" id="agroup___random_generators_html_gaebb4d096b4589e56eee6f2d237a569c0"><div class="ttname"><a href="group___random_generators.html#gaebb4d096b4589e56eee6f2d237a569c0">neforce::extract_bits</a></div><div class="ttdeci">uint64_t extract_bits(uint64_t &amp;buffer, size_t &amp;available, Engine &amp;engine, const size_t count) noexcept</div><div class="ttdoc">从随机数引擎中提取指定位数的均匀随机位</div><div class="ttdef"><b>定义</b> <a href="#l00119">engine.hpp:119</a></div></div>
+<div class="ttc" id="amsvc__intrinsic_8hpp_html"><div class="ttname"><a href="msvc__intrinsic_8hpp.html">msvc_intrinsic.hpp</a></div><div class="ttdoc">MSVC内部函数替代实现</div></div>
+<div class="ttc" id="anumeric__traits_8hpp_html"><div class="ttname"><a href="numeric__traits_8hpp.html">numeric_traits.hpp</a></div><div class="ttdoc">数值特征</div></div>
+<div class="ttc" id="astructneforce_1_1max__value_html"><div class="ttname"><a href="structneforce_1_1max__value.html">neforce::max_value</a></div><div class="ttdoc">获取值列表中的最大值</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03404">type_traits.hpp:3404</a></div></div>
+<div class="ttc" id="atype__traits_8hpp_html"><div class="ttname"><a href="type__traits_8hpp.html">type_traits.hpp</a></div><div class="ttdoc">类型萃取</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>numeric</b></li><li class="navelem"><b>random</b></li><li class="navelem"><a href="engine_8hpp.html">engine.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

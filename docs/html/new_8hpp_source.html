@@ -1,0 +1,248 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: new.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('new_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">new.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_MEMORY_NEW_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_MEMORY_NEW_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="type__traits_8hpp.html">NeForce/core/typeinfo/type_traits.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;new&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifdef NEFORCE_USING_MEMORY_POOL_OVERRIDE</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga7406939834d434d01aba470bbb3081ae">   30</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>(_NEFORCE <span class="keywordtype">size_t</span> size);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga2d627d633fcb011751ea3cf447c688a4">   39</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>[](_NEFORCE <span class="keywordtype">size_t</span> size);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga7a9e72f01f8ab81b3de9bf8683424e13">   47</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>(_NEFORCE <span class="keywordtype">size_t</span> size, <span class="keyword">const</span> std::nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga4666d3b054835af3d8cbcd43bc6a79eb">   55</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>[](_NEFORCE <span class="keywordtype">size_t</span> size, <span class="keyword">const</span> std::nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="group___global_allocator.html#gafa145befcf5e7b83424408ca503c8637">   62</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>(<span class="keywordtype">void</span>* ptr) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga22aea74a1155aa798d6032da46da2391">   69</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>[](<span class="keywordtype">void</span>* ptr) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga44e685bfaff5fc2849d04d5eb2e67b84">   77</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>(<span class="keywordtype">void</span>* ptr, _NEFORCE <span class="keywordtype">size_t</span> size) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="group___global_allocator.html#gacf33541defd2dc6aa7b29b84df0098f8">   85</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>[](<span class="keywordtype">void</span>* ptr, _NEFORCE <span class="keywordtype">size_t</span> size) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga2de24f7112c58b99e9601f0d8d30c239">   93</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>(<span class="keywordtype">void</span>* ptr, <span class="keyword">const</span> std::nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="group___global_allocator.html#gadd50227a255308a893efef302c51ab44">  101</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>[](<span class="keywordtype">void</span>* ptr, <span class="keyword">const</span> std::nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="preprocessor">#    ifdef NEFORCE_STANDARD_17</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga9cb0ac0572b02402388252c5b4afff20">  113</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>(_NEFORCE <span class="keywordtype">size_t</span> size, std::align_val_t align);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="group___global_allocator.html#gab3a464cedcc214699f0ca121856c205e">  123</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>[](_NEFORCE <span class="keywordtype">size_t</span> size, std::align_val_t align);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="group___global_allocator.html#gacfea2463b7d4f97f219016e126e7ffa4">  133</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>(_NEFORCE <span class="keywordtype">size_t</span> size, std::align_val_t align, <span class="keyword">const</span> std::nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="group___global_allocator.html#gaf8225e7084950578603f2be3ecc16718">  143</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>[](_NEFORCE <span class="keywordtype">size_t</span> size, std::align_val_t align, <span class="keyword">const</span> std::nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga21533ed6533d7078ca087f76aedf6c8b">  151</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>(<span class="keywordtype">void</span>* ptr, std::align_val_t align) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span></div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga86cc902c35a53e40405fcaa3e0e5880c">  159</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>[](<span class="keywordtype">void</span>* ptr, std::align_val_t align) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga5bc5954fb139abf1ec444298925ca374">  168</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>(<span class="keywordtype">void</span>* ptr, _NEFORCE <span class="keywordtype">size_t</span> size, std::align_val_t align) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span></div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="group___global_allocator.html#gaa79a992eb50a46dd968d29c1d842b174">  177</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>[](<span class="keywordtype">void</span>* ptr, _NEFORCE <span class="keywordtype">size_t</span> size, std::align_val_t align) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga706cbe79b7e72a8c71e3077129ef3cdc">  186</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>(<span class="keywordtype">void</span>* ptr, std::align_val_t align, <span class="keyword">const</span> std::nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="comment">// NOLINTNEXTLINE(readability-inconsistent-declaration-parameter-name)</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="group___global_allocator.html#gad73e4ea623b2a56f4c744e66dacd2cc3">  195</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>[](<span class="keywordtype">void</span>* ptr, std::align_val_t align, <span class="keyword">const</span> std::nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga2dcfff117fae257a425ea4834caa6953">  204</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>(<span class="keywordtype">void</span>* ptr, _NEFORCE <span class="keywordtype">size_t</span> size, std::align_val_t align, <span class="keyword">const</span> std::nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span></div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga6cf0355e33bedea20d06c77789139869">  213</a></span><span class="keywordtype">void</span> <span class="keyword">operator</span> <span class="keyword">delete</span>[](<span class="keywordtype">void</span>* ptr, _NEFORCE <span class="keywordtype">size_t</span> size, std::align_val_t align, <span class="keyword">const</span> std::nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span> </div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga3ecd9526e558d54d32c6a5456ab05c2a">  223</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>(_NEFORCE <span class="keywordtype">size_t</span> size, <span class="keyword">const</span> _NEFORCE nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span></div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga08e94966f31c254a478a35438d5b4550">  230</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>[](_NEFORCE <span class="keywordtype">size_t</span> size, <span class="keyword">const</span> _NEFORCE nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno"><a class="line" href="group___global_allocator.html#gaabb4937baaad1002b492af0bd055a219">  239</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>(_NEFORCE <span class="keywordtype">size_t</span> size, _NEFORCE align_t align);</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span></div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno"><a class="line" href="group___global_allocator.html#gadf1a56bbdac18f7df0bb0f5ae2baf4c9">  248</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>[](_NEFORCE <span class="keywordtype">size_t</span> size, _NEFORCE align_t align);</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga96b56fb7b103a61d9757a3762516fd9d">  257</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>(_NEFORCE <span class="keywordtype">size_t</span> size, _NEFORCE align_t align, <span class="keyword">const</span> _NEFORCE nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span></div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno"><a class="line" href="group___global_allocator.html#ga3bc6eb5e9361f8390e5202e4e09c8034">  266</a></span><span class="keywordtype">void</span>* <span class="keyword">operator</span> <span class="keyword">new</span>[](_NEFORCE <span class="keywordtype">size_t</span> size, _NEFORCE align_t align, <span class="keyword">const</span> _NEFORCE nothrow_t&amp; tag) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span> <span class="comment">// GlobalAllocator</span></div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_USING_MEMORY_POOL_OVERRIDE</span></div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span> </div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span></div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>NEFORCE_NODISCARD <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> T* launder(T* ptr) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    <span class="keyword">static_assert</span>(!is_function_v&lt;T&gt; &amp;&amp; !is_void_v&lt;T&gt;, <span class="stringliteral">&quot;T must not be void and not function.&quot;</span>);</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    <span class="keywordflow">return</span> __builtin_launder(ptr);</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>}</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_17</span></div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Ret, <span class="keyword">typename</span>... Args&gt;</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span><span class="keywordtype">void</span> launder(Ret (*)(Args...) <span class="keyword">noexcept</span>) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Ret, <span class="keyword">typename</span>... Args&gt;</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span><span class="keywordtype">void</span> launder(Ret (*)(Args...)) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span> </div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span><span class="keywordtype">void</span> launder(<span class="keywordtype">void</span>*) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span><span class="keywordtype">void</span> launder(<span class="keyword">const</span> <span class="keywordtype">void</span>*) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span><span class="keywordtype">void</span> launder(<span class="keyword">volatile</span> <span class="keywordtype">void</span>*) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span><span class="keywordtype">void</span> launder(<span class="keyword">const</span> <span class="keyword">volatile</span> <span class="keywordtype">void</span>*) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span> </div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span></div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span><a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> T* assume_lifetime(<span class="keywordtype">void</span>* p) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    <span class="keywordflow">return</span> _NEFORCE launder(<span class="keyword">static_cast&lt;</span>T*<span class="keyword">&gt;</span>(p));</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>}</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span> </div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span><span class="preprocessor">#endif </span><span class="comment">//NEFORCE_CORE_MEMORY_NEW_HPP__</span></div>
+<div class="ttc" id="agroup___performance_hints_html_gaadb356601f82fbef50459825de7f5ebf"><div class="ttname"><a href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a></div><div class="ttdeci">#define NEFORCE_ALWAYS_INLINE</div><div class="ttdoc">强制编译器内联函数</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00797">c++config.hpp:797</a></div></div>
+<div class="ttc" id="atype__traits_8hpp_html"><div class="ttname"><a href="type__traits_8hpp.html">type_traits.hpp</a></div><div class="ttdoc">类型萃取</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>memory</b></li><li class="navelem"><b>new.hpp</b></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

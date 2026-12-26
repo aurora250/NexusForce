@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::sparse_set&lt; Key, Compare, Alloc &gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1sparse__set.html','','classneforce_1_1sparse__set-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1sparse__set.html','','classneforce_1_1sparse__set-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -106,49 +127,49 @@ $(function(){initNavTree('classneforce_1_1sparse__set.html','','classneforce_1_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:a60074a2d4f87f176107d1a32d8100b77" id="r_a60074a2d4f87f176107d1a32d8100b77"><td class="memItemLeft"><a id="a60074a2d4f87f176107d1a32d8100b77" name="a60074a2d4f87f176107d1a32d8100b77"></a>
-using&#160;</td><td class="memItemRight"><b>key_type</b> = Key</td></tr>
+using&#160;</td><td class="memItemRight"><b>key_type</b></td></tr>
 <tr class="memdesc:a60074a2d4f87f176107d1a32d8100b77"><td class="mdescLeft">&#160;</td><td class="mdescRight">键类型 <br /></td></tr>
 <tr class="memitem:a80ac67b388d02bf85db2d3217bad4f94" id="r_a80ac67b388d02bf85db2d3217bad4f94"><td class="memItemLeft"><a id="a80ac67b388d02bf85db2d3217bad4f94" name="a80ac67b388d02bf85db2d3217bad4f94"></a>
-using&#160;</td><td class="memItemRight"><b>value_type</b> = Key</td></tr>
+using&#160;</td><td class="memItemRight"><b>value_type</b></td></tr>
 <tr class="memdesc:a80ac67b388d02bf85db2d3217bad4f94"><td class="mdescLeft">&#160;</td><td class="mdescRight">值类型 <br /></td></tr>
 <tr class="memitem:a676b8c895cd7f8c4e9062aa7ccc52c25" id="r_a676b8c895cd7f8c4e9062aa7ccc52c25"><td class="memItemLeft"><a id="a676b8c895cd7f8c4e9062aa7ccc52c25" name="a676b8c895cd7f8c4e9062aa7ccc52c25"></a>
-using&#160;</td><td class="memItemRight"><b>key_compare</b> = Compare</td></tr>
+using&#160;</td><td class="memItemRight"><b>key_compare</b></td></tr>
 <tr class="memdesc:a676b8c895cd7f8c4e9062aa7ccc52c25"><td class="mdescLeft">&#160;</td><td class="mdescRight">键比较函数类型 <br /></td></tr>
 <tr class="memitem:a8d3b18420866325e44409064130d6eb9" id="r_a8d3b18420866325e44409064130d6eb9"><td class="memItemLeft"><a id="a8d3b18420866325e44409064130d6eb9" name="a8d3b18420866325e44409064130d6eb9"></a>
-using&#160;</td><td class="memItemRight"><b>value_compare</b> = Compare</td></tr>
+using&#160;</td><td class="memItemRight"><b>value_compare</b></td></tr>
 <tr class="memdesc:a8d3b18420866325e44409064130d6eb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">值比较函数类型 <br /></td></tr>
 <tr class="memitem:ad1ddfb0c8f58bdc4b206438658b199c6" id="r_ad1ddfb0c8f58bdc4b206438658b199c6"><td class="memItemLeft"><a id="ad1ddfb0c8f58bdc4b206438658b199c6" name="ad1ddfb0c8f58bdc4b206438658b199c6"></a>
-using&#160;</td><td class="memItemRight"><b>size_type</b> = typename <a class="el" href="classneforce_1_1sparse__vector.html#a5ed5f24476fd91ebc55343f2d07c8e02">base_type::size_type</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>size_type</b></td></tr>
 <tr class="memdesc:ad1ddfb0c8f58bdc4b206438658b199c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">大小类型 <br /></td></tr>
 <tr class="memitem:af7ce5a177d3b1001d547ff022f56675c" id="r_af7ce5a177d3b1001d547ff022f56675c"><td class="memItemLeft"><a id="af7ce5a177d3b1001d547ff022f56675c" name="af7ce5a177d3b1001d547ff022f56675c"></a>
-using&#160;</td><td class="memItemRight"><b>difference_type</b> = typename <a class="el" href="classneforce_1_1sparse__vector.html#adbe98dcccaebd24e191c8fa863170b6e">base_type::difference_type</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>difference_type</b></td></tr>
 <tr class="memdesc:af7ce5a177d3b1001d547ff022f56675c"><td class="mdescLeft">&#160;</td><td class="mdescRight">差值类型 <br /></td></tr>
 <tr class="memitem:a23e72b169d702f74045aa538226bba1a" id="r_a23e72b169d702f74045aa538226bba1a"><td class="memItemLeft"><a id="a23e72b169d702f74045aa538226bba1a" name="a23e72b169d702f74045aa538226bba1a"></a>
-using&#160;</td><td class="memItemRight"><b>pointer</b> = typename <a class="el" href="classneforce_1_1sparse__vector.html#ae1a278e7762bea8a9146b91b4bf79aed">base_type::pointer</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>pointer</b></td></tr>
 <tr class="memdesc:a23e72b169d702f74045aa538226bba1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">指针类型 <br /></td></tr>
 <tr class="memitem:a2a3f4b2cb1f10a60f7ca4c51cf6c54d4" id="r_a2a3f4b2cb1f10a60f7ca4c51cf6c54d4"><td class="memItemLeft"><a id="a2a3f4b2cb1f10a60f7ca4c51cf6c54d4" name="a2a3f4b2cb1f10a60f7ca4c51cf6c54d4"></a>
-using&#160;</td><td class="memItemRight"><b>const_pointer</b> = typename <a class="el" href="classneforce_1_1sparse__vector.html#a9839f270c50bd5060756de0d021aed51">base_type::const_pointer</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>const_pointer</b></td></tr>
 <tr class="memdesc:a2a3f4b2cb1f10a60f7ca4c51cf6c54d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量指针类型 <br /></td></tr>
 <tr class="memitem:a6b572d0a9f848d44e6ba8cf507f53ae7" id="r_a6b572d0a9f848d44e6ba8cf507f53ae7"><td class="memItemLeft"><a id="a6b572d0a9f848d44e6ba8cf507f53ae7" name="a6b572d0a9f848d44e6ba8cf507f53ae7"></a>
-using&#160;</td><td class="memItemRight"><b>reference</b> = typename <a class="el" href="classneforce_1_1sparse__vector.html#adadc469352d34a63d4969c8721466a73">base_type::reference</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>reference</b></td></tr>
 <tr class="memdesc:a6b572d0a9f848d44e6ba8cf507f53ae7"><td class="mdescLeft">&#160;</td><td class="mdescRight">引用类型 <br /></td></tr>
 <tr class="memitem:a5b1eca1d883536c5e8ce95c6a57451bb" id="r_a5b1eca1d883536c5e8ce95c6a57451bb"><td class="memItemLeft"><a id="a5b1eca1d883536c5e8ce95c6a57451bb" name="a5b1eca1d883536c5e8ce95c6a57451bb"></a>
-using&#160;</td><td class="memItemRight"><b>const_reference</b> = typename <a class="el" href="classneforce_1_1sparse__vector.html#a2b4dea79f2674d990e30947714d6b7ae">base_type::const_reference</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>const_reference</b></td></tr>
 <tr class="memdesc:a5b1eca1d883536c5e8ce95c6a57451bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量引用类型 <br /></td></tr>
 <tr class="memitem:aa24e20aae7e05ac60a7199e2aa33daa3" id="r_aa24e20aae7e05ac60a7199e2aa33daa3"><td class="memItemLeft"><a id="aa24e20aae7e05ac60a7199e2aa33daa3" name="aa24e20aae7e05ac60a7199e2aa33daa3"></a>
-using&#160;</td><td class="memItemRight"><b>iterator</b> = typename <a class="el" href="classneforce_1_1sparse__vector.html#a1fb96ba60c4aee5b96dc7b9bfc47baaa">base_type::iterator</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>iterator</b></td></tr>
 <tr class="memdesc:aa24e20aae7e05ac60a7199e2aa33daa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">迭代器类型 <br /></td></tr>
 <tr class="memitem:ae0a68e774579ab0b1a5dd3de9fe6675c" id="r_ae0a68e774579ab0b1a5dd3de9fe6675c"><td class="memItemLeft"><a id="ae0a68e774579ab0b1a5dd3de9fe6675c" name="ae0a68e774579ab0b1a5dd3de9fe6675c"></a>
-using&#160;</td><td class="memItemRight"><b>const_iterator</b> = typename <a class="el" href="classneforce_1_1sparse__vector.html#a1adbda548b885a17f86944ef965f0028">base_type::const_iterator</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>const_iterator</b></td></tr>
 <tr class="memdesc:ae0a68e774579ab0b1a5dd3de9fe6675c"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量迭代器类型 <br /></td></tr>
 <tr class="memitem:ae151603a8bd64acbe3e18ad6134ba533" id="r_ae151603a8bd64acbe3e18ad6134ba533"><td class="memItemLeft"><a id="ae151603a8bd64acbe3e18ad6134ba533" name="ae151603a8bd64acbe3e18ad6134ba533"></a>
-using&#160;</td><td class="memItemRight"><b>reverse_iterator</b> = typename <a class="el" href="classneforce_1_1sparse__vector.html#a2d323da9710ba783db29c4c1cfe2fe8a">base_type::reverse_iterator</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>reverse_iterator</b></td></tr>
 <tr class="memdesc:ae151603a8bd64acbe3e18ad6134ba533"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向迭代器类型 <br /></td></tr>
 <tr class="memitem:af312ed8377f8478bae382f10635fe3ce" id="r_af312ed8377f8478bae382f10635fe3ce"><td class="memItemLeft"><a id="af312ed8377f8478bae382f10635fe3ce" name="af312ed8377f8478bae382f10635fe3ce"></a>
-using&#160;</td><td class="memItemRight"><b>const_reverse_iterator</b> = typename <a class="el" href="classneforce_1_1sparse__vector.html#ad3fb0b6f9841c4ba7bbad27eb42287f5">base_type::const_reverse_iterator</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>const_reverse_iterator</b></td></tr>
 <tr class="memdesc:af312ed8377f8478bae382f10635fe3ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量反向迭代器类型 <br /></td></tr>
 <tr class="memitem:aef7cc5a45c98fd2308e5187506311b39" id="r_aef7cc5a45c98fd2308e5187506311b39"><td class="memItemLeft"><a id="aef7cc5a45c98fd2308e5187506311b39" name="aef7cc5a45c98fd2308e5187506311b39"></a>
-using&#160;</td><td class="memItemRight"><b>allocator_type</b> = typename <a class="el" href="classneforce_1_1sparse__vector.html#acd0cef68b122229811defc920e6a3eec">base_type::allocator_type</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>allocator_type</b></td></tr>
 <tr class="memdesc:aef7cc5a45c98fd2308e5187506311b39"><td class="mdescLeft">&#160;</td><td class="mdescRight">分配器类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -177,6 +198,24 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a125b2f719590f507097d921dc602b18f"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化列表构造函数，指定比较函数  <br /></td></tr>
 <tr class="memitem:adf252dbc18e91ffae98b9950bc3e42c8" id="r_adf252dbc18e91ffae98b9950bc3e42c8"><td class="memItemLeft"><a class="el" href="#a631534d1dcc95d28ff05e2e12e221244">sparse_set</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#adf252dbc18e91ffae98b9950bc3e42c8">operator=</a> (std::initializer_list&lt; <a class="el" href="#a80ac67b388d02bf85db2d3217bad4f94">value_type</a> &gt; ilist)</td></tr>
 <tr class="memdesc:adf252dbc18e91ffae98b9950bc3e42c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化列表赋值运算符  <br /></td></tr>
+<tr class="memitem:a09aa5b678a4a864070423cc7c5d0dd92" id="r_a09aa5b678a4a864070423cc7c5d0dd92"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a09aa5b678a4a864070423cc7c5d0dd92">sparse_set</a> (const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a09aa5b678a4a864070423cc7c5d0dd92"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器构造空 <a class="el" href="classneforce_1_1sparse__set.html" title="稀疏集合容器">sparse_set</a>  <br /></td></tr>
+<tr class="memitem:a45ea3444593518f64511c930922a87a6" id="r_a45ea3444593518f64511c930922a87a6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a45ea3444593518f64511c930922a87a6">sparse_set</a> (const <a class="el" href="#a676b8c895cd7f8c4e9062aa7ccc52c25">key_compare</a> &amp;comp, const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a45ea3444593518f64511c930922a87a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定比较函数和分配器构造空 <a class="el" href="classneforce_1_1sparse__set.html" title="稀疏集合容器">sparse_set</a>  <br /></td></tr>
+<tr class="memitem:a58cb193754510ad4079112f945d03a9a" id="r_a58cb193754510ad4079112f945d03a9a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a58cb193754510ad4079112f945d03a9a">sparse_set</a> (const sparse_set &amp;other, const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a58cb193754510ad4079112f945d03a9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝构造并指定分配器  <br /></td></tr>
+<tr class="memitem:a1d8391715a4335ffcc9b7f113842e325" id="r_a1d8391715a4335ffcc9b7f113842e325"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1d8391715a4335ffcc9b7f113842e325">sparse_set</a> (sparse_set &amp;&amp;other, const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a1d8391715a4335ffcc9b7f113842e325"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造并指定分配器  <br /></td></tr>
+<tr class="memitem:a8271f9de053a9224a8ac36e0dec3eac2" id="r_a8271f9de053a9224a8ac36e0dec3eac2"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:a8271f9de053a9224a8ac36e0dec3eac2 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8271f9de053a9224a8ac36e0dec3eac2">sparse_set</a> (Iterator first, Iterator last, const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a8271f9de053a9224a8ac36e0dec3eac2"><td class="mdescLeft">&#160;</td><td class="mdescRight">范围构造并指定分配器  <br /></td></tr>
+<tr class="memitem:ab50bb825fd414327da5d40ac5821d4f5" id="r_ab50bb825fd414327da5d40ac5821d4f5"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ab50bb825fd414327da5d40ac5821d4f5 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab50bb825fd414327da5d40ac5821d4f5">sparse_set</a> (Iterator first, Iterator last, const <a class="el" href="#a676b8c895cd7f8c4e9062aa7ccc52c25">key_compare</a> &amp;comp, const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:ab50bb825fd414327da5d40ac5821d4f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">范围构造并指定比较函数和分配器  <br /></td></tr>
+<tr class="memitem:ad0117444edff374188cc62c0029971dc" id="r_ad0117444edff374188cc62c0029971dc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad0117444edff374188cc62c0029971dc">sparse_set</a> (std::initializer_list&lt; <a class="el" href="#a80ac67b388d02bf85db2d3217bad4f94">value_type</a> &gt; ilist, const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:ad0117444edff374188cc62c0029971dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化列表构造并指定分配器  <br /></td></tr>
+<tr class="memitem:ae1b6f8dbf2c6e02f67bb5e44dac65aec" id="r_ae1b6f8dbf2c6e02f67bb5e44dac65aec"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae1b6f8dbf2c6e02f67bb5e44dac65aec">sparse_set</a> (std::initializer_list&lt; <a class="el" href="#a80ac67b388d02bf85db2d3217bad4f94">value_type</a> &gt; ilist, const <a class="el" href="#a676b8c895cd7f8c4e9062aa7ccc52c25">key_compare</a> &amp;comp, const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:ae1b6f8dbf2c6e02f67bb5e44dac65aec"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化列表构造并指定比较函数和分配器  <br /></td></tr>
 <tr class="memitem:ad93fb8819253c160fcfbc8e1b13c81c7" id="r_ad93fb8819253c160fcfbc8e1b13c81c7"><td class="memItemLeft"><a id="ad93fb8819253c160fcfbc8e1b13c81c7" name="ad93fb8819253c160fcfbc8e1b13c81c7"></a>
 &#160;</td><td class="memItemRight"><b>~sparse_set</b> ()=default</td></tr>
 <tr class="memdesc:ad93fb8819253c160fcfbc8e1b13c81c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数 <br /></td></tr>
@@ -208,6 +247,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a5a54183d277bcdbd2061aa892ca56565"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取元素数量  <br /></td></tr>
 <tr class="memitem:a4275989d5a17f2a599ba88522aae2aea" id="r_a4275989d5a17f2a599ba88522aae2aea"><td class="memItemLeft"><a class="el" href="#ad1ddfb0c8f58bdc4b206438658b199c6">size_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4275989d5a17f2a599ba88522aae2aea">max_size</a> () const noexcept</td></tr>
 <tr class="memdesc:a4275989d5a17f2a599ba88522aae2aea"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最大可能大小  <br /></td></tr>
+<tr class="memitem:a8ef634feee9cf2fd2d8ee7e4b0f2d4ab" id="r_a8ef634feee9cf2fd2d8ee7e4b0f2d4ab"><td class="memItemLeft"><a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8ef634feee9cf2fd2d8ee7e4b0f2d4ab">get_allocator</a> () const noexcept</td></tr>
+<tr class="memdesc:a8ef634feee9cf2fd2d8ee7e4b0f2d4ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前分配器  <br /></td></tr>
 <tr class="memitem:a48a4a288d9ba63344d634a1f0a59e081" id="r_a48a4a288d9ba63344d634a1f0a59e081"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a48a4a288d9ba63344d634a1f0a59e081">empty</a> () const noexcept</td></tr>
 <tr class="memdesc:a48a4a288d9ba63344d634a1f0a59e081"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否为空  <br /></td></tr>
 <tr class="memitem:a7771d3a842d712f8c378c4c0cd6a65a6" id="r_a7771d3a842d712f8c378c4c0cd6a65a6"><td class="memItemLeft"><a class="el" href="#a676b8c895cd7f8c4e9062aa7ccc52c25">key_compare</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7771d3a842d712f8c378c4c0cd6a65a6">key_comp</a> () const noexcept</td></tr>
@@ -271,24 +312,24 @@ void&#160;</td><td class="memItemRight"><b>shrink_to_fit</b> ()</td></tr>
 <tr class="memdesc:aeb2e9e8374d5bdce764eda6cacb6163c"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较操作符  <br /></td></tr>
 <tr class="memitem:ac80f938ee4db12a2c809a9b5938e3991" id="r_ac80f938ee4db12a2c809a9b5938e3991"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac80f938ee4db12a2c809a9b5938e3991">less_than</a> (const <a class="el" href="#a631534d1dcc95d28ff05e2e12e221244">sparse_set</a> &amp;rhs) const noexcept(noexcept(data_&lt; rhs.data_))</td></tr>
 <tr class="memdesc:ac80f938ee4db12a2c809a9b5938e3991"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较操作符  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1icollector"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1icollector')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1icollector.html">neforce::icollector&lt; T &gt;</a></td></tr>
-<tr class="memitem:a07058c394c65c6521a2449e13ec694a9 inherit pub_methods_structneforce_1_1icollector" id="r_a07058c394c65c6521a2449e13ec694a9"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icollector.html#a07058c394c65c6521a2449e13ec694a9">size</a> () const noexcept(noexcept(derived().size()))</td></tr>
-<tr class="memdesc:a07058c394c65c6521a2449e13ec694a9 inherit pub_methods_structneforce_1_1icollector"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取集合大小  <br /></td></tr>
-<tr class="memitem:a315b414618fa1a38644c21d73f4806e9 inherit pub_methods_structneforce_1_1icollector" id="r_a315b414618fa1a38644c21d73f4806e9"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icollector.html#a315b414618fa1a38644c21d73f4806e9">empty</a> () const noexcept(noexcept(derived().empty()))</td></tr>
-<tr class="memdesc:a315b414618fa1a38644c21d73f4806e9 inherit pub_methods_structneforce_1_1icollector"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查集合是否为空  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1icomparable"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1icomparable')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td></tr>
-<tr class="memitem:ab9b06f7293eb15299f8c7d5341bfbc83 inherit pub_methods_structneforce_1_1icomparable" id="r_ab9b06f7293eb15299f8c7d5341bfbc83"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a> (const T &amp;rhs) const noexcept(noexcept(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs)))</td></tr>
-<tr class="memdesc:ab9b06f7293eb15299f8c7d5341bfbc83 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较运算符  <br /></td></tr>
-<tr class="memitem:aa385e40eb8ac8bdae736966ad0cf568f inherit pub_methods_structneforce_1_1icomparable" id="r_aa385e40eb8ac8bdae736966ad0cf568f"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#aa385e40eb8ac8bdae736966ad0cf568f">operator!=</a> (const T &amp;rhs) const noexcept(noexcept(!(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs))))</td></tr>
-<tr class="memdesc:aa385e40eb8ac8bdae736966ad0cf568f inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">不等比较运算符  <br /></td></tr>
-<tr class="memitem:a0641b58de65d6a0d5b87c2bcb47496a4 inherit pub_methods_structneforce_1_1icomparable" id="r_a0641b58de65d6a0d5b87c2bcb47496a4"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a> (const T &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td></tr>
-<tr class="memdesc:a0641b58de65d6a0d5b87c2bcb47496a4 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较运算符  <br /></td></tr>
-<tr class="memitem:ab8de930acec5c0261656b787f576f08d inherit pub_methods_structneforce_1_1icomparable" id="r_ab8de930acec5c0261656b787f576f08d"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a> (const T &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td></tr>
-<tr class="memdesc:ab8de930acec5c0261656b787f576f08d inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于比较运算符  <br /></td></tr>
-<tr class="memitem:a313fba4bce20aced1ff0e6173ad6aab2 inherit pub_methods_structneforce_1_1icomparable" id="r_a313fba4bce20aced1ff0e6173ad6aab2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a> (const T &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td></tr>
-<tr class="memdesc:a313fba4bce20aced1ff0e6173ad6aab2 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于等于比较运算符  <br /></td></tr>
-<tr class="memitem:a644c6002f703eb487427daadfec8fb16 inherit pub_methods_structneforce_1_1icomparable" id="r_a644c6002f703eb487427daadfec8fb16"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a> (const T &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td></tr>
-<tr class="memdesc:a644c6002f703eb487427daadfec8fb16 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于等于比较运算符  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1icollector"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1icollector.html">neforce::icollector&lt; T &gt;</a></td></tr>
+<tr class="memitem:a07058c394c65c6521a2449e13ec694a9 pub_methods_structneforce_1_1icollector" id="r_a07058c394c65c6521a2449e13ec694a9"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icollector.html#a07058c394c65c6521a2449e13ec694a9">size</a> () const noexcept(noexcept(derived().size()))</td></tr>
+<tr class="memdesc:a07058c394c65c6521a2449e13ec694a9 pub_methods_structneforce_1_1icollector"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取集合大小  <br /></td></tr>
+<tr class="memitem:a315b414618fa1a38644c21d73f4806e9 pub_methods_structneforce_1_1icollector" id="r_a315b414618fa1a38644c21d73f4806e9"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icollector.html#a315b414618fa1a38644c21d73f4806e9">empty</a> () const noexcept(noexcept(derived().empty()))</td></tr>
+<tr class="memdesc:a315b414618fa1a38644c21d73f4806e9 pub_methods_structneforce_1_1icollector"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查集合是否为空  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1icomparable"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td></tr>
+<tr class="memitem:ab9b06f7293eb15299f8c7d5341bfbc83 pub_methods_structneforce_1_1icomparable" id="r_ab9b06f7293eb15299f8c7d5341bfbc83"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a> (const T &amp;rhs) const noexcept(noexcept(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs)))</td></tr>
+<tr class="memdesc:ab9b06f7293eb15299f8c7d5341bfbc83 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较运算符  <br /></td></tr>
+<tr class="memitem:aa385e40eb8ac8bdae736966ad0cf568f pub_methods_structneforce_1_1icomparable" id="r_aa385e40eb8ac8bdae736966ad0cf568f"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#aa385e40eb8ac8bdae736966ad0cf568f">operator!=</a> (const T &amp;rhs) const noexcept(noexcept(!(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs))))</td></tr>
+<tr class="memdesc:aa385e40eb8ac8bdae736966ad0cf568f pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">不等比较运算符  <br /></td></tr>
+<tr class="memitem:a0641b58de65d6a0d5b87c2bcb47496a4 pub_methods_structneforce_1_1icomparable" id="r_a0641b58de65d6a0d5b87c2bcb47496a4"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a> (const T &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td></tr>
+<tr class="memdesc:a0641b58de65d6a0d5b87c2bcb47496a4 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较运算符  <br /></td></tr>
+<tr class="memitem:ab8de930acec5c0261656b787f576f08d pub_methods_structneforce_1_1icomparable" id="r_ab8de930acec5c0261656b787f576f08d"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a> (const T &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td></tr>
+<tr class="memdesc:ab8de930acec5c0261656b787f576f08d pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于比较运算符  <br /></td></tr>
+<tr class="memitem:a313fba4bce20aced1ff0e6173ad6aab2 pub_methods_structneforce_1_1icomparable" id="r_a313fba4bce20aced1ff0e6173ad6aab2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a> (const T &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td></tr>
+<tr class="memdesc:a313fba4bce20aced1ff0e6173ad6aab2 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于等于比较运算符  <br /></td></tr>
+<tr class="memitem:a644c6002f703eb487427daadfec8fb16 pub_methods_structneforce_1_1icomparable" id="r_a644c6002f703eb487427daadfec8fb16"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a> (const T &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td></tr>
+<tr class="memdesc:a644c6002f703eb487427daadfec8fb16 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于等于比较运算符  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = allocator&lt;Key&gt;&gt;<br />
@@ -308,7 +349,7 @@ class neforce::sparse_set&lt; Key, Compare, Alloc &gt;</div><p>稀疏集合容�
 <p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00038">38</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="a631534d1dcc95d28ff05e2e12e221244" name="a631534d1dcc95d28ff05e2e12e221244"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a631534d1dcc95d28ff05e2e12e221244">&#9670;&#160;</a></span>sparse_set() <span class="overload">[1/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a631534d1dcc95d28ff05e2e12e221244">&#9670;&#160;</a></span>sparse_set() <span class="overload">[1/16]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -337,12 +378,12 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 
 <p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00074">74</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="sparse__set_8hpp_source.html#l00461">equal_to()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00470">less_than()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00096">operator=()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00113">operator=()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00164">operator=()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00088">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00105">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00148">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00156">sparse_set()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00454">swap()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="sparse__set_8hpp_source.html#l00544">equal_to()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00553">less_than()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00096">operator=()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00113">operator=()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00166">operator=()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00088">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00192">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00105">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00200">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00150">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00235">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00158">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00244">sparse_set()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00537">swap()</a>.</p>
 
 </div>
 </div>
 <a id="a3e8243ee9a6e0054fb4f15dd28b320ec" name="a3e8243ee9a6e0054fb4f15dd28b320ec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3e8243ee9a6e0054fb4f15dd28b320ec">&#9670;&#160;</a></span>sparse_set() <span class="overload">[2/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e8243ee9a6e0054fb4f15dd28b320ec">&#9670;&#160;</a></span>sparse_set() <span class="overload">[2/16]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -379,7 +420,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </div>
 </div>
 <a id="acfe7df4c9c8ee87046633e722ee4a8cf" name="acfe7df4c9c8ee87046633e722ee4a8cf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acfe7df4c9c8ee87046633e722ee4a8cf">&#9670;&#160;</a></span>sparse_set() <span class="overload">[3/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acfe7df4c9c8ee87046633e722ee4a8cf">&#9670;&#160;</a></span>sparse_set() <span class="overload">[3/16]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -418,7 +459,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </div>
 </div>
 <a id="a5d99c4559e72e7f678dc6715981aa7b4" name="a5d99c4559e72e7f678dc6715981aa7b4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5d99c4559e72e7f678dc6715981aa7b4">&#9670;&#160;</a></span>sparse_set() <span class="overload">[4/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d99c4559e72e7f678dc6715981aa7b4">&#9670;&#160;</a></span>sparse_set() <span class="overload">[4/16]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -452,12 +493,12 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 
 <p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00105">105</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l02862">neforce::is_nothrow_move_constructible_v</a>, <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l02862">neforce::is_nothrow_move_constructible_v</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
 
 </div>
 </div>
 <a id="ae68640eb40fbdcdd9660e409058835e6" name="ae68640eb40fbdcdd9660e409058835e6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae68640eb40fbdcdd9660e409058835e6">&#9670;&#160;</a></span>sparse_set() <span class="overload">[5/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae68640eb40fbdcdd9660e409058835e6">&#9670;&#160;</a></span>sparse_set() <span class="overload">[5/16]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -502,12 +543,12 @@ template&lt;typename Iterator&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00126">126</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00128">128</a> 行定义.</p>
 
 </div>
 </div>
 <a id="ac1395f3539acb0f894590fa853d8ede3" name="ac1395f3539acb0f894590fa853d8ede3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac1395f3539acb0f894590fa853d8ede3">&#9670;&#160;</a></span>sparse_set() <span class="overload">[6/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1395f3539acb0f894590fa853d8ede3">&#9670;&#160;</a></span>sparse_set() <span class="overload">[6/16]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -558,12 +599,12 @@ template&lt;typename Iterator&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00139">139</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00141">141</a> 行定义.</p>
 
 </div>
 </div>
 <a id="ae4a155e6a64b3e3f827d42203007c9eb" name="ae4a155e6a64b3e3f827d42203007c9eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae4a155e6a64b3e3f827d42203007c9eb">&#9670;&#160;</a></span>sparse_set() <span class="overload">[7/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4a155e6a64b3e3f827d42203007c9eb">&#9670;&#160;</a></span>sparse_set() <span class="overload">[7/16]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -595,14 +636,14 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00148">148</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00150">150</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="sparse__set_8hpp_source.html#l00179">begin()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00185">end()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
+<p class="reference">引用了 <a class="el" href="sparse__set_8hpp_source.html#l00256">begin()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00262">end()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
 
 </div>
 </div>
 <a id="a125b2f719590f507097d921dc602b18f" name="a125b2f719590f507097d921dc602b18f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a125b2f719590f507097d921dc602b18f">&#9670;&#160;</a></span>sparse_set() <span class="overload">[8/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a125b2f719590f507097d921dc602b18f">&#9670;&#160;</a></span>sparse_set() <span class="overload">[8/16]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -639,9 +680,388 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00156">156</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00158">158</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="sparse__set_8hpp_source.html#l00179">begin()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00185">end()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
+<p class="reference">引用了 <a class="el" href="sparse__set_8hpp_source.html#l00256">begin()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00262">end()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
+
+</div>
+</div>
+<a id="a09aa5b678a4a864070423cc7c5d0dd92" name="a09aa5b678a4a864070423cc7c5d0dd92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09aa5b678a4a864070423cc7c5d0dd92">&#9670;&#160;</a></span>sparse_set() <span class="overload">[9/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = allocator&lt;Key&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1sparse__set.html">neforce::sparse_set</a>&lt; Key, Compare, Alloc &gt;::sparse_set </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器构造空 <a class="el" href="classneforce_1_1sparse__set.html" title="稀疏集合容器">sparse_set</a> </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00176">176</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a45ea3444593518f64511c930922a87a6" name="a45ea3444593518f64511c930922a87a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45ea3444593518f64511c930922a87a6">&#9670;&#160;</a></span>sparse_set() <span class="overload">[10/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = allocator&lt;Key&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1sparse__set.html">neforce::sparse_set</a>&lt; Key, Compare, Alloc &gt;::sparse_set </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a676b8c895cd7f8c4e9062aa7ccc52c25">key_compare</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>comp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定比较函数和分配器构造空 <a class="el" href="classneforce_1_1sparse__set.html" title="稀疏集合容器">sparse_set</a> </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">comp</td><td>比较函数对象 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00184">184</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a58cb193754510ad4079112f945d03a9a" name="a58cb193754510ad4079112f945d03a9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58cb193754510ad4079112f945d03a9a">&#9670;&#160;</a></span>sparse_set() <span class="overload">[11/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = allocator&lt;Key&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1sparse__set.html">neforce::sparse_set</a>&lt; Key, Compare, Alloc &gt;::sparse_set </td>
+          <td>(</td>
+          <td class="paramtype">const sparse_set&lt; Key, Compare, Alloc &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>拷贝构造并指定分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源 <a class="el" href="classneforce_1_1sparse__set.html" title="稀疏集合容器">sparse_set</a> </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00192">192</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
+
+</div>
+</div>
+<a id="a1d8391715a4335ffcc9b7f113842e325" name="a1d8391715a4335ffcc9b7f113842e325"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d8391715a4335ffcc9b7f113842e325">&#9670;&#160;</a></span>sparse_set() <span class="overload">[12/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = allocator&lt;Key&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1sparse__set.html">neforce::sparse_set</a>&lt; Key, Compare, Alloc &gt;::sparse_set </td>
+          <td>(</td>
+          <td class="paramtype">sparse_set&lt; Key, Compare, Alloc &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动构造并指定分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源 <a class="el" href="classneforce_1_1sparse__set.html" title="稀疏集合容器">sparse_set</a> </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00200">200</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
+
+</div>
+</div>
+<a id="a8271f9de053a9224a8ac36e0dec3eac2" name="a8271f9de053a9224a8ac36e0dec3eac2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8271f9de053a9224a8ac36e0dec3eac2">&#9670;&#160;</a></span>sparse_set() <span class="overload">[13/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = allocator&lt;Key&gt;&gt; </div>
+<div class="memtemplate">
+template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1sparse__set.html">neforce::sparse_set</a>&lt; Key, Compare, Alloc &gt;::sparse_set </td>
+          <td>(</td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>范围构造并指定分配器 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Iterator</td><td>迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>起始迭代器 </td></tr>
+    <tr><td class="paramname">last</td><td>结束迭代器 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00211">211</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab50bb825fd414327da5d40ac5821d4f5" name="ab50bb825fd414327da5d40ac5821d4f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab50bb825fd414327da5d40ac5821d4f5">&#9670;&#160;</a></span>sparse_set() <span class="overload">[14/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = allocator&lt;Key&gt;&gt; </div>
+<div class="memtemplate">
+template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1sparse__set.html">neforce::sparse_set</a>&lt; Key, Compare, Alloc &gt;::sparse_set </td>
+          <td>(</td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a676b8c895cd7f8c4e9062aa7ccc52c25">key_compare</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>comp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>范围构造并指定比较函数和分配器 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Iterator</td><td>迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>起始迭代器 </td></tr>
+    <tr><td class="paramname">last</td><td>结束迭代器 </td></tr>
+    <tr><td class="paramname">comp</td><td>比较函数对象 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00225">225</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad0117444edff374188cc62c0029971dc" name="ad0117444edff374188cc62c0029971dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0117444edff374188cc62c0029971dc">&#9670;&#160;</a></span>sparse_set() <span class="overload">[15/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = allocator&lt;Key&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1sparse__set.html">neforce::sparse_set</a>&lt; Key, Compare, Alloc &gt;::sparse_set </td>
+          <td>(</td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="#a80ac67b388d02bf85db2d3217bad4f94">value_type</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>ilist</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>初始化列表构造并指定分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ilist</td><td>初始化列表 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00235">235</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="sparse__set_8hpp_source.html#l00256">begin()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00262">end()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
+
+</div>
+</div>
+<a id="ae1b6f8dbf2c6e02f67bb5e44dac65aec" name="ae1b6f8dbf2c6e02f67bb5e44dac65aec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1b6f8dbf2c6e02f67bb5e44dac65aec">&#9670;&#160;</a></span>sparse_set() <span class="overload">[16/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = allocator&lt;Key&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1sparse__set.html">neforce::sparse_set</a>&lt; Key, Compare, Alloc &gt;::sparse_set </td>
+          <td>(</td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="#a80ac67b388d02bf85db2d3217bad4f94">value_type</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>ilist</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a676b8c895cd7f8c4e9062aa7ccc52c25">key_compare</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>comp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>初始化列表构造并指定比较函数和分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ilist</td><td>初始化列表 </td></tr>
+    <tr><td class="paramname">comp</td><td>比较函数对象 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00244">244</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="sparse__set_8hpp_source.html#l00256">begin()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00262">end()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
 
 </div>
 </div>
@@ -674,7 +1094,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取常量起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最小元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00191">191</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00268">268</a> 行定义.</p>
 
 </div>
 </div>
@@ -706,9 +1126,9 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最小元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00179">179</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00256">256</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="sparse__set_8hpp_source.html#l00148">sparse_set()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00156">sparse_set()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="sparse__set_8hpp_source.html#l00150">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00235">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00158">sparse_set()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00244">sparse_set()</a>.</p>
 
 </div>
 </div>
@@ -740,7 +1160,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取当前容量 </p>
 <dl class="section return"><dt>返回</dt><dd>当前分配的容量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00443">443</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00526">526</a> 行定义.</p>
 
 </div>
 </div>
@@ -772,7 +1192,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取常量起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最小元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00203">203</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00280">280</a> 行定义.</p>
 
 </div>
 </div>
@@ -804,7 +1224,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取常量结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素之后位置的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00209">209</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00286">286</a> 行定义.</p>
 
 </div>
 </div>
@@ -842,7 +1262,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>匹配的元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00387">387</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00470">470</a> 行定义.</p>
 
 </div>
 </div>
@@ -874,7 +1294,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取常量反向起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最大元素的常量反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00239">239</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00316">316</a> 行定义.</p>
 
 </div>
 </div>
@@ -906,7 +1326,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取常量反向结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最小元素之前位置的常量反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00245">245</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00322">322</a> 行定义.</p>
 
 </div>
 </div>
@@ -952,7 +1372,7 @@ template&lt;typename... Args&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>插入结果（迭代器和是否成功） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00284">284</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00367">367</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a>.</p>
 
@@ -1005,7 +1425,7 @@ template&lt;typename... Args&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00310">310</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00393">393</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a>.</p>
 
@@ -1039,7 +1459,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>检查是否为空 </p>
 <dl class="section return"><dt>返回</dt><dd>是否为空 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00263">263</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00346">346</a> 行定义.</p>
 
 </div>
 </div>
@@ -1071,7 +1491,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取常量结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素之后位置的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00197">197</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00274">274</a> 行定义.</p>
 
 </div>
 </div>
@@ -1103,9 +1523,9 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素之后位置的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00185">185</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00262">262</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="sparse__set_8hpp_source.html#l00148">sparse_set()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00156">sparse_set()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="sparse__set_8hpp_source.html#l00150">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00235">sparse_set()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00158">sparse_set()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00244">sparse_set()</a>.</p>
 
 </div>
 </div>
@@ -1143,7 +1563,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>包含lower_bound和upper_bound的pair </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00422">422</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00505">505</a> 行定义.</p>
 
 </div>
 </div>
@@ -1181,7 +1601,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>包含lower_bound和upper_bound的pair </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00429">429</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00512">512</a> 行定义.</p>
 
 </div>
 </div>
@@ -1219,7 +1639,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>如果两个sparse_set大小相等且对应元素相等返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00461">461</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00544">544</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
 
@@ -1259,7 +1679,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>删除的元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00354">354</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00437">437</a> 行定义.</p>
 
 </div>
 </div>
@@ -1301,7 +1721,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00361">361</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00444">444</a> 行定义.</p>
 
 </div>
 </div>
@@ -1338,7 +1758,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00347">347</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00430">430</a> 行定义.</p>
 
 </div>
 </div>
@@ -1376,7 +1796,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个匹配元素的迭代器，未找到则返回end() </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00373">373</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00456">456</a> 行定义.</p>
 
 </div>
 </div>
@@ -1414,7 +1834,39 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个匹配元素的常量迭代器，未找到则返回cend() </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00380">380</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00463">463</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a8ef634feee9cf2fd2d8ee7e4b0f2d4ab" name="a8ef634feee9cf2fd2d8ee7e4b0f2d4ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ef634feee9cf2fd2d8ee7e4b0f2d4ab">&#9670;&#160;</a></span>get_allocator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = allocator&lt;Key&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aef7cc5a45c98fd2308e5187506311b39">allocator_type</a> <a class="el" href="classneforce_1_1sparse__set.html">neforce::sparse_set</a>&lt; Key, Compare, Alloc &gt;::get_allocator </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前分配器 </p>
+<dl class="section return"><dt>返回</dt><dd>分配器副本 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00340">340</a> 行定义.</p>
 
 </div>
 </div>
@@ -1452,9 +1904,9 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>插入结果（迭代器和是否成功） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00293">293</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00376">376</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="sparse__set_8hpp_source.html#l00164">operator=()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="sparse__set_8hpp_source.html#l00166">operator=()</a>.</p>
 
 </div>
 </div>
@@ -1504,7 +1956,7 @@ template&lt;typename Iterator&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00339">339</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00422">422</a> 行定义.</p>
 
 </div>
 </div>
@@ -1547,7 +1999,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00320">320</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00403">403</a> 行定义.</p>
 
 </div>
 </div>
@@ -1590,9 +2042,9 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00328">328</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00411">411</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -1630,9 +2082,9 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>插入结果（迭代器和是否成功） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00300">300</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00383">383</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -1664,7 +2116,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取键比较函数对象 </p>
 <dl class="section return"><dt>返回</dt><dd>键比较函数对象的副本 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00269">269</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00352">352</a> 行定义.</p>
 
 </div>
 </div>
@@ -1702,7 +2154,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>按字典序比较结果 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00470">470</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00553">553</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
 
@@ -1742,7 +2194,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个不小于key的元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00394">394</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00477">477</a> 行定义.</p>
 
 </div>
 </div>
@@ -1780,7 +2232,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个不小于key的元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00401">401</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00484">484</a> 行定义.</p>
 
 </div>
 </div>
@@ -1812,7 +2264,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取最大可能大小 </p>
 <dl class="section return"><dt>返回</dt><dd>最大元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00257">257</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00334">334</a> 行定义.</p>
 
 </div>
 </div>
@@ -1892,7 +2344,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 
 <p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00113">113</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03967">neforce::is_nothrow_swappable_v</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">neforce::addressof()</a>, <a class="el" href="type__traits_8hpp_source.html#l03967">neforce::is_nothrow_swappable_v</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
 
 </div>
 </div>
@@ -1930,9 +2382,9 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00164">164</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00166">166</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="sparse__set_8hpp_source.html#l00366">clear()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00293">insert()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
+<p class="reference">引用了 <a class="el" href="sparse__set_8hpp_source.html#l00449">clear()</a>, <a class="el" href="sparse__set_8hpp_source.html#l00376">insert()</a> , 以及 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
 
 </div>
 </div>
@@ -1964,7 +2416,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取常量反向起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最大元素的常量反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00227">227</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00304">304</a> 行定义.</p>
 
 </div>
 </div>
@@ -1996,7 +2448,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取反向起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最大元素的反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00215">215</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00292">292</a> 行定义.</p>
 
 </div>
 </div>
@@ -2028,7 +2480,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取常量反向结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最小元素之前位置的常量反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00233">233</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00310">310</a> 行定义.</p>
 
 </div>
 </div>
@@ -2060,7 +2512,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取反向结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最小元素之前位置的反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00221">221</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00298">298</a> 行定义.</p>
 
 </div>
 </div>
@@ -2097,7 +2549,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00437">437</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00520">520</a> 行定义.</p>
 
 </div>
 </div>
@@ -2129,7 +2581,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取元素数量 </p>
 <dl class="section return"><dt>返回</dt><dd>sparse_set中的元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00251">251</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00328">328</a> 行定义.</p>
 
 </div>
 </div>
@@ -2166,7 +2618,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00454">454</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00537">537</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="sparse__set_8hpp_source.html#l00074">sparse_set()</a>.</p>
 
@@ -2206,7 +2658,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个大于key的元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00408">408</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00491">491</a> 行定义.</p>
 
 </div>
 </div>
@@ -2244,7 +2696,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个大于key的元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00415">415</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00498">498</a> 行定义.</p>
 
 </div>
 </div>
@@ -2276,7 +2728,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <p>获取值比较函数对象 </p>
 <dl class="section return"><dt>返回</dt><dd>值比较函数对象的副本 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00275">275</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sparse__set_8hpp_source.html">sparse_set.hpp</a> 第 <a class="el" href="sparse__set_8hpp_source.html#l00358">358</a> 行定义.</p>
 
 </div>
 </div>
@@ -2297,7 +2749,7 @@ template&lt;typename Key, typename Compare = less&lt;Key&gt;, typename Alloc = a
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1sparse__set.html">sparse_set</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

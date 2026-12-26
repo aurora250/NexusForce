@@ -1,17 +1,16 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1mysql__prepared__result" kind="class" language="C++" prot="public" final="yes">
     <compoundname>neforce::mysql_prepared_result</compoundname>
     <basecompoundref refid="structneforce_1_1idb__tb__result" prot="public" virt="non-virtual">neforce::idb_tb_result</basecompoundref>
     <includes refid="mysql__prepared__result_8hpp" local="no">mysql_prepared_result.hpp</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1mysql__prepared__result_1a633f1df1426a35d6caca02271b892d26" prot="private" static="no" mutable="no">
-        <type>::MYSQL_STMT *</type>
-        <definition>::MYSQL_STMT* neforce::mysql_prepared_result::stmt_</definition>
+      <memberdef kind="variable" id="classneforce_1_1mysql__prepared__result_1a11c316fd3d54b67a0f99ad0e6e6c3f21" prot="private" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* neforce::mysql_prepared_result::stmt_</definition>
         <argsstring></argsstring>
         <name>stmt_</name>
         <qualifiedname>neforce::mysql_prepared_result::stmt_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>MySQL预处理语句句柄 </para>
         </briefdescription>
@@ -19,15 +18,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" line="42" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" bodystart="42" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" line="42" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" bodystart="42" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1mysql__prepared__result_1a0966fe65ccf215eba69f7bfb0216a3e8" prot="private" static="no" mutable="no">
-        <type>::MYSQL_RES *</type>
-        <definition>::MYSQL_RES* neforce::mysql_prepared_result::metadata_</definition>
+      <memberdef kind="variable" id="classneforce_1_1mysql__prepared__result_1a72ff0ad6cdb0292afadef9aea2b91dd8" prot="private" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* neforce::mysql_prepared_result::metadata_</definition>
         <argsstring></argsstring>
         <name>metadata_</name>
         <qualifiedname>neforce::mysql_prepared_result::metadata_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>结果集元数据 </para>
         </briefdescription>
@@ -35,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" line="43" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" bodystart="43" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" line="43" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" bodystart="43" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1mysql__prepared__result_1a664c5e368b9e60be5157e13401838205" prot="private" static="no" mutable="no">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -43,7 +41,6 @@
         <argsstring></argsstring>
         <name>column_count_</name>
         <qualifiedname>neforce::mysql_prepared_result::column_count_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>列数 </para>
         </briefdescription>
@@ -54,12 +51,11 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" line="44" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" bodystart="44" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1mysql__prepared__result_1a13f49c87829af7fc26d0be3b5d6d318d" prot="private" static="no" mutable="no">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
         <definition>uint64_t neforce::mysql_prepared_result::row_count_</definition>
         <argsstring></argsstring>
         <name>row_count_</name>
         <qualifiedname>neforce::mysql_prepared_result::row_count_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>行数 </para>
         </briefdescription>
@@ -75,7 +71,6 @@
         <argsstring></argsstring>
         <name>has_current_row_</name>
         <qualifiedname>neforce::mysql_prepared_result::has_current_row_</qualifiedname>
-        <initializer>= false</initializer>
         <briefdescription>
 <para>是否有当前行 </para>
         </briefdescription>
@@ -91,7 +86,6 @@
         <argsstring></argsstring>
         <name>column_names_</name>
         <qualifiedname>neforce::mysql_prepared_result::column_names_</qualifiedname>
-        <initializer>= <ref refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" kindref="member">make_unique</ref>&lt;<ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;<ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref>&gt;&gt;()</initializer>
         <briefdescription>
 <para>列名列表 </para>
         </briefdescription>
@@ -101,13 +95,12 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" line="48" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" bodystart="48" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1mysql__prepared__result_1a5ef7fc86837c877de619256f437da208" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;::enum_field_types &gt; &gt;</type>
-        <definition>unique_ptr&lt;vector&lt;::enum_field_types&gt; &gt; neforce::mysql_prepared_result::column_types_</definition>
+      <memberdef kind="variable" id="classneforce_1_1mysql__prepared__result_1adde0fa6479bb680373241edc3c087369" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; mysql_column_type &gt; &gt;</type>
+        <definition>unique_ptr&lt;vector&lt;mysql_column_type&gt; &gt; neforce::mysql_prepared_result::column_types_</definition>
         <argsstring></argsstring>
         <name>column_types_</name>
         <qualifiedname>neforce::mysql_prepared_result::column_types_</qualifiedname>
-        <initializer>= <ref refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" kindref="member">make_unique</ref>&lt;<ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;::enum_field_types&gt;&gt;()</initializer>
         <briefdescription>
 <para>列类型列表 </para>
         </briefdescription>
@@ -117,13 +110,12 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" line="49" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" bodystart="49" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1mysql__prepared__result_1acf466ec07dc2996b572b063079583528" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;::MYSQL_BIND &gt; &gt;</type>
-        <definition>unique_ptr&lt;vector&lt;::MYSQL_BIND&gt; &gt; neforce::mysql_prepared_result::bind_results_</definition>
+      <memberdef kind="variable" id="classneforce_1_1mysql__prepared__result_1abe88be41c3b309186b0a015ac9db4d24" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; void * &gt; &gt;</type>
+        <definition>unique_ptr&lt;vector&lt;void*&gt; &gt; neforce::mysql_prepared_result::bind_results_</definition>
         <argsstring></argsstring>
         <name>bind_results_</name>
         <qualifiedname>neforce::mysql_prepared_result::bind_results_</qualifiedname>
-        <initializer>= <ref refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" kindref="member">make_unique</ref>&lt;<ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;::MYSQL_BIND&gt;&gt;()</initializer>
         <briefdescription>
 <para>结果绑定数组 </para>
         </briefdescription>
@@ -139,7 +131,6 @@
         <argsstring></argsstring>
         <name>buffers_</name>
         <qualifiedname>neforce::mysql_prepared_result::buffers_</qualifiedname>
-        <initializer>= <ref refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" kindref="member">make_unique</ref>&lt;<ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;<ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;char&gt;&gt;&gt;()</initializer>
         <briefdescription>
 <para>数据缓冲区 </para>
         </briefdescription>
@@ -155,7 +146,6 @@
         <argsstring></argsstring>
         <name>lengths_</name>
         <qualifiedname>neforce::mysql_prepared_result::lengths_</qualifiedname>
-        <initializer>= <ref refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" kindref="member">make_unique</ref>&lt;<ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;unsigned long&gt;&gt;()</initializer>
         <briefdescription>
 <para>数据长度数组 </para>
         </briefdescription>
@@ -171,7 +161,6 @@
         <argsstring></argsstring>
         <name>is_null_</name>
         <qualifiedname>neforce::mysql_prepared_result::is_null_</qualifiedname>
-        <initializer>= <ref refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" kindref="member">make_unique</ref>&lt;<ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;bool&gt;&gt;()</initializer>
         <briefdescription>
 <para>NULL标志数组 </para>
         </briefdescription>
@@ -187,7 +176,6 @@
         <argsstring></argsstring>
         <name>is_error_</name>
         <qualifiedname>neforce::mysql_prepared_result::is_error_</qualifiedname>
-        <initializer>= <ref refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" kindref="member">make_unique</ref>&lt;<ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;bool&gt;&gt;()</initializer>
         <briefdescription>
 <para>错误标志数组 </para>
         </briefdescription>
@@ -215,14 +203,14 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1mysql__prepared__result_1ae503a2c560fdb649594861279d7afa67" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1mysql__prepared__result_1aa7982f76f7f5dccc113b0f192adc4903" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::mysql_prepared_result::mysql_prepared_result</definition>
-        <argsstring>(::MYSQL_STMT *stmt)</argsstring>
+        <argsstring>(void *stmt)</argsstring>
         <name>mysql_prepared_result</name>
         <qualifiedname>neforce::mysql_prepared_result::mysql_prepared_result</qualifiedname>
         <param>
-          <type>::MYSQL_STMT *</type>
+          <type>void *</type>
           <declname>stmt</declname>
         </param>
         <briefdescription>
@@ -240,7 +228,7 @@
 </parameterlist>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__stmt__exception" kindref="compound">database_stmt_exception</ref></parametername>
+<parametername><ref refid="structdatabase__stmt__exception" kindref="compound">database_stmt_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>元数据获取失败时抛出</para>
@@ -269,7 +257,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" line="74" column="5"/>
-        <references refid="classneforce_1_1mysql__prepared__result_1ae503a2c560fdb649594861279d7afa67">mysql_prepared_result</references>
+        <references refid="classneforce_1_1mysql__prepared__result_1aa7982f76f7f5dccc113b0f192adc4903">mysql_prepared_result</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1mysql__prepared__result_1a8fd0e23fd8d128332c7ad4e510fe9eb4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -289,13 +277,13 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" line="76" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1mysql__prepared__result_1a08e62378af53d780a40ba5a4f824ca39" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1mysql__prepared__result_1ae503a2c560fdb649594861279d7afa67" kindref="member">mysql_prepared_result</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1mysql__prepared__result_1aa7982f76f7f5dccc113b0f192adc4903" kindref="member">mysql_prepared_result</ref> &amp;</type>
         <definition>mysql_prepared_result &amp; neforce::mysql_prepared_result::operator=</definition>
         <argsstring>(const mysql_prepared_result &amp;)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::mysql_prepared_result::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classneforce_1_1mysql__prepared__result_1ae503a2c560fdb649594861279d7afa67" kindref="member">mysql_prepared_result</ref> &amp;</type>
+          <type>const <ref refid="classneforce_1_1mysql__prepared__result_1aa7982f76f7f5dccc113b0f192adc4903" kindref="member">mysql_prepared_result</ref> &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -432,9 +420,9 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" line="111" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1mysql__prepared__result_1a06199703f4ea2bf211e437471862d3f2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt;::enum_field_types &gt; &amp;</type>
-        <definition>const vector&lt;::enum_field_types &gt; &amp; neforce::mysql_prepared_result::column_types</definition>
+      <memberdef kind="function" id="classneforce_1_1mysql__prepared__result_1aadd18a076d997198f336e999ee907c42" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; mysql_column_type &gt; &amp;</type>
+        <definition>const vector&lt; mysql_column_type &gt; &amp; neforce::mysql_prepared_result::column_types</definition>
         <argsstring>() const</argsstring>
         <name>column_types</name>
         <qualifiedname>neforce::mysql_prepared_result::column_types</qualifiedname>
@@ -478,7 +466,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -519,7 +507,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -560,7 +548,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -601,7 +589,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -615,7 +603,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" line="149" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1mysql__prepared__result_1a88b1008e4ffadda0fe56aabee9395a14" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+        <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
         <definition>int64_t neforce::mysql_prepared_result::get_int64</definition>
         <argsstring>(size_type n) const override</argsstring>
         <name>get_int64</name>
@@ -642,7 +630,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -683,7 +671,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -724,7 +712,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -765,7 +753,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -806,7 +794,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -820,7 +808,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" line="189" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1mysql__prepared__result_1a4eb3b0bbcefcc63e1a2fc634c0751a7b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
         <definition>uint64_t neforce::mysql_prepared_result::get_bit</definition>
         <argsstring>(size_type n) const override</argsstring>
         <name>get_bit</name>
@@ -847,7 +835,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -888,7 +876,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -929,7 +917,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -970,7 +958,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -1011,7 +999,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>类型不匹配时抛出 </para>
@@ -1076,15 +1064,15 @@
     </collaborationgraph>
     <location file="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" line="40" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/mysql/mysql_prepared_result.hpp" bodystart="40" bodyend="230"/>
     <listofallmembers>
-      <member refid="classneforce_1_1mysql__prepared__result_1acf466ec07dc2996b572b063079583528" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>bind_results_</name></member>
+      <member refid="classneforce_1_1mysql__prepared__result_1abe88be41c3b309186b0a015ac9db4d24" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>bind_results_</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1aebea96873e3480cde1d57aa524c46170" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>buffers_</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1af5f30df36fd9f20d8ce75f0ed7d20aec" prot="public" virt="virtual"><scope>neforce::mysql_prepared_result</scope><name>column_count</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1a664c5e368b9e60be5157e13401838205" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>column_count_</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1a5d60dbaa78a488ddc4687faa31ee4d9c" prot="public" virt="virtual"><scope>neforce::mysql_prepared_result</scope><name>column_metadata</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1afe95365986c93b5f388194bc86822df1" prot="public" virt="virtual"><scope>neforce::mysql_prepared_result</scope><name>column_names</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1a270ae1ad9a1583f21345fb0ae1e429fb" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>column_names_</name></member>
-      <member refid="classneforce_1_1mysql__prepared__result_1a06199703f4ea2bf211e437471862d3f2" prot="public" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>column_types</name></member>
-      <member refid="classneforce_1_1mysql__prepared__result_1a5ef7fc86837c877de619256f437da208" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>column_types_</name></member>
+      <member refid="classneforce_1_1mysql__prepared__result_1aadd18a076d997198f336e999ee907c42" prot="public" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>column_types</name></member>
+      <member refid="classneforce_1_1mysql__prepared__result_1adde0fa6479bb680373241edc3c087369" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>column_types_</name></member>
       <member refid="structneforce_1_1idb__result_1af7a1fe6b1af2018ef7737471858c214c" prot="public" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>difference_type</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1a548d5b684ac93050c0c9b39cc10a9b56" prot="public" virt="virtual"><scope>neforce::mysql_prepared_result</scope><name>empty</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1aecfa2eb09be106197415bfe640507c16" prot="public" virt="virtual"><scope>neforce::mysql_prepared_result</scope><name>get</name></member>
@@ -1106,15 +1094,15 @@
       <member refid="classneforce_1_1mysql__prepared__result_1aaa2b481330fde045dbb805800b1ae114" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>is_error_</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1a082da6d1c412d886c1f583b6cb2c62ce" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>is_null_</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1a19811f27135ffe765c375b9aee23acb0" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>lengths_</name></member>
-      <member refid="classneforce_1_1mysql__prepared__result_1a0966fe65ccf215eba69f7bfb0216a3e8" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>metadata_</name></member>
-      <member refid="classneforce_1_1mysql__prepared__result_1ae503a2c560fdb649594861279d7afa67" prot="public" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>mysql_prepared_result</name></member>
+      <member refid="classneforce_1_1mysql__prepared__result_1a72ff0ad6cdb0292afadef9aea2b91dd8" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>metadata_</name></member>
+      <member refid="classneforce_1_1mysql__prepared__result_1aa7982f76f7f5dccc113b0f192adc4903" prot="public" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>mysql_prepared_result</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1a8fd0e23fd8d128332c7ad4e510fe9eb4" prot="public" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>mysql_prepared_result</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1a5ac470a428b28db3633afa3cb7082914" prot="public" virt="virtual"><scope>neforce::mysql_prepared_result</scope><name>next</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1a08e62378af53d780a40ba5a4f824ca39" prot="public" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>operator=</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1a8b863c294b68c56489d584c1ecd1ab4c" prot="public" virt="virtual"><scope>neforce::mysql_prepared_result</scope><name>row_count</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1a13f49c87829af7fc26d0be3b5d6d318d" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>row_count_</name></member>
       <member refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" prot="public" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>size_type</name></member>
-      <member refid="classneforce_1_1mysql__prepared__result_1a633f1df1426a35d6caca02271b892d26" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>stmt_</name></member>
+      <member refid="classneforce_1_1mysql__prepared__result_1a11c316fd3d54b67a0f99ad0e6e6c3f21" prot="private" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>stmt_</name></member>
       <member refid="structneforce_1_1idb__result_1af5e886679c216c3b3d063d16d32eb9c7" prot="public" virt="virtual"><scope>neforce::mysql_prepared_result</scope><name>~idb_result</name></member>
       <member refid="structneforce_1_1idb__tb__result_1a1803bea7393916676c9fa3079adbb59d" prot="public" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>~idb_tb_result</name></member>
       <member refid="classneforce_1_1mysql__prepared__result_1abf2526d9a2d7bf03bf5420810b17e841" prot="public" virt="non-virtual"><scope>neforce::mysql_prepared_result</scope><name>~mysql_prepared_result</name></member>

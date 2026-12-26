@@ -1,16 +1,19 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1http_1_1reverse__proxy__filter" kind="class" language="C++" prot="public" final="yes">
     <compoundname>neforce::http::reverse_proxy_filter</compoundname>
-    <basecompoundref refid="classneforce_1_1http_1_1http__filter" prot="public" virt="non-virtual">neforce::http::http_filter</basecompoundref>
+    <basecompoundref refid="classneforce_1_1http_1_1async__filter" prot="public" virt="non-virtual">neforce::http::async_filter</basecompoundref>
     <includes refid="reverse__proxy_8hpp" local="no">reverse_proxy.hpp</includes>
+    <innerclass refid="structneforce_1_1http_1_1reverse__proxy__filter_1_1stats" prot="public">neforce::http::reverse_proxy_filter::stats</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1reverse__proxy__filter_1_1idle__client" prot="private">neforce::http::reverse_proxy_filter::idle_client</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1reverse__proxy__filter_1_1backend__state" prot="private">neforce::http::reverse_proxy_filter::backend_state</innerclass>
     <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="classneforce_1_1http_1_1reverse__proxy__filter_1a2f0176f01db531c0b12161ce6cfdff51" prot="public" static="no">
-        <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(<ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &amp;)&gt;</type>
-        <definition>using neforce::http::reverse_proxy_filter::header_rewrite_cb = function&lt;void(unordered_map&lt;string, string&gt;&amp;)&gt;</definition>
+      <memberdef kind="typedef" id="classneforce_1_1http_1_1reverse__proxy__filter_1a87469fba0a2954b3008be07085feb15c" prot="public" static="no">
+        <type>function&lt; void(<ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &amp;)&gt;</type>
+        <definition>using neforce::http::reverse_proxy_filter::header_rewrite_callback = function&lt;void(flat_unordered_map&lt;string, string&gt;&amp;)&gt;</definition>
         <argsstring></argsstring>
-        <name>header_rewrite_cb</name>
-        <qualifiedname>neforce::http::reverse_proxy_filter::header_rewrite_cb</qualifiedname>
+        <name>header_rewrite_callback</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::header_rewrite_callback</qualifiedname>
         <briefdescription>
 <para>请求头重写回调 </para>
         </briefdescription>
@@ -18,14 +21,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="55" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="55" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="274" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="274" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classneforce_1_1http_1_1reverse__proxy__filter_1aaca4b6fb57bcf96e1622c7766312e648" prot="public" static="no">
-        <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; <ref refid="structneforce_1_1http_1_1proxy__backend" kindref="compound">proxy_backend</ref>(const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;)&gt;</type>
-        <definition>using neforce::http::reverse_proxy_filter::backend_selector_cb = function&lt;proxy_backend(const http_request&amp;)&gt;</definition>
+      <memberdef kind="typedef" id="classneforce_1_1http_1_1reverse__proxy__filter_1a574074ea9c98c51b1c98a3a8a59966c5" prot="public" static="no">
+        <type>function&lt; <ref refid="structneforce_1_1http_1_1proxy__backend" kindref="compound">proxy_backend</ref>(const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;)&gt;</type>
+        <definition>using neforce::http::reverse_proxy_filter::backend_selector_callback = function&lt;proxy_backend(const http_request&amp;)&gt;</definition>
         <argsstring></argsstring>
-        <name>backend_selector_cb</name>
-        <qualifiedname>neforce::http::reverse_proxy_filter::backend_selector_cb</qualifiedname>
+        <name>backend_selector_callback</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::backend_selector_callback</qualifiedname>
         <briefdescription>
 <para>后端选择回调 </para>
         </briefdescription>
@@ -33,7 +36,37 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="57" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="57" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="276" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="276" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1http_1_1reverse__proxy__filter_1a6c3bf61a540216cf1071c9a7712b92da" prot="public" static="no">
+        <type>function&lt; void(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;, <ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;)&gt;</type>
+        <definition>using neforce::http::reverse_proxy_filter::direct_backend_callback = function&lt;void(http_request&amp;, http_response&amp;)&gt;</definition>
+        <argsstring></argsstring>
+        <name>direct_backend_callback</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::direct_backend_callback</qualifiedname>
+        <briefdescription>
+<para>同进程后端处理回调，返回前必须填充 response </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="278" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="278" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1http_1_1reverse__proxy__filter_1aee2dfdc97f4e29d34074c2e7abe5d68a" prot="public" static="no">
+        <type>function&lt; bool()&gt;</type>
+        <definition>using neforce::http::reverse_proxy_filter::cancel_check = function&lt;bool()&gt;</definition>
+        <argsstring></argsstring>
+        <name>cancel_check</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::cancel_check</qualifiedname>
+        <briefdescription>
+<para>取消检查回调，返回 true 表示当前请求应放弃 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="280" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="280" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -43,15 +76,14 @@
         <argsstring></argsstring>
         <name>connect_timeout</name>
         <qualifiedname>neforce::http::reverse_proxy_filter::connect_timeout</qualifiedname>
-        <initializer>{5000}</initializer>
         <briefdescription>
-<para>连接超时（毫秒） </para>
+<para>连接超时 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="60" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="60" bodyend="60"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="282" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="282" bodyend="282"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1acc9e13be3dc5764d2b6df6df9248e772" prot="public" static="no" mutable="no">
         <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
@@ -59,15 +91,14 @@
         <argsstring></argsstring>
         <name>send_timeout</name>
         <qualifiedname>neforce::http::reverse_proxy_filter::send_timeout</qualifiedname>
-        <initializer>{5000}</initializer>
         <briefdescription>
-<para>发送超时（毫秒） </para>
+<para>发送超时 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="62" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="62" bodyend="62"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="283" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="283" bodyend="283"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1af7c1bab86e287041824d7899c5152e58" prot="public" static="no" mutable="no">
         <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
@@ -75,15 +106,44 @@
         <argsstring></argsstring>
         <name>receive_timeout</name>
         <qualifiedname>neforce::http::reverse_proxy_filter::receive_timeout</qualifiedname>
-        <initializer>{30000}</initializer>
         <briefdescription>
-<para>接收超时（毫秒） </para>
+<para>接收超时 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="64" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="64" bodyend="64"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="284" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="284" bodyend="284"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1ae9e31be7211343741d0433e3fcaf8140" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::http::reverse_proxy_filter::pool_wait_timeout</definition>
+        <argsstring></argsstring>
+        <name>pool_wait_timeout</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::pool_wait_timeout</qualifiedname>
+        <briefdescription>
+<para>连接池排队等待超时，0 表示不限制 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="285" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="285" bodyend="285"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a3b185821d2bad7b216256d711a353084" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::http::reverse_proxy_filter::idle_timeout</definition>
+        <argsstring></argsstring>
+        <name>idle_timeout</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::idle_timeout</qualifiedname>
+        <briefdescription>
+<para>空闲连接淘汰时间，0 表示不淘汰 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="286" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="286" bodyend="286"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a6389f513dbae0dde615645735c0f4f01" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -91,7 +151,6 @@
         <argsstring></argsstring>
         <name>follow_redirects</name>
         <qualifiedname>neforce::http::reverse_proxy_filter::follow_redirects</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
 <para>是否跟随重定向 </para>
         </briefdescription>
@@ -99,7 +158,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="66" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="66" bodyend="66"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="287" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="287" bodyend="287"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a492a5b38bfb2c4327b311da0a58e6c6e" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -107,32 +166,300 @@
         <argsstring></argsstring>
         <name>passthrough_host_header</name>
         <qualifiedname>neforce::http::reverse_proxy_filter::passthrough_host_header</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
-<para>是否保持原始 Host 头（不过滤） </para>
+<para>是否保持原始 Host 头 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="68" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="68" bodyend="68"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="288" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="288" bodyend="288"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1ab5e7b94d385dee5f0c469cd5d548448c" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::reverse_proxy_filter::max_idle_connections</definition>
+        <argsstring></argsstring>
+        <name>max_idle_connections</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::max_idle_connections</qualifiedname>
+        <briefdescription>
+<para>每个后端保留的最大空闲连接数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="289" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="289" bodyend="289"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a10734f4995aafaab23fbbe5b00ae1274" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::reverse_proxy_filter::max_connections_per_backend</definition>
+        <argsstring></argsstring>
+        <name>max_connections_per_backend</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::max_connections_per_backend</qualifiedname>
+        <briefdescription>
+<para>每个后端最大并发连接数，0 表示不限制 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="290" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="290" bodyend="290"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a152cc604726e2a9e19ac199bef9b7bb8" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::reverse_proxy_filter::max_queue_per_backend</definition>
+        <argsstring></argsstring>
+        <name>max_queue_per_backend</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::max_queue_per_backend</qualifiedname>
+        <briefdescription>
+<para>每个后端超过并发上限时的最大排队数，0 表示不限制 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="291" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="291" bodyend="291"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a590d3b5df16ef546fec62647015586b8" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::reverse_proxy_filter::failure_threshold</definition>
+        <argsstring></argsstring>
+        <name>failure_threshold</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::failure_threshold</qualifiedname>
+        <briefdescription>
+<para>熔断连续失败阈值，0 表示禁用熔断 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="292" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="292" bodyend="292"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1af2eec38bb7cc6111f4a39b2c8d6f7945" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::http::reverse_proxy_filter::recovery_timeout</definition>
+        <argsstring></argsstring>
+        <name>recovery_timeout</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::recovery_timeout</qualifiedname>
+        <briefdescription>
+<para>熔断打开到半开的冷却时长 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="293" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="293" bodyend="293"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a0ddf62ab9a0a5468edf5a36de28d4bcf" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::reverse_proxy_filter::half_open_max_requests</definition>
+        <argsstring></argsstring>
+        <name>half_open_max_requests</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::half_open_max_requests</qualifiedname>
+        <briefdescription>
+<para>半开状态允许的探测请求数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="294" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="294" bodyend="294"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1adc13fd0645e932c7045644c9e30d737a" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::reverse_proxy_filter::max_h2c_upgrades</definition>
+        <argsstring></argsstring>
+        <name>max_h2c_upgrades</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::max_h2c_upgrades</qualifiedname>
+        <briefdescription>
+<para>最大 h2c 升级连接数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="295" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="295" bodyend="295"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a407bedac34b499bef685c9dad86689d2" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::reverse_proxy_filter::verify_backend_ssl</definition>
+        <argsstring></argsstring>
+        <name>verify_backend_ssl</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::verify_backend_ssl</qualifiedname>
+        <briefdescription>
+<para>是否校验 HTTPS 后端证书 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="296" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="296" bodyend="296"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a3c1c7ec1fa62098d8b9ce9650246fa50" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::reverse_proxy_filter::raw_response_passthrough</definition>
+        <argsstring></argsstring>
+        <name>raw_response_passthrough</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::raw_response_passthrough</qualifiedname>
+        <briefdescription>
+<para>是否直接透传后端原始响应 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="297" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="297" bodyend="297"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a25412ab52d513b41e460a0e9a778b9bd" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::reverse_proxy_filter::enable_thread_local_clients</definition>
+        <argsstring></argsstring>
+        <name>enable_thread_local_clients</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::enable_thread_local_clients</qualifiedname>
+        <briefdescription>
+<para>前端 worker 线程本地复用后端连接 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="298" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="298" bodyend="298"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1ae1fca984f7db482fa13ac201aa3b9106" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::reverse_proxy_filter::enable_async_backend</definition>
+        <argsstring></argsstring>
+        <name>enable_async_backend</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::enable_async_backend</qualifiedname>
+        <briefdescription>
+<para>是否为 <ref refid="classneforce_1_1http_1_1async__filter" kindref="compound">async_filter</ref> 提供事件驱动后端 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="299" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="299" bodyend="299"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1ac2feb1c578e4127f6717929a69b53d41" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::reverse_proxy_filter::async_max_idle_connections</definition>
+        <argsstring></argsstring>
+        <name>async_max_idle_connections</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::async_max_idle_connections</qualifiedname>
+        <briefdescription>
+<para>异步后端连接池空闲连接上限 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="300" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="300" bodyend="300"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1ad1c0fc35b9a5b0dc261bd6d5dda026cb" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::reverse_proxy_filter::trust_forwarded_headers</definition>
+        <argsstring></argsstring>
+        <name>trust_forwarded_headers</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::trust_forwarded_headers</qualifiedname>
+        <briefdescription>
+<para>是否信任入站 X-Forwarded-For </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="301" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="301" bodyend="301"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1ad482585dfc39514ee01043ab903afbeb" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::reverse_proxy_filter::via_pseudonym</definition>
+        <argsstring></argsstring>
+        <name>via_pseudonym</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::via_pseudonym</qualifiedname>
+        <briefdescription>
+<para>Via 头中使用的 pseudonym </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="302" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="302" bodyend="302"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1ae9c636aa2a803495656de2f66aebc638" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::reverse_proxy_filter::enable_connect_tunnel</definition>
+        <argsstring></argsstring>
+        <name>enable_connect_tunnel</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::enable_connect_tunnel</qualifiedname>
+        <briefdescription>
+<para>是否允许 CONNECT 隧道 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="303" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="303" bodyend="303"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1af8c08b90b05429145d5681c17a338eb9" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>vector&lt;string&gt; neforce::http::reverse_proxy_filter::connect_targets</definition>
+        <argsstring></argsstring>
+        <name>connect_targets</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::connect_targets</qualifiedname>
+        <briefdescription>
+<para>CONNECT 目标白名单 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="304" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="304" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a50692955501e430ee30644aba526027b" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1a6c3bf61a540216cf1071c9a7712b92da" kindref="member">direct_backend_callback</ref></type>
+        <definition>direct_backend_callback neforce::http::reverse_proxy_filter::direct_backend</definition>
+        <argsstring></argsstring>
+        <name>direct_backend</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::direct_backend</qualifiedname>
+        <briefdescription>
+<para>同进程直接后端，为空时走远程代理 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="305" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="305" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a2a2bd2db59fe42527c737170488277d2" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
+        <definition>byte_size neforce::http::reverse_proxy_filter::async_max_response_size</definition>
+        <argsstring></argsstring>
+        <name>async_max_response_size</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::async_max_response_size</qualifiedname>
+        <briefdescription>
+<para>异步后端响应最大字节数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="306" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="306" bodyend="306"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1afb603e4d94738d92110794c28ebe21af" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> *</type>
-        <definition>io_context* neforce::http::reverse_proxy_filter::ctx_</definition>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a409f958c741b184acf0132784ef0980e" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> *</type>
+        <definition>reactor* neforce::http::reverse_proxy_filter::ctx_</definition>
         <argsstring></argsstring>
         <name>ctx_</name>
         <qualifiedname>neforce::http::reverse_proxy_filter::ctx_</qualifiedname>
-        <initializer>{nullptr}</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="131" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="131" bodyend="131"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="439" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="439" bodyend="439"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a9bf1abc96e13f7cf3de127b9084c268a" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1http_1_1proxy__backend" kindref="compound">proxy_backend</ref> &gt;</type>
@@ -146,7 +473,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="132" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="132" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="440" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="440" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a39c27adfef84a91a83f400cf3e63cbb8" prot="private" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -160,11 +487,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="133" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="133" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="441" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="441" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a39bc1eec576b07e57319b75ac3bd0686" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1aaca4b6fb57bcf96e1622c7766312e648" kindref="member">backend_selector_cb</ref></type>
-        <definition>backend_selector_cb neforce::http::reverse_proxy_filter::selector_</definition>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a93c2e793d178b74bc32d2a6d7f101e83" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1a574074ea9c98c51b1c98a3a8a59966c5" kindref="member">backend_selector_callback</ref></type>
+        <definition>backend_selector_callback neforce::http::reverse_proxy_filter::selector_</definition>
         <argsstring></argsstring>
         <name>selector_</name>
         <qualifiedname>neforce::http::reverse_proxy_filter::selector_</qualifiedname>
@@ -174,21 +501,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="134" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="134" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="442" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="442" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1ab15d903cde5874bd59933cd655b7ed19" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1a2f0176f01db531c0b12161ce6cfdff51" kindref="member">header_rewrite_cb</ref></type>
-        <definition>header_rewrite_cb neforce::http::reverse_proxy_filter::header_rewrite_</definition>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a5ea183b7991fd8434cc0550fd1a71718" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1a87469fba0a2954b3008be07085feb15c" kindref="member">header_rewrite_callback</ref></type>
+        <definition>header_rewrite_callback neforce::http::reverse_proxy_filter::header_rewriter_</definition>
         <argsstring></argsstring>
-        <name>header_rewrite_</name>
-        <qualifiedname>neforce::http::reverse_proxy_filter::header_rewrite_</qualifiedname>
+        <name>header_rewriter_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::header_rewriter_</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="135" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="135" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="443" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="443" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a7ae5b9f74c97530991cccc935d777136" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
@@ -202,7 +529,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="136" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="136" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="444" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="444" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1ade0d2c595052ffd5b7e980906129ff16" prot="private" static="no" mutable="yes">
         <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
@@ -216,15 +543,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="137" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="137" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="445" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="445" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a8052843a2a4c44bc508217555547d22a" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::http::reverse_proxy_filter::rr_counter_</definition>
         <argsstring></argsstring>
         <name>rr_counter_</name>
         <qualifiedname>neforce::http::reverse_proxy_filter::rr_counter_</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>轮询计数器 </para>
         </briefdescription>
@@ -232,18 +558,443 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="138" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="138" bodyend="138"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="446" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="446" bodyend="446"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a7da232be292cf2b942dd189684887a4c" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; idle_client &gt; &gt;</type>
+        <definition>flat_unordered_map&lt;string, vector&lt;idle_client&gt; &gt; neforce::http::reverse_proxy_filter::idle_clients_</definition>
+        <argsstring></argsstring>
+        <name>idle_clients_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::idle_clients_</qualifiedname>
+        <briefdescription>
+<para>按后端复用的空闲连接池 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="458" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="458" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a5d047b9fc0c7507f029c1761749da6c0" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, backend_state &gt;</type>
+        <definition>flat_unordered_map&lt;string, backend_state&gt; neforce::http::reverse_proxy_filter::backend_states_</definition>
+        <argsstring></argsstring>
+        <name>backend_states_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::backend_states_</qualifiedname>
+        <briefdescription>
+<para>后端并发/排队状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="459" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="459" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a2f586e84ae04ed07e11878fb3c615244" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1proxy__circuit__breaker" kindref="compound">proxy_circuit_breaker</ref> &gt; &gt;</type>
+        <definition>flat_unordered_map&lt;string, shared_ptr&lt;proxy_circuit_breaker&gt; &gt; neforce::http::reverse_proxy_filter::circuits_</definition>
+        <argsstring></argsstring>
+        <name>circuits_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::circuits_</qualifiedname>
+        <briefdescription>
+<para>按后端隔离的熔断器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="460" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="460" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a680fec8aed98c9eee6a9a36df82fbdd3" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::http::reverse_proxy_filter::pool_mutex_</definition>
+        <argsstring></argsstring>
+        <name>pool_mutex_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::pool_mutex_</qualifiedname>
+        <briefdescription>
+<para>连接池互斥锁 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="461" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="461" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a3db94ce97d0ba3017d4c92e6e9188b3a" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::http::reverse_proxy_filter::circuit_mutex_</definition>
+        <argsstring></argsstring>
+        <name>circuit_mutex_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::circuit_mutex_</qualifiedname>
+        <briefdescription>
+<para>熔断器映射互斥锁 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="462" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="462" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a690c728a10135be8ef7de51449596f80" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1condition__variable" kindref="compound">condition_variable</ref></type>
+        <definition>condition_variable neforce::http::reverse_proxy_filter::pool_cv_</definition>
+        <argsstring></argsstring>
+        <name>pool_cv_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::pool_cv_</qualifiedname>
+        <briefdescription>
+<para>连接池等待条件变量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="463" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="463" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a5e45833dbc97351df6281258ba10dc57" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::http::reverse_proxy_filter::request_count_</definition>
+        <argsstring></argsstring>
+        <name>request_count_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::request_count_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="464" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="464" bodyend="464"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1afd2b47b0903f0d9ddc7cba6c75a54d03" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::http::reverse_proxy_filter::backend_connection_count_</definition>
+        <argsstring></argsstring>
+        <name>backend_connection_count_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::backend_connection_count_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="465" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="465" bodyend="465"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a1bfbfd46adcd71025edd9469aafd6988" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::http::reverse_proxy_filter::pool_wait_count_</definition>
+        <argsstring></argsstring>
+        <name>pool_wait_count_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::pool_wait_count_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="466" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="466" bodyend="466"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1aaf37c50bbc313a11fff31b6e79eee61a" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::http::reverse_proxy_filter::queue_rejection_count_</definition>
+        <argsstring></argsstring>
+        <name>queue_rejection_count_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::queue_rejection_count_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="467" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="467" bodyend="467"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a633dda8f3c29f286b71d3f3197cb63ef" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::http::reverse_proxy_filter::direct_request_count_</definition>
+        <argsstring></argsstring>
+        <name>direct_request_count_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::direct_request_count_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="468" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="468" bodyend="468"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a42aafdf5f39225d0f730927a37819119" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::http::reverse_proxy_filter::circuit_rejection_count_</definition>
+        <argsstring></argsstring>
+        <name>circuit_rejection_count_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::circuit_rejection_count_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="469" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="469" bodyend="469"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a208b02261a457964440e3f04cf460a22" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::http::reverse_proxy_filter::circuit_open_count_</definition>
+        <argsstring></argsstring>
+        <name>circuit_open_count_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::circuit_open_count_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="470" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="470" bodyend="470"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1af235924b4c52cae75ffb4420cf793193" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::http::reverse_proxy_filter::idle_eviction_count_</definition>
+        <argsstring></argsstring>
+        <name>idle_eviction_count_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::idle_eviction_count_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="471" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="471" bodyend="471"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1aa5e2c2a4987f324e9ee62f1cdfd38da5" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>vector&lt;uint32_t&gt; neforce::http::reverse_proxy_filter::pool_wait_us_</definition>
+        <argsstring></argsstring>
+        <name>pool_wait_us_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::pool_wait_us_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="472" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="472" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1abbe1b3a66be807ded42a3c2ae23d533d" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::http::reverse_proxy_filter::async_mutex_</definition>
+        <argsstring></argsstring>
+        <name>async_mutex_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::async_mutex_</qualifiedname>
+        <briefdescription>
+<para>保护异步状态初始化 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="477" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="477" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1ad48452f829d98bb31380040ec74f4af0" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; reverse_proxy_async_state &gt;</type>
+        <definition>shared_ptr&lt;reverse_proxy_async_state&gt; neforce::http::reverse_proxy_filter::async_state_</definition>
+        <argsstring></argsstring>
+        <name>async_state_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::async_state_</qualifiedname>
+        <briefdescription>
+<para>异步后端连接池 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="478" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="478" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a0bd63bd24082252f70fb1e056eda19e2" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::http::reverse_proxy_filter::stopping_</definition>
+        <argsstring></argsstring>
+        <name>stopping_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::stopping_</qualifiedname>
+        <briefdescription>
+<para>过滤器正在关闭 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="479" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="479" bodyend="479"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a11bb9ccd5f0ceb44a248312274481e4c" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1load__balancer" kindref="compound">load_balancer</ref> &gt;</type>
+        <definition>shared_ptr&lt;load_balancer&gt; neforce::http::reverse_proxy_filter::health_source_</definition>
+        <argsstring></argsstring>
+        <name>health_source_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::health_source_</qualifiedname>
+        <briefdescription>
+<para>外部健康状态来源 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="480" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="480" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a3504484f49c5ed47898a8ddfeb6ec1e0" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1aee2dfdc97f4e29d34074c2e7abe5d68a" kindref="member">cancel_check</ref></type>
+        <definition>cancel_check neforce::http::reverse_proxy_filter::cancel_check_</definition>
+        <argsstring></argsstring>
+        <name>cancel_check_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::cancel_check_</qualifiedname>
+        <briefdescription>
+<para>过滤器级取消检查 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="481" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="481" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a1ea1361d0f5d44e7731c97b4c6bb3cf8" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::http::reverse_proxy_filter::tls_mutex_</definition>
+        <argsstring></argsstring>
+        <name>tls_mutex_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::tls_mutex_</qualifiedname>
+        <briefdescription>
+<para>保护线程本地连接槽注册表 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="483" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="483" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a1a2e2b91243120da63a686c2056a11e3" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1weak__ptr" kindref="compound">weak_ptr</ref>&lt; proxy_thread_client_slot &gt; &gt;</type>
+        <definition>vector&lt;weak_ptr&lt;proxy_thread_client_slot&gt; &gt; neforce::http::reverse_proxy_filter::tls_slots_</definition>
+        <argsstring></argsstring>
+        <name>tls_slots_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::tls_slots_</qualifiedname>
+        <briefdescription>
+<para>活跃的线程本地连接槽 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="484" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="484" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1adbb0b252d6f0b474d171bceb7b2ed781" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; proxy_tls_lifetime &gt;</type>
+        <definition>shared_ptr&lt;proxy_tls_lifetime&gt; neforce::http::reverse_proxy_filter::tls_lifetime_</definition>
+        <argsstring></argsstring>
+        <name>tls_lifetime_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::tls_lifetime_</qualifiedname>
+        <briefdescription>
+<para>过滤器生命周期标记 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="485" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="485" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a5be3220ab18076d6ef20c1472c68e3d7" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::http::reverse_proxy_filter::reaper_mutex_</definition>
+        <argsstring></argsstring>
+        <name>reaper_mutex_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::reaper_mutex_</qualifiedname>
+        <briefdescription>
+<para>保护空闲连接回收线程状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="487" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="487" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a640e90e749027f8d82810905eb9abd18" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1condition__variable" kindref="compound">condition_variable</ref></type>
+        <definition>condition_variable neforce::http::reverse_proxy_filter::reaper_cv_</definition>
+        <argsstring></argsstring>
+        <name>reaper_cv_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::reaper_cv_</qualifiedname>
+        <briefdescription>
+<para>回收线程等待条件 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="488" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="488" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1ac37dbe9be1d215f7d1c0e302894d086e" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1thread" kindref="compound">thread</ref></type>
+        <definition>thread neforce::http::reverse_proxy_filter::reaper_thread_</definition>
+        <argsstring></argsstring>
+        <name>reaper_thread_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::reaper_thread_</qualifiedname>
+        <briefdescription>
+<para>空闲连接回收线程 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="489" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="489" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a0c5fb1dc3de6a713a712432ff9b8b7bf" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::reverse_proxy_filter::reaper_started_</definition>
+        <argsstring></argsstring>
+        <name>reaper_started_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::reaper_started_</qualifiedname>
+        <briefdescription>
+<para>回收线程是否已启动 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="490" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="490" bodyend="490"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a0c88aa0cfb54ba06e16d8757aa3d8c75" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::reverse_proxy_filter::reaper_stop_</definition>
+        <argsstring></argsstring>
+        <name>reaper_stop_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::reaper_stop_</qualifiedname>
+        <briefdescription>
+<para>回收线程是否停止 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="491" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="491" bodyend="491"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1reverse__proxy__filter_1a711663c213da2d6c7cc0d7ef48d933a3" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1http_1_1proxy__response__transform" kindref="compound">proxy_response_transform</ref></type>
+        <definition>proxy_response_transform neforce::http::reverse_proxy_filter::response_transform_</definition>
+        <argsstring></argsstring>
+        <name>response_transform_</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::response_transform_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="518" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="518" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a68abd380953227eb3bb1ee44131551c5" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a1922fa897758e068cc0eb6ad1ebd346a" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::http::reverse_proxy_filter::reverse_proxy_filter</definition>
-        <argsstring>(io_context &amp;ctx)</argsstring>
+        <argsstring>(reactor &amp;ctx)</argsstring>
         <name>reverse_proxy_filter</name>
         <qualifiedname>neforce::http::reverse_proxy_filter::reverse_proxy_filter</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
+          <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
           <declname>ctx</declname>
         </param>
         <briefdescription>
@@ -263,16 +1014,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="74" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="74" bodyend="75"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="312" column="14"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a2b90090474c451c2cd822e536f667631" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a3de01eb8c9a3b0e783c6ccd5937d095a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::http::reverse_proxy_filter::reverse_proxy_filter</definition>
-        <argsstring>(io_context &amp;ctx, string host, ports port, string scheme=&quot;http&quot;)</argsstring>
+        <argsstring>(reactor &amp;ctx, string host, ports port, string scheme=&quot;http&quot;)</argsstring>
         <name>reverse_proxy_filter</name>
         <qualifiedname>neforce::http::reverse_proxy_filter::reverse_proxy_filter</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
+          <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
           <declname>ctx</declname>
         </param>
         <param>
@@ -289,7 +1040,7 @@
           <defval>&quot;http&quot;</defval>
         </param>
         <briefdescription>
-<para>构造函数（单后端） </para>
+<para>构造函数 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -300,16 +1051,53 @@
 <para>异步 I/O 执行上下文 </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>host</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>主机名或IP地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>端口 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>scheme</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>协议 </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="81" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="81" bodyend="84"/>
-        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a5f35de2c9db7067d92bbe95418e4299e" compoundref="reverse__proxy_8hpp" startline="89" endline="92">add_backend</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="321" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a5f35de2c9db7067d92bbe95418e4299e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a83ddc1b409ae6fb15e665d55489eafcd" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::reverse_proxy_filter::~reverse_proxy_filter</definition>
+        <argsstring>() noexcept override</argsstring>
+        <name>~reverse_proxy_filter</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::~reverse_proxy_filter</qualifiedname>
+        <briefdescription>
+<para>析构过滤器并关闭空闲异步后端连接 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="326" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a5f35de2c9db7067d92bbe95418e4299e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::http::reverse_proxy_filter::add_backend</definition>
         <argsstring>(proxy_backend backend)</argsstring>
@@ -326,11 +1114,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="89" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="89" bodyend="92"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
-        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a2b90090474c451c2cd822e536f667631" compoundref="reverse__proxy_8hpp" startline="81" endline="84">reverse_proxy_filter</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="331" column="10"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a5f35de2c9db7067d92bbe95418e4299e">add_backend</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a5f35de2c9db7067d92bbe95418e4299e">add_backend</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a89c38e172304e6d8e5b89c06b9de0899" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a89c38e172304e6d8e5b89c06b9de0899" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::http::reverse_proxy_filter::set_path_prefix</definition>
         <argsstring>(string prefix)</argsstring>
@@ -341,23 +1129,24 @@
           <declname>prefix</declname>
         </param>
         <briefdescription>
-<para>设置路径前缀匹配（仅代理匹配路径） </para>
+<para>设置路径前缀匹配 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="97" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="97" bodyend="100"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="336" column="10"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a89c38e172304e6d8e5b89c06b9de0899">set_path_prefix</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a89c38e172304e6d8e5b89c06b9de0899">set_path_prefix</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1aa25c1266f7c4b7f5e35b7038d40a1dbb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a099e8ad85611aced21ce07e11c587712" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::http::reverse_proxy_filter::set_backend_selector</definition>
-        <argsstring>(backend_selector_cb selector)</argsstring>
+        <argsstring>(backend_selector_callback selector)</argsstring>
         <name>set_backend_selector</name>
         <qualifiedname>neforce::http::reverse_proxy_filter::set_backend_selector</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1aaca4b6fb57bcf96e1622c7766312e648" kindref="member">backend_selector_cb</ref></type>
+          <type><ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1a574074ea9c98c51b1c98a3a8a59966c5" kindref="member">backend_selector_callback</ref></type>
           <declname>selector</declname>
         </param>
         <briefdescription>
@@ -367,18 +1156,19 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="105" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="105" bodyend="108"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="341" column="10"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a099e8ad85611aced21ce07e11c587712">set_backend_selector</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a099e8ad85611aced21ce07e11c587712">set_backend_selector</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a177bf671a9b6c0fb27254d2960912685" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a035c1cb4b49a40873434caa87617ab81" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::http::reverse_proxy_filter::set_header_rewrite</definition>
-        <argsstring>(header_rewrite_cb cb)</argsstring>
+        <argsstring>(header_rewrite_callback rewriter)</argsstring>
         <name>set_header_rewrite</name>
         <qualifiedname>neforce::http::reverse_proxy_filter::set_header_rewrite</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1a2f0176f01db531c0b12161ce6cfdff51" kindref="member">header_rewrite_cb</ref></type>
-          <declname>cb</declname>
+          <type><ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1a87469fba0a2954b3008be07085feb15c" kindref="member">header_rewrite_callback</ref></type>
+          <declname>rewriter</declname>
         </param>
         <briefdescription>
 <para>设置请求头重写回调 </para>
@@ -387,10 +1177,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="113" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="113" bodyend="116"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="346" column="10"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a035c1cb4b49a40873434caa87617ab81">set_header_rewrite</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a035c1cb4b49a40873434caa87617ab81">set_header_rewrite</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a90e81bfbf32e2708b9ce540d5cb0aad7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a90e81bfbf32e2708b9ce540d5cb0aad7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::http::reverse_proxy_filter::add_skip_response_header</definition>
         <argsstring>(string header)</argsstring>
@@ -407,8 +1198,230 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="121" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="121" bodyend="124"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="351" column="10"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a90e81bfbf32e2708b9ce540d5cb0aad7">add_skip_response_header</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a90e81bfbf32e2708b9ce540d5cb0aad7">add_skip_response_header</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1abd229094867d97a3c1a12ef4d0e32c3f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::set_response_transform</definition>
+        <argsstring>(proxy_response_transform transform)</argsstring>
+        <name>set_response_transform</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::set_response_transform</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1proxy__response__transform" kindref="compound">proxy_response_transform</ref></type>
+          <declname>transform</declname>
+        </param>
+        <briefdescription>
+<para>设置响应转换配置 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>transform</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>转换配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>启用任一转换项后，raw_response_passthrough 会被忽略 </para>
+</simplesect>
+<simplesect kind="warning"><para>转换需要解析响应头部与正文，无法在原始字节透传模式下进行 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="359" column="10"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1abd229094867d97a3c1a12ef4d0e32c3f">set_response_transform</references>
+        <references refid="group___shift_algorithms_1gabe4fe08cdf85064e0deae1194b9bc6f3" compoundref="shift_8hpp" startline="988" endline="1001">neforce::transform</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1abd229094867d97a3c1a12ef4d0e32c3f">set_response_transform</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1aa46c3fb574e896009dd6c5e261812687" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::set_cancel_check</definition>
+        <argsstring>(cancel_check check)</argsstring>
+        <name>set_cancel_check</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::set_cancel_check</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1aee2dfdc97f4e29d34074c2e7abe5d68a" kindref="member">cancel_check</ref></type>
+          <declname>check</declname>
+        </param>
+        <briefdescription>
+<para>设置过滤器级取消检查回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>check</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>返回 true 时放弃等待/请求，在线程间调用时回调必须自行保证线程安全 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="365" column="10"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1aa46c3fb574e896009dd6c5e261812687">set_cancel_check</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1aa46c3fb574e896009dd6c5e261812687">set_cancel_check</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a2c7c9f4637b3acd6121c73bcececc542" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::set_load_balancer</definition>
+        <argsstring>(shared_ptr&lt; load_balancer &gt; balancer)</argsstring>
+        <name>set_load_balancer</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::set_load_balancer</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1load__balancer" kindref="compound">load_balancer</ref> &gt;</type>
+          <declname>balancer</declname>
+        </param>
+        <briefdescription>
+<para>设置负载均衡健康状态来源 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>balancer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>负载均衡器，为空表示不使用外部健康状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>选择后端时会跳过 balancer 标记为不健康的后端 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="372" column="10"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a2c7c9f4637b3acd6121c73bcececc542">set_load_balancer</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a2c7c9f4637b3acd6121c73bcececc542">set_load_balancer</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a26125f13f0955bbfce2604fccf75debb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::apply_connect_policy</definition>
+        <argsstring>(http_server &amp;server) const</argsstring>
+        <name>apply_connect_policy</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::apply_connect_policy</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http__server" kindref="compound">http_server</ref> &amp;</type>
+          <declname>server</declname>
+        </param>
+        <briefdescription>
+<para>把本过滤器的 CONNECT 策略应用到 HTTP 服务器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>server</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标服务器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="397" column="10"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a26125f13f0955bbfce2604fccf75debb">apply_connect_policy</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a26125f13f0955bbfce2604fccf75debb">apply_connect_policy</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1ace160f3778f5baaea7b22abc6b95a030" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1proxy__response__transform" kindref="compound">proxy_response_transform</ref></type>
+        <definition>proxy_response_transform neforce::http::reverse_proxy_filter::response_transform_config</definition>
+        <argsstring>() const</argsstring>
+        <name>response_transform_config</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::response_transform_config</qualifiedname>
+        <briefdescription>
+<para>获取响应转换配置 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>当前配置的副本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="403" column="31"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1ace160f3778f5baaea7b22abc6b95a030">response_transform_config</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1ace160f3778f5baaea7b22abc6b95a030">response_transform_config</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a47829a7ee3e9cf29698d2587d13939ed" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::reverse_proxy_filter::is_connect_target_allowed</definition>
+        <argsstring>(string_view target) const</argsstring>
+        <name>is_connect_target_allowed</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::is_connect_target_allowed</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+<para>判断 CONNECT 目标是否被允许 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>target</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>CONNECT 请求目标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>命中白名单返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="410" column="11"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a47829a7ee3e9cf29698d2587d13939ed">is_connect_target_allowed</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a47829a7ee3e9cf29698d2587d13939ed">is_connect_target_allowed</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a92bab7ac39425c43d76c67778916c4ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::close_idle_connections</definition>
+        <argsstring>()</argsstring>
+        <name>close_idle_connections</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::close_idle_connections</qualifiedname>
+        <briefdescription>
+<para>关闭并清空所有后端空闲连接 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="415" column="10"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a92bab7ac39425c43d76c67778916c4ec">close_idle_connections</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a92bab7ac39425c43d76c67778916c4ec">close_idle_connections</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1aa289999e56dcbe1b8f463586a178d588" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1reverse__proxy__filter_1_1stats" kindref="compound">stats</ref></type>
+        <definition>stats neforce::http::reverse_proxy_filter::stats_collect</definition>
+        <argsstring>() const</argsstring>
+        <name>stats_collect</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::stats_collect</qualifiedname>
+        <briefdescription>
+<para>获取连接池统计 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>请求数、新建后端连接数、等待次数与排队拒绝次数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="421" column="12"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1aa289999e56dcbe1b8f463586a178d588">stats_collect</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1aa289999e56dcbe1b8f463586a178d588">stats_collect</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a22ccb6edcd2dbf3a3046df128e9ce811" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -446,13 +1459,84 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>返回false表示中断后续处理</para>
+<simplesect kind="return"><para>返回false表示中断后续处理 </para>
 </simplesect>
-在请求处理前调用，可以检查请求、修改请求或提前返回响应。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="126" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="423" column="10"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a22ccb6edcd2dbf3a3046df128e9ce811">pre_filter</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a22ccb6edcd2dbf3a3046df128e9ce811">pre_filter</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a754cc5f72694421c31204ed64baa625d" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::pre_filter_async</definition>
+        <argsstring>(http_request &amp;request, http_response &amp;response, http_context &amp;ctx, next_callback next) override</argsstring>
+        <name>pre_filter_async</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::pre_filter_async</qualifiedname>
+        <reimplements refid="classneforce_1_1http_1_1async__filter_1a0720e78d3018aadf2e65bc65e1d2fa21">pre_filter_async</reimplements>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga45ebb6f6bb00bc04fe1e9d9e1ce370ba" kindref="member">http_context</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1async__filter_1a4a31f7d015b5974f33f23f529bda9415" kindref="member">next_callback</ref></type>
+          <declname>next</declname>
+        </param>
+        <briefdescription>
+<para>异步预处理 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP请求 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP响应 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ctx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求上下文 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>next</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完成回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="432" column="10"/>
+        <references refid="group___iterator_operation_1gaec610c752e80ab2196ab3377eb84e06b" compoundref="iterator_8hpp" startline="157" endline="161">neforce::next</references>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a754cc5f72694421c31204ed64baa625d">pre_filter_async</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a754cc5f72694421c31204ed64baa625d">pre_filter_async</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a502e18c3efb6d195151e173bead14999" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -486,15 +1570,17 @@
 <parametername>response</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>HTTP响应</para>
+<para>HTTP响应 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-执行实际的过滤逻辑。通常由具体处理器实现， 中间件过滤器可能不实现此方法。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="127" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="127" bodyend="127"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="435" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="435" bodyend="435"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a502e18c3efb6d195151e173bead14999" compoundref="reverse__proxy_8hpp" startline="435" endline="435">do_filter</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a502e18c3efb6d195151e173bead14999" compoundref="reverse__proxy_8hpp" startline="435" endline="435">do_filter</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a2616fd75d1b24dc4115e39ed4b5e5c5c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -513,7 +1599,102 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="128" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="128" bodyend="128"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="436" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="436" bodyend="436"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a922e527c88314e860a87089865acc3ae" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+        <definition>static const string &amp; neforce::http::reverse_proxy_filter::cancel_token_context_key</definition>
+        <argsstring>()</argsstring>
+        <name>cancel_token_context_key</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::cancel_token_context_key</qualifiedname>
+        <briefdescription>
+<para>请求上下文中保存取消令牌的键 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="377" column="26"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a922e527c88314e860a87089865acc3ae">cancel_token_context_key</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a922e527c88314e860a87089865acc3ae">cancel_token_context_key</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a75ad2da3a34600f2a7a0eb97a81e81c2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::http::reverse_proxy_filter::attach_cancel_token</definition>
+        <argsstring>(http_request &amp;request, shared_ptr&lt; proxy_cancel_token &gt; token)</argsstring>
+        <name>attach_cancel_token</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::attach_cancel_token</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="structneforce_1_1http_1_1proxy__cancel__token" kindref="compound">proxy_cancel_token</ref> &gt;</type>
+          <declname>token</declname>
+        </param>
+        <briefdescription>
+<para>把取消令牌绑定到请求上下文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标请求 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>token</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消令牌 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="384" column="17"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a75ad2da3a34600f2a7a0eb97a81e81c2">attach_cancel_token</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a75ad2da3a34600f2a7a0eb97a81e81c2">attach_cancel_token</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a8b12dbb3bf1fd5cf0f9b92092df96c3a" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="structneforce_1_1http_1_1proxy__cancel__token" kindref="compound">proxy_cancel_token</ref> &gt;</type>
+        <definition>static shared_ptr&lt; proxy_cancel_token &gt; neforce::http::reverse_proxy_filter::request_cancel_token</definition>
+        <argsstring>(const http_request &amp;request)</argsstring>
+        <name>request_cancel_token</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::request_cancel_token</qualifiedname>
+        <param>
+          <type>const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+<para>从请求上下文取出取消令牌 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>未绑定返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="391" column="24"/>
+        <references refid="classneforce_1_1http_1_1reverse__proxy__filter_1a8b12dbb3bf1fd5cf0f9b92092df96c3a">request_cancel_token</references>
+        <referencedby refid="classneforce_1_1http_1_1reverse__proxy__filter_1a8b12dbb3bf1fd5cf0f9b92092df96c3a">request_cancel_token</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -533,7 +1714,39 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="140" column="19"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="493" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a1635dee19a6b85998c391e2c7fe68405" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; reverse_proxy_async_state &gt;</type>
+        <definition>shared_ptr&lt; reverse_proxy_async_state &gt; neforce::http::reverse_proxy_filter::ensure_async_state</definition>
+        <argsstring>()</argsstring>
+        <name>ensure_async_state</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::ensure_async_state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="494" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1adbb4550ad9d0af47335a16110050babc" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1proxy__forward__options" kindref="compound">proxy_forward_options</ref></type>
+        <definition>proxy_forward_options neforce::http::reverse_proxy_filter::forward_options</definition>
+        <argsstring>(const http_request &amp;request) const</argsstring>
+        <name>forward_options</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::forward_options</qualifiedname>
+        <param>
+          <type>const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="495" column="28"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a29d94928303a1ed179159c9da05f5938" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -551,14 +1764,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="141" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="496" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1aa381ff23a9c50dbae652d653268f74ea" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structneforce_1_1http_1_1http__client__response" kindref="compound">http_client_response</ref></type>
-        <definition>http_client_response neforce::http::reverse_proxy_filter::forward</definition>
-        <argsstring>(const proxy_backend &amp;backend, const http_request &amp;request)</argsstring>
-        <name>forward</name>
-        <qualifiedname>neforce::http::reverse_proxy_filter::forward</qualifiedname>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1abd524d09b9da5ee128c0cbf4bc6b1e90" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>sync_backend_result</type>
+        <definition>sync_backend_result neforce::http::reverse_proxy_filter::forward_sync</definition>
+        <argsstring>(const proxy_backend &amp;backend, const http_request &amp;request, const cancel_check &amp;cancelled)</argsstring>
+        <name>forward_sync</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::forward_sync</qualifiedname>
         <param>
           <type>const <ref refid="structneforce_1_1http_1_1proxy__backend" kindref="compound">proxy_backend</ref> &amp;</type>
           <declname>backend</declname>
@@ -567,35 +1780,377 @@
           <type>const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
           <declname>request</declname>
         </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1aee2dfdc97f4e29d34074c2e7abe5d68a" kindref="member">cancel_check</ref> &amp;</type>
+          <declname>cancelled</declname>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="142" column="26"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="497" column="25"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a6056ae40531a16811495105eea7796aa" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a903a92940afbf875ab1bda6eeb31a56e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::http::reverse_proxy_filter::copy_response</definition>
-        <argsstring>(const http_client_response &amp;from, http_response &amp;to)</argsstring>
+        <argsstring>(http_client_response &amp;&amp;from, http_response &amp;to, const proxy_forward_options &amp;options)</argsstring>
         <name>copy_response</name>
         <qualifiedname>neforce::http::reverse_proxy_filter::copy_response</qualifiedname>
         <param>
-          <type>const <ref refid="structneforce_1_1http_1_1http__client__response" kindref="compound">http_client_response</ref> &amp;</type>
+          <type><ref refid="structneforce_1_1http_1_1http__client__response" kindref="compound">http_client_response</ref> &amp;&amp;</type>
           <declname>from</declname>
         </param>
         <param>
           <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
           <declname>to</declname>
         </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1proxy__forward__options" kindref="compound">proxy_forward_options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="143" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="499" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1abdbeef98dde74a160d2cee0f99baeba0" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::apply_response_skip_headers</definition>
+        <argsstring>(http_response &amp;response) const</argsstring>
+        <name>apply_response_skip_headers</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::apply_response_skip_headers</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="500" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a887c6cb8ae5cff1e252583f54359b56e" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::reverse_proxy_filter::reject_invalid_request</definition>
+        <argsstring>(const http_request &amp;request, http_response &amp;response) const</argsstring>
+        <name>reject_invalid_request</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::reject_invalid_request</qualifiedname>
+        <param>
+          <type>const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="501" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a36e1e42afcbcd835869606c6702e5d0c" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::reverse_proxy_filter::handle_connect</definition>
+        <argsstring>(const http_request &amp;request, http_response &amp;response) const</argsstring>
+        <name>handle_connect</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::handle_connect</qualifiedname>
+        <param>
+          <type>const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="502" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1ac4d5172698a59530724cfc18bac3b425" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+        <definition>const string &amp; neforce::http::reverse_proxy_filter::backend_key</definition>
+        <argsstring>(const proxy_backend &amp;backend) const</argsstring>
+        <name>backend_key</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::backend_key</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1proxy__backend" kindref="compound">proxy_backend</ref> &amp;</type>
+          <declname>backend</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="504" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a855ed0b78eb446013101403ea08bfb60" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1http__client_1_1config" kindref="compound">http_client::config</ref></type>
+        <definition>http_client::config neforce::http::reverse_proxy_filter::backend_client_config</definition>
+        <argsstring>() const</argsstring>
+        <name>backend_client_config</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::backend_client_config</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="505" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a5b3b3271cfb60d3d3f71b2522113af44" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1http__client" kindref="compound">http_client</ref> &gt;</type>
+        <definition>unique_ptr&lt; http_client &gt; neforce::http::reverse_proxy_filter::acquire_backend_client</definition>
+        <argsstring>(const proxy_backend &amp;backend, const cancel_check &amp;cancelled, bool &amp;was_cancelled)</argsstring>
+        <name>acquire_backend_client</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::acquire_backend_client</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1proxy__backend" kindref="compound">proxy_backend</ref> &amp;</type>
+          <declname>backend</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1aee2dfdc97f4e29d34074c2e7abe5d68a" kindref="member">cancel_check</ref> &amp;</type>
+          <declname>cancelled</declname>
+        </param>
+        <param>
+          <type>bool &amp;</type>
+          <declname>was_cancelled</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="507" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a2debfcc8837d03b9e6f3247a1b065faa" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::release_backend_client</definition>
+        <argsstring>(const proxy_backend &amp;backend, unique_ptr&lt; http_client &gt; client)</argsstring>
+        <name>release_backend_client</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::release_backend_client</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1proxy__backend" kindref="compound">proxy_backend</ref> &amp;</type>
+          <declname>backend</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1http__client" kindref="compound">http_client</ref> &gt;</type>
+          <declname>client</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="508" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a93e235f6324fe5cf0401068c15b088ab" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::purge_expired_idle</definition>
+        <argsstring>() const</argsstring>
+        <name>purge_expired_idle</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::purge_expired_idle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="509" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a690caf46ee1aadecc7681f7a821be7c2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::ensure_reaper_started</definition>
+        <argsstring>()</argsstring>
+        <name>ensure_reaper_started</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::ensure_reaper_started</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="510" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a0ff42fa2f1639fc5c27b4598b56fb347" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::stop_reaper</definition>
+        <argsstring>()</argsstring>
+        <name>stop_reaper</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::stop_reaper</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="511" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1ae378d09fa6d820046714c59205f2bf5c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::reaper_loop</definition>
+        <argsstring>()</argsstring>
+        <name>reaper_loop</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::reaper_loop</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="512" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a2d7fac4e3775ef6f76eed99b04549186" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::http::reverse_proxy_filter::idle_pool_size</definition>
+        <argsstring>() const</argsstring>
+        <name>idle_pool_size</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::idle_pool_size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="513" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a63ac23c4d8e93fb34f9be1eb60103b41" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::reverse_proxy_filter::breaker_allows</definition>
+        <argsstring>(const string &amp;key) const</argsstring>
+        <name>breaker_allows</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::breaker_allows</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="514" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a0dd27287b1938f83b88fd552f1587410" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::breaker_record</definition>
+        <argsstring>(const string &amp;key, bool success) const</argsstring>
+        <name>breaker_record</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::breaker_record</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="515" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1ad147aea5883ab5540242f84e390da1c4" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::reverse_proxy_filter::breaker_release_probe</definition>
+        <argsstring>(const string &amp;key) const</argsstring>
+        <name>breaker_release_probe</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::breaker_release_probe</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="516" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a4554feb1e150ce335a387629c31f9f44" prot="private" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::http::reverse_proxy_filter::response_transform_enabled</definition>
+        <argsstring>(const proxy_response_transform &amp;transform) noexcept</argsstring>
+        <name>response_transform_enabled</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::response_transform_enabled</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1proxy__response__transform" kindref="compound">proxy_response_transform</ref> &amp;</type>
+          <declname>transform</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="519" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a758415d2183d1d15b92b3020cb447e87" prot="private" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::http::reverse_proxy_filter::resolve_public_origin</definition>
+        <argsstring>(const http_request &amp;request, const proxy_response_transform &amp;transform)</argsstring>
+        <name>resolve_public_origin</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::resolve_public_origin</qualifiedname>
+        <param>
+          <type>const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1proxy__response__transform" kindref="compound">proxy_response_transform</ref> &amp;</type>
+          <declname>transform</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="520" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1reverse__proxy__filter_1a0b39a7d3f05da79ac97493a5b760d170" prot="private" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::http::reverse_proxy_filter::resolve_backend_origin</definition>
+        <argsstring>(const proxy_backend &amp;backend, const proxy_response_transform &amp;transform)</argsstring>
+        <name>resolve_backend_origin</name>
+        <qualifiedname>neforce::http::reverse_proxy_filter::resolve_backend_origin</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1proxy__backend" kindref="compound">proxy_backend</ref> &amp;</type>
+          <declname>backend</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1proxy__response__transform" kindref="compound">proxy_response_transform</ref> &amp;</type>
+          <declname>transform</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="522" column="20"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -603,14 +2158,20 @@
     </briefdescription>
     <detaileddescription>
 <para>将匹配的请求转发到后端服务器，并将响应返回给客户端。 支持请求头重写、响应头过滤、超时控制。</para>
-<para>使用示例： <programlisting><codeline><highlight class="normal"><ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1a68abd380953227eb3bb1ee44131551c5" kindref="member">reverse_proxy_filter</ref><sp/>proxy;</highlight></codeline>
-<codeline><highlight class="normal">proxy.add_backend({</highlight><highlight class="stringliteral">&quot;api-backend&quot;</highlight><highlight class="normal">,<sp/>ports(8080)});</highlight></codeline>
+<para>使用示例： <programlisting><codeline><highlight class="normal"><ref refid="classneforce_1_1http_1_1reverse__proxy__filter_1a1922fa897758e068cc0eb6ad1ebd346a" kindref="member">reverse_proxy_filter</ref><sp/>proxy;</highlight></codeline>
+<codeline><highlight class="normal">proxy.add_backend({</highlight><highlight class="stringliteral">&quot;api-backend&quot;</highlight><highlight class="normal">,<sp/><ref refid="structneforce_1_1ports_1a789c965359ed369ce0e688981473899f" kindref="member">ports</ref>(8080)});</highlight></codeline>
 <codeline><highlight class="normal">proxy.set_path_prefix(</highlight><highlight class="stringliteral">&quot;/api&quot;</highlight><highlight class="normal">);<sp/><sp/></highlight><highlight class="comment">//<sp/>仅代理<sp/>/api/<sp/>*<sp/>路径</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal">router.use(<ref refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" kindref="member">make_unique&lt;reverse_proxy_filter&gt;</ref>(<ref refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" kindref="member">move</ref>(proxy)));</highlight></codeline>
 </programlisting> </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="2">
+        <label>neforce::http::async_filter</label>
+        <link refid="classneforce_1_1http_1_1async__filter"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
         <label>neforce::http::http_filter</label>
         <link refid="classneforce_1_1http_1_1http__filter"/>
       </node>
@@ -622,11 +2183,31 @@
       </node>
     </inheritancegraph>
     <collaborationgraph>
-      <node id="3">
+      <node id="5">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>neforce::byte_size</label>
+        <link refid="classneforce_1_1byte__size"/>
+        <childnode refid="11" relation="public-inheritance">
+        </childnode>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
         <label>neforce::duration&lt; int64_t, milli &gt;</label>
         <link refid="structneforce_1_1duration"/>
       </node>
       <node id="2">
+        <label>neforce::http::async_filter</label>
+        <link refid="classneforce_1_1http_1_1async__filter"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
         <label>neforce::http::http_filter</label>
         <link refid="classneforce_1_1http_1_1http__filter"/>
       </node>
@@ -635,46 +2216,190 @@
         <link refid="classneforce_1_1http_1_1reverse__proxy__filter"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="3" relation="usage">
+        <childnode refid="4" relation="usage">
           <edgelabel>connect_timeout</edgelabel>
+          <edgelabel>idle_timeout</edgelabel>
+          <edgelabel>pool_wait_timeout</edgelabel>
           <edgelabel>receive_timeout</edgelabel>
+          <edgelabel>recovery_timeout</edgelabel>
           <edgelabel>send_timeout</edgelabel>
         </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>via_pseudonym</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>connect_targets</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>async_max_response_size</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>neforce::icommon&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="14" relation="public-inheritance">
+        </childnode>
+        <childnode refid="15" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="14">
+        <label>neforce::icomparable&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="8">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="15">
+        <label>neforce::ihashable&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="11">
+        <label>neforce::iobject&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1iobject"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>neforce::istringify&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1istringify"/>
+      </node>
+      <node id="9">
+        <label>neforce::vector&lt; neforce::basic_string&lt; char &gt; &gt;</label>
+        <link refid="classneforce_1_1vector"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" line="52" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/reverse_proxy.hpp" bodystart="52" bodyend="147"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="251" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="251" bodyend="524"/>
     <listofallmembers>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a5b3b3271cfb60d3d3f71b2522113af44" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>acquire_backend_client</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a5f35de2c9db7067d92bbe95418e4299e" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>add_backend</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a90e81bfbf32e2708b9ce540d5cb0aad7" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>add_skip_response_header</name></member>
-      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1aaca4b6fb57bcf96e1622c7766312e648" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>backend_selector_cb</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a26125f13f0955bbfce2604fccf75debb" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>apply_connect_policy</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1abdbeef98dde74a160d2cee0f99baeba0" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>apply_response_skip_headers</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ac2feb1c578e4127f6717929a69b53d41" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>async_max_idle_connections</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a2a2bd2db59fe42527c737170488277d2" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>async_max_response_size</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1abbe1b3a66be807ded42a3c2ae23d533d" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>async_mutex_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ad48452f829d98bb31380040ec74f4af0" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>async_state_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a75ad2da3a34600f2a7a0eb97a81e81c2" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>attach_cancel_token</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a855ed0b78eb446013101403ea08bfb60" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>backend_client_config</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1afd2b47b0903f0d9ddc7cba6c75a54d03" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>backend_connection_count_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ac4d5172698a59530724cfc18bac3b425" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>backend_key</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a574074ea9c98c51b1c98a3a8a59966c5" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>backend_selector_callback</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a5d047b9fc0c7507f029c1761749da6c0" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>backend_states_</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a9bf1abc96e13f7cf3de127b9084c268a" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>backends_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a63ac23c4d8e93fb34f9be1eb60103b41" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>breaker_allows</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a0dd27287b1938f83b88fd552f1587410" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>breaker_record</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ad147aea5883ab5540242f84e390da1c4" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>breaker_release_probe</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1aee2dfdc97f4e29d34074c2e7abe5d68a" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>cancel_check</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a3504484f49c5ed47898a8ddfeb6ec1e0" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>cancel_check_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a922e527c88314e860a87089865acc3ae" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>cancel_token_context_key</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a3db94ce97d0ba3017d4c92e6e9188b3a" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>circuit_mutex_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a208b02261a457964440e3f04cf460a22" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>circuit_open_count_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a42aafdf5f39225d0f730927a37819119" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>circuit_rejection_count_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a2f586e84ae04ed07e11878fb3c615244" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>circuits_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a92bab7ac39425c43d76c67778916c4ec" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>close_idle_connections</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1af8c08b90b05429145d5681c17a338eb9" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>connect_targets</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1aac110bc16afbd375825669d11fc96000" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>connect_timeout</name></member>
-      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a6056ae40531a16811495105eea7796aa" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>copy_response</name></member>
-      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1afb603e4d94738d92110794c28ebe21af" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>ctx_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a903a92940afbf875ab1bda6eeb31a56e" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>copy_response</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a409f958c741b184acf0132784ef0980e" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>ctx_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a50692955501e430ee30644aba526027b" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>direct_backend</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a6c3bf61a540216cf1071c9a7712b92da" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>direct_backend_callback</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a633dda8f3c29f286b71d3f3197cb63ef" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>direct_request_count_</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a502e18c3efb6d195151e173bead14999" prot="public" virt="virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>do_filter</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ae1fca984f7db482fa13ac201aa3b9106" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>enable_async_backend</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ae9c636aa2a803495656de2f66aebc638" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>enable_connect_tunnel</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a25412ab52d513b41e460a0e9a778b9bd" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>enable_thread_local_clients</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a1635dee19a6b85998c391e2c7fe68405" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>ensure_async_state</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a690caf46ee1aadecc7681f7a821be7c2" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>ensure_reaper_started</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a590d3b5df16ef546fec62647015586b8" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>failure_threshold</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a6389f513dbae0dde615645735c0f4f01" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>follow_redirects</name></member>
-      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1aa381ff23a9c50dbae652d653268f74ea" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>forward</name></member>
-      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ab15d903cde5874bd59933cd655b7ed19" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>header_rewrite_</name></member>
-      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a2f0176f01db531c0b12161ce6cfdff51" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>header_rewrite_cb</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1adbb4550ad9d0af47335a16110050babc" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>forward_options</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1abd524d09b9da5ee128c0cbf4bc6b1e90" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>forward_sync</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a0ddf62ab9a0a5468edf5a36de28d4bcf" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>half_open_max_requests</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a36e1e42afcbcd835869606c6702e5d0c" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>handle_connect</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a87469fba0a2954b3008be07085feb15c" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>header_rewrite_callback</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a5ea183b7991fd8434cc0550fd1a71718" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>header_rewriter_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a11bb9ccd5f0ceb44a248312274481e4c" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>health_source_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a7da232be292cf2b942dd189684887a4c" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>idle_clients_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1af235924b4c52cae75ffb4420cf793193" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>idle_eviction_count_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a2d7fac4e3775ef6f76eed99b04549186" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>idle_pool_size</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a3b185821d2bad7b216256d711a353084" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>idle_timeout</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a47829a7ee3e9cf29698d2587d13939ed" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>is_connect_target_allowed</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a10734f4995aafaab23fbbe5b00ae1274" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>max_connections_per_backend</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1adc13fd0645e932c7045644c9e30d737a" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>max_h2c_upgrades</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ab5e7b94d385dee5f0c469cd5d548448c" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>max_idle_connections</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a152cc604726e2a9e19ac199bef9b7bb8" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>max_queue_per_backend</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ade0d2c595052ffd5b7e980906129ff16" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>mutex_</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a2616fd75d1b24dc4115e39ed4b5e5c5c" prot="public" virt="virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>name</name></member>
+      <member refid="classneforce_1_1http_1_1async__filter_1a4a31f7d015b5974f33f23f529bda9415" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>next_callback</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a492a5b38bfb2c4327b311da0a58e6c6e" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>passthrough_host_header</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a39c27adfef84a91a83f400cf3e63cbb8" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>path_prefix_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a690c728a10135be8ef7de51449596f80" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>pool_cv_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a680fec8aed98c9eee6a9a36df82fbdd3" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>pool_mutex_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a1bfbfd46adcd71025edd9469aafd6988" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>pool_wait_count_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ae9e31be7211343741d0433e3fcaf8140" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>pool_wait_timeout</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1aa5e2c2a4987f324e9ee62f1cdfd38da5" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>pool_wait_us_</name></member>
       <member refid="classneforce_1_1http_1_1http__filter_1a14ac82a85eee7e20c9d912f97b50535f" prot="public" virt="virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>post_filter</name></member>
+      <member refid="classneforce_1_1http_1_1async__filter_1a70b9cd8f4d576f9345208e4b1bc9ced2" prot="public" virt="virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>post_filter_async</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a22ccb6edcd2dbf3a3046df128e9ce811" prot="public" virt="virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>pre_filter</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a754cc5f72694421c31204ed64baa625d" prot="public" virt="virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>pre_filter_async</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a93e235f6324fe5cf0401068c15b088ab" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>purge_expired_idle</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1aaf37c50bbc313a11fff31b6e79eee61a" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>queue_rejection_count_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a3c1c7ec1fa62098d8b9ce9650246fa50" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>raw_response_passthrough</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a640e90e749027f8d82810905eb9abd18" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>reaper_cv_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ae378d09fa6d820046714c59205f2bf5c" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>reaper_loop</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a5be3220ab18076d6ef20c1472c68e3d7" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>reaper_mutex_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a0c5fb1dc3de6a713a712432ff9b8b7bf" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>reaper_started_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a0c88aa0cfb54ba06e16d8757aa3d8c75" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>reaper_stop_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ac37dbe9be1d215f7d1c0e302894d086e" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>reaper_thread_</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1af7c1bab86e287041824d7899c5152e58" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>receive_timeout</name></member>
-      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a68abd380953227eb3bb1ee44131551c5" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>reverse_proxy_filter</name></member>
-      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a2b90090474c451c2cd822e536f667631" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>reverse_proxy_filter</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1af2eec38bb7cc6111f4a39b2c8d6f7945" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>recovery_timeout</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a887c6cb8ae5cff1e252583f54359b56e" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>reject_invalid_request</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a2debfcc8837d03b9e6f3247a1b065faa" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>release_backend_client</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a8b12dbb3bf1fd5cf0f9b92092df96c3a" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>request_cancel_token</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a5e45833dbc97351df6281258ba10dc57" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>request_count_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a0b39a7d3f05da79ac97493a5b760d170" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>resolve_backend_origin</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a758415d2183d1d15b92b3020cb447e87" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>resolve_public_origin</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a711663c213da2d6c7cc0d7ef48d933a3" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>response_transform_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ace160f3778f5baaea7b22abc6b95a030" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>response_transform_config</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a4554feb1e150ce335a387629c31f9f44" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>response_transform_enabled</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a1922fa897758e068cc0eb6ad1ebd346a" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>reverse_proxy_filter</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a3de01eb8c9a3b0e783c6ccd5937d095a" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>reverse_proxy_filter</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a8052843a2a4c44bc508217555547d22a" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>rr_counter_</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a8f0566059eeb5aed20af6322e4c3a1a4" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>select_backend</name></member>
-      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a39bc1eec576b07e57319b75ac3bd0686" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>selector_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a93c2e793d178b74bc32d2a6d7f101e83" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>selector_</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1acc9e13be3dc5764d2b6df6df9248e772" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>send_timeout</name></member>
-      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1aa25c1266f7c4b7f5e35b7038d40a1dbb" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>set_backend_selector</name></member>
-      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a177bf671a9b6c0fb27254d2960912685" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>set_header_rewrite</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a099e8ad85611aced21ce07e11c587712" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>set_backend_selector</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1aa46c3fb574e896009dd6c5e261812687" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>set_cancel_check</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a035c1cb4b49a40873434caa87617ab81" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>set_header_rewrite</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a2c7c9f4637b3acd6121c73bcececc542" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>set_load_balancer</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a89c38e172304e6d8e5b89c06b9de0899" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>set_path_prefix</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1abd229094867d97a3c1a12ef4d0e32c3f" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>set_response_transform</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a29d94928303a1ed179159c9da05f5938" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>should_proxy</name></member>
       <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a7ae5b9f74c97530991cccc935d777136" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>skip_resp_headers_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1aa289999e56dcbe1b8f463586a178d588" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>stats_collect</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a0ff42fa2f1639fc5c27b4598b56fb347" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>stop_reaper</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a0bd63bd24082252f70fb1e056eda19e2" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>stopping_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1adbb0b252d6f0b474d171bceb7b2ed781" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>tls_lifetime_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a1ea1361d0f5d44e7731c97b4c6bb3cf8" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>tls_mutex_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a1a2e2b91243120da63a686c2056a11e3" prot="private" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>tls_slots_</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ad1c0fc35b9a5b0dc261bd6d5dda026cb" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>trust_forwarded_headers</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a407bedac34b499bef685c9dad86689d2" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>verify_backend_ssl</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1ad482585dfc39514ee01043ab903afbeb" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>via_pseudonym</name></member>
       <member refid="classneforce_1_1http_1_1http__filter_1a157ba2513278a823db4ea1b36be341f0" prot="public" virt="virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>~http_filter</name></member>
+      <member refid="classneforce_1_1http_1_1reverse__proxy__filter_1a83ddc1b409ae6fb15e665d55489eafcd" prot="public" virt="non-virtual"><scope>neforce::http::reverse_proxy_filter</scope><name>~reverse_proxy_filter</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

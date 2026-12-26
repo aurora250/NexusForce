@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: JSON配置</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___json_config.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___json_config.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -104,23 +125,60 @@ JSON配置 的协作图:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
 <tr class="memitem:neforce_3A_3Ajson_5Fbuilder" id="r_neforce_3A_3Ajson_5Fbuilder"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1json__builder.html">neforce::json_builder</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON配置构建器  <a href="classneforce_1_1json__builder.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">流式构建 JSON 文档  <a href="classneforce_1_1json__builder.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ajson_5Fparser" id="r_neforce_3A_3Ajson_5Fparser"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1json__parser.html">neforce::json_parser</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON配置解析器  <a href="classneforce_1_1json__parser.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON 解析器  <a href="classneforce_1_1json__parser.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ajson_5Fvalue" id="r_neforce_3A_3Ajson_5Fvalue"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1json__value.html">neforce::json_value</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON值抽象基类  <a href="classneforce_1_1json__value.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ajson_5Fnull" id="r_neforce_3A_3Ajson_5Fnull"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1json__null.html">neforce::json_null</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON null值类  <a href="classneforce_1_1json__null.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON DOM 值，16 字节、平凡可析构、无虚函数  <a href="classneforce_1_1json__value.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ajson_5Fmember" id="r_neforce_3A_3Ajson_5Fmember"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1json__member.html">neforce::json_member</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON 对象的一个成员  <a href="structneforce_1_1json__member.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ajson_5Fbool" id="r_neforce_3A_3Ajson_5Fbool"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1json__bool.html">neforce::json_bool</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON布尔值类  <a href="classneforce_1_1json__bool.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">布尔视图  <a href="classneforce_1_1json__bool.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ajson_5Fnumber" id="r_neforce_3A_3Ajson_5Fnumber"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1json__number.html">neforce::json_number</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON数字值类  <a href="classneforce_1_1json__number.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">数值视图，保留整数/无符号整数/浮点三种来源  <a href="classneforce_1_1json__number.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ajson_5Fstring" id="r_neforce_3A_3Ajson_5Fstring"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1json__string.html">neforce::json_string</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON字符串值类  <a href="classneforce_1_1json__string.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ajson_5Fobject" id="r_neforce_3A_3Ajson_5Fobject"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1json__object.html">neforce::json_object</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON对象类  <a href="classneforce_1_1json__object.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">字符串视图  <a href="classneforce_1_1json__string.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ajson_5Farray" id="r_neforce_3A_3Ajson_5Farray"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1json__array.html">neforce::json_array</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON数组类  <a href="classneforce_1_1json__array.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">数组只读视图  <a href="classneforce_1_1json__array.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ajson_5Fobject" id="r_neforce_3A_3Ajson_5Fobject"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1json__object.html">neforce::json_object</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">对象只读视图  <a href="classneforce_1_1json__object.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ajson_5Fdocument" id="r_neforce_3A_3Ajson_5Fdocument"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1json__document.html">neforce::json_document</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">拥有 DOM 内存的 JSON 文档，可移动不可拷贝  <a href="classneforce_1_1json__document.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ajson_5Fobject_5Fmut" id="r_neforce_3A_3Ajson_5Fobject_5Fmut"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1json__object__mut.html">neforce::json_object_mut</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">对象可变视图，用于构建 DOM  <a href="classneforce_1_1json__object__mut.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ajson_5Farray_5Fmut" id="r_neforce_3A_3Ajson_5Farray_5Fmut"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1json__array__mut.html">neforce::json_array_mut</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">数组可变视图，用于构建 DOM  <a href="classneforce_1_1json__array__mut.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:ga99c788c7b78d1b86d9155e2cfef7a4c0" id="r_ga99c788c7b78d1b86d9155e2cfef7a4c0"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga99c788c7b78d1b86d9155e2cfef7a4c0">neforce::json_kind</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="#gga99c788c7b78d1b86d9155e2cfef7a4c0a22d1cc376c54be531c0a569aa1492ca8">json_kind::null_</a>
+, <a class="el" href="#gga99c788c7b78d1b86d9155e2cfef7a4c0a84e2c64f38f78ba3ea5c905ab5a2da27">json_kind::boolean</a>
+, <a class="el" href="#gga99c788c7b78d1b86d9155e2cfef7a4c0a157db7df530023575515d366c9b672e8">json_kind::integer</a>
+, <a class="el" href="#gga99c788c7b78d1b86d9155e2cfef7a4c0a7ae91ffc6993509a08960de7d8307a71">json_kind::uinteger</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga99c788c7b78d1b86d9155e2cfef7a4c0a4bca24304861acde5770fdbe3cc2503b">json_kind::real</a>
+, <a class="el" href="#gga99c788c7b78d1b86d9155e2cfef7a4c0ab45cffe084dd3d20d928bee85e7b0f21">json_kind::string</a>
+, <a class="el" href="#gga99c788c7b78d1b86d9155e2cfef7a4c0af1f713c9e000f5d3f280adbd124df4f5">json_kind::array</a>
+, <a class="el" href="#gga99c788c7b78d1b86d9155e2cfef7a4c0aa8cfde6331bd59eb2ac96f8911c4b666">json_kind::object</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga99c788c7b78d1b86d9155e2cfef7a4c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON 值类型  <a href="#ga99c788c7b78d1b86d9155e2cfef7a4c0">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga9590b91a881bbc803c22f18d51cdf0e5" id="r_ga9590b91a881bbc803c22f18d51cdf0e5"><td class="memItemLeft"><a class="el" href="classneforce_1_1json__bool.html">json_bool</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga9590b91a881bbc803c22f18d51cdf0e5">neforce::json_value::as_bool</a> () const noexcept</td></tr>
+<tr class="memdesc:ga9590b91a881bbc803c22f18d51cdf0e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">以布尔视图读取  <br /></td></tr>
+<tr class="memitem:ga327c3809c45c1dfe4a3b1067ed1ff634" id="r_ga327c3809c45c1dfe4a3b1067ed1ff634"><td class="memItemLeft"><a class="el" href="classneforce_1_1json__number.html">json_number</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga327c3809c45c1dfe4a3b1067ed1ff634">neforce::json_value::as_number</a> () const noexcept</td></tr>
+<tr class="memdesc:ga327c3809c45c1dfe4a3b1067ed1ff634"><td class="mdescLeft">&#160;</td><td class="mdescRight">以数值视图读取  <br /></td></tr>
+<tr class="memitem:ga9c6736862b74ecd58dc8a2bbd4a81d82" id="r_ga9c6736862b74ecd58dc8a2bbd4a81d82"><td class="memItemLeft"><a class="el" href="classneforce_1_1json__string.html">json_string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga9c6736862b74ecd58dc8a2bbd4a81d82">neforce::json_value::as_string</a> () const noexcept</td></tr>
+<tr class="memdesc:ga9c6736862b74ecd58dc8a2bbd4a81d82"><td class="mdescLeft">&#160;</td><td class="mdescRight">以字符串视图读取  <br /></td></tr>
+<tr class="memitem:gac32bcbb48fbb4fb4a0fc60e9f93f8949" id="r_gac32bcbb48fbb4fb4a0fc60e9f93f8949"><td class="memItemLeft"><a class="el" href="classneforce_1_1json__array.html">json_array</a>&#160;</td><td class="memItemRight"><a class="el" href="#gac32bcbb48fbb4fb4a0fc60e9f93f8949">neforce::json_value::as_array</a> () const noexcept</td></tr>
+<tr class="memdesc:gac32bcbb48fbb4fb4a0fc60e9f93f8949"><td class="mdescLeft">&#160;</td><td class="mdescRight">以数组视图读取  <br /></td></tr>
+<tr class="memitem:ga0506fe0e7b741baae43e4278e291ca8c" id="r_ga0506fe0e7b741baae43e4278e291ca8c"><td class="memItemLeft"><a class="el" href="classneforce_1_1json__object.html">json_object</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga0506fe0e7b741baae43e4278e291ca8c">neforce::json_value::as_object</a> () const noexcept</td></tr>
+<tr class="memdesc:ga0506fe0e7b741baae43e4278e291ca8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">以对象视图读取  <br /></td></tr>
+<tr class="memitem:ga251bbb9ee193456c7813088ba58dd5b3" id="r_ga251bbb9ee193456c7813088ba58dd5b3"><td class="memItemLeft">const json_value *&#160;</td><td class="memItemRight"><a class="el" href="#ga251bbb9ee193456c7813088ba58dd5b3">neforce::json_object::get_member</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> key) const noexcept</td></tr>
+<tr class="memdesc:ga251bbb9ee193456c7813088ba58dd5b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">按 key 查找成员  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>JSON配置格式管理 </p>
@@ -147,17 +205,17 @@ JSON 值类型定义</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">类型  </th><th class="markdownTableHeadNone">RFC 8259 引用  </th><th class="markdownTableHeadNone">本实现类  </th><th class="markdownTableHeadNone">说明  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">null  </td><td class="markdownTableBodyNone">§3  </td><td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1json__null.html" title="JSON null值类">json_null</a>  </td><td class="markdownTableBodyNone">空值  </td></tr>
+<td class="markdownTableBodyNone">null  </td><td class="markdownTableBodyNone">§3  </td><td class="markdownTableBodyNone">json_null  </td><td class="markdownTableBodyNone">空值  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">boolean  </td><td class="markdownTableBodyNone">§3  </td><td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1json__bool.html" title="JSON布尔值类">json_bool</a>  </td><td class="markdownTableBodyNone">布尔值（true 或 false）  </td></tr>
+<td class="markdownTableBodyNone">boolean  </td><td class="markdownTableBodyNone">§3  </td><td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1json__bool.html" title="布尔视图">json_bool</a>  </td><td class="markdownTableBodyNone">布尔值（true 或 false）  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">number  </td><td class="markdownTableBodyNone">§6  </td><td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1json__number.html" title="JSON数字值类">json_number</a>  </td><td class="markdownTableBodyNone">双精度浮点数（IEEE 754-2019）  </td></tr>
+<td class="markdownTableBodyNone">number  </td><td class="markdownTableBodyNone">§6  </td><td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1json__number.html" title="数值视图，保留整数/无符号整数/浮点三种来源">json_number</a>  </td><td class="markdownTableBodyNone">双精度浮点数（IEEE 754-2019）  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">string  </td><td class="markdownTableBodyNone">§7  </td><td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1json__string.html" title="JSON字符串值类">json_string</a>  </td><td class="markdownTableBodyNone">Unicode 字符串（UTF-8 编码）  </td></tr>
+<td class="markdownTableBodyNone">string  </td><td class="markdownTableBodyNone">§7  </td><td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1json__string.html" title="字符串视图">json_string</a>  </td><td class="markdownTableBodyNone">Unicode 字符串（UTF-8 编码）  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">object  </td><td class="markdownTableBodyNone">§4  </td><td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1json__object.html" title="JSON对象类">json_object</a>  </td><td class="markdownTableBodyNone">无序键值对集合  </td></tr>
+<td class="markdownTableBodyNone">object  </td><td class="markdownTableBodyNone">§4  </td><td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1json__object.html" title="对象只读视图">json_object</a>  </td><td class="markdownTableBodyNone">无序键值对集合  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">array  </td><td class="markdownTableBodyNone">§5  </td><td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1json__array.html" title="JSON数组类">json_array</a>  </td><td class="markdownTableBodyNone">有序值列表  </td></tr>
+<td class="markdownTableBodyNone">array  </td><td class="markdownTableBodyNone">§5  </td><td class="markdownTableBodyNone"><a class="el" href="classneforce_1_1json__array.html" title="数组只读视图">json_array</a>  </td><td class="markdownTableBodyNone">有序值列表  </td></tr>
 </table>
 <h1 class="doxsection"><a class="anchor" id="implementation_details"></a>
 实现细节</h1>
@@ -211,7 +269,263 @@ JSON 值类型定义</h1>
 <a href="https://www.rfc-editor.org/rfc/rfc8259">https://www.rfc-editor.org/rfc/rfc8259</a> </dd>
 <dd>
 <a href="https://ecma-international.org/publications-and-standards/standards/ecma-404/">https://ecma-international.org/publications-and-standards/standards/ecma-404/</a></dd></dl>
-</div></div><!-- contents -->
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">枚举类型说明</h2>
+<a id="ga99c788c7b78d1b86d9155e2cfef7a4c0" name="ga99c788c7b78d1b86d9155e2cfef7a4c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga99c788c7b78d1b86d9155e2cfef7a4c0">&#9670;&#160;</a></span>json_kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga99c788c7b78d1b86d9155e2cfef7a4c0">neforce::json_kind</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>JSON 值类型 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga99c788c7b78d1b86d9155e2cfef7a4c0a22d1cc376c54be531c0a569aa1492ca8" name="gga99c788c7b78d1b86d9155e2cfef7a4c0a22d1cc376c54be531c0a569aa1492ca8"></a>null_&#160;</td><td class="fielddoc"><p>空值 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga99c788c7b78d1b86d9155e2cfef7a4c0a84e2c64f38f78ba3ea5c905ab5a2da27" name="gga99c788c7b78d1b86d9155e2cfef7a4c0a84e2c64f38f78ba3ea5c905ab5a2da27"></a>boolean&#160;</td><td class="fielddoc"><p>布尔 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga99c788c7b78d1b86d9155e2cfef7a4c0a157db7df530023575515d366c9b672e8" name="gga99c788c7b78d1b86d9155e2cfef7a4c0a157db7df530023575515d366c9b672e8"></a>integer&#160;</td><td class="fielddoc"><p>有符号整数 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga99c788c7b78d1b86d9155e2cfef7a4c0a7ae91ffc6993509a08960de7d8307a71" name="gga99c788c7b78d1b86d9155e2cfef7a4c0a7ae91ffc6993509a08960de7d8307a71"></a>uinteger&#160;</td><td class="fielddoc"><p>无符号整数 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga99c788c7b78d1b86d9155e2cfef7a4c0a4bca24304861acde5770fdbe3cc2503b" name="gga99c788c7b78d1b86d9155e2cfef7a4c0a4bca24304861acde5770fdbe3cc2503b"></a>real&#160;</td><td class="fielddoc"><p>浮点数 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga99c788c7b78d1b86d9155e2cfef7a4c0ab45cffe084dd3d20d928bee85e7b0f21" name="gga99c788c7b78d1b86d9155e2cfef7a4c0ab45cffe084dd3d20d928bee85e7b0f21"></a>string&#160;</td><td class="fielddoc"><p>字符串 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga99c788c7b78d1b86d9155e2cfef7a4c0af1f713c9e000f5d3f280adbd124df4f5" name="gga99c788c7b78d1b86d9155e2cfef7a4c0af1f713c9e000f5d3f280adbd124df4f5"></a>array&#160;</td><td class="fielddoc"><p>数组 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga99c788c7b78d1b86d9155e2cfef7a4c0aa8cfde6331bd59eb2ac96f8911c4b666" name="gga99c788c7b78d1b86d9155e2cfef7a4c0aa8cfde6331bd59eb2ac96f8911c4b666"></a>object&#160;</td><td class="fielddoc"><p>对象 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="json__value_8hpp_source.html">json_value.hpp</a> 第 <a class="el" href="json__value_8hpp_source.html#l00128">128</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="gac32bcbb48fbb4fb4a0fc60e9f93f8949" name="gac32bcbb48fbb4fb4a0fc60e9f93f8949"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac32bcbb48fbb4fb4a0fc60e9f93f8949">&#9670;&#160;</a></span>as_array()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1json__array.html">json_array</a> neforce::json_value::as_array </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>以数组视图读取 </p>
+<dl class="section return"><dt>返回</dt><dd>数组视图 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="json__value_8hpp_source.html">json_value.hpp</a> 第 <a class="el" href="json__value_8hpp_source.html#l00909">909</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="json__value_8hpp_source.html#l00909">as_array()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__value_8hpp_source.html#l00909">as_array()</a>.</p>
+
+</div>
+</div>
+<a id="ga9590b91a881bbc803c22f18d51cdf0e5" name="ga9590b91a881bbc803c22f18d51cdf0e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9590b91a881bbc803c22f18d51cdf0e5">&#9670;&#160;</a></span>as_bool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1json__bool.html">json_bool</a> neforce::json_value::as_bool </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>以布尔视图读取 </p>
+<dl class="section return"><dt>返回</dt><dd>布尔视图 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="json__value_8hpp_source.html">json_value.hpp</a> 第 <a class="el" href="json__value_8hpp_source.html#l00881">881</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="json__value_8hpp_source.html#l00881">as_bool()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__value_8hpp_source.html#l00881">as_bool()</a>.</p>
+
+</div>
+</div>
+<a id="ga327c3809c45c1dfe4a3b1067ed1ff634" name="ga327c3809c45c1dfe4a3b1067ed1ff634"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga327c3809c45c1dfe4a3b1067ed1ff634">&#9670;&#160;</a></span>as_number()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1json__number.html">json_number</a> neforce::json_value::as_number </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>以数值视图读取 </p>
+<dl class="section return"><dt>返回</dt><dd>数值视图 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="json__value_8hpp_source.html">json_value.hpp</a> 第 <a class="el" href="json__value_8hpp_source.html#l00883">883</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="json__value_8hpp_source.html#l00883">as_number()</a>, <a class="el" href="json__value_8hpp_source.html#l00131">integer</a> , 以及 <a class="el" href="json__value_8hpp_source.html#l00132">uinteger</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__value_8hpp_source.html#l00883">as_number()</a>.</p>
+
+</div>
+</div>
+<a id="ga0506fe0e7b741baae43e4278e291ca8c" name="ga0506fe0e7b741baae43e4278e291ca8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0506fe0e7b741baae43e4278e291ca8c">&#9670;&#160;</a></span>as_object()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1json__object.html">json_object</a> neforce::json_value::as_object </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>以对象视图读取 </p>
+<dl class="section return"><dt>返回</dt><dd>对象视图 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="json__value_8hpp_source.html">json_value.hpp</a> 第 <a class="el" href="json__value_8hpp_source.html#l00913">913</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="json__value_8hpp_source.html#l00913">as_object()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__value_8hpp_source.html#l00913">as_object()</a>.</p>
+
+</div>
+</div>
+<a id="ga9c6736862b74ecd58dc8a2bbd4a81d82" name="ga9c6736862b74ecd58dc8a2bbd4a81d82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9c6736862b74ecd58dc8a2bbd4a81d82">&#9670;&#160;</a></span>as_string()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1json__string.html">json_string</a> neforce::json_value::as_string </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>以字符串视图读取 </p>
+<dl class="section return"><dt>返回</dt><dd>字符串视图 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="json__value_8hpp_source.html">json_value.hpp</a> 第 <a class="el" href="json__value_8hpp_source.html#l00902">902</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="json__value_8hpp_source.html#l00902">as_string()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__value_8hpp_source.html#l00902">as_string()</a>.</p>
+
+</div>
+</div>
+<a id="ga251bbb9ee193456c7813088ba58dd5b3" name="ga251bbb9ee193456c7813088ba58dd5b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga251bbb9ee193456c7813088ba58dd5b3">&#9670;&#160;</a></span>get_member()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const json_value * neforce::json_object::get_member </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>按 key 查找成员 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>键 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成员值指针，未找到返回 nullptr </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="json__value_8hpp_source.html">json_value.hpp</a> 第 <a class="el" href="json__value_8hpp_source.html#l00917">917</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="json__value_8hpp_source.html#l00917">get_member()</a> , 以及 <a class="el" href="json__value_8hpp_source.html#l00408">neforce::json_member::prefix_of()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="json__value_8hpp_source.html#l00679">get_member()</a>, <a class="el" href="json__value_8hpp_source.html#l00670">get_member()</a> , 以及 <a class="el" href="json__value_8hpp_source.html#l00917">get_member()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
@@ -224,7 +538,7 @@ JSON 值类型定义</h1>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

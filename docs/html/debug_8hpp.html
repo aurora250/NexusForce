@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: debug.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('debug_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('debug_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -106,23 +127,32 @@ debug.hpp 的引用(Include)关系图:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 宏定义</h2></td></tr>
-<tr class="memitem:gaeb5cd7dd15c349020f35d669e0e7dd73" id="r_gaeb5cd7dd15c349020f35d669e0e7dd73"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group___debug_and_assertions.html#gaeb5cd7dd15c349020f35d669e0e7dd73">NEFORCE_CONSTEXPR_ASSERT</a>(COND)</td></tr>
+<tr class="memitem:gaeb5cd7dd15c349020f35d669e0e7dd73" id="r_gaeb5cd7dd15c349020f35d669e0e7dd73"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group___debug_a_assertions_a_optimize.html#gaeb5cd7dd15c349020f35d669e0e7dd73">NEFORCE_CONSTEXPR_ASSERT</a>(COND)</td></tr>
 <tr class="memdesc:gaeb5cd7dd15c349020f35d669e0e7dd73"><td class="mdescLeft">&#160;</td><td class="mdescRight">编译时常量断言  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:gada10310a069c1ff44c3b724e69421c32" id="r_gada10310a069c1ff44c3b724e69421c32"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___debug_and_assertions.html#gada10310a069c1ff44c3b724e69421c32">neforce::unreachable</a> () noexcept</td></tr>
+<tr class="memitem:gada10310a069c1ff44c3b724e69421c32" id="r_gada10310a069c1ff44c3b724e69421c32"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___debug_a_assertions_a_optimize.html#gada10310a069c1ff44c3b724e69421c32">neforce::unreachable</a> () noexcept</td></tr>
 <tr class="memdesc:gada10310a069c1ff44c3b724e69421c32"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记不可达代码路径  <br /></td></tr>
-<tr class="memitem:gafecd82bf49ca7a61bf972378b73139b9" id="r_gafecd82bf49ca7a61bf972378b73139b9"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group___debug_and_assertions.html#gafecd82bf49ca7a61bf972378b73139b9">neforce::is_constant_evaluated</a> () noexcept</td></tr>
+<tr class="memitem:ga950af480e43d1a317f53db8545704130" id="r_ga950af480e43d1a317f53db8545704130"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group___debug_a_assertions_a_optimize.html#ga950af480e43d1a317f53db8545704130">neforce::likely</a> (bool x) noexcept</td></tr>
+<tr class="memdesc:ga950af480e43d1a317f53db8545704130"><td class="mdescLeft">&#160;</td><td class="mdescRight">向编译器提示条件表达式很可能为真  <br /></td></tr>
+<tr class="memitem:ga4a7fea6d1ef20ed4f7d92454f276157a" id="r_ga4a7fea6d1ef20ed4f7d92454f276157a"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group___debug_a_assertions_a_optimize.html#ga4a7fea6d1ef20ed4f7d92454f276157a">neforce::unlikely</a> (bool x) noexcept</td></tr>
+<tr class="memdesc:ga4a7fea6d1ef20ed4f7d92454f276157a"><td class="mdescLeft">&#160;</td><td class="mdescRight">向编译器提示条件表达式很可能为假  <br /></td></tr>
+<tr class="memitem:gafecd82bf49ca7a61bf972378b73139b9" id="r_gafecd82bf49ca7a61bf972378b73139b9"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group___debug_a_assertions_a_optimize.html#gafecd82bf49ca7a61bf972378b73139b9">neforce::is_constant_evaluated</a> () noexcept</td></tr>
 <tr class="memdesc:gafecd82bf49ca7a61bf972378b73139b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查当前上下文是否在常量求值中  <br /></td></tr>
-<tr class="memitem:gab684719eb985c6fb6c57578beeaf5332" id="r_gab684719eb985c6fb6c57578beeaf5332"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group___debug_and_assertions.html#gab684719eb985c6fb6c57578beeaf5332">neforce::is_debugger_present</a> ()</td></tr>
-<tr class="memdesc:gab684719eb985c6fb6c57578beeaf5332"><td class="mdescLeft">&#160;</td><td class="mdescRight">检测当前进程是否正在被调试器附加  <br /></td></tr>
-<tr class="memitem:ga571d39a1c2d89ce5a37caf2f478ad923" id="r_ga571d39a1c2d89ce5a37caf2f478ad923"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___debug_and_assertions.html#ga571d39a1c2d89ce5a37caf2f478ad923">neforce::debug_assert</a> (bool condition, const char *message=nullptr)</td></tr>
-<tr class="memdesc:ga571d39a1c2d89ce5a37caf2f478ad923"><td class="mdescLeft">&#160;</td><td class="mdescRight">调试断言  <br /></td></tr>
-<tr class="memitem:gae58ae1dc4317bc26a1200c373477e381" id="r_gae58ae1dc4317bc26a1200c373477e381"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___debug_and_assertions.html#gae58ae1dc4317bc26a1200c373477e381">neforce::breakpoint</a> () noexcept</td></tr>
+<tr class="memitem:ga1c62b3995928a77a9bb54c1716ce4b7c" id="r_ga1c62b3995928a77a9bb54c1716ce4b7c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group___debug_a_assertions_a_optimize.html#ga1c62b3995928a77a9bb54c1716ce4b7c">neforce::is_debugger_present</a> () noexcept</td></tr>
+<tr class="memdesc:ga1c62b3995928a77a9bb54c1716ce4b7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">检测当前进程是否正在被调试器附加  <br /></td></tr>
+<tr class="memitem:ga2a7d9c34aa5897ad025790114d2c0447" id="r_ga2a7d9c34aa5897ad025790114d2c0447"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___debug_a_assertions_a_optimize.html#ga2a7d9c34aa5897ad025790114d2c0447">neforce::debug_breakpoint</a> (bool condition, const char *message=nullptr) noexcept</td></tr>
+<tr class="memdesc:ga2a7d9c34aa5897ad025790114d2c0447"><td class="mdescLeft">&#160;</td><td class="mdescRight">断言失败时触发断点  <br /></td></tr>
+<tr class="memitem:ga7a79dd4e81d435a03d2f8ffc6546e788" id="r_ga7a79dd4e81d435a03d2f8ffc6546e788"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___debug_a_assertions_a_optimize.html#ga7a79dd4e81d435a03d2f8ffc6546e788">neforce::assert_stacktrace</a> (bool condition, const char *message=nullptr) noexcept</td></tr>
+<tr class="memdesc:ga7a79dd4e81d435a03d2f8ffc6546e788"><td class="mdescLeft">&#160;</td><td class="mdescRight">断言失败时触发 assert 并输出堆栈信息  <br /></td></tr>
+<tr class="memitem:ga38849e265e10a944488307a520b481ed" id="r_ga38849e265e10a944488307a520b481ed"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>neforce::debug_stacktrace</b> () noexcept</td></tr>
+<tr class="memdesc:ga38849e265e10a944488307a520b481ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">输出堆栈信息 <br /></td></tr>
+<tr class="memitem:gae58ae1dc4317bc26a1200c373477e381" id="r_gae58ae1dc4317bc26a1200c373477e381"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___debug_a_assertions_a_optimize.html#gae58ae1dc4317bc26a1200c373477e381">neforce::breakpoint</a> () noexcept</td></tr>
 <tr class="memdesc:gae58ae1dc4317bc26a1200c373477e381"><td class="mdescLeft">&#160;</td><td class="mdescRight">触发调试断点  <br /></td></tr>
-<tr class="memitem:ga1ce04557c8e30854cf40534846e9ae02" id="r_ga1ce04557c8e30854cf40534846e9ae02"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___debug_and_assertions.html#ga1ce04557c8e30854cf40534846e9ae02">neforce::breakpoint_if_debugging</a> ()</td></tr>
-<tr class="memdesc:ga1ce04557c8e30854cf40534846e9ae02"><td class="mdescLeft">&#160;</td><td class="mdescRight">如果正在调试则触发断点  <br /></td></tr>
+<tr class="memitem:gada91341b8a66439ae7e9902008288542" id="r_gada91341b8a66439ae7e9902008288542"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___debug_a_assertions_a_optimize.html#gada91341b8a66439ae7e9902008288542">neforce::breakpoint_if_debugging</a> () noexcept</td></tr>
+<tr class="memdesc:gada91341b8a66439ae7e9902008288542"><td class="mdescLeft">&#160;</td><td class="mdescRight">如果正在调试则触发断点  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>调试断点和断言工具 </p>
@@ -143,7 +173,7 @@ debug.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>exception</b></li><li class="navelem"><a href="debug_8hpp.html">debug.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

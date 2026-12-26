@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['未初始化内存操作_0',['未初始化内存操作',['../group___uninitialized_memory_operations.html',1,'']]]
+  ['插件_0',['插件',['../group___plugin.html',1,'']]],
+  ['插入迭代器_1',['插入迭代器',['../group___insert_iterators.html',1,'']]]
 ];

@@ -1,0 +1,996 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="icmp__message_8hpp" kind="file" language="C++">
+    <compoundname>icmp_message.hpp</compoundname>
+    <includes refid="vector_8hpp" local="yes">NeForce/core/container/vector.hpp</includes>
+    <includes refid="endian_8hpp" local="yes">NeForce/core/memory/endian.hpp</includes>
+    <includes refid="ip__address_8hpp" local="yes">NeForce/network/util/ip_address.hpp</includes>
+    <includes refid="network__exception_8hpp" local="yes">NeForce/network/util/network_exception.hpp</includes>
+    <includedby refid="icmp__socket_8hpp" local="yes">icmp_socket.hpp</includedby>
+    <includedby refid="icmp__types_8hpp" local="yes">icmp_types.hpp</includedby>
+    <incdepgraph>
+      <node id="16">
+        <label>NeForce/core/algorithm/compare.hpp</label>
+        <link refid="algorithm_2compare_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>NeForce/core/algorithm/iterator.hpp</label>
+        <link refid="iterator_8hpp"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>NeForce/core/algorithm/search.hpp</label>
+        <link refid="search_8hpp"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="54">
+        <label>NeForce/core/algorithm/shift.hpp</label>
+        <link refid="shift_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>NeForce/core/config/c++config.hpp</label>
+        <link refid="c_09_09config_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>NeForce/core/config/version.hpp</label>
+        <link refid="version_8hpp_source"/>
+      </node>
+      <node id="15">
+        <label>NeForce/core/container/array.hpp</label>
+        <link refid="array_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>NeForce/core/container/vector.hpp</label>
+        <link refid="vector_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>NeForce/core/exception/debug.hpp</label>
+        <link refid="debug_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="90">
+        <label>NeForce/core/exception/errc.hpp</label>
+        <link refid="errc_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="91" relation="include">
+        </childnode>
+      </node>
+      <node id="89">
+        <label>NeForce/core/exception/error_category.hpp</label>
+        <link refid="error__category_8hpp"/>
+        <childnode refid="90" relation="include">
+        </childnode>
+        <childnode refid="70" relation="include">
+        </childnode>
+      </node>
+      <node id="87">
+        <label>NeForce/core/exception/error_code.hpp</label>
+        <link refid="error__code_8hpp"/>
+        <childnode refid="88" relation="include">
+        </childnode>
+      </node>
+      <node id="88">
+        <label>NeForce/core/exception/error_condition.hpp</label>
+        <link refid="error__condition_8hpp"/>
+        <childnode refid="89" relation="include">
+        </childnode>
+      </node>
+      <node id="57">
+        <label>NeForce/core/exception/exception.hpp</label>
+        <link refid="exception_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="86">
+        <label>NeForce/core/exception/system_exception.hpp</label>
+        <link refid="system__exception_8hpp_source"/>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="87" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>NeForce/core/functional/functor.hpp</label>
+        <link refid="functor_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="55">
+        <label>NeForce/core/functional/invoke.hpp</label>
+        <link refid="invoke_8hpp"/>
+        <childnode refid="52" relation="include">
+        </childnode>
+      </node>
+      <node id="80">
+        <label>NeForce/core/hash/fnv.hpp</label>
+        <link refid="fnv_8hpp"/>
+        <childnode refid="58" relation="include">
+        </childnode>
+      </node>
+      <node id="50">
+        <label>NeForce/core/hash/hash.hpp</label>
+        <link refid="hash_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="77">
+        <label>NeForce/core/hash/xxhash.hpp</label>
+        <link refid="xxhash_8hpp"/>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+      </node>
+      <node id="60">
+        <label>NeForce/core/interface/icollector.hpp</label>
+        <link refid="icollector_8hpp"/>
+        <childnode refid="49" relation="include">
+        </childnode>
+      </node>
+      <node id="49">
+        <label>NeForce/core/interface/icommon.hpp</label>
+        <link refid="icommon_8hpp"/>
+        <childnode refid="50" relation="include">
+        </childnode>
+      </node>
+      <node id="61">
+        <label>NeForce/core/interface/iiterator.hpp</label>
+        <link refid="iiterator_8hpp"/>
+        <childnode refid="49" relation="include">
+        </childnode>
+      </node>
+      <node id="83">
+        <label>NeForce/core/interface/iobject.hpp</label>
+        <link refid="iobject_8hpp"/>
+        <childnode refid="69" relation="include">
+        </childnode>
+      </node>
+      <node id="69">
+        <label>NeForce/core/interface/istringify.hpp</label>
+        <link refid="istringify_8hpp"/>
+        <childnode refid="70" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>NeForce/core/iterator/iterator_traits.hpp</label>
+        <link refid="iterator__traits_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="62">
+        <label>NeForce/core/iterator/normal_iterator.hpp</label>
+        <link refid="normal__iterator_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>NeForce/core/iterator/reverse_iterator.hpp</label>
+        <link refid="reverse__iterator_8hpp"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>NeForce/core/memory/allocator_traits.hpp</label>
+        <link refid="allocator__traits_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>NeForce/core/memory/bit.hpp</label>
+        <link refid="bit_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>NeForce/core/memory/construct.hpp</label>
+        <link refid="construct_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="67">
+        <label>NeForce/core/memory/endian.hpp</label>
+        <link refid="endian_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>NeForce/core/memory/memory.hpp</label>
+        <link refid="memory_2memory_8hpp"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>NeForce/core/memory/memory_view.hpp</label>
+        <link refid="memory__view_8hpp"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+      </node>
+      <node id="65">
+        <label>NeForce/core/memory/new.hpp</label>
+        <link refid="new_8hpp_source"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="64">
+        <label>NeForce/core/memory/standard_allocator.hpp</label>
+        <link refid="standard__allocator_8hpp"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+      </node>
+      <node id="66">
+        <label>NeForce/core/memory/uninitialized.hpp</label>
+        <link refid="uninitialized_8hpp"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="58">
+        <label>NeForce/core/numeric/constants.hpp</label>
+        <link refid="constants_8hpp_source"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="56">
+        <label>NeForce/core/numeric/math.hpp</label>
+        <link refid="math_8hpp"/>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>NeForce/core/numeric/numeric_traits.hpp</label>
+        <link refid="numeric__traits_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="59">
+        <label>NeForce/core/numeric/numeric_types.hpp</label>
+        <link refid="numeric__types_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="35">
+        <label>NeForce/core/simd/arch/arm/bytes.hpp</label>
+        <link refid="arch_2arm_2bytes_8hpp_source"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="41">
+        <label>NeForce/core/simd/arch/arm/compare.hpp</label>
+        <link refid="simd_2arch_2arm_2compare_8hpp_source"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="44">
+        <label>NeForce/core/simd/arch/arm/memory.hpp</label>
+        <link refid="simd_2arch_2arm_2memory_8hpp_source"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+      </node>
+      <node id="45">
+        <label>NeForce/core/simd/arch/arm/sve_memory.hpp</label>
+        <link refid="sve__memory_8hpp"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="37">
+        <label>NeForce/core/simd/arch/loongarch/bytes.hpp</label>
+        <link refid="arch_2loongarch_2bytes_8hpp_source"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>NeForce/core/simd/arch/loongarch/compare.hpp</label>
+        <link refid="simd_2arch_2loongarch_2compare_8hpp_source"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="47">
+        <label>NeForce/core/simd/arch/loongarch/memory.hpp</label>
+        <link refid="simd_2arch_2loongarch_2memory_8hpp_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>NeForce/core/simd/arch/riscv/bytes.hpp</label>
+        <link refid="arch_2riscv_2bytes_8hpp_source"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
+        <label>NeForce/core/simd/arch/riscv/compare.hpp</label>
+        <link refid="simd_2arch_2riscv_2compare_8hpp"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="46">
+        <label>NeForce/core/simd/arch/riscv/memory.hpp</label>
+        <link refid="simd_2arch_2riscv_2memory_8hpp_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>NeForce/core/simd/arch/x86/bytes.hpp</label>
+        <link refid="arch_2x86_2bytes_8hpp_source"/>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="39">
+        <label>NeForce/core/simd/arch/x86/compare.hpp</label>
+        <link refid="simd_2arch_2x86_2compare_8hpp_source"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>NeForce/core/simd/arch/x86/memory.hpp</label>
+        <link refid="simd_2arch_2x86_2memory_8hpp_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>NeForce/core/simd/bytes.hpp</label>
+        <link refid="bytes_8hpp"/>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+      </node>
+      <node id="38">
+        <label>NeForce/core/simd/compare.hpp</label>
+        <link refid="simd_2compare_8hpp"/>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>NeForce/core/simd/memory.hpp</label>
+        <link refid="simd_2memory_8hpp"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>NeForce/core/simd/scalar/bytes.hpp</label>
+        <link refid="scalar_2bytes_8hpp_source"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>NeForce/core/simd/scalar/compare.hpp</label>
+        <link refid="simd_2scalar_2compare_8hpp_source"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>NeForce/core/simd/scalar/lane.hpp</label>
+        <link refid="lane_8hpp"/>
+        <childnode refid="32" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>NeForce/core/simd/scalar/memory.hpp</label>
+        <link refid="simd_2scalar_2memory_8hpp_source"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>NeForce/core/simd/types.hpp</label>
+        <link refid="simd_2types_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+      </node>
+      <node id="71">
+        <label>NeForce/core/string/basic_string.hpp</label>
+        <link refid="basic__string_8hpp"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+      </node>
+      <node id="75">
+        <label>NeForce/core/string/basic_string_view.hpp</label>
+        <link refid="basic__string__view_8hpp"/>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+      </node>
+      <node id="76">
+        <label>NeForce/core/string/char_traits.hpp</label>
+        <link refid="char__traits_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="77" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+      </node>
+      <node id="73">
+        <label>NeForce/core/string/char_types.hpp</label>
+        <link refid="char__types_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="72">
+        <label>NeForce/core/string/charset.hpp</label>
+        <link refid="charset_8hpp"/>
+        <childnode refid="73" relation="include">
+        </childnode>
+      </node>
+      <node id="70">
+        <label>NeForce/core/string/string.hpp</label>
+        <link refid="string_8hpp"/>
+        <childnode refid="71" relation="include">
+        </childnode>
+      </node>
+      <node id="74">
+        <label>NeForce/core/string/string_view.hpp</label>
+        <link refid="string__view_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>NeForce/core/typeinfo/concepts.hpp</label>
+        <link refid="concepts_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>NeForce/core/typeinfo/type_traits.hpp</label>
+        <link refid="type__traits_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>NeForce/core/typeinfo/types.hpp</label>
+        <link refid="typeinfo_2types_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="63">
+        <label>NeForce/core/utility/compressed_pair.hpp</label>
+        <link refid="compressed__pair_8hpp"/>
+        <childnode refid="49" relation="include">
+        </childnode>
+      </node>
+      <node id="51">
+        <label>NeForce/core/utility/integer_sequence.hpp</label>
+        <link refid="integer__sequence_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="79">
+        <label>NeForce/core/utility/none.hpp</label>
+        <link refid="none_8hpp"/>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="80" relation="include">
+        </childnode>
+      </node>
+      <node id="78">
+        <label>NeForce/core/utility/optional.hpp</label>
+        <link refid="optional_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+      </node>
+      <node id="48">
+        <label>NeForce/core/utility/pair.hpp</label>
+        <link refid="pair_8hpp"/>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+      </node>
+      <node id="52">
+        <label>NeForce/core/utility/reference_wrapper.hpp</label>
+        <link refid="reference__wrapper_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="81">
+        <label>NeForce/core/utility/variant.hpp</label>
+        <link refid="variant_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>icmp_message.hpp</label>
+        <link refid="icmp__message_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="85" relation="include">
+        </childnode>
+      </node>
+      <node id="68">
+        <label>NeForce/network/util/ip_address.hpp</label>
+        <link refid="ip__address_8hpp"/>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+      </node>
+      <node id="85">
+        <label>NeForce/network/util/network_exception.hpp</label>
+        <link refid="network__exception_8hpp_source"/>
+        <childnode refid="86" relation="include">
+        </childnode>
+      </node>
+      <node id="82">
+        <label>NeForce/network/util/ports.hpp</label>
+        <link refid="ports_8hpp"/>
+        <childnode refid="83" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>cassert</label>
+      </node>
+      <node id="91">
+        <label>cerrno</label>
+      </node>
+      <node id="33">
+        <label>immintrin.h</label>
+      </node>
+      <node id="17">
+        <label>initializer_list</label>
+      </node>
+      <node id="34">
+        <label>intrin.h</label>
+      </node>
+      <node id="12">
+        <label>new</label>
+      </node>
+      <node id="53">
+        <label>utility</label>
+      </node>
+      <node id="84">
+        <label>ws2tcpip.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>icmp_message.hpp</label>
+        <link refid="icmp__message_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>icmp_ping.hpp</label>
+        <link refid="icmp__ping_8hpp"/>
+      </node>
+      <node id="2">
+        <label>icmp_socket.hpp</label>
+        <link refid="icmp__socket_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>icmp_traceroute.hpp</label>
+        <link refid="icmp__traceroute_8hpp"/>
+      </node>
+      <node id="5">
+        <label>icmp_types.hpp</label>
+        <link refid="icmp__types_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structneforce_1_1icmp__header" prot="public">neforce::icmp_header</innerclass>
+    <innerclass refid="structneforce_1_1icmp__echo" prot="public">neforce::icmp_echo</innerclass>
+    <innerclass refid="structneforce_1_1icmp__destination__unreachable" prot="public">neforce::icmp_destination_unreachable</innerclass>
+    <innerclass refid="structneforce_1_1icmp__redirect" prot="public">neforce::icmp_redirect</innerclass>
+    <innerclass refid="structneforce_1_1icmp__time__exceeded" prot="public">neforce::icmp_time_exceeded</innerclass>
+    <innerclass refid="structneforce_1_1icmp__parameter__problem" prot="public">neforce::icmp_parameter_problem</innerclass>
+    <innerclass refid="structneforce_1_1icmp__timestamp" prot="public">neforce::icmp_timestamp</innerclass>
+    <innerclass refid="structneforce_1_1icmp__address__mask" prot="public">neforce::icmp_address_mask</innerclass>
+    <innerclass refid="structneforce_1_1icmp__extension__object" prot="public">neforce::icmp_extension_object</innerclass>
+    <innerclass refid="structneforce_1_1icmp__extension" prot="public">neforce::icmp_extension</innerclass>
+    <innerclass refid="classneforce_1_1icmp__message" prot="public">neforce::icmp_message</innerclass>
+    <innerclass refid="structneforce_1_1icmp__packet" prot="public">neforce::icmp_packet</innerclass>
+    <innernamespace refid="namespaceneforce">neforce</innernamespace>
+    <briefdescription>
+<para>ICMPv4 报文、IPv4 封装与 RFC 4884 扩展解析 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>提供 ICMPv4 类型/代码、Echo、错误报文、时间戳、地址掩码、RFC 4884 扩展对象、 Internet 校验和以及 IPv4 原始报文解析。 </para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>NEFORCE_NETWORK_ICMP_ICMP_MESSAGE_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_NETWORK_ICMP_ICMP_MESSAGE_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="vector_8hpp" kindref="compound">NeForce/core/container/vector.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="endian_8hpp" kindref="compound">NeForce/core/memory/endian.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ip__address_8hpp" kindref="compound">NeForce/network/util/ip_address.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeForce/network/util/network_exception.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><ref refid="group___exceptions_1ga025e34538695138294ebb474bec0c526" kindref="member">NEFORCE_ERROR_BUILD_NETWORK_CLASS</ref>(<ref refid="structicmp__exception" kindref="compound">icmp_exception</ref>,<sp/></highlight><highlight class="stringliteral">&quot;ICMP<sp/>Operation<sp/>Failed.&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>Exceptions</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal">NEFORCE_BEGIN_ICMP__</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal">enum<sp/>class<sp/>icmp_type<sp/>:<sp/>uint8_t<sp/>{</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/>echo_reply<sp/>=<sp/>0,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/>destination_unreachable<sp/>=<sp/>3,<sp/></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>source_quench<sp/>=<sp/>4,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>redirect<sp/>=<sp/>5,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>echo_request<sp/>=<sp/>8,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>router_advertisement<sp/>=<sp/>9,<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>router_solicitation<sp/>=<sp/>10,<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/>time_exceeded<sp/>=<sp/>11,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>parameter_problem<sp/>=<sp/>12,<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/>timestamp<sp/>=<sp/>13,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>timestamp_reply<sp/>=<sp/>14,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>information_request<sp/>=<sp/>15,<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/>information_reply<sp/>=<sp/>16,<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>address_mask_request<sp/>=<sp/>17,<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>address_mask_reply<sp/>=<sp/>18,<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>extended_echo_request<sp/>=<sp/>42,<sp/><sp/></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/>extended_echo_reply<sp/>=<sp/>43<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="60"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66" refid="group___i_c_m_p_1ga3db102bf17cc3134bcf4119f408025fe" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="group___i_c_m_p_1ga3db102bf17cc3134bcf4119f408025fe" kindref="member">destination_unreachable_code</ref><sp/>:<sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/>{</highlight></codeline>
+<codeline lineno="67" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea6ef80f4188b7de7c24e13164154d79d7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea6ef80f4188b7de7c24e13164154d79d7" kindref="member">net_unreachable</ref><sp/>=<sp/>0,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="68" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feafe2377fbd16d7f335474e1df7d6376bf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___error_code_1gga38f004367057c8366c3e941dd4070681afe2377fbd16d7f335474e1df7d6376bf" kindref="member">host_unreachable</ref><sp/>=<sp/>1,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="69" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea649f7269902e719496c2f7f4a1fc5f92" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea649f7269902e719496c2f7f4a1fc5f92" kindref="member">protocol_unreachable</ref><sp/>=<sp/>2,<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="70" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea5ed0b5655cd2b5c4a1be411088c04292" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea5ed0b5655cd2b5c4a1be411088c04292" kindref="member">port_unreachable</ref><sp/>=<sp/>3,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="71" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea233a5374bce0b5a70a75b4d7126e5fb5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea233a5374bce0b5a70a75b4d7126e5fb5" kindref="member">fragmentation_needed</ref><sp/>=<sp/>4,<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="72" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea6e19a5bfafb7908d5481d5ea327f0e1b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea6e19a5bfafb7908d5481d5ea327f0e1b" kindref="member">source_route_failed</ref><sp/>=<sp/>5,<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="73" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feab64108c54d76a929739949b98a3bae11" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feab64108c54d76a929739949b98a3bae11" kindref="member">network_unknown</ref><sp/>=<sp/>6,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="74" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea5342cd866f93bf4bad2f138f44f3609b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea5342cd866f93bf4bad2f138f44f3609b" kindref="member">host_unknown</ref><sp/>=<sp/>7,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="75" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feaf4ca33906dc88565c9631fa65495577d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feaf4ca33906dc88565c9631fa65495577d" kindref="member">source_host_isolated</ref><sp/>=<sp/>8,<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="76" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea5449e685dda2e0af96aa6d7b3dabcfcf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea5449e685dda2e0af96aa6d7b3dabcfcf" kindref="member">network_prohibited</ref><sp/>=<sp/>9,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="77" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feaf761fc79fb978b56fc27b5f1e2d55857" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feaf761fc79fb978b56fc27b5f1e2d55857" kindref="member">host_prohibited</ref><sp/>=<sp/>10,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="78" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feab22ac911ffdff6a60360af19083dec58" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feab22ac911ffdff6a60360af19083dec58" kindref="member">network_tos_unreachable</ref><sp/>=<sp/>11,<sp/><sp/></highlight></codeline>
+<codeline lineno="79" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feaa6e3cc107db0dd44b6b98229f58ce54d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feaa6e3cc107db0dd44b6b98229f58ce54d" kindref="member">host_tos_unreachable</ref><sp/>=<sp/>12,<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="80" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea3d5b91e2d24b18fd696c710d809066f2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea3d5b91e2d24b18fd696c710d809066f2" kindref="member">communication_prohibited</ref><sp/>=<sp/>13,<sp/></highlight></codeline>
+<codeline lineno="81" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea7dc8d322575c01d91b6018d7fd840e27" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea7dc8d322575c01d91b6018d7fd840e27" kindref="member">precedence_violation</ref><sp/>=<sp/>14,<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="82" refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feaccb8444c6b6d635934895718eebfa4a4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feaccb8444c6b6d635934895718eebfa4a4" kindref="member">precedence_cutoff</ref><sp/>=<sp/>15<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="83"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="89" refid="group___i_c_m_p_1ga7bf0e14729b853cc862ca52d21bdbe7f" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="group___i_c_m_p_1ga7bf0e14729b853cc862ca52d21bdbe7f" kindref="member">time_exceeded_code</ref><sp/>:<sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/>{</highlight></codeline>
+<codeline lineno="90" refid="group___i_c_m_p_1gga7bf0e14729b853cc862ca52d21bdbe7fa2ea8a62432f74c33ddf69d44693d556c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga7bf0e14729b853cc862ca52d21bdbe7fa2ea8a62432f74c33ddf69d44693d556c" kindref="member">ttl_exceeded</ref><sp/>=<sp/>0,<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="91" refid="group___i_c_m_p_1gga7bf0e14729b853cc862ca52d21bdbe7fa7499f778f91a3f570328c460020dd5fc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1gga7bf0e14729b853cc862ca52d21bdbe7fa7499f778f91a3f570328c460020dd5fc" kindref="member">reassembly_timeout</ref><sp/>=<sp/>1<sp/></highlight></codeline>
+<codeline lineno="92"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98" refid="group___i_c_m_p_1gac7d634a9f3c2482be73f966f45879272" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="group___i_c_m_p_1gac7d634a9f3c2482be73f966f45879272" kindref="member">redirect_code</ref><sp/>:<sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/>{</highlight></codeline>
+<codeline lineno="99" refid="group___i_c_m_p_1ggac7d634a9f3c2482be73f966f45879272a91e02cd2b8621d0c05197f645668c5c4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1ggac7d634a9f3c2482be73f966f45879272a91e02cd2b8621d0c05197f645668c5c4" kindref="member">network</ref><sp/>=<sp/>0,<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="100" refid="group___i_c_m_p_1ggac7d634a9f3c2482be73f966f45879272a67b3dba8bc6778101892eb77249db32e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1ggac7d634a9f3c2482be73f966f45879272a67b3dba8bc6778101892eb77249db32e" kindref="member">host</ref><sp/>=<sp/>1,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="101" refid="group___i_c_m_p_1ggac7d634a9f3c2482be73f966f45879272ac79074390105cb360561ffde536777a6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1ggac7d634a9f3c2482be73f966f45879272ac79074390105cb360561ffde536777a6" kindref="member">tos_network</ref><sp/>=<sp/>2,<sp/></highlight></codeline>
+<codeline lineno="102" refid="group___i_c_m_p_1ggac7d634a9f3c2482be73f966f45879272ae5eb1cf2fef84a3e966fdb151834aaa1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1ggac7d634a9f3c2482be73f966f45879272ae5eb1cf2fef84a3e966fdb151834aaa1" kindref="member">tos_host</ref><sp/>=<sp/>3<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="103"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="109" refid="group___i_c_m_p_1gaf664e046de4b7825499a98f9b9734e29" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="group___i_c_m_p_1gaf664e046de4b7825499a98f9b9734e29" kindref="member">parameter_problem_code</ref><sp/>:<sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/>{</highlight></codeline>
+<codeline lineno="110" refid="group___i_c_m_p_1ggaf664e046de4b7825499a98f9b9734e29a1c3862e3b917cdf92015998a6dee5617" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1ggaf664e046de4b7825499a98f9b9734e29a1c3862e3b917cdf92015998a6dee5617" kindref="member">pointer_indicates_error</ref><sp/>=<sp/>0,<sp/></highlight></codeline>
+<codeline lineno="111" refid="group___i_c_m_p_1ggaf664e046de4b7825499a98f9b9734e29a9e2cba295da3035af6547dd35ce38d8e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1ggaf664e046de4b7825499a98f9b9734e29a9e2cba295da3035af6547dd35ce38d8e" kindref="member">missing_required_option</ref><sp/>=<sp/>1,<sp/></highlight></codeline>
+<codeline lineno="112" refid="group___i_c_m_p_1ggaf664e046de4b7825499a98f9b9734e29a0903e14d8afbfbf829b6dc0e78f0e553" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___i_c_m_p_1ggaf664e046de4b7825499a98f9b9734e29a0903e14d8afbfbf829b6dc0e78f0e553" kindref="member">bad_length</ref><sp/>=<sp/>2<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="113"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>pack(push,<sp/>1)</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="123" refid="structneforce_1_1icmp__header" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structneforce_1_1icmp__header" kindref="compound">icmp_header</ref><sp/>{</highlight></codeline>
+<codeline lineno="124" refid="structneforce_1_1icmp__header_1ab0c567019466bbc2da6f149c9a77fb83" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="structneforce_1_1icmp__header_1ab0c567019466bbc2da6f149c9a77fb83" kindref="member">type</ref>;<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="125" refid="structneforce_1_1icmp__header_1ae18498b71065fc9c0c68160fb26ddf6b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="structneforce_1_1icmp__header_1ae18498b71065fc9c0c68160fb26ddf6b" kindref="member">code</ref>;<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="126" refid="structneforce_1_1icmp__header_1a0fd1fd35acd004f4bb49ba04b4fa5335" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="structneforce_1_1icmp__header_1a0fd1fd35acd004f4bb49ba04b4fa5335" kindref="member">checksum</ref>;<sp/></highlight></codeline>
+<codeline lineno="127" refid="structneforce_1_1icmp__header_1aaecc65ccab0bf15b7be2b0441d68060c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="structneforce_1_1icmp__header_1aaecc65ccab0bf15b7be2b0441d68060c" kindref="member">id</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="128" refid="structneforce_1_1icmp__header_1a74f99bbcc68911f217724233f213f73d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="structneforce_1_1icmp__header_1a74f99bbcc68911f217724233f213f73d" kindref="member">sequence</ref>;<sp/></highlight></codeline>
+<codeline lineno="129"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>pack(pop)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight><highlight class="keyword">static_assert</highlight><highlight class="normal">(</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structneforce_1_1icmp__header" kindref="compound">icmp_header</ref>)<sp/>==<sp/>8,<sp/></highlight><highlight class="stringliteral">&quot;ICMP<sp/>header<sp/>must<sp/>be<sp/>8<sp/>bytes&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="139" refid="structneforce_1_1icmp__echo" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structneforce_1_1icmp__echo" kindref="compound">icmp_echo</ref><sp/>{</highlight></codeline>
+<codeline lineno="140" refid="structneforce_1_1icmp__echo_1a4eef55eda3da20a6d0b11cb0a00addfc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="structneforce_1_1icmp__echo_1a4eef55eda3da20a6d0b11cb0a00addfc" kindref="member">identifier</ref>{0};<sp/></highlight></codeline>
+<codeline lineno="141" refid="structneforce_1_1icmp__echo_1ac71dafcb20dcb7a5525157eb90c9fc61" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="structneforce_1_1icmp__echo_1ac71dafcb20dcb7a5525157eb90c9fc61" kindref="member">sequence</ref>{0};<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="142" refid="structneforce_1_1icmp__echo_1aceec45bd3b686f7983eb61fbe177bffa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref><sp/><ref refid="structneforce_1_1icmp__echo_1aceec45bd3b686f7983eb61fbe177bffa" kindref="member">data</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="143"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"></highlight></codeline>
+<codeline lineno="149" refid="structneforce_1_1icmp__destination__unreachable" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structneforce_1_1icmp__destination__unreachable" kindref="compound">icmp_destination_unreachable</ref><sp/>{</highlight></codeline>
+<codeline lineno="150" refid="structneforce_1_1icmp__destination__unreachable_1ae7a2aebaf6e44331fca75d1b5bffe52a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="structneforce_1_1icmp__destination__unreachable_1ae7a2aebaf6e44331fca75d1b5bffe52a" kindref="member">code</ref>{0};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="151" refid="structneforce_1_1icmp__destination__unreachable_1a4ebb699062b01306b3db874377e561c4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="structneforce_1_1icmp__destination__unreachable_1a4ebb699062b01306b3db874377e561c4" kindref="member">next_hop_mtu</ref>{0};<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="152" refid="structneforce_1_1icmp__destination__unreachable_1a149c838833192db43b351f2f72c7d2cf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref><sp/><ref refid="structneforce_1_1icmp__destination__unreachable_1a149c838833192db43b351f2f72c7d2cf" kindref="member">original_datagram</ref>;<sp/></highlight></codeline>
+<codeline lineno="153"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="159" refid="structneforce_1_1icmp__redirect" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structneforce_1_1icmp__redirect" kindref="compound">icmp_redirect</ref><sp/>{</highlight></codeline>
+<codeline lineno="160" refid="structneforce_1_1icmp__redirect_1a4e00dc2484ac2cf047ce9ab6f7186bc4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="structneforce_1_1icmp__redirect_1a4e00dc2484ac2cf047ce9ab6f7186bc4" kindref="member">code</ref>{0};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="161" refid="structneforce_1_1icmp__redirect_1a7dbfd5689b139fae015df786f77ebf3a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref><sp/><ref refid="structneforce_1_1icmp__redirect_1a7dbfd5689b139fae015df786f77ebf3a" kindref="member">gateway</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="162" refid="structneforce_1_1icmp__redirect_1a9a17e8d404e742883b6b69e7c4315fc7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref><sp/><ref refid="structneforce_1_1icmp__redirect_1a9a17e8d404e742883b6b69e7c4315fc7" kindref="member">original_datagram</ref>;<sp/></highlight></codeline>
+<codeline lineno="163"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"></highlight></codeline>
+<codeline lineno="169" refid="structneforce_1_1icmp__time__exceeded" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structneforce_1_1icmp__time__exceeded" kindref="compound">icmp_time_exceeded</ref><sp/>{</highlight></codeline>
+<codeline lineno="170" refid="structneforce_1_1icmp__time__exceeded_1ac4ba8a85cbaa9c87670476944ffdbafe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="structneforce_1_1icmp__time__exceeded_1ac4ba8a85cbaa9c87670476944ffdbafe" kindref="member">code</ref>{0};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="171" refid="structneforce_1_1icmp__time__exceeded_1a8ccd132346092fd3aa2b887f121a7685" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref><sp/><ref refid="structneforce_1_1icmp__time__exceeded_1a8ccd132346092fd3aa2b887f121a7685" kindref="member">original_datagram</ref>;<sp/></highlight></codeline>
+<codeline lineno="172"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"></highlight></codeline>
+<codeline lineno="178" refid="structneforce_1_1icmp__parameter__problem" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structneforce_1_1icmp__parameter__problem" kindref="compound">icmp_parameter_problem</ref><sp/>{</highlight></codeline>
+<codeline lineno="179" refid="structneforce_1_1icmp__parameter__problem_1af057a0612bf5c63cd220917102284d42" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="structneforce_1_1icmp__parameter__problem_1af057a0612bf5c63cd220917102284d42" kindref="member">code</ref>{0};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="180" refid="structneforce_1_1icmp__parameter__problem_1a6772be8783b3014255d6162ef06737bd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="structneforce_1_1icmp__parameter__problem_1a6772be8783b3014255d6162ef06737bd" kindref="member">pointer</ref>{0};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="181" refid="structneforce_1_1icmp__parameter__problem_1a896c01eeb95712b0590a73683e08e956" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref><sp/><ref refid="structneforce_1_1icmp__parameter__problem_1a896c01eeb95712b0590a73683e08e956" kindref="member">original_datagram</ref>;<sp/></highlight></codeline>
+<codeline lineno="182"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"></highlight></codeline>
+<codeline lineno="188" refid="structneforce_1_1icmp__timestamp" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structneforce_1_1icmp__timestamp" kindref="compound">icmp_timestamp</ref><sp/>{</highlight></codeline>
+<codeline lineno="189" refid="structneforce_1_1icmp__timestamp_1a481e6cb2e69a2151e7be2c008bdeabf9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="structneforce_1_1icmp__timestamp_1a481e6cb2e69a2151e7be2c008bdeabf9" kindref="member">identifier</ref>{0};<sp/></highlight></codeline>
+<codeline lineno="190" refid="structneforce_1_1icmp__timestamp_1ac8733b47ca4ae9564926bc10791a819c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="structneforce_1_1icmp__timestamp_1ac8733b47ca4ae9564926bc10791a819c" kindref="member">sequence</ref>{0};<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="191" refid="structneforce_1_1icmp__timestamp_1a150b5fdcded78b8995faa8137801b256" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref><sp/><ref refid="structneforce_1_1icmp__timestamp_1a150b5fdcded78b8995faa8137801b256" kindref="member">originate</ref>{0};<sp/><sp/></highlight></codeline>
+<codeline lineno="192" refid="structneforce_1_1icmp__timestamp_1a3fbcb5523b2fbfe62a44bedb2ca547a4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref><sp/><ref refid="structneforce_1_1icmp__timestamp_1a3fbcb5523b2fbfe62a44bedb2ca547a4" kindref="member">receive</ref>{0};<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="193" refid="structneforce_1_1icmp__timestamp_1aac061ecf7a6b839c67f16c04b4b22262" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref><sp/><ref refid="structneforce_1_1icmp__timestamp_1aac061ecf7a6b839c67f16c04b4b22262" kindref="member">transmit</ref>{0};<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="194"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"></highlight></codeline>
+<codeline lineno="200" refid="structneforce_1_1icmp__address__mask" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structneforce_1_1icmp__address__mask" kindref="compound">icmp_address_mask</ref><sp/>{</highlight></codeline>
+<codeline lineno="201" refid="structneforce_1_1icmp__address__mask_1af0d940ad4712ec0515740ddb70cfde34" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="structneforce_1_1icmp__address__mask_1af0d940ad4712ec0515740ddb70cfde34" kindref="member">identifier</ref>{0};<sp/></highlight></codeline>
+<codeline lineno="202" refid="structneforce_1_1icmp__address__mask_1a2083d73257f45bf73b89f178daa8cb3a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="structneforce_1_1icmp__address__mask_1a2083d73257f45bf73b89f178daa8cb3a" kindref="member">sequence</ref>{0};<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="203" refid="structneforce_1_1icmp__address__mask_1ac93cac89d31265bbe9b0ea67fc1d7499" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref><sp/><ref refid="structneforce_1_1icmp__address__mask_1ac93cac89d31265bbe9b0ea67fc1d7499" kindref="member">mask</ref>{0};<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="204"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight></codeline>
+<codeline lineno="210" refid="structneforce_1_1icmp__extension__object" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structneforce_1_1icmp__extension__object" kindref="compound">icmp_extension_object</ref><sp/>{</highlight></codeline>
+<codeline lineno="211" refid="structneforce_1_1icmp__extension__object_1a1493a9d6b1bd2dfea27a1f4e8cd93523" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="structneforce_1_1icmp__extension__object_1a1493a9d6b1bd2dfea27a1f4e8cd93523" kindref="member">length</ref>{0};<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="212" refid="structneforce_1_1icmp__extension__object_1ae0f93e57ed71486381f1918f9dd62fc4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="structneforce_1_1icmp__extension__object_1ae0f93e57ed71486381f1918f9dd62fc4" kindref="member">class_num</ref>{0};<sp/></highlight></codeline>
+<codeline lineno="213" refid="structneforce_1_1icmp__extension__object_1a1ec388337362e241b5a119e4182e07f4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="structneforce_1_1icmp__extension__object_1a1ec388337362e241b5a119e4182e07f4" kindref="member">c_type</ref>{0};<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="214" refid="structneforce_1_1icmp__extension__object_1a3ef3e0044327b37386a16d7176ff107a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref><sp/><ref refid="structneforce_1_1icmp__extension__object_1a3ef3e0044327b37386a16d7176ff107a" kindref="member">payload</ref>;<sp/><sp/></highlight></codeline>
+<codeline lineno="215"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"></highlight></codeline>
+<codeline lineno="221" refid="structneforce_1_1icmp__extension" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structneforce_1_1icmp__extension" kindref="compound">icmp_extension</ref><sp/>{</highlight></codeline>
+<codeline lineno="222" refid="structneforce_1_1icmp__extension_1a053b55906568ae2af39bebe619a0c873" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="structneforce_1_1icmp__extension_1a053b55906568ae2af39bebe619a0c873" kindref="member">version</ref>{0};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="223" refid="structneforce_1_1icmp__extension_1a6d2b39603605154657ea1ce9abd35bb1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="structneforce_1_1icmp__extension_1a6d2b39603605154657ea1ce9abd35bb1" kindref="member">checksum</ref>{0};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="224" refid="structneforce_1_1icmp__extension_1a7bdc43f030120889dbff864a1114a355" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1icmp__extension_1a7bdc43f030120889dbff864a1114a355" kindref="member">valid_checksum</ref>{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="225" refid="structneforce_1_1icmp__extension_1a0588cd9528e9dfbd5d0ac7c02f2dd9e8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;icmp_extension_object&gt;</ref><sp/><ref refid="structneforce_1_1icmp__extension_1a0588cd9528e9dfbd5d0ac7c02f2dd9e8" kindref="member">objects</ref>;<sp/></highlight></codeline>
+<codeline lineno="226"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"></highlight></codeline>
+<codeline lineno="233" refid="group___i_c_m_p_1ga618acafbfa5d901d93fd6efdcf1bb37b" refkind="member"><highlight class="normal">NEFORCE_NODISCARD<sp/>NEFORCE_API<sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="group___i_c_m_p_1ga618acafbfa5d901d93fd6efdcf1bb37b" kindref="member">internet_checksum</ref>(<ref refid="classneforce_1_1memory__view" kindref="compound">memory_view&lt;const byte_t&gt;</ref><sp/><ref refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" kindref="member">data</ref>)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"></highlight></codeline>
+<codeline lineno="235"><highlight class="normal"></highlight></codeline>
+<codeline lineno="240" refid="classneforce_1_1icmp__message" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">NEFORCE_API<sp/>icmp_message<sp/>{</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/>icmp_message()<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"></highlight></codeline>
+<codeline lineno="250" refid="classneforce_1_1icmp__message_1a97912c42afeae23c117d4434b1aff257" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>icmp_message<sp/><ref refid="classneforce_1_1icmp__message_1a97912c42afeae23c117d4434b1aff257" kindref="member">parse</ref>(<ref refid="classneforce_1_1memory__view" kindref="compound">memory_view&lt;const byte_t&gt;</ref><sp/><ref refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" kindref="member">data</ref>);</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"></highlight></codeline>
+<codeline lineno="259" refid="classneforce_1_1icmp__message_1ae7b130f9acb46f8402848538017f8aec" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>icmp_message<sp/><ref refid="classneforce_1_1icmp__message_1ae7b130f9acb46f8402848538017f8aec" kindref="member">make_echo_request</ref>(<ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/>identifier,<sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/>sequence,</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view&lt;const byte_t&gt;</ref><sp/><ref refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" kindref="member">data</ref><sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="261"><highlight class="normal"></highlight></codeline>
+<codeline lineno="269" refid="classneforce_1_1icmp__message_1a6ea9728121e77ad395bbd9b20505886c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>icmp_message<sp/><ref refid="classneforce_1_1icmp__message_1a6ea9728121e77ad395bbd9b20505886c" kindref="member">make_echo_reply</ref>(<ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/>identifier,<sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/>sequence,</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view&lt;const byte_t&gt;</ref><sp/><ref refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" kindref="member">data</ref><sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"></highlight></codeline>
+<codeline lineno="280" refid="classneforce_1_1icmp__message_1a8a32aebffa389f809add0801bd037be0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>icmp_message<sp/><ref refid="classneforce_1_1icmp__message_1a8a32aebffa389f809add0801bd037be0" kindref="member">make_destination_unreachable</ref>(<ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9" kindref="member">code</ref>,<sp/><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view&lt;const byte_t&gt;</ref><sp/>original,</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/>next_hop_mtu<sp/>=<sp/>0);</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"></highlight></codeline>
+<codeline lineno="290" refid="classneforce_1_1icmp__message_1a4942e91429bd7f4f3b0c15ff485c6571" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>icmp_message<sp/><ref refid="classneforce_1_1icmp__message_1a4942e91429bd7f4f3b0c15ff485c6571" kindref="member">make_time_exceeded</ref>(<ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9" kindref="member">code</ref>,<sp/><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view&lt;const byte_t&gt;</ref><sp/>original);</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"></highlight></codeline>
+<codeline lineno="300" refid="classneforce_1_1icmp__message_1a4847d12d794779626fb35d0ae33d5b55" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>icmp_message<sp/><ref refid="classneforce_1_1icmp__message_1a4847d12d794779626fb35d0ae33d5b55" kindref="member">make_parameter_problem</ref>(<ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9" kindref="member">code</ref>,<sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/>pointer,</highlight></codeline>
+<codeline lineno="301"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view&lt;const byte_t&gt;</ref><sp/>original);</highlight></codeline>
+<codeline lineno="302"><highlight class="normal"></highlight></codeline>
+<codeline lineno="311" refid="classneforce_1_1icmp__message_1abb975fd5be59eecf4e22b89d98128265" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>icmp_message<sp/><ref refid="classneforce_1_1icmp__message_1abb975fd5be59eecf4e22b89d98128265" kindref="member">make_redirect</ref>(<ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9" kindref="member">code</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref>&amp;<sp/>gateway,</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view&lt;const byte_t&gt;</ref><sp/>original);</highlight></codeline>
+<codeline lineno="313"><highlight class="normal"></highlight></codeline>
+<codeline lineno="321" refid="classneforce_1_1icmp__message_1a2fe508e5f2a9f3c4bcad53f04effdb06" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>icmp_message<sp/><ref refid="classneforce_1_1icmp__message_1a2fe508e5f2a9f3c4bcad53f04effdb06" kindref="member">make_timestamp_request</ref>(<ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/>identifier,<sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/>sequence,</highlight></codeline>
+<codeline lineno="322"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref><sp/>originate<sp/>=<sp/>0);</highlight></codeline>
+<codeline lineno="323"><highlight class="normal"></highlight></codeline>
+<codeline lineno="333" refid="classneforce_1_1icmp__message_1aef85ebdcf1f27d623ee206939b0b2772" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>icmp_message<sp/><ref refid="classneforce_1_1icmp__message_1aef85ebdcf1f27d623ee206939b0b2772" kindref="member">make_timestamp_reply</ref>(<ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/>identifier,<sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/>sequence,</highlight></codeline>
+<codeline lineno="334"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref><sp/>originate,<sp/><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref><sp/>receive,<sp/><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref><sp/>transmit);</highlight></codeline>
+<codeline lineno="335"><highlight class="normal"></highlight></codeline>
+<codeline lineno="345" refid="classneforce_1_1icmp__message_1abc96db8c254d6bf06a035a70b7475d5f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>icmp_message<sp/><ref refid="classneforce_1_1icmp__message_1abc96db8c254d6bf06a035a70b7475d5f" kindref="member">make_address_mask</ref>(icmp_type<sp/><ref refid="classneforce_1_1icmp__message_1a24b798927b9152ac5b2c7958289d028b" kindref="member">type</ref>,<sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/>identifier,<sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/>sequence,</highlight></codeline>
+<codeline lineno="346"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref><sp/>mask);</highlight></codeline>
+<codeline lineno="347"><highlight class="normal"></highlight></codeline>
+<codeline lineno="352" refid="classneforce_1_1icmp__message_1a24b798927b9152ac5b2c7958289d028b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/>icmp_type<sp/><ref refid="classneforce_1_1icmp__message_1a24b798927b9152ac5b2c7958289d028b" kindref="member">type</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="353"><highlight class="normal"></highlight></codeline>
+<codeline lineno="358" refid="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="classneforce_1_1icmp__message_1a9e21f0bdc83c15326fe5b046ad57d9f9" kindref="member">code</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="359"><highlight class="normal"></highlight></codeline>
+<codeline lineno="364" refid="classneforce_1_1icmp__message_1ae949474d3f128c05ce98f2c6e7e2f3a2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="classneforce_1_1icmp__message_1ae949474d3f128c05ce98f2c6e7e2f3a2" kindref="member">checksum</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="365"><highlight class="normal"></highlight></codeline>
+<codeline lineno="370" refid="classneforce_1_1icmp__message_1acae9b8e186b4c672994381dd4e950d18" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/>const<sp/><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref>&amp;<sp/><ref refid="classneforce_1_1icmp__message_1acae9b8e186b4c672994381dd4e950d18" kindref="member">raw</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="371"><highlight class="normal"></highlight></codeline>
+<codeline lineno="376" refid="classneforce_1_1icmp__message_1a55758b85a06e08c8a10f42d24d9fb045" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt;const<sp/><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref>&gt;<sp/><ref refid="classneforce_1_1icmp__message_1a55758b85a06e08c8a10f42d24d9fb045" kindref="member">rest_of_header</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="377"><highlight class="normal"></highlight></codeline>
+<codeline lineno="382" refid="classneforce_1_1icmp__message_1aec1bae9e44037e062ece2abb5a6cb4d4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt;const<sp/><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref>&gt;<sp/><ref refid="classneforce_1_1icmp__message_1aec1bae9e44037e062ece2abb5a6cb4d4" kindref="member">payload</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="383"><highlight class="normal"></highlight></codeline>
+<codeline lineno="388" refid="classneforce_1_1icmp__message_1ad1ba68b5b95b227224097bd6e0846b7f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt;const<sp/><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref>&gt;<sp/><ref refid="classneforce_1_1icmp__message_1ad1ba68b5b95b227224097bd6e0846b7f" kindref="member">original_datagram</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="389"><highlight class="normal"></highlight></codeline>
+<codeline lineno="394" refid="classneforce_1_1icmp__message_1aa2d27f5f7bc8767a22a17dc9fe952b8b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1icmp__message_1aa2d27f5f7bc8767a22a17dc9fe952b8b" kindref="member">has_extension</ref>()<sp/>const;</highlight></codeline>
+<codeline lineno="395"><highlight class="normal"></highlight></codeline>
+<codeline lineno="400" refid="classneforce_1_1icmp__message_1a2b4ac78b9a722181f8e12d883c284dfe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt;<ref refid="structneforce_1_1icmp__extension" kindref="compound">icmp_extension</ref>&gt;<sp/><ref refid="classneforce_1_1icmp__message_1a2b4ac78b9a722181f8e12d883c284dfe" kindref="member">extension</ref>()<sp/>const;</highlight></codeline>
+<codeline lineno="401"><highlight class="normal"></highlight></codeline>
+<codeline lineno="406" refid="classneforce_1_1icmp__message_1acfd51f18329b71d7214bcf7efc4945b5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1icmp__message_1acfd51f18329b71d7214bcf7efc4945b5" kindref="member">verify_checksum</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="407"><highlight class="normal"></highlight></codeline>
+<codeline lineno="412" refid="classneforce_1_1icmp__message_1a7254b2975239ad7d147755d957fccac5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1icmp__message_1a7254b2975239ad7d147755d957fccac5" kindref="member">is_valid</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="413"><highlight class="normal"></highlight></codeline>
+<codeline lineno="417" refid="classneforce_1_1icmp__message_1ad61a39cba83ae29efe6abccc406d8920" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1icmp__message_1ad61a39cba83ae29efe6abccc406d8920" kindref="member">update_checksum</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="418"><highlight class="normal"></highlight></codeline>
+<codeline lineno="423" refid="classneforce_1_1icmp__message_1a47d54ca9ed34d2835b6ffb222adef590" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt;<ref refid="structneforce_1_1icmp__echo" kindref="compound">icmp_echo</ref>&gt;<sp/><ref refid="classneforce_1_1icmp__message_1a47d54ca9ed34d2835b6ffb222adef590" kindref="member">echo</ref>()<sp/>const;</highlight></codeline>
+<codeline lineno="424"><highlight class="normal"></highlight></codeline>
+<codeline lineno="429" refid="classneforce_1_1icmp__message_1a6527ccc00eb857efc294d28af74bba27" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt;<ref refid="structneforce_1_1icmp__destination__unreachable" kindref="compound">icmp_destination_unreachable</ref>&gt;<sp/><ref refid="classneforce_1_1icmp__message_1a6527ccc00eb857efc294d28af74bba27" kindref="member">destination_unreachable</ref>()<sp/>const;</highlight></codeline>
+<codeline lineno="430"><highlight class="normal"></highlight></codeline>
+<codeline lineno="435" refid="classneforce_1_1icmp__message_1a46e876c8c1f96c0abe848e55530574b3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt;<ref refid="structneforce_1_1icmp__redirect" kindref="compound">icmp_redirect</ref>&gt;<sp/><ref refid="classneforce_1_1icmp__message_1a46e876c8c1f96c0abe848e55530574b3" kindref="member">redirect</ref>()<sp/>const;</highlight></codeline>
+<codeline lineno="436"><highlight class="normal"></highlight></codeline>
+<codeline lineno="441" refid="classneforce_1_1icmp__message_1a3efd29d477e09c87aad6723c2751962a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt;<ref refid="structneforce_1_1icmp__time__exceeded" kindref="compound">icmp_time_exceeded</ref>&gt;<sp/><ref refid="classneforce_1_1icmp__message_1a3efd29d477e09c87aad6723c2751962a" kindref="member">time_exceeded</ref>()<sp/>const;</highlight></codeline>
+<codeline lineno="442"><highlight class="normal"></highlight></codeline>
+<codeline lineno="447" refid="classneforce_1_1icmp__message_1a8e160d5bbef43274a084adf1f3c798bd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt;<ref refid="structneforce_1_1icmp__parameter__problem" kindref="compound">icmp_parameter_problem</ref>&gt;<sp/><ref refid="classneforce_1_1icmp__message_1a8e160d5bbef43274a084adf1f3c798bd" kindref="member">parameter_problem</ref>()<sp/>const;</highlight></codeline>
+<codeline lineno="448"><highlight class="normal"></highlight></codeline>
+<codeline lineno="453" refid="classneforce_1_1icmp__message_1a71b332d431aed3287264bdec354d5d00" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt;<ref refid="structneforce_1_1icmp__timestamp" kindref="compound">icmp_timestamp</ref>&gt;<sp/><ref refid="classneforce_1_1icmp__message_1a71b332d431aed3287264bdec354d5d00" kindref="member">timestamp</ref>()<sp/>const;</highlight></codeline>
+<codeline lineno="454"><highlight class="normal"></highlight></codeline>
+<codeline lineno="459" refid="classneforce_1_1icmp__message_1a37923ad4fb2316cdb518536301e00df2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt;<ref refid="structneforce_1_1icmp__address__mask" kindref="compound">icmp_address_mask</ref>&gt;<sp/><ref refid="classneforce_1_1icmp__message_1a37923ad4fb2316cdb518536301e00df2" kindref="member">address_mask</ref>()<sp/>const;</highlight></codeline>
+<codeline lineno="460"><highlight class="normal"></highlight></codeline>
+<codeline lineno="465" refid="classneforce_1_1icmp__message_1ad23352202db18ccce9a68744db25706c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref><sp/><ref refid="classneforce_1_1icmp__message_1ad23352202db18ccce9a68744db25706c" kindref="member">serialize</ref>()<sp/>const;</highlight></codeline>
+<codeline lineno="466"><highlight class="normal"></highlight></codeline>
+<codeline lineno="467"><highlight class="normal">private:</highlight></codeline>
+<codeline lineno="468"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref><sp/>raw_;<sp/></highlight></codeline>
+<codeline lineno="469"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="470"><highlight class="normal"></highlight></codeline>
+<codeline lineno="475" refid="structneforce_1_1icmp__packet" refkind="compound"><highlight class="normal">struct<sp/>NEFORCE_API<sp/><ref refid="structneforce_1_1icmp__packet" kindref="compound">icmp_packet</ref><sp/>{</highlight></codeline>
+<codeline lineno="476" refid="structneforce_1_1icmp__packet_1a6226eadfdc3dbc1337c2bba15fdd3f99" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref><sp/><ref refid="structneforce_1_1icmp__packet_1a6226eadfdc3dbc1337c2bba15fdd3f99" kindref="member">source</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="477" refid="structneforce_1_1icmp__packet_1adfa7fcc3f9a604fe94f29b9aa99e8a2d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref><sp/><ref refid="structneforce_1_1icmp__packet_1adfa7fcc3f9a604fe94f29b9aa99e8a2d" kindref="member">destination</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="478" refid="structneforce_1_1icmp__packet_1af0c659bc07a0f2937db70f3e3479b62a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="structneforce_1_1icmp__packet_1af0c659bc07a0f2937db70f3e3479b62a" kindref="member">ttl</ref>{0};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="479" refid="structneforce_1_1icmp__packet_1acca2619e92b3e6bf108b70a9c6860529" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref><sp/><ref refid="structneforce_1_1icmp__packet_1acca2619e92b3e6bf108b70a9c6860529" kindref="member">tos</ref>{0};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="480" refid="structneforce_1_1icmp__packet_1ac7d5126d03ef197665519ea289bfa7fb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref><sp/><ref refid="structneforce_1_1icmp__packet_1ac7d5126d03ef197665519ea289bfa7fb" kindref="member">identification</ref>{0};<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="481" refid="structneforce_1_1icmp__packet_1a6ffd8d3f954450184aaf19c6ea1e1090" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1icmp__packet_1a6ffd8d3f954450184aaf19c6ea1e1090" kindref="member">more_fragments</ref>{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="482" refid="structneforce_1_1icmp__packet_1a77f78562df814a9fb391174fcdb61209" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1icmp__packet_1a77f78562df814a9fb391174fcdb61209" kindref="member">dont_fragment</ref>{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="483" refid="structneforce_1_1icmp__packet_1a6864a2f2940b02810a0fc1725e22c2b3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1icmp__packet_1a6864a2f2940b02810a0fc1725e22c2b3" kindref="member">valid_ip_checksum</ref>{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};<sp/></highlight></codeline>
+<codeline lineno="484" refid="structneforce_1_1icmp__packet_1ab9f2fb1e58e717831fd5cd20e033a92b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1icmp__packet_1ab9f2fb1e58e717831fd5cd20e033a92b" kindref="member">header_length</ref>{0};<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="485" refid="structneforce_1_1icmp__packet_1ac159e6ecc8fab8fcb2585e752f375e98" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1icmp__message" kindref="compound">icmp_message</ref><sp/><ref refid="structneforce_1_1icmp__packet_1ac159e6ecc8fab8fcb2585e752f375e98" kindref="member">message</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="486"><highlight class="normal"></highlight></codeline>
+<codeline lineno="493" refid="structneforce_1_1icmp__packet_1a6dfc823d7a25def4480172df60b20b7b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1icmp__packet" kindref="compound">icmp_packet</ref><sp/><ref refid="structneforce_1_1icmp__packet_1a6dfc823d7a25def4480172df60b20b7b" kindref="member">parse</ref>(<ref refid="classneforce_1_1memory__view" kindref="compound">memory_view&lt;const byte_t&gt;</ref><sp/><ref refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" kindref="member">data</ref>);</highlight></codeline>
+<codeline lineno="494"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="495"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>ICMP</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="497"><highlight class="normal"></highlight></codeline>
+<codeline lineno="498"><highlight class="normal">NEFORCE_END_ICMP__</highlight></codeline>
+<codeline lineno="499"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
+<codeline lineno="500"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_NETWORK_ICMP_ICMP_MESSAGE_HPP__</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp"/>
+  </compounddef>
+</doxygen>

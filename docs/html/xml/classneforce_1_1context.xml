@@ -1,0 +1,747 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1context" kind="class" language="C++" prot="public">
+    <compoundname>neforce::context</compoundname>
+    <includes refid="context_8hpp" local="no">context.hpp</includes>
+    <innerclass refid="structneforce_1_1context_1_1stack__limits" prot="private">neforce::context::stack_limits</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1context_1aec1f9f929535a4ec3d6acaf079c84d75" prot="public" static="no">
+        <type>function&lt; void()&gt;</type>
+        <definition>using neforce::context::entry_type = function&lt;void()&gt;</definition>
+        <argsstring></argsstring>
+        <name>entry_type</name>
+        <qualifiedname>neforce::context::entry_type</qualifiedname>
+        <briefdescription>
+<para>协程入口类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="60" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="60" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1context_1ae2b0ffd330b472b2341b6eb6ed0fd9e9" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::context::default_stack_size</definition>
+        <argsstring></argsstring>
+        <name>default_stack_size</name>
+        <qualifiedname>neforce::context::default_stack_size</qualifiedname>
+        <briefdescription>
+<para>默认栈大小 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="62" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="62" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1context_1aef30d0fb2c41f3823bc5ec9c841ed430">make</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1context_1a4fe958c7158b089ce4bd82dedab62d72" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::context::minimum_stack_size</definition>
+        <argsstring></argsstring>
+        <name>minimum_stack_size</name>
+        <qualifiedname>neforce::context::minimum_stack_size</qualifiedname>
+        <briefdescription>
+<para>最小栈大小 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="63" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1context_1a59617a160d8f841e08284d25a5e7cfe9" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1context__record" kindref="compound">context_record</ref> *</type>
+        <definition>context_record* neforce::context::record_</definition>
+        <argsstring></argsstring>
+        <name>record_</name>
+        <qualifiedname>neforce::context::record_</qualifiedname>
+        <briefdescription>
+<para>上下文记录 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="194" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="194" bodyend="194"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1context_1a9caf3d575dd70370777cb18a9ed31fdb" prot="private" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* neforce::context::caller_sp_</definition>
+        <argsstring></argsstring>
+        <name>caller_sp_</name>
+        <qualifiedname>neforce::context::caller_sp_</qualifiedname>
+        <briefdescription>
+<para>调用者栈指针 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="195" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="195" bodyend="195"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1context_1a9490d758ece5f759814d1ba2124019bc" prot="private" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* neforce::context::initial_sp_</definition>
+        <argsstring></argsstring>
+        <name>initial_sp_</name>
+        <qualifiedname>neforce::context::initial_sp_</qualifiedname>
+        <briefdescription>
+<para>首帧栈指针 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="196" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="196" bodyend="196"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1context_1a0205bbdc71d7b1b9a218b1b78dd6c367" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1stack__block" kindref="compound">stack_block</ref></type>
+        <definition>stack_block neforce::context::stack_</definition>
+        <argsstring></argsstring>
+        <name>stack_</name>
+        <qualifiedname>neforce::context::stack_</qualifiedname>
+        <briefdescription>
+<para>栈块 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="197" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="197" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1context_1a891b812ec9da75a58bb9383d7ce95f2b" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1context_1aec1f9f929535a4ec3d6acaf079c84d75" kindref="member">entry_type</ref></type>
+        <definition>entry_type neforce::context::entry_</definition>
+        <argsstring></argsstring>
+        <name>entry_</name>
+        <qualifiedname>neforce::context::entry_</qualifiedname>
+        <briefdescription>
+<para>入口 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="198" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="198" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1context_1a0ae4539b362546ab5e4575ee01e47232" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::context::started_</definition>
+        <argsstring></argsstring>
+        <name>started_</name>
+        <qualifiedname>neforce::context::started_</qualifiedname>
+        <briefdescription>
+<para>是否已启动 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="199" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="199" bodyend="199"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1context_1a9a5b4c55f78e58301f900952551313b0" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::context::finished_</definition>
+        <argsstring></argsstring>
+        <name>finished_</name>
+        <qualifiedname>neforce::context::finished_</qualifiedname>
+        <briefdescription>
+<para>是否已结束 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="200" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="200" bodyend="200"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1context_1ac3a8f7f15441a29264ed379f39385dae" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::context::unwind_</definition>
+        <argsstring></argsstring>
+        <name>unwind_</name>
+        <qualifiedname>neforce::context::unwind_</qualifiedname>
+        <briefdescription>
+<para>是否请求展开 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="201" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="201" bodyend="201"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1context_1a0c223891690c461a96fbdeb040a08206" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::context::running_</definition>
+        <argsstring></argsstring>
+        <name>running_</name>
+        <qualifiedname>neforce::context::running_</qualifiedname>
+        <briefdescription>
+<para>是否有线程正在恢复 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="202" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="202" bodyend="202"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1context_1a5b7ba65e46eec731eaaf3cc6fe37bd50" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1exception__ptr" kindref="compound">exception_ptr</ref></type>
+        <definition>exception_ptr neforce::context::exception_</definition>
+        <argsstring></argsstring>
+        <name>exception_</name>
+        <qualifiedname>neforce::context::exception_</qualifiedname>
+        <briefdescription>
+<para>入口异常 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="203" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="203" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1context_1a8b7b4fa17736eb957d5a9aa709a15c04" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::context::context</definition>
+        <argsstring>() noexcept=default</argsstring>
+        <name>context</name>
+        <qualifiedname>neforce::context::context</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="66" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1a053e58c630de2cb47c35ee3e88ef262c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::context::~context</definition>
+        <argsstring>()</argsstring>
+        <name>~context</name>
+        <qualifiedname>neforce::context::~context</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="67" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1a48c15426e9337821d2feb85daf5a2e2f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::context::context</definition>
+        <argsstring>(context &amp;&amp;other) noexcept</argsstring>
+        <name>context</name>
+        <qualifiedname>neforce::context::context</qualifiedname>
+        <param>
+          <type>context &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="69" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1a298bcfb69f1e4a4859fbb8da8a26e9dd" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>context &amp;</type>
+        <definition>context &amp; neforce::context::operator=</definition>
+        <argsstring>(context &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::context::operator=</qualifiedname>
+        <param>
+          <type>context &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="70" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1a8134b9cbd0a189b2adb1dee8e78b5bbc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::context::context</definition>
+        <argsstring>(const context &amp;)=delete</argsstring>
+        <name>context</name>
+        <qualifiedname>neforce::context::context</qualifiedname>
+        <param>
+          <type>const context &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="72" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1ad42f3663f0080fa6532270cba5cda22e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>context &amp;</type>
+        <definition>context &amp; neforce::context::operator=</definition>
+        <argsstring>(const context &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::context::operator=</qualifiedname>
+        <param>
+          <type>const context &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="73" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1a6f4725fad0cdde437a1a1486e67b0866" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::context::valid</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>valid</name>
+        <qualifiedname>neforce::context::valid</qualifiedname>
+        <briefdescription>
+<para>检查上下文是否有效 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>有效返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="88" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="88" bodyend="88"/>
+        <references refid="classneforce_1_1context_1a6f4725fad0cdde437a1a1486e67b0866" compoundref="context_8hpp" startline="88" endline="88">valid</references>
+        <referencedby refid="classneforce_1_1context_1a6f4725fad0cdde437a1a1486e67b0866" compoundref="context_8hpp" startline="88" endline="88">valid</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1a597d49ebfcba2ca0b2395caff3266917" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::context::started</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>started</name>
+        <qualifiedname>neforce::context::started</qualifiedname>
+        <briefdescription>
+<para>检查是否已启动 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已启动返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="94" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="94" bodyend="94"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1a85162b50e5e6f8096a722ab6a9763aee" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::context::finished</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>finished</name>
+        <qualifiedname>neforce::context::finished</qualifiedname>
+        <briefdescription>
+<para>检查是否已结束 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已结束返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="100" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="100" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1ac89459de3ba746a24c29929502bff74c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::context::stack_size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>stack_size</name>
+        <qualifiedname>neforce::context::stack_size</qualifiedname>
+        <briefdescription>
+<para>获取栈大小 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>可写区大小 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="106" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="106" bodyend="106"/>
+        <referencedby refid="classneforce_1_1context_1aef30d0fb2c41f3823bc5ec9c841ed430">make</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1a3586b32d946c2b9ef5f5d27d04dff10e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::context::resume</definition>
+        <argsstring>()</argsstring>
+        <name>resume</name>
+        <qualifiedname>neforce::context::resume</qualifiedname>
+        <briefdescription>
+<para>切入本上下文，直到挂起或结束 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1system__exception" kindref="compound">system_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>并发恢复 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="112" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="112" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1a88118e5b268781577d1c62d3a7b10be4" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::context::request_unwind</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>request_unwind</name>
+        <qualifiedname>neforce::context::request_unwind</qualifiedname>
+        <briefdescription>
+<para>请求下次挂起时展开 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="167" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="167" bodyend="167"/>
+        <references refid="classneforce_1_1context_1a88118e5b268781577d1c62d3a7b10be4" compoundref="context_8hpp" startline="167" endline="167">request_unwind</references>
+        <referencedby refid="classneforce_1_1context_1a88118e5b268781577d1c62d3a7b10be4" compoundref="context_8hpp" startline="167" endline="167">request_unwind</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1af47e993348a72887ab8222b6694c984a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1exception__ptr" kindref="compound">exception_ptr</ref></type>
+        <definition>exception_ptr neforce::context::exception</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>exception</name>
+        <qualifiedname>neforce::context::exception</qualifiedname>
+        <briefdescription>
+<para>获取入口异常 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>入口捕获的异常 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="173" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="173" bodyend="173"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1context_1aef30d0fb2c41f3823bc5ec9c841ed430" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>context</type>
+        <definition>static context neforce::context::make</definition>
+        <argsstring>(entry_type entry, size_t stack_size=default_stack_size)</argsstring>
+        <name>make</name>
+        <qualifiedname>neforce::context::make</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1context_1aec1f9f929535a4ec3d6acaf079c84d75" kindref="member">entry_type</ref></type>
+          <declname>entry</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>stack_size</declname>
+          <defval><ref refid="classneforce_1_1context_1ae2b0ffd330b472b2341b6eb6ed0fd9e9" kindref="member">default_stack_size</ref></defval>
+        </param>
+        <briefdescription>
+<para>创建上下文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entry</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>入口 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>stack_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>栈大小 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>上下文 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1system__exception" kindref="compound">system_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>栈或记录分配失败 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="82" column="20"/>
+        <references refid="classneforce_1_1context_1ae2b0ffd330b472b2341b6eb6ed0fd9e9" compoundref="context_8hpp" startline="62">default_stack_size</references>
+        <references refid="classneforce_1_1context_1aef30d0fb2c41f3823bc5ec9c841ed430">make</references>
+        <references refid="classneforce_1_1context_1ac89459de3ba746a24c29929502bff74c" compoundref="context_8hpp" startline="106" endline="106">stack_size</references>
+        <referencedby refid="structneforce_1_1fiber__frame_1ac59c245c24671b2619ab84cb7710e11a" compoundref="fiber__frame_8hpp" startline="57" endline="61">neforce::fiber_frame&lt; F, T &gt;::fiber_frame</referencedby>
+        <referencedby refid="classneforce_1_1context_1aef30d0fb2c41f3823bc5ec9c841ed430">make</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1aedd6d3bdd4847d2e9a4f2aa5f2c5d2f5" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::context::suspend</definition>
+        <argsstring>()</argsstring>
+        <name>suspend</name>
+        <qualifiedname>neforce::context::suspend</qualifiedname>
+        <briefdescription>
+<para>从当前上下文切回调用者 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1system__exception" kindref="compound">system_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>不在协程上下文中 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1forced__unwind" kindref="compound">forced_unwind</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已请求展开 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="142" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="142" bodyend="156"/>
+        <referencedby refid="group___coroutine_1ga50a10375a377dede9baf855cc0915e5c" compoundref="fiber__frame_8hpp" startline="168" endline="180">neforce::fiber_await</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1adb2842d5cd9f3dde89e00d243e69e09d" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>context *</type>
+        <definition>static context * neforce::context::current</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>current</name>
+        <qualifiedname>neforce::context::current</qualifiedname>
+        <briefdescription>
+<para>获取当前上下文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>当前上下文，普通线程栈返回 nullptr </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="162" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1context_1a45c1cc762087f2fa1f27b269d29aa5c7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void coro_context_entry</definition>
+        <argsstring>(void *p, void *caller_sp)</argsstring>
+        <name>coro_context_entry</name>
+        <qualifiedname>neforce::context::coro_context_entry</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>caller_sp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="181" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1context_1aa6d78cc5f2bbc67df6e510b843ac17bf" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::context::release</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>release</name>
+        <qualifiedname>neforce::context::release</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="183" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1a2c14457be8232daf1324f9ab2163ada5" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::context::patch_initial_self</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>patch_initial_self</name>
+        <qualifiedname>neforce::context::patch_initial_self</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="184" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1a472b4a9235c754ee910de72c0fcb26df" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::context::unwind_fail</definition>
+        <argsstring>()</argsstring>
+        <name>unwind_fail</name>
+        <qualifiedname>neforce::context::unwind_fail</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="188" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1ab927e7e6f356296d8f6c2cd3e9ffa613" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>stack_limits</type>
+        <definition>stack_limits neforce::context::enter_stack_limits</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>enter_stack_limits</name>
+        <qualifiedname>neforce::context::enter_stack_limits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="190" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1context_1adaab755fdbc474f674c377752a9df749" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>context *&amp;</type>
+        <definition>static context *&amp; neforce::context::local_context</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>local_context</name>
+        <qualifiedname>neforce::context::local_context</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="185" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1a2c16931e7143029d7c7aee9b27e54ecb" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::context::resume_fail</definition>
+        <argsstring>()</argsstring>
+        <name>resume_fail</name>
+        <qualifiedname>neforce::context::resume_fail</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="186" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1a872c98577a3807cc83c7304c0f2168e5" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::context::suspend_fail</definition>
+        <argsstring>()</argsstring>
+        <name>suspend_fail</name>
+        <qualifiedname>neforce::context::suspend_fail</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="187" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1context_1ae52b2d43fc23f959c041fa8323d85fed" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::context::leave_stack_limits</definition>
+        <argsstring>(stack_limits saved) noexcept</argsstring>
+        <name>leave_stack_limits</name>
+        <qualifiedname>neforce::context::leave_stack_limits</qualifiedname>
+        <param>
+          <type>stack_limits</type>
+          <declname>saved</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="191" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>栈上下文 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="55" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" bodystart="55" bodyend="204"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1context_1a9caf3d575dd70370777cb18a9ed31fdb" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>caller_sp_</name></member>
+      <member refid="classneforce_1_1context_1a8b7b4fa17736eb957d5a9aa709a15c04" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>context</name></member>
+      <member refid="classneforce_1_1context_1a48c15426e9337821d2feb85daf5a2e2f" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>context</name></member>
+      <member refid="classneforce_1_1context_1a8134b9cbd0a189b2adb1dee8e78b5bbc" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>context</name></member>
+      <member refid="classneforce_1_1context_1a45c1cc762087f2fa1f27b269d29aa5c7" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>coro_context_entry</name></member>
+      <member refid="classneforce_1_1context_1adb2842d5cd9f3dde89e00d243e69e09d" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>current</name></member>
+      <member refid="classneforce_1_1context_1ae2b0ffd330b472b2341b6eb6ed0fd9e9" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>default_stack_size</name></member>
+      <member refid="classneforce_1_1context_1ab927e7e6f356296d8f6c2cd3e9ffa613" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>enter_stack_limits</name></member>
+      <member refid="classneforce_1_1context_1a891b812ec9da75a58bb9383d7ce95f2b" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>entry_</name></member>
+      <member refid="classneforce_1_1context_1aec1f9f929535a4ec3d6acaf079c84d75" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>entry_type</name></member>
+      <member refid="classneforce_1_1context_1af47e993348a72887ab8222b6694c984a" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>exception</name></member>
+      <member refid="classneforce_1_1context_1a5b7ba65e46eec731eaaf3cc6fe37bd50" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>exception_</name></member>
+      <member refid="classneforce_1_1context_1a85162b50e5e6f8096a722ab6a9763aee" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>finished</name></member>
+      <member refid="classneforce_1_1context_1a9a5b4c55f78e58301f900952551313b0" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>finished_</name></member>
+      <member refid="classneforce_1_1context_1a9490d758ece5f759814d1ba2124019bc" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>initial_sp_</name></member>
+      <member refid="classneforce_1_1context_1ae52b2d43fc23f959c041fa8323d85fed" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>leave_stack_limits</name></member>
+      <member refid="classneforce_1_1context_1adaab755fdbc474f674c377752a9df749" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>local_context</name></member>
+      <member refid="classneforce_1_1context_1aef30d0fb2c41f3823bc5ec9c841ed430" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>make</name></member>
+      <member refid="classneforce_1_1context_1a4fe958c7158b089ce4bd82dedab62d72" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>minimum_stack_size</name></member>
+      <member refid="classneforce_1_1context_1a298bcfb69f1e4a4859fbb8da8a26e9dd" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1context_1ad42f3663f0080fa6532270cba5cda22e" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1context_1a2c14457be8232daf1324f9ab2163ada5" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>patch_initial_self</name></member>
+      <member refid="classneforce_1_1context_1a59617a160d8f841e08284d25a5e7cfe9" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>record_</name></member>
+      <member refid="classneforce_1_1context_1aa6d78cc5f2bbc67df6e510b843ac17bf" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>release</name></member>
+      <member refid="classneforce_1_1context_1a88118e5b268781577d1c62d3a7b10be4" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>request_unwind</name></member>
+      <member refid="classneforce_1_1context_1a3586b32d946c2b9ef5f5d27d04dff10e" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>resume</name></member>
+      <member refid="classneforce_1_1context_1a2c16931e7143029d7c7aee9b27e54ecb" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>resume_fail</name></member>
+      <member refid="classneforce_1_1context_1a0c223891690c461a96fbdeb040a08206" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>running_</name></member>
+      <member refid="classneforce_1_1context_1a0205bbdc71d7b1b9a218b1b78dd6c367" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>stack_</name></member>
+      <member refid="classneforce_1_1context_1ac89459de3ba746a24c29929502bff74c" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>stack_size</name></member>
+      <member refid="classneforce_1_1context_1a597d49ebfcba2ca0b2395caff3266917" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>started</name></member>
+      <member refid="classneforce_1_1context_1a0ae4539b362546ab5e4575ee01e47232" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>started_</name></member>
+      <member refid="classneforce_1_1context_1aedd6d3bdd4847d2e9a4f2aa5f2c5d2f5" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>suspend</name></member>
+      <member refid="classneforce_1_1context_1a872c98577a3807cc83c7304c0f2168e5" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>suspend_fail</name></member>
+      <member refid="classneforce_1_1context_1ac3a8f7f15441a29264ed379f39385dae" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>unwind_</name></member>
+      <member refid="classneforce_1_1context_1a472b4a9235c754ee910de72c0fcb26df" prot="private" virt="non-virtual"><scope>neforce::context</scope><name>unwind_fail</name></member>
+      <member refid="classneforce_1_1context_1a6f4725fad0cdde437a1a1486e67b0866" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>valid</name></member>
+      <member refid="classneforce_1_1context_1a053e58c630de2cb47c35ee3e88ef262c" prot="public" virt="non-virtual"><scope>neforce::context</scope><name>~context</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

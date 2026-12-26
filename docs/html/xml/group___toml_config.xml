@@ -1,11 +1,13 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___toml_config" kind="group">
     <compoundname>TomlConfig</compoundname>
     <title>TOML配置</title>
     <innerclass refid="classneforce_1_1toml__builder" prot="public">neforce::toml_builder</innerclass>
     <innerclass refid="classneforce_1_1toml__parser" prot="public">neforce::toml_parser</innerclass>
+    <innerclass refid="structneforce_1_1toml__container" prot="public">neforce::toml_container</innerclass>
     <innerclass refid="classneforce_1_1toml__value" prot="public">neforce::toml_value</innerclass>
+    <innerclass refid="structneforce_1_1toml__member" prot="public">neforce::toml_member</innerclass>
     <innerclass refid="classneforce_1_1toml__boolean" prot="public">neforce::toml_boolean</innerclass>
     <innerclass refid="classneforce_1_1toml__integer" prot="public">neforce::toml_integer</innerclass>
     <innerclass refid="classneforce_1_1toml__float" prot="public">neforce::toml_float</innerclass>
@@ -13,6 +15,325 @@
     <innerclass refid="classneforce_1_1toml__datetime" prot="public">neforce::toml_datetime</innerclass>
     <innerclass refid="classneforce_1_1toml__array" prot="public">neforce::toml_array</innerclass>
     <innerclass refid="classneforce_1_1toml__table" prot="public">neforce::toml_table</innerclass>
+    <innerclass refid="classneforce_1_1toml__document" prot="public">neforce::toml_document</innerclass>
+    <innerclass refid="classneforce_1_1toml__table__mut" prot="public">neforce::toml_table_mut</innerclass>
+    <innerclass refid="classneforce_1_1toml__array__mut" prot="public">neforce::toml_array_mut</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___toml_config_1ga71f7690414b1f399ee9d52f2d9c21a4c" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>toml_kind</name>
+        <qualifiedname>neforce::toml_kind</qualifiedname>
+        <enumvalue id="group___toml_config_1gga71f7690414b1f399ee9d52f2d9c21a4ca22d1cc376c54be531c0a569aa1492ca8" prot="public">
+          <name>null_</name>
+          <briefdescription>
+<para>未设置 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___toml_config_1gga71f7690414b1f399ee9d52f2d9c21a4ca84e2c64f38f78ba3ea5c905ab5a2da27" prot="public">
+          <name>boolean</name>
+          <briefdescription>
+<para>布尔 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___toml_config_1gga71f7690414b1f399ee9d52f2d9c21a4ca157db7df530023575515d366c9b672e8" prot="public">
+          <name>integer</name>
+          <briefdescription>
+<para>64 位有符号整数 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___toml_config_1gga71f7690414b1f399ee9d52f2d9c21a4ca374515b23d6f106696387776a6077d17" prot="public">
+          <name>floating</name>
+          <briefdescription>
+<para>双精度浮点数 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___toml_config_1gga71f7690414b1f399ee9d52f2d9c21a4cab45cffe084dd3d20d928bee85e7b0f21" prot="public">
+          <name>string</name>
+          <briefdescription>
+<para>字符串 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___toml_config_1gga71f7690414b1f399ee9d52f2d9c21a4cadfeaaeb4316477bd556ea5e8c3295887" prot="public">
+          <name>datetime</name>
+          <briefdescription>
+<para>日期时间 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___toml_config_1gga71f7690414b1f399ee9d52f2d9c21a4caf1f713c9e000f5d3f280adbd124df4f5" prot="public">
+          <name>array</name>
+          <briefdescription>
+<para>数组 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___toml_config_1gga71f7690414b1f399ee9d52f2d9c21a4caaab9e1de16f38176f86d7a92ba337a8d" prot="public">
+          <name>table</name>
+          <briefdescription>
+<para>表格 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>TOML 值类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="167" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="167" bodyend="176"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___toml_config_1ga5668770820a7701042a9615002bdca58" prot="public" static="no" strong="no">
+        <type>uint8_t</type>
+        <name>toml_string_type</name>
+        <qualifiedname>neforce::toml_string_type</qualifiedname>
+        <enumvalue id="group___toml_config_1gga5668770820a7701042a9615002bdca58adcd83dde91e5988e9a2a3152b78816f5" prot="public">
+          <name>toml_basic_string</name>
+          <briefdescription>
+<para>基本字符串 &quot;string&quot; </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___toml_config_1gga5668770820a7701042a9615002bdca58abdd15472157c2154fa245cf1a6a2051a" prot="public">
+          <name>toml_literal_string</name>
+          <briefdescription>
+<para>字面量字符串 &apos;string&apos; </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___toml_config_1gga5668770820a7701042a9615002bdca58a8d67a7a25a9af2713117ced50ec79ccc" prot="public">
+          <name>toml_multi_basic_string</name>
+          <briefdescription>
+<para>多行基本字符串 &quot;&quot;&quot;string&quot;&quot;&quot; </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___toml_config_1gga5668770820a7701042a9615002bdca58afd284022e798cab1c1cb715ff50c61f9" prot="public">
+          <name>toml_multi_literal_string</name>
+          <briefdescription>
+<para>多行字面量字符串 &apos;&apos;&apos;string&apos;&apos;&apos; </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>TOML 字符串引号类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="182" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="182" bodyend="187"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___toml_config_1ga5b6719894ad0c45a54beebefd99ef967" prot="public" static="no" strong="no">
+        <type>uint8_t</type>
+        <name>toml_datetime_type</name>
+        <qualifiedname>neforce::toml_datetime_type</qualifiedname>
+        <enumvalue id="group___toml_config_1gga5b6719894ad0c45a54beebefd99ef967a04c4296819224cc73e766273b6c89048" prot="public">
+          <name>toml_offset_datetime</name>
+          <briefdescription>
+<para>带时区偏移的日期时间 1979-05-27T07:32:00Z </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___toml_config_1gga5b6719894ad0c45a54beebefd99ef967a884f1b69e80b4ee5440f69c6d3c57cd9" prot="public">
+          <name>toml_local_datetime</name>
+          <briefdescription>
+<para>本地日期时间 1979-05-27T07:32:00 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___toml_config_1gga5b6719894ad0c45a54beebefd99ef967a505c293ccf71cefcf9c727adc761dec6" prot="public">
+          <name>toml_local_date</name>
+          <briefdescription>
+<para>本地日期 1979-05-27 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___toml_config_1gga5b6719894ad0c45a54beebefd99ef967ac95ca75083b97327d8e94b0fb408d492" prot="public">
+          <name>toml_local_time</name>
+          <briefdescription>
+<para>本地时间 07:32:00 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>TOML 日期时间类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="193" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="193" bodyend="198"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___toml_config_1ga3d672982f4f2ddddf2584267f5bda0c7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>toml_boolean</type>
+        <definition>toml_boolean neforce::toml_value::as_boolean</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_boolean</name>
+        <qualifiedname>neforce::toml_value::as_boolean</qualifiedname>
+        <briefdescription>
+<para>以布尔视图读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>布尔视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="355" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1253" bodyend="1253"/>
+        <references refid="group___toml_config_1ga3d672982f4f2ddddf2584267f5bda0c7" compoundref="toml__value_8hpp" startline="1253" endline="1253">neforce::toml_value::as_boolean</references>
+        <referencedby refid="group___toml_config_1ga3d672982f4f2ddddf2584267f5bda0c7" compoundref="toml__value_8hpp" startline="1253" endline="1253">neforce::toml_value::as_boolean</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___toml_config_1ga1c288fbaf0e843b73c8ee45a23d574b3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>toml_integer</type>
+        <definition>toml_integer neforce::toml_value::as_integer</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_integer</name>
+        <qualifiedname>neforce::toml_value::as_integer</qualifiedname>
+        <briefdescription>
+<para>以整数视图读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>整数视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="361" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1255" bodyend="1255"/>
+        <references refid="group___toml_config_1ga1c288fbaf0e843b73c8ee45a23d574b3" compoundref="toml__value_8hpp" startline="1255" endline="1255">neforce::toml_value::as_integer</references>
+        <referencedby refid="group___toml_config_1ga1c288fbaf0e843b73c8ee45a23d574b3" compoundref="toml__value_8hpp" startline="1255" endline="1255">neforce::toml_value::as_integer</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___toml_config_1ga1f91941750e7bdf2aab24a54dd097fad" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>toml_float</type>
+        <definition>toml_float neforce::toml_value::as_float</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_float</name>
+        <qualifiedname>neforce::toml_value::as_float</qualifiedname>
+        <briefdescription>
+<para>以浮点视图读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>浮点视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="367" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1257" bodyend="1257"/>
+        <references refid="group___toml_config_1ga1f91941750e7bdf2aab24a54dd097fad" compoundref="toml__value_8hpp" startline="1257" endline="1257">neforce::toml_value::as_float</references>
+        <referencedby refid="group___toml_config_1ga1f91941750e7bdf2aab24a54dd097fad" compoundref="toml__value_8hpp" startline="1257" endline="1257">neforce::toml_value::as_float</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___toml_config_1ga12c88d962f8bf1dc57aa3193ec600885" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>toml_string</type>
+        <definition>toml_string neforce::toml_value::as_string</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_string</name>
+        <qualifiedname>neforce::toml_value::as_string</qualifiedname>
+        <briefdescription>
+<para>以字符串视图读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>字符串视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="373" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1259" bodyend="1267"/>
+        <references refid="group___toml_config_1ga12c88d962f8bf1dc57aa3193ec600885" compoundref="toml__value_8hpp" startline="1259" endline="1267">neforce::toml_value::as_string</references>
+        <referencedby refid="group___toml_config_1ga12c88d962f8bf1dc57aa3193ec600885" compoundref="toml__value_8hpp" startline="1259" endline="1267">neforce::toml_value::as_string</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___toml_config_1gabb1f620511ac91ba5d13a3cb579fa0a6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>toml_datetime</type>
+        <definition>toml_datetime neforce::toml_value::as_datetime</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_datetime</name>
+        <qualifiedname>neforce::toml_value::as_datetime</qualifiedname>
+        <briefdescription>
+<para>以日期时间视图读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>日期时间视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="379" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1269" bodyend="1272"/>
+        <references refid="group___toml_config_1gabb1f620511ac91ba5d13a3cb579fa0a6" compoundref="toml__value_8hpp" startline="1269" endline="1272">neforce::toml_value::as_datetime</references>
+        <referencedby refid="group___toml_config_1gabb1f620511ac91ba5d13a3cb579fa0a6" compoundref="toml__value_8hpp" startline="1269" endline="1272">neforce::toml_value::as_datetime</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___toml_config_1ga4c01ab8ff1e8a4681c431cc2715c05e3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>toml_array</type>
+        <definition>toml_array neforce::toml_value::as_array</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_array</name>
+        <qualifiedname>neforce::toml_value::as_array</qualifiedname>
+        <briefdescription>
+<para>以数组视图读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>数组视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="385" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1274" bodyend="1280"/>
+        <references refid="group___toml_config_1ga4c01ab8ff1e8a4681c431cc2715c05e3" compoundref="toml__value_8hpp" startline="1274" endline="1280">neforce::toml_value::as_array</references>
+        <references refid="structneforce_1_1toml__container_1a2e2fabd08854dc105e21247bf5bb0f9b" compoundref="toml__value_8hpp" startline="146">neforce::toml_container::count</references>
+        <references refid="structneforce_1_1toml__container_1aaecfec8556f5eae8f1ec575b44a50444" compoundref="toml__value_8hpp" startline="158" endline="158">neforce::toml_container::data</references>
+        <references refid="unionneforce_1_1toml__container_1_1payload_1ab2e40f1dadc02d6d8844d1364fd0fc2f" compoundref="toml__value_8hpp" startline="154">neforce::toml_container::payload::elements</references>
+        <references refid="classneforce_1_1toml__value_1a9cd0296977d38ed2d8a34c7d7bf01d6e" compoundref="toml__value_8hpp" startline="329" endline="329">neforce::toml_value::is_array</references>
+        <referencedby refid="group___toml_config_1ga4c01ab8ff1e8a4681c431cc2715c05e3" compoundref="toml__value_8hpp" startline="1274" endline="1280">neforce::toml_value::as_array</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___toml_config_1gaddc00b289569f06fdf6a09d0e1e7f826" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>toml_table</type>
+        <definition>toml_table neforce::toml_value::as_table</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_table</name>
+        <qualifiedname>neforce::toml_value::as_table</qualifiedname>
+        <briefdescription>
+<para>以表格视图读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>表格视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="391" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1282" bodyend="1284"/>
+        <references refid="group___toml_config_1gaddc00b289569f06fdf6a09d0e1e7f826" compoundref="toml__value_8hpp" startline="1282" endline="1284">neforce::toml_value::as_table</references>
+        <references refid="classneforce_1_1toml__value_1a7ee903aae38bb30478e487d2a536c7a5" compoundref="toml__value_8hpp" startline="335" endline="335">neforce::toml_value::is_table</references>
+        <referencedby refid="group___toml_config_1gaddc00b289569f06fdf6a09d0e1e7f826" compoundref="toml__value_8hpp" startline="1282" endline="1284">neforce::toml_value::as_table</referencedby>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
 <para>TOML配置格式管理 </para>
     </briefdescription>
@@ -28,7 +349,7 @@
 </listitem><listitem><para>表格（Table，支持内联表格和标准表格）</para>
 </listitem></itemizedlist>
 </para>
-<sect1 id="group___s_m_t_p_1standards">
+<sect1 id="group___a_e_s128_1standards">
 <title>遵循的国际标准</title><para>本实现严格遵循以下 TOML 及相关标准规范：</para>
 <para><bold>TOML 配置格式规范：</bold><itemizedlist>
 <listitem><para>**TOML v1.0.0**：Tom&apos;s Obvious, Minimal Language 规范 <ulink url="https://toml.io/en/v1.0.0">https://toml.io/en/v1.0.0</ulink></para>
@@ -51,7 +372,7 @@
 <para><table rows="11" cols="4"><row>
 <entry thead="yes"><para>类型  </para>
 </entry><entry thead="yes"><para>TOML 规范引用  </para>
-</entry><entry thead="yes"><para>本实现类  </para>
+</entry><entry thead="yes"><para>本实现视图  </para>
 </entry><entry thead="yes"><para>说明  </para>
 </entry></row>
 <row>
@@ -117,82 +438,7 @@
 </table>
 </para>
 </sect1>
-<sect1 id="group___toml_config_1string_types">
-<title>字符串引号类型</title><para>根据 TOML v1.0.0 §2.4，支持四种字符串引号类型：</para>
-<para><table rows="5" cols="5"><row>
-<entry thead="yes"><para>类型  </para>
-</entry><entry thead="yes"><para>语法  </para>
-</entry><entry thead="yes"><para>转义序列  </para>
-</entry><entry thead="yes"><para>多行支持  </para>
-</entry><entry thead="yes"><para>说明  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Basic  </para>
-</entry><entry thead="no"><para>&quot;string&quot;  </para>
-</entry><entry thead="no"><para>支持  </para>
-</entry><entry thead="no"><para>否  </para>
-</entry><entry thead="no"><para>标准双引号字符串  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>MultiBasic  </para>
-</entry><entry thead="no"><para>"""string"""  </para>
-</entry><entry thead="no"><para>支持  </para>
-</entry><entry thead="no"><para>是  </para>
-</entry><entry thead="no"><para>多行双引号字符串  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Literal  </para>
-</entry><entry thead="no"><para>&apos;string&apos;  </para>
-</entry><entry thead="no"><para>不支持  </para>
-</entry><entry thead="no"><para>否  </para>
-</entry><entry thead="no"><para>字面量单引号字符串  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>MultiLiteral  </para>
-</entry><entry thead="no"><para>&apos;&apos;&apos;string&apos;&apos;&apos;  </para>
-</entry><entry thead="no"><para>不支持  </para>
-</entry><entry thead="no"><para>是  </para>
-</entry><entry thead="no"><para>多行字面量单引号字符串  </para>
-</entry></row>
-</table>
-</para>
-</sect1>
-<sect1 id="group___toml_config_1datetime_formats">
-<title>日期时间格式</title><para>根据 TOML v1.0.0 §2.5，支持四种日期时间格式：</para>
-<para><table rows="6" cols="3"><row>
-<entry thead="yes"><para>类型  </para>
-</entry><entry thead="yes"><para>示例  </para>
-</entry><entry thead="yes"><para>标准引用  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Offset Date-Time  </para>
-</entry><entry thead="no"><para>1979-05-27T07:32:00Z  </para>
-</entry><entry thead="no"><para>RFC 3339 §5.6  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Offset Date-Time  </para>
-</entry><entry thead="no"><para>1979-05-27T00:32:00-07:00  </para>
-</entry><entry thead="no"><para>RFC 3339 §5.6  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Local Date-Time  </para>
-</entry><entry thead="no"><para>1979-05-27T07:32:00  </para>
-</entry><entry thead="no"><para>ISO 8601-1:2019  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Local Date  </para>
-</entry><entry thead="no"><para>1979-05-27  </para>
-</entry><entry thead="no"><para>ISO 8601-1:2019  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Local Time  </para>
-</entry><entry thead="no"><para>07:32:00  </para>
-</entry><entry thead="no"><para>ISO 8601-1:2019  </para>
-</entry></row>
-</table>
-</para>
-</sect1>
-<sect1 id="group___h_t_t_p_1implementation_details">
+<sect1 id="group___a_e_s128_1implementation_details">
 <title>实现细节</title><para><table rows="9" cols="2"><row>
 <entry thead="yes"><para>特性  </para>
 </entry><entry thead="yes"><para>规范参数  </para>
@@ -232,7 +478,7 @@
 </table>
 </para>
 </sect1>
-<sect1 id="group___yaml_config_1string_escape">
+<sect1 id="group___toml_config_1string_escape">
 <title>字符串转义序列</title><para>根据 TOML v1.0.0 §2.4.1，支持以下转义序列（仅 Basic 和 MultiBasic 字符串）：</para>
 <para><table rows="10" cols="3"><row>
 <entry thead="yes"><para>转义序列  </para>

@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1_a_e_s128" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::AES128</compoundname>
+    <includes refid="aes128_8hpp" local="no">aes128.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1_a_e_s128_1ab472c1287b58c94689a1b9e17ffb4137" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::AES128::encrypt_ecb</definition>
+        <argsstring>(const_byte_view data, const_byte_view key)</argsstring>
+        <name>encrypt_ecb</name>
+        <qualifiedname>neforce::AES128::encrypt_ecb</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>AES-128-ECB 加密 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待加密数据，长度必须是 16 字节的倍数，可为空 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>16 字节密钥 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>与输入等长的密文 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>密钥长度不是 16 字节或数据长度不是 16 字节的倍数时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes128.hpp" line="55" column="24"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1_a_e_s128_1a5e42027151772a7b2f30a99313ff1a9c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::AES128::decrypt_ecb</definition>
+        <argsstring>(const_byte_view data, const_byte_view key)</argsstring>
+        <name>decrypt_ecb</name>
+        <qualifiedname>neforce::AES128::decrypt_ecb</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>AES-128-ECB 解密 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待解密数据，长度必须是 16 字节的倍数，可为空 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>16 字节密钥 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>与输入等长的明文 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>密钥长度不是 16 字节或数据长度不是 16 字节的倍数时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes128.hpp" line="64" column="24"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>AES-128 分组加密算法结构体 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>提供静态方法进行 AES-128-ECB 加解密。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes128.hpp" line="47" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes128.hpp" bodystart="47" bodyend="65"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1_a_e_s128_1a5e42027151772a7b2f30a99313ff1a9c" prot="public" virt="non-virtual"><scope>neforce::AES128</scope><name>decrypt_ecb</name></member>
+      <member refid="structneforce_1_1_a_e_s128_1ab472c1287b58c94689a1b9e17ffb4137" prot="public" virt="non-virtual"><scope>neforce::AES128</scope><name>encrypt_ecb</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

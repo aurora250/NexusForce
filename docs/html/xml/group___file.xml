@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___file" kind="group">
     <compoundname>File</compoundname>
     <title>文件</title>
@@ -14,14 +14,15 @@
     <innerclass refid="classneforce_1_1filesystem" prot="public">neforce::filesystem</innerclass>
     <innerclass refid="classneforce_1_1path" prot="public">neforce::path</innerclass>
     <innerclass refid="classneforce_1_1path__tree" prot="public">neforce::path_tree</innerclass>
+    <innerclass refid="classneforce_1_1rotating__file" prot="public">neforce::rotating_file</innerclass>
     <innerclass refid="classneforce_1_1temp__file" prot="public">neforce::temp_file</innerclass>
     <sectiondef kind="enum">
-      <memberdef kind="enum" id="group___file_1gaf69b29599e7335c104e563f1e2c7057f" prot="public" static="no" strong="yes">
-        <type>fud_t</type>
+      <memberdef kind="enum" id="group___file_1ga4f9516d10d4618b3ceab734ced941b93" prot="public" static="no" strong="yes">
+        <type>native_id_type</type>
         <name>file_access</name>
         <qualifiedname>neforce::file_access</qualifiedname>
-        <enumvalue id="group___file_1ggaf69b29599e7335c104e563f1e2c7057fa3466fab4975481651940ed328aa990e4" prot="public">
-          <name>READ</name>
+        <enumvalue id="group___file_1gga4f9516d10d4618b3ceab734ced941b93aecae13117d6f0584c25a9da6c8f8415e" prot="public">
+          <name>read</name>
           <initializer>= GENERIC_READ</initializer>
           <briefdescription>
 <para>只读模式 </para>
@@ -29,8 +30,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggaf69b29599e7335c104e563f1e2c7057fad4b9e47f65b6e79b010582f15785867e" prot="public">
-          <name>WRITE</name>
+        <enumvalue id="group___file_1gga4f9516d10d4618b3ceab734ced941b93aefb2a684e4afb7d55e6147fbe5a332ee" prot="public">
+          <name>write</name>
           <initializer>= GENERIC_WRITE</initializer>
           <briefdescription>
 <para>只写模式 </para>
@@ -38,8 +39,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggaf69b29599e7335c104e563f1e2c7057faa7b843fb734e3b3fea8e5f902d3f4144" prot="public">
-          <name>READ_WRITE</name>
+        <enumvalue id="group___file_1gga4f9516d10d4618b3ceab734ced941b93a06ad287ea83b37a6f9db3d8d10d72c8f" prot="public">
+          <name>read_write</name>
           <initializer>= GENERIC_READ | GENERIC_WRITE</initializer>
           <briefdescription>
 <para>读写模式 </para>
@@ -47,8 +48,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggaf69b29599e7335c104e563f1e2c7057fa375ffb668aa90f1c7fcae55e9734a752" prot="public">
-          <name>APPEND</name>
+        <enumvalue id="group___file_1gga4f9516d10d4618b3ceab734ced941b93a9516dfb15f51c7ee19a4d46b8c0dbe1d" prot="public">
+          <name>append</name>
           <initializer>= FILE_APPEND_DATA | GENERIC_WRITE</initializer>
           <briefdescription>
 <para>追加模式 </para>
@@ -64,14 +65,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="55" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="55" bodyend="67"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="43" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="43" bodyend="55"/>
       </memberdef>
-      <memberdef kind="enum" id="group___file_1ga018dc904f872bc2bb3527bff6ca668e6" prot="public" static="no" strong="yes">
-        <type>fud_t</type>
+      <memberdef kind="enum" id="group___file_1gadfc1d933cb412849f66ae1b210cf92e8" prot="public" static="no" strong="yes">
+        <type>native_id_type</type>
         <name>file_shared</name>
         <qualifiedname>neforce::file_shared</qualifiedname>
-        <enumvalue id="group___file_1gga018dc904f872bc2bb3527bff6ca668e6abfba508a0527c128dc812fda6f57cc14" prot="public">
-          <name>SHARE_READ</name>
+        <enumvalue id="group___file_1ggadfc1d933cb412849f66ae1b210cf92e8aeffb6e1bb5157f765b7228aa4c289df2" prot="public">
+          <name>share_read</name>
           <initializer>= FILE_SHARE_READ</initializer>
           <briefdescription>
 <para>允许其他进程读取 </para>
@@ -79,8 +80,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1gga018dc904f872bc2bb3527bff6ca668e6a25243c198ae883813b4275039307d47a" prot="public">
-          <name>SHARE_WRITE</name>
+        <enumvalue id="group___file_1ggadfc1d933cb412849f66ae1b210cf92e8aa5854efc13f316327eb83b25d95dbb2d" prot="public">
+          <name>share_write</name>
           <initializer>= FILE_SHARE_WRITE</initializer>
           <briefdescription>
 <para>允许其他进程写入 </para>
@@ -88,8 +89,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1gga018dc904f872bc2bb3527bff6ca668e6aa7fb68a7df7bad917e3686f900f1e179" prot="public">
-          <name>SHARE_READ_WRITE</name>
+        <enumvalue id="group___file_1ggadfc1d933cb412849f66ae1b210cf92e8a3d989629eeed706d0633eada9bd863c6" prot="public">
+          <name>share_read_write</name>
           <initializer>= FILE_SHARE_READ | FILE_SHARE_WRITE</initializer>
           <briefdescription>
 <para>允许其他进程读写 </para>
@@ -97,8 +98,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1gga018dc904f872bc2bb3527bff6ca668e6aede250e232c3195050f4eaa485f1a395" prot="public">
-          <name>SHARE_DELETE</name>
+        <enumvalue id="group___file_1ggadfc1d933cb412849f66ae1b210cf92e8a2ce7bf308655faf68ed5385ce09448f4" prot="public">
+          <name>share_delete</name>
           <initializer>= FILE_SHARE_DELETE</initializer>
           <briefdescription>
 <para>允许其他进程删除 </para>
@@ -106,8 +107,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1gga018dc904f872bc2bb3527bff6ca668e6a1cce1ec8e196c2f881693930d2c14475" prot="public">
-          <name>SHARE_ALL</name>
+        <enumvalue id="group___file_1ggadfc1d933cb412849f66ae1b210cf92e8ae623d06bfddd2cb0b227fd6195af0521" prot="public">
+          <name>share_all</name>
           <initializer>= FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE</initializer>
           <briefdescription>
 <para>允许所有操作 </para>
@@ -115,8 +116,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1gga018dc904f872bc2bb3527bff6ca668e6a44d94a6023de73e0b4ab722105b2ca45" prot="public">
-          <name>NO_SHARE</name>
+        <enumvalue id="group___file_1ggadfc1d933cb412849f66ae1b210cf92e8a7cc26f5192ae020efd62d5a7fc5acaa8" prot="public">
+          <name>no_share</name>
           <initializer>= 0</initializer>
           <briefdescription>
 <para>不允许共享 </para>
@@ -132,14 +133,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="84" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="84" bodyend="100"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="72" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="72" bodyend="88"/>
       </memberdef>
-      <memberdef kind="enum" id="group___file_1ga02c9507077ab0817ada742f77992ce56" prot="public" static="no" strong="yes">
-        <type>fud_t</type>
+      <memberdef kind="enum" id="group___file_1gaae93d8a9cc427ebe31c4338343292b40" prot="public" static="no" strong="yes">
+        <type>native_id_type</type>
         <name>file_creation</name>
         <qualifiedname>neforce::file_creation</qualifiedname>
-        <enumvalue id="group___file_1gga02c9507077ab0817ada742f77992ce56a2f44c48596198fcb93b5224b0d1d1e80" prot="public">
-          <name>CREATE_FORCE</name>
+        <enumvalue id="group___file_1ggaae93d8a9cc427ebe31c4338343292b40a2bfc15f0b70dab26624090f1196ca9e6" prot="public">
+          <name>create_force</name>
           <initializer>= CREATE_ALWAYS</initializer>
           <briefdescription>
 <para>强制创建新文件（覆盖已存在） </para>
@@ -147,8 +148,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1gga02c9507077ab0817ada742f77992ce56ad371e1779deb36155b5a9ceff025226a" prot="public">
-          <name>CREATE_NO_EXIST</name>
+        <enumvalue id="group___file_1ggaae93d8a9cc427ebe31c4338343292b40abb649a2f85a58fec5296189073c11040" prot="public">
+          <name>create_no_exist</name>
           <initializer>= CREATE_NEW</initializer>
           <briefdescription>
 <para>仅当文件不存在时创建 </para>
@@ -156,8 +157,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1gga02c9507077ab0817ada742f77992ce56a5e4067b50d7834bb5ab5421449bad9b4" prot="public">
-          <name>OPEN_FORCE</name>
+        <enumvalue id="group___file_1ggaae93d8a9cc427ebe31c4338343292b40ae67ed852cd5a4d27c701e8a0a247919b" prot="public">
+          <name>open_force</name>
           <initializer>= OPEN_ALWAYS</initializer>
           <briefdescription>
 <para>打开文件，不存在则创建 </para>
@@ -165,8 +166,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1gga02c9507077ab0817ada742f77992ce56adb93b4f44dd58007a0e7d89b7baa4690" prot="public">
-          <name>OPEN_EXIST</name>
+        <enumvalue id="group___file_1ggaae93d8a9cc427ebe31c4338343292b40a4978cb70447a4323310eb729d58adc5a" prot="public">
+          <name>open_exist</name>
           <initializer>= OPEN_EXISTING</initializer>
           <briefdescription>
 <para>仅打开已存在的文件 </para>
@@ -174,8 +175,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1gga02c9507077ab0817ada742f77992ce56a97cec37e07a66dd6a2f4841bd5d13b30" prot="public">
-          <name>TRUNCATE_EXIST</name>
+        <enumvalue id="group___file_1ggaae93d8a9cc427ebe31c4338343292b40a57808b2635f57082fdafe61f56ae863c" prot="public">
+          <name>truncate_exist</name>
           <initializer>= TRUNCATE_EXISTING</initializer>
           <briefdescription>
 <para>打开已存在文件并清空内容 </para>
@@ -191,14 +192,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="117" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="117" bodyend="131"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="105" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="105" bodyend="119"/>
       </memberdef>
-      <memberdef kind="enum" id="group___file_1gad473675e86fd7e57eaee495b73a926b5" prot="public" static="no" strong="yes">
-        <type>fud_t</type>
+      <memberdef kind="enum" id="group___file_1ga6f1e2319024b851243835d4ccf377d17" prot="public" static="no" strong="yes">
+        <type>native_id_type</type>
         <name>file_attri</name>
         <qualifiedname>neforce::file_attri</qualifiedname>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a1e23852820b9154316c7c06e2b7ba051" prot="public">
-          <name>NORMAL</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17afea087517c26fadd409bd4b9dc642555" prot="public">
+          <name>normal</name>
           <initializer>= FILE_ATTRIBUTE_NORMAL</initializer>
           <briefdescription>
 <para>普通文件 </para>
@@ -206,8 +207,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a34db6698cff32ac89724758fdaa5512e" prot="public">
-          <name>READONLY</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17a336ebbb2179beaa7340a4f1620f3af40" prot="public">
+          <name>readonly</name>
           <initializer>= FILE_ATTRIBUTE_READONLY</initializer>
           <briefdescription>
 <para>只读文件 </para>
@@ -215,8 +216,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a347e628a8f72626a0611ef842fe9d304" prot="public">
-          <name>HIDDEN</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17a662f707d5491e9bce8238a6c0be92190" prot="public">
+          <name>hidden</name>
           <initializer>= FILE_ATTRIBUTE_HIDDEN</initializer>
           <briefdescription>
 <para>隐藏文件 </para>
@@ -224,8 +225,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5afa177138f94a7ea01f549b1aa7893d03" prot="public">
-          <name>SYSTEM</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17a54b53072540eeeb8f8e9343e71f28176" prot="public">
+          <name>system</name>
           <initializer>= FILE_ATTRIBUTE_SYSTEM</initializer>
           <briefdescription>
 <para>系统文件 </para>
@@ -233,8 +234,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a28766b4be065d0c806c2e9c9d914af48" prot="public">
-          <name>DIRECTORY</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17a5f8f22b8cdbaeee8cf857673a9b6ba20" prot="public">
+          <name>directory</name>
           <initializer>= FILE_ATTRIBUTE_DIRECTORY</initializer>
           <briefdescription>
 <para>目录 </para>
@@ -242,8 +243,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a71f01f32e90440fd6039511dde69e995" prot="public">
-          <name>ARCHIVE</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17a888d0ee361af3603736f32131e7b20a2" prot="public">
+          <name>archive</name>
           <initializer>= FILE_ATTRIBUTE_ARCHIVE</initializer>
           <briefdescription>
 <para>存档文件 </para>
@@ -251,8 +252,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5ae10b6ab6a278644ce40631f62f360b6d" prot="public">
-          <name>DEVICE</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17a913f9c49dcb544e2087cee284f4a00b7" prot="public">
+          <name>device</name>
           <initializer>= FILE_ATTRIBUTE_DEVICE</initializer>
           <briefdescription>
 <para>设备文件 </para>
@@ -260,8 +261,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a39e02cdeda38ebf7d4a898b900cf0776" prot="public">
-          <name>TEMPORARY</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17ad5197d93c063a2b1e22d1630a39b7aef" prot="public">
+          <name>temporary</name>
           <initializer>= FILE_ATTRIBUTE_TEMPORARY</initializer>
           <briefdescription>
 <para>临时文件 </para>
@@ -269,8 +270,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a3102e1ef56da08a1f6f199b6f8cb472d" prot="public">
-          <name>REPARSE_POINT</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17a743bffc262a9112070a242986438e294" prot="public">
+          <name>reparse_point</name>
           <initializer>= FILE_ATTRIBUTE_REPARSE_POINT</initializer>
           <briefdescription>
 <para>重解析点 </para>
@@ -278,8 +279,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a724ba27218714b182f22d5b24b5e4317" prot="public">
-          <name>COMPRESSED</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17a2b98a4ad988a18c42682f388901f2672" prot="public">
+          <name>compressed</name>
           <initializer>= FILE_ATTRIBUTE_COMPRESSED</initializer>
           <briefdescription>
 <para>压缩文件 </para>
@@ -287,8 +288,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a7ed929f45ba34eff59d81d74d4f80a58" prot="public">
-          <name>OFFLINE</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17a27a21354321dfbc28f0cb17b995bb9ca" prot="public">
+          <name>offline</name>
           <initializer>= FILE_ATTRIBUTE_OFFLINE</initializer>
           <briefdescription>
 <para>离线文件 </para>
@@ -296,8 +297,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a3fe1c5068682cdee737d379207ab631f" prot="public">
-          <name>ENCRYPTED</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17a5031e9989ae1ab3ba509b7d4220c0ddf" prot="public">
+          <name>encrypted</name>
           <initializer>= FILE_ATTRIBUTE_ENCRYPTED</initializer>
           <briefdescription>
 <para>加密文件 </para>
@@ -305,8 +306,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a05470727787aa721cf53222b5d3d40f3" prot="public">
-          <name>VIRTUAL</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17aec157f860661c09797430816d24bc6bd" prot="public">
+          <name>virtual_</name>
           <initializer>= FILE_ATTRIBUTE_VIRTUAL</initializer>
           <briefdescription>
 <para>虚拟文件 </para>
@@ -314,8 +315,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a9cfe110ae43252e200f2d562efc30ce4" prot="public">
-          <name>OVERLAPPED</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17af19155784c00c0c252a8b4dba353c5b8" prot="public">
+          <name>overlapped</name>
           <initializer>= FILE_FLAG_OVERLAPPED</initializer>
           <briefdescription>
 <para>支持异步I/O </para>
@@ -323,8 +324,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a63c5a1202e435a488d11461119c447fe" prot="public">
-          <name>NO_BUFFERING</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17acccf43e895649f7207ec30a53d3fe168" prot="public">
+          <name>no_buffering</name>
           <initializer>= FILE_FLAG_NO_BUFFERING</initializer>
           <briefdescription>
 <para>无缓冲I/O </para>
@@ -332,8 +333,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a5ede152f40f45823747e8c6e90422bc1" prot="public">
-          <name>WRITE_THROUGH</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17a99f2e1bde3d240b180ae0b0b9ccfc135" prot="public">
+          <name>write_through</name>
           <initializer>= FILE_FLAG_WRITE_THROUGH</initializer>
           <briefdescription>
 <para>写穿缓存 </para>
@@ -341,8 +342,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggad473675e86fd7e57eaee495b73a926b5a8606ac74fd2decc1899004c49b226fae" prot="public">
-          <name>OTHERS</name>
+        <enumvalue id="group___file_1gga6f1e2319024b851243835d4ccf377d17a5e2bab0ecb94c4ea40777733195abe1b" prot="public">
+          <name>others</name>
           <initializer>= 0</initializer>
           <briefdescription>
 <para>其他属性 </para>
@@ -358,14 +359,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="148" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="148" bodyend="178"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="136" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="136" bodyend="170"/>
       </memberdef>
-      <memberdef kind="enum" id="group___file_1gabbfb9c71c709656a9c803e3f6e08b6f0" prot="public" static="no" strong="yes">
-        <type>fud_t</type>
+      <memberdef kind="enum" id="group___file_1ga59bf04aad37b76dacb9f25a18f666b35" prot="public" static="no" strong="yes">
+        <type>native_id_type</type>
         <name>file_pointer</name>
         <qualifiedname>neforce::file_pointer</qualifiedname>
-        <enumvalue id="group___file_1ggabbfb9c71c709656a9c803e3f6e08b6f0a19aad9f2fe3ce0023298ab83f7e75775" prot="public">
-          <name>BEGIN</name>
+        <enumvalue id="group___file_1gga59bf04aad37b76dacb9f25a18f666b35a8d589afa4dfaeeed85fff5aa78e5ff6a" prot="public">
+          <name>begin</name>
           <initializer>= FILE_BEGIN</initializer>
           <briefdescription>
 <para>从文件开头开始 </para>
@@ -373,8 +374,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggabbfb9c71c709656a9c803e3f6e08b6f0aa2770969c827f0f2910f6179418462df" prot="public">
-          <name>CURRENT</name>
+        <enumvalue id="group___file_1gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000" prot="public">
+          <name>current</name>
           <initializer>= FILE_CURRENT</initializer>
           <briefdescription>
 <para>从当前位置开始 </para>
@@ -382,8 +383,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1ggabbfb9c71c709656a9c803e3f6e08b6f0ab1a326c06d88bf042f73d70f50197905" prot="public">
-          <name>END</name>
+        <enumvalue id="group___file_1gga59bf04aad37b76dacb9f25a18f666b35a7f021a1415b86f2d013b2618fb31ae53" prot="public">
+          <name>end</name>
           <initializer>= FILE_END</initializer>
           <briefdescription>
 <para>从文件结尾开始 </para>
@@ -399,14 +400,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="195" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="195" bodyend="205"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="187" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="187" bodyend="197"/>
       </memberdef>
-      <memberdef kind="enum" id="group___file_1ga60ace78d3bd4c2b6a496d97310bf4ddc" prot="public" static="no" strong="yes">
-        <type>fud_t</type>
+      <memberdef kind="enum" id="group___file_1ga6979e1292f76c54002397b9630caa386" prot="public" static="no" strong="yes">
+        <type>native_id_type</type>
         <name>file_lock</name>
         <qualifiedname>neforce::file_lock</qualifiedname>
-        <enumvalue id="group___file_1gga60ace78d3bd4c2b6a496d97310bf4ddca049518eb4dc1859c7cebbe15876cfd63" prot="public">
-          <name>SHARED</name>
+        <enumvalue id="group___file_1gga6979e1292f76c54002397b9630caa386a9e81e7b963c71363e2fb3eefcfecfc0e" prot="public">
+          <name>shared</name>
           <initializer>= 0</initializer>
           <briefdescription>
 <para>共享锁 </para>
@@ -414,8 +415,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1gga60ace78d3bd4c2b6a496d97310bf4ddcaf45c3a0bb3687ed8e221253b3fd4a2ce" prot="public">
-          <name>EXCLUSIVE</name>
+        <enumvalue id="group___file_1gga6979e1292f76c54002397b9630caa386aa4293995cfbfa9ce60ce71ade2ff75f7" prot="public">
+          <name>exclusive</name>
           <initializer>= LOCKFILE_EXCLUSIVE_LOCK</initializer>
           <briefdescription>
 <para>独占锁 </para>
@@ -423,8 +424,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1gga60ace78d3bd4c2b6a496d97310bf4ddca91a532cc7963546e8ea9686743f6a277" prot="public">
-          <name>FAIL_IMMEDIATELY</name>
+        <enumvalue id="group___file_1gga6979e1292f76c54002397b9630caa386a7f3f1b58c7258329fb2c00f4c650f234" prot="public">
+          <name>fail_immediately</name>
           <initializer>= LOCKFILE_FAIL_IMMEDIATELY</initializer>
           <briefdescription>
 <para>立即失败 </para>
@@ -432,8 +433,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1gga60ace78d3bd4c2b6a496d97310bf4ddcacf442cffd430815051b1d69196d57aaf" prot="public">
-          <name>SHARED_NB</name>
+        <enumvalue id="group___file_1gga6979e1292f76c54002397b9630caa386a561fa79f3f6b10651d2aaac4f75dc564" prot="public">
+          <name>shared_nb</name>
           <initializer>= LOCKFILE_FAIL_IMMEDIATELY</initializer>
           <briefdescription>
 <para>非阻塞共享锁 </para>
@@ -441,8 +442,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___file_1gga60ace78d3bd4c2b6a496d97310bf4ddcaec7817304af2e516f4ba7d65e6cdc63b" prot="public">
-          <name>EXCLUSIVE_NB</name>
+        <enumvalue id="group___file_1gga6979e1292f76c54002397b9630caa386a3995a4c1d39900e1b64faeb13367a765" prot="public">
+          <name>exclusive_nb</name>
           <initializer>= LOCKFILE_EXCLUSIVE_LOCK | LOCKFILE_FAIL_IMMEDIATELY</initializer>
           <briefdescription>
 <para>非阻塞独占锁 </para>
@@ -458,141 +459,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="214" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="214" bodyend="228"/>
-      </memberdef>
-      <memberdef kind="enum" id="group___file_1gaef1668c6bc60132ead74a495cef136dc" prot="public" static="no" strong="yes">
-        <type></type>
-        <name>file_watch_event</name>
-        <qualifiedname>neforce::file_watch_event</qualifiedname>
-        <enumvalue id="group___file_1ggaef1668c6bc60132ead74a495cef136dca98690bf632c29c17c9e4c5a64069903c" prot="public">
-          <name>CREATED</name>
-          <initializer>= 0x01</initializer>
-          <briefdescription>
-<para>文件创建事件 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___file_1ggaef1668c6bc60132ead74a495cef136dca63c2867fdcae0e8e8413d7ac21b69b59" prot="public">
-          <name>DELETED</name>
-          <initializer>= 0x02</initializer>
-          <briefdescription>
-<para>文件删除事件 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___file_1ggaef1668c6bc60132ead74a495cef136dca40e3819215b52841e19a7cac06b5f065" prot="public">
-          <name>MODIFIED</name>
-          <initializer>= 0x04</initializer>
-          <briefdescription>
-<para>文件修改事件 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___file_1ggaef1668c6bc60132ead74a495cef136dcaa25e78d8d98c26f0fd73aa560f93c828" prot="public">
-          <name>RENAMED</name>
-          <initializer>= 0x08</initializer>
-          <briefdescription>
-<para>文件重命名事件 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___file_1ggaef1668c6bc60132ead74a495cef136dca86e694e287d2c453e981896da405b512" prot="public">
-          <name>ACCESSED</name>
-          <initializer>= 0x10</initializer>
-          <briefdescription>
-<para>文件访问事件 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___file_1ggaef1668c6bc60132ead74a495cef136dca5fb1f955b45e38e31789286a1790398d" prot="public">
-          <name>ALL</name>
-          <initializer>= CREATED | DELETED | MODIFIED | RENAMED | ACCESSED</initializer>
-          <briefdescription>
-<para>所有事件 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <briefdescription>
-<para>文件监视事件枚举 </para>
-        </briefdescription>
-        <detaileddescription>
-<para>定义文件系统监视器可以捕获的事件类型。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="245" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="245" bodyend="252"/>
-      </memberdef>
-      <memberdef kind="enum" id="group___file_1ga99194a9bdc017af4c8530be2975b4693" prot="public" static="no" strong="yes">
-        <type></type>
-        <name>file_map_hint</name>
-        <qualifiedname>neforce::file_map_hint</qualifiedname>
-        <enumvalue id="group___file_1gga99194a9bdc017af4c8530be2975b4693a1e23852820b9154316c7c06e2b7ba051" prot="public">
-          <name>NORMAL</name>
-          <initializer>= 0</initializer>
-          <briefdescription>
-<para>常规访问模式 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___file_1gga99194a9bdc017af4c8530be2975b4693a39403cd282d944abcd4f14996cb71bcb" prot="public">
-          <name>SEQUENTIAL</name>
-          <briefdescription>
-<para>顺序访问模式 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___file_1gga99194a9bdc017af4c8530be2975b4693a170e02e86972c2be8559884cc3c12254" prot="public">
-          <name>RANDOM</name>
-          <briefdescription>
-<para>随机访问模式 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <briefdescription>
-<para>内存映射文件访问提示枚举 </para>
-        </briefdescription>
-        <detaileddescription>
-<para>为内存映射文件提供访问模式的提示，用于优化性能。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="261" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="261" bodyend="265"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="typedef">
-      <memberdef kind="typedef" id="group___file_1gaa33b95e3608d6dcceeff522a621c61e0" prot="public" static="no">
-        <type>::DWORD</type>
-        <definition>using neforce::fud_t = 
-
-::DWORD</definition>
-        <argsstring></argsstring>
-        <name>fud_t</name>
-        <qualifiedname>neforce::fud_t</qualifiedname>
-        <briefdescription>
-<para>文件描述符类型 </para>
-        </briefdescription>
-        <detaileddescription>
-<para>跨平台的文件描述符类型定义。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="41" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="41" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="206" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="206" bodyend="220"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
-      <memberdef kind="function" id="group___file_1ga8710d33ac0dab018c3a080d12104d9dd" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group___file_1ga1cf689c56e29efa59ada1ce73dda186b" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>file_access</type>
         <definition>file_access neforce::operator|</definition>
-        <argsstring>(file_access a, file_access b)</argsstring>
+        <argsstring>(file_access a, file_access b) noexcept</argsstring>
         <name>operator|</name>
         <qualifiedname>neforce::operator|</qualifiedname>
         <param>
@@ -609,12 +483,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="69" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="69" bodyend="71"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="57" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="57" bodyend="59"/>
       </memberdef>
-      <memberdef kind="function" id="group___file_1ga0238061eb76f2dd8f6a8ec31e94dd71c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group___file_1gae6f409c16f76b6161b587f93d4f21618" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>file_access</type>
         <definition>file_access neforce::operator&amp;</definition>
-        <argsstring>(file_access a, file_access b)</argsstring>
+        <argsstring>(file_access a, file_access b) noexcept</argsstring>
         <name>operator&amp;</name>
         <qualifiedname>neforce::operator&amp;</qualifiedname>
         <param>
@@ -631,12 +505,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="73" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="73" bodyend="75"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="61" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="61" bodyend="63"/>
       </memberdef>
-      <memberdef kind="function" id="group___file_1ga251c5adbba6f50e9e1ad166035bc8b7d" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group___file_1ga2997f9f89c1294a3ebcfdc072de88a59" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>file_shared</type>
         <definition>file_shared neforce::operator|</definition>
-        <argsstring>(file_shared a, file_shared b)</argsstring>
+        <argsstring>(file_shared a, file_shared b) noexcept</argsstring>
         <name>operator|</name>
         <qualifiedname>neforce::operator|</qualifiedname>
         <param>
@@ -653,12 +527,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="102" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="102" bodyend="104"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="90" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="90" bodyend="92"/>
       </memberdef>
-      <memberdef kind="function" id="group___file_1gae76f625ae7531d2778d25e84d4b1459e" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group___file_1gad1acd1e9f19c428585251716dca6fe90" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>file_shared</type>
         <definition>file_shared neforce::operator&amp;</definition>
-        <argsstring>(file_shared a, file_shared b)</argsstring>
+        <argsstring>(file_shared a, file_shared b) noexcept</argsstring>
         <name>operator&amp;</name>
         <qualifiedname>neforce::operator&amp;</qualifiedname>
         <param>
@@ -675,12 +549,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="106" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="106" bodyend="108"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="94" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="94" bodyend="96"/>
       </memberdef>
-      <memberdef kind="function" id="group___file_1ga0edaad94cacf802a94efb73ff5dce776" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group___file_1gaabed13a40754d03b68fc1402eabb5642" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>file_creation</type>
         <definition>file_creation neforce::operator|</definition>
-        <argsstring>(file_creation a, file_creation b)</argsstring>
+        <argsstring>(file_creation a, file_creation b) noexcept</argsstring>
         <name>operator|</name>
         <qualifiedname>neforce::operator|</qualifiedname>
         <param>
@@ -697,12 +571,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="133" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="133" bodyend="135"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="121" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="121" bodyend="123"/>
       </memberdef>
-      <memberdef kind="function" id="group___file_1ga54ba2fd8f5436bb3d8e0c39cbb729c3e" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group___file_1gaf0e3bced40220c43f225638ea1994cc9" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>file_creation</type>
         <definition>file_creation neforce::operator&amp;</definition>
-        <argsstring>(file_creation a, file_creation b)</argsstring>
+        <argsstring>(file_creation a, file_creation b) noexcept</argsstring>
         <name>operator&amp;</name>
         <qualifiedname>neforce::operator&amp;</qualifiedname>
         <param>
@@ -719,12 +593,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="137" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="137" bodyend="139"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="125" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="125" bodyend="127"/>
       </memberdef>
-      <memberdef kind="function" id="group___file_1gaef6fc942f5c7bec118af1c356e88861a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group___file_1ga42f9b799cdac1904d3326c8fadfe6e97" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>file_attri</type>
         <definition>file_attri neforce::operator|</definition>
-        <argsstring>(file_attri a, file_attri b)</argsstring>
+        <argsstring>(file_attri a, file_attri b) noexcept</argsstring>
         <name>operator|</name>
         <qualifiedname>neforce::operator|</qualifiedname>
         <param>
@@ -741,12 +615,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="180" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="180" bodyend="182"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="172" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="172" bodyend="174"/>
       </memberdef>
-      <memberdef kind="function" id="group___file_1ga323337fb6fc02f03aa275ef326fdc16d" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group___file_1ga8b251d7b6753fa06cc67210387325619" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>file_attri</type>
         <definition>file_attri neforce::operator&amp;</definition>
-        <argsstring>(file_attri a, file_attri b)</argsstring>
+        <argsstring>(file_attri a, file_attri b) noexcept</argsstring>
         <name>operator&amp;</name>
         <qualifiedname>neforce::operator&amp;</qualifiedname>
         <param>
@@ -763,12 +637,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="184" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="184" bodyend="186"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="176" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="176" bodyend="178"/>
       </memberdef>
-      <memberdef kind="function" id="group___file_1gaff149dcecd2b7308a4b63040acfaeb69" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group___file_1ga7fb6a3da1d46a82c9e5faf11232c80b4" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>file_lock</type>
         <definition>file_lock neforce::operator|</definition>
-        <argsstring>(file_lock a, file_lock b)</argsstring>
+        <argsstring>(file_lock a, file_lock b) noexcept</argsstring>
         <name>operator|</name>
         <qualifiedname>neforce::operator|</qualifiedname>
         <param>
@@ -785,12 +659,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="230" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="230" bodyend="232"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="222" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="222" bodyend="224"/>
       </memberdef>
-      <memberdef kind="function" id="group___file_1ga0b65d560a644b27c5fae7086669acef6" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group___file_1ga1b07b552ce509d9959ec949130c23edf" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>file_lock</type>
         <definition>file_lock neforce::operator&amp;</definition>
-        <argsstring>(file_lock a, file_lock b)</argsstring>
+        <argsstring>(file_lock a, file_lock b) noexcept</argsstring>
         <name>operator&amp;</name>
         <qualifiedname>neforce::operator&amp;</qualifiedname>
         <param>
@@ -807,7 +681,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="234" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="234" bodyend="236"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" line="226" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/file_constants.hpp" bodystart="226" bodyend="228"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="var">
@@ -817,7 +691,6 @@
         <argsstring></argsstring>
         <name>buffer_size</name>
         <qualifiedname>neforce::path::buffer_size</qualifiedname>
-        <initializer>= 8192</initializer>
         <briefdescription>
 <para>文件操作缓冲区大小 </para>
         </briefdescription>
@@ -834,9 +707,6 @@
         <argsstring></argsstring>
         <name>spliter</name>
         <qualifiedname>neforce::path::spliter</qualifiedname>
-        <initializer>                             =
-
-&quot;\\/&quot;</initializer>
         <briefdescription>
 <para>路径分隔符集合 </para>
         </briefdescription>

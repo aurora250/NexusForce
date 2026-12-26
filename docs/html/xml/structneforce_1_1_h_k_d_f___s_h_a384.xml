@@ -1,0 +1,204 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1_h_k_d_f___s_h_a384" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::HKDF_SHA384</compoundname>
+    <includes refid="hkdf_8hpp" local="no">hkdf.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1_h_k_d_f___s_h_a384_1aaba75e41706a1f234400d4fb13e91562" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::HKDF_SHA384::extract</definition>
+        <argsstring>(const_byte_view salt, const_byte_view ikm)</argsstring>
+        <name>extract</name>
+        <qualifiedname>neforce::HKDF_SHA384::extract</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>salt</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>ikm</declname>
+        </param>
+        <briefdescription>
+<para>HKDF-Extract 从输入密钥材料提取伪随机密钥 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>salt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>盐值，可为空 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ikm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入密钥材料 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>48 字节的伪随机密钥 PRK </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/kdf/hkdf.hpp" line="128" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1_h_k_d_f___s_h_a384_1aea4946c60a843746725e64785890236d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::HKDF_SHA384::expand</definition>
+        <argsstring>(const_byte_view prk, const_byte_view info, size_t length)</argsstring>
+        <name>expand</name>
+        <qualifiedname>neforce::HKDF_SHA384::expand</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>prk</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>info</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>length</declname>
+        </param>
+        <briefdescription>
+<para>HKDF-Expand 将伪随机密钥扩展为指定长度的输出 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>prk</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>伪随机密钥 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>info</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上下文与应用特定信息，可为空 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>length</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望的输出字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>派生出的密钥材料 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当 length 超过 255 × 48 字节时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/kdf/hkdf.hpp" line="138" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1_h_k_d_f___s_h_a384_1af115bbad746b45cb5c12caa886b88ddd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::HKDF_SHA384::derive</definition>
+        <argsstring>(const_byte_view ikm, const_byte_view salt, const_byte_view info, size_t length)</argsstring>
+        <name>derive</name>
+        <qualifiedname>neforce::HKDF_SHA384::derive</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>ikm</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>salt</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>info</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>length</declname>
+        </param>
+        <briefdescription>
+<para>组合执行 Extract 与 Expand </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ikm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入密钥材料 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>salt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>盐值，可为空 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>info</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上下文与应用特定信息，可为空 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>length</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望的输出字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>派生出的密钥材料 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当 length 超过 255 × 48 字节时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/kdf/hkdf.hpp" line="149" column="24"/>
+        <referencedby refid="group___h_k_d_f_1ga6d7717a51697f80602655791320586e7" compoundref="hkdf_8hpp" startline="189" endline="192">neforce::hkdf_sha384</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>基于 HMAC-SHA384 的密钥派生函数 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/kdf/hkdf.hpp" line="121" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/kdf/hkdf.hpp" bodystart="121" bodyend="150"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1_h_k_d_f___s_h_a384_1af115bbad746b45cb5c12caa886b88ddd" prot="public" virt="non-virtual"><scope>neforce::HKDF_SHA384</scope><name>derive</name></member>
+      <member refid="structneforce_1_1_h_k_d_f___s_h_a384_1aea4946c60a843746725e64785890236d" prot="public" virt="non-virtual"><scope>neforce::HKDF_SHA384</scope><name>expand</name></member>
+      <member refid="structneforce_1_1_h_k_d_f___s_h_a384_1aaba75e41706a1f234400d4fb13e91562" prot="public" virt="non-virtual"><scope>neforce::HKDF_SHA384</scope><name>extract</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

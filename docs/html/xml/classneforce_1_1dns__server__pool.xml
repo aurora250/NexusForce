@@ -1,0 +1,643 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1dns__server__pool" kind="class" language="C++" prot="public">
+    <compoundname>neforce::dns_server_pool</compoundname>
+    <includes refid="dns__server__pool_8hpp" local="no">dns_server_pool.hpp</includes>
+    <innerclass refid="structneforce_1_1dns__server__pool_1_1config" prot="public">neforce::dns_server_pool::config</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1dns__server__pool_1adf95bf33a289c1df51c623bcf5512baa" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1dns__server__pool_1_1config" kindref="compound">config</ref></type>
+        <definition>config neforce::dns_server_pool::config_</definition>
+        <argsstring></argsstring>
+        <name>config_</name>
+        <qualifiedname>neforce::dns_server_pool::config_</qualifiedname>
+        <briefdescription>
+<para>服务器池配置 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="81" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1dns__server__pool_1ab58546c503f76cfe97f894588cf3172b" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::dns_server_pool::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>neforce::dns_server_pool::mutex_</qualifiedname>
+        <briefdescription>
+<para>保护服务器状态与随机源 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="82" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1dns__server__pool_1a4a2e9b991ee6dd9ed4eb399206368410" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1dns__server" kindref="compound">dns_server</ref> &gt;</type>
+        <definition>vector&lt;dns_server&gt; neforce::dns_server_pool::servers_</definition>
+        <argsstring></argsstring>
+        <name>servers_</name>
+        <qualifiedname>neforce::dns_server_pool::servers_</qualifiedname>
+        <briefdescription>
+<para>服务器列表 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="83" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1dns__server__pool_1a1a4efc0985423b6ce3e0de0755c75c76" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1random__mt" kindref="compound">random_mt</ref></type>
+        <definition>random_mt neforce::dns_server_pool::rng_</definition>
+        <argsstring></argsstring>
+        <name>rng_</name>
+        <qualifiedname>neforce::dns_server_pool::rng_</qualifiedname>
+        <briefdescription>
+<para>探测随机源 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="84" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="84" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1dns__server__pool_1aef4be26c07625fe9c296f1bb820a0690" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::dns_server_pool::rotate_position_</definition>
+        <argsstring></argsstring>
+        <name>rotate_position_</name>
+        <qualifiedname>neforce::dns_server_pool::rotate_position_</qualifiedname>
+        <briefdescription>
+<para>轮转起点 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="85" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="85" bodyend="85"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1a914c3ac853d1fb751734ff931c856f11" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::dns_server_pool::find_index</definition>
+        <argsstring>(const string &amp;address) const</argsstring>
+        <name>find_index</name>
+        <qualifiedname>neforce::dns_server_pool::find_index</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>address</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="79" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1afe9598b824052be5242a0a557a0c6e58" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dns_server_pool::dns_server_pool</definition>
+        <argsstring>()</argsstring>
+        <name>dns_server_pool</name>
+        <qualifiedname>neforce::dns_server_pool::dns_server_pool</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="88" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1aa8553c571130f02abd2dd3a8800e754b" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dns_server_pool::dns_server_pool</definition>
+        <argsstring>(config config)</argsstring>
+        <name>dns_server_pool</name>
+        <qualifiedname>neforce::dns_server_pool::dns_server_pool</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1dns__server__pool_1_1config" kindref="compound">config</ref></type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>服务器池配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>配置项非法时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="95" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1a1279da816d930f40d30d638ad1ce8cb0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dns_server_pool::dns_server_pool</definition>
+        <argsstring>(const dns_server_pool &amp;)=delete</argsstring>
+        <name>dns_server_pool</name>
+        <qualifiedname>neforce::dns_server_pool::dns_server_pool</qualifiedname>
+        <param>
+          <type>const dns_server_pool &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="97" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1abccc1d4a45bd18c1bfd57700bd876555" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>dns_server_pool &amp;</type>
+        <definition>dns_server_pool &amp; neforce::dns_server_pool::operator=</definition>
+        <argsstring>(const dns_server_pool &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::dns_server_pool::operator=</qualifiedname>
+        <param>
+          <type>const dns_server_pool &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="98" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1a5c9947c0dcd487836f99908886b13cbb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dns_server_pool::dns_server_pool</definition>
+        <argsstring>(dns_server_pool &amp;&amp;)=delete</argsstring>
+        <name>dns_server_pool</name>
+        <qualifiedname>neforce::dns_server_pool::dns_server_pool</qualifiedname>
+        <param>
+          <type>dns_server_pool &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="99" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1a9edf548be91aad9b96d79305ce0a4542" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>dns_server_pool &amp;</type>
+        <definition>dns_server_pool &amp; neforce::dns_server_pool::operator=</definition>
+        <argsstring>(dns_server_pool &amp;&amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::dns_server_pool::operator=</qualifiedname>
+        <param>
+          <type>dns_server_pool &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="100" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1ad9d8fcc61a694f8f187ad984ba1c9940" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::dns_server_pool::add_server</definition>
+        <argsstring>(const string &amp;address, ports port=ports::dns)</argsstring>
+        <name>add_server</name>
+        <qualifiedname>neforce::dns_server_pool::add_server</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>address</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1ports" kindref="compound">ports</ref></type>
+          <declname>port</declname>
+          <defval><ref refid="structneforce_1_1ports_1a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8" kindref="member">ports::dns</ref></defval>
+        </param>
+        <briefdescription>
+<para>添加/更新一台上游服务器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上游地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上游端口 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当地址为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="108" column="10"/>
+        <references refid="structneforce_1_1ports_1a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8" compoundref="ports_8hpp" startline="138">neforce::ports::dns</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1a07450dfeca9eddd9664fc600197b017b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::dns_server_pool::add_server</definition>
+        <argsstring>(const dns_server &amp;server)</argsstring>
+        <name>add_server</name>
+        <qualifiedname>neforce::dns_server_pool::add_server</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__server" kindref="compound">dns_server</ref> &amp;</type>
+          <declname>server</declname>
+        </param>
+        <briefdescription>
+<para>添加/更新一台带初始健康状态的上游服务器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>server</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>服务器描述 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当地址为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="115" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1abc767c3a9aa0e34533faf1713eb60b42" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::dns_server_pool::set_servers</definition>
+        <argsstring>(const vector&lt; string &gt; &amp;addresses, ports port=ports::dns)</argsstring>
+        <name>set_servers</name>
+        <qualifiedname>neforce::dns_server_pool::set_servers</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &amp;</type>
+          <declname>addresses</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1ports" kindref="compound">ports</ref></type>
+          <declname>port</declname>
+          <defval><ref refid="structneforce_1_1ports_1a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8" kindref="member">ports::dns</ref></defval>
+        </param>
+        <briefdescription>
+<para>替换全部上游服务器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>addresses</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上游地址列表 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>统一的上游端口 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当任一地址为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>所有既有健康状态都会被丢弃 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="124" column="10"/>
+        <references refid="structneforce_1_1ports_1a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8" compoundref="ports_8hpp" startline="138">neforce::ports::dns</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1a1894069fafd04e1081a3da38aa524113" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::dns_server_pool::set_servers</definition>
+        <argsstring>(const vector&lt; dns_server &gt; &amp;servers)</argsstring>
+        <name>set_servers</name>
+        <qualifiedname>neforce::dns_server_pool::set_servers</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1dns__server" kindref="compound">dns_server</ref> &gt; &amp;</type>
+          <declname>servers</declname>
+        </param>
+        <briefdescription>
+<para>替换全部上游服务器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>servers</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>服务器列表 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当任一地址为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="131" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1ac45de1364000fb77070735b218c299f8" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1dns__server" kindref="compound">dns_server</ref> &gt;</type>
+        <definition>vector&lt; dns_server &gt; neforce::dns_server_pool::candidates</definition>
+        <argsstring>()</argsstring>
+        <name>candidates</name>
+        <qualifiedname>neforce::dns_server_pool::candidates</qualifiedname>
+        <briefdescription>
+<para>产生候选上游列表 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>可用服务器按健康度排序，隔离服务器按探测概率追加在末尾 </para>
+</simplesect>
+<simplesect kind="note"><para>返回的是服务器状态副本，本次返回的服务器 last_used 会被更新 </para>
+</simplesect>
+<simplesect kind="note"><para>健康度依次比较连续失败次数、RTT EMA 与最后使用时间，越健康越靠前 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="139" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1afc0b4013599805659f0a7a15db10b137" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::dns_server_pool::record_success</definition>
+        <argsstring>(const string &amp;address, milliseconds rtt)</argsstring>
+        <name>record_success</name>
+        <qualifiedname>neforce::dns_server_pool::record_success</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>address</declname>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>rtt</declname>
+        </param>
+        <briefdescription>
+<para>记录一次查询成功 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上游地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rtt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本次查询往返时延，负值按 0 处理 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="146" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1a4563634de44421c8162c322a83fd4040" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::dns_server_pool::record_failure</definition>
+        <argsstring>(const string &amp;address)</argsstring>
+        <name>record_failure</name>
+        <qualifiedname>neforce::dns_server_pool::record_failure</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>address</declname>
+        </param>
+        <briefdescription>
+<para>记录一次查询失败 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上游地址 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="152" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1acc569b62b09687a5400dfa18a0559d37" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::dns_server_pool::timeout_for</definition>
+        <argsstring>(const string &amp;address) const</argsstring>
+        <name>timeout_for</name>
+        <qualifiedname>neforce::dns_server_pool::timeout_for</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>address</declname>
+        </param>
+        <briefdescription>
+<para>获取指定上游的建议超时 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上游地址 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>无 RTT 样本时为 default_timeout，否则为 5 倍 RTT EMA，每次连续失败再翻倍，最终夹取到 [min_timeout, max_timeout] </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="159" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1a0074518785b6aa96b3ec9522ab100027" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::dns_server_pool::reset</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>reset</name>
+        <qualifiedname>neforce::dns_server_pool::reset</qualifiedname>
+        <briefdescription>
+<para>重置全部健康状态 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>保留服务器列表 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="165" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1a9adc619f3d398bc01bad73128487f970" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1dns__server" kindref="compound">dns_server</ref> &gt;</type>
+        <definition>vector&lt; dns_server &gt; neforce::dns_server_pool::snapshot</definition>
+        <argsstring>() const</argsstring>
+        <name>snapshot</name>
+        <qualifiedname>neforce::dns_server_pool::snapshot</qualifiedname>
+        <briefdescription>
+<para>获取全部服务器的状态快照 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>按添加顺序排列的服务器状态副本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="171" column="13"/>
+        <references refid="classneforce_1_1dns__server__pool_1a9adc619f3d398bc01bad73128487f970">snapshot</references>
+        <referencedby refid="classneforce_1_1dns__server__pool_1a9adc619f3d398bc01bad73128487f970">snapshot</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1ab6b8ce2fa64fd402da9b68f0d4be0219" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::dns_server_pool::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>neforce::dns_server_pool::size</qualifiedname>
+        <briefdescription>
+<para>获取服务器数量 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>池中服务器数量 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="177" column="13"/>
+        <references refid="classneforce_1_1dns__server__pool_1ab6b8ce2fa64fd402da9b68f0d4be0219">size</references>
+        <referencedby refid="classneforce_1_1dns__server__pool_1ab6b8ce2fa64fd402da9b68f0d4be0219">size</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__server__pool_1ac4e5a6e271e93f856006a655baa7db14" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::dns_server_pool::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>neforce::dns_server_pool::empty</qualifiedname>
+        <briefdescription>
+<para>检查服务器池是否为空 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>为空返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="183" column="11"/>
+        <references refid="classneforce_1_1dns__server__pool_1ac4e5a6e271e93f856006a655baa7db14">empty</references>
+        <referencedby refid="classneforce_1_1dns__server__pool_1ac4e5a6e271e93f856006a655baa7db14">empty</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>DNS 上游服务器池 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>负责选择可用上游、隔离故障上游并给出每条上游的动态超时建议。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="61" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="61" bodyend="184"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1dns__server__pool_1ad9d8fcc61a694f8f187ad984ba1c9940" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>add_server</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1a07450dfeca9eddd9664fc600197b017b" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>add_server</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1ac45de1364000fb77070735b218c299f8" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>candidates</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1adf95bf33a289c1df51c623bcf5512baa" prot="private" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>config_</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1afe9598b824052be5242a0a557a0c6e58" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>dns_server_pool</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1aa8553c571130f02abd2dd3a8800e754b" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>dns_server_pool</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1a1279da816d930f40d30d638ad1ce8cb0" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>dns_server_pool</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1a5c9947c0dcd487836f99908886b13cbb" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>dns_server_pool</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1ac4e5a6e271e93f856006a655baa7db14" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>empty</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1a914c3ac853d1fb751734ff931c856f11" prot="private" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>find_index</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1ab58546c503f76cfe97f894588cf3172b" prot="private" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>mutex_</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1abccc1d4a45bd18c1bfd57700bd876555" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1a9edf548be91aad9b96d79305ce0a4542" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1a4563634de44421c8162c322a83fd4040" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>record_failure</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1afc0b4013599805659f0a7a15db10b137" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>record_success</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1a0074518785b6aa96b3ec9522ab100027" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>reset</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1a1a4efc0985423b6ce3e0de0755c75c76" prot="private" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>rng_</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1aef4be26c07625fe9c296f1bb820a0690" prot="private" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>rotate_position_</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1a4a2e9b991ee6dd9ed4eb399206368410" prot="private" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>servers_</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1abc767c3a9aa0e34533faf1713eb60b42" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>set_servers</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1a1894069fafd04e1081a3da38aa524113" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>set_servers</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1ab6b8ce2fa64fd402da9b68f0d4be0219" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>size</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1a9adc619f3d398bc01bad73128487f970" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>snapshot</name></member>
+      <member refid="classneforce_1_1dns__server__pool_1acc569b62b09687a5400dfa18a0559d37" prot="public" virt="non-virtual"><scope>neforce::dns_server_pool</scope><name>timeout_for</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

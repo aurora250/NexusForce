@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1http_1_1multipart__parser" kind="class" language="C++" prot="public">
     <compoundname>neforce::http::multipart_parser</compoundname>
     <includes refid="multipart__parser_8hpp" local="no">multipart_parser.hpp</includes>
+    <innerclass refid="structneforce_1_1http_1_1multipart__parser_1_1field" prot="public">neforce::http::multipart_parser::field</innerclass>
     <sectiondef kind="public-attrib">
       <memberdef kind="variable" id="classneforce_1_1http_1_1multipart__parser_1a6ca30de399171b61e3a86ded2341f382" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
@@ -10,7 +11,6 @@
         <argsstring></argsstring>
         <name>max_field_size</name>
         <qualifiedname>neforce::http::multipart_parser::max_field_size</qualifiedname>
-        <initializer>{10_MB}</initializer>
         <briefdescription>
 <para>最大单字段大小 </para>
         </briefdescription>
@@ -18,15 +18,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="44" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" bodystart="44" bodyend="44"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="73" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" bodystart="73" bodyend="73"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1multipart__parser_1aeccc3b961e2d3cc3481cbdba85e0d807" prot="public" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::http::multipart_parser::max_fields</definition>
         <argsstring></argsstring>
         <name>max_fields</name>
         <qualifiedname>neforce::http::multipart_parser::max_fields</qualifiedname>
-        <initializer>{256}</initializer>
         <briefdescription>
 <para>最大字段数 </para>
         </briefdescription>
@@ -34,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="46" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" bodystart="46" bodyend="46"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="74" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" bodystart="74" bodyend="74"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1multipart__parser_1a8107e14e70184ae0135fea725839e240" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
@@ -42,7 +41,6 @@
         <argsstring></argsstring>
         <name>max_total_size</name>
         <qualifiedname>neforce::http::multipart_parser::max_total_size</qualifiedname>
-        <initializer>{100_MB}</initializer>
         <briefdescription>
 <para>最大总请求体大小 </para>
         </briefdescription>
@@ -50,7 +48,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="48" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" bodystart="48" bodyend="48"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="75" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" bodystart="75" bodyend="75"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1multipart__parser_1a175a0b803746cc896afd036588e5d491" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
+        <definition>byte_size neforce::http::multipart_parser::max_header_size</definition>
+        <argsstring></argsstring>
+        <name>max_header_size</name>
+        <qualifiedname>neforce::http::multipart_parser::max_header_size</qualifiedname>
+        <briefdescription>
+<para>最大单 part 头部大小 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="76" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" bodystart="76" bodyend="76"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -66,12 +79,79 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="50" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="79" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1multipart__parser_1af889d800f8237469d8593f9ba586e634" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1http_1_1multipart__field" kindref="compound">multipart_field</ref> &gt;</type>
-        <definition>vector&lt; multipart_field &gt; neforce::http::multipart_parser::parse</definition>
-        <argsstring>(string_view body, string_view boundary)</argsstring>
+      <memberdef kind="function" id="classneforce_1_1http_1_1multipart__parser_1a441a593b3209b865020cad94a2981344" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::multipart_parser::parse</definition>
+        <argsstring>(string_view content_type, string_view body, vector&lt; field &gt; &amp;fields, multipart_error &amp;error) const</argsstring>
+        <name>parse</name>
+        <qualifiedname>neforce::http::multipart_parser::parse</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>content_type</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>body</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1http_1_1multipart__parser_1_1field" kindref="compound">field</ref> &gt; &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga193f37a18c778ceb7dbff16598179a4a" kindref="member">multipart_error</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+<para>严格解析 multipart 请求 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>content_type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完整的 Content-Type 头值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>body</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始请求体 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fields</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出字段列表 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出错误类别 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>完全解析成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="89" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1multipart__parser_1a8072097bb5f7089dbfb671d9812ecd78" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1http_1_1multipart__parser_1_1field" kindref="compound">field</ref> &gt;</type>
+        <definition>vector&lt; field &gt; neforce::http::multipart_parser::parse</definition>
+        <argsstring>(string_view body, string_view boundary, multipart_error &amp;error) const</argsstring>
         <name>parse</name>
         <qualifiedname>neforce::http::multipart_parser::parse</qualifiedname>
         <param>
@@ -82,8 +162,12 @@
           <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>boundary</declname>
         </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga193f37a18c778ceb7dbff16598179a4a" kindref="member">multipart_error</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
         <briefdescription>
-<para>解析multipart请求体 </para>
+<para>严格解析 multipart 请求 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -99,32 +183,48 @@
 <parametername>boundary</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Content-Type中的boundary值（不含&quot;--&quot;前缀） </para>
+<para>Content-Type 中的 boundary 值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出错误类别 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>解析出的字段列表，解析失败返回空vector </para>
+<simplesect kind="return"><para>解析出的字段列表 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="58" column="12"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="99" column="13"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="classneforce_1_1http_1_1multipart__parser_1aa0d9ce1595c7ccedfc965264a8f8e72e" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
-        <definition>static string_view neforce::http::multipart_parser::extract_boundary</definition>
-        <argsstring>(string_view content_type)</argsstring>
+      <memberdef kind="function" id="classneforce_1_1http_1_1multipart__parser_1aade18822326a3210798cdf96c4edf8e4" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::http::multipart_parser::extract_boundary</definition>
+        <argsstring>(string_view content_type, string &amp;boundary, multipart_error &amp;error)</argsstring>
         <name>extract_boundary</name>
         <qualifiedname>neforce::http::multipart_parser::extract_boundary</qualifiedname>
         <param>
           <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
           <declname>content_type</declname>
         </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>boundary</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga193f37a18c778ceb7dbff16598179a4a" kindref="member">multipart_error</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
         <briefdescription>
-<para>从Content-Type头提取boundary </para>
+<para>从 Content-Type 头严格提取并校验 boundary </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -132,24 +232,108 @@
 <parametername>content_type</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Content-Type头值 </para>
+<para>Content-Type 头值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>boundary</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出 boundary 值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出错误类别 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>boundary值，不存在返回空string_view </para>
+<simplesect kind="return"><para>成功返回 true </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="65" column="25"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="108" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1multipart__parser_1a0ecf8b3313415a649036e86c7bd6cfae" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::http::multipart_parser::is_valid_boundary</definition>
+        <argsstring>(string_view boundary) noexcept</argsstring>
+        <name>is_valid_boundary</name>
+        <qualifiedname>neforce::http::multipart_parser::is_valid_boundary</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>boundary</declname>
+        </param>
+        <briefdescription>
+<para>校验 boundary 是否符合 RFC 2046 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>boundary</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>boundary 值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>合法返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="115" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1multipart__parser_1a7f07d8ce57eb1f372c5f76e547d2435f" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::http::multipart_parser::normalize_filename</definition>
+        <argsstring>(string_view filename)</argsstring>
+        <name>normalize_filename</name>
+        <qualifiedname>neforce::http::multipart_parser::normalize_filename</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>filename</declname>
+        </param>
+        <briefdescription>
+<para>把客户端提供的文件名归一化为安全的 basename </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>filename</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始文件名 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>仅含 basename 的文件名，危险内容被剔除 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="122" column="20"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>multipart/form-data 解析器 </para>
     </briefdescription>
     <detaileddescription>
-<para>解析 HTTP multipart/form-data 请求体。 支持文件上传字段和普通表单字段。 </para>
+<para>使用示例： <programlisting><codeline><highlight class="normal">multipart_parser<sp/>parser;</highlight></codeline>
+<codeline><highlight class="normal">vector&lt;multipart_field&gt;<sp/>fields;</highlight></codeline>
+<codeline><highlight class="normal"><ref refid="group___h_t_t_p_1ga193f37a18c778ceb7dbff16598179a4a" kindref="member">multipart_error</ref><sp/><ref refid="group___h_t_t_p_session_1gga31fe9509dd15a46a416dc7e41a4b5df2acb5e100e5a9a3e7f6d1fd97512215282" kindref="member">error</ref><sp/>=<sp/><ref refid="group___h_t_t_p_1gga193f37a18c778ceb7dbff16598179a4aa334c4a4c42fdb79d7ebc3e73b517e6f8" kindref="member">multipart_error::none</ref>;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!parser.parse(request.content_type(),<sp/>request.body,<sp/>fields,<sp/>error))<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>respond_400(multipart_error_message(error));</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting> </para>
     </detaileddescription>
     <collaborationgraph>
       <node id="2">
@@ -165,6 +349,7 @@
         <link refid="classneforce_1_1http_1_1multipart__parser"/>
         <childnode refid="2" relation="usage">
           <edgelabel>max_field_size</edgelabel>
+          <edgelabel>max_header_size</edgelabel>
           <edgelabel>max_total_size</edgelabel>
         </childnode>
       </node>
@@ -195,14 +380,18 @@
         <link refid="structneforce_1_1istringify"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="41" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" bodystart="41" bodyend="66"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" line="56" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/multipart_parser.hpp" bodystart="56" bodyend="123"/>
     <listofallmembers>
-      <member refid="classneforce_1_1http_1_1multipart__parser_1aa0d9ce1595c7ccedfc965264a8f8e72e" prot="public" virt="non-virtual"><scope>neforce::http::multipart_parser</scope><name>extract_boundary</name></member>
+      <member refid="classneforce_1_1http_1_1multipart__parser_1aade18822326a3210798cdf96c4edf8e4" prot="public" virt="non-virtual"><scope>neforce::http::multipart_parser</scope><name>extract_boundary</name></member>
+      <member refid="classneforce_1_1http_1_1multipart__parser_1a0ecf8b3313415a649036e86c7bd6cfae" prot="public" virt="non-virtual"><scope>neforce::http::multipart_parser</scope><name>is_valid_boundary</name></member>
       <member refid="classneforce_1_1http_1_1multipart__parser_1a6ca30de399171b61e3a86ded2341f382" prot="public" virt="non-virtual"><scope>neforce::http::multipart_parser</scope><name>max_field_size</name></member>
       <member refid="classneforce_1_1http_1_1multipart__parser_1aeccc3b961e2d3cc3481cbdba85e0d807" prot="public" virt="non-virtual"><scope>neforce::http::multipart_parser</scope><name>max_fields</name></member>
+      <member refid="classneforce_1_1http_1_1multipart__parser_1a175a0b803746cc896afd036588e5d491" prot="public" virt="non-virtual"><scope>neforce::http::multipart_parser</scope><name>max_header_size</name></member>
       <member refid="classneforce_1_1http_1_1multipart__parser_1a8107e14e70184ae0135fea725839e240" prot="public" virt="non-virtual"><scope>neforce::http::multipart_parser</scope><name>max_total_size</name></member>
       <member refid="classneforce_1_1http_1_1multipart__parser_1a94d7347276c9f63e96213c7389e21126" prot="public" virt="non-virtual"><scope>neforce::http::multipart_parser</scope><name>multipart_parser</name></member>
-      <member refid="classneforce_1_1http_1_1multipart__parser_1af889d800f8237469d8593f9ba586e634" prot="public" virt="non-virtual"><scope>neforce::http::multipart_parser</scope><name>parse</name></member>
+      <member refid="classneforce_1_1http_1_1multipart__parser_1a7f07d8ce57eb1f372c5f76e547d2435f" prot="public" virt="non-virtual"><scope>neforce::http::multipart_parser</scope><name>normalize_filename</name></member>
+      <member refid="classneforce_1_1http_1_1multipart__parser_1a441a593b3209b865020cad94a2981344" prot="public" virt="non-virtual"><scope>neforce::http::multipart_parser</scope><name>parse</name></member>
+      <member refid="classneforce_1_1http_1_1multipart__parser_1a8072097bb5f7089dbfb671d9812ecd78" prot="public" virt="non-virtual"><scope>neforce::http::multipart_parser</scope><name>parse</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

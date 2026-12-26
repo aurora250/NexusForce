@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::path_tree类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1path__tree.html','','classneforce_1_1path__tree-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1path__tree.html','','classneforce_1_1path__tree-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -112,20 +133,20 @@ $(function(){initNavTree('classneforce_1_1path__tree.html','','classneforce_1_1p
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
-<tr class="memitem:ad5a9c3450e6d1558aa194177ae18aa57" id="r_ad5a9c3450e6d1558aa194177ae18aa57"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ad5a9c3450e6d1558aa194177ae18aa57">node_type</a> : uint8_t { <a class="el" href="#ad5a9c3450e6d1558aa194177ae18aa57aad921d60486366258809553a3db49a4a">unknown</a> = 0
-, <a class="el" href="#ad5a9c3450e6d1558aa194177ae18aa57a5f8f22b8cdbaeee8cf857673a9b6ba20">directory</a> = 1
-, <a class="el" href="#ad5a9c3450e6d1558aa194177ae18aa57a8c7dd922ad47494fc02c388e12c00eac">file</a> = 2
-, <a class="el" href="#ad5a9c3450e6d1558aa194177ae18aa57aa978acc8a7ae15f49f58f3495f0d85ba">symlink</a> = 3
+<tr class="memitem:ad5a9c3450e6d1558aa194177ae18aa57" id="r_ad5a9c3450e6d1558aa194177ae18aa57"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ad5a9c3450e6d1558aa194177ae18aa57">node_type</a> : uint8_t { <a class="el" href="#ad5a9c3450e6d1558aa194177ae18aa57aad921d60486366258809553a3db49a4a">unknown</a>
+, <a class="el" href="#ad5a9c3450e6d1558aa194177ae18aa57a5f8f22b8cdbaeee8cf857673a9b6ba20">directory</a>
+, <a class="el" href="#ad5a9c3450e6d1558aa194177ae18aa57a8c7dd922ad47494fc02c388e12c00eac">file</a>
+, <a class="el" href="#ad5a9c3450e6d1558aa194177ae18aa57aa978acc8a7ae15f49f58f3495f0d85ba">symlink</a>
  }</td></tr>
 <tr class="memdesc:ad5a9c3450e6d1558aa194177ae18aa57"><td class="mdescLeft">&#160;</td><td class="mdescRight">节点类型枚举  <a href="#ad5a9c3450e6d1558aa194177ae18aa57">更多...</a><br /></td></tr>
-<tr class="memitem:affc45f7889a0fcbb701a61d5465ff880" id="r_affc45f7889a0fcbb701a61d5465ff880"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#affc45f7889a0fcbb701a61d5465ff880">visit_result</a> : uint8_t { <a class="el" href="#affc45f7889a0fcbb701a61d5465ff880ac0dfc2c94bd5e3e0e48e9084ef8cc0e2">proceed</a> = 0
-, <a class="el" href="#affc45f7889a0fcbb701a61d5465ff880a08b43519a7e36ee4c6c5615d1663bcfd">skip</a> = 1
-, <a class="el" href="#affc45f7889a0fcbb701a61d5465ff880aef399b2d446bb37b7c32ad2cc1b6045b">stop</a> = 2
+<tr class="memitem:affc45f7889a0fcbb701a61d5465ff880" id="r_affc45f7889a0fcbb701a61d5465ff880"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#affc45f7889a0fcbb701a61d5465ff880">visit_result</a> : uint8_t { <a class="el" href="#affc45f7889a0fcbb701a61d5465ff880ac0dfc2c94bd5e3e0e48e9084ef8cc0e2">proceed</a>
+, <a class="el" href="#affc45f7889a0fcbb701a61d5465ff880a08b43519a7e36ee4c6c5615d1663bcfd">skip</a>
+, <a class="el" href="#affc45f7889a0fcbb701a61d5465ff880aef399b2d446bb37b7c32ad2cc1b6045b">stop</a>
  }</td></tr>
 <tr class="memdesc:affc45f7889a0fcbb701a61d5465ff880"><td class="mdescLeft">&#160;</td><td class="mdescRight">遍历控制指令  <a href="#affc45f7889a0fcbb701a61d5465ff880">更多...</a><br /></td></tr>
-<tr class="memitem:ae0ebfc7cab40110c6a0105267bc1b019" id="r_ae0ebfc7cab40110c6a0105267bc1b019"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a> = <a class="el" href="classneforce_1_1function.html">function</a>&lt;<a class="el" href="#affc45f7889a0fcbb701a61d5465ff880">visit_result</a>(const <a class="el" href="classneforce_1_1path__tree_1_1node.html">node</a>&amp;)&gt;</td></tr>
+<tr class="memitem:ae0ebfc7cab40110c6a0105267bc1b019" id="r_ae0ebfc7cab40110c6a0105267bc1b019"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a></td></tr>
 <tr class="memdesc:ae0ebfc7cab40110c6a0105267bc1b019"><td class="mdescLeft">&#160;</td><td class="mdescRight">节点访问回调类型  <br /></td></tr>
-<tr class="memitem:a0d463eafcae55a9367fe6cd28b82ef03" id="r_a0d463eafcae55a9367fe6cd28b82ef03"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a0d463eafcae55a9367fe6cd28b82ef03">filter</a> = <a class="el" href="classneforce_1_1function.html">function</a>&lt;bool(const <a class="el" href="classneforce_1_1path__tree_1_1node.html">node</a>&amp;)&gt;</td></tr>
+<tr class="memitem:a0d463eafcae55a9367fe6cd28b82ef03" id="r_a0d463eafcae55a9367fe6cd28b82ef03"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a0d463eafcae55a9367fe6cd28b82ef03">filter</a></td></tr>
 <tr class="memdesc:a0d463eafcae55a9367fe6cd28b82ef03"><td class="mdescLeft">&#160;</td><td class="mdescRight">节点过滤器类型  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -138,9 +159,9 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a5980137b0552bb8ad6dd76a37f7163db" id="r_a5980137b0552bb8ad6dd76a37f7163db"><td class="memItemLeft"><a id="a5980137b0552bb8ad6dd76a37f7163db" name="a5980137b0552bb8ad6dd76a37f7163db"></a>
 bool&#160;</td><td class="memItemRight"><b>empty</b> () const noexcept</td></tr>
 <tr class="memdesc:a5980137b0552bb8ad6dd76a37f7163db"><td class="mdescLeft">&#160;</td><td class="mdescRight">树是否为空 <br /></td></tr>
-<tr class="memitem:af6fd0d1764ed35bcc1a0fc3fd863ba70" id="r_af6fd0d1764ed35bcc1a0fc3fd863ba70"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#af6fd0d1764ed35bcc1a0fc3fd863ba70">size</a> () const</td></tr>
+<tr class="memitem:af6fd0d1764ed35bcc1a0fc3fd863ba70" id="r_af6fd0d1764ed35bcc1a0fc3fd863ba70"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#af6fd0d1764ed35bcc1a0fc3fd863ba70">size</a> () const</td></tr>
 <tr class="memdesc:af6fd0d1764ed35bcc1a0fc3fd863ba70"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取树中节点总数  <br /></td></tr>
-<tr class="memitem:a95d1f4f1174a25fc2a28ccf5e56bec1f" id="r_a95d1f4f1174a25fc2a28ccf5e56bec1f"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a95d1f4f1174a25fc2a28ccf5e56bec1f">max_depth</a> () const</td></tr>
+<tr class="memitem:a95d1f4f1174a25fc2a28ccf5e56bec1f" id="r_a95d1f4f1174a25fc2a28ccf5e56bec1f"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a95d1f4f1174a25fc2a28ccf5e56bec1f">max_depth</a> () const</td></tr>
 <tr class="memdesc:a95d1f4f1174a25fc2a28ccf5e56bec1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取树的最大深度  <br /></td></tr>
 <tr class="memitem:a0480c1d974d857cf15dceb3a29564597" id="r_a0480c1d974d857cf15dceb3a29564597"><td class="memItemLeft"><a class="el" href="classneforce_1_1path__tree_1_1node.html#accb30526f0028ad737eb6957527b2242">node::ptr</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0480c1d974d857cf15dceb3a29564597">find</a> (const <a class="el" href="classneforce_1_1path.html">path</a> &amp;p) const</td></tr>
 <tr class="memdesc:a0480c1d974d857cf15dceb3a29564597"><td class="mdescLeft">&#160;</td><td class="mdescRight">通过绝对路径查找节点  <br /></td></tr>
@@ -150,13 +171,13 @@ bool&#160;</td><td class="memItemRight"><b>empty</b> () const noexcept</td></tr>
 <tr class="memdesc:a672386c59b627829ff75c578f8e82186"><td class="mdescLeft">&#160;</td><td class="mdescRight">通过过滤器查找所有匹配节点  <br /></td></tr>
 <tr class="memitem:a8fe3c82114c7f9cc0f78655739c4cf64" id="r_a8fe3c82114c7f9cc0f78655739c4cf64"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="classneforce_1_1path__tree_1_1node.html#accb30526f0028ad737eb6957527b2242">node::ptr</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8fe3c82114c7f9cc0f78655739c4cf64">find_by_extension</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> ext) const</td></tr>
 <tr class="memdesc:a8fe3c82114c7f9cc0f78655739c4cf64"><td class="mdescLeft">&#160;</td><td class="mdescRight">通过扩展名查找所有文件节点  <br /></td></tr>
-<tr class="memitem:ab7dc7e60ab0fd890ade5fe92b95a3625" id="r_ab7dc7e60ab0fd890ade5fe92b95a3625"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab7dc7e60ab0fd890ade5fe92b95a3625">traverse_dfs</a> (const <a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a> &amp;<a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a>) const</td></tr>
+<tr class="memitem:ab7dc7e60ab0fd890ade5fe92b95a3625" id="r_ab7dc7e60ab0fd890ade5fe92b95a3625"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab7dc7e60ab0fd890ade5fe92b95a3625">traverse_dfs</a> (const visitor<a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a> &amp;visitor<a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a>) const</td></tr>
 <tr class="memdesc:ab7dc7e60ab0fd890ade5fe92b95a3625"><td class="mdescLeft">&#160;</td><td class="mdescRight">深度优先遍历（前序）  <br /></td></tr>
-<tr class="memitem:a28e23f34d88f8b40501cf6b298cbca1f" id="r_a28e23f34d88f8b40501cf6b298cbca1f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a28e23f34d88f8b40501cf6b298cbca1f">traverse_bfs</a> (const <a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a> &amp;<a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a>) const</td></tr>
+<tr class="memitem:a28e23f34d88f8b40501cf6b298cbca1f" id="r_a28e23f34d88f8b40501cf6b298cbca1f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a28e23f34d88f8b40501cf6b298cbca1f">traverse_bfs</a> (const visitor<a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a> &amp;visitor<a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a>) const</td></tr>
 <tr class="memdesc:a28e23f34d88f8b40501cf6b298cbca1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">广度优先遍历  <br /></td></tr>
-<tr class="memitem:a0b0e4d0905d930eea8a21afa315700b8" id="r_a0b0e4d0905d930eea8a21afa315700b8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0b0e4d0905d930eea8a21afa315700b8">traverse_files</a> (const <a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a> &amp;<a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a>) const</td></tr>
+<tr class="memitem:a0b0e4d0905d930eea8a21afa315700b8" id="r_a0b0e4d0905d930eea8a21afa315700b8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0b0e4d0905d930eea8a21afa315700b8">traverse_files</a> (const visitor<a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a> &amp;visitor<a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a>) const</td></tr>
 <tr class="memdesc:a0b0e4d0905d930eea8a21afa315700b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">仅遍历文件节点（深度优先）  <br /></td></tr>
-<tr class="memitem:a7e8d1933ebb4899bad1b088cc3b47218" id="r_a7e8d1933ebb4899bad1b088cc3b47218"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7e8d1933ebb4899bad1b088cc3b47218">traverse_dirs</a> (const <a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a> &amp;<a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a>) const</td></tr>
+<tr class="memitem:a7e8d1933ebb4899bad1b088cc3b47218" id="r_a7e8d1933ebb4899bad1b088cc3b47218"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7e8d1933ebb4899bad1b088cc3b47218">traverse_dirs</a> (const visitor<a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a> &amp;visitor<a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">visitor</a>) const</td></tr>
 <tr class="memdesc:a7e8d1933ebb4899bad1b088cc3b47218"><td class="mdescLeft">&#160;</td><td class="mdescRight">仅遍历目录节点（深度优先）  <br /></td></tr>
 <tr class="memitem:a720c0cdb5fec44b05f06c91c182789cd" id="r_a720c0cdb5fec44b05f06c91c182789cd"><td class="memItemLeft"><a class="el" href="classneforce_1_1path__tree_1_1node.html#accb30526f0028ad737eb6957527b2242">node::ptr</a>&#160;</td><td class="memItemRight"><a class="el" href="#a720c0cdb5fec44b05f06c91c182789cd">insert</a> (const <a class="el" href="classneforce_1_1path.html">path</a> &amp;p, <a class="el" href="#ad5a9c3450e6d1558aa194177ae18aa57">node_type</a> type=<a class="el" href="#ad5a9c3450e6d1558aa194177ae18aa57a8c7dd922ad47494fc02c388e12c00eac">node_type::file</a>)</td></tr>
 <tr class="memdesc:a720c0cdb5fec44b05f06c91c182789cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">手动插入路径节点  <br /></td></tr>
@@ -178,13 +199,13 @@ bool&#160;</td><td class="memItemRight"><b>empty</b> () const noexcept</td></tr>
 <tr class="memdesc:a2b040fbf39a207c277f53e30f94c3c06"><td class="mdescLeft">&#160;</td><td class="mdescRight">将树格式化为可读字符串  <br /></td></tr>
 <tr class="memitem:a4b8401ce21d18a4eba2cf817ddc0e98e" id="r_a4b8401ce21d18a4eba2cf817ddc0e98e"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4b8401ce21d18a4eba2cf817ddc0e98e">to_string</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> indent) const</td></tr>
 <tr class="memdesc:a4b8401ce21d18a4eba2cf817ddc0e98e"><td class="mdescLeft">&#160;</td><td class="mdescRight">将树格式化为可读字符串  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1istringify"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1istringify')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1istringify.html">neforce::istringify&lt; path_tree &gt;</a></td></tr>
-<tr class="memitem:abf57029b9f1cdf55ffaaf90c506a0dc3 inherit pub_methods_structneforce_1_1istringify" id="r_abf57029b9f1cdf55ffaaf90c506a0dc3"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1istringify.html#abf57029b9f1cdf55ffaaf90c506a0dc3">to_string</a> () const</td></tr>
-<tr class="memdesc:abf57029b9f1cdf55ffaaf90c506a0dc3 inherit pub_methods_structneforce_1_1istringify"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换为字符串  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1istringify"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1istringify.html">neforce::istringify&lt; path_tree &gt;</a></td></tr>
+<tr class="memitem:abf57029b9f1cdf55ffaaf90c506a0dc3 pub_methods_structneforce_1_1istringify" id="r_abf57029b9f1cdf55ffaaf90c506a0dc3"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1istringify.html#abf57029b9f1cdf55ffaaf90c506a0dc3">to_string</a> () const</td></tr>
+<tr class="memdesc:abf57029b9f1cdf55ffaaf90c506a0dc3 pub_methods_structneforce_1_1istringify"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换为字符串  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
-<tr class="memitem:adf22d97deca74e9b6379c20af5474168" id="r_adf22d97deca74e9b6379c20af5474168"><td class="memItemLeft">static path_tree&#160;</td><td class="memItemRight"><a class="el" href="#adf22d97deca74e9b6379c20af5474168">scan</a> (const <a class="el" href="classneforce_1_1path.html">path</a> &amp;<a class="el" href="#a3873c116e84b47c79867b7d06ff1b0e9">root</a>, const <a class="el" href="structneforce_1_1path__tree_1_1scan__options.html">scan_options</a> &amp;options)</td></tr>
+<tr class="memitem:adf22d97deca74e9b6379c20af5474168" id="r_adf22d97deca74e9b6379c20af5474168"><td class="memItemLeft">static path_tree&#160;</td><td class="memItemRight"><a class="el" href="#adf22d97deca74e9b6379c20af5474168">scan</a> (const <a class="el" href="classneforce_1_1path.html">path</a> &amp;root, const <a class="el" href="structneforce_1_1path__tree_1_1scan__options.html">scan_options</a> &amp;options)</td></tr>
 <tr class="memdesc:adf22d97deca74e9b6379c20af5474168"><td class="mdescLeft">&#160;</td><td class="mdescRight">从文件系统扫描构建路径树  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -207,7 +228,7 @@ bool&#160;</td><td class="memItemRight"><b>empty</b> () const noexcept</td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#a0d463eafcae55a9367fe6cd28b82ef03">neforce::path_tree::filter</a> = <a class="el" href="classneforce_1_1function.html">function</a>&lt;bool(const <a class="el" href="classneforce_1_1path__tree_1_1node.html">node</a>&amp;)&gt;</td>
+          <td class="memname">using <a class="el" href="#a0d463eafcae55a9367fe6cd28b82ef03">neforce::path_tree::filter</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -226,7 +247,7 @@ bool&#160;</td><td class="memItemRight"><b>empty</b> () const noexcept</td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">neforce::path_tree::visitor</a> = <a class="el" href="classneforce_1_1function.html">function</a>&lt;<a class="el" href="#affc45f7889a0fcbb701a61d5465ff880">visit_result</a>(const <a class="el" href="classneforce_1_1path__tree_1_1node.html">node</a>&amp;)&gt;</td>
+          <td class="memname">using <a class="el" href="#ae0ebfc7cab40110c6a0105267bc1b019">neforce::path_tree::visitor</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -341,9 +362,9 @@ bool&#160;</td><td class="memItemRight"><b>empty</b> () const noexcept</td></tr>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="path__tree_8hpp_source.html">path_tree.hpp</a> 第 <a class="el" href="path__tree_8hpp_source.html#l00211">211</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="path__tree_8hpp_source.html">path_tree.hpp</a> 第 <a class="el" href="path__tree_8hpp_source.html#l00210">210</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shared__ptr_8hpp_source.html#l00849">neforce::make_shared()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="file__constants_8hpp_source.html#l00142">directory</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00849">neforce::make_shared()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -612,7 +633,7 @@ bool&#160;</td><td class="memItemRight"><b>empty</b> () const noexcept</td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::path_tree::max_depth </td>
+          <td class="memname">size_t neforce::path_tree::max_depth </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -755,7 +776,7 @@ bool&#160;</td><td class="memItemRight"><b>empty</b> () const noexcept</td></tr>
 <dl class="section return"><dt>返回</dt><dd>构建好的路径树</dd></dl>
 <p>递归扫描给定路径下的所有文件和目录， 根据选项进行过滤和深度控制。 </p>
 
-<p class="reference">引用了 <a class="el" href="path__tree_8hpp_source.html#l00231">root()</a> , 以及 <a class="el" href="#adf22d97deca74e9b6379c20af5474168">scan()</a>.</p>
+<p class="reference">引用了 <a class="el" href="path__tree_8hpp_source.html#l00230">root()</a> , 以及 <a class="el" href="#adf22d97deca74e9b6379c20af5474168">scan()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="#adf22d97deca74e9b6379c20af5474168">scan()</a>.</p>
 
@@ -771,7 +792,7 @@ bool&#160;</td><td class="memItemRight"><b>empty</b> () const noexcept</td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::path_tree::size </td>
+          <td class="memname">size_t neforce::path_tree::size </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -1004,7 +1025,7 @@ bool&#160;</td><td class="memItemRight"><b>empty</b> () const noexcept</td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1path__tree.html">path_tree</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

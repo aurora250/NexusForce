@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___plugin" kind="group">
     <compoundname>Plugin</compoundname>
     <title>插件</title>
@@ -25,68 +25,14 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/plugin/iplugin.hpp" line="155" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/plugin/iplugin.hpp" bodystart="155" bodyend="-1"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="func">
-      <memberdef kind="function" id="group___plugin_1gacc30f46adda4b5fce81a8ed81ca292e6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>iplugin *</type>
-        <definition>iplugin * neforce::create_plugin</definition>
-        <argsstring>()</argsstring>
-        <name>create_plugin</name>
-        <qualifiedname>neforce::create_plugin</qualifiedname>
-        <briefdescription>
-<para>创建插件实例 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>指向新创建的插件对象的指针</para>
-</simplesect>
-此函数必须由插件实现并导出，用于创建插件实例。 返回的指针将由 destroy_plugin 函数销毁。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_entry.hpp" line="45" column="20" declfile="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_entry.hpp" declline="45" declcolumn="20"/>
-        <references refid="group___plugin_1gacc30f46adda4b5fce81a8ed81ca292e6">neforce::create_plugin</references>
-        <referencedby refid="group___plugin_1gacc30f46adda4b5fce81a8ed81ca292e6">neforce::create_plugin</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="group___plugin_1gad7adaf72e0a7e6ae7dfd0eba89279952" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void neforce::destroy_plugin</definition>
-        <argsstring>(iplugin *p)</argsstring>
-        <name>destroy_plugin</name>
-        <qualifiedname>neforce::destroy_plugin</qualifiedname>
-        <param>
-          <type>iplugin *</type>
-          <declname>p</declname>
-        </param>
-        <briefdescription>
-<para>销毁插件实例 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>p</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>要销毁的插件对象指针</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-此函数必须由插件实现并导出，用于销毁通过 create_plugin 创建的插件对象。释放所有相关资源。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_entry.hpp" line="54" column="17" declfile="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_entry.hpp" declline="54" declcolumn="17"/>
-        <references refid="group___plugin_1gad7adaf72e0a7e6ae7dfd0eba89279952">neforce::destroy_plugin</references>
-        <referencedby refid="group___plugin_1gad7adaf72e0a7e6ae7dfd0eba89279952">neforce::destroy_plugin</referencedby>
-      </memberdef>
-    </sectiondef>
     <sectiondef kind="define">
       <memberdef kind="define" id="group___plugin_1gaf25d3a0e4b54927bc59ad58466f31dcc" prot="public" static="no">
         <name>NEFORCE_PLUGIN_CREATE_FUNC</name>
-        <initializer>&quot;create_plugin&quot;</initializer>
         <briefdescription>
 <para>插件创建函数名称 </para>
         </briefdescription>
         <detaileddescription>
-<para>插件必须导出的创建函数名，用于实例化插件对象。 </para>
+<para>插件必须导出的创建函数名，用于实例化插件对象。 该函数无参数，返回新创建的插件对象指针，指针所有权移交插件管理器。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -94,16 +40,30 @@
       </memberdef>
       <memberdef kind="define" id="group___plugin_1gad609af93bddb00f7c05edb56b9dc08bf" prot="public" static="no">
         <name>NEFORCE_PLUGIN_DESTROY_FUNC</name>
-        <initializer>&quot;destroy_plugin&quot;</initializer>
         <briefdescription>
 <para>插件销毁函数名称 </para>
         </briefdescription>
         <detaileddescription>
-<para>插件必须导出的销毁函数名，用于释放插件对象。 </para>
+<para>插件必须导出的销毁函数名，用于释放插件对象。 该函数接收创建函数返回的指针并释放其全部资源。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_entry.hpp" line="36" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_entry.hpp" bodystart="36" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_entry.hpp" line="37" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_entry.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group___plugin_1ga20bd79dc9d88527673c06ee08867383a" prot="public" static="no">
+        <name>NEFORCE_PLUGIN_EXPORT</name>
+        <briefdescription>
+<para>插件入口点导出属性 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>同时给出 C 链接与动态库导出属性，插件定义入口函数时必须使用。</para>
+<para><simplesect kind="note"><para>缺少该属性时符号名会被修饰或对外不可见，插件管理器将无法解析入口点。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_entry.hpp" line="48" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/plugin/plugin_entry.hpp" bodystart="48" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

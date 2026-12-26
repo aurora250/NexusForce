@@ -1,0 +1,251 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: smtp_security.hpp 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('smtp__security_8hpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">smtp_security.hpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>SMTP 安全组件：SPF、DKIM、DMARC 与反垃圾过滤  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="dns__resolver_8hpp_source.html">NeForce/network/dns/dns_resolver.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="smtp__session_8hpp_source.html">NeForce/network/smtp/smtp_session.hpp</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+smtp_security.hpp 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="smtp__security_8hpp__incl.svg" width="5784" height="1126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="smtp__security_8hpp_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Aspf_5Fresult" id="r_neforce_3A_3Aspf_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1spf__result.html">neforce::spf_result</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SPF 检查结果  <a href="structneforce_1_1spf__result.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aspf_5Foptions" id="r_neforce_3A_3Aspf_5Foptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1spf__options.html">neforce::spf_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SPF 检查选项  <a href="structneforce_1_1spf__options.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aspf_5Fchecker" id="r_neforce_3A_3Aspf_5Fchecker"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1spf__checker.html">neforce::spf_checker</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SPF 检查器  <a href="classneforce_1_1spf__checker.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adkim_5Fresult" id="r_neforce_3A_3Adkim_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dkim__result.html">neforce::dkim_result</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 验证结果  <a href="structneforce_1_1dkim__result.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adkim_5Fverifier" id="r_neforce_3A_3Adkim_5Fverifier"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dkim__verifier.html">neforce::dkim_verifier</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 验证器  <a href="classneforce_1_1dkim__verifier.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adkim_5Fsigning_5Foptions" id="r_neforce_3A_3Adkim_5Fsigning_5Foptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dkim__signing__options.html">neforce::dkim_signing_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 签名选项  <a href="structneforce_1_1dkim__signing__options.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adkim_5Fsigner" id="r_neforce_3A_3Adkim_5Fsigner"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dkim__signer.html">neforce::dkim_signer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 签名器  <a href="classneforce_1_1dkim__signer.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Ffo_5Foptions" id="r_neforce_3A_3Admarc_5Ffo_5Foptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__fo__options.html">neforce::dmarc_fo_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC fo= 失败报告选项  <a href="structneforce_1_1dmarc__fo__options.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Foptions" id="r_neforce_3A_3Admarc_5Foptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__options.html">neforce::dmarc_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 评估选项  <a href="structneforce_1_1dmarc__options.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Fresult" id="r_neforce_3A_3Admarc_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__result.html">neforce::dmarc_result</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 评估结果  <a href="structneforce_1_1dmarc__result.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Freport_5Fdkim_5Fauth" id="r_neforce_3A_3Admarc_5Freport_5Fdkim_5Fauth"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__report__dkim__auth.html">neforce::dmarc_report_dkim_auth</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 聚合报告中的 DKIM 认证结果  <a href="structneforce_1_1dmarc__report__dkim__auth.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Freport_5Fspf_5Fauth" id="r_neforce_3A_3Admarc_5Freport_5Fspf_5Fauth"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__report__spf__auth.html">neforce::dmarc_report_spf_auth</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 聚合报告中的 SPF 认证结果  <a href="structneforce_1_1dmarc__report__spf__auth.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Freport_5Frecord" id="r_neforce_3A_3Admarc_5Freport_5Frecord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__report__record.html">neforce::dmarc_report_record</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 聚合报告中的单条消息聚合记录  <a href="structneforce_1_1dmarc__report__record.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Faggregate_5Freport" id="r_neforce_3A_3Admarc_5Faggregate_5Freport"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dmarc__aggregate__report.html">neforce::dmarc_aggregate_report</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 聚合反馈报告  <a href="structneforce_1_1dmarc__aggregate__report.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Admarc_5Fevaluator" id="r_neforce_3A_3Admarc_5Fevaluator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dmarc__evaluator.html">neforce::dmarc_evaluator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 评估器  <a href="classneforce_1_1dmarc__evaluator.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aspam_5Ffilter" id="r_neforce_3A_3Aspam_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1spam__filter.html">neforce::spam_filter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">基于规则的可配置反垃圾过滤器  <a href="classneforce_1_1spam__filter.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aspam_5Ffilter_3A_3Aconfig" id="r_neforce_3A_3Aspam_5Ffilter_3A_3Aconfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1spam__filter_1_1config.html">neforce::spam_filter::config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">反垃圾过滤配置  <a href="structneforce_1_1spam__filter_1_1config.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+类型定义</h2></td></tr>
+<tr class="memitem:ga220baec833cce54f342825807f0bcb9f" id="r_ga220baec833cce54f342825807f0bcb9f"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#ga220baec833cce54f342825807f0bcb9f">neforce::spf_record_provider</a></td></tr>
+<tr class="memdesc:ga220baec833cce54f342825807f0bcb9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">SPF 记录查询回调  <br /></td></tr>
+<tr class="memitem:ga6cb5d4c003fe6dc245339ed861954c0d" id="r_ga6cb5d4c003fe6dc245339ed861954c0d"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#ga6cb5d4c003fe6dc245339ed861954c0d">neforce::dkim_key_provider</a></td></tr>
+<tr class="memdesc:ga6cb5d4c003fe6dc245339ed861954c0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 公钥记录查询回调  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:ga60f12325c277507ee3927408b860b2ef" id="r_ga60f12325c277507ee3927408b860b2ef"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#ga60f12325c277507ee3927408b860b2ef">neforce::spf_status</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="group___s_m_t_p.html#gga60f12325c277507ee3927408b860b2efa334c4a4c42fdb79d7ebc3e73b517e6f8">spf_status::none</a>
+, <a class="el" href="group___s_m_t_p.html#gga60f12325c277507ee3927408b860b2efa5da248ea6840aca1ae2b417b17982a89">spf_status::neutral</a>
+, <a class="el" href="group___s_m_t_p.html#gga60f12325c277507ee3927408b860b2efa1a1dc91c907325c69271ddf0c944bc72">spf_status::pass</a>
+, <a class="el" href="group___s_m_t_p.html#gga60f12325c277507ee3927408b860b2efae11185b6e35c1b767174dc988aa0f179">spf_status::fail</a>
+, <br />
+&#160;&#160;<a class="el" href="group___s_m_t_p.html#gga60f12325c277507ee3927408b860b2efaed02227be063a0620edafdc631565cef">spf_status::softfail</a>
+, <a class="el" href="group___s_m_t_p.html#gga60f12325c277507ee3927408b860b2efaaa55126724fd1ef8e94cf2a81ae9d8f9">spf_status::temperror</a>
+, <a class="el" href="group___s_m_t_p.html#gga60f12325c277507ee3927408b860b2efa13057a1595ca4dc549b1bdd4a98705c0">spf_status::permerror</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga60f12325c277507ee3927408b860b2ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">SPF 检查结果状态  <a href="group___s_m_t_p.html#ga60f12325c277507ee3927408b860b2ef">更多...</a><br /></td></tr>
+<tr class="memitem:ga8df3083f3ab3ceaa47cf3158ff227df1" id="r_ga8df3083f3ab3ceaa47cf3158ff227df1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#ga8df3083f3ab3ceaa47cf3158ff227df1">neforce::dkim_status</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="group___s_m_t_p.html#gga8df3083f3ab3ceaa47cf3158ff227df1a334c4a4c42fdb79d7ebc3e73b517e6f8">dkim_status::none</a>
+, <a class="el" href="group___s_m_t_p.html#gga8df3083f3ab3ceaa47cf3158ff227df1a1a1dc91c907325c69271ddf0c944bc72">dkim_status::pass</a>
+, <a class="el" href="group___s_m_t_p.html#gga8df3083f3ab3ceaa47cf3158ff227df1ae11185b6e35c1b767174dc988aa0f179">dkim_status::fail</a>
+, <a class="el" href="group___s_m_t_p.html#gga8df3083f3ab3ceaa47cf3158ff227df1aaa55126724fd1ef8e94cf2a81ae9d8f9">dkim_status::temperror</a>
+, <br />
+&#160;&#160;<a class="el" href="group___s_m_t_p.html#gga8df3083f3ab3ceaa47cf3158ff227df1a13057a1595ca4dc549b1bdd4a98705c0">dkim_status::permerror</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga8df3083f3ab3ceaa47cf3158ff227df1"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 验证结果状态  <a href="group___s_m_t_p.html#ga8df3083f3ab3ceaa47cf3158ff227df1">更多...</a><br /></td></tr>
+<tr class="memitem:ga2a51913bf222578379b4adbce39a89fd" id="r_ga2a51913bf222578379b4adbce39a89fd"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#ga2a51913bf222578379b4adbce39a89fd">neforce::dkim_canonicalization</a> : uint8_t { <a class="el" href="group___s_m_t_p.html#gga2a51913bf222578379b4adbce39a89fda8dbdda48fb8748d6746f1965824e966a">dkim_canonicalization::simple</a>
+, <a class="el" href="group___s_m_t_p.html#gga2a51913bf222578379b4adbce39a89fda81f32be24a2a62fc472cc43edc97e65b">dkim_canonicalization::relaxed</a>
+ }</td></tr>
+<tr class="memdesc:ga2a51913bf222578379b4adbce39a89fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">DKIM 规范化算法  <a href="group___s_m_t_p.html#ga2a51913bf222578379b4adbce39a89fd">更多...</a><br /></td></tr>
+<tr class="memitem:gaaef8dc7570cb70e53f8abbe774685d62" id="r_gaaef8dc7570cb70e53f8abbe774685d62"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#gaaef8dc7570cb70e53f8abbe774685d62">neforce::dmarc_policy</a> : uint8_t { <a class="el" href="group___s_m_t_p.html#ggaaef8dc7570cb70e53f8abbe774685d62a334c4a4c42fdb79d7ebc3e73b517e6f8">dmarc_policy::none</a>
+, <a class="el" href="group___s_m_t_p.html#ggaaef8dc7570cb70e53f8abbe774685d62a9a05c48bfca44f5680d1897c28c744c2">dmarc_policy::quarantine</a>
+, <a class="el" href="group___s_m_t_p.html#ggaaef8dc7570cb70e53f8abbe774685d62a6bfaf02d9f3b165809fb7f056665a6bd">dmarc_policy::reject</a>
+ }</td></tr>
+<tr class="memdesc:gaaef8dc7570cb70e53f8abbe774685d62"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 处置策略  <a href="group___s_m_t_p.html#gaaef8dc7570cb70e53f8abbe774685d62">更多...</a><br /></td></tr>
+<tr class="memitem:ga35513e1a8c38b825c0aaa2a6e305c74e" id="r_ga35513e1a8c38b825c0aaa2a6e305c74e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#ga35513e1a8c38b825c0aaa2a6e305c74e">neforce::dmarc_alignment_mode</a> : uint8_t { <a class="el" href="group___s_m_t_p.html#gga35513e1a8c38b825c0aaa2a6e305c74ea81f32be24a2a62fc472cc43edc97e65b">dmarc_alignment_mode::relaxed</a>
+, <a class="el" href="group___s_m_t_p.html#gga35513e1a8c38b825c0aaa2a6e305c74ea2133fd717402a7966ee88d06f9e0b792">dmarc_alignment_mode::strict</a>
+ }</td></tr>
+<tr class="memdesc:ga35513e1a8c38b825c0aaa2a6e305c74e"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMARC 对齐模式  <a href="group___s_m_t_p.html#ga35513e1a8c38b825c0aaa2a6e305c74e">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:gaa4da87f29d3970f68e9a07b2b4db198f" id="r_gaa4da87f29d3970f68e9a07b2b4db198f"><td class="memItemLeft"><a class="el" href="structneforce_1_1dkim__result.html">dkim_result</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#gaa4da87f29d3970f68e9a07b2b4db198f">neforce::verify_dkim</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> raw_message, dns::dns_resolver &amp;resolver)</td></tr>
+<tr class="memdesc:gaa4da87f29d3970f68e9a07b2b4db198f"><td class="mdescLeft">&#160;</td><td class="mdescRight">验证邮件的 DKIM 签名  <br /></td></tr>
+<tr class="memitem:ga8f50deb116296296f7c1f8c0f2242770" id="r_ga8f50deb116296296f7c1f8c0f2242770"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#ga8f50deb116296296f7c1f8c0f2242770">neforce::sign_dkim</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> raw_message, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> private_key_pem, const <a class="el" href="structneforce_1_1dkim__signing__options.html">dkim_signing_options</a> &amp;options)</td></tr>
+<tr class="memdesc:ga8f50deb116296296f7c1f8c0f2242770"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用 PEM 私钥为邮件签名  <br /></td></tr>
+<tr class="memitem:gaed6970556dc50e32c1b99c567e9c6e9c" id="r_gaed6970556dc50e32c1b99c567e9c6e9c"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#gaed6970556dc50e32c1b99c567e9c6e9c">neforce::build_dmarc_aggregate_report_xml</a> (const <a class="el" href="structneforce_1_1dmarc__aggregate__report.html">dmarc_aggregate_report</a> &amp;report)</td></tr>
+<tr class="memdesc:gaed6970556dc50e32c1b99c567e9c6e9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造 DMARC 聚合报告 XML  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>SMTP 安全组件：SPF、DKIM、DMARC 与反垃圾过滤 </p>
+<p>在 SMTP 会话/邮件投递链路上提供发件人身份认证与基础反垃圾能力。</p>
+<h1 class="doxsection"><a class="anchor" id="smtp_security_standards"></a>
+对齐的国际标准</h1>
+<ul>
+<li>**RFC 7208**：Sender Policy Framework (SPF) <a href="https://www.rfc-editor.org/rfc/rfc7208.html">https://www.rfc-editor.org/rfc/rfc7208.html</a></li>
+<li>**RFC 6376**：DomainKeys Identified Mail (DKIM) Signatures <a href="https://www.rfc-editor.org/rfc/rfc6376.html">https://www.rfc-editor.org/rfc/rfc6376.html</a></li>
+<li>**RFC 8463**：Ed25519-SHA256 DKIM 签名算法 <a href="https://www.rfc-editor.org/rfc/rfc8463.html">https://www.rfc-editor.org/rfc/rfc8463.html</a></li>
+<li>**RFC 7489**：Domain-based Message Authentication, Reporting, and Conformance (DMARC) <a href="https://www.rfc-editor.org/rfc/rfc7489.html">https://www.rfc-editor.org/rfc/rfc7489.html</a> </li>
+</ul>
+
+<p class="definition">在文件 <a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a> 中定义.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>smtp</b></li><li class="navelem"><a href="smtp__security_8hpp.html">smtp_security.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

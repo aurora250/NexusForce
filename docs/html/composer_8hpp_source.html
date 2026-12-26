@@ -1,0 +1,314 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: composer.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('composer_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">composer.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="composer_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_TUI_COMPONENT_COMPOSER_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_TUI_COMPONENT_COMPOSER_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="component_8hpp.html">NeForce/tui/component/component.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="select__list_8hpp.html">NeForce/tui/component/select_list.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="text__area_8hpp.html">NeForce/tui/component/text_area.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="element_8hpp.html">NeForce/tui/dom/element.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>NEFORCE_BEGIN_TUI__</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>NEFORCE_BEGIN_COMPONENTS__</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="};">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1completion__item.html">   33</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1completion__item.html">completion_item</a> {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1completion__item.html#a0a0eeb9283446a0222d26aa5cd739b78">   34</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1completion__item.html#a0a0eeb9283446a0222d26aa5cd739b78">label</a>;  </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1completion__item.html#aad4470b38eca1538d4a5dccc8cc4bccd">   35</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1completion__item.html#aad4470b38eca1538d4a5dccc8cc4bccd">detail</a>; </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1completion__item.html#a91eec131a8a2dd30fb7689590d6d5e1d">   36</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1completion__item.html#a91eec131a8a2dd30fb7689590d6d5e1d">insert</a>; </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>};</div>
+</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="};">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1completion__request.html">   42</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1completion__request.html">completion_request</a> {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1completion__request.html#a1c31eb84a6f647f93d52bee8c7304853">   43</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1completion__request.html#a1c31eb84a6f647f93d52bee8c7304853">query</a>;      </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1completion__request.html#aad0d00981853868b4e34ac7bc27ad3cb">   44</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1completion__request.html#aad0d00981853868b4e34ac7bc27ad3cb">cursor</a> = 0; </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>};</div>
+</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="};">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="group___components.html#gaa85f7f4c3920e7125d4402d7b84fa4b1">   50</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___components.html#gaa85f7f4c3920e7125d4402d7b84fa4b1">composer_phase</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="group___components.html#ggaa85f7f4c3920e7125d4402d7b84fa4b1aec2f993aec2c27fc750119ab17b16cdb">   51</a></span>    idle,    </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="group___components.html#ggaa85f7f4c3920e7125d4402d7b84fa4b1a75101dcdfc88455bcafc9e53e0b06689">   52</a></span>    <a class="code hl_enumvalue" href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4a75101dcdfc88455bcafc9e53e0b06689">running</a>, </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>};</div>
+</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="};">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html">   58</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1composer__option.html">composer_option</a> {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#ab5fff3a4d462f96a95a2bc5200f43ad5">   59</a></span>    <a class="code hl_class" href="classneforce_1_1tui_1_1state.html">state&lt;string&gt;</a>* <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#ab5fff3a4d462f96a95a2bc5200f43ad5">text</a> = <span class="keyword">nullptr</span>;     </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a21cced122d7aefc578a6c43b71d70729">   60</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a21cced122d7aefc578a6c43b71d70729">placeholder</a>;                </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a717cc3caa3bdfb3ca3445db984774721">   61</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a717cc3caa3bdfb3ca3445db984774721">hint</a>;                       </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a3f035ee441fead5c758d90781ae6505c">   62</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a3f035ee441fead5c758d90781ae6505c">running_hint</a>;               </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#ad9ca5644720f4de31078be9ee4ff7a0c">   63</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#ad9ca5644720f4de31078be9ee4ff7a0c">visible_completions</a> = 6;       </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#ac983cf2db32459c77052f73ea17e19c5">   64</a></span>    <span class="keywordtype">char32_t</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#ac983cf2db32459c77052f73ea17e19c5">trigger</a> = U<span class="charliteral">&#39;/&#39;</span>;           </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a111524df6a51af77979ac1a3026c2a2e">   65</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a111524df6a51af77979ac1a3026c2a2e">trigger_at_line_start</a> = <span class="keyword">true</span>; </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a8aaa3ea1d13d5c263d94770f0e463f79">   66</a></span>    function&lt;void(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1completion__request.html">completion_request</a>&amp;, <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;completion_item&gt;</a>&amp;)&gt; <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a8aaa3ea1d13d5c263d94770f0e463f79">complete</a>; </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a271de709f1437cf2cd2ce3d23dce41a5">   67</a></span>    function&lt;void(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp;)&gt; <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a271de709f1437cf2cd2ce3d23dce41a5">on_submit</a>;                                      </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a1791740eba288da3bf89decbfef98864">   68</a></span>    function&lt;void()&gt; <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a1791740eba288da3bf89decbfef98864">on_interrupt</a>;                                                </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#ade75750d15713df31228f0b24b835f78">   69</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#ade75750d15713df31228f0b24b835f78">style</a>;                                                             </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#ae38a5636e8ea4f2e9aefc65489de3df2">   70</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#ae38a5636e8ea4f2e9aefc65489de3df2">bar_style</a>;                                                         </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a353e08627cbe17a2d52c4a4b44d400da">   71</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a353e08627cbe17a2d52c4a4b44d400da">history_limit</a> = 100;                                                   </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a8681e9c1b2bc69a1442cf7ea30d94c07">   72</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a8681e9c1b2bc69a1442cf7ea30d94c07">submit_on_enter</a> = <span class="keyword">true</span>; </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a6a482f4da9cbddf40cc3b03651511aca">   73</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1composer__option.html#a6a482f4da9cbddf40cc3b03651511aca">history_enabled</a> = <span class="keyword">true</span>; </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>};</div>
+</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
+<div class="foldopen" id="foldopen00088" data-start="{" data-end="};">
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html">   88</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#ad05899deda8fa33d820d3b16e41a7d8d">composer</a> final : <span class="keyword">public</span> <a class="code hl_function" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#ad05899deda8fa33d820d3b16e41a7d8d">   94</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#ad05899deda8fa33d820d3b16e41a7d8d">composer</a>(<a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1composer__option.html">composer_option</a> opt = {});</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#aeb5a756ed566d5b2c5261a029a9d9288">  100</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#aeb5a756ed566d5b2c5261a029a9d9288">set_phase</a>(<a class="code hl_enumeration" href="group___components.html#gaa85f7f4c3920e7125d4402d7b84fa4b1">composer_phase</a> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#af9b27ca442a0e67cb23e11e2b03b11bf">phase</a>);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#af9b27ca442a0e67cb23e11e2b03b11bf">  106</a></span>    NEFORCE_NODISCARD <a class="code hl_enumeration" href="group___components.html#gaa85f7f4c3920e7125d4402d7b84fa4b1">composer_phase</a> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#af9b27ca442a0e67cb23e11e2b03b11bf">phase</a>() const noexcept { <span class="keywordflow">return</span> phase_; }</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#ae0c646023f405e9b485c204993b233b1">  112</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#ae0c646023f405e9b485c204993b233b1">set_hint</a>(<span class="keywordtype">string</span> hint);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#ace26f9f2bd13209927572c89ec7bd76f">  118</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#ace26f9f2bd13209927572c89ec7bd76f">text</a>() const noexcept;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#ab0e425413a282924d1dfa0406088a86c">  124</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#ab0e425413a282924d1dfa0406088a86c">set_text</a>(<span class="keywordtype">string</span> value);</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#ab1d32d9ed7e4a57086a1f03c09bbd9ae">  129</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#ab1d32d9ed7e4a57086a1f03c09bbd9ae">submit</a>();</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#aebbaaed90ee9b1298f0e5b85ab62be3c">  135</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#aebbaaed90ee9b1298f0e5b85ab62be3c">history_size</a>() const noexcept;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#a34235c2655d914da45340744b8f06013">  141</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#a34235c2655d914da45340744b8f06013">set_history_limit</a>(<span class="keywordtype">size_t</span> limit);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#aa39844b05b6aaaa156fb0ee93f90c0ea">  147</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#aa39844b05b6aaaa156fb0ee93f90c0ea">set_submit_on_enter</a>(<span class="keywordtype">bool</span> enabled);</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#ab76b9501e7b6899c2e55bf4cd57f0554">  153</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#ab76b9501e7b6899c2e55bf4cd57f0554">completion_open</a>() const noexcept { <span class="keywordflow">return</span> popup_ != <span class="keyword">nullptr</span>; }</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span></div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#a7487b377fc855550c49a6f0833984cb2">  158</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#a7487b377fc855550c49a6f0833984cb2">close_completion</a>();</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#ada93fc40a76f11f2981b2858d1c6d7cb">  164</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#ada93fc40a76f11f2981b2858d1c6d7cb">request_completion</a>();</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#aadc0a62510c410335510060bc996b072">  170</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1tui_1_1components_1_1text__area__view.html">text_area_view</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#aadc0a62510c410335510060bc996b072">editor</a>() noexcept { <span class="keywordflow">return</span> *input_; }</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#a9738f70db8b201e9a61406fc91766e78">  172</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#a9738f70db8b201e9a61406fc91766e78">setup</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#a81cf73cb4418bf44ade7deccdbec6bd2">  179</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#a81cf73cb4418bf44ade7deccdbec6bd2">take_focus</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> </div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#ae52a820870376cbe98f70aea4daac1a3">  181</a></span>    <a class="code hl_class" href="classneforce_1_1tui_1_1element.html">element</a> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#ae52a820870376cbe98f70aea4daac1a3">render</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span> </div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#a24415fd92f72b98967860ce8669e5d4b">  183</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#a24415fd92f72b98967860ce8669e5d4b">on_key</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1key__event.html">key_event</a>&amp; e) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#a71cafd2d55f7ab547808d87448f361e7">  185</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#a71cafd2d55f7ab547808d87448f361e7">on_paste</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1paste__event.html">paste_event</a>&amp; e) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span> </div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1composer.html#a83cecab0c5df28fbda0b305a762d5038">  187</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1composer.html#a83cecab0c5df28fbda0b305a762d5038">focusable</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <span class="keyword">true</span>; }</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span> </div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1composer__option.html">composer_option</a> opt_;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <a class="code hl_class" href="classneforce_1_1tui_1_1state.html">state&lt;string&gt;</a>* text_storage_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <a class="code hl_class" href="classneforce_1_1tui_1_1components_1_1text__area__view.html">text_area_view</a>* input_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <a class="code hl_class" href="classneforce_1_1tui_1_1components_1_1select__list__view.html">select_list_view</a>* popup_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <a class="code hl_enumeration" href="group___components.html#gaa85f7f4c3920e7125d4402d7b84fa4b1">composer_phase</a> phase_ = <a class="code hl_enumvalue" href="group___components.html#ggaa85f7f4c3920e7125d4402d7b84fa4b1aec2f993aec2c27fc750119ab17b16cdb">composer_phase::idle</a>;</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keywordtype">string</span> hint_override_;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keywordtype">size_t</span> trigger_begin_ = 0;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span> </div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> extract_query(<span class="keywordtype">string</span>&amp; query) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    <span class="keywordtype">void</span> refresh_completions();</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="keywordtype">void</span> accept_completion();</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> current_hint() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> history_browsable() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>};</div>
+</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span></div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="group___components.html#gaa27cd93f2e0511234ff8076162fbe27d">  210</a></span><a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;component_base&gt;</a> NEFORCE_API <a class="code hl_function" href="group___components.html#gaa27cd93f2e0511234ff8076162fbe27d">composer_component</a>(<a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1composer__option.html">composer_option</a> opt = {});</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> <span class="comment">// Components</span></div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span> <span class="comment">// TUI</span></div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span> </div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>NEFORCE_END_COMPONENTS__</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_COMPONENT_COMPOSER_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1component__base_html_a9e470e8dfb4b42d81d6d6b33d4535c63"><div class="ttname"><a href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">neforce::tui::component_base::component_base</a></div><div class="ttdeci">component_base()</div><div class="ttdoc">构造组件基类</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_a24415fd92f72b98967860ce8669e5d4b"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#a24415fd92f72b98967860ce8669e5d4b">neforce::tui::components::composer::on_key</a></div><div class="ttdeci">bool on_key(const key_event &amp;e) override</div><div class="ttdoc">键盘事件处理</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_a34235c2655d914da45340744b8f06013"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#a34235c2655d914da45340744b8f06013">neforce::tui::components::composer::set_history_limit</a></div><div class="ttdeci">void set_history_limit(size_t limit)</div><div class="ttdoc">调整提交历史上限</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_a71cafd2d55f7ab547808d87448f361e7"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#a71cafd2d55f7ab547808d87448f361e7">neforce::tui::components::composer::on_paste</a></div><div class="ttdeci">bool on_paste(const paste_event &amp;e) override</div><div class="ttdoc">粘贴事件处理</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_a7487b377fc855550c49a6f0833984cb2"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#a7487b377fc855550c49a6f0833984cb2">neforce::tui::components::composer::close_completion</a></div><div class="ttdeci">void close_completion()</div><div class="ttdoc">关闭补全弹层</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_a81cf73cb4418bf44ade7deccdbec6bd2"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#a81cf73cb4418bf44ade7deccdbec6bd2">neforce::tui::components::composer::take_focus</a></div><div class="ttdeci">void take_focus() override</div><div class="ttdoc">请求焦点</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_a83cecab0c5df28fbda0b305a762d5038"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#a83cecab0c5df28fbda0b305a762d5038">neforce::tui::components::composer::focusable</a></div><div class="ttdeci">bool focusable() const override</div><div class="ttdoc">是否可获取焦点</div><div class="ttdef"><b>定义</b> <a href="#l00187">composer.hpp:187</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_a9738f70db8b201e9a61406fc91766e78"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#a9738f70db8b201e9a61406fc91766e78">neforce::tui::components::composer::setup</a></div><div class="ttdeci">void setup() override</div><div class="ttdoc">挂载回调</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_aa39844b05b6aaaa156fb0ee93f90c0ea"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#aa39844b05b6aaaa156fb0ee93f90c0ea">neforce::tui::components::composer::set_submit_on_enter</a></div><div class="ttdeci">void set_submit_on_enter(bool enabled)</div><div class="ttdoc">设置 Enter 是否直接提交</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_aadc0a62510c410335510060bc996b072"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#aadc0a62510c410335510060bc996b072">neforce::tui::components::composer::editor</a></div><div class="ttdeci">text_area_view &amp; editor() noexcept</div><div class="ttdoc">获取内部编辑器</div><div class="ttdef"><b>定义</b> <a href="#l00170">composer.hpp:170</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_ab0e425413a282924d1dfa0406088a86c"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#ab0e425413a282924d1dfa0406088a86c">neforce::tui::components::composer::set_text</a></div><div class="ttdeci">void set_text(string value)</div><div class="ttdoc">替换文本并清空选区</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_ab1d32d9ed7e4a57086a1f03c09bbd9ae"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#ab1d32d9ed7e4a57086a1f03c09bbd9ae">neforce::tui::components::composer::submit</a></div><div class="ttdeci">void submit()</div><div class="ttdoc">提交当前文本</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_ab76b9501e7b6899c2e55bf4cd57f0554"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#ab76b9501e7b6899c2e55bf4cd57f0554">neforce::tui::components::composer::completion_open</a></div><div class="ttdeci">bool completion_open() const noexcept</div><div class="ttdoc">是否正在显示补全弹层</div><div class="ttdef"><b>定义</b> <a href="#l00153">composer.hpp:153</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_ace26f9f2bd13209927572c89ec7bd76f"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#ace26f9f2bd13209927572c89ec7bd76f">neforce::tui::components::composer::text</a></div><div class="ttdeci">string_view text() const noexcept</div><div class="ttdoc">当前文本</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_ad05899deda8fa33d820d3b16e41a7d8d"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#ad05899deda8fa33d820d3b16e41a7d8d">neforce::tui::components::composer::composer</a></div><div class="ttdeci">composer(composer_option opt={})</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_ada93fc40a76f11f2981b2858d1c6d7cb"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#ada93fc40a76f11f2981b2858d1c6d7cb">neforce::tui::components::composer::request_completion</a></div><div class="ttdeci">bool request_completion()</div><div class="ttdoc">主动请求补全（按当前光标位置计算查询串）</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_ae0c646023f405e9b485c204993b233b1"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#ae0c646023f405e9b485c204993b233b1">neforce::tui::components::composer::set_hint</a></div><div class="ttdeci">void set_hint(string hint)</div><div class="ttdoc">设置右侧提示文本</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_ae52a820870376cbe98f70aea4daac1a3"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#ae52a820870376cbe98f70aea4daac1a3">neforce::tui::components::composer::render</a></div><div class="ttdeci">element render() override</div><div class="ttdoc">声明式渲染</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_aeb5a756ed566d5b2c5261a029a9d9288"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#aeb5a756ed566d5b2c5261a029a9d9288">neforce::tui::components::composer::set_phase</a></div><div class="ttdeci">void set_phase(composer_phase phase)</div><div class="ttdoc">设置阶段</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_aebbaaed90ee9b1298f0e5b85ab62be3c"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#aebbaaed90ee9b1298f0e5b85ab62be3c">neforce::tui::components::composer::history_size</a></div><div class="ttdeci">size_t history_size() const noexcept</div><div class="ttdoc">提交历史条目数</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1composer_html_af9b27ca442a0e67cb23e11e2b03b11bf"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1composer.html#af9b27ca442a0e67cb23e11e2b03b11bf">neforce::tui::components::composer::phase</a></div><div class="ttdeci">composer_phase phase() const noexcept</div><div class="ttdoc">当前阶段</div><div class="ttdef"><b>定义</b> <a href="#l00106">composer.hpp:106</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1select__list__view_html"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1select__list__view.html">neforce::tui::components::select_list_view</a></div><div class="ttdoc">可选择列表组件</div><div class="ttdef"><b>定义</b> <a href="select__list_8hpp_source.html#l00051">select_list.hpp:51</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1text__area__view_html"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1text__area__view.html">neforce::tui::components::text_area_view</a></div><div class="ttdoc">多行文本编辑器</div><div class="ttdef"><b>定义</b> <a href="text__area_8hpp_source.html#l00057">text_area.hpp:57</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1element_html"><div class="ttname"><a href="classneforce_1_1tui_1_1element.html">neforce::tui::element</a></div><div class="ttdoc">虚拟UI元素</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00049">element.hpp:49</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1state_html"><div class="ttname"><a href="classneforce_1_1tui_1_1state.html">neforce::tui::state</a></div><div class="ttdoc">响应式状态变量</div><div class="ttdef"><b>定义</b> <a href="state_8hpp_source.html#l00035">state.hpp:35</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="acomponent_8hpp_html"><div class="ttname"><a href="component_8hpp.html">component.hpp</a></div><div class="ttdoc">TUI组件基类</div></div>
+<div class="ttc" id="aelement_8hpp_html"><div class="ttname"><a href="element_8hpp.html">element.hpp</a></div><div class="ttdoc">虚拟UI元素</div></div>
+<div class="ttc" id="agroup___components_html_gaa27cd93f2e0511234ff8076162fbe27d"><div class="ttname"><a href="group___components.html#gaa27cd93f2e0511234ff8076162fbe27d">neforce::tui::components::composer_component</a></div><div class="ttdeci">unique_ptr&lt; component_base &gt; composer_component(composer_option opt={})</div><div class="ttdoc">创建输入编排组件</div></div>
+<div class="ttc" id="agroup___components_html_gaa85f7f4c3920e7125d4402d7b84fa4b1"><div class="ttname"><a href="group___components.html#gaa85f7f4c3920e7125d4402d7b84fa4b1">neforce::tui::components::composer_phase</a></div><div class="ttdeci">composer_phase</div><div class="ttdoc">输入区阶段</div><div class="ttdef"><b>定义</b> <a href="#l00050">composer.hpp:50</a></div></div>
+<div class="ttc" id="agroup___components_html_ggaa85f7f4c3920e7125d4402d7b84fa4b1aec2f993aec2c27fc750119ab17b16cdb"><div class="ttname"><a href="group___components.html#ggaa85f7f4c3920e7125d4402d7b84fa4b1aec2f993aec2c27fc750119ab17b16cdb">neforce::tui::components::composer_phase::idle</a></div><div class="ttdeci">@ idle</div><div class="ttdoc">空闲，可以提交</div><div class="ttdef"><b>定义</b> <a href="#l00051">composer.hpp:51</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ggab73164e20082f882cc5335ef5d197fa4a75101dcdfc88455bcafc9e53e0b06689"><div class="ttname"><a href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4a75101dcdfc88455bcafc9e53e0b06689">neforce::frame_status::running</a></div><div class="ttdeci">@ running</div><div class="ttdoc">正在执行</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00034">frame.hpp:34</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="aselect__list_8hpp_html"><div class="ttname"><a href="select__list_8hpp.html">select_list.hpp</a></div><div class="ttdoc">可选择列表组件</div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1completion__item_html"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1completion__item.html">neforce::tui::components::completion_item</a></div><div class="ttdoc">补全项</div><div class="ttdef"><b>定义</b> <a href="#l00033">composer.hpp:33</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1completion__item_html_a0a0eeb9283446a0222d26aa5cd739b78"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1completion__item.html#a0a0eeb9283446a0222d26aa5cd739b78">neforce::tui::components::completion_item::label</a></div><div class="ttdeci">string label</div><div class="ttdoc">展示文本</div><div class="ttdef"><b>定义</b> <a href="#l00034">composer.hpp:34</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1completion__item_html_a91eec131a8a2dd30fb7689590d6d5e1d"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1completion__item.html#a91eec131a8a2dd30fb7689590d6d5e1d">neforce::tui::components::completion_item::insert</a></div><div class="ttdeci">string insert</div><div class="ttdoc">接受后插入的文本，空表示使用 label</div><div class="ttdef"><b>定义</b> <a href="#l00036">composer.hpp:36</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1completion__item_html_aad4470b38eca1538d4a5dccc8cc4bccd"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1completion__item.html#aad4470b38eca1538d4a5dccc8cc4bccd">neforce::tui::components::completion_item::detail</a></div><div class="ttdeci">string detail</div><div class="ttdoc">右侧说明（可为空）</div><div class="ttdef"><b>定义</b> <a href="#l00035">composer.hpp:35</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1completion__request_html"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1completion__request.html">neforce::tui::components::completion_request</a></div><div class="ttdoc">补全请求</div><div class="ttdef"><b>定义</b> <a href="#l00042">composer.hpp:42</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1completion__request_html_a1c31eb84a6f647f93d52bee8c7304853"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1completion__request.html#a1c31eb84a6f647f93d52bee8c7304853">neforce::tui::components::completion_request::query</a></div><div class="ttdeci">string query</div><div class="ttdoc">触发符之后到光标之间的查询串</div><div class="ttdef"><b>定义</b> <a href="#l00043">composer.hpp:43</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1completion__request_html_aad0d00981853868b4e34ac7bc27ad3cb"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1completion__request.html#aad0d00981853868b4e34ac7bc27ad3cb">neforce::tui::components::completion_request::cursor</a></div><div class="ttdeci">size_t cursor</div><div class="ttdoc">光标的字节偏移</div><div class="ttdef"><b>定义</b> <a href="#l00044">composer.hpp:44</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html">neforce::tui::components::composer_option</a></div><div class="ttdoc">输入区配置</div><div class="ttdef"><b>定义</b> <a href="#l00058">composer.hpp:58</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_a111524df6a51af77979ac1a3026c2a2e"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#a111524df6a51af77979ac1a3026c2a2e">neforce::tui::components::composer_option::trigger_at_line_start</a></div><div class="ttdeci">bool trigger_at_line_start</div><div class="ttdoc">触发符是否必须位于行首（斜杠命令）</div><div class="ttdef"><b>定义</b> <a href="#l00065">composer.hpp:65</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_a1791740eba288da3bf89decbfef98864"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#a1791740eba288da3bf89decbfef98864">neforce::tui::components::composer_option::on_interrupt</a></div><div class="ttdeci">function&lt; void()&gt; on_interrupt</div><div class="ttdoc">运行中按 Esc 的中断回调</div><div class="ttdef"><b>定义</b> <a href="#l00068">composer.hpp:68</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_a21cced122d7aefc578a6c43b71d70729"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#a21cced122d7aefc578a6c43b71d70729">neforce::tui::components::composer_option::placeholder</a></div><div class="ttdeci">string placeholder</div><div class="ttdoc">占位提示</div><div class="ttdef"><b>定义</b> <a href="#l00060">composer.hpp:60</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_a271de709f1437cf2cd2ce3d23dce41a5"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#a271de709f1437cf2cd2ce3d23dce41a5">neforce::tui::components::composer_option::on_submit</a></div><div class="ttdeci">function&lt; void(const string &amp;)&gt; on_submit</div><div class="ttdoc">提交回调</div><div class="ttdef"><b>定义</b> <a href="#l00067">composer.hpp:67</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_a353e08627cbe17a2d52c4a4b44d400da"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#a353e08627cbe17a2d52c4a4b44d400da">neforce::tui::components::composer_option::history_limit</a></div><div class="ttdeci">size_t history_limit</div><div class="ttdoc">提交历史条数上限，0 表示不记录</div><div class="ttdef"><b>定义</b> <a href="#l00071">composer.hpp:71</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_a3f035ee441fead5c758d90781ae6505c"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#a3f035ee441fead5c758d90781ae6505c">neforce::tui::components::composer_option::running_hint</a></div><div class="ttdeci">string running_hint</div><div class="ttdoc">运行中提示，默认 esc to interrupt</div><div class="ttdef"><b>定义</b> <a href="#l00062">composer.hpp:62</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_a6a482f4da9cbddf40cc3b03651511aca"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#a6a482f4da9cbddf40cc3b03651511aca">neforce::tui::components::composer_option::history_enabled</a></div><div class="ttdeci">bool history_enabled</div><div class="ttdoc">是否启用单行下的 Up/Down 历史浏览</div><div class="ttdef"><b>定义</b> <a href="#l00073">composer.hpp:73</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_a717cc3caa3bdfb3ca3445db984774721"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#a717cc3caa3bdfb3ca3445db984774721">neforce::tui::components::composer_option::hint</a></div><div class="ttdeci">string hint</div><div class="ttdoc">右侧静态提示，默认 enter send · shift+enter newline</div><div class="ttdef"><b>定义</b> <a href="#l00061">composer.hpp:61</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_a8681e9c1b2bc69a1442cf7ea30d94c07"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#a8681e9c1b2bc69a1442cf7ea30d94c07">neforce::tui::components::composer_option::submit_on_enter</a></div><div class="ttdeci">bool submit_on_enter</div><div class="ttdoc">Enter 直接提交；false 时 Enter 换行、Ctrl+Enter 提交</div><div class="ttdef"><b>定义</b> <a href="#l00072">composer.hpp:72</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_a8aaa3ea1d13d5c263d94770f0e463f79"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#a8aaa3ea1d13d5c263d94770f0e463f79">neforce::tui::components::composer_option::complete</a></div><div class="ttdeci">function&lt; void(const completion_request &amp;, vector&lt; completion_item &gt; &amp;)&gt; complete</div><div class="ttdoc">补全提供者</div><div class="ttdef"><b>定义</b> <a href="#l00066">composer.hpp:66</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_ab5fff3a4d462f96a95a2bc5200f43ad5"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#ab5fff3a4d462f96a95a2bc5200f43ad5">neforce::tui::components::composer_option::text</a></div><div class="ttdeci">state&lt; string &gt; * text</div><div class="ttdoc">外部文本状态，空表示由组件内部持有</div><div class="ttdef"><b>定义</b> <a href="#l00059">composer.hpp:59</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_ac983cf2db32459c77052f73ea17e19c5"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#ac983cf2db32459c77052f73ea17e19c5">neforce::tui::components::composer_option::trigger</a></div><div class="ttdeci">char32_t trigger</div><div class="ttdoc">自动触发补全的字符，0 表示不自动触发</div><div class="ttdef"><b>定义</b> <a href="#l00064">composer.hpp:64</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_ad9ca5644720f4de31078be9ee4ff7a0c"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#ad9ca5644720f4de31078be9ee4ff7a0c">neforce::tui::components::composer_option::visible_completions</a></div><div class="ttdeci">int visible_completions</div><div class="ttdoc">补全弹层可视行数</div><div class="ttdef"><b>定义</b> <a href="#l00063">composer.hpp:63</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_ade75750d15713df31228f0b24b835f78"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#ade75750d15713df31228f0b24b835f78">neforce::tui::components::composer_option::style</a></div><div class="ttdeci">tui::style style</div><div class="ttdoc">输入框样式（传给编辑器）</div><div class="ttdef"><b>定义</b> <a href="#l00069">composer.hpp:69</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1composer__option_html_ae38a5636e8ea4f2e9aefc65489de3df2"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1composer__option.html#ae38a5636e8ea4f2e9aefc65489de3df2">neforce::tui::components::composer_option::bar_style</a></div><div class="ttdeci">tui::style bar_style</div><div class="ttdoc">状态行样式</div><div class="ttdef"><b>定义</b> <a href="#l00070">composer.hpp:70</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__event_html"><div class="ttname"><a href="structneforce_1_1tui_1_1key__event.html">neforce::tui::key_event</a></div><div class="ttdoc">键盘事件</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00056">events.hpp:56</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1paste__event_html"><div class="ttname"><a href="structneforce_1_1tui_1_1paste__event.html">neforce::tui::paste_event</a></div><div class="ttdoc">粘贴事件</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00173">events.hpp:173</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html">neforce::tui::style</a></div><div class="ttdoc">样式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00026">style.hpp:26</a></div></div>
+<div class="ttc" id="atext__area_8hpp_html"><div class="ttname"><a href="text__area_8hpp.html">text_area.hpp</a></div><div class="ttdoc">多行文本编辑器组件</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>component</b></li><li class="navelem"><a href="composer_8hpp.html">composer.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

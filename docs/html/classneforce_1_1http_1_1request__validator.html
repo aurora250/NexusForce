@@ -1,0 +1,511 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::http::request_validator类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1request__validator.html','','classneforce_1_1http_1_1request__validator-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::http::request_validator类 参考<span class="mlabels"><span class="mlabel final">final</span></span><div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p_filter.html">HTTP 过滤器</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>声明式请求校验过滤器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="request__validator_8hpp_source.html">request_validator.hpp</a>&gt;</code></p>
+<div class="dynheader">
+类 neforce::http::request_validator 继承关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1http_1_1request__validator__inherit__graph.svg" width="156" height="144"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a6c68a77e80fac9f015696a33367478e7" id="r_a6c68a77e80fac9f015696a33367478e7"><td class="memItemLeft"><a id="a6c68a77e80fac9f015696a33367478e7" name="a6c68a77e80fac9f015696a33367478e7"></a>
+&#160;</td><td class="memItemRight"><b>request_validator</b> ()</td></tr>
+<tr class="memdesc:a6c68a77e80fac9f015696a33367478e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造空校验器 <br /></td></tr>
+<tr class="memitem:af930f1784d702369b3cc2dbed1488f00" id="r_af930f1784d702369b3cc2dbed1488f00"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af930f1784d702369b3cc2dbed1488f00">request_validator</a> (<a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1request__field__schema.html">request_field_schema</a> &gt; schema)</td></tr>
+<tr class="memdesc:af930f1784d702369b3cc2dbed1488f00"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造带 schema 的校验器  <br /></td></tr>
+<tr class="memitem:a32f8e70ae95678c85b73d4438fd72e9d" id="r_a32f8e70ae95678c85b73d4438fd72e9d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a32f8e70ae95678c85b73d4438fd72e9d">add_field</a> (<a class="el" href="structneforce_1_1http_1_1request__field__schema.html">request_field_schema</a> field)</td></tr>
+<tr class="memdesc:a32f8e70ae95678c85b73d4438fd72e9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加一条字段规则  <br /></td></tr>
+<tr class="memitem:a8777b779c43b36536d70a6c62a38bd87" id="r_a8777b779c43b36536d70a6c62a38bd87"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8777b779c43b36536d70a6c62a38bd87">set_schema</a> (<a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1request__field__schema.html">request_field_schema</a> &gt; schema)</td></tr>
+<tr class="memdesc:a8777b779c43b36536d70a6c62a38bd87"><td class="mdescLeft">&#160;</td><td class="mdescRight">替换全部字段规则  <br /></td></tr>
+<tr class="memitem:ac5e6ddf41a0dca352f3c25e3b6d5da6e" id="r_ac5e6ddf41a0dca352f3c25e3b6d5da6e"><td class="memItemLeft">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1request__field__schema.html">request_field_schema</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac5e6ddf41a0dca352f3c25e3b6d5da6e">schema</a> () const noexcept</td></tr>
+<tr class="memdesc:ac5e6ddf41a0dca352f3c25e3b6d5da6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前字段规则  <br /></td></tr>
+<tr class="memitem:a42523f147e08173dbf43a4f8ac92afba" id="r_a42523f147e08173dbf43a4f8ac92afba"><td class="memItemLeft"><a class="el" href="structneforce_1_1http_1_1request__validation__result.html">request_validation_result</a>&#160;</td><td class="memItemRight"><a class="el" href="#a42523f147e08173dbf43a4f8ac92afba">validate</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request) const</td></tr>
+<tr class="memdesc:a42523f147e08173dbf43a4f8ac92afba"><td class="mdescLeft">&#160;</td><td class="mdescRight">按 schema 校验请求  <br /></td></tr>
+<tr class="memitem:a4a30007239ce7f00bbb0ccdf5c0cee4b" id="r_a4a30007239ce7f00bbb0ccdf5c0cee4b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4a30007239ce7f00bbb0ccdf5c0cee4b">pre_filter</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response) override</td></tr>
+<tr class="memdesc:a4a30007239ce7f00bbb0ccdf5c0cee4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">预处理方法  <br /></td></tr>
+<tr class="memitem:a411dfb1bc145452c95018d524bb96e7b" id="r_a411dfb1bc145452c95018d524bb96e7b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a411dfb1bc145452c95018d524bb96e7b">do_filter</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response) override</td></tr>
+<tr class="memdesc:a411dfb1bc145452c95018d524bb96e7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">核心过滤方法  <br /></td></tr>
+<tr class="memitem:a2f9104c70a389b2d71b94741fb8e8731" id="r_a2f9104c70a389b2d71b94741fb8e8731"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2f9104c70a389b2d71b94741fb8e8731">name</a> () const override</td></tr>
+<tr class="memdesc:a2f9104c70a389b2d71b94741fb8e8731"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取过滤器名称  <br /></td></tr>
+<tr class="inherit_header pub_methods_classneforce_1_1http_1_1http__filter"><td colspan="2">Public 成员函数 继承自 <a class="el" href="classneforce_1_1http_1_1http__filter.html">neforce::http::http_filter</a></td></tr>
+<tr class="memitem:a14ac82a85eee7e20c9d912f97b50535f pub_methods_classneforce_1_1http_1_1http__filter" id="r_a14ac82a85eee7e20c9d912f97b50535f"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__filter.html#a14ac82a85eee7e20c9d912f97b50535f">post_filter</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response)</td></tr>
+<tr class="memdesc:a14ac82a85eee7e20c9d912f97b50535f pub_methods_classneforce_1_1http_1_1http__filter"><td class="mdescLeft">&#160;</td><td class="mdescRight">后处理方法  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:af1cb9893dd6671af39171c47d1f1b29b" id="r_af1cb9893dd6671af39171c47d1f1b29b"><td class="memItemLeft"><a id="af1cb9893dd6671af39171c47d1f1b29b" name="af1cb9893dd6671af39171c47d1f1b29b"></a>
+<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>problem_type</b></td></tr>
+<tr class="memdesc:af1cb9893dd6671af39171c47d1f1b29b"><td class="mdescLeft">&#160;</td><td class="mdescRight">400 响应的 type 成员 <br /></td></tr>
+<tr class="memitem:ad9363c0524d0d2c0222ba00c226008b6" id="r_ad9363c0524d0d2c0222ba00c226008b6"><td class="memItemLeft"><a id="ad9363c0524d0d2c0222ba00c226008b6" name="ad9363c0524d0d2c0222ba00c226008b6"></a>
+<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>problem_title</b></td></tr>
+<tr class="memdesc:ad9363c0524d0d2c0222ba00c226008b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">400 响应的 title 成员，空表示使用状态短语 <br /></td></tr>
+<tr class="memitem:a791948784fc744cad3173575ace8a688" id="r_a791948784fc744cad3173575ace8a688"><td class="memItemLeft"><a id="a791948784fc744cad3173575ace8a688" name="a791948784fc744cad3173575ace8a688"></a>
+<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>problem_detail</b></td></tr>
+<tr class="memdesc:a791948784fc744cad3173575ace8a688"><td class="mdescLeft">&#160;</td><td class="mdescRight">400 响应的 detail 成员 <br /></td></tr>
+<tr class="memitem:ac8eef09f894c7e3dfdc4e2504a6a90e4" id="r_ac8eef09f894c7e3dfdc4e2504a6a90e4"><td class="memItemLeft"><a id="ac8eef09f894c7e3dfdc4e2504a6a90e4" name="ac8eef09f894c7e3dfdc4e2504a6a90e4"></a>
+<a class="el" href="group___h_t_t_p.html#ga4636483672f60b6c07f3772b20654bf0">http_problem_extensions</a>&#160;</td><td class="memItemRight"><b>extensions</b></td></tr>
+<tr class="memdesc:ac8eef09f894c7e3dfdc4e2504a6a90e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">附加到 400 响应的扩展成员 <br /></td></tr>
+<tr class="memitem:a3b73036634796a46bba2ae0738aaa4a5" id="r_a3b73036634796a46bba2ae0738aaa4a5"><td class="memItemLeft"><a id="a3b73036634796a46bba2ae0738aaa4a5" name="a3b73036634796a46bba2ae0738aaa4a5"></a>
+<a class="el" href="classneforce_1_1byte__size.html">byte_size</a>&#160;</td><td class="memItemRight"><b>max_pattern_input</b></td></tr>
+<tr class="memdesc:a3b73036634796a46bba2ae0738aaa4a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">正则校验的最大输入长度，超出按 max_length 失败拒绝 <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>声明式请求校验过滤器 </p>
+<p>校验失败时填充 400 响应并返回 false，成功时按需把默认值写回请求。 默认值写回规则：</p><ul>
+<li>query 字段写入 <span class="tt">request.parameters</span></li>
+<li>header 字段写入 <span class="tt">request.set_header</span></li>
+<li>body 字段的默认值只出现在 <span class="tt"><a class="el" href="#a42523f147e08173dbf43a4f8ac92afba" title="按 schema 校验请求">validate()</a></span> 的结果中</li>
+</ul>
+<p>使用示例： </p><div class="fragment"><div class="line"><a class="code hl_struct" href="structneforce_1_1http_1_1request__field__schema.html">request_field_schema</a> page{<span class="stringliteral">&quot;page&quot;</span>, <a class="code hl_enumvalue" href="group___h_t_t_p_filter.html#gga9e6aa488707977b23656cc260182828ba1b1cc7f086b3f074da452bc3129981eb">request_field_source::query</a>, <a class="code hl_enumvalue" href="group___h_t_t_p_filter.html#gga0996da0e3fdf3f47725b45b5a6700be3a157db7df530023575515d366c9b672e8">request_field_type::integer</a>};</div>
+<div class="line">page.<a class="code hl_variable" href="structneforce_1_1http_1_1request__field__schema.html#a5c094059e4aae1c6f1c1e15b3a16d8d4">minimum</a> = 1;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">auto</span> validator = <a class="code hl_function" href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">make_unique&lt;request_validator&gt;</a>();</div>
+<div class="line">validator-&gt;add_field(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(page));</div>
+<div class="line">router.use(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(validator));</div>
+<div class="ttc" id="agroup___h_t_t_p_filter_html_gga0996da0e3fdf3f47725b45b5a6700be3a157db7df530023575515d366c9b672e8"><div class="ttname"><a href="group___h_t_t_p_filter.html#gga0996da0e3fdf3f47725b45b5a6700be3a157db7df530023575515d366c9b672e8">neforce::http::request_field_type::integer</a></div><div class="ttdeci">@ integer</div><div class="ttdoc">整数或值为整数的 JSON 浮点数</div><div class="ttdef"><b>定义</b> <a href="request__validator_8hpp_source.html#l00044">request_validator.hpp:44</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_filter_html_gga9e6aa488707977b23656cc260182828ba1b1cc7f086b3f074da452bc3129981eb"><div class="ttname"><a href="group___h_t_t_p_filter.html#gga9e6aa488707977b23656cc260182828ba1b1cc7f086b3f074da452bc3129981eb">neforce::http::request_field_source::query</a></div><div class="ttdeci">@ query</div><div class="ttdoc">查询字符串参数</div><div class="ttdef"><b>定义</b> <a href="request__validator_8hpp_source.html#l00033">request_validator.hpp:33</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="agroup___unique_pointer_html_ga86ab9db93326b3badc11a15d1c0e3007"><div class="ttname"><a href="group___unique_pointer.html#ga86ab9db93326b3badc11a15d1c0e3007">neforce::make_unique</a></div><div class="ttdeci">constexpr unique_ptr&lt; T &gt; make_unique(Args &amp;&amp;... args)</div><div class="ttdoc">创建unique_ptr</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00976">unique_ptr.hpp:976</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html">neforce::http::request_field_schema</a></div><div class="ttdoc">请求字段声明式校验规则</div><div class="ttdef"><b>定义</b> <a href="request__validator_8hpp_source.html#l00058">request_validator.hpp:58</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_a5c094059e4aae1c6f1c1e15b3a16d8d4"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#a5c094059e4aae1c6f1c1e15b3a16d8d4">neforce::http::request_field_schema::minimum</a></div><div class="ttdeci">optional&lt; float64_t &gt; minimum</div><div class="ttdoc">数值下界（含）</div><div class="ttdef"><b>定义</b> <a href="request__validator_8hpp_source.html#l00063">request_validator.hpp:63</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">在文件 <a class="el" href="request__validator_8hpp_source.html">request_validator.hpp</a> 第 <a class="el" href="request__validator_8hpp_source.html#l00127">127</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="af930f1784d702369b3cc2dbed1488f00" name="af930f1784d702369b3cc2dbed1488f00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af930f1784d702369b3cc2dbed1488f00">&#9670;&#160;</a></span>request_validator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::http::request_validator::request_validator </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1request__field__schema.html">request_field_schema</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>schema</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造带 schema 的校验器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">schema</td><td>字段规则列表 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1http__exception.html" title="HTTP操作异常">http_exception</a></td><td>字段名为空或正则模式非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ac5e6ddf41a0dca352f3c25e3b6d5da6e">schema()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a32f8e70ae95678c85b73d4438fd72e9d" name="a32f8e70ae95678c85b73d4438fd72e9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32f8e70ae95678c85b73d4438fd72e9d">&#9670;&#160;</a></span>add_field()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::request_validator::add_field </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1http_1_1request__field__schema.html">request_field_schema</a></td>          <td class="paramname"><span class="paramname"><em>field</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>追加一条字段规则 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">field</td><td>字段规则 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1http__exception.html" title="HTTP操作异常">http_exception</a></td><td>字段名为空或正则模式非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a411dfb1bc145452c95018d524bb96e7b" name="a411dfb1bc145452c95018d524bb96e7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a411dfb1bc145452c95018d524bb96e7b">&#9670;&#160;</a></span>do_filter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::request_validator::do_filter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>核心过滤方法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>HTTP请求 </td></tr>
+    <tr><td class="paramname">response</td><td>HTTP响应 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>实现了 <a class="el" href="classneforce_1_1http_1_1http__filter.html#a354b28748f728effc3a651e7c9fa96a6">neforce::http::http_filter</a>.</p>
+
+<p class="definition">在文件 <a class="el" href="request__validator_8hpp_source.html">request_validator.hpp</a> 第 <a class="el" href="request__validator_8hpp_source.html#l00181">181</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="request__validator_8hpp_source.html#l00181">do_filter()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="request__validator_8hpp_source.html#l00181">do_filter()</a>.</p>
+
+</div>
+</div>
+<a id="a2f9104c70a389b2d71b94741fb8e8731" name="a2f9104c70a389b2d71b94741fb8e8731"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f9104c70a389b2d71b94741fb8e8731">&#9670;&#160;</a></span>name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::http::request_validator::name </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取过滤器名称 </p>
+<dl class="section return"><dt>返回</dt><dd>过滤器名称 </dd></dl>
+
+<p>重载 <a class="el" href="classneforce_1_1http_1_1http__filter.html#a16dc9ccb76e7dccf41f4ae732ea01afe">neforce::http::http_filter</a> .</p>
+
+<p class="definition">在文件 <a class="el" href="request__validator_8hpp_source.html">request_validator.hpp</a> 第 <a class="el" href="request__validator_8hpp_source.html#l00182">182</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a4a30007239ce7f00bbb0ccdf5c0cee4b" name="a4a30007239ce7f00bbb0ccdf5c0cee4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a30007239ce7f00bbb0ccdf5c0cee4b">&#9670;&#160;</a></span>pre_filter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::request_validator::pre_filter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>预处理方法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>HTTP请求 </td></tr>
+    <tr><td class="paramname">response</td><td>HTTP响应 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>返回false表示中断后续处理 </dd></dl>
+
+<p>重载 <a class="el" href="classneforce_1_1http_1_1http__filter.html#a66c5af31a812075314a85ef38b9d55eb">neforce::http::http_filter</a> .</p>
+
+<p class="reference">引用了 <a class="el" href="#a4a30007239ce7f00bbb0ccdf5c0cee4b">pre_filter()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a4a30007239ce7f00bbb0ccdf5c0cee4b">pre_filter()</a>.</p>
+
+</div>
+</div>
+<a id="ac5e6ddf41a0dca352f3c25e3b6d5da6e" name="ac5e6ddf41a0dca352f3c25e3b6d5da6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5e6ddf41a0dca352f3c25e3b6d5da6e">&#9670;&#160;</a></span>schema()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1request__field__schema.html">request_field_schema</a> &gt; &amp; neforce::http::request_validator::schema </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前字段规则 </p>
+<dl class="section return"><dt>返回</dt><dd>字段规则列表常量引用 </dd></dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af930f1784d702369b3cc2dbed1488f00">request_validator()</a> , 以及 <a class="el" href="#a8777b779c43b36536d70a6c62a38bd87">set_schema()</a>.</p>
+
+</div>
+</div>
+<a id="a8777b779c43b36536d70a6c62a38bd87" name="a8777b779c43b36536d70a6c62a38bd87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8777b779c43b36536d70a6c62a38bd87">&#9670;&#160;</a></span>set_schema()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::request_validator::set_schema </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1request__field__schema.html">request_field_schema</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>schema</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>替换全部字段规则 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">schema</td><td>字段规则列表 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1http__exception.html" title="HTTP操作异常">http_exception</a></td><td>字段名为空或正则模式非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ac5e6ddf41a0dca352f3c25e3b6d5da6e">schema()</a>.</p>
+
+</div>
+</div>
+<a id="a42523f147e08173dbf43a4f8ac92afba" name="a42523f147e08173dbf43a4f8ac92afba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42523f147e08173dbf43a4f8ac92afba">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1request__validation__result.html">request_validation_result</a> neforce::http::request_validator::validate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>按 schema 校验请求 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>待校验请求，成功时可能被写回默认值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>校验结果，包含错误明细与规范化后的字段值 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>请求体的 JSON 解析结果不会被缓存在请求对象中 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a42523f147e08173dbf43a4f8ac92afba">validate()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a42523f147e08173dbf43a4f8ac92afba">validate()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="request__validator_8hpp_source.html">request_validator.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1request__validator.html">request_validator</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

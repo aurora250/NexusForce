@@ -1,290 +1,207 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1json__parser" kind="class" language="C++" prot="public">
     <compoundname>neforce::json_parser</compoundname>
     <includes refid="json__parser_8hpp" local="no">json_parser.hpp</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1json__parser_1afee68297bcf4e7db0c1f35cd781f9913" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::json_parser::hint_depth</definition>
+        <argsstring></argsstring>
+        <name>hint_depth</name>
+        <qualifiedname>neforce::json_parser::hint_depth</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="67" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1json__parser_1af85009d5dd79e9a50d0823769d232b89" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::json_parser::hint_confirm_times</definition>
+        <argsstring></argsstring>
+        <name>hint_confirm_times</name>
+        <qualifiedname>neforce::json_parser::hint_confirm_times</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="68" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1json__parser_1a21eb972cfd0460d9e8722e4f34523caf" prot="private" static="no" mutable="no">
+      <memberdef kind="variable" id="classneforce_1_1json__parser_1a0ba38cd27821a514f03e10df3ea8bbf1" prot="private" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
-        <definition>string neforce::json_parser::text_</definition>
+        <definition>string neforce::json_parser::decode_scratch_</definition>
+        <argsstring></argsstring>
+        <name>decode_scratch_</name>
+        <qualifiedname>neforce::json_parser::decode_scratch_</qualifiedname>
+        <briefdescription>
+<para>转义解码缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="105" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1json__parser_1ad8f942b579760f5f7accd4cfd912aa5c" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+        <definition>uint16_t neforce::json_parser::object_sizes_[hint_depth]</definition>
+        <argsstring>[hint_depth]</argsstring>
+        <name>object_sizes_</name>
+        <qualifiedname>neforce::json_parser::object_sizes_</qualifiedname>
+        <briefdescription>
+<para>各深度最近一次对象的成员个数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="106" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="106" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1json__parser_1aa1c39ec6e7b581ecf756235166143fcf" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+        <definition>uint16_t neforce::json_parser::array_sizes_[hint_depth]</definition>
+        <argsstring>[hint_depth]</argsstring>
+        <name>array_sizes_</name>
+        <qualifiedname>neforce::json_parser::array_sizes_</qualifiedname>
+        <briefdescription>
+<para>各深度最近一次数组的元素个数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="107" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="107" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1json__parser_1a575c4cecfa55a4b9a71380c3974ce35b" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::json_parser::object_confirms_[hint_depth]</definition>
+        <argsstring>[hint_depth]</argsstring>
+        <name>object_confirms_</name>
+        <qualifiedname>neforce::json_parser::object_confirms_</qualifiedname>
+        <briefdescription>
+<para>对象尺寸的连续命中次数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="108" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="108" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1json__parser_1acafe52809e1c7900ee3a930dea4f99c0" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::json_parser::array_confirms_[hint_depth]</definition>
+        <argsstring>[hint_depth]</argsstring>
+        <name>array_confirms_</name>
+        <qualifiedname>neforce::json_parser::array_confirms_</qualifiedname>
+        <briefdescription>
+<para>数组尺寸的连续命中次数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="109" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="109" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1json__parser_1acf2cc936a0bc367f9844d2084dbab880" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>string_view neforce::json_parser::text_</definition>
         <argsstring></argsstring>
         <name>text_</name>
         <qualifiedname>neforce::json_parser::text_</qualifiedname>
         <briefdescription>
-<para>待解析的JSON文本 </para>
+<para>输入视图 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="43" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="43" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="110" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="110" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1json__parser_1a3d3c494b5f737f8e4955a777bb054e0e" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::json_parser::len_</definition>
+      <memberdef kind="variable" id="classneforce_1_1json__parser_1a1aa3f6868e365beac156fd47dd93f99b" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::json_parser::owned_</definition>
         <argsstring></argsstring>
-        <name>len_</name>
-        <qualifiedname>neforce::json_parser::len_</qualifiedname>
+        <name>owned_</name>
+        <qualifiedname>neforce::json_parser::owned_</qualifiedname>
         <briefdescription>
-<para>文本长度 </para>
+<para>自包含模式下的输入副本 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="44" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="44" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="111" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="111" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1json__parser_1a7a0adf47bf7b0ce4160924393eb42a3d" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::json_parser::pos_</definition>
+      <memberdef kind="variable" id="classneforce_1_1json__parser_1ab121e608a03e04e3c812c4c1775650f9" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::json_parser::position_</definition>
         <argsstring></argsstring>
-        <name>pos_</name>
-        <qualifiedname>neforce::json_parser::pos_</qualifiedname>
-        <initializer>= 0</initializer>
+        <name>position_</name>
+        <qualifiedname>neforce::json_parser::position_</qualifiedname>
         <briefdescription>
-<para>当前解析位置 </para>
+<para>出错时记录的扫描位置 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="45" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="45" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="112" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="112" bodyend="-1"/>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-func">
-      <memberdef kind="function" id="classneforce_1_1json__parser_1a40390efc402e60509a6dae3c00900252" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type>void</type>
-        <definition>void neforce::json_parser::skip_space</definition>
-        <argsstring>() noexcept</argsstring>
-        <name>skip_space</name>
-        <qualifiedname>neforce::json_parser::skip_space</qualifiedname>
-        <briefdescription>
-<para>跳过空白字符 </para>
-        </briefdescription>
-        <detaileddescription>
-<para>跳过空格、制表符、换行符等空白字符。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="52" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1json__parser_1a7c3d0dbc8cd816e076e655ca124ad117" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type>char</type>
-        <definition>char neforce::json_parser::current</definition>
-        <argsstring>() const noexcept</argsstring>
-        <name>current</name>
-        <qualifiedname>neforce::json_parser::current</qualifiedname>
-        <briefdescription>
-<para>获取当前字符 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>当前位置的字符，若已到末尾返回&apos;\0&apos; </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="58" column="11"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1json__parser_1af76679ae39c04691e6c4caa3acb590e1" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="variable" id="classneforce_1_1json__parser_1af8c97bfa33f89248e7ff3c4349ede43a" prot="private" static="no" mutable="no">
         <type>bool</type>
-        <definition>bool neforce::json_parser::eof</definition>
-        <argsstring>() const noexcept</argsstring>
-        <name>eof</name>
-        <qualifiedname>neforce::json_parser::eof</qualifiedname>
+        <definition>bool neforce::json_parser::owning_</definition>
+        <argsstring></argsstring>
+        <name>owning_</name>
+        <qualifiedname>neforce::json_parser::owning_</qualifiedname>
         <briefdescription>
-<para>检查是否已到末尾 </para>
+<para>是否为自包含模式 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>是否已到文件末尾 </para>
-</simplesect>
-</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="64" column="11"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1json__parser_1a347b3c486e2666d1651822ad791c911b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1json__string" kindref="compound">json_string</ref> &gt;</type>
-        <definition>unique_ptr&lt; json_string &gt; neforce::json_parser::parse_string</definition>
-        <argsstring>()</argsstring>
-        <name>parse_string</name>
-        <qualifiedname>neforce::json_parser::parse_string</qualifiedname>
-        <briefdescription>
-<para>解析JSON字符串 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>解析得到的字符串值 </para>
-</simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername><ref refid="structneforce_1_1json__exception" kindref="compound">json_exception</ref></parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当字符串格式错误或未正确终止时抛出</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-解析双引号包裹的字符串，支持转义序列 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="73" column="16"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1json__parser_1a107cbe38244c1be5bd79d4660954269f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1json__number" kindref="compound">json_number</ref> &gt;</type>
-        <definition>unique_ptr&lt; json_number &gt; neforce::json_parser::parse_number</definition>
-        <argsstring>()</argsstring>
-        <name>parse_number</name>
-        <qualifiedname>neforce::json_parser::parse_number</qualifiedname>
-        <briefdescription>
-<para>解析JSON数字 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>解析得到的数字值 </para>
-</simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername><ref refid="structneforce_1_1json__exception" kindref="compound">json_exception</ref></parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当数字格式无效时抛出</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-支持的数字格式：<itemizedlist>
-<listitem><para>整数：123, -456</para>
-</listitem><listitem><para>浮点数：3.14, -0.5</para>
-</listitem><listitem><para>科学计数法：1e10, 2.5e-3 </para>
-</listitem></itemizedlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="85" column="16"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1json__parser_1a783d1552b79f121f134a9d95cfdd312c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1json__value" kindref="compound">json_value</ref> &gt;</type>
-        <definition>unique_ptr&lt; json_value &gt; neforce::json_parser::parse_keyword</definition>
-        <argsstring>()</argsstring>
-        <name>parse_keyword</name>
-        <qualifiedname>neforce::json_parser::parse_keyword</qualifiedname>
-        <briefdescription>
-<para>解析JSON关键字 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>解析得到的关键字值 </para>
-</simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername><ref refid="structneforce_1_1json__exception" kindref="compound">json_exception</ref></parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当遇到无效关键字时抛出</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-支持的关键字：<itemizedlist>
-<listitem><para>true：布尔值true</para>
-</listitem><listitem><para>false：布尔值false</para>
-</listitem><listitem><para>null：空值 </para>
-</listitem></itemizedlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="97" column="16"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1json__parser_1a00cc147fe08d4faba69f925aa1e80d58" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1json__array" kindref="compound">json_array</ref> &gt;</type>
-        <definition>unique_ptr&lt; json_array &gt; neforce::json_parser::parse_array</definition>
-        <argsstring>()</argsstring>
-        <name>parse_array</name>
-        <qualifiedname>neforce::json_parser::parse_array</qualifiedname>
-        <briefdescription>
-<para>解析JSON数组 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>解析得到的数组对象 </para>
-</simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername><ref refid="structneforce_1_1json__exception" kindref="compound">json_exception</ref></parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当数组格式错误时抛出</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-数组格式：[value1, value2, ...] 数组元素可以是任意有效的JSON值类型。 数组可以为空：[] </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="108" column="16"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1json__parser_1aa27fdb955bf8375a8541564f1f184ba7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1json__object" kindref="compound">json_object</ref> &gt;</type>
-        <definition>unique_ptr&lt; json_object &gt; neforce::json_parser::parse_object</definition>
-        <argsstring>()</argsstring>
-        <name>parse_object</name>
-        <qualifiedname>neforce::json_parser::parse_object</qualifiedname>
-        <briefdescription>
-<para>解析JSON对象 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>解析得到的对象 </para>
-</simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername><ref refid="structneforce_1_1json__exception" kindref="compound">json_exception</ref></parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当对象格式错误时抛出</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-对象格式：{&quot;key1&quot;: value1, &quot;key2&quot;: value2, ...} 键必须是字符串，值可以是任意有效的JSON值类型。 对象可以为空：{} </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="119" column="16"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1json__parser_1aeb073a1ccaf20ccdc31cb20f7515f9ff" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1json__value" kindref="compound">json_value</ref> &gt;</type>
-        <definition>unique_ptr&lt; json_value &gt; neforce::json_parser::parse_value</definition>
-        <argsstring>()</argsstring>
-        <name>parse_value</name>
-        <qualifiedname>neforce::json_parser::parse_value</qualifiedname>
-        <briefdescription>
-<para>解析任意JSON值 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>解析得到的JSON值 </para>
-</simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername><ref refid="structneforce_1_1json__exception" kindref="compound">json_exception</ref></parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当遇到无效字符时抛出</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-根据当前字符决定解析的具体类型：<itemizedlist>
-<listitem><para>&apos;{&apos;：解析对象</para>
-</listitem><listitem><para>&apos;[&apos;：解析数组</para>
-</listitem><listitem><para>&apos;&quot;&apos;：解析字符串</para>
-</listitem><listitem><para>数字或负号：解析数字</para>
-</listitem><listitem><para>&apos;t&apos;/&apos;f&apos;/&apos;n&apos;：解析关键字 </para>
-</listitem></itemizedlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="133" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="113" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="113" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1json__parser_1a4a70a193191cfbe3e071a4b2a018bece" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::json_parser::json_parser</definition>
+        <argsstring>(const string_view text) noexcept</argsstring>
+        <name>json_parser</name>
+        <qualifiedname>neforce::json_parser::json_parser</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>构造零拷贝解析器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>text 生命周期需覆盖文档使用期 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="34" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="34" bodyend="35"/>
+      </memberdef>
       <memberdef kind="function" id="classneforce_1_1json__parser_1a1e7fe19c6cb2533d7ec5cdc0d204c623" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::json_parser::json_parser</definition>
@@ -296,7 +213,7 @@
           <declname>text</declname>
         </param>
         <briefdescription>
-<para>构造函数 </para>
+<para>构造自包含解析器 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -304,95 +221,419 @@
 <parametername>text</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>待解析的JSON字符串</para>
+<para>输入文本 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-初始化解析器，准备开始解析。 </para>
+<simplesect kind="note"><para>解析器持有 text 副本 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="142" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="142" bodyend="144"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="42" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="42" bodyend="46"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1json__parser_1a28e1577cbe516c355a461b8510a31d31" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1json__value" kindref="compound">json_value</ref> &gt;</type>
-        <definition>unique_ptr&lt; json_value &gt; neforce::json_parser::parse</definition>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1ada3324bdc423b3f7a1fd0f1bfbbf7b29" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::json_parser::~json_parser</definition>
+        <argsstring>()=default</argsstring>
+        <name>~json_parser</name>
+        <qualifiedname>neforce::json_parser::~json_parser</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="48" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1a582872a6e5d177771c51c2f91f14c9c5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::json_parser::json_parser</definition>
+        <argsstring>(const json_parser &amp;)=delete</argsstring>
+        <name>json_parser</name>
+        <qualifiedname>neforce::json_parser::json_parser</qualifiedname>
+        <param>
+          <type>const json_parser &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="50" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1a89b89c09952c5b8a8e2bad91d84c22ab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1json__parser_1a4a70a193191cfbe3e071a4b2a018bece" kindref="member">json_parser</ref> &amp;</type>
+        <definition>json_parser &amp; neforce::json_parser::operator=</definition>
+        <argsstring>(const json_parser &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::json_parser::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1json__parser_1a4a70a193191cfbe3e071a4b2a018bece" kindref="member">json_parser</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="51" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1af27a9d9030f8b798083690dd3da38593" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1json__document" kindref="compound">json_document</ref></type>
+        <definition>json_document neforce::json_parser::parse</definition>
         <argsstring>()</argsstring>
         <name>parse</name>
         <qualifiedname>neforce::json_parser::parse</qualifiedname>
         <briefdescription>
-<para>执行解析 </para>
+<para>解析整份文本 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>解析完成的JSON值根节点 </para>
+<para><simplesect kind="return"><para>解析出的文档 </para>
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1json__exception" kindref="compound">json_exception</ref></parametername>
+<parametername><ref refid="structjson__exception" kindref="compound">json_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>当解析过程中遇到语法错误时抛出</para>
+<para>语法错误或存在尾随内容时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-解析整个JSON文本，构建完整的JSON值树。 解析完成后会检查是否还有未处理的字符。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="154" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="58" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1json__parser_1a9a26e287091c165287efacd97c248b6f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1json__value" kindref="compound">json_value</ref> &gt; &gt;</type>
-        <definition>optional&lt; unique_ptr&lt; json_value &gt; &gt; neforce::json_parser::try_parse</definition>
-        <argsstring>()</argsstring>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1acc8ca5746f1e028006d66052aa63d689" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1json__document" kindref="compound">json_document</ref> &gt;</type>
+        <definition>optional&lt; json_document &gt; neforce::json_parser::try_parse</definition>
+        <argsstring>() noexcept</argsstring>
         <name>try_parse</name>
         <qualifiedname>neforce::json_parser::try_parse</qualifiedname>
         <briefdescription>
-<para>尝试执行解析 </para>
+<para>尝试解析整份文本 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>解析结果的可选对象</para>
+<para><simplesect kind="return"><para>成功时返回文档，失败时返回空 </para>
 </simplesect>
-如果解析成功返回包含JSON值的optional， 如果解析失败返回空的optional。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="163" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="64" column="14"/>
+        <references refid="group___type_erasure_functions_1ga79793088dcb7b92aa900ebaef2c77aad" compoundref="type__erase_8hpp" startline="41" endline="43">neforce::end</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1json__parser_1ac7aca449afb90cd437a1b4bc5d1385b2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1json__value" kindref="compound">json_value</ref></type>
+        <definition>json_value neforce::json_parser::parse_value</definition>
+        <argsstring>(json_document &amp;doc, const char *&amp;cursor, const char *end, size_t depth)</argsstring>
+        <name>parse_value</name>
+        <qualifiedname>neforce::json_parser::parse_value</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1json__document" kindref="compound">json_document</ref> &amp;</type>
+          <declname>doc</declname>
+        </param>
+        <param>
+          <type>const char *&amp;</type>
+          <declname>cursor</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>end</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>depth</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="70" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1a2bc752963c5a35a7dd86f2fdded227c5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1json__value" kindref="compound">json_value</ref></type>
+        <definition>json_value neforce::json_parser::parse_object</definition>
+        <argsstring>(json_document &amp;doc, const char *&amp;cursor, const char *end, size_t depth)</argsstring>
+        <name>parse_object</name>
+        <qualifiedname>neforce::json_parser::parse_object</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1json__document" kindref="compound">json_document</ref> &amp;</type>
+          <declname>doc</declname>
+        </param>
+        <param>
+          <type>const char *&amp;</type>
+          <declname>cursor</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>end</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>depth</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="71" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1a29f3938f35e8a54cd5072dd1e4839d60" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1json__value" kindref="compound">json_value</ref></type>
+        <definition>json_value neforce::json_parser::parse_array</definition>
+        <argsstring>(json_document &amp;doc, const char *&amp;cursor, const char *end, size_t depth)</argsstring>
+        <name>parse_array</name>
+        <qualifiedname>neforce::json_parser::parse_array</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1json__document" kindref="compound">json_document</ref> &amp;</type>
+          <declname>doc</declname>
+        </param>
+        <param>
+          <type>const char *&amp;</type>
+          <declname>cursor</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>end</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>depth</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="72" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1a72c91f5866aed0aae5120e494db19308" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1json__value" kindref="compound">json_value</ref></type>
+        <definition>json_value neforce::json_parser::parse_string</definition>
+        <argsstring>(json_document &amp;doc, const char *&amp;cursor, const char *end)</argsstring>
+        <name>parse_string</name>
+        <qualifiedname>neforce::json_parser::parse_string</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1json__document" kindref="compound">json_document</ref> &amp;</type>
+          <declname>doc</declname>
+        </param>
+        <param>
+          <type>const char *&amp;</type>
+          <declname>cursor</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>end</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="73" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1a78c09f1b420b0cf338e22eae9dd78920" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1json__value" kindref="compound">json_value</ref></type>
+        <definition>json_value neforce::json_parser::parse_number</definition>
+        <argsstring>(json_document &amp;doc, const char *&amp;cursor, const char *end)</argsstring>
+        <name>parse_number</name>
+        <qualifiedname>neforce::json_parser::parse_number</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1json__document" kindref="compound">json_document</ref> &amp;</type>
+          <declname>doc</declname>
+        </param>
+        <param>
+          <type>const char *&amp;</type>
+          <declname>cursor</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>end</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="74" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1a348ae223d2bb4e259c5218d47740cade" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1json__value" kindref="compound">json_value</ref></type>
+        <definition>json_value neforce::json_parser::parse_keyword</definition>
+        <argsstring>(json_document &amp;doc, const char *&amp;cursor, const char *end)</argsstring>
+        <name>parse_keyword</name>
+        <qualifiedname>neforce::json_parser::parse_keyword</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1json__document" kindref="compound">json_document</ref> &amp;</type>
+          <declname>doc</declname>
+        </param>
+        <param>
+          <type>const char *&amp;</type>
+          <declname>cursor</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>end</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="75" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1ae0ad6f832ff845fdce7417f2ac357bb9" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::json_parser::reserve_hint</definition>
+        <argsstring>(const uint16_t *counts, const uint8_t *confirms, size_t depth) const noexcept</argsstring>
+        <name>reserve_hint</name>
+        <qualifiedname>neforce::json_parser::reserve_hint</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref> *</type>
+          <declname>counts</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref> *</type>
+          <declname>confirms</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>depth</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="77" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="77" bodyend="83"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1abfd2d7aa08479e99c833a694968673f0" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::json_parser::update_reserve_hint</definition>
+        <argsstring>(uint16_t *counts, uint8_t *confirms, size_t depth, size_t count) noexcept</argsstring>
+        <name>update_reserve_hint</name>
+        <qualifiedname>neforce::json_parser::update_reserve_hint</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref> *</type>
+          <declname>counts</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref> *</type>
+          <declname>confirms</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>depth</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="85" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="85" bodyend="97"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1a6581122da97d58d0b5fc0e2e509e379e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::json_parser::decode_string</definition>
+        <argsstring>(const char *begin, const char *finish, string &amp;out)</argsstring>
+        <name>decode_string</name>
+        <qualifiedname>neforce::json_parser::decode_string</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>begin</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>finish</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="99" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__parser_1ad67b4f6e837727e5ff4f168ea8c8995a" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::json_parser::offset_of</definition>
+        <argsstring>(const char *cursor) const noexcept</argsstring>
+        <name>offset_of</name>
+        <qualifiedname>neforce::json_parser::offset_of</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>cursor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="101" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="101" bodyend="103"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>JSON配置解析器 </para>
+<para>JSON 解析器 </para>
     </briefdescription>
     <detaileddescription>
-<para>采用递归下降解析算法。 解析过程会维护行号和列号信息，便于错误定位。</para>
-<para>解析符合ECMA-404 JSON标准的格式，支持以下特性：<itemizedlist>
-<listitem><para>对象（Object）：键值对集合</para>
-</listitem><listitem><para>数组（Array）：有序值列表</para>
-</listitem><listitem><para>字符串（String）：双引号包裹的Unicode字符序列</para>
-</listitem><listitem><para>数字（Number）：整数和浮点数</para>
-</listitem><listitem><para>布尔值（Boolean）：true/false</para>
-</listitem><listitem><para>null值 </para>
-</listitem></itemizedlist>
-</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="41" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="41" bodyend="164"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" line="27" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_parser.hpp" bodystart="27" bodyend="114"/>
     <listofallmembers>
-      <member refid="classneforce_1_1json__parser_1a7c3d0dbc8cd816e076e655ca124ad117" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>current</name></member>
-      <member refid="classneforce_1_1json__parser_1af76679ae39c04691e6c4caa3acb590e1" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>eof</name></member>
+      <member refid="classneforce_1_1json__parser_1acafe52809e1c7900ee3a930dea4f99c0" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>array_confirms_</name></member>
+      <member refid="classneforce_1_1json__parser_1aa1c39ec6e7b581ecf756235166143fcf" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>array_sizes_</name></member>
+      <member refid="classneforce_1_1json__parser_1a0ba38cd27821a514f03e10df3ea8bbf1" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>decode_scratch_</name></member>
+      <member refid="classneforce_1_1json__parser_1a6581122da97d58d0b5fc0e2e509e379e" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>decode_string</name></member>
+      <member refid="classneforce_1_1json__parser_1af85009d5dd79e9a50d0823769d232b89" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>hint_confirm_times</name></member>
+      <member refid="classneforce_1_1json__parser_1afee68297bcf4e7db0c1f35cd781f9913" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>hint_depth</name></member>
+      <member refid="classneforce_1_1json__parser_1a4a70a193191cfbe3e071a4b2a018bece" prot="public" virt="non-virtual"><scope>neforce::json_parser</scope><name>json_parser</name></member>
       <member refid="classneforce_1_1json__parser_1a1e7fe19c6cb2533d7ec5cdc0d204c623" prot="public" virt="non-virtual"><scope>neforce::json_parser</scope><name>json_parser</name></member>
-      <member refid="classneforce_1_1json__parser_1a3d3c494b5f737f8e4955a777bb054e0e" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>len_</name></member>
-      <member refid="classneforce_1_1json__parser_1a28e1577cbe516c355a461b8510a31d31" prot="public" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse</name></member>
-      <member refid="classneforce_1_1json__parser_1a00cc147fe08d4faba69f925aa1e80d58" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse_array</name></member>
-      <member refid="classneforce_1_1json__parser_1a783d1552b79f121f134a9d95cfdd312c" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse_keyword</name></member>
-      <member refid="classneforce_1_1json__parser_1a107cbe38244c1be5bd79d4660954269f" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse_number</name></member>
-      <member refid="classneforce_1_1json__parser_1aa27fdb955bf8375a8541564f1f184ba7" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse_object</name></member>
-      <member refid="classneforce_1_1json__parser_1a347b3c486e2666d1651822ad791c911b" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse_string</name></member>
-      <member refid="classneforce_1_1json__parser_1aeb073a1ccaf20ccdc31cb20f7515f9ff" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse_value</name></member>
-      <member refid="classneforce_1_1json__parser_1a7a0adf47bf7b0ce4160924393eb42a3d" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>pos_</name></member>
-      <member refid="classneforce_1_1json__parser_1a40390efc402e60509a6dae3c00900252" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>skip_space</name></member>
-      <member refid="classneforce_1_1json__parser_1a21eb972cfd0460d9e8722e4f34523caf" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>text_</name></member>
-      <member refid="classneforce_1_1json__parser_1a9a26e287091c165287efacd97c248b6f" prot="public" virt="non-virtual"><scope>neforce::json_parser</scope><name>try_parse</name></member>
+      <member refid="classneforce_1_1json__parser_1a582872a6e5d177771c51c2f91f14c9c5" prot="public" virt="non-virtual"><scope>neforce::json_parser</scope><name>json_parser</name></member>
+      <member refid="classneforce_1_1json__parser_1a575c4cecfa55a4b9a71380c3974ce35b" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>object_confirms_</name></member>
+      <member refid="classneforce_1_1json__parser_1ad8f942b579760f5f7accd4cfd912aa5c" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>object_sizes_</name></member>
+      <member refid="classneforce_1_1json__parser_1ad67b4f6e837727e5ff4f168ea8c8995a" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>offset_of</name></member>
+      <member refid="classneforce_1_1json__parser_1a89b89c09952c5b8a8e2bad91d84c22ab" prot="public" virt="non-virtual"><scope>neforce::json_parser</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1json__parser_1a1aa3f6868e365beac156fd47dd93f99b" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>owned_</name></member>
+      <member refid="classneforce_1_1json__parser_1af8c97bfa33f89248e7ff3c4349ede43a" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>owning_</name></member>
+      <member refid="classneforce_1_1json__parser_1af27a9d9030f8b798083690dd3da38593" prot="public" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse</name></member>
+      <member refid="classneforce_1_1json__parser_1a29f3938f35e8a54cd5072dd1e4839d60" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse_array</name></member>
+      <member refid="classneforce_1_1json__parser_1a348ae223d2bb4e259c5218d47740cade" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse_keyword</name></member>
+      <member refid="classneforce_1_1json__parser_1a78c09f1b420b0cf338e22eae9dd78920" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse_number</name></member>
+      <member refid="classneforce_1_1json__parser_1a2bc752963c5a35a7dd86f2fdded227c5" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse_object</name></member>
+      <member refid="classneforce_1_1json__parser_1a72c91f5866aed0aae5120e494db19308" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse_string</name></member>
+      <member refid="classneforce_1_1json__parser_1ac7aca449afb90cd437a1b4bc5d1385b2" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>parse_value</name></member>
+      <member refid="classneforce_1_1json__parser_1ab121e608a03e04e3c812c4c1775650f9" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>position_</name></member>
+      <member refid="classneforce_1_1json__parser_1ae0ad6f832ff845fdce7417f2ac357bb9" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>reserve_hint</name></member>
+      <member refid="classneforce_1_1json__parser_1acf2cc936a0bc367f9844d2084dbab880" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>text_</name></member>
+      <member refid="classneforce_1_1json__parser_1acc8ca5746f1e028006d66052aa63d689" prot="public" virt="non-virtual"><scope>neforce::json_parser</scope><name>try_parse</name></member>
+      <member refid="classneforce_1_1json__parser_1abfd2d7aa08479e99c833a694968673f0" prot="private" virt="non-virtual"><scope>neforce::json_parser</scope><name>update_reserve_hint</name></member>
+      <member refid="classneforce_1_1json__parser_1ada3324bdc423b3f7a1fd0f1bfbbf7b29" prot="public" virt="non-virtual"><scope>neforce::json_parser</scope><name>~json_parser</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

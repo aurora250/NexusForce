@@ -1,40 +1,13 @@
 var group___compression =
 [
-    [ "neforce::lz4_compressor", "classneforce_1_1lz4__compressor.html", [
-      [ "stream_compressor", "classneforce_1_1lz4__compressor_1_1stream__compressor.html", [
-        [ "stream_compressor", "classneforce_1_1lz4__compressor_1_1stream__compressor.html#ad26ab439f448ccc90190cbf8ac88b83f", null ],
-        [ "~stream_compressor", "classneforce_1_1lz4__compressor_1_1stream__compressor.html#a5282bb3c7ea83aa5d13b7c2f22288ba3", null ],
-        [ "stream_compressor", "classneforce_1_1lz4__compressor_1_1stream__compressor.html#a16513e960531c6eed8f291b794f7a72d", null ],
-        [ "bytes_input", "classneforce_1_1lz4__compressor_1_1stream__compressor.html#ab155875450f4c6f11db8eb57b71df0a0", null ],
-        [ "bytes_output", "classneforce_1_1lz4__compressor_1_1stream__compressor.html#a88bf33c59769a8f7d3c185a775e77b4f", null ],
-        [ "compress", "classneforce_1_1lz4__compressor_1_1stream__compressor.html#ac1a60335cc7b2e57b0af526e40115bc1", null ],
-        [ "compress", "classneforce_1_1lz4__compressor_1_1stream__compressor.html#ae00d9e0aa848820acfa484b771a48ef2", null ],
-        [ "compression_ratio", "classneforce_1_1lz4__compressor_1_1stream__compressor.html#ad07889fffa7455d7ddebf9569a2f2943", null ],
-        [ "finish", "classneforce_1_1lz4__compressor_1_1stream__compressor.html#af7aa3fb97d545b4bed41b1b2ab5a029f", null ],
-        [ "operator=", "classneforce_1_1lz4__compressor_1_1stream__compressor.html#ae2f75f5250f0d2f9af8a895d13c1cb5e", null ],
-        [ "reset", "classneforce_1_1lz4__compressor_1_1stream__compressor.html#a4a8e69c8ed6693cd0e852ce59e569387", null ]
-      ] ],
-      [ "stream_decompressor", "classneforce_1_1lz4__compressor_1_1stream__decompressor.html", [
-        [ "stream_decompressor", "classneforce_1_1lz4__compressor_1_1stream__decompressor.html#a9a0d18df6bb19188408014fe027956f5", null ],
-        [ "~stream_decompressor", "classneforce_1_1lz4__compressor_1_1stream__decompressor.html#a744e4f0832ffaa99245583d71acd9f0a", null ],
-        [ "stream_decompressor", "classneforce_1_1lz4__compressor_1_1stream__decompressor.html#a0acb7f2a44f36f35f4fee01a9c489f9f", null ],
-        [ "bytes_input", "classneforce_1_1lz4__compressor_1_1stream__decompressor.html#a803933dbef048f4f32cebf6ef65db09b", null ],
-        [ "bytes_output", "classneforce_1_1lz4__compressor_1_1stream__decompressor.html#a84ab8052f0c12053ca3ced48f9c68b71", null ],
-        [ "decompress", "classneforce_1_1lz4__compressor_1_1stream__decompressor.html#aededc724edf110215f616b99de31005b", null ],
-        [ "expansion_ratio", "classneforce_1_1lz4__compressor_1_1stream__decompressor.html#a5ce23020763db63b00a361b9b2c68265", null ],
-        [ "finish", "classneforce_1_1lz4__compressor_1_1stream__decompressor.html#a7f6d9788bf58d79c1f07cfedc6e7b82d", null ],
-        [ "operator=", "classneforce_1_1lz4__compressor_1_1stream__decompressor.html#aec8b0546cc3178f7a0a5d81f2e680673", null ],
-        [ "reset", "classneforce_1_1lz4__compressor_1_1stream__decompressor.html#a6566c4a6a5e4ef322754296979f5ca7e", null ]
-      ] ]
-    ] ],
     [ "neforce::zlib_compressor", "classneforce_1_1zlib__compressor.html", [
       [ "stream_compressor", "classneforce_1_1zlib__compressor_1_1stream__compressor.html", [
         [ "stream_compressor", "classneforce_1_1zlib__compressor_1_1stream__compressor.html#a15f628cfeef18be4e1310e882a437abf", null ],
-        [ "~stream_compressor", "classneforce_1_1zlib__compressor_1_1stream__compressor.html#a08156b3929cd314b65ce1f4fe9080690", null ],
+        [ "~stream_compressor", "classneforce_1_1zlib__compressor_1_1stream__compressor.html#ac3459ba9dd0f42f45ee9205c3e965867", null ],
         [ "stream_compressor", "classneforce_1_1zlib__compressor_1_1stream__compressor.html#a46c1fc77a2e3209d063944f83944a60d", null ],
         [ "bytes_input", "classneforce_1_1zlib__compressor_1_1stream__compressor.html#a4258a0349e40291e41dfe4fdb4f6e69f", null ],
         [ "bytes_output", "classneforce_1_1zlib__compressor_1_1stream__compressor.html#a29a7699262b31e05808c085693272d6e", null ],
-        [ "compress", "classneforce_1_1zlib__compressor_1_1stream__compressor.html#addd58e4f9307d71c819721dc33b22ee4", null ],
+        [ "compress", "classneforce_1_1zlib__compressor_1_1stream__compressor.html#a161f39d86bfcb2164c971f8fba4963be", null ],
         [ "compress", "classneforce_1_1zlib__compressor_1_1stream__compressor.html#a1831804b80b94dd7186b5f747eb95287", null ],
         [ "compression_ratio", "classneforce_1_1zlib__compressor_1_1stream__compressor.html#ac83349767a2b246ae103fb4383378ce3", null ],
         [ "finish", "classneforce_1_1zlib__compressor_1_1stream__compressor.html#aad4c1fd35c2df1e17cdc6974e6b20620", null ],
@@ -44,7 +17,7 @@ var group___compression =
       ] ],
       [ "stream_decompressor", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html", [
         [ "stream_decompressor", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a72c6ed265e81a510f4cdd1656cb6350c", null ],
-        [ "~stream_decompressor", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a9c1d8abc380305c389e7c44e4f35e649", null ],
+        [ "~stream_decompressor", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a671339e1a8fa438891065f8237570a6a", null ],
         [ "stream_decompressor", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a304ca2e28f1371f5069db7d40f65056c", null ],
         [ "bytes_input", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a04fd891b17646ed490abd9c308967b1d", null ],
         [ "bytes_output", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a777a2c91f93c4cae3be527ae810a4beb", null ],
@@ -56,6 +29,7 @@ var group___compression =
         [ "soft_reset", "classneforce_1_1zlib__compressor_1_1stream__decompressor.html#a0c483ec1b97ff37977d815d79cf718bb", null ]
       ] ]
     ] ],
+    [ "lz4_compressor", "classlz4__compressor.html", null ],
     [ "neforce::compress_format", "group___compression.html#ga1de2655b7d87272a330ca4f143da4f32", [
       [ "neforce::compress_format::zlib", "group___compression.html#gga1de2655b7d87272a330ca4f143da4f32a7a990d405d2c6fb93aa8fbb0ec1a3b23", null ],
       [ "neforce::compress_format::gzip", "group___compression.html#gga1de2655b7d87272a330ca4f143da4f32a749cadba7b2ed8d4a2aaa91a9cb1896c", null ],

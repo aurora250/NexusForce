@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['函数包装器_0',['函数包装器',['../group___function_wrapper.html',1,'']]]
+  ['兼容层适配_0',['兼容层适配',['../group___future_adapters.html',1,'']]]
 ];

@@ -1,0 +1,568 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::mta_sts_resolver类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1mta__sts__resolver.html','','classneforce_1_1mta__sts__resolver-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::mta_sts_resolver类 参考<div class="ingroups"><a class="el" href="group___s_m_t_p.html">SMTP</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>MTA-STS 策略解析器与内存缓存  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="smtp__transport__policy_8hpp_source.html">smtp_transport_policy.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a6177d118ff5f9c05bf79d4cfb2fc54ec" id="r_a6177d118ff5f9c05bf79d4cfb2fc54ec"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a6177d118ff5f9c05bf79d4cfb2fc54ec">txt_provider</a></td></tr>
+<tr class="memdesc:a6177d118ff5f9c05bf79d4cfb2fc54ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">MTA-STS TXT 记录查询回调  <br /></td></tr>
+<tr class="memitem:a280dc89ba04ba697cef13094a58c430e" id="r_a280dc89ba04ba697cef13094a58c430e"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a280dc89ba04ba697cef13094a58c430e">http_provider</a></td></tr>
+<tr class="memdesc:a280dc89ba04ba697cef13094a58c430e"><td class="mdescLeft">&#160;</td><td class="mdescRight">MTA-STS 策略 HTTP 抓取回调  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a75fda8f522c89480cadfa70a197442ef" id="r_a75fda8f522c89480cadfa70a197442ef"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a75fda8f522c89480cadfa70a197442ef">mta_sts_resolver</a> (dns::dns_resolver &amp;resolver, <a class="el" href="classneforce_1_1reactor.html">reactor</a> *ctx=nullptr)</td></tr>
+<tr class="memdesc:a75fda8f522c89480cadfa70a197442ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造解析器  <br /></td></tr>
+<tr class="memitem:a6bdf8510c7ee6ca8a3d54073e029e416" id="r_a6bdf8510c7ee6ca8a3d54073e029e416"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6bdf8510c7ee6ca8a3d54073e029e416">mta_sts_resolver</a> (dns::dns_resolver &amp;resolver, txt_provider<a class="el" href="#a6177d118ff5f9c05bf79d4cfb2fc54ec">txt_provider</a> txt_provider<a class="el" href="#a6177d118ff5f9c05bf79d4cfb2fc54ec">txt_provider</a>, http_provider<a class="el" href="#a280dc89ba04ba697cef13094a58c430e">http_provider</a> http_provider<a class="el" href="#a280dc89ba04ba697cef13094a58c430e">http_provider</a>={})</td></tr>
+<tr class="memdesc:a6bdf8510c7ee6ca8a3d54073e029e416"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造使用自定义 provider 的解析器  <br /></td></tr>
+<tr class="memitem:a2be6f6d337033237341b9cea80c9271e" id="r_a2be6f6d337033237341b9cea80c9271e"><td class="memItemLeft"><a class="el" href="structneforce_1_1mta__sts__result.html">mta_sts_result</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2be6f6d337033237341b9cea80c9271e">fetch</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain)</td></tr>
+<tr class="memdesc:a2be6f6d337033237341b9cea80c9271e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取指定收件域的 MTA-STS 策略  <br /></td></tr>
+<tr class="memitem:adfa40e3a4b7a4a6ae96a12054a18c44e" id="r_adfa40e3a4b7a4a6ae96a12054a18c44e"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1mta__sts__policy.html">mta_sts_policy</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adfa40e3a4b7a4a6ae96a12054a18c44e">cached</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain) const</td></tr>
+<tr class="memdesc:adfa40e3a4b7a4a6ae96a12054a18c44e"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询未过期的缓存策略  <br /></td></tr>
+<tr class="memitem:a16defd39d342ac461b6ef50916d0638f" id="r_a16defd39d342ac461b6ef50916d0638f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a16defd39d342ac461b6ef50916d0638f">invalidate</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain)</td></tr>
+<tr class="memdesc:a16defd39d342ac461b6ef50916d0638f"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除指定域的缓存  <br /></td></tr>
+<tr class="memitem:ac9d01b53ab9632518cdff55cdf8a5750" id="r_ac9d01b53ab9632518cdff55cdf8a5750"><td class="memItemLeft"><a id="ac9d01b53ab9632518cdff55cdf8a5750" name="ac9d01b53ab9632518cdff55cdf8a5750"></a>
+void&#160;</td><td class="memItemRight"><b>clear_cache</b> ()</td></tr>
+<tr class="memdesc:ac9d01b53ab9632518cdff55cdf8a5750"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空全部缓存 <br /></td></tr>
+<tr class="memitem:a6bd79c4580d3b04afd258a535fdac6e9" id="r_a6bd79c4580d3b04afd258a535fdac6e9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6bd79c4580d3b04afd258a535fdac6e9">set_timeout</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout)</td></tr>
+<tr class="memdesc:a6bd79c4580d3b04afd258a535fdac6e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 HTTPS 请求超时  <br /></td></tr>
+<tr class="memitem:a5abd2ac47de0a11745a09c000d165567" id="r_a5abd2ac47de0a11745a09c000d165567"><td class="memItemLeft"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5abd2ac47de0a11745a09c000d165567">timeout</a> () const noexcept</td></tr>
+<tr class="memdesc:a5abd2ac47de0a11745a09c000d165567"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取 HTTPS 请求超时  <br /></td></tr>
+<tr class="memitem:a75045b162f021cbe2c2310c23955319e" id="r_a75045b162f021cbe2c2310c23955319e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a75045b162f021cbe2c2310c23955319e">set_max_policy_size</a> (size_t bytes)</td></tr>
+<tr class="memdesc:a75045b162f021cbe2c2310c23955319e"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置策略正文大小上限  <br /></td></tr>
+<tr class="memitem:af4ff851ff77ed8c287c9dc93c38be7ce" id="r_af4ff851ff77ed8c287c9dc93c38be7ce"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af4ff851ff77ed8c287c9dc93c38be7ce">set_max_redirects</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> count)</td></tr>
+<tr class="memdesc:af4ff851ff77ed8c287c9dc93c38be7ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置重定向次数上限  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a9b901716a29d965aa35914faeae59933" id="r_a9b901716a29d965aa35914faeae59933"><td class="memItemLeft">static <a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1mta__sts__txt__record.html">mta_sts_txt_record</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9b901716a29d965aa35914faeae59933">parse_txt</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text)</td></tr>
+<tr class="memdesc:a9b901716a29d965aa35914faeae59933"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 MX 策略文本  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>MTA-STS 策略解析器与内存缓存 </p>
+<p>工作流程（RFC 8461 §3.3）：</p><ol type="1">
+<li>查询 <span class="tt">_mta-sts.&lt;domain&gt;</span> TXT 记录，解析 <span class="tt">v=STSv1; id=...</span>；</li>
+<li>若缓存中的同域策略 id 一致且未过期，直接返回缓存；</li>
+<li>否则通过 <span class="tt"><a href="https://mta-sts">https://mta-sts</a>.&lt;domain&gt;/.well-known/mta-sts.txt</span> 获取策略；</li>
+<li>解析 <span class="tt">mode</span>、<span class="tt">mx</span>、<span class="tt">max_age</span> 并按 <span class="tt">max_age</span> 缓存。</li>
+</ol>
+<dl class="section note"><dt>注解</dt><dd>所有网络与解析失败都通过 <span class="tt"><a class="el" href="structneforce_1_1mta__sts__result.html#a4147bfacf0bd977593a06ee77b1af954" title="结果状态">mta_sts_result::status</a></span> 返回，不会向调用方抛出异常； 但构造参数中的空 DNS 解析器指针会在调用时被判定为 dns_error。 </dd></dl>
+<dl class="section warning"><dt>警告</dt><dd><span class="tt"><a class="el" href="#a2be6f6d337033237341b9cea80c9271e" title="获取指定收件域的 MTA-STS 策略">fetch</a></span> 在默认 HTTP 通道上是阻塞调用；在事件循环线程内批量抓取时应放入线程池 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="smtp__transport__policy_8hpp_source.html">smtp_transport_policy.hpp</a> 第 <a class="el" href="smtp__transport__policy_8hpp_source.html#l00135">135</a> 行定义.</p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">成员类型定义说明</h2>
+<a id="a280dc89ba04ba697cef13094a58c430e" name="a280dc89ba04ba697cef13094a58c430e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a280dc89ba04ba697cef13094a58c430e">&#9670;&#160;</a></span>http_provider</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a280dc89ba04ba697cef13094a58c430e">neforce::mta_sts_resolver::http_provider</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>MTA-STS 策略 HTTP 抓取回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">url</td><td>完整 HTTPS URL </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>一次请求的结果 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="smtp__transport__policy_8hpp_source.html">smtp_transport_policy.hpp</a> 第 <a class="el" href="smtp__transport__policy_8hpp_source.html#l00149">149</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6177d118ff5f9c05bf79d4cfb2fc54ec" name="a6177d118ff5f9c05bf79d4cfb2fc54ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6177d118ff5f9c05bf79d4cfb2fc54ec">&#9670;&#160;</a></span>txt_provider</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a6177d118ff5f9c05bf79d4cfb2fc54ec">neforce::mta_sts_resolver::txt_provider</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>MTA-STS TXT 记录查询回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>完整查询域名 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>该名称下所有 TXT 记录文本，空列表表示记录不存在 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="smtp__transport__policy_8hpp_source.html">smtp_transport_policy.hpp</a> 第 <a class="el" href="smtp__transport__policy_8hpp_source.html#l00142">142</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a75fda8f522c89480cadfa70a197442ef" name="a75fda8f522c89480cadfa70a197442ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75fda8f522c89480cadfa70a197442ef">&#9670;&#160;</a></span>mta_sts_resolver() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::mta_sts_resolver::mta_sts_resolver </td>
+          <td>(</td>
+          <td class="paramtype">dns::dns_resolver &amp;</td>          <td class="paramname"><span class="paramname"><em>resolver</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> *</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造解析器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">resolver</td><td>DNS 解析器 </td></tr>
+    <tr><td class="paramname">ctx</td><td>异步 I/O 上下文 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6bdf8510c7ee6ca8a3d54073e029e416" name="a6bdf8510c7ee6ca8a3d54073e029e416"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bdf8510c7ee6ca8a3d54073e029e416">&#9670;&#160;</a></span>mta_sts_resolver() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::mta_sts_resolver::mta_sts_resolver </td>
+          <td>(</td>
+          <td class="paramtype">dns::dns_resolver &amp;</td>          <td class="paramname"><span class="paramname"><em>resolver</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a6177d118ff5f9c05bf79d4cfb2fc54ec">txt_provider</a></td>          <td class="paramname"><span class="paramname"><em>txt_provider</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a280dc89ba04ba697cef13094a58c430e">http_provider</a></td>          <td class="paramname"><span class="paramname"><em>http_provider</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>构造使用自定义 provider 的解析器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">resolver</td><td>DNS 解析器 </td></tr>
+    <tr><td class="paramname">txt_provider</td><td>TXT 记录查询回调，为空时使用 DNS 解析器 </td></tr>
+    <tr><td class="paramname">http_provider</td><td>策略抓取回调，为空时使用内置 HTTPS 客户端 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="adfa40e3a4b7a4a6ae96a12054a18c44e" name="adfa40e3a4b7a4a6ae96a12054a18c44e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfa40e3a4b7a4a6ae96a12054a18c44e">&#9670;&#160;</a></span>cached()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1mta__sts__policy.html">mta_sts_policy</a> &gt; neforce::mta_sts_resolver::cached </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查询未过期的缓存策略 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>收件域 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>命中且未过期时返回策略副本，否则返回空 </dd></dl>
+
+</div>
+</div>
+<a id="a2be6f6d337033237341b9cea80c9271e" name="a2be6f6d337033237341b9cea80c9271e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2be6f6d337033237341b9cea80c9271e">&#9670;&#160;</a></span>fetch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1mta__sts__result.html">mta_sts_result</a> neforce::mta_sts_resolver::fetch </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取指定收件域的 MTA-STS 策略 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>收件域 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>抓取结果 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>命中同 id 且未过期的缓存时 from_cache 为 true </dd></dl>
+
+</div>
+</div>
+<a id="a16defd39d342ac461b6ef50916d0638f" name="a16defd39d342ac461b6ef50916d0638f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16defd39d342ac461b6ef50916d0638f">&#9670;&#160;</a></span>invalidate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::mta_sts_resolver::invalidate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>删除指定域的缓存 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>收件域 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功则 true </dd></dl>
+
+</div>
+</div>
+<a id="a9b901716a29d965aa35914faeae59933" name="a9b901716a29d965aa35914faeae59933"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b901716a29d965aa35914faeae59933">&#9670;&#160;</a></span>parse_txt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1mta__sts__txt__record.html">mta_sts_txt_record</a> &gt; neforce::mta_sts_resolver::parse_txt </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解析 MX 策略文本 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>TXT 记录文本，形如 <span class="tt">v=STSv1; id=20240101T000000</span> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>合法时返回策略记录，否则返回空 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>记录必须以 <span class="tt">v=STSv1</span> 开头，id 允许 1 至 32 位字母或数字 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a9b901716a29d965aa35914faeae59933">parse_txt()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a9b901716a29d965aa35914faeae59933">parse_txt()</a>.</p>
+
+</div>
+</div>
+<a id="a75045b162f021cbe2c2310c23955319e" name="a75045b162f021cbe2c2310c23955319e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75045b162f021cbe2c2310c23955319e">&#9670;&#160;</a></span>set_max_policy_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::mta_sts_resolver::set_max_policy_size </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>bytes</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置策略正文大小上限 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bytes</td><td>上限字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a75045b162f021cbe2c2310c23955319e">set_max_policy_size()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a75045b162f021cbe2c2310c23955319e">set_max_policy_size()</a>.</p>
+
+</div>
+</div>
+<a id="af4ff851ff77ed8c287c9dc93c38be7ce" name="af4ff851ff77ed8c287c9dc93c38be7ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4ff851ff77ed8c287c9dc93c38be7ce">&#9670;&#160;</a></span>set_max_redirects()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::mta_sts_resolver::set_max_redirects </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置重定向次数上限 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">count</td><td>上限，默认 0 不跟随任何重定向 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>设为非 0 时允许跟随重定向，但每一跳都必须是 HTTPS </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a> , 以及 <a class="el" href="#af4ff851ff77ed8c287c9dc93c38be7ce">set_max_redirects()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af4ff851ff77ed8c287c9dc93c38be7ce">set_max_redirects()</a>.</p>
+
+</div>
+</div>
+<a id="a6bd79c4580d3b04afd258a535fdac6e9" name="a6bd79c4580d3b04afd258a535fdac6e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bd79c4580d3b04afd258a535fdac6e9">&#9670;&#160;</a></span>set_timeout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::mta_sts_resolver::set_timeout </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置 HTTPS 请求超时 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timeout</td><td>连接、发送、接收各自的超时时间 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a5abd2ac47de0a11745a09c000d165567">timeout()</a>.</p>
+
+</div>
+</div>
+<a id="a5abd2ac47de0a11745a09c000d165567" name="a5abd2ac47de0a11745a09c000d165567"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5abd2ac47de0a11745a09c000d165567">&#9670;&#160;</a></span>timeout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> neforce::mta_sts_resolver::timeout </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取 HTTPS 请求超时 </p>
+<dl class="section return"><dt>返回</dt><dd>当前超时时间 </dd></dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a6bd79c4580d3b04afd258a535fdac6e9">set_timeout()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="smtp__transport__policy_8hpp_source.html">smtp_transport_policy.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1mta__sts__resolver.html">mta_sts_resolver</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

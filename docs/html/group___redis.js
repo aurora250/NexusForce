@@ -40,7 +40,7 @@ var group___redis =
     ] ],
     [ "neforce::redis_result", "structneforce_1_1redis__result.html", [
       [ "redis_result", "structneforce_1_1redis__result.html#a771eaac412136aebeca7f001509c6a91", null ],
-      [ "redis_result", "structneforce_1_1redis__result.html#a16cfeb7648a7f76cdab5cfeabff20f5b", null ],
+      [ "redis_result", "structneforce_1_1redis__result.html#af62301617d2d32d47585ecc373edc87e", null ],
       [ "~redis_result", "structneforce_1_1redis__result.html#a35a0046f71f24a608ff6492e7c4cf4c1", null ],
       [ "empty", "structneforce_1_1redis__result.html#a20f1b29e7c6fd4758e12aa169a02eef9", null ],
       [ "is_nil", "structneforce_1_1redis__result.html#a85d4d299160efe5425a9ecff85d957f6", null ],

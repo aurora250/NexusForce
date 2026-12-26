@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['树的合并规则_0',['树的合并规则',['../group___leonardo_heap.html#tree_merging',1,'']]]
+  ['最优参数推导_0',['最优参数推导',['../group___bloom_filter.html#optimal_parameters',1,'']]]
 ];

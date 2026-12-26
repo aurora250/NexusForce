@@ -1,0 +1,224 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: keymap.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('keymap_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">keymap.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="keymap_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_TUI_KEYMAP_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_TUI_KEYMAP_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="functional_2function_8hpp.html">NeForce/core/functional/function.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="events_8hpp.html">NeForce/tui/events.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_TUI__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">class </span>keymap;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga3acecba6c72d28887a90c7946dde3c57">   29</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___t_u_i.html#ga3acecba6c72d28887a90c7946dde3c57">shortcut_layer</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga3acecba6c72d28887a90c7946dde3c57a9c70933aff6b2a6d08c687a6cbb6b765">   30</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#gga3acecba6c72d28887a90c7946dde3c57a9c70933aff6b2a6d08c687a6cbb6b765">global</a>,  </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga3acecba6c72d28887a90c7946dde3c57a380e537acdaedd487ca1adb49d020f7e">   31</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#gga3acecba6c72d28887a90c7946dde3c57a380e537acdaedd487ca1adb49d020f7e">overlay</a>, </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga3acecba6c72d28887a90c7946dde3c57a1818d506396d77b3d035f719885c4cd1">   32</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#gga3acecba6c72d28887a90c7946dde3c57a1818d506396d77b3d035f719885c4cd1">focus</a>,   </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>};</div>
+</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="};">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1key__binding.html">   38</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1key__binding.html">key_binding</a> {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1key__binding.html#ac599936e3eb3b7fc2e2a387c3285f606">   39</a></span>    <a class="code hl_enumeration" href="structneforce_1_1tui_1_1key__event.html#ad09bcf031c0ca2f6907e96a114db54d8">key_event::type</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1key__binding.html#ac599936e3eb3b7fc2e2a387c3285f606">key</a> = <a class="code hl_enumvalue" href="structneforce_1_1tui_1_1key__event.html#ad09bcf031c0ca2f6907e96a114db54d8aad921d60486366258809553a3db49a4a">key_event::type::unknown</a>; </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1key__binding.html#aebf488d1bd0513b3f62b91ccedccf498">   40</a></span>    <a class="code hl_enumeration" href="group___t_u_i.html#gafec1c40799515c1ff06a2364b9ac9d41">key_modifier</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1key__binding.html#aebf488d1bd0513b3f62b91ccedccf498">required</a> = <a class="code hl_enumvalue" href="group___t_u_i.html#ggafec1c40799515c1ff06a2364b9ac9d41a334c4a4c42fdb79d7ebc3e73b517e6f8">key_modifier::none</a>;     </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1key__binding.html#a629543d5aa1505a06bc3b64477c13763">   41</a></span>    <a class="code hl_enumeration" href="group___t_u_i.html#gafec1c40799515c1ff06a2364b9ac9d41">key_modifier</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1key__binding.html#a629543d5aa1505a06bc3b64477c13763">forbidden</a> = <a class="code hl_enumvalue" href="group___t_u_i.html#ggafec1c40799515c1ff06a2364b9ac9d41a334c4a4c42fdb79d7ebc3e73b517e6f8">key_modifier::none</a>;    </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1key__binding.html#a032f573cf8f1eea5849c034c3ecc1fdd">   42</a></span>    <span class="keywordtype">char32_t</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1key__binding.html#a032f573cf8f1eea5849c034c3ecc1fdd">character</a> = 0;                         </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1key__binding.html#a8e136a4602f7960d969dff5d5921026d">   43</a></span>    function&lt;bool(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1key__event.html">key_event</a>&amp;)&gt; <a class="code hl_variable" href="structneforce_1_1tui_1_1key__binding.html#a8e136a4602f7960d969dff5d5921026d">handler</a>;       </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1key__binding.html#aa091eaa6077a79300441cedb21e61625">   44</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1key__binding.html#aa091eaa6077a79300441cedb21e61625">description</a>;                             </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>};</div>
+</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="};">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1keymap.html">   57</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1tui_1_1keymap.html">keymap</a> {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1keymap.html#a4ac1580afda83d8a1509fc0969dca8a2">   64</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1keymap.html#a4ac1580afda83d8a1509fc0969dca8a2">bind</a>(<a class="code hl_enumeration" href="group___t_u_i.html#ga3acecba6c72d28887a90c7946dde3c57">shortcut_layer</a> layer, <a class="code hl_struct" href="structneforce_1_1tui_1_1key__binding.html">key_binding</a> binding);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1keymap.html#a1ae54bf777e870da853cada4b6d65d6f">   70</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1keymap.html#a1ae54bf777e870da853cada4b6d65d6f">bind</a>(<a class="code hl_struct" href="structneforce_1_1tui_1_1key__binding.html">key_binding</a> binding) { <a class="code hl_function" href="classneforce_1_1tui_1_1keymap.html#a1ae54bf777e870da853cada4b6d65d6f">bind</a>(<a class="code hl_enumvalue" href="group___t_u_i.html#gga3acecba6c72d28887a90c7946dde3c57a9c70933aff6b2a6d08c687a6cbb6b765">shortcut_layer::global</a>, _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(binding)); }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1keymap.html#af6f58af84722bd8d3030f6d012469abf">   78</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1keymap.html#af6f58af84722bd8d3030f6d012469abf">matches</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1key__binding.html">key_binding</a>&amp; binding, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1key__event.html">key_event</a>&amp; e) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1keymap.html#aa782d81ab17cec2103d4406991d57550">   85</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1keymap.html#aa782d81ab17cec2103d4406991d57550">dispatch</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1key__event.html">key_event</a>&amp; e);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1keymap.html#a2d71e79590c0b83c8e14796e65da6172">   91</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1keymap.html#a2d71e79590c0b83c8e14796e65da6172">clear</a>(<a class="code hl_enumeration" href="group___t_u_i.html#ga3acecba6c72d28887a90c7946dde3c57">shortcut_layer</a> layer);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1keymap.html#a9b163a625ef7da2d2e62d2be7c6902cc">   96</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1keymap.html#a9b163a625ef7da2d2e62d2be7c6902cc">clear</a>();</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1keymap.html#aa508de4f109adae63a70ea8879ed8fa0">  103</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1tui_1_1keymap.html#aa508de4f109adae63a70ea8879ed8fa0">count</a>(<a class="code hl_enumeration" href="group___t_u_i.html#ga3acecba6c72d28887a90c7946dde3c57">shortcut_layer</a> layer) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1keymap.html#a9b0e4e535832ec4cd1eb24c1ea9d7626">  109</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1tui_1_1keymap.html#a9b0e4e535832ec4cd1eb24c1ea9d7626">count</a>() const noexcept;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1keymap.html#ae782796ec501040ec16d35f9b9b5f8e8">  116</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<span class="keywordtype">string</span>&gt; <a class="code hl_function" href="classneforce_1_1tui_1_1keymap.html#ae782796ec501040ec16d35f9b9b5f8e8">hints</a>(<a class="code hl_enumeration" href="group___t_u_i.html#ga3acecba6c72d28887a90c7946dde3c57">shortcut_layer</a> layer) const;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>private:</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_struct" href="structneforce_1_1tui_1_1key__binding.html">key_binding</a>&gt; global_;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_struct" href="structneforce_1_1tui_1_1key__binding.html">key_binding</a>&gt; overlay_;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_struct" href="structneforce_1_1tui_1_1key__binding.html">key_binding</a>&gt; focus_;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_struct" href="structneforce_1_1tui_1_1key__binding.html">key_binding</a>&gt;&amp; layer_of(<a class="code hl_enumeration" href="group___t_u_i.html#ga3acecba6c72d28887a90c7946dde3c57">shortcut_layer</a> layer) noexcept;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    NEFORCE_NODISCARD const <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_struct" href="structneforce_1_1tui_1_1key__binding.html">key_binding</a>&gt;&amp; layer_of(<a class="code hl_enumeration" href="group___t_u_i.html#ga3acecba6c72d28887a90c7946dde3c57">shortcut_layer</a> layer) const noexcept;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>};</div>
+</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> <span class="comment">// TUI</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_KEYMAP_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1keymap_html"><div class="ttname"><a href="classneforce_1_1tui_1_1keymap.html">neforce::tui::keymap</a></div><div class="ttdoc">快捷键表</div><div class="ttdef"><b>定义</b> <a href="#l00057">keymap.hpp:57</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1keymap_html_a1ae54bf777e870da853cada4b6d65d6f"><div class="ttname"><a href="classneforce_1_1tui_1_1keymap.html#a1ae54bf777e870da853cada4b6d65d6f">neforce::tui::keymap::bind</a></div><div class="ttdeci">void bind(key_binding binding)</div><div class="ttdoc">注册全局快捷键</div><div class="ttdef"><b>定义</b> <a href="#l00070">keymap.hpp:70</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1keymap_html_a2d71e79590c0b83c8e14796e65da6172"><div class="ttname"><a href="classneforce_1_1tui_1_1keymap.html#a2d71e79590c0b83c8e14796e65da6172">neforce::tui::keymap::clear</a></div><div class="ttdeci">void clear(shortcut_layer layer)</div><div class="ttdoc">清空指定层</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1keymap_html_a4ac1580afda83d8a1509fc0969dca8a2"><div class="ttname"><a href="classneforce_1_1tui_1_1keymap.html#a4ac1580afda83d8a1509fc0969dca8a2">neforce::tui::keymap::bind</a></div><div class="ttdeci">void bind(shortcut_layer layer, key_binding binding)</div><div class="ttdoc">注册快捷键</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1keymap_html_a9b0e4e535832ec4cd1eb24c1ea9d7626"><div class="ttname"><a href="classneforce_1_1tui_1_1keymap.html#a9b0e4e535832ec4cd1eb24c1ea9d7626">neforce::tui::keymap::count</a></div><div class="ttdeci">size_t count() const noexcept</div><div class="ttdoc">全部绑定数量</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1keymap_html_a9b163a625ef7da2d2e62d2be7c6902cc"><div class="ttname"><a href="classneforce_1_1tui_1_1keymap.html#a9b163a625ef7da2d2e62d2be7c6902cc">neforce::tui::keymap::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">清空全部绑定</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1keymap_html_aa508de4f109adae63a70ea8879ed8fa0"><div class="ttname"><a href="classneforce_1_1tui_1_1keymap.html#aa508de4f109adae63a70ea8879ed8fa0">neforce::tui::keymap::count</a></div><div class="ttdeci">size_t count(shortcut_layer layer) const noexcept</div><div class="ttdoc">指定层的绑定数量</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1keymap_html_aa782d81ab17cec2103d4406991d57550"><div class="ttname"><a href="classneforce_1_1tui_1_1keymap.html#aa782d81ab17cec2103d4406991d57550">neforce::tui::keymap::dispatch</a></div><div class="ttdeci">bool dispatch(const key_event &amp;e)</div><div class="ttdoc">派发按键</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1keymap_html_ae782796ec501040ec16d35f9b9b5f8e8"><div class="ttname"><a href="classneforce_1_1tui_1_1keymap.html#ae782796ec501040ec16d35f9b9b5f8e8">neforce::tui::keymap::hints</a></div><div class="ttdeci">vector&lt; string &gt; hints(shortcut_layer layer) const</div><div class="ttdoc">获取指定层的解释文案</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1keymap_html_af6f58af84722bd8d3030f6d012469abf"><div class="ttname"><a href="classneforce_1_1tui_1_1keymap.html#af6f58af84722bd8d3030f6d012469abf">neforce::tui::keymap::matches</a></div><div class="ttdeci">static bool matches(const key_binding &amp;binding, const key_event &amp;e) noexcept</div><div class="ttdoc">按键匹配</div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aevents_8hpp_html"><div class="ttname"><a href="events_8hpp.html">events.hpp</a></div><div class="ttdoc">TUI输入事件类型定义</div></div>
+<div class="ttc" id="afunctional_2function_8hpp_html"><div class="ttname"><a href="functional_2function_8hpp.html">function.hpp</a></div><div class="ttdoc">通用函数包装器</div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga3acecba6c72d28887a90c7946dde3c57"><div class="ttname"><a href="group___t_u_i.html#ga3acecba6c72d28887a90c7946dde3c57">neforce::tui::shortcut_layer</a></div><div class="ttdeci">shortcut_layer</div><div class="ttdoc">快捷键层</div><div class="ttdef"><b>定义</b> <a href="#l00029">keymap.hpp:29</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gafec1c40799515c1ff06a2364b9ac9d41"><div class="ttname"><a href="group___t_u_i.html#gafec1c40799515c1ff06a2364b9ac9d41">neforce::tui::key_modifier</a></div><div class="ttdeci">key_modifier</div><div class="ttdoc">修饰键位掩码</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00023">events.hpp:23</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga3acecba6c72d28887a90c7946dde3c57a1818d506396d77b3d035f719885c4cd1"><div class="ttname"><a href="group___t_u_i.html#gga3acecba6c72d28887a90c7946dde3c57a1818d506396d77b3d035f719885c4cd1">neforce::tui::shortcut_layer::focus</a></div><div class="ttdeci">@ focus</div><div class="ttdoc">焦点层，最后处理</div><div class="ttdef"><b>定义</b> <a href="#l00032">keymap.hpp:32</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga3acecba6c72d28887a90c7946dde3c57a380e537acdaedd487ca1adb49d020f7e"><div class="ttname"><a href="group___t_u_i.html#gga3acecba6c72d28887a90c7946dde3c57a380e537acdaedd487ca1adb49d020f7e">neforce::tui::shortcut_layer::overlay</a></div><div class="ttdeci">@ overlay</div><div class="ttdoc">弹层/模态层，其次处理</div><div class="ttdef"><b>定义</b> <a href="#l00031">keymap.hpp:31</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga3acecba6c72d28887a90c7946dde3c57a9c70933aff6b2a6d08c687a6cbb6b765"><div class="ttname"><a href="group___t_u_i.html#gga3acecba6c72d28887a90c7946dde3c57a9c70933aff6b2a6d08c687a6cbb6b765">neforce::tui::shortcut_layer::global</a></div><div class="ttdeci">@ global</div><div class="ttdoc">全局层，最先处理</div><div class="ttdef"><b>定义</b> <a href="#l00030">keymap.hpp:30</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggafec1c40799515c1ff06a2364b9ac9d41a334c4a4c42fdb79d7ebc3e73b517e6f8"><div class="ttname"><a href="group___t_u_i.html#ggafec1c40799515c1ff06a2364b9ac9d41a334c4a4c42fdb79d7ebc3e73b517e6f8">neforce::tui::key_modifier::none</a></div><div class="ttdeci">@ none</div><div class="ttdoc">无修饰键</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00024">events.hpp:24</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__binding_html"><div class="ttname"><a href="structneforce_1_1tui_1_1key__binding.html">neforce::tui::key_binding</a></div><div class="ttdoc">快捷键绑定</div><div class="ttdef"><b>定义</b> <a href="#l00038">keymap.hpp:38</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__binding_html_a032f573cf8f1eea5849c034c3ecc1fdd"><div class="ttname"><a href="structneforce_1_1tui_1_1key__binding.html#a032f573cf8f1eea5849c034c3ecc1fdd">neforce::tui::key_binding::character</a></div><div class="ttdeci">char32_t character</div><div class="ttdoc">可打印字符（0 表示不匹配字符，只看 key）</div><div class="ttdef"><b>定义</b> <a href="#l00042">keymap.hpp:42</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__binding_html_a629543d5aa1505a06bc3b64477c13763"><div class="ttname"><a href="structneforce_1_1tui_1_1key__binding.html#a629543d5aa1505a06bc3b64477c13763">neforce::tui::key_binding::forbidden</a></div><div class="ttdeci">key_modifier forbidden</div><div class="ttdoc">必须未按下的修饰键</div><div class="ttdef"><b>定义</b> <a href="#l00041">keymap.hpp:41</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__binding_html_a8e136a4602f7960d969dff5d5921026d"><div class="ttname"><a href="structneforce_1_1tui_1_1key__binding.html#a8e136a4602f7960d969dff5d5921026d">neforce::tui::key_binding::handler</a></div><div class="ttdeci">function&lt; bool(const key_event &amp;)&gt; handler</div><div class="ttdoc">处理函数，返回 true 表示已消费</div><div class="ttdef"><b>定义</b> <a href="#l00043">keymap.hpp:43</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__binding_html_aa091eaa6077a79300441cedb21e61625"><div class="ttname"><a href="structneforce_1_1tui_1_1key__binding.html#aa091eaa6077a79300441cedb21e61625">neforce::tui::key_binding::description</a></div><div class="ttdeci">string description</div><div class="ttdoc">解释文案</div><div class="ttdef"><b>定义</b> <a href="#l00044">keymap.hpp:44</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__binding_html_ac599936e3eb3b7fc2e2a387c3285f606"><div class="ttname"><a href="structneforce_1_1tui_1_1key__binding.html#ac599936e3eb3b7fc2e2a387c3285f606">neforce::tui::key_binding::key</a></div><div class="ttdeci">key_event::type key</div><div class="ttdoc">按键；printable 时匹配 character</div><div class="ttdef"><b>定义</b> <a href="#l00039">keymap.hpp:39</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__binding_html_aebf488d1bd0513b3f62b91ccedccf498"><div class="ttname"><a href="structneforce_1_1tui_1_1key__binding.html#aebf488d1bd0513b3f62b91ccedccf498">neforce::tui::key_binding::required</a></div><div class="ttdeci">key_modifier required</div><div class="ttdoc">必须同时按下的修饰键</div><div class="ttdef"><b>定义</b> <a href="#l00040">keymap.hpp:40</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__event_html"><div class="ttname"><a href="structneforce_1_1tui_1_1key__event.html">neforce::tui::key_event</a></div><div class="ttdoc">键盘事件</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00056">events.hpp:56</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__event_html_ad09bcf031c0ca2f6907e96a114db54d8"><div class="ttname"><a href="structneforce_1_1tui_1_1key__event.html#ad09bcf031c0ca2f6907e96a114db54d8">neforce::tui::key_event::type</a></div><div class="ttdeci">type</div><div class="ttdoc">特殊按键枚举</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00060">events.hpp:60</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__event_html_ad09bcf031c0ca2f6907e96a114db54d8aad921d60486366258809553a3db49a4a"><div class="ttname"><a href="structneforce_1_1tui_1_1key__event.html#ad09bcf031c0ca2f6907e96a114db54d8aad921d60486366258809553a3db49a4a">neforce::tui::key_event::type::unknown</a></div><div class="ttdeci">@ unknown</div><div class="ttdoc">未知按键</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00061">events.hpp:61</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><a href="keymap_8hpp.html">keymap.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

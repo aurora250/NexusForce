@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1basic__string__view" kind="class" language="C++" prot="public">
     <compoundname>neforce::basic_string_view</compoundname>
     <basecompoundref refid="structneforce_1_1icommon" prot="public" virt="non-virtual">neforce::icommon&lt; basic_string_view&lt; CharT, Traits &gt; &gt;</basecompoundref>
@@ -89,7 +89,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="181" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="181" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" prot="public" static="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>using neforce::basic_string_view&lt; CharT, Traits &gt;::size_type = size_t</definition>
         <argsstring></argsstring>
         <name>size_type</name>
@@ -104,7 +104,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="182" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="182" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1basic__string__view_1a949724e0d4035dca06e9208798dabe21" prot="public" static="no">
-        <type><ref refid="group___platform_dependent_types_1gab2c4bc5144496796ce8a7feed7b8ad58" kindref="member">ptrdiff_t</ref></type>
+        <type>ptrdiff_t</type>
         <definition>using neforce::basic_string_view&lt; CharT, Traits &gt;::difference_type = ptrdiff_t</definition>
         <argsstring></argsstring>
         <name>difference_type</name>
@@ -201,7 +201,6 @@
         <argsstring></argsstring>
         <name>npos</name>
         <qualifiedname>neforce::basic_string_view::npos</qualifiedname>
-        <initializer>= static_cast&lt;<ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref>&gt;(-1)</initializer>
         <briefdescription>
 <para>特殊值，表示未找到或直到末尾 </para>
         </briefdescription>
@@ -210,7 +209,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="191" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="191" bodyend="-1"/>
-        <referencedby refid="classneforce_1_1basic__string_1ad351b9999972add3d9b784b4e75359fd" compoundref="basic__string_8hpp" startline="2819" endline="2853">neforce::basic_string&lt; char &gt;::split</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1ad351b9999972add3d9b784b4e75359fd" compoundref="basic__string_8hpp" startline="2582" endline="2616">neforce::basic_string&lt; char &gt;::split</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -220,7 +219,6 @@
         <argsstring></argsstring>
         <name>data_</name>
         <qualifiedname>neforce::basic_string_view::data_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>数据指针 </para>
         </briefdescription>
@@ -236,7 +234,6 @@
         <argsstring></argsstring>
         <name>size_</name>
         <qualifiedname>neforce::basic_string_view::size_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>字符串长度 </para>
         </briefdescription>
@@ -648,37 +645,47 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="306" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="306" bodyend="306"/>
+        <referencedby refid="classneforce_1_1basic__string_1abc0afa482e03e5a3036814809d0bea3b" compoundref="basic__string_8hpp" startline="1446" endline="1446">neforce::basic_string&lt; char &gt;::append</referencedby>
         <referencedby refid="classneforce_1_1buffer__chain_1a26605604b5a2f7fc5bae1a0f3735d884" compoundref="buffer__chain_8hpp" startline="47" endline="47">neforce::buffer_chain::append</referencedby>
         <referencedby refid="classneforce_1_1string__builder_1a316ef1f5eedafa132349e6d8021ac2ab" compoundref="string__builder_8hpp" startline="51" endline="55">neforce::string_builder::append</referencedby>
-        <referencedby refid="group___format_1ga7c3ad23dabba57d1996c3543112d5910" compoundref="format_8hpp" startline="901" endline="908">neforce::format</referencedby>
-        <referencedby refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="805" endline="813">neforce::format</referencedby>
-        <referencedby refid="group___format_1gaa31d68bed135d1e2d1041fc932392edb" compoundref="format_8hpp" startline="843" endline="887">neforce::format_named</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1a595f0a4750fb122134bcb812162777ac" compoundref="basic__string_8hpp" startline="799" endline="801">neforce::basic_string&lt; char &gt;::basic_string</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1aeb94499624f1054d6c4a2d8a8aa2722b" compoundref="basic__string_8hpp" startline="2145" endline="2148">neforce::basic_string&lt; char &gt;::find</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1a94276b492c82c227dfd361ad696ad30b" compoundref="basic__string_8hpp" startline="2287" endline="2290">neforce::basic_string&lt; char &gt;::find_first_not_of</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1a8bf3fd908762315d0d74dd810e35febc" compoundref="basic__string_8hpp" startline="2215" endline="2218">neforce::basic_string&lt; char &gt;::find_first_of</referencedby>
+        <referencedby refid="group___format_1ga7c3ad23dabba57d1996c3543112d5910" compoundref="format_8hpp" startline="1355" endline="1362">neforce::format</referencedby>
+        <referencedby refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="1256" endline="1261">neforce::format</referencedby>
+        <referencedby refid="group___format_1gaa31d68bed135d1e2d1041fc932392edb" compoundref="format_8hpp" startline="1291" endline="1339">neforce::format_named</referencedby>
+        <referencedby refid="classneforce_1_1ini__section_1a44e560b6dc01f8098528699d2fa8da17" compoundref="ini__value_8hpp" startline="504" endline="511">neforce::ini_section::get_string</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1a90ee05dd0ddaad77d67e48d7ea132331" compoundref="basic__string_8hpp" startline="817" endline="848">neforce::basic_string&lt; char &gt;::operator=</referencedby>
         <referencedby refid="classneforce_1_1date_1a6ef3498fbe31f937f30fdd0dd1da23d5" compoundref="datetime_8hpp" startline="426" endline="434">neforce::date::parse</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1a2cfee7769cbd30a851a1170e80ac1f8b" compoundref="datetime_8hpp" startline="1426" endline="1433">neforce::datetime::parse</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1a2cfee7769cbd30a851a1170e80ac1f8b" compoundref="datetime_8hpp" startline="1442" endline="1449">neforce::datetime::parse</referencedby>
         <referencedby refid="classneforce_1_1time_1a474882f75d5e12c051124207667b9674" compoundref="datetime_8hpp" startline="701" endline="709">neforce::time::parse</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1a434fbd8432315ce87b797d644460fa9a" compoundref="datetime_8hpp" startline="1384" endline="1395">neforce::datetime::parse_ISO8601</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1ac1dce640bb25422c0c0bdf934e3ecfaa" compoundref="datetime_8hpp" startline="1324" endline="1353">neforce::datetime::parse_RFC1123</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1a26c6c2faf41d8e2cadb2bfb2d7007a7b" compoundref="datetime_8hpp" startline="1233" endline="1274">neforce::datetime::parse_RFC3339</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a2eb1c9329f7907c7fd7c06c38fea6320" compoundref="utf_8hpp" startline="602" endline="617">neforce::u16character::to_string</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1a468e50e120349c88884394ddc778fdfa" compoundref="utf_8hpp" startline="445" endline="460">neforce::u8character::to_string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1ad8e379eb24bd58f68007ba9e7d00104e" compoundref="utf_8hpp" startline="296" endline="313">neforce::wcharacter::to_string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a08b94eae764411769c85a456b5d26fb1" compoundref="utf_8hpp" startline="213" endline="228">neforce::character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a75de3df1dd2223334c96265d929d2bd0" compoundref="utf_8hpp" startline="672" endline="693">neforce::u16character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1u32character_1a0c8a6dd53dc3d26ba21c53f0477d00f1" compoundref="utf_8hpp" startline="814" endline="824">neforce::u32character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1abfbb4f31a8830c3c99956daa5c517e89" compoundref="utf_8hpp" startline="496" endline="511">neforce::u8character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1ad5b156ab2758bbfbf2f751efcc099671" compoundref="utf_8hpp" startline="353" endline="371">neforce::wcharacter::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a1b1449929b4adb16b9f1b5faed7411db" compoundref="utf_8hpp" startline="235" endline="250">neforce::character::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a827ffb924e495164718ee8d8cc59126a" compoundref="utf_8hpp" startline="700" endline="716">neforce::u16character::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1a6c3213ad541f269afe2426b7de64852f" compoundref="utf_8hpp" startline="518" endline="533">neforce::u8character::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1a5f14c1bbbc450900c02aa49f87c4ae88" compoundref="utf_8hpp" startline="378" endline="396">neforce::wcharacter::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a0503d5de1f6e44444fe0b076c5bef051" compoundref="utf_8hpp" startline="190" endline="205">neforce::character::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a3688f972420ecd262b5ec75102e06178" compoundref="utf_8hpp" startline="648" endline="664">neforce::u16character::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1u32character_1a1ec5f2ff4f49cfd09b17c137324e7dd8" compoundref="utf_8hpp" startline="796" endline="806">neforce::u32character::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1abb2cde0f5663a79a451579a252ad0ee0" compoundref="utf_8hpp" startline="328" endline="345">neforce::wcharacter::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a14375bf154efd2312e61d40afc0ad6fb" compoundref="utf_8hpp" startline="167" endline="182">neforce::character::to_wstring</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a80c59bbd58becfa56ba33d6d3f438db3" compoundref="utf_8hpp" startline="624" endline="640">neforce::u16character::to_wstring</referencedby>
-        <referencedby refid="structneforce_1_1u32character_1a831527bfb2ad7f7e8bee56a90981aace" compoundref="utf_8hpp" startline="778" endline="788">neforce::u32character::to_wstring</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1a608c85f465801593be370b0e087ca8f0" compoundref="utf_8hpp" startline="467" endline="482">neforce::u8character::to_wstring</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1a434fbd8432315ce87b797d644460fa9a" compoundref="datetime_8hpp" startline="1399" endline="1410">neforce::datetime::parse_ISO8601</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1ac1dce640bb25422c0c0bdf934e3ecfaa" compoundref="datetime_8hpp" startline="1338" endline="1367">neforce::datetime::parse_RFC1123</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1a26c6c2faf41d8e2cadb2bfb2d7007a7b" compoundref="datetime_8hpp" startline="1233" endline="1286">neforce::datetime::parse_RFC3339</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1a24fff28f2743ecec1d706fcc54ae4bf6" compoundref="basic__string_8hpp" startline="1813" endline="1821">neforce::basic_string&lt; char &gt;::repeat</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1ae805e65a6cca6f9a0474f1559cfaea49" compoundref="basic__string_8hpp" startline="1829" endline="1836">neforce::basic_string&lt; char &gt;::repeat</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1a8ec92ea03eb72c395f25dc73416f6be0" compoundref="utf_8hpp" startline="513" endline="525">neforce::u16character::to_string</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1a55b62d15369dd3ffc0a2f6a422bdb958" compoundref="utf_8hpp" startline="657" endline="664">neforce::u32character::to_string</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1a8065a3f8ae396551e9647740c9720afb" compoundref="utf_8hpp" startline="384" endline="392">neforce::u8character::to_string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1a2a9fe378223a17c65c154911bf661a5d" compoundref="utf_8hpp" startline="268" endline="275">neforce::wcharacter::to_string</referencedby>
+        <referencedby refid="structneforce_1_1character_1af49197fe62d8b77418387508039fbb2f" compoundref="utf_8hpp" startline="199" endline="207">neforce::character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1accd5aedbaea23b4fb9551d2133eaeb81" compoundref="utf_8hpp" startline="574" endline="591">neforce::u16character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1ad26509077ba5aeb794e7e7eb9e45e310" compoundref="utf_8hpp" startline="703" endline="711">neforce::u32character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1a59ed2857c0ff101dde70925a2339eb87" compoundref="utf_8hpp" startline="421" endline="429">neforce::u8character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1a1dc3ce8e4cebbf6f0d11f01fa9ac12ce" compoundref="utf_8hpp" startline="305" endline="320">neforce::wcharacter::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1character_1a91226b889c40e5cf6aea4274ae1df6e2" compoundref="utf_8hpp" startline="214" endline="222">neforce::character::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1aecf49429c63087153d87c5ba1bccd4a7" compoundref="utf_8hpp" startline="598" endline="611">neforce::u16character::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1aee4e589038a1aaab110450102b7b8c69" compoundref="utf_8hpp" startline="436" endline="444">neforce::u8character::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1abe59ce03f6cd36a46b2536a7dba32161" compoundref="utf_8hpp" startline="327" endline="335">neforce::wcharacter::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1character_1a41daa1a179276aa95c960aacb85f0add" compoundref="utf_8hpp" startline="183" endline="191">neforce::character::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1a5cfc06ebc8fdd8c5b8b56aed8cb5e8ff" compoundref="utf_8hpp" startline="553" endline="566">neforce::u16character::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1a5cc9b660963a60121b24b890c06f2a77" compoundref="utf_8hpp" startline="687" endline="695">neforce::u32character::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1a77945e6142c675ebfb8c9697cdffd802" compoundref="utf_8hpp" startline="290" endline="297">neforce::wcharacter::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1character_1aa1634d56e139bb21af747e317e375e32" compoundref="utf_8hpp" startline="167" endline="175">neforce::character::to_wstring</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1a313744e8c8b11decd6dacd6eb9ab33a2" compoundref="utf_8hpp" startline="532" endline="545">neforce::u16character::to_wstring</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1aa55851dbbdebee29aa1e2fcd370beccf" compoundref="utf_8hpp" startline="671" endline="679">neforce::u32character::to_wstring</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1abbfcb91cb958d87a7be319a3cfb9d387" compoundref="utf_8hpp" startline="399" endline="407">neforce::u8character::to_wstring</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a7f84ad79cd4b41e411c358b3e31cc8af" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -716,12 +723,7 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="320" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="320" bodyend="320"/>
         <referencedby refid="classneforce_1_1bitset_1ad47c7a444963b2b2bd7e00a735ccd66e" compoundref="bitset_8hpp" startline="162" endline="178">neforce::bitset&lt; N &gt;::bitset</referencedby>
-        <referencedby refid="group___string_1ga0311a68086c27cef521dc725da3f4eed" compoundref="string_8hpp" startline="108" endline="165">neforce::escape</referencedby>
-        <referencedby refid="classneforce_1_1http_1_1route__trie_1a9755b092d28edaf60b60d31ebc1c5c3f" compoundref="radix__router_8hpp" startline="54" endline="108">neforce::http::route_trie::insert</referencedby>
-        <referencedby refid="classneforce_1_1basic__string_1af74ad5588e6335062b1202a8a62765b4" compoundref="basic__string_8hpp" startline="2905" endline="2928">neforce::basic_string&lt; char &gt;::join</referencedby>
-        <referencedby refid="classneforce_1_1basic__string_1acc61f101f93dafb380ef3d9d10bcb64c" compoundref="basic__string_8hpp" startline="2938" endline="2961">neforce::basic_string&lt; char &gt;::join</referencedby>
-        <referencedby refid="classneforce_1_1http_1_1route__trie_1a07f4b5a1af292dece68ccd536b672704" compoundref="radix__router_8hpp" startline="117" endline="188">neforce::http::route_trie::match</referencedby>
-        <referencedby refid="classneforce_1_1color_1a6bd5cef0e2f2559120f6fc4b9ca76287" compoundref="color_8hpp" startline="630" endline="651">neforce::color::parse</referencedby>
+        <referencedby refid="classneforce_1_1color_1a6bd5cef0e2f2559120f6fc4b9ca76287" compoundref="color_8hpp" startline="631" endline="652">neforce::color::parse</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a7d0bce6cdd2137f5e7e5687cfbc90fc1" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -740,32 +742,29 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="326" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="326" bodyend="326"/>
-        <referencedby refid="classneforce_1_1http_1_1route__trie_1a88121573b6392956f9fd510062e2ef66" compoundref="radix__router_8hpp" startline="193" endline="252">neforce::http::route_trie::contains_path</referencedby>
-        <referencedby refid="classneforce_1_1http_1_1route__trie_1a9755b092d28edaf60b60d31ebc1c5c3f" compoundref="radix__router_8hpp" startline="54" endline="108">neforce::http::route_trie::insert</referencedby>
-        <referencedby refid="classneforce_1_1http_1_1route__trie_1a07f4b5a1af292dece68ccd536b672704" compoundref="radix__router_8hpp" startline="117" endline="188">neforce::http::route_trie::match</referencedby>
-        <referencedby refid="classneforce_1_1basic__string_1a8a086286a6aa1a5135e158ae0a25d4f7" compoundref="basic__string_8hpp" startline="2861" endline="2895">neforce::basic_string&lt; char &gt;::split</referencedby>
-        <referencedby refid="classneforce_1_1basic__string_1ad351b9999972add3d9b784b4e75359fd" compoundref="basic__string_8hpp" startline="2819" endline="2853">neforce::basic_string&lt; char &gt;::split</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a2eb1c9329f7907c7fd7c06c38fea6320" compoundref="utf_8hpp" startline="602" endline="617">neforce::u16character::to_string</referencedby>
-        <referencedby refid="structneforce_1_1u32character_1af02e6147c6a0ef7b51d88418b8da4e66" compoundref="utf_8hpp" startline="762" endline="771">neforce::u32character::to_string</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1a468e50e120349c88884394ddc778fdfa" compoundref="utf_8hpp" startline="445" endline="460">neforce::u8character::to_string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1ad8e379eb24bd58f68007ba9e7d00104e" compoundref="utf_8hpp" startline="296" endline="313">neforce::wcharacter::to_string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a08b94eae764411769c85a456b5d26fb1" compoundref="utf_8hpp" startline="213" endline="228">neforce::character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a75de3df1dd2223334c96265d929d2bd0" compoundref="utf_8hpp" startline="672" endline="693">neforce::u16character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1u32character_1a0c8a6dd53dc3d26ba21c53f0477d00f1" compoundref="utf_8hpp" startline="814" endline="824">neforce::u32character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1abfbb4f31a8830c3c99956daa5c517e89" compoundref="utf_8hpp" startline="496" endline="511">neforce::u8character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1ad5b156ab2758bbfbf2f751efcc099671" compoundref="utf_8hpp" startline="353" endline="371">neforce::wcharacter::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a1b1449929b4adb16b9f1b5faed7411db" compoundref="utf_8hpp" startline="235" endline="250">neforce::character::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a827ffb924e495164718ee8d8cc59126a" compoundref="utf_8hpp" startline="700" endline="716">neforce::u16character::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1a6c3213ad541f269afe2426b7de64852f" compoundref="utf_8hpp" startline="518" endline="533">neforce::u8character::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1a5f14c1bbbc450900c02aa49f87c4ae88" compoundref="utf_8hpp" startline="378" endline="396">neforce::wcharacter::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a0503d5de1f6e44444fe0b076c5bef051" compoundref="utf_8hpp" startline="190" endline="205">neforce::character::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a3688f972420ecd262b5ec75102e06178" compoundref="utf_8hpp" startline="648" endline="664">neforce::u16character::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1u32character_1a1ec5f2ff4f49cfd09b17c137324e7dd8" compoundref="utf_8hpp" startline="796" endline="806">neforce::u32character::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1abb2cde0f5663a79a451579a252ad0ee0" compoundref="utf_8hpp" startline="328" endline="345">neforce::wcharacter::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a14375bf154efd2312e61d40afc0ad6fb" compoundref="utf_8hpp" startline="167" endline="182">neforce::character::to_wstring</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a80c59bbd58becfa56ba33d6d3f438db3" compoundref="utf_8hpp" startline="624" endline="640">neforce::u16character::to_wstring</referencedby>
-        <referencedby refid="structneforce_1_1u32character_1a831527bfb2ad7f7e8bee56a90981aace" compoundref="utf_8hpp" startline="778" endline="788">neforce::u32character::to_wstring</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1a608c85f465801593be370b0e087ca8f0" compoundref="utf_8hpp" startline="467" endline="482">neforce::u8character::to_wstring</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1a8a086286a6aa1a5135e158ae0a25d4f7" compoundref="basic__string_8hpp" startline="2624" endline="2658">neforce::basic_string&lt; char &gt;::split</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1ad351b9999972add3d9b784b4e75359fd" compoundref="basic__string_8hpp" startline="2582" endline="2616">neforce::basic_string&lt; char &gt;::split</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1a8ec92ea03eb72c395f25dc73416f6be0" compoundref="utf_8hpp" startline="513" endline="525">neforce::u16character::to_string</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1a55b62d15369dd3ffc0a2f6a422bdb958" compoundref="utf_8hpp" startline="657" endline="664">neforce::u32character::to_string</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1a8065a3f8ae396551e9647740c9720afb" compoundref="utf_8hpp" startline="384" endline="392">neforce::u8character::to_string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1a2a9fe378223a17c65c154911bf661a5d" compoundref="utf_8hpp" startline="268" endline="275">neforce::wcharacter::to_string</referencedby>
+        <referencedby refid="structneforce_1_1character_1af49197fe62d8b77418387508039fbb2f" compoundref="utf_8hpp" startline="199" endline="207">neforce::character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1accd5aedbaea23b4fb9551d2133eaeb81" compoundref="utf_8hpp" startline="574" endline="591">neforce::u16character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1ad26509077ba5aeb794e7e7eb9e45e310" compoundref="utf_8hpp" startline="703" endline="711">neforce::u32character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1a59ed2857c0ff101dde70925a2339eb87" compoundref="utf_8hpp" startline="421" endline="429">neforce::u8character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1a1dc3ce8e4cebbf6f0d11f01fa9ac12ce" compoundref="utf_8hpp" startline="305" endline="320">neforce::wcharacter::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1character_1a91226b889c40e5cf6aea4274ae1df6e2" compoundref="utf_8hpp" startline="214" endline="222">neforce::character::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1aecf49429c63087153d87c5ba1bccd4a7" compoundref="utf_8hpp" startline="598" endline="611">neforce::u16character::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1aee4e589038a1aaab110450102b7b8c69" compoundref="utf_8hpp" startline="436" endline="444">neforce::u8character::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1abe59ce03f6cd36a46b2536a7dba32161" compoundref="utf_8hpp" startline="327" endline="335">neforce::wcharacter::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1character_1a41daa1a179276aa95c960aacb85f0add" compoundref="utf_8hpp" startline="183" endline="191">neforce::character::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1a5cfc06ebc8fdd8c5b8b56aed8cb5e8ff" compoundref="utf_8hpp" startline="553" endline="566">neforce::u16character::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1a5cc9b660963a60121b24b890c06f2a77" compoundref="utf_8hpp" startline="687" endline="695">neforce::u32character::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1a77945e6142c675ebfb8c9697cdffd802" compoundref="utf_8hpp" startline="290" endline="297">neforce::wcharacter::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1character_1aa1634d56e139bb21af747e317e375e32" compoundref="utf_8hpp" startline="167" endline="175">neforce::character::to_wstring</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1a313744e8c8b11decd6dacd6eb9ab33a2" compoundref="utf_8hpp" startline="532" endline="545">neforce::u16character::to_wstring</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1aa55851dbbdebee29aa1e2fcd370beccf" compoundref="utf_8hpp" startline="671" endline="679">neforce::u32character::to_wstring</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1abbfcb91cb958d87a7be319a3cfb9d387" compoundref="utf_8hpp" startline="399" endline="407">neforce::u8character::to_wstring</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1ac2d4daabe8aa423c0c8f3d136988080f" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1a1e973455e586d4423fdd35c64b11aaff" kindref="member">const_pointer</ref></type>
@@ -786,32 +785,47 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="335" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="335" bodyend="335"/>
+        <referencedby refid="classneforce_1_1basic__string_1abc0afa482e03e5a3036814809d0bea3b" compoundref="basic__string_8hpp" startline="1446" endline="1446">neforce::basic_string&lt; char &gt;::append</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1a06b6647981769d84603571565387d628" compoundref="basic__string_8hpp" startline="1439" endline="1439">neforce::basic_string&lt; char &gt;::append</referencedby>
         <referencedby refid="classneforce_1_1buffer__chain_1a26605604b5a2f7fc5bae1a0f3735d884" compoundref="buffer__chain_8hpp" startline="47" endline="47">neforce::buffer_chain::append</referencedby>
-        <referencedby refid="group___string_converts_1gac5f096f2aef6794ccf21d88c31ed5b0a" compoundref="to__numerics_8hpp" startline="547" endline="557">neforce::to_decimal</referencedby>
-        <referencedby refid="group___string_converts_1ga141538a1444721bb77e5c6b718825fa3" compoundref="to__numerics_8hpp" startline="509" endline="519">neforce::to_float32</referencedby>
-        <referencedby refid="group___string_converts_1ga2af00ddb50d85f89f9a6a7a95bb68bf5" compoundref="to__numerics_8hpp" startline="528" endline="538">neforce::to_float64</referencedby>
-        <referencedby refid="group___string_converts_1ga5a57f1923b2d94798fa725d53c786119" compoundref="to__numerics_8hpp" startline="733" endline="743">neforce::to_int128</referencedby>
-        <referencedby refid="group___string_converts_1ga081bff6f8919b89a419cd33ec5df2c8e" compoundref="to__numerics_8hpp" startline="607" endline="617">neforce::to_int32</referencedby>
-        <referencedby refid="group___string_converts_1ga9342e74294843357e40ab2f0bdb08650" compoundref="to__numerics_8hpp" startline="567" endline="577">neforce::to_int64</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a2eb1c9329f7907c7fd7c06c38fea6320" compoundref="utf_8hpp" startline="602" endline="617">neforce::u16character::to_string</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1a468e50e120349c88884394ddc778fdfa" compoundref="utf_8hpp" startline="445" endline="460">neforce::u8character::to_string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1ad8e379eb24bd58f68007ba9e7d00104e" compoundref="utf_8hpp" startline="296" endline="313">neforce::wcharacter::to_string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a08b94eae764411769c85a456b5d26fb1" compoundref="utf_8hpp" startline="213" endline="228">neforce::character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a75de3df1dd2223334c96265d929d2bd0" compoundref="utf_8hpp" startline="672" endline="693">neforce::u16character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1abfbb4f31a8830c3c99956daa5c517e89" compoundref="utf_8hpp" startline="496" endline="511">neforce::u8character::to_u16string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a1b1449929b4adb16b9f1b5faed7411db" compoundref="utf_8hpp" startline="235" endline="250">neforce::character::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a827ffb924e495164718ee8d8cc59126a" compoundref="utf_8hpp" startline="700" endline="716">neforce::u16character::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1a6c3213ad541f269afe2426b7de64852f" compoundref="utf_8hpp" startline="518" endline="533">neforce::u8character::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1a5f14c1bbbc450900c02aa49f87c4ae88" compoundref="utf_8hpp" startline="378" endline="396">neforce::wcharacter::to_u32string</referencedby>
-        <referencedby refid="structneforce_1_1character_1a0503d5de1f6e44444fe0b076c5bef051" compoundref="utf_8hpp" startline="190" endline="205">neforce::character::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a3688f972420ecd262b5ec75102e06178" compoundref="utf_8hpp" startline="648" endline="664">neforce::u16character::to_u8string</referencedby>
-        <referencedby refid="structneforce_1_1wcharacter_1abb2cde0f5663a79a451579a252ad0ee0" compoundref="utf_8hpp" startline="328" endline="345">neforce::wcharacter::to_u8string</referencedby>
-        <referencedby refid="group___string_converts_1gaaff36ae675ef62856730749bdd4ed783" compoundref="to__numerics_8hpp" startline="713" endline="723">neforce::to_uint128</referencedby>
-        <referencedby refid="group___string_converts_1ga749955188e7f6dc19e6a64a217f27fe0" compoundref="to__numerics_8hpp" startline="627" endline="637">neforce::to_uint32</referencedby>
-        <referencedby refid="group___string_converts_1gabd28f88d0c2d487858bd5ad0b97fb361" compoundref="to__numerics_8hpp" startline="587" endline="597">neforce::to_uint64</referencedby>
-        <referencedby refid="structneforce_1_1character_1a14375bf154efd2312e61d40afc0ad6fb" compoundref="utf_8hpp" startline="167" endline="182">neforce::character::to_wstring</referencedby>
-        <referencedby refid="structneforce_1_1u16character_1a80c59bbd58becfa56ba33d6d3f438db3" compoundref="utf_8hpp" startline="624" endline="640">neforce::u16character::to_wstring</referencedby>
-        <referencedby refid="structneforce_1_1u8character_1a608c85f465801593be370b0e087ca8f0" compoundref="utf_8hpp" startline="467" endline="482">neforce::u8character::to_wstring</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1a595f0a4750fb122134bcb812162777ac" compoundref="basic__string_8hpp" startline="799" endline="801">neforce::basic_string&lt; char &gt;::basic_string</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1a02117fd5c8f08bbaa78e71242a0c3da7" compoundref="basic__string_8hpp" startline="808" endline="810">neforce::basic_string&lt; char &gt;::basic_string</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1aeb94499624f1054d6c4a2d8a8aa2722b" compoundref="basic__string_8hpp" startline="2145" endline="2148">neforce::basic_string&lt; char &gt;::find</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1a94276b492c82c227dfd361ad696ad30b" compoundref="basic__string_8hpp" startline="2287" endline="2290">neforce::basic_string&lt; char &gt;::find_first_not_of</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1a8bf3fd908762315d0d74dd810e35febc" compoundref="basic__string_8hpp" startline="2215" endline="2218">neforce::basic_string&lt; char &gt;::find_first_of</referencedby>
+        <referencedby refid="group___format_1gaa31d68bed135d1e2d1041fc932392edb" compoundref="format_8hpp" startline="1291" endline="1339">neforce::format_named</referencedby>
+        <referencedby refid="classneforce_1_1ini__section_1a44e560b6dc01f8098528699d2fa8da17" compoundref="ini__value_8hpp" startline="504" endline="511">neforce::ini_section::get_string</referencedby>
+        <referencedby refid="classneforce_1_1basic__string_1a90ee05dd0ddaad77d67e48d7ea132331" compoundref="basic__string_8hpp" startline="817" endline="848">neforce::basic_string&lt; char &gt;::operator=</referencedby>
+        <referencedby refid="group___string_converts_1gac5f096f2aef6794ccf21d88c31ed5b0a" compoundref="to__numerics_8hpp" startline="581" endline="591">neforce::to_decimal</referencedby>
+        <referencedby refid="group___string_converts_1ga141538a1444721bb77e5c6b718825fa3" compoundref="to__numerics_8hpp" startline="543" endline="553">neforce::to_float32</referencedby>
+        <referencedby refid="group___string_converts_1ga2af00ddb50d85f89f9a6a7a95bb68bf5" compoundref="to__numerics_8hpp" startline="562" endline="572">neforce::to_float64</referencedby>
+        <referencedby refid="group___string_converts_1ga5a57f1923b2d94798fa725d53c786119" compoundref="to__numerics_8hpp" startline="767" endline="777">neforce::to_int128</referencedby>
+        <referencedby refid="group___string_converts_1ga081bff6f8919b89a419cd33ec5df2c8e" compoundref="to__numerics_8hpp" startline="641" endline="651">neforce::to_int32</referencedby>
+        <referencedby refid="group___string_converts_1ga9342e74294843357e40ab2f0bdb08650" compoundref="to__numerics_8hpp" startline="601" endline="611">neforce::to_int64</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1a8ec92ea03eb72c395f25dc73416f6be0" compoundref="utf_8hpp" startline="513" endline="525">neforce::u16character::to_string</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1a55b62d15369dd3ffc0a2f6a422bdb958" compoundref="utf_8hpp" startline="657" endline="664">neforce::u32character::to_string</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1a8065a3f8ae396551e9647740c9720afb" compoundref="utf_8hpp" startline="384" endline="392">neforce::u8character::to_string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1a2a9fe378223a17c65c154911bf661a5d" compoundref="utf_8hpp" startline="268" endline="275">neforce::wcharacter::to_string</referencedby>
+        <referencedby refid="structneforce_1_1character_1af49197fe62d8b77418387508039fbb2f" compoundref="utf_8hpp" startline="199" endline="207">neforce::character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1accd5aedbaea23b4fb9551d2133eaeb81" compoundref="utf_8hpp" startline="574" endline="591">neforce::u16character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1ad26509077ba5aeb794e7e7eb9e45e310" compoundref="utf_8hpp" startline="703" endline="711">neforce::u32character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1a59ed2857c0ff101dde70925a2339eb87" compoundref="utf_8hpp" startline="421" endline="429">neforce::u8character::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1a1dc3ce8e4cebbf6f0d11f01fa9ac12ce" compoundref="utf_8hpp" startline="305" endline="320">neforce::wcharacter::to_u16string</referencedby>
+        <referencedby refid="structneforce_1_1character_1a91226b889c40e5cf6aea4274ae1df6e2" compoundref="utf_8hpp" startline="214" endline="222">neforce::character::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1aecf49429c63087153d87c5ba1bccd4a7" compoundref="utf_8hpp" startline="598" endline="611">neforce::u16character::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1aee4e589038a1aaab110450102b7b8c69" compoundref="utf_8hpp" startline="436" endline="444">neforce::u8character::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1abe59ce03f6cd36a46b2536a7dba32161" compoundref="utf_8hpp" startline="327" endline="335">neforce::wcharacter::to_u32string</referencedby>
+        <referencedby refid="structneforce_1_1character_1a41daa1a179276aa95c960aacb85f0add" compoundref="utf_8hpp" startline="183" endline="191">neforce::character::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1a5cfc06ebc8fdd8c5b8b56aed8cb5e8ff" compoundref="utf_8hpp" startline="553" endline="566">neforce::u16character::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1a5cc9b660963a60121b24b890c06f2a77" compoundref="utf_8hpp" startline="687" endline="695">neforce::u32character::to_u8string</referencedby>
+        <referencedby refid="structneforce_1_1wcharacter_1a77945e6142c675ebfb8c9697cdffd802" compoundref="utf_8hpp" startline="290" endline="297">neforce::wcharacter::to_u8string</referencedby>
+        <referencedby refid="group___string_converts_1gaaff36ae675ef62856730749bdd4ed783" compoundref="to__numerics_8hpp" startline="747" endline="757">neforce::to_uint128</referencedby>
+        <referencedby refid="group___string_converts_1ga749955188e7f6dc19e6a64a217f27fe0" compoundref="to__numerics_8hpp" startline="661" endline="671">neforce::to_uint32</referencedby>
+        <referencedby refid="group___string_converts_1gabd28f88d0c2d487858bd5ad0b97fb361" compoundref="to__numerics_8hpp" startline="621" endline="631">neforce::to_uint64</referencedby>
+        <referencedby refid="structneforce_1_1character_1aa1634d56e139bb21af747e317e375e32" compoundref="utf_8hpp" startline="167" endline="175">neforce::character::to_wstring</referencedby>
+        <referencedby refid="structneforce_1_1u16character_1a313744e8c8b11decd6dacd6eb9ab33a2" compoundref="utf_8hpp" startline="532" endline="545">neforce::u16character::to_wstring</referencedby>
+        <referencedby refid="structneforce_1_1u32character_1aa55851dbbdebee29aa1e2fcd370beccf" compoundref="utf_8hpp" startline="671" endline="679">neforce::u32character::to_wstring</referencedby>
+        <referencedby refid="structneforce_1_1u8character_1abbfcb91cb958d87a7be319a3cfb9d387" compoundref="utf_8hpp" startline="399" endline="407">neforce::u8character::to_wstring</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1adccb68320c7b776377ef667359931df2" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1a1995c4d520c86a43729a38ccb2cf3c85" kindref="member">const_reference</ref></type>
@@ -880,10 +894,10 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="360" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="360" bodyend="363"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1basic__string__view_1a13f83e0dd4d984f39628f920a44924bf" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1basic__string__view_1aef23ee914a3f0752f8a6e8625ff60e46" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1a1995c4d520c86a43729a38ccb2cf3c85" kindref="member">const_reference</ref></type>
         <definition>const_reference neforce::basic_string_view&lt; CharT, Traits &gt;::at</definition>
-        <argsstring>(const size_type n) const</argsstring>
+        <argsstring>(const size_type n) const noexcept</argsstring>
         <name>at</name>
         <qualifiedname>neforce::basic_string_view::at</qualifiedname>
         <param>
@@ -939,7 +953,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="381" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="381" bodyend="385"/>
-        <referencedby refid="classneforce_1_1datetime_1ac1dce640bb25422c0c0bdf934e3ecfaa" compoundref="datetime_8hpp" startline="1324" endline="1353">neforce::datetime::parse_RFC1123</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1ac1dce640bb25422c0c0bdf934e3ecfaa" compoundref="datetime_8hpp" startline="1338" endline="1367">neforce::datetime::parse_RFC1123</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1aa630eed3c1a5b68976621fbd731c0b6a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -970,10 +984,10 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="393" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="393" bodyend="396"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1basic__string__view_1a9613e7ba40d5146e6700dd6b057167e2" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1basic__string__view_1a7bfeb99437841dfe74887c822d2a462e" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
         <definition>size_type neforce::basic_string_view&lt; CharT, Traits &gt;::copy</definition>
-        <argsstring>(CharT *const str, size_type count, const size_type off=0) const</argsstring>
+        <argsstring>(CharT *const str, size_type count, const size_type off=0) const noexcept</argsstring>
         <name>copy</name>
         <qualifiedname>neforce::basic_string_view::copy</qualifiedname>
         <param>
@@ -1026,10 +1040,10 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="405" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="405" bodyend="410"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1basic__string__view_1ab638e982a36599b447fcb8943c8d3512" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1basic__string__view_1aea2d56d7641f3e47ee9b24da90c9009a" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>basic_string_view</type>
         <definition>basic_string_view neforce::basic_string_view&lt; CharT, Traits &gt;::substr</definition>
-        <argsstring>(const size_type off=0, const size_type count=npos) const</argsstring>
+        <argsstring>(const size_type off=0, const size_type count=npos) const noexcept</argsstring>
         <name>substr</name>
         <qualifiedname>neforce::basic_string_view::substr</qualifiedname>
         <param>
@@ -1069,20 +1083,19 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="418" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="418" bodyend="422"/>
-        <referencedby refid="classneforce_1_1http_1_1route__trie_1a9755b092d28edaf60b60d31ebc1c5c3f" compoundref="radix__router_8hpp" startline="54" endline="108">neforce::http::route_trie::insert</referencedby>
-        <referencedby refid="classneforce_1_1color_1a6bd5cef0e2f2559120f6fc4b9ca76287" compoundref="color_8hpp" startline="630" endline="651">neforce::color::parse</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="418" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="418" bodyend="423"/>
+        <referencedby refid="classneforce_1_1color_1a6bd5cef0e2f2559120f6fc4b9ca76287" compoundref="color_8hpp" startline="631" endline="652">neforce::color::parse</referencedby>
         <referencedby refid="classneforce_1_1date_1a6ef3498fbe31f937f30fdd0dd1da23d5" compoundref="datetime_8hpp" startline="426" endline="434">neforce::date::parse</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1a2cfee7769cbd30a851a1170e80ac1f8b" compoundref="datetime_8hpp" startline="1426" endline="1433">neforce::datetime::parse</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1a2cfee7769cbd30a851a1170e80ac1f8b" compoundref="datetime_8hpp" startline="1442" endline="1449">neforce::datetime::parse</referencedby>
         <referencedby refid="classneforce_1_1time_1a474882f75d5e12c051124207667b9674" compoundref="datetime_8hpp" startline="701" endline="709">neforce::time::parse</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1a434fbd8432315ce87b797d644460fa9a" compoundref="datetime_8hpp" startline="1384" endline="1395">neforce::datetime::parse_ISO8601</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1ac1dce640bb25422c0c0bdf934e3ecfaa" compoundref="datetime_8hpp" startline="1324" endline="1353">neforce::datetime::parse_RFC1123</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1a26c6c2faf41d8e2cadb2bfb2d7007a7b" compoundref="datetime_8hpp" startline="1233" endline="1274">neforce::datetime::parse_RFC3339</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1a434fbd8432315ce87b797d644460fa9a" compoundref="datetime_8hpp" startline="1399" endline="1410">neforce::datetime::parse_ISO8601</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1ac1dce640bb25422c0c0bdf934e3ecfaa" compoundref="datetime_8hpp" startline="1338" endline="1367">neforce::datetime::parse_RFC1123</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1a26c6c2faf41d8e2cadb2bfb2d7007a7b" compoundref="datetime_8hpp" startline="1233" endline="1286">neforce::datetime::parse_RFC3339</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1basic__string__view_1aae15cc330ef6c575ef4a6f890f90fe3a" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1basic__string__view_1adf2b69d23459ba42cad7b39fa5a3d89c" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>basic_string_view</type>
         <definition>basic_string_view neforce::basic_string_view&lt; CharT, Traits &gt;::head</definition>
-        <argsstring>(const size_type count=npos) const</argsstring>
+        <argsstring>(const size_type count=npos) const noexcept</argsstring>
         <name>head</name>
         <qualifiedname>neforce::basic_string_view::head</qualifiedname>
         <param>
@@ -1109,13 +1122,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="429" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="429" bodyend="429"/>
-        <referencedby refid="classneforce_1_1datetime_1ac1dce640bb25422c0c0bdf934e3ecfaa" compoundref="datetime_8hpp" startline="1324" endline="1353">neforce::datetime::parse_RFC1123</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="430" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="430" bodyend="432"/>
+        <referencedby refid="classneforce_1_1datetime_1ac1dce640bb25422c0c0bdf934e3ecfaa" compoundref="datetime_8hpp" startline="1338" endline="1367">neforce::datetime::parse_RFC1123</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1basic__string__view_1a0e2187d1bf186206e5b1775ca53e1b6e" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1basic__string__view_1ac093f103a0b8df73673bfac35f642b87" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>basic_string_view</type>
         <definition>basic_string_view neforce::basic_string_view&lt; CharT, Traits &gt;::tail</definition>
-        <argsstring>(const size_type off=0) const</argsstring>
+        <argsstring>(const size_type off=0) const noexcept</argsstring>
         <name>tail</name>
         <qualifiedname>neforce::basic_string_view::tail</qualifiedname>
         <param>
@@ -1142,13 +1155,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="436" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="436" bodyend="436"/>
-        <referencedby refid="classneforce_1_1color_1a6bd5cef0e2f2559120f6fc4b9ca76287" compoundref="color_8hpp" startline="630" endline="651">neforce::color::parse</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="439" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="439" bodyend="439"/>
+        <referencedby refid="classneforce_1_1color_1a6bd5cef0e2f2559120f6fc4b9ca76287" compoundref="color_8hpp" startline="631" endline="652">neforce::color::parse</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1basic__string__view_1ad205f7743694338ba96590ee420cf19a" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1basic__string__view_1a408e3901f938826935ae66d0617e1f6a" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>basic_string_view</type>
         <definition>basic_string_view neforce::basic_string_view&lt; CharT, Traits &gt;::view</definition>
-        <argsstring>(const size_type off, const size_type count=npos) const</argsstring>
+        <argsstring>(const size_type off, const size_type count=npos) const noexcept</argsstring>
         <name>view</name>
         <qualifiedname>neforce::basic_string_view::view</qualifiedname>
         <param>
@@ -1187,15 +1200,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="444" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="444" bodyend="446"/>
-        <referencedby refid="group___format_1gaa31d68bed135d1e2d1041fc932392edb" compoundref="format_8hpp" startline="843" endline="887">neforce::format_named</referencedby>
-        <referencedby refid="classneforce_1_1pgsql__connect_1a31f6f6699b418f1236fe9260b23e39d5" compoundref="pgsql__connect_8hpp" startline="108" endline="108">neforce::pgsql_connect::get_error</referencedby>
-        <referencedby refid="classneforce_1_1pgsql__prepared__statement_1a38981fbbe74afae367295210c3eebe0f" compoundref="pgsql__prepared__statement_8hpp" startline="166" endline="166">neforce::pgsql_prepared_statement::get_error</referencedby>
-        <referencedby refid="classneforce_1_1sqlite__prepared__statement_1af30baaa39ca54c16281cb5b5c7b7b23d" compoundref="sqlite__prepared__statement_8hpp" startline="186" endline="186">neforce::sqlite_prepared_statement::get_error</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="447" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="447" bodyend="450"/>
+        <referencedby refid="classneforce_1_1match__result_1a5125a7ccea007c6b3ec7f46e04d72d3b" compoundref="regex_8hpp" startline="347" endline="347">neforce::match_result::data</referencedby>
+        <referencedby refid="group___format_1gaa31d68bed135d1e2d1041fc932392edb" compoundref="format_8hpp" startline="1291" endline="1339">neforce::format_named</referencedby>
+        <referencedby refid="classneforce_1_1pgsql__connect_1a31f6f6699b418f1236fe9260b23e39d5" compoundref="pgsql__connect_8hpp" startline="107" endline="107">neforce::pgsql_connect::get_error</referencedby>
+        <referencedby refid="classneforce_1_1pgsql__prepared__statement_1a38981fbbe74afae367295210c3eebe0f" compoundref="pgsql__prepared__statement_8hpp" startline="163" endline="163">neforce::pgsql_prepared_statement::get_error</referencedby>
+        <referencedby refid="classneforce_1_1sqlite__prepared__statement_1af30baaa39ca54c16281cb5b5c7b7b23d" compoundref="sqlite__prepared__statement_8hpp" startline="173" endline="173">neforce::sqlite_prepared_statement::get_error</referencedby>
         <referencedby refid="classneforce_1_1reflect_1_1meta__property_1a4e46ebb39447d51eab3117b7c376a7b3" compoundref="property_8hpp" startline="176" endline="176">neforce::reflect::meta_property::notify_signal</referencedby>
+        <referencedby refid="classneforce_1_1path_1a79f19a7126d1befa83591a2b04671861" compoundref="path_8hpp" startline="498" endline="498">neforce::path::operator string_view</referencedby>
         <referencedby refid="classneforce_1_1path_1_1split__iterator_1aaa805e5eb91596fd1490513afbe10bb1" compoundref="path_8hpp" startline="131" endline="131">neforce::path::split_iterator::operator*</referencedby>
-        <referencedby refid="classneforce_1_1regex__token__iterator_1a51f6e12e40566d47a5d21742d79a0d7e" compoundref="regex_8hpp" startline="489" endline="489">neforce::regex_token_iterator::operator*</referencedby>
-        <referencedby refid="classneforce_1_1sql__builder_1a2b531b33d0acf8ffd5389b4371f22e16" compoundref="sql__builder_8hpp" startline="1375" endline="1375">neforce::sql_builder::table</referencedby>
+        <referencedby refid="classneforce_1_1regex__token__iterator_1a51f6e12e40566d47a5d21742d79a0d7e" compoundref="regex_8hpp" startline="836" endline="836">neforce::regex_token_iterator::operator*</referencedby>
+        <referencedby refid="classneforce_1_1regex_1a27cc7900162415b576cfd55c28e9104f" compoundref="regex_8hpp" startline="643" endline="643">neforce::regex::pattern</referencedby>
+        <referencedby refid="classneforce_1_1match__result_1adf8079f194ea6f21dc20cfe0f4083d17" compoundref="regex_8hpp" startline="398" endline="398">neforce::match_result::prefix</referencedby>
+        <referencedby refid="classneforce_1_1match__result_1a8b2176623dc68074a2cc5adf90ee1943" compoundref="regex_8hpp" startline="404" endline="406">neforce::match_result::suffix</referencedby>
+        <referencedby refid="classneforce_1_1sql__builder_1a2b531b33d0acf8ffd5389b4371f22e16" compoundref="sql__builder_8hpp" startline="1363" endline="1363">neforce::sql_builder::table</referencedby>
         <referencedby refid="classneforce_1_1reflect_1_1meta__type_1a1397967ea2260beb3e4fe24f4a82d0a9" compoundref="type_8hpp" startline="160" endline="160">neforce::reflect::meta_type::table_name</referencedby>
         <referencedby refid="classneforce_1_1path_1a827c66c1903c8e4e21033932058c1e49" compoundref="path_8hpp" startline="235" endline="235">neforce::path::view</referencedby>
       </memberdef>
@@ -1228,12 +1246,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="453" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="453" bodyend="455"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="457" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="457" bodyend="459"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1basic__string__view_1a9f2f2b6b80379a8fff4c98af3501114a" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1basic__string__view_1ac65aace8266ec4e1e2b57676a6d23e99" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>int</type>
         <definition>int neforce::basic_string_view&lt; CharT, Traits &gt;::compare</definition>
-        <argsstring>(const size_type off, const size_type n, const basic_string_view view) const</argsstring>
+        <argsstring>(const size_type off, const size_type n, const basic_string_view view) const noexcept</argsstring>
         <name>compare</name>
         <qualifiedname>neforce::basic_string_view::compare</qualifiedname>
         <param>
@@ -1283,12 +1301,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="464" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="464" bodyend="467"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="468" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="468" bodyend="471"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1basic__string__view_1a946e4766dc9aef73b396e3f84915b5d4" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1basic__string__view_1ae2ee11342e0503cf679faf41b9f724be" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>int</type>
         <definition>int neforce::basic_string_view&lt; CharT, Traits &gt;::compare</definition>
-        <argsstring>(const size_type off, const size_type n, const basic_string_view view, const size_type roff, const size_type count) const</argsstring>
+        <argsstring>(const size_type off, const size_type n, const basic_string_view view, const size_type roff, const size_type count) const noexcept</argsstring>
         <name>compare</name>
         <qualifiedname>neforce::basic_string_view::compare</qualifiedname>
         <param>
@@ -1362,7 +1380,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="478" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="478" bodyend="481"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="482" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="482" bodyend="485"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a417abc60fa6b9e27cffc1defb8d4a49d" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>int</type>
@@ -1393,12 +1411,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="488" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="488" bodyend="490"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="492" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="492" bodyend="494"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1basic__string__view_1a64293d1342b9b61e39a87d76d029e6d1" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1basic__string__view_1a3bfce2bdd883897024ad07636f0cdeca" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>int</type>
         <definition>int neforce::basic_string_view&lt; CharT, Traits &gt;::compare</definition>
-        <argsstring>(const size_type off, const size_type n, const CharT *const str) const</argsstring>
+        <argsstring>(const size_type off, const size_type n, const CharT *const str) const noexcept</argsstring>
         <name>compare</name>
         <qualifiedname>neforce::basic_string_view::compare</qualifiedname>
         <param>
@@ -1448,12 +1466,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="499" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="499" bodyend="501"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="503" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="503" bodyend="506"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1basic__string__view_1a376387f5c8a6653d4ba87838dc01e246" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1basic__string__view_1a0c40db0bc96621b5b43dec5f2f25d56e" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>int</type>
         <definition>int neforce::basic_string_view&lt; CharT, Traits &gt;::compare</definition>
-        <argsstring>(const size_type off, const size_type n, const CharT *const str, const size_type count) const</argsstring>
+        <argsstring>(const size_type off, const size_type n, const CharT *const str, const size_type count) const noexcept</argsstring>
         <name>compare</name>
         <qualifiedname>neforce::basic_string_view::compare</qualifiedname>
         <param>
@@ -1515,7 +1533,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="511" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="511" bodyend="514"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="516" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="516" bodyend="519"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a9661c953998138caca5ac0f36c402174" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>int</type>
@@ -1546,7 +1564,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="521" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="521" bodyend="537"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="526" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="526" bodyend="542"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1af1a72959fb2ed9a007cbe1eaaf625ebe" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>int</type>
@@ -1577,7 +1595,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="544" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="544" bodyend="546"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="549" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="549" bodyend="551"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a64e23645802cbb9e8665ad01d492ccbd" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -1621,7 +1639,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="554" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="554" bodyend="556"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="559" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="559" bodyend="561"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a6d8185e717e016b4ff3a48e506712738" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -1665,7 +1683,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="564" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="564" bodyend="566"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="569" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="569" bodyend="571"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a87d273370fec5d2cee4d0385f020f549" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -1720,7 +1738,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="575" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="575" bodyend="578"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="580" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="580" bodyend="583"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1ab552220a17d74f1f14fb5292132fb8e7" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -1764,7 +1782,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="586" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="586" bodyend="588"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="591" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="591" bodyend="593"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a5120c3f64157f6bd0eb3dc91e59e81a9" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -1808,7 +1826,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="596" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="596" bodyend="599"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="601" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="601" bodyend="604"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1ae87f46b5fd37e58888c28f479aed65d4" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -1852,7 +1870,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="607" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="607" bodyend="609"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="612" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="612" bodyend="614"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1aa1127850201ef81d4286a3bc08503b8b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -1907,7 +1925,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="618" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="618" bodyend="621"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="623" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="623" bodyend="626"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a72bd87053a858f27312d626d4cde8888" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -1951,7 +1969,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="629" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="629" bodyend="631"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="634" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="634" bodyend="636"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1abae7607df03ca6a3babedb7ce448d4c4" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -1995,7 +2013,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="639" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="639" bodyend="642"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="644" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="644" bodyend="647"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1ad740f34f2a7c1eebdcd29bcd860fe1e7" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2039,7 +2057,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="650" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="650" bodyend="652"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="655" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="655" bodyend="657"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a4d7f042aeb3d98444cd81dddf9a786ae" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2094,7 +2112,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="661" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="661" bodyend="664"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="666" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="666" bodyend="669"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a7340872d3a9ce274d57f2b2ff1e6a72e" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2138,7 +2156,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="672" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="672" bodyend="675"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="677" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="677" bodyend="680"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a905e20d1b43672015c1407a8ac37b7ca" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2182,7 +2200,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="683" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="683" bodyend="686"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="688" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="688" bodyend="691"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1ae05cdf79fcf5011c8476fefa287c752a" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2226,7 +2244,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="694" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="694" bodyend="696"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="699" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="699" bodyend="701"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1ae308bbd6ae3117e2d905b68fbf34fece" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2281,7 +2299,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="705" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="705" bodyend="708"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="710" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="710" bodyend="713"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1ae5a65218f481feacbd3ddb38e2a8fd34" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2325,7 +2343,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="716" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="716" bodyend="719"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="721" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="721" bodyend="724"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1acaf494adeb41b40ea41c75999569dbb6" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2369,7 +2387,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="727" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="727" bodyend="730"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="732" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="732" bodyend="735"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1abfef0d3cf9402eb930df0feff29bebe0" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2413,7 +2431,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="738" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="738" bodyend="740"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="743" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="743" bodyend="745"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a90429a83ecbcd42db32c7888dd910eaa" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2468,7 +2486,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="749" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="749" bodyend="752"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="754" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="754" bodyend="757"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a238b7a7f110700df2400d4d35af4d04e" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2512,7 +2530,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="760" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="760" bodyend="763"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="765" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="765" bodyend="768"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a1ad8e3e53d92cc8a1ae9a96af2210f50" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2556,7 +2574,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="771" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="771" bodyend="774"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="776" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="776" bodyend="779"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a99e62606265d4a6297b6ed3f49269b23" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2600,7 +2618,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="782" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="782" bodyend="784"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="787" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="787" bodyend="789"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a66bc7d11cc8038ff27b6c23bba898659" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2655,7 +2673,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="793" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="793" bodyend="796"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="798" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="798" bodyend="801"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1abb45f188dc922473beb25df43f9db513" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2699,7 +2717,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="804" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="804" bodyend="807"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="809" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="809" bodyend="812"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a5853f55248ff1fc7c106c76333906a8e" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2745,7 +2763,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="816" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="816" bodyend="818"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="821" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="821" bodyend="823"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1add7e05ba879d5895b1ce71ed7ba1f801" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2791,7 +2809,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="827" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="827" bodyend="829"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="832" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="832" bodyend="834"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a01ba5fc67e2dc531788abca72337532e" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2837,7 +2855,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="838" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="838" bodyend="840"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="843" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="843" bodyend="845"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1abb8d1153933ddc26587515da9def2eb9" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2883,7 +2901,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="849" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="849" bodyend="852"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="854" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="854" bodyend="857"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a46e8861ceadc871b2905a121a6cc79a5" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1basic__string__view_1afc84b63da56b10c07e799d15e31ac681" kindref="member">size_type</ref></type>
@@ -2927,7 +2945,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="860" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="860" bodyend="868"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="865" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="865" bodyend="873"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a4b787e4e9e5dbeb1c8cb93b1fda8a58a" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -2958,7 +2976,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="875" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="875" bodyend="877"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="880" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="880" bodyend="882"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a3d3fb41786e93b7fc37d5403d091a0af" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -2989,7 +3007,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="884" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="884" bodyend="886"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="889" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="889" bodyend="891"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a25a044dbeeb7335bab80fe0f9fe2fd58" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -3020,7 +3038,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="893" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="893" bodyend="895"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="898" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="898" bodyend="900"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a2ae5140592f8fea3060ad07e3665c059" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -3051,7 +3069,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="902" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="902" bodyend="905"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="907" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="907" bodyend="910"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a07e5d35b045a59baa9999d499f79e0ca" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -3082,7 +3100,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="912" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="912" bodyend="914"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="917" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="917" bodyend="919"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a7120f1165382103364b866af3b1c5259" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -3113,7 +3131,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="921" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="921" bodyend="923"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="926" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="926" bodyend="928"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a5f021aa9a8484df7d0c8911afdb49a8c" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -3144,7 +3162,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="930" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="930" bodyend="932"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="935" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="935" bodyend="937"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a8fc447aeb97dbf9d0bb2b4536cee2166" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -3175,7 +3193,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="939" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="939" bodyend="939"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="944" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="944" bodyend="944"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1ade7a7afb77b96538d583deae86586ecd" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -3206,7 +3224,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="946" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="946" bodyend="946"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="951" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="951" bodyend="951"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a36b7e0e06d406f784bd7ab907aa857fa" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>basic_string_view</type>
@@ -3224,7 +3242,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="952" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="952" bodyend="954"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="957" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="957" bodyend="959"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a385e0b44d3602d68455babe401cf2a21" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>basic_string_view</type>
@@ -3242,7 +3260,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="960" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="960" bodyend="962"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="965" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="965" bodyend="967"/>
+        <referencedby refid="classneforce_1_1basic__string__view_1a7fdf54084e91888d2491226c2cb45e7a" compoundref="basic__string__view_8hpp" startline="973" endline="973">neforce::basic_string_view&lt; typename Traits::char_type, Traits &gt;::trim</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a7fdf54084e91888d2491226c2cb45e7a" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>basic_string_view</type>
@@ -3260,8 +3279,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="968" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="968" bodyend="968"/>
-        <referencedby refid="structneforce_1_1boolean_1a1494cc413669432b92c27692a45e9eda" compoundref="packages_8hpp" startline="75" endline="91">neforce::boolean::parse</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="973" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="973" bodyend="973"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1aebf9c11af9936c33645a7240edc16adc" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(pred(*cbegin()))" virt="non-virtual">
         <templateparamlist>
@@ -3306,7 +3324,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="977" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="977" bodyend="993"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="982" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="982" bodyend="998"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1aa3e2f73a72dd8dcab546a2c4fcbf4beb" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(pred(*crbegin()))" virt="non-virtual">
         <templateparamlist>
@@ -3351,7 +3369,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1002" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1002" bodyend="1018"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1007" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1007" bodyend="1023"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a4df15a02bcffba8c1203f4b018bb3d59" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>basic_string_view</type>
@@ -3382,7 +3400,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1025" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1025" bodyend="1040"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1030" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1030" bodyend="1045"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a1c93ef4d198bccabfd482bfce8dda956" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>basic_string_view</type>
@@ -3413,7 +3431,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1047" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1047" bodyend="1062"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1052" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1052" bodyend="1067"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a8eeb9a84587c3d26c3b54bf4c830dae6" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>basic_string_view</type>
@@ -3444,7 +3462,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1069" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1069" bodyend="1071"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1074" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1074" bodyend="1076"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1acad97439678a9656a5d3294aa500ad09" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(this-&gt;trim_right_if(pred)) &amp;&amp;noexcept(this-&gt;trim_left_if(pred))" virt="non-virtual">
         <templateparamlist>
@@ -3489,7 +3507,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1080" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1080" bodyend="1083"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1085" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1085" bodyend="1088"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a97fe0d8a902561781bd8575f2b9921e1" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -3520,7 +3538,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1090" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1090" bodyend="1092"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1095" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1095" bodyend="1097"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a496f49bec60b9fd8dedcc630e01cb1ff" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -3551,7 +3569,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1099" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1099" bodyend="1101"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1104" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1104" bodyend="1106"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1af64171580c2ef93d857c7effdc0fb029" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -3580,7 +3598,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1107" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1107" bodyend="1111"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1112" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1112" bodyend="1116"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a591a22f019fb90c5addae278352f235b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -3611,10 +3629,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1118" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1118" bodyend="1120"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1123" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1123" bodyend="1125"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1basic__string__view_1a33a70f2c9b7c44979ed383551a0e7b4d" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::basic_string_view&lt; CharT, Traits &gt;::to_hash</definition>
         <argsstring>() const noexcept</argsstring>
         <name>to_hash</name>
@@ -3629,7 +3647,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1126" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1126" bodyend="1133"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="1131" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="1131" bodyend="1138"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -3703,9 +3721,9 @@ string_view是一个非拥有的字符串视图，提供对字符序列的只读
         <link refid="structneforce_1_1ihashable"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="170" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="170" bodyend="1134"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" line="170" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/basic_string_view.hpp" bodystart="170" bodyend="1139"/>
     <listofallmembers>
-      <member refid="classneforce_1_1basic__string__view_1a13f83e0dd4d984f39628f920a44924bf" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>at</name></member>
+      <member refid="classneforce_1_1basic__string__view_1aef23ee914a3f0752f8a6e8625ff60e46" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>at</name></member>
       <member refid="classneforce_1_1basic__string__view_1a7ce689af7d0009249a0a2b3cf6a44fc6" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>back</name></member>
       <member refid="classneforce_1_1basic__string__view_1a322ad7c9e6cd31272fbf6278891d5fa6" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>basic_string_view</name></member>
       <member refid="classneforce_1_1basic__string__view_1a400a360e2744f59c6bf46a53caac57aa" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>basic_string_view</name></member>
@@ -3717,11 +3735,11 @@ string_view是一个非拥有的字符串视图，提供对字符序列的只读
       <member refid="classneforce_1_1basic__string__view_1a22c6f9b423d2496bed1bb9b5216f37a4" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>cend</name></member>
       <member refid="classneforce_1_1basic__string__view_1a698f5099d174aa8da00bd1a3a7797899" prot="private" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>clamp_size</name></member>
       <member refid="classneforce_1_1basic__string__view_1a2c4d02f1b7305b8b625a68fa357f85f6" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>compare</name></member>
-      <member refid="classneforce_1_1basic__string__view_1a9f2f2b6b80379a8fff4c98af3501114a" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>compare</name></member>
-      <member refid="classneforce_1_1basic__string__view_1a946e4766dc9aef73b396e3f84915b5d4" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>compare</name></member>
+      <member refid="classneforce_1_1basic__string__view_1ac65aace8266ec4e1e2b57676a6d23e99" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>compare</name></member>
+      <member refid="classneforce_1_1basic__string__view_1ae2ee11342e0503cf679faf41b9f724be" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>compare</name></member>
       <member refid="classneforce_1_1basic__string__view_1a417abc60fa6b9e27cffc1defb8d4a49d" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>compare</name></member>
-      <member refid="classneforce_1_1basic__string__view_1a64293d1342b9b61e39a87d76d029e6d1" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>compare</name></member>
-      <member refid="classneforce_1_1basic__string__view_1a376387f5c8a6653d4ba87838dc01e246" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>compare</name></member>
+      <member refid="classneforce_1_1basic__string__view_1a3bfce2bdd883897024ad07636f0cdeca" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>compare</name></member>
+      <member refid="classneforce_1_1basic__string__view_1a0c40db0bc96621b5b43dec5f2f25d56e" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>compare</name></member>
       <member refid="classneforce_1_1basic__string__view_1a9661c953998138caca5ac0f36c402174" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>compare_ignore_case</name></member>
       <member refid="classneforce_1_1basic__string__view_1af1a72959fb2ed9a007cbe1eaaf625ebe" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>compare_ignore_case</name></member>
       <member refid="classneforce_1_1basic__string__view_1ac86ba726670f72ed49e476da6f2af409" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>const_iterator</name></member>
@@ -3731,7 +3749,7 @@ string_view是一个非拥有的字符串视图，提供对字符序列的只读
       <member refid="classneforce_1_1basic__string__view_1a5f021aa9a8484df7d0c8911afdb49a8c" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>contains</name></member>
       <member refid="classneforce_1_1basic__string__view_1a8fc447aeb97dbf9d0bb2b4536cee2166" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>contains</name></member>
       <member refid="classneforce_1_1basic__string__view_1ade7a7afb77b96538d583deae86586ecd" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>contains</name></member>
-      <member refid="classneforce_1_1basic__string__view_1a9613e7ba40d5146e6700dd6b057167e2" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>copy</name></member>
+      <member refid="classneforce_1_1basic__string__view_1a7bfeb99437841dfe74887c822d2a462e" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>copy</name></member>
       <member refid="classneforce_1_1basic__string__view_1a46e8861ceadc871b2905a121a6cc79a5" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>count</name></member>
       <member refid="classneforce_1_1basic__string__view_1a6d4d673af9208feb3469ae2bb48f1c5f" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>crbegin</name></member>
       <member refid="classneforce_1_1basic__string__view_1a4b6b8f57e18622bcd269740e044b3422" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>crend</name></member>
@@ -3770,7 +3788,7 @@ string_view是一个非拥有的字符串视图，提供对字符序列的只读
       <member refid="classneforce_1_1basic__string__view_1ae5a65218f481feacbd3ddb38e2a8fd34" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>find_last_of</name></member>
       <member refid="classneforce_1_1basic__string__view_1add7e05ba879d5895b1ce71ed7ba1f801" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>find_last_of</name></member>
       <member refid="classneforce_1_1basic__string__view_1adccb68320c7b776377ef667359931df2" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>front</name></member>
-      <member refid="classneforce_1_1basic__string__view_1aae15cc330ef6c575ef4a6f890f90fe3a" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>head</name></member>
+      <member refid="classneforce_1_1basic__string__view_1adf2b69d23459ba42cad7b39fa5a3d89c" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>head</name></member>
       <member refid="classneforce_1_1basic__string__view_1ad0d75e36387f7c2194fb07cca57af750" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>iterator</name></member>
       <member refid="classneforce_1_1basic__string__view_1a72c4fc279bb6e575f66373c849ef2d7f" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>length</name></member>
       <member refid="classneforce_1_1basic__string__view_1a591a22f019fb90c5addae278352f235b" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>less_than</name></member>
@@ -3801,9 +3819,9 @@ string_view是一个非拥有的字符串视图，提供对字符序列的只读
       <member refid="classneforce_1_1basic__string__view_1a4b787e4e9e5dbeb1c8cb93b1fda8a58a" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>starts_with</name></member>
       <member refid="classneforce_1_1basic__string__view_1a3d3fb41786e93b7fc37d5403d091a0af" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>starts_with</name></member>
       <member refid="classneforce_1_1basic__string__view_1a25a044dbeeb7335bab80fe0f9fe2fd58" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>starts_with</name></member>
-      <member refid="classneforce_1_1basic__string__view_1ab638e982a36599b447fcb8943c8d3512" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>substr</name></member>
+      <member refid="classneforce_1_1basic__string__view_1aea2d56d7641f3e47ee9b24da90c9009a" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>substr</name></member>
       <member refid="classneforce_1_1basic__string__view_1af64171580c2ef93d857c7effdc0fb029" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>swap</name></member>
-      <member refid="classneforce_1_1basic__string__view_1a0e2187d1bf186206e5b1775ca53e1b6e" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>tail</name></member>
+      <member refid="classneforce_1_1basic__string__view_1ac093f103a0b8df73673bfac35f642b87" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>tail</name></member>
       <member refid="classneforce_1_1basic__string__view_1a33a70f2c9b7c44979ed383551a0e7b4d" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>to_hash</name></member>
       <member refid="structneforce_1_1ihashable_1a3bedfaa42740465ea8b6e58309c1f67e" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>to_ihash</name></member>
       <member refid="classneforce_1_1basic__string__view_1a083d0da6927a2bab698ec5042aed8a8d" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>traits_type</name></member>
@@ -3817,7 +3835,7 @@ string_view是一个非拥有的字符串视图，提供对字符序列的只读
       <member refid="classneforce_1_1basic__string__view_1aa3e2f73a72dd8dcab546a2c4fcbf4beb" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>trim_right_if</name></member>
       <member refid="classneforce_1_1basic__string__view_1a1c93ef4d198bccabfd482bfce8dda956" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>trim_right_if</name></member>
       <member refid="classneforce_1_1basic__string__view_1a91ab332ca9771cdb0176faaf90f9f970" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>value_type</name></member>
-      <member refid="classneforce_1_1basic__string__view_1ad205f7743694338ba96590ee420cf19a" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>view</name></member>
+      <member refid="classneforce_1_1basic__string__view_1a408e3901f938826935ae66d0617e1f6a" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>view</name></member>
       <member refid="classneforce_1_1basic__string__view_1a4a282414bc41789e026a08b593953aa0" prot="public" virt="non-virtual"><scope>neforce::basic_string_view</scope><name>~basic_string_view</name></member>
     </listofallmembers>
   </compounddef>

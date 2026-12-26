@@ -1,9 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="container_2set_8hpp" kind="file" language="C++">
     <compoundname>container/set.hpp</compoundname>
     <includes refid="rb__tree_8hpp" local="yes">NeForce/core/container/rb_tree.hpp</includes>
-    <includedby refid="timer_8hpp" local="yes">timer.hpp</includedby>
+    <includedby refid="iqueryable_8hpp" local="yes">iqueryable.hpp</includedby>
+    <includedby refid="views_8hpp" local="yes">views.hpp</includedby>
     <incdepgraph>
       <node id="3">
         <label>NeForce/core/algorithm/compare.hpp</label>
@@ -12,9 +13,9 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
         <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
         </childnode>
       </node>
       <node id="13">
@@ -50,17 +51,19 @@
         <link refid="rb__tree_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="26" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
-        <childnode refid="27" relation="include">
+        <childnode refid="50" relation="include">
         </childnode>
-        <childnode refid="28" relation="include">
+        <childnode refid="51" relation="include">
         </childnode>
-        <childnode refid="29" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
-        <childnode refid="32" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -75,10 +78,10 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="31">
+      <node id="55">
         <label>NeForce/core/exception/exception.hpp</label>
         <link refid="exception_8hpp"/>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
       </node>
       <node id="6">
@@ -87,30 +90,28 @@
         <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="20">
-        <label>NeForce/core/functional/hash.hpp</label>
+      <node id="45">
+        <label>NeForce/core/hash/hash.hpp</label>
         <link refid="hash_8hpp"/>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="26">
+      <node id="49">
         <label>NeForce/core/interface/icollector.hpp</label>
         <link refid="icollector_8hpp"/>
-        <childnode refid="19" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
       </node>
-      <node id="19">
+      <node id="44">
         <label>NeForce/core/interface/icommon.hpp</label>
         <link refid="icommon_8hpp"/>
-        <childnode refid="20" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
       </node>
-      <node id="27">
+      <node id="50">
         <label>NeForce/core/interface/iiterator.hpp</label>
         <link refid="iiterator_8hpp"/>
-        <childnode refid="19" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
       </node>
       <node id="16">
@@ -125,44 +126,220 @@
         <childnode refid="13" relation="include">
         </childnode>
       </node>
-      <node id="21">
+      <node id="51">
+        <label>NeForce/core/memory/allocator_traits.hpp</label>
+        <link refid="allocator__traits_8hpp"/>
+        <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
         <label>NeForce/core/memory/bit.hpp</label>
         <link refid="bit_8hpp"/>
         <childnode refid="8" relation="include">
         </childnode>
       </node>
-      <node id="28">
+      <node id="52">
         <label>NeForce/core/memory/construct.hpp</label>
         <link refid="construct_8hpp"/>
         <childnode refid="15" relation="include">
         </childnode>
-      </node>
-      <node id="22">
-        <label>NeForce/core/memory/endian.hpp</label>
-        <link refid="endian_8hpp"/>
-        <childnode refid="7" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
       </node>
-      <node id="17">
+      <node id="18">
         <label>NeForce/core/memory/memory.hpp</label>
         <link refid="memory_2memory_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
         <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="29">
+      <node id="56">
+        <label>NeForce/core/memory/new.hpp</label>
+        <link refid="new_8hpp_source"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="54">
         <label>NeForce/core/memory/standard_allocator.hpp</label>
         <link refid="standard__allocator_8hpp"/>
-        <childnode refid="30" relation="include">
-        </childnode>
         <childnode refid="14" relation="include">
         </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+      </node>
+      <node id="53">
+        <label>NeForce/core/numeric/numeric_traits.hpp</label>
+        <link refid="numeric__traits_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>NeForce/core/simd/arch/arm/bytes.hpp</label>
+        <link refid="arch_2arm_2bytes_8hpp_source"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>NeForce/core/simd/arch/arm/compare.hpp</label>
+        <link refid="simd_2arch_2arm_2compare_8hpp_source"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="39">
+        <label>NeForce/core/simd/arch/arm/memory.hpp</label>
+        <link refid="simd_2arch_2arm_2memory_8hpp_source"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>NeForce/core/simd/arch/arm/sve_memory.hpp</label>
+        <link refid="sve__memory_8hpp"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>NeForce/core/simd/arch/loongarch/bytes.hpp</label>
+        <link refid="arch_2loongarch_2bytes_8hpp_source"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="38">
+        <label>NeForce/core/simd/arch/loongarch/compare.hpp</label>
+        <link refid="simd_2arch_2loongarch_2compare_8hpp_source"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
+        <label>NeForce/core/simd/arch/loongarch/memory.hpp</label>
+        <link refid="simd_2arch_2loongarch_2memory_8hpp_source"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>NeForce/core/simd/arch/riscv/bytes.hpp</label>
+        <link refid="arch_2riscv_2bytes_8hpp_source"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="37">
+        <label>NeForce/core/simd/arch/riscv/compare.hpp</label>
+        <link refid="simd_2arch_2riscv_2compare_8hpp"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="41">
+        <label>NeForce/core/simd/arch/riscv/memory.hpp</label>
+        <link refid="simd_2arch_2riscv_2memory_8hpp_source"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>NeForce/core/simd/arch/x86/bytes.hpp</label>
+        <link refid="arch_2x86_2bytes_8hpp_source"/>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="34">
+        <label>NeForce/core/simd/arch/x86/compare.hpp</label>
+        <link refid="simd_2arch_2x86_2compare_8hpp_source"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>NeForce/core/simd/arch/x86/memory.hpp</label>
+        <link refid="simd_2arch_2x86_2memory_8hpp_source"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>NeForce/core/simd/bytes.hpp</label>
+        <link refid="bytes_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
         <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>NeForce/core/simd/compare.hpp</label>
+        <link refid="simd_2compare_8hpp"/>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>NeForce/core/simd/memory.hpp</label>
+        <link refid="simd_2memory_8hpp"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>NeForce/core/simd/scalar/bytes.hpp</label>
+        <link refid="scalar_2bytes_8hpp_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="35">
+        <label>NeForce/core/simd/scalar/compare.hpp</label>
+        <link refid="simd_2scalar_2compare_8hpp_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>NeForce/core/simd/scalar/lane.hpp</label>
+        <link refid="lane_8hpp"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>NeForce/core/simd/scalar/memory.hpp</label>
+        <link refid="simd_2scalar_2memory_8hpp_source"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>NeForce/core/simd/types.hpp</label>
+        <link refid="simd_2types_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
         </childnode>
       </node>
       <node id="15">
         <label>NeForce/core/typeinfo/concepts.hpp</label>
         <link refid="concepts_8hpp"/>
         <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
         </childnode>
       </node>
       <node id="7">
@@ -177,31 +354,31 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="32">
+      <node id="57">
         <label>NeForce/core/utility/compressed_pair.hpp</label>
         <link refid="compressed__pair_8hpp"/>
-        <childnode refid="19" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
       </node>
-      <node id="23">
+      <node id="46">
         <label>NeForce/core/utility/integer_sequence.hpp</label>
         <link refid="integer__sequence_8hpp"/>
         <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="18">
+      <node id="43">
         <label>NeForce/core/utility/pair.hpp</label>
         <link refid="pair_8hpp"/>
-        <childnode refid="19" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="46" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="48" relation="include">
         </childnode>
       </node>
-      <node id="24">
+      <node id="47">
         <label>NeForce/core/utility/reference_wrapper.hpp</label>
         <link refid="reference__wrapper_8hpp"/>
         <childnode refid="7" relation="include">
@@ -210,38 +387,52 @@
       <node id="10">
         <label>cassert</label>
       </node>
+      <node id="28">
+        <label>immintrin.h</label>
+      </node>
       <node id="4">
         <label>initializer_list</label>
       </node>
-      <node id="30">
+      <node id="29">
+        <label>intrin.h</label>
+      </node>
+      <node id="17">
         <label>new</label>
       </node>
-      <node id="25">
+      <node id="48">
         <label>utility</label>
       </node>
     </incdepgraph>
     <invincdepgraph>
-      <node id="3">
-        <label>thread_pool.hpp</label>
-        <link refid="thread__pool_8hpp"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-      </node>
-      <node id="2">
-        <label>timer.hpp</label>
-        <link refid="timer_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-      </node>
       <node id="1">
         <label>set.hpp</label>
         <link refid="container_2set_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>iqueryable.hpp</label>
+        <link refid="iqueryable_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>query.hpp</label>
+        <link refid="query_8hpp"/>
+      </node>
+      <node id="5">
+        <label>ranges.hpp</label>
+        <link refid="ranges_8hpp"/>
       </node>
       <node id="4">
-        <label>logger.hpp</label>
-        <link refid="logger_8hpp"/>
+        <label>views.hpp</label>
+        <link refid="views_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
       </node>
     </invincdepgraph>
     <innerclass refid="classneforce_1_1set" prot="public">neforce::set</innerclass>
@@ -310,154 +501,188 @@
 <codeline lineno="102" refid="classneforce_1_1set_1a095d01e03b276dc7c470099c0357ec4d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a095d01e03b276dc7c470099c0357ec4d" kindref="member">set</ref>(<ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(<ref refid="group___type_special_member_function_checks_1gae20ac6ad74f8179d6959c23cbda15965" kindref="member">is_nothrow_move_constructible_v&lt;base_type&gt;</ref>)<sp/>:</highlight></codeline>
 <codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>tree_(_NEFORCE<sp/><ref refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" kindref="member">move</ref>(other.tree_))<sp/>{}</highlight></codeline>
 <codeline lineno="104"><highlight class="normal"></highlight></codeline>
-<codeline lineno="110" refid="classneforce_1_1set_1aef95b7884425c9d775d4fb943cbc553f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;<sp/><ref refid="classneforce_1_1set_1aef95b7884425c9d775d4fb943cbc553f" kindref="member">operator=</ref>(<ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(<ref refid="group___swap_utility_1gafcc46bf052d9d5c47c99d6a20dadd5bc" kindref="member">is_nothrow_swappable_v&lt;base_type&gt;</ref>)<sp/>{</highlight></codeline>
-<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tree_.clear();</highlight></codeline>
-<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tree_.swap(other.tree_);</highlight></codeline>
-<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="115"><highlight class="normal"></highlight></codeline>
-<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Iterator&gt;</highlight></codeline>
-<codeline lineno="123" refid="classneforce_1_1set_1a259ef058261528fb37fb4e527fb6fb57" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a259ef058261528fb37fb4e527fb6fb57" kindref="member">set</ref>(Iterator<sp/>first,<sp/>Iterator<sp/>last)<sp/>:</highlight></codeline>
-<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/>tree_(Compare())<sp/>{</highlight></codeline>
-<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tree_.insert_unique(first,<sp/>last);</highlight></codeline>
-<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="127"><highlight class="normal"></highlight></codeline>
-<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Iterator&gt;</highlight></codeline>
-<codeline lineno="136" refid="classneforce_1_1set_1a8b330a21e7aeeaae1c79aca6d1c11bdc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a8b330a21e7aeeaae1c79aca6d1c11bdc" kindref="member">set</ref>(Iterator<sp/>first,<sp/>Iterator<sp/>last,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a2a46d648c79c792a24cb31816b6587ba" kindref="member">key_compare</ref>&amp;<sp/>comp)<sp/>:</highlight></codeline>
-<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/>tree_(comp)<sp/>{</highlight></codeline>
-<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tree_.insert_unique(first,<sp/>last);</highlight></codeline>
-<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="140"><highlight class="normal"></highlight></codeline>
-<codeline lineno="145" refid="classneforce_1_1set_1a069fef03612d84935c95ba1db6eeca4e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a069fef03612d84935c95ba1db6eeca4e" kindref="member">set</ref>(std::initializer_list&lt;value_type&gt;<sp/>ilist)<sp/>:</highlight></codeline>
-<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>(ilist.<ref refid="classneforce_1_1set_1a121285bd0b9ff153f48500f9540f87b1" kindref="member">begin</ref>(),<sp/>ilist.<ref refid="classneforce_1_1set_1aaf0c0c6bc443506eb437dce4eeab7d36" kindref="member">end</ref>())<sp/>{}</highlight></codeline>
-<codeline lineno="147"><highlight class="normal"></highlight></codeline>
-<codeline lineno="153" refid="classneforce_1_1set_1a7899233c771709a1c380c4793b7d70ea" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a7899233c771709a1c380c4793b7d70ea" kindref="member">set</ref>(std::initializer_list&lt;value_type&gt;<sp/>ilist,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a2a46d648c79c792a24cb31816b6587ba" kindref="member">key_compare</ref>&amp;<sp/>comp)<sp/>:</highlight></codeline>
-<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>(ilist.<ref refid="classneforce_1_1set_1a121285bd0b9ff153f48500f9540f87b1" kindref="member">begin</ref>(),<sp/>ilist.<ref refid="classneforce_1_1set_1aaf0c0c6bc443506eb437dce4eeab7d36" kindref="member">end</ref>(),<sp/>comp)<sp/>{}</highlight></codeline>
-<codeline lineno="155"><highlight class="normal"></highlight></codeline>
-<codeline lineno="161" refid="classneforce_1_1set_1aaef46122a2eaf0890f1e6872c32414ea" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;<sp/><ref refid="classneforce_1_1set_1aaef46122a2eaf0890f1e6872c32414ea" kindref="member">operator=</ref>(std::initializer_list&lt;value_type&gt;<sp/>ilist)<sp/>{</highlight></codeline>
-<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1af1413bd3c372931467f7c3eb8b3d0706" kindref="member">clear</ref>();</highlight></codeline>
-<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1aa82c79908ea35d3cb985dd230fd941dd" kindref="member">insert</ref>(ilist.begin(),<sp/>ilist.end());</highlight></codeline>
-<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="166"><highlight class="normal"></highlight></codeline>
-<codeline lineno="170" refid="classneforce_1_1set_1a0c7f92dfcb32065808d720c7402a44ac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a0c7f92dfcb32065808d720c7402a44ac" kindref="member">~set</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="171"><highlight class="normal"></highlight></codeline>
-<codeline lineno="176" refid="classneforce_1_1set_1a121285bd0b9ff153f48500f9540f87b1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1a121285bd0b9ff153f48500f9540f87b1" kindref="member">begin</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.begin();<sp/>}</highlight></codeline>
-<codeline lineno="177"><highlight class="normal"></highlight></codeline>
-<codeline lineno="182" refid="classneforce_1_1set_1aaf0c0c6bc443506eb437dce4eeab7d36" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1aaf0c0c6bc443506eb437dce4eeab7d36" kindref="member">end</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.end();<sp/>}</highlight></codeline>
+<codeline lineno="110" refid="classneforce_1_1set_1ad6e9f9b5d5c940d88096634d87c5f1dc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;<sp/><ref refid="classneforce_1_1set_1ad6e9f9b5d5c940d88096634d87c5f1dc" kindref="member">operator=</ref>(<ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(<ref refid="group___type_special_member_function_checks_1ga4e478e886bb3f1dba6b5b2033f6b4702" kindref="member">is_nothrow_move_assignable_v&lt;base_type&gt;</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(_NEFORCE<sp/><ref refid="group___args_forward_functions_1ga57a2cf85645286e20c82caae70cd13dc" kindref="member">addressof</ref>(other)<sp/>==<sp/></highlight><highlight class="keyword">this</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tree_<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" kindref="member">move</ref>(other.tree_);</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Iterator&gt;</highlight></codeline>
+<codeline lineno="125" refid="classneforce_1_1set_1a259ef058261528fb37fb4e527fb6fb57" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a259ef058261528fb37fb4e527fb6fb57" kindref="member">set</ref>(Iterator<sp/>first,<sp/>Iterator<sp/>last)<sp/>:</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/>tree_(Compare())<sp/>{</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tree_.insert_unique(first,<sp/>last);</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Iterator&gt;</highlight></codeline>
+<codeline lineno="138" refid="classneforce_1_1set_1a8b330a21e7aeeaae1c79aca6d1c11bdc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a8b330a21e7aeeaae1c79aca6d1c11bdc" kindref="member">set</ref>(Iterator<sp/>first,<sp/>Iterator<sp/>last,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a2a46d648c79c792a24cb31816b6587ba" kindref="member">key_compare</ref>&amp;<sp/>comp)<sp/>:</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/>tree_(comp)<sp/>{</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tree_.insert_unique(first,<sp/>last);</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight></codeline>
+<codeline lineno="147" refid="classneforce_1_1set_1a069fef03612d84935c95ba1db6eeca4e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a069fef03612d84935c95ba1db6eeca4e" kindref="member">set</ref>(std::initializer_list&lt;value_type&gt;<sp/>ilist)<sp/>:</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>(ilist.<ref refid="classneforce_1_1set_1a121285bd0b9ff153f48500f9540f87b1" kindref="member">begin</ref>(),<sp/>ilist.<ref refid="classneforce_1_1set_1aaf0c0c6bc443506eb437dce4eeab7d36" kindref="member">end</ref>())<sp/>{}</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155" refid="classneforce_1_1set_1a7899233c771709a1c380c4793b7d70ea" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a7899233c771709a1c380c4793b7d70ea" kindref="member">set</ref>(std::initializer_list&lt;value_type&gt;<sp/>ilist,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a2a46d648c79c792a24cb31816b6587ba" kindref="member">key_compare</ref>&amp;<sp/>comp)<sp/>:</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>(ilist.<ref refid="classneforce_1_1set_1a121285bd0b9ff153f48500f9540f87b1" kindref="member">begin</ref>(),<sp/>ilist.<ref refid="classneforce_1_1set_1aaf0c0c6bc443506eb437dce4eeab7d36" kindref="member">end</ref>(),<sp/>comp)<sp/>{}</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="163" refid="classneforce_1_1set_1aaef46122a2eaf0890f1e6872c32414ea" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;<sp/><ref refid="classneforce_1_1set_1aaef46122a2eaf0890f1e6872c32414ea" kindref="member">operator=</ref>(std::initializer_list&lt;value_type&gt;<sp/>ilist)<sp/>{</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1af1413bd3c372931467f7c3eb8b3d0706" kindref="member">clear</ref>();</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1aa82c79908ea35d3cb985dd230fd941dd" kindref="member">insert</ref>(ilist.begin(),<sp/>ilist.end());</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"></highlight></codeline>
+<codeline lineno="173" refid="classneforce_1_1set_1a4ae30902fb06fcc96be28c949b15ea7e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a4ae30902fb06fcc96be28c949b15ea7e" kindref="member">set</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a7febcefc92db26fc8282523060596ca3" kindref="member">allocator_type</ref>&amp;<sp/>alloc)<sp/>:</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/>tree_(Compare(),<sp/>alloc)<sp/>{}</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"></highlight></codeline>
+<codeline lineno="181" refid="classneforce_1_1set_1ad6dca49bfa4cb713d0bb84d25da002d2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1ad6dca49bfa4cb713d0bb84d25da002d2" kindref="member">set</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a2a46d648c79c792a24cb31816b6587ba" kindref="member">key_compare</ref>&amp;<sp/>comp,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a7febcefc92db26fc8282523060596ca3" kindref="member">allocator_type</ref>&amp;<sp/>alloc)<sp/>:</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/>tree_(comp,<sp/>alloc)<sp/>{}</highlight></codeline>
 <codeline lineno="183"><highlight class="normal"></highlight></codeline>
-<codeline lineno="188" refid="classneforce_1_1set_1ab92ece041926d68ee35356df61c2451d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1ab92ece041926d68ee35356df61c2451d" kindref="member">begin</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.cbegin();<sp/>}</highlight></codeline>
-<codeline lineno="189"><highlight class="normal"></highlight></codeline>
-<codeline lineno="194" refid="classneforce_1_1set_1a3af0b7d533dad044eb1171730cce3051" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1a3af0b7d533dad044eb1171730cce3051" kindref="member">end</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.cend();<sp/>}</highlight></codeline>
-<codeline lineno="195"><highlight class="normal"></highlight></codeline>
-<codeline lineno="200" refid="classneforce_1_1set_1ac06f9f4037e0eaf344fc45d7b58b0862" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1ac06f9f4037e0eaf344fc45d7b58b0862" kindref="member">cbegin</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.cbegin();<sp/>}</highlight></codeline>
-<codeline lineno="201"><highlight class="normal"></highlight></codeline>
-<codeline lineno="206" refid="classneforce_1_1set_1a3d77c9eba69191465e0a92fb322cd312" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1a3d77c9eba69191465e0a92fb322cd312" kindref="member">cend</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.cend();<sp/>}</highlight></codeline>
-<codeline lineno="207"><highlight class="normal"></highlight></codeline>
-<codeline lineno="212" refid="classneforce_1_1set_1a05d6d60f5420801a6088b791a0a9ba10" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a88764ecb0d0f18c445343ffcde75e25e" kindref="member">reverse_iterator</ref><sp/><ref refid="classneforce_1_1set_1a05d6d60f5420801a6088b791a0a9ba10" kindref="member">rbegin</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.rbegin();<sp/>}</highlight></codeline>
-<codeline lineno="213"><highlight class="normal"></highlight></codeline>
-<codeline lineno="218" refid="classneforce_1_1set_1a54177e17562d07ecf848c22e7f12759c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a88764ecb0d0f18c445343ffcde75e25e" kindref="member">reverse_iterator</ref><sp/><ref refid="classneforce_1_1set_1a54177e17562d07ecf848c22e7f12759c" kindref="member">rend</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.rend();<sp/>}</highlight></codeline>
-<codeline lineno="219"><highlight class="normal"></highlight></codeline>
-<codeline lineno="224" refid="classneforce_1_1set_1a1f551f12f354e8971783906a5c4a17e8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a9766b395fbea71c5090f915ec48b15fd" kindref="member">const_reverse_iterator</ref><sp/><ref refid="classneforce_1_1set_1a1f551f12f354e8971783906a5c4a17e8" kindref="member">rbegin</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.crbegin();<sp/>}</highlight></codeline>
-<codeline lineno="225"><highlight class="normal"></highlight></codeline>
-<codeline lineno="230" refid="classneforce_1_1set_1ace89b3c619ec5a038eec5062d3b816f4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a9766b395fbea71c5090f915ec48b15fd" kindref="member">const_reverse_iterator</ref><sp/><ref refid="classneforce_1_1set_1ace89b3c619ec5a038eec5062d3b816f4" kindref="member">rend</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.crend();<sp/>}</highlight></codeline>
-<codeline lineno="231"><highlight class="normal"></highlight></codeline>
-<codeline lineno="236" refid="classneforce_1_1set_1a2b73abca83edb29d4834e9db8885f253" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a9766b395fbea71c5090f915ec48b15fd" kindref="member">const_reverse_iterator</ref><sp/><ref refid="classneforce_1_1set_1a2b73abca83edb29d4834e9db8885f253" kindref="member">crbegin</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.crbegin();<sp/>}</highlight></codeline>
-<codeline lineno="237"><highlight class="normal"></highlight></codeline>
-<codeline lineno="242" refid="classneforce_1_1set_1a660dbacb6e0d95f4e5f8d42725c5cf20" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a9766b395fbea71c5090f915ec48b15fd" kindref="member">const_reverse_iterator</ref><sp/><ref refid="classneforce_1_1set_1a660dbacb6e0d95f4e5f8d42725c5cf20" kindref="member">crend</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.crend();<sp/>}</highlight></codeline>
+<codeline lineno="189" refid="classneforce_1_1set_1a3d5afd8f35b239d579e1bc726a158338" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a3d5afd8f35b239d579e1bc726a158338" kindref="member">set</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;<sp/>other,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a7febcefc92db26fc8282523060596ca3" kindref="member">allocator_type</ref>&amp;<sp/>alloc)<sp/>:</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/>tree_(other.tree_,<sp/>alloc)<sp/>{}</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"></highlight></codeline>
+<codeline lineno="197" refid="classneforce_1_1set_1a1c3d7d5f2235ab5fcbc79e68f7bd5a74" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a1c3d7d5f2235ab5fcbc79e68f7bd5a74" kindref="member">set</ref>(<ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;&amp;<sp/>other,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a7febcefc92db26fc8282523060596ca3" kindref="member">allocator_type</ref>&amp;<sp/>alloc)<sp/>:</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/>tree_(_NEFORCE<sp/><ref refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" kindref="member">move</ref>(other.tree_),<sp/>alloc)<sp/>{}</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"></highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Iterator,<sp/>enable_if_t&lt;is_iter_v&lt;Iterator&gt;,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">&gt;<sp/>=<sp/>0&gt;</highlight></codeline>
+<codeline lineno="208" refid="classneforce_1_1set_1ac98437b87301cb5942bc7c767fbf470e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1ac98437b87301cb5942bc7c767fbf470e" kindref="member">set</ref>(Iterator<sp/>first,<sp/>Iterator<sp/>last,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a7febcefc92db26fc8282523060596ca3" kindref="member">allocator_type</ref>&amp;<sp/>alloc)<sp/>:</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/>tree_(Compare(),<sp/>alloc)<sp/>{</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tree_.insert_unique(first,<sp/>last);</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"></highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Iterator,<sp/>enable_if_t&lt;is_iter_v&lt;Iterator&gt;,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">&gt;<sp/>=<sp/>0&gt;</highlight></codeline>
+<codeline lineno="222" refid="classneforce_1_1set_1a037eada7b923955c58c065cab7cf0bb6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a037eada7b923955c58c065cab7cf0bb6" kindref="member">set</ref>(Iterator<sp/>first,<sp/>Iterator<sp/>last,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a2a46d648c79c792a24cb31816b6587ba" kindref="member">key_compare</ref>&amp;<sp/>comp,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a7febcefc92db26fc8282523060596ca3" kindref="member">allocator_type</ref>&amp;<sp/>alloc)<sp/>:</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/>tree_(comp,<sp/>alloc)<sp/>{</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tree_.insert_unique(first,<sp/>last);</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"></highlight></codeline>
+<codeline lineno="232" refid="classneforce_1_1set_1a2dbb54e2b1e8a96f598b462c41224be2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a2dbb54e2b1e8a96f598b462c41224be2" kindref="member">set</ref>(std::initializer_list&lt;value_type&gt;<sp/>ilist,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a7febcefc92db26fc8282523060596ca3" kindref="member">allocator_type</ref>&amp;<sp/>alloc)<sp/>:</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>(ilist.<ref refid="classneforce_1_1set_1a121285bd0b9ff153f48500f9540f87b1" kindref="member">begin</ref>(),<sp/>ilist.<ref refid="classneforce_1_1set_1aaf0c0c6bc443506eb437dce4eeab7d36" kindref="member">end</ref>(),<sp/>alloc)<sp/>{}</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"></highlight></codeline>
+<codeline lineno="241" refid="classneforce_1_1set_1a4c6569840ef60a504b40a07c2d47791f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a4c6569840ef60a504b40a07c2d47791f" kindref="member">set</ref>(std::initializer_list&lt;value_type&gt;<sp/>ilist,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a2a46d648c79c792a24cb31816b6587ba" kindref="member">key_compare</ref>&amp;<sp/>comp,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a7febcefc92db26fc8282523060596ca3" kindref="member">allocator_type</ref>&amp;<sp/>alloc)<sp/>:</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>(ilist.<ref refid="classneforce_1_1set_1a121285bd0b9ff153f48500f9540f87b1" kindref="member">begin</ref>(),<sp/>ilist.<ref refid="classneforce_1_1set_1aaf0c0c6bc443506eb437dce4eeab7d36" kindref="member">end</ref>(),<sp/>comp,<sp/>alloc)<sp/>{}</highlight></codeline>
 <codeline lineno="243"><highlight class="normal"></highlight></codeline>
-<codeline lineno="248" refid="classneforce_1_1set_1a30a4acf92e263392bb9af9fc4af9dfcb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1ade30d90c98a601ab7c2fbbcd548b94de" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1set_1a30a4acf92e263392bb9af9fc4af9dfcb" kindref="member">size</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.size();<sp/>}</highlight></codeline>
-<codeline lineno="249"><highlight class="normal"></highlight></codeline>
-<codeline lineno="254" refid="classneforce_1_1set_1ae45d207f3efbb0c2cc2a08e447e170bd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1ade30d90c98a601ab7c2fbbcd548b94de" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1set_1ae45d207f3efbb0c2cc2a08e447e170bd" kindref="member">max_size</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.max_size();<sp/>}</highlight></codeline>
-<codeline lineno="255"><highlight class="normal"></highlight></codeline>
-<codeline lineno="260" refid="classneforce_1_1set_1a9c3c41601dccb8ca22ddb66ecef7d4c1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a9c3c41601dccb8ca22ddb66ecef7d4c1" kindref="member">empty</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.empty();<sp/>}</highlight></codeline>
-<codeline lineno="261"><highlight class="normal"></highlight></codeline>
-<codeline lineno="266" refid="classneforce_1_1set_1aa1095078d9a191aee6316d42b2b71af5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a2a46d648c79c792a24cb31816b6587ba" kindref="member">key_compare</ref><sp/><ref refid="classneforce_1_1set_1aa1095078d9a191aee6316d42b2b71af5" kindref="member">key_comp</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.key_compare();<sp/>}</highlight></codeline>
-<codeline lineno="267"><highlight class="normal"></highlight></codeline>
-<codeline lineno="272" refid="classneforce_1_1set_1af859ce9d8af72072b15728a1026d0520" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a762b5a4403f7f20dbcee3f1b60acdc74" kindref="member">value_compare</ref><sp/><ref refid="classneforce_1_1set_1af859ce9d8af72072b15728a1026d0520" kindref="member">value_comp</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a762b5a4403f7f20dbcee3f1b60acdc74" kindref="member">value_compare</ref>(tree_.key_compare());<sp/>}</highlight></codeline>
-<codeline lineno="273"><highlight class="normal"></highlight></codeline>
-<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal">...<sp/>Args&gt;</highlight></codeline>
-<codeline lineno="281" refid="classneforce_1_1set_1ad13c4bde4f383994019bf43ca8df6fb4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1pair" kindref="compound">pair&lt;iterator, bool&gt;</ref><sp/><ref refid="classneforce_1_1set_1ad13c4bde4f383994019bf43ca8df6fb4" kindref="member">emplace</ref>(Args&amp;&amp;...<sp/>args)<sp/>{</highlight></codeline>
-<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.emplace_unique(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Args&gt;</ref>(args)...);</highlight></codeline>
-<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="247" refid="classneforce_1_1set_1a0c7f92dfcb32065808d720c7402a44ac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a0c7f92dfcb32065808d720c7402a44ac" kindref="member">~set</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"></highlight></codeline>
+<codeline lineno="253" refid="classneforce_1_1set_1a121285bd0b9ff153f48500f9540f87b1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1a121285bd0b9ff153f48500f9540f87b1" kindref="member">begin</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.begin();<sp/>}</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"></highlight></codeline>
+<codeline lineno="259" refid="classneforce_1_1set_1aaf0c0c6bc443506eb437dce4eeab7d36" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1aaf0c0c6bc443506eb437dce4eeab7d36" kindref="member">end</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.end();<sp/>}</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"></highlight></codeline>
+<codeline lineno="265" refid="classneforce_1_1set_1ab92ece041926d68ee35356df61c2451d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1ab92ece041926d68ee35356df61c2451d" kindref="member">begin</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.cbegin();<sp/>}</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"></highlight></codeline>
+<codeline lineno="271" refid="classneforce_1_1set_1a3af0b7d533dad044eb1171730cce3051" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1a3af0b7d533dad044eb1171730cce3051" kindref="member">end</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.cend();<sp/>}</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"></highlight></codeline>
+<codeline lineno="277" refid="classneforce_1_1set_1ac06f9f4037e0eaf344fc45d7b58b0862" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1ac06f9f4037e0eaf344fc45d7b58b0862" kindref="member">cbegin</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.cbegin();<sp/>}</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"></highlight></codeline>
+<codeline lineno="283" refid="classneforce_1_1set_1a3d77c9eba69191465e0a92fb322cd312" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1a3d77c9eba69191465e0a92fb322cd312" kindref="member">cend</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.cend();<sp/>}</highlight></codeline>
 <codeline lineno="284"><highlight class="normal"></highlight></codeline>
-<codeline lineno="290" refid="classneforce_1_1set_1aa82c79908ea35d3cb985dd230fd941dd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1pair" kindref="compound">pair&lt;iterator, bool&gt;</ref><sp/><ref refid="classneforce_1_1set_1aa82c79908ea35d3cb985dd230fd941dd" kindref="member">insert</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a8682843de78c9cbd0dca457ad806dd8e" kindref="member">value_type</ref>&amp;<sp/>value)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.insert_unique(value);<sp/>}</highlight></codeline>
-<codeline lineno="291"><highlight class="normal"></highlight></codeline>
-<codeline lineno="297" refid="classneforce_1_1set_1a7cc471ce58702e14b11c457ee155ecad" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1pair" kindref="compound">pair&lt;iterator, bool&gt;</ref><sp/><ref refid="classneforce_1_1set_1a7cc471ce58702e14b11c457ee155ecad" kindref="member">insert</ref>(<ref refid="classneforce_1_1set_1a8682843de78c9cbd0dca457ad806dd8e" kindref="member">value_type</ref>&amp;&amp;<sp/>value)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.insert_unique(_NEFORCE<sp/><ref refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" kindref="member">move</ref>(value));<sp/>}</highlight></codeline>
-<codeline lineno="298"><highlight class="normal"></highlight></codeline>
-<codeline lineno="306"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal">...<sp/>Args&gt;</highlight></codeline>
-<codeline lineno="307" refid="classneforce_1_1set_1adf3e8adde5d954179abed630311065e4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1adf3e8adde5d954179abed630311065e4" kindref="member">emplace_hint</ref>(<ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/>position,<sp/>Args&amp;&amp;...<sp/>args)<sp/>{</highlight></codeline>
-<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.emplace_unique_hint(position,<sp/>_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Args&gt;</ref>(args)...);</highlight></codeline>
-<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="310"><highlight class="normal"></highlight></codeline>
-<codeline lineno="317" refid="classneforce_1_1set_1a5c5d02e10bd57aedda10293e59e69179" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1a5c5d02e10bd57aedda10293e59e69179" kindref="member">insert</ref>(<ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/>position,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a8682843de78c9cbd0dca457ad806dd8e" kindref="member">value_type</ref>&amp;<sp/>value)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.insert_unique(position,<sp/>value);<sp/>}</highlight></codeline>
-<codeline lineno="318"><highlight class="normal"></highlight></codeline>
-<codeline lineno="325" refid="classneforce_1_1set_1ae30a0b81e3f5d01623ecf81d68349194" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1ae30a0b81e3f5d01623ecf81d68349194" kindref="member">insert</ref>(<ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/>position,<sp/><ref refid="classneforce_1_1set_1a8682843de78c9cbd0dca457ad806dd8e" kindref="member">value_type</ref>&amp;&amp;<sp/>value)<sp/>{</highlight></codeline>
-<codeline lineno="326"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.insert_unique(position,<sp/>_NEFORCE<sp/><ref refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" kindref="member">move</ref>(value));</highlight></codeline>
-<codeline lineno="327"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="328"><highlight class="normal"></highlight></codeline>
-<codeline lineno="335"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Iterator&gt;</highlight></codeline>
-<codeline lineno="336" refid="classneforce_1_1set_1a1c1c6d64655525b083482d44626979b1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a1c1c6d64655525b083482d44626979b1" kindref="member">insert</ref>(Iterator<sp/>first,<sp/>Iterator<sp/>last)<sp/>{</highlight></codeline>
-<codeline lineno="337"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tree_.insert_unique(first,<sp/>last);</highlight></codeline>
-<codeline lineno="338"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="339"><highlight class="normal"></highlight></codeline>
-<codeline lineno="344" refid="classneforce_1_1set_1a161398b3d4904a48fb57b4730f61322c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a161398b3d4904a48fb57b4730f61322c" kindref="member">erase</ref>(<ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/>position)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(tree_.erase(position)))<sp/>{<sp/>tree_.erase(position);<sp/>}</highlight></codeline>
-<codeline lineno="345"><highlight class="normal"></highlight></codeline>
-<codeline lineno="351" refid="classneforce_1_1set_1ad9cd8bf006b21078794dc8a2da51027e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1ade30d90c98a601ab7c2fbbcd548b94de" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1set_1ad9cd8bf006b21078794dc8a2da51027e" kindref="member">erase</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(tree_.erase(key)))<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.erase(key);<sp/>}</highlight></codeline>
-<codeline lineno="352"><highlight class="normal"></highlight></codeline>
-<codeline lineno="358" refid="classneforce_1_1set_1a27b1f420e96fb9d71a122113eb381740" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a27b1f420e96fb9d71a122113eb381740" kindref="member">erase</ref>(<ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/>first,<sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/>last)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(tree_.erase(first,<sp/>last)))<sp/>{<sp/>tree_.erase(first,<sp/>last);<sp/>}</highlight></codeline>
-<codeline lineno="359"><highlight class="normal"></highlight></codeline>
-<codeline lineno="363" refid="classneforce_1_1set_1af1413bd3c372931467f7c3eb8b3d0706" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1af1413bd3c372931467f7c3eb8b3d0706" kindref="member">clear</ref>()<sp/>noexcept(noexcept(tree_.<ref refid="classneforce_1_1set_1af1413bd3c372931467f7c3eb8b3d0706" kindref="member">clear</ref>()))<sp/>{<sp/>tree_.clear();<sp/>}</highlight></codeline>
-<codeline lineno="364"><highlight class="normal"></highlight></codeline>
-<codeline lineno="370" refid="classneforce_1_1set_1ad63896e35a7c3688236f8c1bc681eb2f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1ad63896e35a7c3688236f8c1bc681eb2f" kindref="member">find</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.find(key);<sp/>}</highlight></codeline>
-<codeline lineno="371"><highlight class="normal"></highlight></codeline>
-<codeline lineno="377" refid="classneforce_1_1set_1ae173649f167b758027b5ca9c230b808a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1ae173649f167b758027b5ca9c230b808a" kindref="member">find</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.find(key);<sp/>}</highlight></codeline>
-<codeline lineno="378"><highlight class="normal"></highlight></codeline>
-<codeline lineno="384" refid="classneforce_1_1set_1a3ed9e77b126aa5e3e8fe99fdc6f5e06f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1ade30d90c98a601ab7c2fbbcd548b94de" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1set_1a3ed9e77b126aa5e3e8fe99fdc6f5e06f" kindref="member">count</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.count(key);<sp/>}</highlight></codeline>
-<codeline lineno="385"><highlight class="normal"></highlight></codeline>
-<codeline lineno="391" refid="classneforce_1_1set_1a2838554067477d0b283324d0f962a9f7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1a2838554067477d0b283324d0f962a9f7" kindref="member">lower_bound</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.lower_bound(key);<sp/>}</highlight></codeline>
-<codeline lineno="392"><highlight class="normal"></highlight></codeline>
-<codeline lineno="398" refid="classneforce_1_1set_1adce20bd3cf72197b418163c2a59a96ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1adce20bd3cf72197b418163c2a59a96ef" kindref="member">lower_bound</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.lower_bound(key);<sp/>}</highlight></codeline>
-<codeline lineno="399"><highlight class="normal"></highlight></codeline>
-<codeline lineno="405" refid="classneforce_1_1set_1a3bacd3991e87ab5d57a69c5d1ff93381" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1a3bacd3991e87ab5d57a69c5d1ff93381" kindref="member">upper_bound</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.upper_bound(key);<sp/>}</highlight></codeline>
-<codeline lineno="406"><highlight class="normal"></highlight></codeline>
-<codeline lineno="412" refid="classneforce_1_1set_1ac8941eecfcd51c54150d19848827692e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1ac8941eecfcd51c54150d19848827692e" kindref="member">upper_bound</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.upper_bound(key);<sp/>}</highlight></codeline>
-<codeline lineno="413"><highlight class="normal"></highlight></codeline>
-<codeline lineno="419" refid="classneforce_1_1set_1a2532a06b7b53b8b56c62f854398d2425" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="structneforce_1_1pair" kindref="compound">pair&lt;iterator, iterator&gt;</ref><sp/><ref refid="classneforce_1_1set_1a2532a06b7b53b8b56c62f854398d2425" kindref="member">equal_range</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.equal_range(key);<sp/>}</highlight></codeline>
-<codeline lineno="420"><highlight class="normal"></highlight></codeline>
-<codeline lineno="426" refid="classneforce_1_1set_1ab3e7009e2039d063404228643aefb69d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="structneforce_1_1pair" kindref="compound">pair&lt;const_iterator, const_iterator&gt;</ref><sp/><ref refid="classneforce_1_1set_1ab3e7009e2039d063404228643aefb69d" kindref="member">equal_range</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="427"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.equal_range(key);</highlight></codeline>
-<codeline lineno="428"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="429"><highlight class="normal"></highlight></codeline>
-<codeline lineno="434" refid="classneforce_1_1set_1ac430fadcca1a863010488b3a39ae6db3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1ac430fadcca1a863010488b3a39ae6db3" kindref="member">swap</ref>(<ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(tree_.swap(other.tree_)))<sp/>{<sp/>tree_.swap(other.tree_);<sp/>}</highlight></codeline>
+<codeline lineno="289" refid="classneforce_1_1set_1a05d6d60f5420801a6088b791a0a9ba10" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a88764ecb0d0f18c445343ffcde75e25e" kindref="member">reverse_iterator</ref><sp/><ref refid="classneforce_1_1set_1a05d6d60f5420801a6088b791a0a9ba10" kindref="member">rbegin</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.rbegin();<sp/>}</highlight></codeline>
+<codeline lineno="290"><highlight class="normal"></highlight></codeline>
+<codeline lineno="295" refid="classneforce_1_1set_1a54177e17562d07ecf848c22e7f12759c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a88764ecb0d0f18c445343ffcde75e25e" kindref="member">reverse_iterator</ref><sp/><ref refid="classneforce_1_1set_1a54177e17562d07ecf848c22e7f12759c" kindref="member">rend</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.rend();<sp/>}</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"></highlight></codeline>
+<codeline lineno="301" refid="classneforce_1_1set_1a1f551f12f354e8971783906a5c4a17e8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a9766b395fbea71c5090f915ec48b15fd" kindref="member">const_reverse_iterator</ref><sp/><ref refid="classneforce_1_1set_1a1f551f12f354e8971783906a5c4a17e8" kindref="member">rbegin</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.crbegin();<sp/>}</highlight></codeline>
+<codeline lineno="302"><highlight class="normal"></highlight></codeline>
+<codeline lineno="307" refid="classneforce_1_1set_1ace89b3c619ec5a038eec5062d3b816f4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a9766b395fbea71c5090f915ec48b15fd" kindref="member">const_reverse_iterator</ref><sp/><ref refid="classneforce_1_1set_1ace89b3c619ec5a038eec5062d3b816f4" kindref="member">rend</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.crend();<sp/>}</highlight></codeline>
+<codeline lineno="308"><highlight class="normal"></highlight></codeline>
+<codeline lineno="313" refid="classneforce_1_1set_1a2b73abca83edb29d4834e9db8885f253" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a9766b395fbea71c5090f915ec48b15fd" kindref="member">const_reverse_iterator</ref><sp/><ref refid="classneforce_1_1set_1a2b73abca83edb29d4834e9db8885f253" kindref="member">crbegin</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.crbegin();<sp/>}</highlight></codeline>
+<codeline lineno="314"><highlight class="normal"></highlight></codeline>
+<codeline lineno="319" refid="classneforce_1_1set_1a660dbacb6e0d95f4e5f8d42725c5cf20" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a9766b395fbea71c5090f915ec48b15fd" kindref="member">const_reverse_iterator</ref><sp/><ref refid="classneforce_1_1set_1a660dbacb6e0d95f4e5f8d42725c5cf20" kindref="member">crend</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.crend();<sp/>}</highlight></codeline>
+<codeline lineno="320"><highlight class="normal"></highlight></codeline>
+<codeline lineno="325" refid="classneforce_1_1set_1a30a4acf92e263392bb9af9fc4af9dfcb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1ade30d90c98a601ab7c2fbbcd548b94de" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1set_1a30a4acf92e263392bb9af9fc4af9dfcb" kindref="member">size</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.size();<sp/>}</highlight></codeline>
+<codeline lineno="326"><highlight class="normal"></highlight></codeline>
+<codeline lineno="331" refid="classneforce_1_1set_1ae45d207f3efbb0c2cc2a08e447e170bd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1ade30d90c98a601ab7c2fbbcd548b94de" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1set_1ae45d207f3efbb0c2cc2a08e447e170bd" kindref="member">max_size</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.max_size();<sp/>}</highlight></codeline>
+<codeline lineno="332"><highlight class="normal"></highlight></codeline>
+<codeline lineno="337" refid="classneforce_1_1set_1aaaac648344911d3cc35494923bb124d1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a7febcefc92db26fc8282523060596ca3" kindref="member">allocator_type</ref><sp/><ref refid="classneforce_1_1set_1aaaac648344911d3cc35494923bb124d1" kindref="member">get_allocator</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.get_allocator();<sp/>}</highlight></codeline>
+<codeline lineno="338"><highlight class="normal"></highlight></codeline>
+<codeline lineno="343" refid="classneforce_1_1set_1a9c3c41601dccb8ca22ddb66ecef7d4c1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a9c3c41601dccb8ca22ddb66ecef7d4c1" kindref="member">empty</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.empty();<sp/>}</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"></highlight></codeline>
+<codeline lineno="349" refid="classneforce_1_1set_1aa1095078d9a191aee6316d42b2b71af5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a2a46d648c79c792a24cb31816b6587ba" kindref="member">key_compare</ref><sp/><ref refid="classneforce_1_1set_1aa1095078d9a191aee6316d42b2b71af5" kindref="member">key_comp</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.key_compare();<sp/>}</highlight></codeline>
+<codeline lineno="350"><highlight class="normal"></highlight></codeline>
+<codeline lineno="355" refid="classneforce_1_1set_1af859ce9d8af72072b15728a1026d0520" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a762b5a4403f7f20dbcee3f1b60acdc74" kindref="member">value_compare</ref><sp/><ref refid="classneforce_1_1set_1af859ce9d8af72072b15728a1026d0520" kindref="member">value_comp</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a762b5a4403f7f20dbcee3f1b60acdc74" kindref="member">value_compare</ref>(tree_.key_compare());<sp/>}</highlight></codeline>
+<codeline lineno="356"><highlight class="normal"></highlight></codeline>
+<codeline lineno="363"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal">...<sp/>Args&gt;</highlight></codeline>
+<codeline lineno="364" refid="classneforce_1_1set_1ad13c4bde4f383994019bf43ca8df6fb4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1pair" kindref="compound">pair&lt;iterator, bool&gt;</ref><sp/><ref refid="classneforce_1_1set_1ad13c4bde4f383994019bf43ca8df6fb4" kindref="member">emplace</ref>(Args&amp;&amp;...<sp/>args)<sp/>{</highlight></codeline>
+<codeline lineno="365"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.emplace_unique(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Args&gt;</ref>(args)...);</highlight></codeline>
+<codeline lineno="366"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="367"><highlight class="normal"></highlight></codeline>
+<codeline lineno="373" refid="classneforce_1_1set_1aa82c79908ea35d3cb985dd230fd941dd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1pair" kindref="compound">pair&lt;iterator, bool&gt;</ref><sp/><ref refid="classneforce_1_1set_1aa82c79908ea35d3cb985dd230fd941dd" kindref="member">insert</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a8682843de78c9cbd0dca457ad806dd8e" kindref="member">value_type</ref>&amp;<sp/>value)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.insert_unique(value);<sp/>}</highlight></codeline>
+<codeline lineno="374"><highlight class="normal"></highlight></codeline>
+<codeline lineno="380" refid="classneforce_1_1set_1a7cc471ce58702e14b11c457ee155ecad" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1pair" kindref="compound">pair&lt;iterator, bool&gt;</ref><sp/><ref refid="classneforce_1_1set_1a7cc471ce58702e14b11c457ee155ecad" kindref="member">insert</ref>(<ref refid="classneforce_1_1set_1a8682843de78c9cbd0dca457ad806dd8e" kindref="member">value_type</ref>&amp;&amp;<sp/>value)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.insert_unique(_NEFORCE<sp/><ref refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" kindref="member">move</ref>(value));<sp/>}</highlight></codeline>
+<codeline lineno="381"><highlight class="normal"></highlight></codeline>
+<codeline lineno="389"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal">...<sp/>Args&gt;</highlight></codeline>
+<codeline lineno="390" refid="classneforce_1_1set_1adf3e8adde5d954179abed630311065e4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1adf3e8adde5d954179abed630311065e4" kindref="member">emplace_hint</ref>(<ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/>position,<sp/>Args&amp;&amp;...<sp/>args)<sp/>{</highlight></codeline>
+<codeline lineno="391"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.emplace_unique_hint(position,<sp/>_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Args&gt;</ref>(args)...);</highlight></codeline>
+<codeline lineno="392"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="393"><highlight class="normal"></highlight></codeline>
+<codeline lineno="400" refid="classneforce_1_1set_1a5c5d02e10bd57aedda10293e59e69179" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1a5c5d02e10bd57aedda10293e59e69179" kindref="member">insert</ref>(<ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/>position,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a8682843de78c9cbd0dca457ad806dd8e" kindref="member">value_type</ref>&amp;<sp/>value)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.insert_unique(position,<sp/>value);<sp/>}</highlight></codeline>
+<codeline lineno="401"><highlight class="normal"></highlight></codeline>
+<codeline lineno="408" refid="classneforce_1_1set_1ae30a0b81e3f5d01623ecf81d68349194" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1ae30a0b81e3f5d01623ecf81d68349194" kindref="member">insert</ref>(<ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/>position,<sp/><ref refid="classneforce_1_1set_1a8682843de78c9cbd0dca457ad806dd8e" kindref="member">value_type</ref>&amp;&amp;<sp/>value)<sp/>{</highlight></codeline>
+<codeline lineno="409"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.insert_unique(position,<sp/>_NEFORCE<sp/><ref refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" kindref="member">move</ref>(value));</highlight></codeline>
+<codeline lineno="410"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="411"><highlight class="normal"></highlight></codeline>
+<codeline lineno="418"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Iterator&gt;</highlight></codeline>
+<codeline lineno="419" refid="classneforce_1_1set_1a1c1c6d64655525b083482d44626979b1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a1c1c6d64655525b083482d44626979b1" kindref="member">insert</ref>(Iterator<sp/>first,<sp/>Iterator<sp/>last)<sp/>{</highlight></codeline>
+<codeline lineno="420"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tree_.insert_unique(first,<sp/>last);</highlight></codeline>
+<codeline lineno="421"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="422"><highlight class="normal"></highlight></codeline>
+<codeline lineno="427" refid="classneforce_1_1set_1a161398b3d4904a48fb57b4730f61322c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a161398b3d4904a48fb57b4730f61322c" kindref="member">erase</ref>(<ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/>position)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(tree_.erase(position)))<sp/>{<sp/>tree_.erase(position);<sp/>}</highlight></codeline>
+<codeline lineno="428"><highlight class="normal"></highlight></codeline>
+<codeline lineno="434" refid="classneforce_1_1set_1ad9cd8bf006b21078794dc8a2da51027e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1set_1ade30d90c98a601ab7c2fbbcd548b94de" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1set_1ad9cd8bf006b21078794dc8a2da51027e" kindref="member">erase</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(tree_.erase(key)))<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.erase(key);<sp/>}</highlight></codeline>
 <codeline lineno="435"><highlight class="normal"></highlight></codeline>
-<codeline lineno="441" refid="classneforce_1_1set_1a28613f28f4435ac742205c8afd468097" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a28613f28f4435ac742205c8afd468097" kindref="member">equal_to</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;<sp/>rhs)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(tree_<sp/>==<sp/>rhs.tree_))<sp/>{</highlight></codeline>
-<codeline lineno="442"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_<sp/>==<sp/>rhs.tree_;</highlight></codeline>
-<codeline lineno="443"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="444"><highlight class="normal"></highlight></codeline>
-<codeline lineno="450" refid="classneforce_1_1set_1acd8091560dafdd3563a4f1e6ed28dffa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1acd8091560dafdd3563a4f1e6ed28dffa" kindref="member">less_than</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;<sp/>rhs)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(tree_<sp/>&lt;<sp/>rhs.tree_))<sp/>{</highlight></codeline>
-<codeline lineno="451"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_<sp/>&lt;<sp/>rhs.tree_;</highlight></codeline>
-<codeline lineno="452"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="453"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="441" refid="classneforce_1_1set_1a27b1f420e96fb9d71a122113eb381740" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a27b1f420e96fb9d71a122113eb381740" kindref="member">erase</ref>(<ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/>first,<sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/>last)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(tree_.erase(first,<sp/>last)))<sp/>{<sp/>tree_.erase(first,<sp/>last);<sp/>}</highlight></codeline>
+<codeline lineno="442"><highlight class="normal"></highlight></codeline>
+<codeline lineno="446" refid="classneforce_1_1set_1af1413bd3c372931467f7c3eb8b3d0706" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1af1413bd3c372931467f7c3eb8b3d0706" kindref="member">clear</ref>()<sp/>noexcept(noexcept(tree_.<ref refid="classneforce_1_1set_1af1413bd3c372931467f7c3eb8b3d0706" kindref="member">clear</ref>()))<sp/>{<sp/>tree_.clear();<sp/>}</highlight></codeline>
+<codeline lineno="447"><highlight class="normal"></highlight></codeline>
+<codeline lineno="453" refid="classneforce_1_1set_1ad63896e35a7c3688236f8c1bc681eb2f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1ad63896e35a7c3688236f8c1bc681eb2f" kindref="member">find</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.find(key);<sp/>}</highlight></codeline>
 <codeline lineno="454"><highlight class="normal"></highlight></codeline>
-<codeline lineno="455"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>NEFORCE_STANDARD_17</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="456"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Iterator,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Compare<sp/>=<sp/>less&lt;iter_value_t&lt;Iterator&gt;&gt;,</highlight></codeline>
-<codeline lineno="457"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Alloc<sp/>=<sp/>allocator&lt;iter_value_t&lt;Iterator&gt;&gt;&gt;</highlight></codeline>
-<codeline lineno="458"><highlight class="normal">set(Iterator,<sp/>Iterator,<sp/>Compare<sp/>=<sp/>Compare(),<sp/>Alloc<sp/>=<sp/>Alloc())<sp/>-&gt;<sp/>set&lt;iter_value_t&lt;Iterator&gt;,<sp/>Compare,<sp/>Alloc&gt;;</highlight></codeline>
-<codeline lineno="459"><highlight class="normal"></highlight></codeline>
-<codeline lineno="460"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Key,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Compare<sp/>=<sp/>less&lt;Key&gt;,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Alloc<sp/>=<sp/>allocator&lt;Key&gt;&gt;</highlight></codeline>
-<codeline lineno="461"><highlight class="normal">set(std::initializer_list&lt;Key&gt;,<sp/>Compare<sp/>=<sp/>Compare(),<sp/>Alloc<sp/>=<sp/>Alloc())<sp/>-&gt;<sp/>set&lt;Key,<sp/>Compare,<sp/>Alloc&gt;;</highlight></codeline>
-<codeline lineno="462"><highlight class="normal"></highlight></codeline>
-<codeline lineno="463"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Iterator,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Alloc&gt;</highlight></codeline>
-<codeline lineno="464"><highlight class="normal">set(Iterator,<sp/>Iterator,<sp/>Alloc)<sp/>-&gt;<sp/>set&lt;iter_value_t&lt;Iterator&gt;,<sp/>less&lt;iter_value_t&lt;Iterator&gt;&gt;,<sp/>Alloc&gt;;</highlight></codeline>
-<codeline lineno="465"><highlight class="normal"></highlight></codeline>
-<codeline lineno="466"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Key,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Alloc&gt;</highlight></codeline>
-<codeline lineno="467"><highlight class="normal">set(std::initializer_list&lt;Key&gt;,<sp/>Alloc)<sp/>-&gt;<sp/>set&lt;Key,<sp/>less&lt;Key&gt;,<sp/>Alloc&gt;;</highlight></codeline>
-<codeline lineno="468"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="469"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>Container</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="471"><highlight class="normal"></highlight></codeline>
-<codeline lineno="472"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
-<codeline lineno="473"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_CONTAINER_SET_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="460" refid="classneforce_1_1set_1ae173649f167b758027b5ca9c230b808a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1ae173649f167b758027b5ca9c230b808a" kindref="member">find</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.find(key);<sp/>}</highlight></codeline>
+<codeline lineno="461"><highlight class="normal"></highlight></codeline>
+<codeline lineno="467" refid="classneforce_1_1set_1a3ed9e77b126aa5e3e8fe99fdc6f5e06f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1ade30d90c98a601ab7c2fbbcd548b94de" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1set_1a3ed9e77b126aa5e3e8fe99fdc6f5e06f" kindref="member">count</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.contains(key)<sp/>?<sp/>1<sp/>:<sp/>0;<sp/>}</highlight></codeline>
+<codeline lineno="468"><highlight class="normal"></highlight></codeline>
+<codeline lineno="474" refid="classneforce_1_1set_1a2838554067477d0b283324d0f962a9f7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1a2838554067477d0b283324d0f962a9f7" kindref="member">lower_bound</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.lower_bound(key);<sp/>}</highlight></codeline>
+<codeline lineno="475"><highlight class="normal"></highlight></codeline>
+<codeline lineno="481" refid="classneforce_1_1set_1adce20bd3cf72197b418163c2a59a96ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1adce20bd3cf72197b418163c2a59a96ef" kindref="member">lower_bound</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.lower_bound(key);<sp/>}</highlight></codeline>
+<codeline lineno="482"><highlight class="normal"></highlight></codeline>
+<codeline lineno="488" refid="classneforce_1_1set_1a3bacd3991e87ab5d57a69c5d1ff93381" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1a56ff39b904f2d89c4735e5fe1a4a6cf9" kindref="member">iterator</ref><sp/><ref refid="classneforce_1_1set_1a3bacd3991e87ab5d57a69c5d1ff93381" kindref="member">upper_bound</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.upper_bound(key);<sp/>}</highlight></codeline>
+<codeline lineno="489"><highlight class="normal"></highlight></codeline>
+<codeline lineno="495" refid="classneforce_1_1set_1ac8941eecfcd51c54150d19848827692e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1set_1adf434fd79e0bfd09235bc0cb6d8df6d6" kindref="member">const_iterator</ref><sp/><ref refid="classneforce_1_1set_1ac8941eecfcd51c54150d19848827692e" kindref="member">upper_bound</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.upper_bound(key);<sp/>}</highlight></codeline>
+<codeline lineno="496"><highlight class="normal"></highlight></codeline>
+<codeline lineno="502" refid="classneforce_1_1set_1a2532a06b7b53b8b56c62f854398d2425" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="structneforce_1_1pair" kindref="compound">pair&lt;iterator, iterator&gt;</ref><sp/><ref refid="classneforce_1_1set_1a2532a06b7b53b8b56c62f854398d2425" kindref="member">equal_range</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.equal_range(key);<sp/>}</highlight></codeline>
+<codeline lineno="503"><highlight class="normal"></highlight></codeline>
+<codeline lineno="509" refid="classneforce_1_1set_1ab3e7009e2039d063404228643aefb69d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="structneforce_1_1pair" kindref="compound">pair&lt;const_iterator, const_iterator&gt;</ref><sp/><ref refid="classneforce_1_1set_1ab3e7009e2039d063404228643aefb69d" kindref="member">equal_range</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a6dbc830dd3393f1d4d98460e58da7d56" kindref="member">key_type</ref>&amp;<sp/>key)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="510"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_.equal_range(key);</highlight></codeline>
+<codeline lineno="511"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="512"><highlight class="normal"></highlight></codeline>
+<codeline lineno="517" refid="classneforce_1_1set_1ac430fadcca1a863010488b3a39ae6db3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1ac430fadcca1a863010488b3a39ae6db3" kindref="member">swap</ref>(<ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(tree_.swap(other.tree_)))<sp/>{<sp/>tree_.swap(other.tree_);<sp/>}</highlight></codeline>
+<codeline lineno="518"><highlight class="normal"></highlight></codeline>
+<codeline lineno="524" refid="classneforce_1_1set_1a28613f28f4435ac742205c8afd468097" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a28613f28f4435ac742205c8afd468097" kindref="member">equal_to</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;<sp/>rhs)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(tree_<sp/>==<sp/>rhs.tree_))<sp/>{</highlight></codeline>
+<codeline lineno="525"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_<sp/>==<sp/>rhs.tree_;</highlight></codeline>
+<codeline lineno="526"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="527"><highlight class="normal"></highlight></codeline>
+<codeline lineno="533" refid="classneforce_1_1set_1acd8091560dafdd3563a4f1e6ed28dffa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1acd8091560dafdd3563a4f1e6ed28dffa" kindref="member">less_than</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1set_1a135b9af82cd238a882a940ed734ebb0f" kindref="member">set</ref>&amp;<sp/>rhs)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(tree_<sp/>&lt;<sp/>rhs.tree_))<sp/>{</highlight></codeline>
+<codeline lineno="534"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>tree_<sp/>&lt;<sp/>rhs.tree_;</highlight></codeline>
+<codeline lineno="535"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="536"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="537"><highlight class="normal"></highlight></codeline>
+<codeline lineno="538"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>NEFORCE_STANDARD_17</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="539"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Iterator,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Compare<sp/>=<sp/>less&lt;iter_value_t&lt;Iterator&gt;&gt;,</highlight></codeline>
+<codeline lineno="540"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Alloc<sp/>=<sp/>allocator&lt;rb_tree_node&lt;iter_value_t&lt;Iterator&gt;&gt;&gt;&gt;</highlight></codeline>
+<codeline lineno="541"><highlight class="normal">set(Iterator,<sp/>Iterator,<sp/>Compare<sp/>=<sp/>Compare(),<sp/>Alloc<sp/>=<sp/>Alloc())<sp/>-&gt;<sp/>set&lt;iter_value_t&lt;Iterator&gt;,<sp/>Compare,<sp/>Alloc&gt;;</highlight></codeline>
+<codeline lineno="542"><highlight class="normal"></highlight></codeline>
+<codeline lineno="543"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Key,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Compare<sp/>=<sp/>less&lt;Key&gt;,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Alloc<sp/>=<sp/>allocator&lt;rb_tree_node&lt;Key&gt;&gt;&gt;</highlight></codeline>
+<codeline lineno="544"><highlight class="normal">set(std::initializer_list&lt;Key&gt;,<sp/>Compare<sp/>=<sp/>Compare(),<sp/>Alloc<sp/>=<sp/>Alloc())<sp/>-&gt;<sp/>set&lt;Key,<sp/>Compare,<sp/>Alloc&gt;;</highlight></codeline>
+<codeline lineno="545"><highlight class="normal"></highlight></codeline>
+<codeline lineno="546"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Iterator,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Alloc&gt;</highlight></codeline>
+<codeline lineno="547"><highlight class="normal">set(Iterator,<sp/>Iterator,<sp/>Alloc)<sp/>-&gt;<sp/>set&lt;iter_value_t&lt;Iterator&gt;,<sp/>less&lt;iter_value_t&lt;Iterator&gt;&gt;,<sp/>Alloc&gt;;</highlight></codeline>
+<codeline lineno="548"><highlight class="normal"></highlight></codeline>
+<codeline lineno="549"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Key,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Alloc&gt;</highlight></codeline>
+<codeline lineno="550"><highlight class="normal">set(std::initializer_list&lt;Key&gt;,<sp/>Alloc)<sp/>-&gt;<sp/>set&lt;Key,<sp/>less&lt;Key&gt;,<sp/>Alloc&gt;;</highlight></codeline>
+<codeline lineno="551"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="552"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>Container</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="554"><highlight class="normal"></highlight></codeline>
+<codeline lineno="555"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
+<codeline lineno="556"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_CONTAINER_SET_HPP__</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="D:/Workspace/NexusForce/include/NeForce/core/container/set.hpp"/>
   </compounddef>

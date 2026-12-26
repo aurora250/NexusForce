@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: ssl_exception.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('ssl__exception_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('ssl__exception_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,11 +116,11 @@ $(function(){initNavTree('ssl__exception_8hpp.html','',''); });
 
 <p>SSL异常类和错误类别  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="error__code_8hpp_source.html">NeForce/core/exception/error_code.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;NeForce/network/util/network_exception.hpp&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 ssl_exception.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="ssl__exception_8hpp__incl.svg" width="2076" height="1670"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="ssl__exception_8hpp__incl.svg" width="2454" height="2198"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="ssl__exception_8hpp_source.html">浏览该文件的源代码.</a></p>
@@ -107,18 +128,51 @@ ssl_exception.hpp 的引用(Include)关系图:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
 <tr class="memitem:neforce_3A_3Assl_5Ferror_5Fcategory" id="r_neforce_3A_3Assl_5Ferror_5Fcategory"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ssl__error__category.html">neforce::ssl_error_category</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">OpenSSL错误类别  <a href="classneforce_1_1ssl__error__category.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL 错误类别  <a href="classneforce_1_1ssl__error__category.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atls_5Ferror_5Fcategory" id="r_neforce_3A_3Atls_5Ferror_5Fcategory"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tls__error__category.html">neforce::tls_error_category</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">原生 TLS 错误类别  <a href="classneforce_1_1tls__error__category.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Assl_5Fexception" id="r_neforce_3A_3Assl_5Fexception"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ssl__exception.html">neforce::ssl_exception</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL操作异常  <a href="structneforce_1_1ssl__exception.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:ga0eb86ec98d7ee6646ecf1987adb80b74" id="r_ga0eb86ec98d7ee6646ecf1987adb80b74"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___error_code.html#ga0eb86ec98d7ee6646ecf1987adb80b74">neforce::tls_errc</a> : int32_t { <br />
+&#160;&#160;<a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a9665c745d0a9132d8da6ed55e89a0564">tls_errc::protocol_error</a>
+, <a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a597cfdb46675641f694b1f918760d432">tls_errc::unexpected_message</a>
+, <a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a3cb045915778215e2fced65afb8434d7">tls_errc::decode_error</a>
+, <a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74ae75cba472a2ac192de9a705aee85463e">tls_errc::decrypt_error</a>
+, <br />
+&#160;&#160;<a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a8fd1a30f4f67f92962d89771ec9d47af">tls_errc::bad_record_mac</a>
+, <a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a2695b59c259f00730dc5b5d42ac2139c">tls_errc::record_overflow</a>
+, <a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a79db796776246d2c3aaca8b375e662c4">tls_errc::handshake_failure</a>
+, <a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74aa122ea521767a141ab57b4d536bd096b">tls_errc::bad_certificate</a>
+, <br />
+&#160;&#160;<a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a8d63d2bcd5d2d335aafbac7d5d6853f2">tls_errc::certificate_expired</a>
+, <a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74adb7f455b40363afef20f7b4e52287086">tls_errc::unknown_ca</a>
+, <a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74ab5cd6b545a328c9d5acbdb8188da8e63">tls_errc::hostname_mismatch</a>
+, <a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a65444c751cbdb326fe7719d61e9ebcf6">tls_errc::no_application_protocol</a>
+, <br />
+&#160;&#160;<a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a2af01f2c39c66a1641045dd660e839b5">tls_errc::unsupported_version</a>
+, <a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a3b7166ee24eabe511343c304c2189ff5">tls_errc::unsupported_cipher</a>
+, <a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74afd3cd39198976fc12fb544954ac1b394">tls_errc::unsupported_group</a>
+, <a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74ab8328ce74de4af0fd6e177d2f9a840ec">tls_errc::would_block</a>
+, <br />
+&#160;&#160;<a class="el" href="group___error_code.html#gga0eb86ec98d7ee6646ecf1987adb80b74a349e686330723975502e9ef4f939a5ac">tls_errc::closed</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga0eb86ec98d7ee6646ecf1987adb80b74"><td class="mdescLeft">&#160;</td><td class="mdescRight">TLS 错误码  <a href="group___error_code.html#ga0eb86ec98d7ee6646ecf1987adb80b74">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
 <tr class="memitem:ga21291bf64d44470ffbd9d85fc8340fe5" id="r_ga21291bf64d44470ffbd9d85fc8340fe5"><td class="memItemLeft">const <a class="el" href="classneforce_1_1error__category.html">error_category</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="group___error_code.html#ga21291bf64d44470ffbd9d85fc8340fe5">neforce::ssl_category</a> () noexcept</td></tr>
 <tr class="memdesc:ga21291bf64d44470ffbd9d85fc8340fe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取SSL错误类别单例  <br /></td></tr>
+<tr class="memitem:ga776d5ee18c09f77a55033cc4169a5fd8" id="r_ga776d5ee18c09f77a55033cc4169a5fd8"><td class="memItemLeft">
+const <a class="el" href="classneforce_1_1error__category.html">error_category</a> &amp;&#160;</td><td class="memItemRight"><b>neforce::tls_category</b> () noexcept</td></tr>
+<tr class="memdesc:ga776d5ee18c09f77a55033cc4169a5fd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取原生 TLS 错误类别单例 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>SSL异常类和错误类别 </p>
-<p>此文件提供了SSL操作的异常类型和OpenSSL错误码到错误类别的映射。 </p>
+<p>此文件提供了 SSL 操作的异常类型与 TLS 错误码到错误类别的映射。 </p>
 
 <p class="definition">在文件 <a class="el" href="ssl__exception_8hpp_source.html">ssl_exception.hpp</a> 中定义.</p>
 </div></div><!-- contents -->
@@ -135,7 +189,7 @@ ssl_exception.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>ssl</b></li><li class="navelem"><a href="ssl__exception_8hpp.html">ssl_exception.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,0 +1,222 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: status_indicator.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('status__indicator_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">status_indicator.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="status__indicator_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_TUI_COMPONENT_STATUS_INDICATOR_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_TUI_COMPONENT_STATUS_INDICATOR_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="component_8hpp.html">NeForce/tui/component/component.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="element_8hpp.html">NeForce/tui/dom/element.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_TUI__</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_COMPONENTS__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="foldopen" id="foldopen00030" data-start="{" data-end="};">
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html">   30</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html">status_indicator_option</a> {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a94b0148015ac5d95417aae38283ecd5a">   31</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a94b0148015ac5d95417aae38283ecd5a">label</a>;                    </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a5c1c022a4a2ea45f031cba0e31a34531">   32</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a5c1c022a4a2ea45f031cba0e31a34531">charset</a> = 3;                 </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#ad195fb01c565c2f3726ed31e656a8ce6">   33</a></span>    <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#ad195fb01c565c2f3726ed31e656a8ce6">frame_interval</a>{90}; </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a671fac9f79ae6ba786a59e4cc0052eaa">   34</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a671fac9f79ae6ba786a59e4cc0052eaa">show_elapsed</a> = <span class="keyword">true</span>;        </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a8e090f04ab579d370da5867949f81825">   35</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a8e090f04ab579d370da5867949f81825">active</a> = <span class="keyword">true</span>;              </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a1d5e062d831621db37e7b967f9c14721">   36</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a1d5e062d831621db37e7b967f9c14721">spinner_style</a>;        </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a875e54ce35a9535e0b48ed725d283427">   37</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a875e54ce35a9535e0b48ed725d283427">label_style</a>;          </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a086c2d363bcd071acd02bbb24fe8a57d">   38</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a086c2d363bcd071acd02bbb24fe8a57d">elapsed_style</a>;        </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>};</div>
+</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="};">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html">   46</a></span><span class="keyword">class </span>NEFORCE_API status_indicator_view final : <span class="keyword">public</span> <a class="code hl_function" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    status_indicator_view() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#ad8330ba28e6dec6b3334dec855b3a4ae">   54</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#ad8330ba28e6dec6b3334dec855b3a4ae">status_indicator_view</a>(<a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html">status_indicator_option</a> opt);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a7e03dc40db7bd43e482c3954d618b63a">   60</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a7e03dc40db7bd43e482c3954d618b63a">set_label</a>(<span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a44a69baaba0e3b2a1e2b11c1375700fe">label</a>);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a44a69baaba0e3b2a1e2b11c1375700fe">   66</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a44a69baaba0e3b2a1e2b11c1375700fe">label</a>() const noexcept { <span class="keywordflow">return</span> opt_.label; }</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a35d411328038ee48d8ae03bf0c81ce4c">   74</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a35d411328038ee48d8ae03bf0c81ce4c">set_active</a>(<span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a572ebe91a9cffae905936ac6944ab173">active</a>);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a572ebe91a9cffae905936ac6944ab173">   80</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a572ebe91a9cffae905936ac6944ab173">active</a>() const noexcept<span class="keyword"> override </span>{ <span class="keywordflow">return</span> opt_.active; }</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a621cef6d58d45550d8287c9c0320ec16">   86</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a621cef6d58d45550d8287c9c0320ec16">set_keep_visible</a>(<span class="keywordtype">bool</span> keep) <span class="keyword">noexcept</span> { keep_visible_ = <a class="code hl_enumvalue" href="group___signals.html#gga1fd16db4b1ba97d66aab90c0e91bb6c4a18ccf61d533b600bbf5a963359223fe4">keep</a>; }</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a47fd049602afccf0d7cb942a37737ede">   92</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a47fd049602afccf0d7cb942a37737ede">elapsed</a>() const noexcept { <span class="keywordflow">return</span> elapsed_; }</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a4fcfb2f3507df35f6097825d101167c1">   97</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a4fcfb2f3507df35f6097825d101167c1">restart</a>();</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a1b498638b5339863ab7a85621d068bbd">   99</a></span>    <a class="code hl_class" href="classneforce_1_1tui_1_1element.html">element</a> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a1b498638b5339863ab7a85621d068bbd">render</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a94e3bbbd5b095cce04bcd7781243eed3">  101</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a94e3bbbd5b095cce04bcd7781243eed3">on_animation</a>(<a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> delta) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html">status_indicator_option</a> opt_;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keywordtype">size_t</span> frame_ = 0;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> frame_accum_{0};</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> elapsed_{0};</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordtype">bool</span> keep_visible_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>};</div>
+</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="group___components.html#ga8b4b5a3988cdebf701732b42268c3388">  116</a></span><a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;component_base&gt;</a> NEFORCE_API <a class="code hl_function" href="group___components.html#ga8b4b5a3988cdebf701732b42268c3388">status_indicator</a>(<a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html">status_indicator_option</a> opt);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> <span class="comment">// Components</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> <span class="comment">// TUI</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>NEFORCE_END_COMPONENTS__</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_COMPONENT_STATUS_INDICATOR_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1component__base_html_a9e470e8dfb4b42d81d6d6b33d4535c63"><div class="ttname"><a href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">neforce::tui::component_base::component_base</a></div><div class="ttdeci">component_base()</div><div class="ttdoc">构造组件基类</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1status__indicator__view_html_a1b498638b5339863ab7a85621d068bbd"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a1b498638b5339863ab7a85621d068bbd">neforce::tui::components::status_indicator_view::render</a></div><div class="ttdeci">element render() override</div><div class="ttdoc">声明式渲染</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1status__indicator__view_html_a35d411328038ee48d8ae03bf0c81ce4c"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a35d411328038ee48d8ae03bf0c81ce4c">neforce::tui::components::status_indicator_view::set_active</a></div><div class="ttdeci">void set_active(bool active)</div><div class="ttdoc">设置运行状态</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1status__indicator__view_html_a44a69baaba0e3b2a1e2b11c1375700fe"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a44a69baaba0e3b2a1e2b11c1375700fe">neforce::tui::components::status_indicator_view::label</a></div><div class="ttdeci">const string &amp; label() const noexcept</div><div class="ttdoc">获取文案</div><div class="ttdef"><b>定义</b> <a href="#l00066">status_indicator.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1status__indicator__view_html_a47fd049602afccf0d7cb942a37737ede"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a47fd049602afccf0d7cb942a37737ede">neforce::tui::components::status_indicator_view::elapsed</a></div><div class="ttdeci">milliseconds elapsed() const noexcept</div><div class="ttdoc">获取已耗时毫秒</div><div class="ttdef"><b>定义</b> <a href="#l00092">status_indicator.hpp:92</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1status__indicator__view_html_a4fcfb2f3507df35f6097825d101167c1"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a4fcfb2f3507df35f6097825d101167c1">neforce::tui::components::status_indicator_view::restart</a></div><div class="ttdeci">void restart()</div><div class="ttdoc">重置计时与帧</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1status__indicator__view_html_a572ebe91a9cffae905936ac6944ab173"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a572ebe91a9cffae905936ac6944ab173">neforce::tui::components::status_indicator_view::active</a></div><div class="ttdeci">bool active() const noexcept override</div><div class="ttdoc">是否运行中</div><div class="ttdef"><b>定义</b> <a href="#l00080">status_indicator.hpp:80</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1status__indicator__view_html_a621cef6d58d45550d8287c9c0320ec16"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a621cef6d58d45550d8287c9c0320ec16">neforce::tui::components::status_indicator_view::set_keep_visible</a></div><div class="ttdeci">void set_keep_visible(bool keep) noexcept</div><div class="ttdoc">停止运行但保留最后一行输出</div><div class="ttdef"><b>定义</b> <a href="#l00086">status_indicator.hpp:86</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1status__indicator__view_html_a7e03dc40db7bd43e482c3954d618b63a"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a7e03dc40db7bd43e482c3954d618b63a">neforce::tui::components::status_indicator_view::set_label</a></div><div class="ttdeci">void set_label(string label)</div><div class="ttdoc">设置文案</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1status__indicator__view_html_a94e3bbbd5b095cce04bcd7781243eed3"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a94e3bbbd5b095cce04bcd7781243eed3">neforce::tui::components::status_indicator_view::on_animation</a></div><div class="ttdeci">void on_animation(milliseconds delta) override</div><div class="ttdoc">动画帧回调</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1status__indicator__view_html_ad8330ba28e6dec6b3334dec855b3a4ae"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#ad8330ba28e6dec6b3334dec855b3a4ae">neforce::tui::components::status_indicator_view::status_indicator_view</a></div><div class="ttdeci">status_indicator_view(status_indicator_option opt)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1element_html"><div class="ttname"><a href="classneforce_1_1tui_1_1element.html">neforce::tui::element</a></div><div class="ttdoc">虚拟UI元素</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00049">element.hpp:49</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="acomponent_8hpp_html"><div class="ttname"><a href="component_8hpp.html">component.hpp</a></div><div class="ttdoc">TUI组件基类</div></div>
+<div class="ttc" id="aelement_8hpp_html"><div class="ttname"><a href="element_8hpp.html">element.hpp</a></div><div class="ttdoc">虚拟UI元素</div></div>
+<div class="ttc" id="agroup___components_html_ga8b4b5a3988cdebf701732b42268c3388"><div class="ttname"><a href="group___components.html#ga8b4b5a3988cdebf701732b42268c3388">neforce::tui::components::status_indicator</a></div><div class="ttdeci">unique_ptr&lt; component_base &gt; status_indicator(status_indicator_option opt)</div><div class="ttdoc">创建状态指示组件</div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="agroup___signals_html_gga1fd16db4b1ba97d66aab90c0e91bb6c4a18ccf61d533b600bbf5a963359223fe4"><div class="ttname"><a href="group___signals.html#gga1fd16db4b1ba97d66aab90c0e91bb6c4a18ccf61d533b600bbf5a963359223fe4">neforce::callback_result::keep</a></div><div class="ttdeci">@ keep</div><div class="ttdoc">保留回调</div><div class="ttdef"><b>定义</b> <a href="signals_8hpp_source.html#l00089">signals.hpp:89</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1status__indicator__option_html"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html">neforce::tui::components::status_indicator_option</a></div><div class="ttdoc">状态指示配置</div><div class="ttdef"><b>定义</b> <a href="#l00030">status_indicator.hpp:30</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1status__indicator__option_html_a086c2d363bcd071acd02bbb24fe8a57d"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a086c2d363bcd071acd02bbb24fe8a57d">neforce::tui::components::status_indicator_option::elapsed_style</a></div><div class="ttdeci">tui::style elapsed_style</div><div class="ttdoc">计时样式</div><div class="ttdef"><b>定义</b> <a href="#l00038">status_indicator.hpp:38</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1status__indicator__option_html_a1d5e062d831621db37e7b967f9c14721"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a1d5e062d831621db37e7b967f9c14721">neforce::tui::components::status_indicator_option::spinner_style</a></div><div class="ttdeci">tui::style spinner_style</div><div class="ttdoc">旋转符样式</div><div class="ttdef"><b>定义</b> <a href="#l00036">status_indicator.hpp:36</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1status__indicator__option_html_a5c1c022a4a2ea45f031cba0e31a34531"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a5c1c022a4a2ea45f031cba0e31a34531">neforce::tui::components::status_indicator_option::charset</a></div><div class="ttdeci">int charset</div><div class="ttdoc">旋转字符集</div><div class="ttdef"><b>定义</b> <a href="#l00032">status_indicator.hpp:32</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1status__indicator__option_html_a671fac9f79ae6ba786a59e4cc0052eaa"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a671fac9f79ae6ba786a59e4cc0052eaa">neforce::tui::components::status_indicator_option::show_elapsed</a></div><div class="ttdeci">bool show_elapsed</div><div class="ttdoc">是否显示已耗时</div><div class="ttdef"><b>定义</b> <a href="#l00034">status_indicator.hpp:34</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1status__indicator__option_html_a875e54ce35a9535e0b48ed725d283427"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a875e54ce35a9535e0b48ed725d283427">neforce::tui::components::status_indicator_option::label_style</a></div><div class="ttdeci">tui::style label_style</div><div class="ttdoc">文案样式</div><div class="ttdef"><b>定义</b> <a href="#l00037">status_indicator.hpp:37</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1status__indicator__option_html_a8e090f04ab579d370da5867949f81825"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a8e090f04ab579d370da5867949f81825">neforce::tui::components::status_indicator_option::active</a></div><div class="ttdeci">bool active</div><div class="ttdoc">是否处于运行状态</div><div class="ttdef"><b>定义</b> <a href="#l00035">status_indicator.hpp:35</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1status__indicator__option_html_a94b0148015ac5d95417aae38283ecd5a"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#a94b0148015ac5d95417aae38283ecd5a">neforce::tui::components::status_indicator_option::label</a></div><div class="ttdeci">string label</div><div class="ttdoc">文案</div><div class="ttdef"><b>定义</b> <a href="#l00031">status_indicator.hpp:31</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1status__indicator__option_html_ad195fb01c565c2f3726ed31e656a8ce6"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1status__indicator__option.html#ad195fb01c565c2f3726ed31e656a8ce6">neforce::tui::components::status_indicator_option::frame_interval</a></div><div class="ttdeci">milliseconds frame_interval</div><div class="ttdoc">每帧间隔</div><div class="ttdef"><b>定义</b> <a href="#l00033">status_indicator.hpp:33</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html">neforce::tui::style</a></div><div class="ttdoc">样式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00026">style.hpp:26</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>component</b></li><li class="navelem"><a href="status__indicator_8hpp.html">status_indicator.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

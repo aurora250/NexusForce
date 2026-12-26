@@ -1,10 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1database__exception" kind="struct" language="C++" prot="public">
     <compoundname>neforce::database_exception</compoundname>
     <basecompoundref refid="structneforce_1_1thirdparty__exception" prot="public" virt="non-virtual">neforce::thirdparty_exception</basecompoundref>
-    <derivedcompoundref refid="structneforce_1_1database__stmt__exception" prot="public" virt="non-virtual">neforce::database_stmt_exception</derivedcompoundref>
-    <derivedcompoundref refid="structneforce_1_1database__typecast__exception" prot="public" virt="non-virtual">neforce::database_typecast_exception</derivedcompoundref>
     <includes refid="exception_8hpp" local="no">exception.hpp</includes>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="structneforce_1_1database__exception_1a88f39dd3dbfb90d8394986c790cac438" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
@@ -24,7 +22,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="210" column="56" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="210" bodyend="210"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="225" column="56" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="225" bodyend="225"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1database__exception_1a2ca79db618798d56e0891eef5fc60b54" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
@@ -42,7 +40,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="210" column="102" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="210" bodyend="210"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="225" column="102" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="225" bodyend="225"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1database__exception_1a9838c023975a784ccbffaf43f6c8518f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -56,7 +54,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="210" column="124"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="225" column="128"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1database__exception_1a2d320f969ac8eeaa71ea4acac9b3cd28" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type>const char *</type>
@@ -65,8 +63,6 @@
         <name>type</name>
         <qualifiedname>neforce::database_exception::type</qualifiedname>
         <reimplements refid="structneforce_1_1exception_1a894b80a406db269fa18cde6422101197">type</reimplements>
-        <reimplementedby refid="structneforce_1_1database__stmt__exception_1ad52e6559ffa20a86c8f6f3d3a8795711">type</reimplementedby>
-        <reimplementedby refid="structneforce_1_1database__typecast__exception_1ae6eb0507201f23a08e3a0c31975a11df">type</reimplementedby>
         <briefdescription>
 <para>获取异常类型 </para>
         </briefdescription>
@@ -77,8 +73,43 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="210" column="176" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="210" bodyend="210"/>
-        <references refid="group___exception_handling_1gae678474841c27ba5f9d8215c812fefae" compoundref="exception_8hpp" startline="44" endline="49">NEFORCE_ERROR_BUILD_DERIVED_CLASS</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="225" column="180" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="225" bodyend="225"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1database__exception_1a1378b368ab758e9b3818509281c1c52f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="structneforce_1_1exception" kindref="compound">exception</ref> *</type>
+        <definition>exception * neforce::database_exception::clone</definition>
+        <argsstring>() const override</argsstring>
+        <name>clone</name>
+        <qualifiedname>neforce::database_exception::clone</qualifiedname>
+        <reimplements refid="structneforce_1_1exception_1ae10e5ff34d88c32a79cd8fe7069d3598">clone</reimplements>
+        <briefdescription>
+<para>克隆当前动态类型的异常 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新分配的异常对象，调用方负责释放 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="225" column="233" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="225" bodyend="225"/>
+        <references refid="group___exception_handling_1gae678474841c27ba5f9d8215c812fefae" compoundref="exception_8hpp" startline="47" endline="51">NEFORCE_ERROR_BUILD_DERIVED_CLASS</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1database__exception_1a0bb94d6b443a48af807038c78ee79902" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void neforce::database_exception::rethrow</definition>
+        <argsstring>() const override</argsstring>
+        <name>rethrow</name>
+        <qualifiedname>neforce::database_exception::rethrow</qualifiedname>
+        <reimplements refid="structneforce_1_1exception_1a8f1dff9df0b622c026b9bf3042027f62">rethrow</reimplements>
+        <briefdescription>
+<para>按当前动态类型重新抛出异常 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="225" column="302" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="225" bodyend="225"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -91,18 +122,6 @@
         <label>neforce::database_exception</label>
         <link refid="structneforce_1_1database__exception"/>
         <childnode refid="2" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="4">
-        <label>neforce::database_stmt_exception</label>
-        <link refid="structneforce_1_1database__stmt__exception"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="5">
-        <label>neforce::database_typecast_exception</label>
-        <link refid="structneforce_1_1database__typecast__exception"/>
-        <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
       <node id="3">
@@ -134,8 +153,10 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="210" column="2" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="210" bodyend="210"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" line="225" column="2" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/exception.hpp" bodystart="225" bodyend="225"/>
     <listofallmembers>
+      <member refid="structneforce_1_1exception_1accd1509db3d1a656e018082c8a69b3fb" prot="public" virt="non-virtual"><scope>neforce::database_exception</scope><name>clear_trace</name></member>
+      <member refid="structneforce_1_1database__exception_1a1378b368ab758e9b3818509281c1c52f" prot="public" virt="virtual"><scope>neforce::database_exception</scope><name>clone</name></member>
       <member refid="structneforce_1_1database__exception_1a88f39dd3dbfb90d8394986c790cac438" prot="public" virt="non-virtual"><scope>neforce::database_exception</scope><name>database_exception</name></member>
       <member refid="structneforce_1_1database__exception_1a2ca79db618798d56e0891eef5fc60b54" prot="public" virt="non-virtual"><scope>neforce::database_exception</scope><name>database_exception</name></member>
       <member refid="structneforce_1_1exception_1ae64bcc0873cb85a3b913e43b523ac45c" prot="public" virt="non-virtual"><scope>neforce::database_exception</scope><name>exception</name></member>
@@ -144,12 +165,15 @@
       <member refid="structneforce_1_1exception_1ae2992fe5862a76e5fae94c9290aca38e" prot="public" virt="non-virtual"><scope>neforce::database_exception</scope><name>exception</name></member>
       <member refid="structneforce_1_1exception_1a159169892770b6020d5ab0bcbf6066e5" prot="public" virt="non-virtual"><scope>neforce::database_exception</scope><name>operator=</name></member>
       <member refid="structneforce_1_1exception_1a9e4ddd8f9b01a26777cff21e282511a5" prot="public" virt="non-virtual"><scope>neforce::database_exception</scope><name>operator=</name></member>
+      <member refid="structneforce_1_1database__exception_1a0bb94d6b443a48af807038c78ee79902" prot="public" virt="virtual"><scope>neforce::database_exception</scope><name>rethrow</name></member>
+      <member refid="structneforce_1_1exception_1ad79c5ef6eac39f5871dff7972f720b5b" prot="public" virt="non-virtual"><scope>neforce::database_exception</scope><name>set_trace</name></member>
       <member refid="structneforce_1_1thirdparty__exception_1aee11d01e742e793dbfdf72cf1b8e8ec4" prot="public" virt="non-virtual"><scope>neforce::database_exception</scope><name>thirdparty_exception</name></member>
       <member refid="structneforce_1_1thirdparty__exception_1a1a7605578bd3a587a911ade0f891286e" prot="public" virt="non-virtual"><scope>neforce::database_exception</scope><name>thirdparty_exception</name></member>
+      <member refid="structneforce_1_1exception_1aa4f44907d7541de080b45c0721aca0a2" prot="public" virt="non-virtual"><scope>neforce::database_exception</scope><name>trace</name></member>
       <member refid="structneforce_1_1database__exception_1a2d320f969ac8eeaa71ea4acac9b3cd28" prot="public" virt="virtual"><scope>neforce::database_exception</scope><name>type</name></member>
       <member refid="structneforce_1_1exception_1a4c6dcdeed9716bc2d4eed8d28a9a6d14" prot="public" virt="virtual"><scope>neforce::database_exception</scope><name>what</name></member>
       <member refid="structneforce_1_1database__exception_1a9838c023975a784ccbffaf43f6c8518f" prot="public" virt="non-virtual"><scope>neforce::database_exception</scope><name>~database_exception</name></member>
-      <member refid="structneforce_1_1exception_1aaa0545c19e5f71dd3da3ef74e19c190e" prot="public" virt="virtual"><scope>neforce::database_exception</scope><name>~exception</name></member>
+      <member refid="structneforce_1_1exception_1ad1fd1013c2e005defa9393e23287371d" prot="public" virt="virtual"><scope>neforce::database_exception</scope><name>~exception</name></member>
       <member refid="structneforce_1_1thirdparty__exception_1ad527863277eb4009ebbf45bd522a8608" prot="public" virt="non-virtual"><scope>neforce::database_exception</scope><name>~thirdparty_exception</name></member>
     </listofallmembers>
   </compounddef>

@@ -1,0 +1,28 @@
+var classneforce_1_1tui_1_1components_1_1text__area__view =
+[
+    [ "text_area_view", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a6cad98b9e9a3f6b1810c7eafdcf493fd", null ],
+    [ "clear_selection", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a1e9228e8a31aa2003671aa64eca5b6ba", null ],
+    [ "copy_selection", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a83bacebf00814bf70549012c14c70b37", null ],
+    [ "cursor", "classneforce_1_1tui_1_1components_1_1text__area__view.html#ab3e01e7b923f9b466dd0c02fa445b91d", null ],
+    [ "focusable", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a2cad81ad1c18d9e1f7d6a6fc0310575f", null ],
+    [ "has_selection", "classneforce_1_1tui_1_1components_1_1text__area__view.html#aea46bfbb899aa26e4e5f1631a9bc82d4", null ],
+    [ "history_next", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a3ab0dda2802eeb8cd0b1f1025a39e5a5", null ],
+    [ "history_previous", "classneforce_1_1tui_1_1components_1_1text__area__view.html#ab8b5732a5ff933f04ae97c4a202ad00c", null ],
+    [ "history_size", "classneforce_1_1tui_1_1components_1_1text__area__view.html#abdd30d7dc81ce35410961ac8e2907553", null ],
+    [ "in_history", "classneforce_1_1tui_1_1components_1_1text__area__view.html#aaa2b665a4fd9127bc31f52c61e7e141c", null ],
+    [ "on_key", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a11fc6771473487693e28907b47e01a3a", null ],
+    [ "on_mouse", "classneforce_1_1tui_1_1components_1_1text__area__view.html#ae0bc9286fc857257e4fe8fc0b3e6a033", null ],
+    [ "on_paste", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a1cf70dd1f5007d188dcf4dde8ae8e605", null ],
+    [ "redo", "classneforce_1_1tui_1_1components_1_1text__area__view.html#ab161dca13c8226cee1e49bb9cffa1bd9", null ],
+    [ "render", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a1171b3d85895e5175904594d57c81c97", null ],
+    [ "select_all", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a6277da84533fef9a0df090d8a1ce27d7", null ],
+    [ "selection_begin", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a65b1b3668e7d03e0b1373eb750333cb1", null ],
+    [ "selection_end", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a13ec071d3c87ad7ccffe883af1c73bdc", null ],
+    [ "set_cursor", "classneforce_1_1tui_1_1components_1_1text__area__view.html#afd20fc920fb9c61d24239bf1c7d67498", null ],
+    [ "set_history_limit", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a010c455ec6ef69ab5b1833cca4ddfb01", null ],
+    [ "set_text", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a37d36d4467b12a0dbef8a683136d9214", null ],
+    [ "setup", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a0ad424422bc4f8bf610a6adf43c85192", null ],
+    [ "submit", "classneforce_1_1tui_1_1components_1_1text__area__view.html#aef5efc0e317e730e450d8d416808c57a", null ],
+    [ "text", "classneforce_1_1tui_1_1components_1_1text__area__view.html#a9c9e039e95cf7223cf61b0efa3add90b", null ],
+    [ "undo", "classneforce_1_1tui_1_1components_1_1text__area__view.html#af0f304503f8ed188f398a42a5d7474e1", null ]
+];

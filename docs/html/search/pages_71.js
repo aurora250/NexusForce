@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['类型与特性_20typeinfo_0',['🧬 类型与特性 (TypeInfo)',['../index.html#autotoc_md31',1,'']]]
+  ['稳定性说明_0',['稳定性说明',['../group___sort_algorithms.html#stability_notes',1,'']]]
 ];

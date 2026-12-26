@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: named_mutex.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('named__mutex_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('named__mutex_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -92,81 +113,78 @@ $(function(){initNavTree('named__mutex_8hpp_source.html','',''); });
   <div class="headertitle"><div class="title">named_mutex.hpp</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="named__mutex_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_NAMED_MUTEX_HPP__</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_NAMED_MUTEX_HPP__</span></div>
+<a href="named__mutex_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_SYNC_NAMED_MUTEX_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_SYNC_NAMED_MUTEX_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="mutex_8hpp.html">NeForce/core/async/mutex.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="unique__ptr_8hpp.html">NeForce/core/memory/unique_ptr.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="string_8hpp.html">NeForce/core/string/string.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
-<div class="foldopen" id="foldopen00033" data-start="{" data-end="};">
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html">   33</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">named_mutex</a> : <span class="keyword">public</span> mutex_base {</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">using </span>native_handle_type = _NEFORCE native_handle_type;</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#ifdef NEFORCE_PLATFORM_WINDOWS</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    native_handle_type handle_{<span class="keyword">nullptr</span>};</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordtype">int</span> shm_fd_{-1};</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordtype">void</span>* mapped_addr_{<span class="keyword">nullptr</span>};</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordtype">string</span> shm_name_;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordtype">bool</span> owner_{<span class="keyword">false</span>};</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">string</span> name_;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">   52</a></span>    <a class="code hl_function" href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">named_mutex</a>() noexcept = default;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#a4cfa7deed4f1b9e7c76efe22c3d22c0f">   60</a></span>    explicit <a class="code hl_function" href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">named_mutex</a>(const <span class="keywordtype">string</span>&amp; <a class="code hl_function" href="classneforce_1_1named__mutex.html#a70524de253c2e95b2594e3d86a10bb7a">name</a>, <span class="keywordtype">bool</span> create = false);</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    ~<a class="code hl_function" href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">named_mutex</a>();</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <a class="code hl_function" href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">named_mutex</a>(const <a class="code hl_function" href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">named_mutex</a>&amp;) = delete;</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <a class="code hl_function" href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">named_mutex</a>&amp; operator=(const <a class="code hl_function" href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">named_mutex</a>&amp;) = delete;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="mutex_8hpp.html">NeForce/core/sync/mutex.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="};">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html">   34</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">named_mutex</a> : <span class="keyword">public</span> mutex_base {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keyword">using </span>native_handle_type = _NEFORCE native_handle_type;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keyword">struct </span>impl;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;impl&gt;</a> impl_;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">   46</a></span>    <a class="code hl_function" href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">named_mutex</a>() noexcept;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#a4cfa7deed4f1b9e7c76efe22c3d22c0f">   54</a></span>    explicit <a class="code hl_function" href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">named_mutex</a>(const <span class="keywordtype">string</span>&amp; <a class="code hl_function" href="classneforce_1_1named__mutex.html#ac1941d212e87a786bec58ff5cd8f9c7c">name</a>, <span class="keywordtype">bool</span> create = false);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    ~<a class="code hl_function" href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">named_mutex</a>();</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <a class="code hl_function" href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">named_mutex</a>(const <a class="code hl_function" href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">named_mutex</a>&amp;) = delete;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <a class="code hl_function" href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">named_mutex</a>&amp; operator=(const <a class="code hl_function" href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">named_mutex</a>&amp;) = delete;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#acaff27b4cc2f844ba25aff38ca40a424">   65</a></span>    <a class="code hl_function" href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">named_mutex</a>(<a class="code hl_function" href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">named_mutex</a>&amp;&amp; other) noexcept;</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#acaff27b4cc2f844ba25aff38ca40a424">   70</a></span>    <a class="code hl_function" href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">named_mutex</a>(<a class="code hl_function" href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">named_mutex</a>&amp;&amp; other) noexcept;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#a4bdeaaf699fe9d9c986b4d038ccffe0c">   75</a></span>    <a class="code hl_function" href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">named_mutex</a>&amp; operator=(<a class="code hl_function" href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">named_mutex</a>&amp;&amp; other) noexcept;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#afa8074013e536f7e619ed73a80a6d84e">   82</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1named__mutex.html#afa8074013e536f7e619ed73a80a6d84e">lock</a>();</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#a8c47f60e873ba302e34440733454e919">   88</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1named__mutex.html#a8c47f60e873ba302e34440733454e919">try_lock</a>();</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#aa775c75b992f5cd3ff6e46c06542458b">   93</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1named__mutex.html#aa775c75b992f5cd3ff6e46c06542458b">unlock</a>();</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#a70524de253c2e95b2594e3d86a10bb7a">   99</a></span>    NEFORCE_NODISCARD const <span class="keywordtype">string</span>&amp; <a class="code hl_function" href="classneforce_1_1named__mutex.html#a70524de253c2e95b2594e3d86a10bb7a">name</a>() const noexcept { <span class="keywordflow">return</span> name_; }</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#ac655e3716681cf8428194a6002d88b27">  105</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1named__mutex.html#ac655e3716681cf8428194a6002d88b27">is_valid</a>() const noexcept;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span></div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#af07164dc9fb3375d7654bb54cbe12a60">  112</a></span>    static <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1named__mutex.html#af07164dc9fb3375d7654bb54cbe12a60">remove</a>(const <span class="keywordtype">string</span>&amp; <a class="code hl_function" href="classneforce_1_1named__mutex.html#a70524de253c2e95b2594e3d86a10bb7a">name</a>);</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>};</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#a4bdeaaf699fe9d9c986b4d038ccffe0c">   72</a></span>    <a class="code hl_function" href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">named_mutex</a>&amp; operator=(<a class="code hl_function" href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">named_mutex</a>&amp;&amp; other) noexcept;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#afa8074013e536f7e619ed73a80a6d84e">   80</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1named__mutex.html#afa8074013e536f7e619ed73a80a6d84e">lock</a>();</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#a8c47f60e873ba302e34440733454e919">   86</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1named__mutex.html#a8c47f60e873ba302e34440733454e919">try_lock</a>();</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#aa775c75b992f5cd3ff6e46c06542458b">   91</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1named__mutex.html#aa775c75b992f5cd3ff6e46c06542458b">unlock</a>();</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#ac1941d212e87a786bec58ff5cd8f9c7c">   97</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="classneforce_1_1named__mutex.html#ac1941d212e87a786bec58ff5cd8f9c7c">name</a>() const noexcept;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#ac655e3716681cf8428194a6002d88b27">  103</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1named__mutex.html#ac655e3716681cf8428194a6002d88b27">is_valid</a>() const noexcept;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="classneforce_1_1named__mutex.html#af07164dc9fb3375d7654bb54cbe12a60">  110</a></span>    static <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1named__mutex.html#af07164dc9fb3375d7654bb54cbe12a60">remove</a>(const <span class="keywordtype">string</span>&amp; <a class="code hl_function" href="classneforce_1_1named__mutex.html#ac1941d212e87a786bec58ff5cd8f9c7c">name</a>);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>};</div>
 </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> <span class="comment">// Mutex</span></div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> <span class="comment">// AsyncComponents</span></div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_NAMED_MUTEX_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1named__mutex_html_a70524de253c2e95b2594e3d86a10bb7a"><div class="ttname"><a href="classneforce_1_1named__mutex.html#a70524de253c2e95b2594e3d86a10bb7a">neforce::named_mutex::name</a></div><div class="ttdeci">const string &amp; name() const noexcept</div><div class="ttdoc">获取互斥锁名称</div><div class="ttdef"><b>定义</b> <a href="#l00099">named_mutex.hpp:99</a></div></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> <span class="comment">// Mutex</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> <span class="comment">// AsyncComponents</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_SYNC_NAMED_MUTEX_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1named__mutex_html_a454577c7eb1809eeb543cb07261d966e"><div class="ttname"><a href="classneforce_1_1named__mutex.html#a454577c7eb1809eeb543cb07261d966e">neforce::named_mutex::named_mutex</a></div><div class="ttdeci">named_mutex() noexcept</div><div class="ttdoc">默认构造函数</div></div>
 <div class="ttc" id="aclassneforce_1_1named__mutex_html_a8c47f60e873ba302e34440733454e919"><div class="ttname"><a href="classneforce_1_1named__mutex.html#a8c47f60e873ba302e34440733454e919">neforce::named_mutex::try_lock</a></div><div class="ttdeci">bool try_lock()</div><div class="ttdoc">尝试获取互斥锁</div></div>
 <div class="ttc" id="aclassneforce_1_1named__mutex_html_aa775c75b992f5cd3ff6e46c06542458b"><div class="ttname"><a href="classneforce_1_1named__mutex.html#aa775c75b992f5cd3ff6e46c06542458b">neforce::named_mutex::unlock</a></div><div class="ttdeci">void unlock()</div><div class="ttdoc">释放互斥锁</div></div>
-<div class="ttc" id="aclassneforce_1_1named__mutex_html_aadf730083b09e7ee20e152562f320143"><div class="ttname"><a href="classneforce_1_1named__mutex.html#aadf730083b09e7ee20e152562f320143">neforce::named_mutex::named_mutex</a></div><div class="ttdeci">named_mutex() noexcept=default</div><div class="ttdoc">默认构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1named__mutex_html_ac1941d212e87a786bec58ff5cd8f9c7c"><div class="ttname"><a href="classneforce_1_1named__mutex.html#ac1941d212e87a786bec58ff5cd8f9c7c">neforce::named_mutex::name</a></div><div class="ttdeci">string_view name() const noexcept</div><div class="ttdoc">获取互斥锁名称</div></div>
 <div class="ttc" id="aclassneforce_1_1named__mutex_html_ac655e3716681cf8428194a6002d88b27"><div class="ttname"><a href="classneforce_1_1named__mutex.html#ac655e3716681cf8428194a6002d88b27">neforce::named_mutex::is_valid</a></div><div class="ttdeci">bool is_valid() const noexcept</div><div class="ttdoc">检查是否有效</div></div>
 <div class="ttc" id="aclassneforce_1_1named__mutex_html_af07164dc9fb3375d7654bb54cbe12a60"><div class="ttname"><a href="classneforce_1_1named__mutex.html#af07164dc9fb3375d7654bb54cbe12a60">neforce::named_mutex::remove</a></div><div class="ttdeci">static bool remove(const string &amp;name)</div><div class="ttdoc">删除命名互斥锁</div></div>
 <div class="ttc" id="aclassneforce_1_1named__mutex_html_afa8074013e536f7e619ed73a80a6d84e"><div class="ttname"><a href="classneforce_1_1named__mutex.html#afa8074013e536f7e619ed73a80a6d84e">neforce::named_mutex::lock</a></div><div class="ttdeci">void lock()</div><div class="ttdoc">获取互斥锁</div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
 <div class="ttc" id="amutex_8hpp_html"><div class="ttname"><a href="mutex_8hpp.html">mutex.hpp</a></div><div class="ttdoc">互斥锁</div></div>
 <div class="ttc" id="astring_8hpp_html"><div class="ttname"><a href="string_8hpp.html">string.hpp</a></div><div class="ttdoc">字符串类型别名和实用函数</div></div>
+<div class="ttc" id="aunique__ptr_8hpp_html"><div class="ttname"><a href="unique__ptr_8hpp.html">unique_ptr.hpp</a></div><div class="ttdoc">独占智能指针</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><a href="named__mutex_8hpp.html">named_mutex.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>sync</b></li><li class="navelem"><a href="named__mutex_8hpp.html">named_mutex.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

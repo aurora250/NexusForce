@@ -1,0 +1,214 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1crl__revoked__certificate" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::crl_revoked_certificate</compoundname>
+    <includes refid="crl_8hpp" local="no">crl.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1crl__revoked__certificate_1a81c73b56179fde6806a1205ff4ec40ef" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::crl_revoked_certificate::serial_number</definition>
+        <argsstring></argsstring>
+        <name>serial_number</name>
+        <qualifiedname>neforce::crl_revoked_certificate::serial_number</qualifiedname>
+        <briefdescription>
+<para>规范化序列号，大写十六进制、去掉多余前导零 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="50" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1crl__revoked__certificate_1a7858d12e3004e530cf1b8dbe4cb357d5" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+        <definition>system_clock::time_point neforce::crl_revoked_certificate::revocation_date</definition>
+        <argsstring></argsstring>
+        <name>revocation_date</name>
+        <qualifiedname>neforce::crl_revoked_certificate::revocation_date</qualifiedname>
+        <briefdescription>
+<para>吊销时间 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="51" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1crl__revoked__certificate_1ac094a28fa0241fd64f02f93c1151bc29" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1crl__extension" kindref="compound">crl_extension</ref> &gt;</type>
+        <definition>vector&lt;crl_extension&gt; neforce::crl_revoked_certificate::extensions</definition>
+        <argsstring></argsstring>
+        <name>extensions</name>
+        <qualifiedname>neforce::crl_revoked_certificate::extensions</qualifiedname>
+        <briefdescription>
+<para>吊销条目扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="52" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1crl__revoked__certificate_1af0e1bb0934c7a42f7fd53ae37d86f914" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::crl_revoked_certificate::has_certificate_issuer</definition>
+        <argsstring></argsstring>
+        <name>has_certificate_issuer</name>
+        <qualifiedname>neforce::crl_revoked_certificate::has_certificate_issuer</qualifiedname>
+        <briefdescription>
+<para>条目是否显式携带 certificateIssuer 扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="53" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" bodystart="53" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1crl__revoked__certificate_1ade955c944f554d5e1c13ad5a7768783b" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::crl_revoked_certificate::certificate_issuer</definition>
+        <argsstring></argsstring>
+        <name>certificate_issuer</name>
+        <qualifiedname>neforce::crl_revoked_certificate::certificate_issuer</qualifiedname>
+        <briefdescription>
+<para>生效的证书颁发者名称，显式扩展、继承的前序条目或 CRL 颁发者 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="54" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1crl__revoked__certificate_1a9bacf787fa845a6bf1a2d8b5692b13dc" prot="public" static="no" mutable="no">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::crl_revoked_certificate::certificate_issuer_der</definition>
+        <argsstring></argsstring>
+        <name>certificate_issuer_der</name>
+        <qualifiedname>neforce::crl_revoked_certificate::certificate_issuer_der</qualifiedname>
+        <briefdescription>
+<para>生效颁发者名称的 DER 编码 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="55" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1crl__revoked__certificate_1a50b03967c4cfd653fbb2aef2db0d5285" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::crl_revoked_certificate::has_reason</definition>
+        <argsstring></argsstring>
+        <name>has_reason</name>
+        <qualifiedname>neforce::crl_revoked_certificate::has_reason</qualifiedname>
+        <briefdescription>
+<para>是否携带 reasonCode 扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="56" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" bodystart="56" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1crl__revoked__certificate_1a3264d1396b279dfb47805f5a22ac6cf1" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::crl_revoked_certificate::reason</definition>
+        <argsstring></argsstring>
+        <name>reason</name>
+        <qualifiedname>neforce::crl_revoked_certificate::reason</qualifiedname>
+        <briefdescription>
+<para>CRLReason 枚举值，未携带时为 0 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="57" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" bodystart="57" bodyend="57"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>CRL 中的单个吊销条目 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::crl_revoked_certificate</label>
+        <link refid="structneforce_1_1crl__revoked__certificate"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>certificate_issuer</edgelabel>
+          <edgelabel>serial_number</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>revocation_date</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>extensions</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>certificate_issuer_der</edgelabel>
+        </childnode>
+      </node>
+      <node id="10">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="5">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="6">
+        <label>neforce::time_point&lt; system_clock &gt;</label>
+        <link refid="structneforce_1_1time__point"/>
+      </node>
+      <node id="9">
+        <label>neforce::vector&lt; byte_t &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="10" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>neforce::vector&lt; neforce::crl_extension &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="49" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" bodystart="49" bodyend="58"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1crl__revoked__certificate_1ade955c944f554d5e1c13ad5a7768783b" prot="public" virt="non-virtual"><scope>neforce::crl_revoked_certificate</scope><name>certificate_issuer</name></member>
+      <member refid="structneforce_1_1crl__revoked__certificate_1a9bacf787fa845a6bf1a2d8b5692b13dc" prot="public" virt="non-virtual"><scope>neforce::crl_revoked_certificate</scope><name>certificate_issuer_der</name></member>
+      <member refid="structneforce_1_1crl__revoked__certificate_1ac094a28fa0241fd64f02f93c1151bc29" prot="public" virt="non-virtual"><scope>neforce::crl_revoked_certificate</scope><name>extensions</name></member>
+      <member refid="structneforce_1_1crl__revoked__certificate_1af0e1bb0934c7a42f7fd53ae37d86f914" prot="public" virt="non-virtual"><scope>neforce::crl_revoked_certificate</scope><name>has_certificate_issuer</name></member>
+      <member refid="structneforce_1_1crl__revoked__certificate_1a50b03967c4cfd653fbb2aef2db0d5285" prot="public" virt="non-virtual"><scope>neforce::crl_revoked_certificate</scope><name>has_reason</name></member>
+      <member refid="structneforce_1_1crl__revoked__certificate_1a3264d1396b279dfb47805f5a22ac6cf1" prot="public" virt="non-virtual"><scope>neforce::crl_revoked_certificate</scope><name>reason</name></member>
+      <member refid="structneforce_1_1crl__revoked__certificate_1a7858d12e3004e530cf1b8dbe4cb357d5" prot="public" virt="non-virtual"><scope>neforce::crl_revoked_certificate</scope><name>revocation_date</name></member>
+      <member refid="structneforce_1_1crl__revoked__certificate_1a81c73b56179fde6806a1205ff4ec40ef" prot="public" virt="non-virtual"><scope>neforce::crl_revoked_certificate</scope><name>serial_number</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,305 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1der__writer" kind="class" language="C++" prot="public">
+    <compoundname>neforce::der_writer</compoundname>
+    <includes refid="asn1_8hpp" local="no">asn1.hpp</includes>
+    <innerclass refid="structneforce_1_1der__writer_1_1sequence__frame" prot="private">neforce::der_writer::sequence_frame</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1der__writer_1ab60f7f98ce75b0ec3bb347231f65df0d" prot="private" static="no" mutable="no">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::der_writer::buffer_</definition>
+        <argsstring></argsstring>
+        <name>buffer_</name>
+        <qualifiedname>neforce::der_writer::buffer_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="196" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" bodystart="196" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1der__writer_1ab6b9e080365c8fd7729c31b4307438c5" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; sequence_frame &gt;</type>
+        <definition>vector&lt;sequence_frame&gt; neforce::der_writer::sequences_</definition>
+        <argsstring></argsstring>
+        <name>sequences_</name>
+        <qualifiedname>neforce::der_writer::sequences_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="197" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" bodystart="197" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1der__writer_1ad4ec51a0ee83db6ef87f992f9ac309cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::der_writer::der_writer</definition>
+        <argsstring>()</argsstring>
+        <name>der_writer</name>
+        <qualifiedname>neforce::der_writer::der_writer</qualifiedname>
+        <briefdescription>
+<para>构造空写入器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="142" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1der__writer_1a4361a7188318bacc578b8e4bc65ecd63" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::der_writer::write_integer</definition>
+        <argsstring>(const bigint &amp;value)</argsstring>
+        <name>write_integer</name>
+        <qualifiedname>neforce::der_writer::write_integer</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint" kindref="compound">bigint</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>写入非负 INTEGER </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>大整数值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>输出最短补码；最高位为 1 时自动补一个 0x00 前导字节 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="149" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1der__writer_1ad469099d354703f104ee25d634ba319e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::der_writer::write_octet_string</definition>
+        <argsstring>(const_byte_view value)</argsstring>
+        <name>write_octet_string</name>
+        <qualifiedname>neforce::der_writer::write_octet_string</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>写入 OCTET STRING </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>内容字节 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="155" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1der__writer_1a1b2af2852c57e3e8afc0a61651b9b7ca" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::der_writer::write_bit_string</definition>
+        <argsstring>(const_byte_view value, uint8_t unused_bits=0)</argsstring>
+        <name>write_bit_string</name>
+        <qualifiedname>neforce::der_writer::write_bit_string</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>unused_bits</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>写入 BIT STRING </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>位串字节 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>unused_bits</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最后一个字节中未使用的位数，取值范围 0 到 7 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>unused_bits 大于 7，或内容为空但 unused_bits 非零时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="163" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1der__writer_1ab2d42a117237a56bce9574169966171d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::der_writer::write_oid</definition>
+        <argsstring>(const_byte_view encoded_oid)</argsstring>
+        <name>write_oid</name>
+        <qualifiedname>neforce::der_writer::write_oid</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>encoded_oid</declname>
+        </param>
+        <briefdescription>
+<para>原样写入已编码的 OBJECT IDENTIFIER 内容 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>encoded_oid</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已编码的 OID 内容字节，不含标签与长度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="169" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1der__writer_1a6293156da51c1bc3e870ca88e6be866e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::der_writer::begin_sequence</definition>
+        <argsstring>()</argsstring>
+        <name>begin_sequence</name>
+        <qualifiedname>neforce::der_writer::begin_sequence</qualifiedname>
+        <briefdescription>
+<para>开始一个 SEQUENCE </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="174" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1der__writer_1a33a966ff333a9f2aa6cb923058b09528" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::der_writer::end_sequence</definition>
+        <argsstring>()</argsstring>
+        <name>end_sequence</name>
+        <qualifiedname>neforce::der_writer::end_sequence</qualifiedname>
+        <briefdescription>
+<para>结束最近的 SEQUENCE 并回填长度 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>没有未闭合的 SEQUENCE 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="180" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1der__writer_1a8d5caded35c926cca7731bd91f83780a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::der_writer::finish</definition>
+        <argsstring>() const</argsstring>
+        <name>finish</name>
+        <qualifiedname>neforce::der_writer::finish</qualifiedname>
+        <briefdescription>
+<para>获取当前已写入的完整 DER 编码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>DER 字节副本 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>存在未闭合的 SEQUENCE 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="187" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1der__writer_1ad76339939ef958edef3521d626024e62" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::der_writer::write_header</definition>
+        <argsstring>(asn1_tag tag, size_t content_length)</argsstring>
+        <name>write_header</name>
+        <qualifiedname>neforce::der_writer::write_header</qualifiedname>
+        <param>
+          <type><ref refid="group___crypto_1ga9a526b611e00b4fed372cf23285e7e2a" kindref="member">asn1_tag</ref></type>
+          <declname>tag</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>content_length</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="194" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>DER 写入器 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="137" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" bodystart="137" bodyend="198"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1der__writer_1a6293156da51c1bc3e870ca88e6be866e" prot="public" virt="non-virtual"><scope>neforce::der_writer</scope><name>begin_sequence</name></member>
+      <member refid="classneforce_1_1der__writer_1ab60f7f98ce75b0ec3bb347231f65df0d" prot="private" virt="non-virtual"><scope>neforce::der_writer</scope><name>buffer_</name></member>
+      <member refid="classneforce_1_1der__writer_1ad4ec51a0ee83db6ef87f992f9ac309cf" prot="public" virt="non-virtual"><scope>neforce::der_writer</scope><name>der_writer</name></member>
+      <member refid="classneforce_1_1der__writer_1a33a966ff333a9f2aa6cb923058b09528" prot="public" virt="non-virtual"><scope>neforce::der_writer</scope><name>end_sequence</name></member>
+      <member refid="classneforce_1_1der__writer_1a8d5caded35c926cca7731bd91f83780a" prot="public" virt="non-virtual"><scope>neforce::der_writer</scope><name>finish</name></member>
+      <member refid="classneforce_1_1der__writer_1ab6b9e080365c8fd7729c31b4307438c5" prot="private" virt="non-virtual"><scope>neforce::der_writer</scope><name>sequences_</name></member>
+      <member refid="classneforce_1_1der__writer_1a1b2af2852c57e3e8afc0a61651b9b7ca" prot="public" virt="non-virtual"><scope>neforce::der_writer</scope><name>write_bit_string</name></member>
+      <member refid="classneforce_1_1der__writer_1ad76339939ef958edef3521d626024e62" prot="private" virt="non-virtual"><scope>neforce::der_writer</scope><name>write_header</name></member>
+      <member refid="classneforce_1_1der__writer_1a4361a7188318bacc578b8e4bc65ecd63" prot="public" virt="non-virtual"><scope>neforce::der_writer</scope><name>write_integer</name></member>
+      <member refid="classneforce_1_1der__writer_1ad469099d354703f104ee25d634ba319e" prot="public" virt="non-virtual"><scope>neforce::der_writer</scope><name>write_octet_string</name></member>
+      <member refid="classneforce_1_1der__writer_1ab2d42a117237a56bce9574169966171d" prot="public" virt="non-virtual"><scope>neforce::der_writer</scope><name>write_oid</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

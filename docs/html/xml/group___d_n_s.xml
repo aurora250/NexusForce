@@ -1,16 +1,36 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___d_n_s" kind="group">
     <compoundname>DNS</compoundname>
     <title>DNS</title>
-    <innerclass refid="classneforce_1_1dns__client" prot="public">neforce::dns_client</innerclass>
-    <innerclass refid="structneforce_1_1future__handler_3_01error__code_00_01dns__query__result_01_4" prot="public">neforce::future_handler&lt; error_code, dns_query_result &gt;</innerclass>
-    <innerclass refid="structneforce_1_1async__result_3_01use__future__t_00_01void_07error__code_00_01dns__query__result_08_4" prot="public">neforce::async_result&lt; use_future_t, void(error_code, dns_query_result)&gt;</innerclass>
+    <innerclass refid="structneforce_1_1dns__cache__config" prot="public">neforce::dns_cache_config</innerclass>
+    <innerclass refid="structneforce_1_1dns__cache__stats" prot="public">neforce::dns_cache_stats</innerclass>
+    <innerclass refid="classneforce_1_1dns__cache" prot="public">neforce::dns_cache</innerclass>
     <innerclass refid="structneforce_1_1dns__record" prot="public">neforce::dns_record</innerclass>
+    <innerclass refid="structneforce_1_1dns__question" prot="public">neforce::dns_question</innerclass>
+    <innerclass refid="structneforce_1_1dns__edns__option" prot="public">neforce::dns_edns_option</innerclass>
+    <innerclass refid="structneforce_1_1records" prot="public">neforce::records</innerclass>
     <innerclass refid="structneforce_1_1dns__query__result" prot="public">neforce::dns_query_result</innerclass>
     <innerclass refid="structneforce_1_1dns__header" prot="public">neforce::dns_header</innerclass>
+    <innerclass refid="structneforce_1_1dns__parse__options" prot="public">neforce::dns_parse_options</innerclass>
+    <innerclass refid="classneforce_1_1dns__message" prot="public">neforce::dns_message</innerclass>
     <innerclass refid="structneforce_1_1dns__srv__record" prot="public">neforce::dns_srv_record</innerclass>
     <innerclass refid="structneforce_1_1dns__soa__record" prot="public">neforce::dns_soa_record</innerclass>
+    <innerclass refid="structneforce_1_1dns__endpoint" prot="public">neforce::dns_endpoint</innerclass>
+    <innerclass refid="classneforce_1_1dns__resolver" prot="public">neforce::dns_resolver</innerclass>
+    <innerclass refid="structneforce_1_1dns__server" prot="public">neforce::dns_server</innerclass>
+    <innerclass refid="classneforce_1_1dns__server__pool" prot="public">neforce::dns_server_pool</innerclass>
+    <innerclass refid="classneforce_1_1dns__system__config" prot="public">neforce::dns_system_config</innerclass>
+    <innerclass refid="classneforce_1_1dns__update" prot="public">neforce::dns_update</innerclass>
+    <innerclass refid="structneforce_1_1dns__update__result" prot="public">neforce::dns_update_result</innerclass>
+    <innerclass refid="classneforce_1_1dns__update__client" prot="public">neforce::dns_update_client</innerclass>
+    <innerclass refid="classneforce_1_1dns__zone__transfer" prot="public">neforce::dns_zone_transfer</innerclass>
+    <innerclass refid="structneforce_1_1dnssec__dnskey" prot="public">neforce::dnssec_dnskey</innerclass>
+    <innerclass refid="structneforce_1_1dnssec__ds" prot="public">neforce::dnssec_ds</innerclass>
+    <innerclass refid="structneforce_1_1dnssec__rrsig" prot="public">neforce::dnssec_rrsig</innerclass>
+    <innerclass refid="structneforce_1_1dnssec__validation" prot="public">neforce::dnssec_validation</innerclass>
+    <innerclass refid="classneforce_1_1dns__trust__anchor__store" prot="public">neforce::dns_trust_anchor_store</innerclass>
+    <innerclass refid="classneforce_1_1dnssec__validator" prot="public">neforce::dnssec_validator</innerclass>
     <innernamespace refid="namespaceedns">edns</innernamespace>
     <innernamespace refid="namespaceneforce_1_1edns">neforce::edns</innernamespace>
     <sectiondef kind="enum">
@@ -18,8 +38,8 @@
         <type>uint8_t</type>
         <name>dns_opcode</name>
         <qualifiedname>neforce::dns_opcode</qualifiedname>
-        <enumvalue id="group___d_n_s_1ggaf089145255700aa06c27bd9442ec6a7da5662080872eece1e1ceeec5750198283" prot="public">
-          <name>QUERY</name>
+        <enumvalue id="group___d_n_s_1ggaf089145255700aa06c27bd9442ec6a7da1b1cc7f086b3f074da452bc3129981eb" prot="public">
+          <name>query</name>
           <initializer>= 0</initializer>
           <briefdescription>
 <para>标准查询 </para>
@@ -27,8 +47,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___d_n_s_1ggaf089145255700aa06c27bd9442ec6a7da418263145671bab1c1942979a2f30355" prot="public">
-          <name>IQUERY</name>
+        <enumvalue id="group___d_n_s_1ggaf089145255700aa06c27bd9442ec6a7dad0b1d9d744e07950139e18bd05be5b0c" prot="public">
+          <name>iquery</name>
           <initializer>= 1</initializer>
           <briefdescription>
 <para>反向查询 </para>
@@ -36,8 +56,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___d_n_s_1ggaf089145255700aa06c27bd9442ec6a7da5f241c8c8f985b3c51e05d39cf030f4c" prot="public">
-          <name>STATUS</name>
+        <enumvalue id="group___d_n_s_1ggaf089145255700aa06c27bd9442ec6a7da9acb44549b41563697bb490144ec6258" prot="public">
+          <name>status</name>
           <initializer>= 2</initializer>
           <briefdescription>
 <para>服务器状态请求 </para>
@@ -45,8 +65,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___d_n_s_1ggaf089145255700aa06c27bd9442ec6a7da9d087bfb809874e1b3e9adcbae8ca761" prot="public">
-          <name>NOTIFY</name>
+        <enumvalue id="group___d_n_s_1ggaf089145255700aa06c27bd9442ec6a7daa4510384236c8e83a0cf3b6d8b987aef" prot="public">
+          <name>notify</name>
           <initializer>= 4</initializer>
           <briefdescription>
 <para>区域通知 </para>
@@ -54,8 +74,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___d_n_s_1ggaf089145255700aa06c27bd9442ec6a7da15a8022d0ed9cd9c2a2e756822703eb4" prot="public">
-          <name>UPDATE</name>
+        <enumvalue id="group___d_n_s_1ggaf089145255700aa06c27bd9442ec6a7da3ac340832f29c11538fbe2d6f75e8bcc" prot="public">
+          <name>update</name>
           <initializer>= 5</initializer>
           <briefdescription>
 <para>区域更新 </para>
@@ -64,21 +84,20 @@
           </detaileddescription>
         </enumvalue>
         <briefdescription>
-<para>DNS操作码枚举 </para>
+<para>DNS 操作码枚举 </para>
         </briefdescription>
         <detaileddescription>
-<para>定义DNS消息的操作类型，指定查询或响应的目的。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="176" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="176" bodyend="182"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="279" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="279" bodyend="285"/>
       </memberdef>
       <memberdef kind="enum" id="group___d_n_s_1gacf25e2c681fec01ffd7aa44f4fc73b06" prot="public" static="no" strong="yes">
         <type>uint16_t</type>
         <name>dns_class</name>
         <qualifiedname>neforce::dns_class</qualifiedname>
-        <enumvalue id="group___d_n_s_1ggacf25e2c681fec01ffd7aa44f4fc73b06ae43bd933c18b06d29f9c46cce78de0f2" prot="public">
-          <name>INTERNET</name>
+        <enumvalue id="group___d_n_s_1ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e" prot="public">
+          <name>internet</name>
           <initializer>= 1</initializer>
           <briefdescription>
 <para>Internet (IN) </para>
@@ -86,8 +105,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___d_n_s_1ggacf25e2c681fec01ffd7aa44f4fc73b06a7f903fc95c5f6059a3c0d1b22820dbf7" prot="public">
-          <name>CHAOS</name>
+        <enumvalue id="group___d_n_s_1ggacf25e2c681fec01ffd7aa44f4fc73b06ae922898342e5f93212d28406d9e7f706" prot="public">
+          <name>chaos</name>
           <initializer>= 3</initializer>
           <briefdescription>
 <para>CHAOS </para>
@@ -95,8 +114,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___d_n_s_1ggacf25e2c681fec01ffd7aa44f4fc73b06a968ced8fabc2a848519f87df57607aee" prot="public">
-          <name>HESIOD</name>
+        <enumvalue id="group___d_n_s_1ggacf25e2c681fec01ffd7aa44f4fc73b06abe422e28540d5e5c3f754dc6be7740a9" prot="public">
+          <name>hesiod</name>
           <initializer>= 4</initializer>
           <briefdescription>
 <para>Hesiod </para>
@@ -104,8 +123,17 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___d_n_s_1ggacf25e2c681fec01ffd7aa44f4fc73b06a8e1bde3c3d303163521522cf1d62f21f" prot="public">
-          <name>ANY</name>
+        <enumvalue id="group___d_n_s_1ggacf25e2c681fec01ffd7aa44f4fc73b06a334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <initializer>= 254</initializer>
+          <briefdescription>
+<para>NONE </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___d_n_s_1ggacf25e2c681fec01ffd7aa44f4fc73b06a100b8cad7cf2a56f6df78f171f97a1ec" prot="public">
+          <name>any</name>
           <initializer>= 255</initializer>
           <briefdescription>
 <para>任何类 </para>
@@ -114,21 +142,20 @@
           </detaileddescription>
         </enumvalue>
         <briefdescription>
-<para>DNS查询类枚举 </para>
+<para>DNS 查询类枚举 </para>
         </briefdescription>
         <detaileddescription>
-<para>定义DNS查询的类别（CLASS），指定查询的协议族。 符合 RFC 1035 §3.2.4 和 IANA DNS Parameters 注册表。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="191" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="191" bodyend="196"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="291" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="291" bodyend="297"/>
       </memberdef>
       <memberdef kind="enum" id="group___d_n_s_1ga0b9f4bdc924a9cc1e31f3eef0ff95b8a" prot="public" static="no" strong="yes">
         <type>uint8_t</type>
         <name>dns_response</name>
         <qualifiedname>neforce::dns_response</qualifiedname>
-        <enumvalue id="group___d_n_s_1gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa71b596df7cfe9f22486d013e022dab21" prot="public">
-          <name>NON_ERROR</name>
+        <enumvalue id="group___d_n_s_1gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa7329021f2ca1ac065d61bfb192fd4c53" prot="public">
+          <name>non_error</name>
           <initializer>= 0</initializer>
           <briefdescription>
 <para>无错误，查询成功 </para>
@@ -136,8 +163,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___d_n_s_1gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa57779da5393b24165afff75397dd8862" prot="public">
-          <name>FORMAT_ERROR</name>
+        <enumvalue id="group___d_n_s_1gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa0f045e5fc756540d919108e3229df7cb" prot="public">
+          <name>format_error</name>
           <initializer>= 1</initializer>
           <briefdescription>
 <para>格式错误，服务器无法解析查询 </para>
@@ -145,8 +172,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___d_n_s_1gga0b9f4bdc924a9cc1e31f3eef0ff95b8aaf3be33aa3dbdb9c86e55775e9c67ffb5" prot="public">
-          <name>SERVER_FAILURE</name>
+        <enumvalue id="group___d_n_s_1gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa3a169f67a2b179c0dcdd889bfce54d5f" prot="public">
+          <name>server_failure</name>
           <initializer>= 2</initializer>
           <briefdescription>
 <para>服务器失败，无法处理查询 </para>
@@ -154,8 +181,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___d_n_s_1gga0b9f4bdc924a9cc1e31f3eef0ff95b8aaf8776b19ae67c635b8a9dff25f1fae8d" prot="public">
-          <name>NAME_ERROR</name>
+        <enumvalue id="group___d_n_s_1gga0b9f4bdc924a9cc1e31f3eef0ff95b8aaf9d45d9df79a994db1c6d2275123acbd" prot="public">
+          <name>name_error</name>
           <initializer>= 3</initializer>
           <briefdescription>
 <para>名称错误，域名不存在 </para>
@@ -163,8 +190,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___d_n_s_1gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa3e860a081575fc82cc7b6ed2ca602947" prot="public">
-          <name>NOT_IMPLEMENTED</name>
+        <enumvalue id="group___d_n_s_1gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa63877363c706f5095d05a54f8b57b0ae" prot="public">
+          <name>not_implemented</name>
           <initializer>= 4</initializer>
           <briefdescription>
 <para>未实现，服务器不支持该查询类型 </para>
@@ -172,8 +199,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___d_n_s_1gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa392253eaea22aafdb199bc238bafc082" prot="public">
-          <name>REFUSED</name>
+        <enumvalue id="group___d_n_s_1gga0b9f4bdc924a9cc1e31f3eef0ff95b8aa723634aa8cde73188d4661bb3fe81ce4" prot="public">
+          <name>refused</name>
           <initializer>= 5</initializer>
           <briefdescription>
 <para>拒绝，服务器拒绝执行查询 </para>
@@ -182,54 +209,203 @@
           </detaileddescription>
         </enumvalue>
         <briefdescription>
-<para>DNS响应码枚举 </para>
+<para>DNS 响应码枚举 </para>
         </briefdescription>
         <detaileddescription>
-<para>定义DNS服务器返回的响应状态码。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="204" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="204" bodyend="211"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="303" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="303" bodyend="310"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___d_n_s_1ga123c237a2a6ad8b5c5a077ef761bb86a" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>dns_section</name>
+        <qualifiedname>neforce::dns_section</qualifiedname>
+        <enumvalue id="group___d_n_s_1gga123c237a2a6ad8b5c5a077ef761bb86aa5494af1f14a8c19939968c3e9e2d4f79" prot="public">
+          <name>question</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>问题段 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___d_n_s_1gga123c237a2a6ad8b5c5a077ef761bb86aaa363b8d13575101a0226e8d0d054f2e7" prot="public">
+          <name>answer</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>回答段 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___d_n_s_1gga123c237a2a6ad8b5c5a077ef761bb86aa873e9c0b50183b613336eea1020f4369" prot="public">
+          <name>authority</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>权威段 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___d_n_s_1gga123c237a2a6ad8b5c5a077ef761bb86aa15610cc2660e28558e4b5db089797908" prot="public">
+          <name>additional</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+<para>附加段 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>DNS 消息段标识 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="410" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="410" bodyend="415"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="group___d_n_s_1gafbbaf9437973f74091ec26ff9ffffbda" prot="public" static="no">
+        <type>function&lt; dns_query_result(string_view, dns_record::raw)&gt;</type>
+        <definition>using neforce::dnssec_fetch = function&lt;dns_query_result(string_view, dns_record::raw)&gt;</definition>
+        <argsstring></argsstring>
+        <name>dnssec_fetch</name>
+        <qualifiedname>neforce::dnssec_fetch</qualifiedname>
+        <briefdescription>
+<para>DNSSEC 辅助查询回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>用于获取指定名称与类型的 RRset。回调应返回原始应答验证器，自身负责筛选与校验。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="169" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" bodystart="169" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>DNS组件 </para>
     </briefdescription>
     <detaileddescription>
-<para>本模块提供了 DNS（域名系统）协议的完整客户端实现，支持消息构建、查询发送、 响应解析、缓存管理以及多种记录类型的查询。</para>
-<sect1 id="group___s_m_t_p_1standards">
-<title>遵循的国际标准</title><para>本实现严格遵循以下 IETF RFC 规范与相关标准：</para>
-<para><bold>DNS 核心协议规范：</bold><itemizedlist>
+<para>本模块提供完整的 DNS 报文构建/解析、存根与迭代解析（可选 RFC 9156 QNAME 最小化）、 LRU/TTL/负缓存与 serve-stale、系统 DNS 配置与上游健康池、UDP/TCP、同步/异步 DoT 与 DoH（HTTP/2 连接复用）、 DNSSEC 本地验证与 RFC 5011 信任锚、AXFR/IXFR + TSIG、 RFC 2136 UPDATE / RFC 1996 NOTIFY。</para>
+<sect1 id="group___a_e_s128_1standards">
+<title>遵循的国际标准</title><para><bold>DNS 核心协议规范：</bold><itemizedlist>
 <listitem><para>**IETF STD 13 / RFC 1034**：域名 — 概念与设施 <ulink url="https://www.rfc-editor.org/rfc/rfc1034.html">https://www.rfc-editor.org/rfc/rfc1034.html</ulink></para>
 </listitem><listitem><para>**IETF STD 13 / RFC 1035**：域名 — 实现与规范 <ulink url="https://www.rfc-editor.org/rfc/rfc1035.html">https://www.rfc-editor.org/rfc/rfc1035.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 2181**：DNS 规范的澄清（含 TTL 范围）</para>
+</listitem><listitem><para>**IETF RFC 2308**：DNS 查询的否定缓存</para>
 </listitem></itemizedlist>
 </para>
 <para><bold>DNS 扩展与更新：</bold><itemizedlist>
-<listitem><para>**IETF RFC 2181**：DNS 规范的澄清 <ulink url="https://www.rfc-editor.org/rfc/rfc2181.html">https://www.rfc-editor.org/rfc/rfc2181.html</ulink></para>
-</listitem><listitem><para>**IETF RFC 6891**：DNS 扩展机制 (EDNS0) <ulink url="https://www.rfc-editor.org/rfc/rfc6891.html">https://www.rfc-editor.org/rfc/rfc6891.html</ulink></para>
+<listitem><para>**IETF RFC 6891**：DNS 扩展机制 (EDNS0) <ulink url="https://www.rfc-editor.org/rfc/rfc6891.html">https://www.rfc-editor.org/rfc/rfc6891.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 7871**：EDNS Client Subnet <ulink url="https://www.rfc-editor.org/rfc/rfc7871.html">https://www.rfc-editor.org/rfc/rfc7871.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 7873 / RFC 9018**：DNS Cookies 与其互操作</para>
+</listitem><listitem><para>**IETF RFC 7830**：EDNS Padding</para>
+</listitem><listitem><para>**IETF RFC 2136**：DNS 动态更新 <ulink url="https://www.rfc-editor.org/rfc/rfc2136.html">https://www.rfc-editor.org/rfc/rfc2136.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 1996**：区域变更通知 (NOTIFY) <ulink url="https://www.rfc-editor.org/rfc/rfc1996.html">https://www.rfc-editor.org/rfc/rfc1996.html</ulink></para>
 </listitem></itemizedlist>
 </para>
 <para><bold>DNS 记录类型定义：</bold><itemizedlist>
 <listitem><para>**IANA DNS Parameters Registry**：DNS 参数注册表 <ulink url="https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml">https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml</ulink></para>
+</listitem><listitem><para>**IETF RFC 2782**：SRV 记录与 priority/weight 选择</para>
+</listitem><listitem><para>**IETF RFC 3596**：AAAA 记录</para>
+</listitem><listitem><para>**IETF RFC 7505**：空 MX 记录</para>
+</listitem><listitem><para>**IETF RFC 9460**：SVCB / HTTPS 服务绑定</para>
+</listitem><listitem><para>**IETF RFC 8659**：CAA 记录</para>
 </listitem></itemizedlist>
 </para>
 <para><bold>DNS 传输协议：</bold><itemizedlist>
 <listitem><para>**IETF RFC 7766**：DNS over TCP 实现要求 <ulink url="https://www.rfc-editor.org/rfc/rfc7766.html">https://www.rfc-editor.org/rfc/rfc7766.html</ulink></para>
-</listitem><listitem><para>**IETF RFC 8484**：DNS over HTTPS (DoH)（参考） <ulink url="https://www.rfc-editor.org/rfc/rfc8484.html">https://www.rfc-editor.org/rfc/rfc8484.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 7858**：DNS over TLS <ulink url="https://www.rfc-editor.org/rfc/rfc7858.html">https://www.rfc-editor.org/rfc/rfc7858.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 8484**：DNS over HTTPS (DoH) <ulink url="https://www.rfc-editor.org/rfc/rfc8484.html">https://www.rfc-editor.org/rfc/rfc8484.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 8305**：Happy Eyeballs v2</para>
 </listitem></itemizedlist>
 </para>
-<para><bold>IPv6 地址记录：</bold><itemizedlist>
-<listitem><para>**IETF RFC 3596**：DNS 对 IPv6 的扩展 (AAAA 记录) <ulink url="https://www.rfc-editor.org/rfc/rfc3596.html">https://www.rfc-editor.org/rfc/rfc3596.html</ulink></para>
+<para><bold>DNSSEC：</bold><itemizedlist>
+<listitem><para>**IETF RFC 4033 / 4034 / 4035**：DNSSEC 简介、资源记录与协议修改</para>
+</listitem><listitem><para>**IETF RFC 5011**：DNSSEC 信任锚自动更新</para>
+</listitem><listitem><para>**IETF RFC 5155**：NSEC3 哈希认证拒绝</para>
+</listitem><listitem><para>**IETF RFC 5702 / 6605 / 8080**：RSA、ECDSA、Ed25519/Ed448</para>
+</listitem><listitem><para>**IETF RFC 8767**：serve-stale</para>
+</listitem><listitem><para>**IETF RFC 8945**：TSIG</para>
+</listitem><listitem><para>**IETF RFC 9156**：QNAME 最小化</para>
 </listitem></itemizedlist>
 </para>
-<para><bold>邮件交换记录：</bold><itemizedlist>
-<listitem><para>**IETF RFC 1035 §3.3.9**：MX 记录定义</para>
-</listitem><listitem><para>**IETF RFC 7505**：空 MX 记录（&quot;.&quot; 表示不接收邮件） <ulink url="https://www.rfc-editor.org/rfc/rfc7505.html">https://www.rfc-editor.org/rfc/rfc7505.html</ulink></para>
+<para><bold>区域传输与本地名称：</bold><itemizedlist>
+<listitem><para>**IETF RFC 5936**：AXFR</para>
+</listitem><listitem><para>**IETF RFC 1995**：IXFR</para>
+</listitem><listitem><para>**IETF RFC 6761**：localhost 特殊用途域名</para>
 </listitem></itemizedlist>
 </para>
-<para><bold>服务定位记录：</bold><itemizedlist>
-<listitem><para>**IETF RFC 2782**：DNS SRV 记录 <ulink url="https://www.rfc-editor.org/rfc/rfc2782.html">https://www.rfc-editor.org/rfc/rfc2782.html</ulink></para>
-</listitem></itemizedlist>
+</sect1>
+<sect1 id="group___d_n_s_1dns_capabilities">
+<title>实现能力</title><para><table rows="16" cols="2"><row>
+<entry thead="yes"><para>能力  </para>
+</entry><entry thead="yes"><para>覆盖  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>报文/记录 API  </para>
+</entry><entry thead="no"><para>完整 <computeroutput><ref refid="classneforce_1_1dns__message" kindref="compound">dns_message</ref></computeroutput> 创建/解析/序列化、任意 section/opcode、<computeroutput>RAW_RR</computeroutput>、未知类型与最大名称边界  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>解析严格性  </para>
+</entry><entry thead="no"><para>压缩指针环/前向/越界/保留标签拒绝，OPT 仅 ADDITIONAL 且唯一，TTL 高位归零，SVCB 参数有序，CAA Tag/Value 校验  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>传输  </para>
+</entry><entry thead="no"><para>UDP/TCP、TC 回退、同步/异步 DoT（会话恢复/TFO/空闲池）、DoH（HTTP/1.1 chunked、HTTP/2 同步/异步连接复用/HPACK/流控）  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>缓存  </para>
+</entry><entry thead="no"><para>LRU 容量、TTL、RFC 2308 正/负缓存、RFC 8767 serve-stale、prefetch、ECS 精确隔离与 scope 安全  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>EDNS  </para>
+</entry><entry thead="no"><para>ECS/Cookie/Padding、扩展 RCODE、FORMERR/NOTIMP 无 EDNS 回退与服务器能力缓存  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>Cookie  </para>
+</entry><entry thead="no"><para>客户端生命周期、BADCOOKIE 重试、server cookie 轮换保留/无新 cookie 清理  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>记录类型  </para>
+</entry><entry thead="no"><para>A、AAAA、NS、CNAME、SOA、PTR、HINFO、MX、TXT、SIG、SRV、NAPTR、DS、SSHFP、RRSIG、NSEC、DNSKEY、NSEC3、NSEC3PARAM、TLSA、SVCB/HTTPS、URI、CAA、ANY  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>名称策略  </para>
+</entry><entry thead="no"><para>search_domains、ndots、hosts 多地址、<computeroutput>localhost.</computeroutput>/<computeroutput>*.localhost.</computeroutput>、系统 resolv.conf/注册表、sortlist  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>上游  </para>
+</entry><entry thead="no"><para>主/备服务器、健康评分、隔离/探测、动态超时、rotate，非零 RCODE/空 NOERROR 切换  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>DNSSEC  </para>
+</entry><entry thead="no"><para>RRSIG/DNSKEY/DS 链、AD、NSEC/NSEC3、opt-out、aggressive cache、Ed448、RFC 5011  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>区域传输  </para>
+</entry><entry thead="no"><para>AXFR/IXFR、TCP/DoT、TSIG（md5/sha1/sha256/sha512）、流式回调、IXFR 回退、总 deadline  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>动态更新  </para>
+</entry><entry thead="no"><para>RFC 2136 Zone/Prerequisite/Update，RFC 1996 NOTIFY，UDP/TCP  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>服务选择  </para>
+</entry><entry thead="no"><para>RFC 2782 SRV priority/weight 排序与 <computeroutput>select_srv</computeroutput>  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>并发  </para>
+</entry><entry thead="no"><para>内置 reactor/coroutine，<computeroutput>set_context</computeroutput>/<computeroutput>poll</computeroutput>/<computeroutput><ref refid="group___executor_1gaeed212374a5b8ed0d2cdda90e7bbb4f9" kindref="member">post</ref></computeroutput> 供外部事件循环驱动，异步 DoH/DoT 连接池  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>安全  </para>
+</entry><entry thead="no"><para>0x20 大小写随机化、随机 TXID、源端口轮换、TSIG、严格报文校验  </para>
+</entry></row>
+</table>
 </para>
 </sect1>
 <sect1 id="group___d_n_s_1dns_message_structure">
@@ -266,7 +442,7 @@
 </entry></row>
 </table>
 </para>
-<para>**头部标志位**（RFC 1035 §4.1.1）： <table rows="9" cols="3"><row>
+<para>**头部标志位**（RFC 1035 §4.1.1）： <table rows="11" cols="3"><row>
 <entry thead="yes"><para>位偏移  </para>
 </entry><entry thead="yes"><para>名称  </para>
 </entry><entry thead="yes"><para>说明  </para>
@@ -302,9 +478,19 @@
 </entry><entry thead="no"><para>递归可用  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>9-11  </para>
+<entry thead="no"><para>9  </para>
 </entry><entry thead="no"><para>Z  </para>
-</entry><entry thead="no"><para>保留位（必须为0）  </para>
+</entry><entry thead="no"><para>保留位  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>10  </para>
+</entry><entry thead="no"><para>AD  </para>
+</entry><entry thead="no"><para>数据已通过 DNSSEC 验证（RFC 4035）  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>11  </para>
+</entry><entry thead="no"><para>CD  </para>
+</entry><entry thead="no"><para>关闭 DNSSEC 检查（RFC 4035）  </para>
 </entry></row>
 <row>
 <entry thead="no"><para>12-15  </para>
@@ -316,7 +502,7 @@
 </sect1>
 <sect1 id="group___d_n_s_1dns_record_types">
 <title>DNS 记录类型</title><para>根据 IANA DNS 参数注册表，本模块支持以下常见记录类型：</para>
-<para><table rows="10" cols="4"><row>
+<para><table rows="23" cols="4"><row>
 <entry thead="yes"><para>类型  </para>
 </entry><entry thead="yes"><para>值  </para>
 </entry><entry thead="yes"><para>RFC 引用  </para>
@@ -375,6 +561,84 @@
 </entry><entry thead="no"><para>33  </para>
 </entry><entry thead="no"><para>RFC 2782  </para>
 </entry><entry thead="no"><para>服务定位器  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>NAPTR  </para>
+</entry><entry thead="no"><para>35  </para>
+</entry><entry thead="no"><para>RFC 3403  </para>
+</entry><entry thead="no"><para>命名权威指针  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>DS  </para>
+</entry><entry thead="no"><para>43  </para>
+</entry><entry thead="no"><para>RFC 4034  </para>
+</entry><entry thead="no"><para>委派签名  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>SSHFP  </para>
+</entry><entry thead="no"><para>44  </para>
+</entry><entry thead="no"><para>RFC 4255  </para>
+</entry><entry thead="no"><para>SSH 主机密钥指纹  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>RRSIG  </para>
+</entry><entry thead="no"><para>46  </para>
+</entry><entry thead="no"><para>RFC 4034  </para>
+</entry><entry thead="no"><para>资源记录签名  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>NSEC  </para>
+</entry><entry thead="no"><para>47  </para>
+</entry><entry thead="no"><para>RFC 4034  </para>
+</entry><entry thead="no"><para>下一安全记录  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>DNSKEY  </para>
+</entry><entry thead="no"><para>48  </para>
+</entry><entry thead="no"><para>RFC 4034  </para>
+</entry><entry thead="no"><para>DNS 公钥  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>NSEC3  </para>
+</entry><entry thead="no"><para>50  </para>
+</entry><entry thead="no"><para>RFC 5155  </para>
+</entry><entry thead="no"><para>哈希认证拒绝  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>NSEC3PARAM  </para>
+</entry><entry thead="no"><para>51  </para>
+</entry><entry thead="no"><para>RFC 5155  </para>
+</entry><entry thead="no"><para>NSEC3 参数  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>TLSA  </para>
+</entry><entry thead="no"><para>52  </para>
+</entry><entry thead="no"><para>RFC 6698  </para>
+</entry><entry thead="no"><para>TLS 证书关联  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>SVCB  </para>
+</entry><entry thead="no"><para>64  </para>
+</entry><entry thead="no"><para>RFC 9460  </para>
+</entry><entry thead="no"><para>服务绑定  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>HTTPS  </para>
+</entry><entry thead="no"><para>65  </para>
+</entry><entry thead="no"><para>RFC 9460  </para>
+</entry><entry thead="no"><para>HTTPS 服务绑定  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>URI  </para>
+</entry><entry thead="no"><para>256  </para>
+</entry><entry thead="no"><para>RFC 7553  </para>
+</entry><entry thead="no"><para>URI 映射  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>CAA  </para>
+</entry><entry thead="no"><para>257  </para>
+</entry><entry thead="no"><para>RFC 8659  </para>
+</entry><entry thead="no"><para>证书颁发机构授权  </para>
 </entry></row>
 </table>
 </para>
@@ -451,7 +715,7 @@
 </para>
 </sect1>
 <sect1 id="group___d_n_s_1dns_classes">
-<title>查询类（CLASS）</title><para>根据 RFC 1035 §3.2.4： <table rows="5" cols="3"><row>
+<title>查询类（CLASS）</title><para>根据 RFC 1035 §3.2.4： <table rows="6" cols="3"><row>
 <entry thead="yes"><para>值  </para>
 </entry><entry thead="yes"><para>名称  </para>
 </entry><entry thead="yes"><para>说明  </para>
@@ -472,6 +736,11 @@
 </entry><entry thead="no"><para>Hesiod  </para>
 </entry></row>
 <row>
+<entry thead="no"><para>254  </para>
+</entry><entry thead="no"><para>NONE  </para>
+</entry><entry thead="no"><para>动态更新删除/不存在  </para>
+</entry></row>
+<row>
 <entry thead="no"><para>255  </para>
 </entry><entry thead="no"><para>ANY  </para>
 </entry><entry thead="no"><para>任何类（通配）  </para>
@@ -480,19 +749,22 @@
 </para>
 </sect1>
 <sect1 id="group___d_n_s_1dns_transport">
-<title>DNS 传输协议</title><para>根据 RFC 1035 §4.2 和 RFC 7766：<itemizedlist>
-<listitem><para>**UDP**：默认传输协议，消息大小限制为 512 字节（EDNS0 可扩展）</para>
-</listitem><listitem><para>**TCP**：当响应被截断（TC 标志置位）或消息超过 UDP 限制时自动切换</para>
-</listitem><listitem><para>**本实现**：优先使用 UDP，若响应截断则自动通过 TCP 重试</para>
+<title>DNS 传输协议</title><para>根据 RFC 1035 §4.2、RFC 7766、RFC 7858 与 RFC 8484：<itemizedlist>
+<listitem><para>**UDP**：默认传输，传统 512 字节上限，EDNS0 可协商更大载荷</para>
+</listitem><listitem><para>**TCP**：TC 截断或超过 UDP 限制时自动回退，支持长度分帧与连接复用</para>
+</listitem><listitem><para>**DoT**：TLS + ALPN，支持 SNI/证书校验、TLS 会话恢复与 TCP Fast Open</para>
+</listitem><listitem><para>**DoH**：HTTP/1.1 chunked 与 HTTP/2 HPACK、流控、连接复用</para>
+</listitem><listitem><para>**本实现**：优先 UDP，截断自动 TCP，可显式选择 TCP/DoT/DoH</para>
 </listitem></itemizedlist>
 </para>
 </sect1>
 <sect1 id="group___d_n_s_1dns_caching">
-<title>DNS 缓存机制</title><para>根据 RFC 1035 §7.2 的 TTL 规范：<itemizedlist>
-<listitem><para>每条资源记录包含 TTL（生存时间，秒）</para>
-</listitem><listitem><para>缓存条目按记录的 TTL 值过期</para>
-</listitem><listitem><para>本实现支持自定义缓存 TTL 上限（默认 300 秒）</para>
-</listitem><listitem><para>缓存条目在查询前检查有效期，过期后自动刷新</para>
+<title>DNS 缓存机制</title><para>根据 RFC 2181、RFC 2308 与 RFC 8767：<itemizedlist>
+<listitem><para>每条资源记录包含 TTL，最高位为 1 的非法 TTL 按 0 处理</para>
+</listitem><listitem><para>缓存使用 LRU 容量上限，并可配置 TTL 上限</para>
+</listitem><listitem><para>NXDOMAIN/NODATA 使用 SOA TTL 与 MINIMUM 的较小值，无 SOA 的 NODATA 不缓存</para>
+</listitem><listitem><para><computeroutput>serve_stale</computeroutput> 在上游失败时可在窗口内返回过期数据并标记 <computeroutput>stale</computeroutput></para>
+</listitem><listitem><para>ECS 响应 scope&gt;0 时不写入无 ECS 的全局键，避免跨客户端串缓存</para>
 </listitem></itemizedlist>
 </para>
 </sect1>

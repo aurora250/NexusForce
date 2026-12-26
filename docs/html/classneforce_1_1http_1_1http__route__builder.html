@@ -1,0 +1,552 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::http::http_route_builder类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1http__route__builder.html','','classneforce_1_1http_1_1http__route__builder-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::http::http_route_builder类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>链式路由构建器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="http__router_8hpp_source.html">http_router.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a318ab55105823d38fa691b54fc65b1ad" id="r_a318ab55105823d38fa691b54fc65b1ad"><td class="memItemLeft"><a id="a318ab55105823d38fa691b54fc65b1ad" name="a318ab55105823d38fa691b54fc65b1ad"></a>
+&#160;</td><td class="memItemRight"><b>http_route_builder</b> () noexcept</td></tr>
+<tr class="memdesc:a318ab55105823d38fa691b54fc65b1ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造不注册任何路由的空构建器 <br /></td></tr>
+<tr class="memitem:a46a681e1ee8aa80d1a363b3f60181a69" id="r_a46a681e1ee8aa80d1a363b3f60181a69"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a46a681e1ee8aa80d1a363b3f60181a69">http_route_builder</a> (http_route_builder &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a46a681e1ee8aa80d1a363b3f60181a69"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造  <br /></td></tr>
+<tr class="memitem:a3a2c19cbbdb43ea9cbeb79ea95da9fae" id="r_a3a2c19cbbdb43ea9cbeb79ea95da9fae"><td class="memItemLeft"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a3a2c19cbbdb43ea9cbeb79ea95da9fae">operator=</a> (<a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a3a2c19cbbdb43ea9cbeb79ea95da9fae"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值  <br /></td></tr>
+<tr class="memitem:a73793ae241ff468b54f7695e49b55e7e" id="r_a73793ae241ff468b54f7695e49b55e7e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a73793ae241ff468b54f7695e49b55e7e">~http_route_builder</a> ()</td></tr>
+<tr class="memdesc:a73793ae241ff468b54f7695e49b55e7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数  <br /></td></tr>
+<tr class="memitem:ac1d994e92597ccdab28180da3edfc0fe" id="r_ac1d994e92597ccdab28180da3edfc0fe"><td class="memItemLeft"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac1d994e92597ccdab28180da3edfc0fe">produces</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;media_type)</td></tr>
+<tr class="memdesc:ac1d994e92597ccdab28180da3edfc0fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明路由可生成的媒体类型  <br /></td></tr>
+<tr class="memitem:a02dc1c4fd25249b56803575b57384d99" id="r_a02dc1c4fd25249b56803575b57384d99"><td class="memItemLeft"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a02dc1c4fd25249b56803575b57384d99">produces</a> (const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;media_types)</td></tr>
+<tr class="memdesc:a02dc1c4fd25249b56803575b57384d99"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明路由可生成的媒体类型集合  <br /></td></tr>
+<tr class="memitem:ae87ab4622f77ef9b05b32849d1f03e24" id="r_ae87ab4622f77ef9b05b32849d1f03e24"><td class="memItemLeft"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae87ab4622f77ef9b05b32849d1f03e24">produces</a> (std::initializer_list&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; media_types)</td></tr>
+<tr class="memdesc:ae87ab4622f77ef9b05b32849d1f03e24"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明路由可生成的媒体类型集合  <br /></td></tr>
+<tr class="memitem:ga8ce0cf9fab48390d82851e3f4e08a18b" id="r_ga8ce0cf9fab48390d82851e3f4e08a18b"><td class="memTemplParams" colspan="2">template&lt;typename First, typename Second, typename... Rest&gt; </td></tr>
+<tr class="memitem:ga8ce0cf9fab48390d82851e3f4e08a18b template"><td class="memItemLeft"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p.html#ga8ce0cf9fab48390d82851e3f4e08a18b">produces</a> (First &amp;&amp;first, Second &amp;&amp;second, Rest &amp;&amp;... rest)</td></tr>
+<tr class="memdesc:ga8ce0cf9fab48390d82851e3f4e08a18b"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明多个可生成的媒体类型  <br /></td></tr>
+<tr class="memitem:aa764c963730ef561d3a6e3782678c01e" id="r_aa764c963730ef561d3a6e3782678c01e"><td class="memItemLeft"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa764c963730ef561d3a6e3782678c01e">consumes</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;media_type)</td></tr>
+<tr class="memdesc:aa764c963730ef561d3a6e3782678c01e"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明路由可接受的请求媒体类型  <br /></td></tr>
+<tr class="memitem:a7387be7353cb48319ba44a6fe2a34978" id="r_a7387be7353cb48319ba44a6fe2a34978"><td class="memItemLeft"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7387be7353cb48319ba44a6fe2a34978">consumes</a> (const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;media_types)</td></tr>
+<tr class="memdesc:a7387be7353cb48319ba44a6fe2a34978"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明路由可接受的请求媒体类型集合  <br /></td></tr>
+<tr class="memitem:ac9fa4b0107512af72848950f9b952b3b" id="r_ac9fa4b0107512af72848950f9b952b3b"><td class="memItemLeft"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac9fa4b0107512af72848950f9b952b3b">consumes</a> (std::initializer_list&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; media_types)</td></tr>
+<tr class="memdesc:ac9fa4b0107512af72848950f9b952b3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明路由可接受的请求媒体类型集合  <br /></td></tr>
+<tr class="memitem:ga9635a4af078859c247a015f36b194741" id="r_ga9635a4af078859c247a015f36b194741"><td class="memTemplParams" colspan="2">template&lt;typename First, typename Second, typename... Rest&gt; </td></tr>
+<tr class="memitem:ga9635a4af078859c247a015f36b194741 template"><td class="memItemLeft"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p.html#ga9635a4af078859c247a015f36b194741">consumes</a> (First &amp;&amp;first, Second &amp;&amp;second, Rest &amp;&amp;... rest)</td></tr>
+<tr class="memdesc:ga9635a4af078859c247a015f36b194741"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明多个可接受的请求媒体类型  <br /></td></tr>
+<tr class="memitem:aed26fc0946840e1ec3f446cec85420d5" id="r_aed26fc0946840e1ec3f446cec85420d5"><td class="memItemLeft"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aed26fc0946840e1ec3f446cec85420d5">priority</a> (int value)</td></tr>
+<tr class="memdesc:aed26fc0946840e1ec3f446cec85420d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置显式优先级  <br /></td></tr>
+<tr class="memitem:a2a5c56f56d0f99498eaad10c576c8008" id="r_a2a5c56f56d0f99498eaad10c576c8008"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2a5c56f56d0f99498eaad10c576c8008">valid</a> () const noexcept</td></tr>
+<tr class="memdesc:a2a5c56f56d0f99498eaad10c576c8008"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查构建器是否仍持有待注册的路由  <br /></td></tr>
+<tr class="memitem:a258f7e0dc63f321d7625871bbd194703" id="r_a258f7e0dc63f321d7625871bbd194703"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a258f7e0dc63f321d7625871bbd194703">commit</a> ()</td></tr>
+<tr class="memdesc:a258f7e0dc63f321d7625871bbd194703"><td class="mdescLeft">&#160;</td><td class="mdescRight">立即提交待注册的路由  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>链式路由构建器 </p>
+<p><span class="tt"><a class="el" href="classneforce_1_1http_1_1http__router.html" title="HTTP路由器类">http_router</a></span> 与 <span class="tt"><a class="el" href="classneforce_1_1http_1_1http__route__group.html" title="HTTP路由分组">http_route_group</a></span> 的注册函数返回本对象， 用于在注册前链式声明 <span class="tt"><a class="el" href="#ac1d994e92597ccdab28180da3edfc0fe" title="声明路由可生成的媒体类型">produces</a></span> / <span class="tt"><a class="el" href="#aa764c963730ef561d3a6e3782678c01e" title="声明路由可接受的请求媒体类型">consumes</a></span> / <span class="tt"><a class="el" href="#aed26fc0946840e1ec3f446cec85420d5" title="设置显式优先级">priority</a></span>。</p>
+<div class="fragment"><div class="line">router.get(<span class="stringliteral">&quot;/report&quot;</span>, handler)</div>
+<div class="line">        .produces({<span class="stringliteral">&quot;application/json&quot;</span>, <span class="stringliteral">&quot;text/plain&quot;</span>})</div>
+<div class="line">        .<a class="code hl_function" href="#aa764c963730ef561d3a6e3782678c01e">consumes</a>(<span class="stringliteral">&quot;application/json&quot;</span>)</div>
+<div class="line">        .<a class="code hl_function" href="#aed26fc0946840e1ec3f446cec85420d5">priority</a>(10);</div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__route__builder_html_aa764c963730ef561d3a6e3782678c01e"><div class="ttname"><a href="#aa764c963730ef561d3a6e3782678c01e">neforce::http::http_route_builder::consumes</a></div><div class="ttdeci">http_route_builder &amp; consumes(const string &amp;media_type)</div><div class="ttdoc">声明路由可接受的请求媒体类型</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__route__builder_html_aed26fc0946840e1ec3f446cec85420d5"><div class="ttname"><a href="#aed26fc0946840e1ec3f446cec85420d5">neforce::http::http_route_builder::priority</a></div><div class="ttdeci">http_route_builder &amp; priority(int value)</div><div class="ttdoc">设置显式优先级</div></div>
+</div><!-- fragment --><dl class="section warning"><dt>警告</dt><dd>未提交的构建器不会参与匹配，请勿在开始处理请求后再持有构建器 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="http__router_8hpp_source.html">http_router.hpp</a> 第 <a class="el" href="http__router_8hpp_source.html#l00443">443</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a46a681e1ee8aa80d1a363b3f60181a69" name="a46a681e1ee8aa80d1a363b3f60181a69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46a681e1ee8aa80d1a363b3f60181a69">&#9670;&#160;</a></span>http_route_builder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::http::http_route_builder::http_route_builder </td>
+          <td>(</td>
+          <td class="paramtype">http_route_builder &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源构建器 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>源对象不再持有待注册路由 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder()</a>.</p>
+
+</div>
+</div>
+<a id="a73793ae241ff468b54f7695e49b55e7e" name="a73793ae241ff468b54f7695e49b55e7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73793ae241ff468b54f7695e49b55e7e">&#9670;&#160;</a></span>~http_route_builder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::http::http_route_builder::~http_route_builder </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>析构函数 </p>
+<p>若仍有未提交的路由则在此提交，提交失败时丢弃并记录异常。 </p>
+
+<p class="reference">引用了 <a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a258f7e0dc63f321d7625871bbd194703" name="a258f7e0dc63f321d7625871bbd194703"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a258f7e0dc63f321d7625871bbd194703">&#9670;&#160;</a></span>commit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::http_route_builder::commit </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>立即提交待注册的路由 </p>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1exception.html" title="异常基类">exception</a></td><td>路由表分配失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a258f7e0dc63f321d7625871bbd194703">commit()</a> , 以及 <a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a258f7e0dc63f321d7625871bbd194703">commit()</a>.</p>
+
+</div>
+</div>
+<a id="aa764c963730ef561d3a6e3782678c01e" name="aa764c963730ef561d3a6e3782678c01e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa764c963730ef561d3a6e3782678c01e">&#9670;&#160;</a></span>consumes() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp; neforce::http::http_route_builder::consumes </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>media_type</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>声明路由可接受的请求媒体类型 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">media_type</td><td>媒体类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用</dd></dl>
+<p>未声明时表示不限制，请求未携带 Content-Type 且无正文时视为通过。 匹配时支持精确类型、类型通配与完全通配形式，非法取值会被忽略。 </p>
+
+<p class="reference">引用了 <a class="el" href="#aa764c963730ef561d3a6e3782678c01e">consumes()</a> , 以及 <a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa764c963730ef561d3a6e3782678c01e">consumes()</a>, <a class="el" href="#a7387be7353cb48319ba44a6fe2a34978">consumes()</a>, <a class="el" href="http__router_8hpp_source.html#l00786">consumes()</a> , 以及 <a class="el" href="#ac9fa4b0107512af72848950f9b952b3b">consumes()</a>.</p>
+
+</div>
+</div>
+<a id="a7387be7353cb48319ba44a6fe2a34978" name="a7387be7353cb48319ba44a6fe2a34978"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7387be7353cb48319ba44a6fe2a34978">&#9670;&#160;</a></span>consumes() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp; neforce::http::http_route_builder::consumes </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>media_types</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>声明路由可接受的请求媒体类型集合 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">media_types</td><td>媒体类型列表 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aa764c963730ef561d3a6e3782678c01e">consumes()</a> , 以及 <a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder()</a>.</p>
+
+</div>
+</div>
+<a id="ac9fa4b0107512af72848950f9b952b3b" name="ac9fa4b0107512af72848950f9b952b3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9fa4b0107512af72848950f9b952b3b">&#9670;&#160;</a></span>consumes() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp; neforce::http::http_route_builder::consumes </td>
+          <td>(</td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>media_types</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>声明路由可接受的请求媒体类型集合 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">media_types</td><td>媒体类型列表 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aa764c963730ef561d3a6e3782678c01e">consumes()</a> , 以及 <a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder()</a>.</p>
+
+</div>
+</div>
+<a id="a3a2c19cbbdb43ea9cbeb79ea95da9fae" name="a3a2c19cbbdb43ea9cbeb79ea95da9fae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a2c19cbbdb43ea9cbeb79ea95da9fae">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp; neforce::http::http_route_builder::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动赋值 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源构建器 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder()</a>.</p>
+
+</div>
+</div>
+<a id="aed26fc0946840e1ec3f446cec85420d5" name="aed26fc0946840e1ec3f446cec85420d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed26fc0946840e1ec3f446cec85420d5">&#9670;&#160;</a></span>priority()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp; neforce::http::http_route_builder::priority </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置显式优先级 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>优先级，数值越大越优先 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder()</a> , 以及 <a class="el" href="#aed26fc0946840e1ec3f446cec85420d5">priority()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aed26fc0946840e1ec3f446cec85420d5">priority()</a>.</p>
+
+</div>
+</div>
+<a id="ac1d994e92597ccdab28180da3edfc0fe" name="ac1d994e92597ccdab28180da3edfc0fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1d994e92597ccdab28180da3edfc0fe">&#9670;&#160;</a></span>produces() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp; neforce::http::http_route_builder::produces </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>media_type</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>声明路由可生成的媒体类型 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">media_type</td><td>媒体类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用</dd></dl>
+<p>匹配时支持精确类型、类型通配与完全通配形式，非法取值会被忽略。 </p>
+
+<p class="reference">引用了 <a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder()</a> , 以及 <a class="el" href="#ac1d994e92597ccdab28180da3edfc0fe">produces()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ac1d994e92597ccdab28180da3edfc0fe">produces()</a>, <a class="el" href="#a02dc1c4fd25249b56803575b57384d99">produces()</a>, <a class="el" href="http__router_8hpp_source.html#l00777">produces()</a> , 以及 <a class="el" href="#ae87ab4622f77ef9b05b32849d1f03e24">produces()</a>.</p>
+
+</div>
+</div>
+<a id="a02dc1c4fd25249b56803575b57384d99" name="a02dc1c4fd25249b56803575b57384d99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02dc1c4fd25249b56803575b57384d99">&#9670;&#160;</a></span>produces() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp; neforce::http::http_route_builder::produces </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>media_types</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>声明路由可生成的媒体类型集合 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">media_types</td><td>媒体类型列表 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder()</a> , 以及 <a class="el" href="#ac1d994e92597ccdab28180da3edfc0fe">produces()</a>.</p>
+
+</div>
+</div>
+<a id="ae87ab4622f77ef9b05b32849d1f03e24" name="ae87ab4622f77ef9b05b32849d1f03e24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae87ab4622f77ef9b05b32849d1f03e24">&#9670;&#160;</a></span>produces() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp; neforce::http::http_route_builder::produces </td>
+          <td>(</td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>media_types</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>声明路由可生成的媒体类型集合 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">media_types</td><td>媒体类型列表 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a318ab55105823d38fa691b54fc65b1ad">http_route_builder()</a> , 以及 <a class="el" href="#ac1d994e92597ccdab28180da3edfc0fe">produces()</a>.</p>
+
+</div>
+</div>
+<a id="a2a5c56f56d0f99498eaad10c576c8008" name="a2a5c56f56d0f99498eaad10c576c8008"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a5c56f56d0f99498eaad10c576c8008">&#9670;&#160;</a></span>valid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::http_route_builder::valid </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查构建器是否仍持有待注册的路由 </p>
+<dl class="section return"><dt>返回</dt><dd>可提交返回true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a2a5c56f56d0f99498eaad10c576c8008">valid()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a2a5c56f56d0f99498eaad10c576c8008">valid()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="http__router_8hpp_source.html">http_router.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1http__route__builder.html">http_route_builder</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

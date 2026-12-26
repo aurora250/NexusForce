@@ -3,12 +3,20 @@ var group___regex =
     [ "neforce::match_result", "classneforce_1_1match__result.html", [
       [ "iterator", "classneforce_1_1match__result.html#afb9a52d3106bb6168c6d9537176a9ccf", null ],
       [ "match_result", "classneforce_1_1match__result.html#aecb893ee83cefaca0bc1a88dcaeb830e", null ],
-      [ "match_result", "classneforce_1_1match__result.html#a12e36c1b8ef4d6e08e8d65f0e90b61b2", null ],
-      [ "begin", "classneforce_1_1match__result.html#a03c121fe71a5574c4db40ac0d697f3f1", null ],
+      [ "~match_result", "classneforce_1_1match__result.html#a00d1a73f6cd35018fbe93eac03525852", null ],
+      [ "match_result", "classneforce_1_1match__result.html#a74e815cfffb5b8a25e99f5630b374126", null ],
+      [ "match_result", "classneforce_1_1match__result.html#a1fdd6f850faf8d669e1b157a5bf6b8ba", null ],
+      [ "match_result", "classneforce_1_1match__result.html#a9596c1810e313c09344ed843b9e5d724", null ],
+      [ "match_result", "classneforce_1_1match__result.html#a6189e644a055bce68842e83301cbf8cb", null ],
+      [ "match_result", "classneforce_1_1match__result.html#a8d57ad1e502e868661389a7382166522", null ],
+      [ "match_result", "classneforce_1_1match__result.html#ae2168cdeffaf53b09f5a74e717759434", null ],
+      [ "begin", "classneforce_1_1match__result.html#a86bccc9e8d0782ea1a9f7565cc3f0acc", null ],
       [ "data", "classneforce_1_1match__result.html#a5125a7ccea007c6b3ec7f46e04d72d3b", null ],
-      [ "end", "classneforce_1_1match__result.html#a447d5058b9d1e3247804b8f05468f022", null ],
+      [ "end", "classneforce_1_1match__result.html#a810b30d9dbf7fd502a69a1dcbc412e2a", null ],
       [ "length", "classneforce_1_1match__result.html#a914ba272c95c0a6299a7fb6149b43cdd", null ],
       [ "matched", "classneforce_1_1match__result.html#a7d045ad4422aa3c89ed2b7168bc9d30d", null ],
+      [ "operator=", "classneforce_1_1match__result.html#ab73e66cd6165ad030c1aad822b84e0f8", null ],
+      [ "operator=", "classneforce_1_1match__result.html#a766b93d660111a6baf70c20e40d182e6", null ],
       [ "operator[]", "classneforce_1_1match__result.html#a9f206da84ee7243f29e161375c222235", null ],
       [ "position", "classneforce_1_1match__result.html#aefd7bc5bdd40ab98ad3476501832c4d4", null ],
       [ "position", "classneforce_1_1match__result.html#a4fb3b17691c19a5a01875e0fa93e1578", null ],
@@ -17,19 +25,26 @@ var group___regex =
       [ "suffix", "classneforce_1_1match__result.html#a8b2176623dc68074a2cc5adf90ee1943", null ]
     ] ],
     [ "neforce::regex", "classneforce_1_1regex.html", [
-      [ "regex", "classneforce_1_1regex.html#aec751a1fac0bd28843427e884cdc17d7", null ],
+      [ "analysis_result", "structneforce_1_1regex_1_1analysis__result.html", [
+        [ "has_nested_quantifier", "structneforce_1_1regex_1_1analysis__result.html#a3891ac71ca1204f630b2fb17f1e5525b", null ],
+        [ "may_backtrack_exponentially", "structneforce_1_1regex_1_1analysis__result.html#a4bda1f91e065d2f534cc70a344468496", null ]
+      ] ],
+      [ "regex", "classneforce_1_1regex.html#ae52c4d487a7a832b77bec57a0785ae71", null ],
       [ "regex", "classneforce_1_1regex.html#a98e16df94526ccee95da5225f99cc9d5", null ],
+      [ "analysis", "classneforce_1_1regex.html#a25314fbcc78a6e55d1787734e5265867", null ],
       [ "begin", "classneforce_1_1regex.html#a29ad19085fcebb22026e6e1af2875c5e", null ],
       [ "capture_count", "classneforce_1_1regex.html#a5ff6a0795998772f1bff9fe5bd0b56df", null ],
       [ "do_match", "classneforce_1_1regex.html#ad732e7f63e24a5b46c42519bb69ec69c", null ],
       [ "end", "classneforce_1_1regex.html#ac390f34cc5c9b8f79b051b789a122ad3", null ],
       [ "find_all", "classneforce_1_1regex.html#a70e7003042226204ea4b488214a84250", null ],
+      [ "group_index", "classneforce_1_1regex.html#a449731d4ee1ad2d15bbd1ac3bdb52588", null ],
       [ "match", "classneforce_1_1regex.html#a8e8d0770f45b5cdda3d3b8ec49d03e3e", null ],
       [ "operator=", "classneforce_1_1regex.html#adc0d900711f027eb0a25da770099beaa", null ],
-      [ "pattern", "classneforce_1_1regex.html#ae99e413c189befcee14e47f35373c847", null ],
+      [ "pattern", "classneforce_1_1regex.html#a27cc7900162415b576cfd55c28e9104f", null ],
       [ "replace_all", "classneforce_1_1regex.html#a91350884ff680d30d4285d9c9847e8e4", null ],
       [ "replace_all_callback", "classneforce_1_1regex.html#a96902a0ee1aceef07d54c24d62a2a343", null ],
       [ "replace_first", "classneforce_1_1regex.html#a13fbd323a6fad74ed9ffe266c377a4cb", null ],
+      [ "reset", "classneforce_1_1regex.html#a8209ef42afd3cfe2731f315cd2e6c1f2", null ],
       [ "search", "classneforce_1_1regex.html#ae4684b245fa4b1896b33da9208394243", null ],
       [ "split", "classneforce_1_1regex.html#a64b9094b897fae9e2791117598a157e5", null ],
       [ "valid", "classneforce_1_1regex.html#aaba5a5ba8fc104732bda56b7989d4bc9", null ]
@@ -50,12 +65,6 @@ var group___regex =
       [ "operator==", "classneforce_1_1regex__iterator.html#a9764ccff54b268f78f31f37ad7fb89c5", null ]
     ] ],
     [ "neforce::regex_token_iterator", "classneforce_1_1regex__token__iterator.html", [
-      [ "state", "classneforce_1_1regex__token__iterator.html#a025a101874ca0fd6a344c2b61630cf98", [
-        [ "BEFORE_FIRST", "classneforce_1_1regex__token__iterator.html#a025a101874ca0fd6a344c2b61630cf98ad0b923fb885b36f92a78c19ca4cc41a0", null ],
-        [ "BETWEEN_MATCHES", "classneforce_1_1regex__token__iterator.html#a025a101874ca0fd6a344c2b61630cf98afad0588b7b5d0fe4e6b7fefc26731e69", null ],
-        [ "AFTER_LAST", "classneforce_1_1regex__token__iterator.html#a025a101874ca0fd6a344c2b61630cf98affc01f81637cc9c854cd5a002e31e400", null ],
-        [ "END", "classneforce_1_1regex__token__iterator.html#a025a101874ca0fd6a344c2b61630cf98ab1a326c06d88bf042f73d70f50197905", null ]
-      ] ],
       [ "regex_token_iterator", "classneforce_1_1regex__token__iterator.html#aaffb6360f7099c061fa246b0dbd74c9e", null ],
       [ "regex_token_iterator", "classneforce_1_1regex__token__iterator.html#a5768edd9cc4d990af9237f2aabe0fc90", null ],
       [ "operator!=", "classneforce_1_1regex__token__iterator.html#ac75b8ec44e337f29ab91248b13e79923", null ],
@@ -63,5 +72,26 @@ var group___regex =
       [ "operator++", "classneforce_1_1regex__token__iterator.html#ad6b03f43dc67c7da62f54ffabd746f37", null ],
       [ "operator++", "classneforce_1_1regex__token__iterator.html#aef8595664783edc24d16c2a8cb1b6770", null ],
       [ "operator==", "classneforce_1_1regex__token__iterator.html#a3a61ede99eb685f5de655dfce6795693", null ]
+    ] ],
+    [ "neforce::regex_option", "group___regex.html#ga388ff6dfcf432f462ad470b1ce7b87fb", [
+      [ "neforce::regex_option::none", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fba334c4a4c42fdb79d7ebc3e73b517e6f8", null ],
+      [ "neforce::regex_option::allow_empty_class", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fbaa1f0997c28472b54a4ec0ce897f99b91", null ],
+      [ "neforce::regex_option::alt_bsux", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fba4f0946a8db2b772b65289d47fea96ff1", null ],
+      [ "neforce::regex_option::caseless", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fba3ac668fa7e05d62e3a98a8322b58c9d5", null ],
+      [ "neforce::regex_option::dollar_endonly", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fbaee5d8131b114b68f0a7aed7435b10b04", null ],
+      [ "neforce::regex_option::dotall", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fba0fdce9eea3ed7233d20492751a845c01", null ],
+      [ "neforce::regex_option::dupnames", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fba374feb0bd9c3a1ca61a529ccc4f60c6a", null ],
+      [ "neforce::regex_option::extended", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fbad3e78e3d3b68cb0fbd9f66dcaef93cea", null ],
+      [ "neforce::regex_option::firstline", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fbaa8e2dffd07575e297f7b58007779562b", null ],
+      [ "neforce::regex_option::match_unset_backref", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fba49c11091c2c95b0e074287da6733d573", null ],
+      [ "neforce::regex_option::multiline", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fbadfbce84c747c2c9d2627445fa0d8fa3b", null ],
+      [ "neforce::regex_option::no_auto_capture", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fba47a62436a8fbcac731d1c2760ab2e901", null ],
+      [ "neforce::regex_option::ucp", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fbaaffcd816bb3a272336e4409414ff10fb", null ],
+      [ "neforce::regex_option::ungreedy", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fbac908dbd0e6c4c5e0bddebb4f364146a6", null ],
+      [ "neforce::regex_option::utf", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fbaa7f38035beaefe30a11d6f601051230f", null ],
+      [ "neforce::regex_option::alt_circumflex", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fba1f12bdbfbcf1d661870854775fa0f3cd", null ],
+      [ "neforce::regex_option::literal", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fbaf0d674f1e0ed4292267f149c5983db02", null ],
+      [ "neforce::regex_option::ecmascript", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fba234844da087c7a401b93bdf3af6c983b", null ],
+      [ "neforce::regex_option::posix_extended", "group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fba4ff0f72f750722cfa7798fbaf120efc3", null ]
     ] ]
 ];

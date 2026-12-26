@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1views_1_1iota__adaptor" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::views::iota_adaptor</compoundname>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1iota__adaptor_1a41e3e08ce8bb0a317b51f2d96064b419" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -19,22 +20,47 @@
           <declname>start</declname>
         </param>
         <briefdescription>
+<para>从 start 开始的无限递增序列 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>start</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>起始值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>无界 <ref refid="classneforce_1_1ranges_1_1iota__view" kindref="compound">iota_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2058" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2058" bodyend="2060"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="499" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="499" bodyend="501"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1iota__adaptor_1aba45d265afb323daff831d3209995f70" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1iota__adaptor_1ae0c108f8071e377e89fc2a70975aa62e" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename T</type>
           </param>
+          <param>
+            <type>typename U</type>
+          </param>
         </templateparamlist>
         <type>auto</type>
         <definition>auto neforce::ranges::views::iota_adaptor::operator()</definition>
-        <argsstring>(T start, T bound) const</argsstring>
+        <argsstring>(T start, U bound) const</argsstring>
         <name>operator()</name>
         <qualifiedname>neforce::ranges::views::iota_adaptor::operator()</qualifiedname>
         <param>
@@ -42,26 +68,58 @@
           <declname>start</declname>
         </param>
         <param>
-          <type>T</type>
+          <type>U</type>
           <declname>bound</declname>
         </param>
+    <requiresclause><ref refid="group___convertible_checks_1ga0c9428cfa7f4367bab026a919ffebd7d" kindref="member">is_convertible_v</ref>&lt;U, T&gt;    </requiresclause>
         <briefdescription>
+<para>从 start 开始、以 bound 为上界的递增序列 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>start</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>起始值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bound</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上界（不含） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>有界 <ref refid="classneforce_1_1ranges_1_1iota__view" kindref="compound">iota_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2063" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2063" bodyend="2065"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="512" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="512" bodyend="514"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>iota 适配器，产生递增序列视图 </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2056" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2056" bodyend="2066"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="491" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="491" bodyend="515"/>
     <listofallmembers>
       <member refid="structneforce_1_1ranges_1_1views_1_1iota__adaptor_1a41e3e08ce8bb0a317b51f2d96064b419" prot="public" virt="non-virtual"><scope>neforce::ranges::views::iota_adaptor</scope><name>operator()</name></member>
-      <member refid="structneforce_1_1ranges_1_1views_1_1iota__adaptor_1aba45d265afb323daff831d3209995f70" prot="public" virt="non-virtual"><scope>neforce::ranges::views::iota_adaptor</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1views_1_1iota__adaptor_1ae0c108f8071e377e89fc2a70975aa62e" prot="public" virt="non-virtual"><scope>neforce::ranges::views::iota_adaptor</scope><name>operator()</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

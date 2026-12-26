@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::tui::renderer类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1tui_1_1renderer.html','','classneforce_1_1tui_1_1renderer-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1tui_1_1renderer.html','','classneforce_1_1tui_1_1renderer-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -104,27 +125,31 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a50165330444cb09e2822b9366df26e66"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
 <tr class="memitem:a6223cbe571d927cdc2140743fc49c0fb" id="r_a6223cbe571d927cdc2140743fc49c0fb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6223cbe571d927cdc2140743fc49c0fb">render</a> (const <a class="el" href="classneforce_1_1tui_1_1element.html">element</a> &amp;tree, const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1tui_1_1layout__rect.html">layout_rect</a> &gt; &amp;layout, bool has_focus)</td></tr>
 <tr class="memdesc:a6223cbe571d927cdc2140743fc49c0fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">渲染元素树  <br /></td></tr>
+<tr class="memitem:a906d3f34c6ca2dca93ba0e41e84076d7" id="r_a906d3f34c6ca2dca93ba0e41e84076d7"><td class="memItemLeft">const <a class="el" href="structneforce_1_1tui_1_1render__stats.html">render_stats</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a906d3f34c6ca2dca93ba0e41e84076d7">stats</a> () const noexcept</td></tr>
+<tr class="memdesc:a906d3f34c6ca2dca93ba0e41e84076d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取渲染统计  <br /></td></tr>
 <tr class="memitem:a0226e47652e32957b932a2808b807e3d" id="r_a0226e47652e32957b932a2808b807e3d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0226e47652e32957b932a2808b807e3d">set_term_size</a> (int w, int h)</td></tr>
 <tr class="memdesc:a0226e47652e32957b932a2808b807e3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">更新终端尺寸  <br /></td></tr>
 <tr class="memitem:a4f75734151e55d940caf10ee03399ed5" id="r_a4f75734151e55d940caf10ee03399ed5"><td class="memItemLeft">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1tui_1_1scrollbar__hit.html">scrollbar_hit</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4f75734151e55d940caf10ee03399ed5">scrollbar_hits</a> () const noexcept</td></tr>
 <tr class="memdesc:a4f75734151e55d940caf10ee03399ed5"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取本次渲染收集的滚动条命中信息  <br /></td></tr>
-<tr class="memitem:a1c08bfdaef3bcb115e40aba7dba79875" id="r_a1c08bfdaef3bcb115e40aba7dba79875"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1c08bfdaef3bcb115e40aba7dba79875">render_text_block</a> (int x, int y, int w, int h, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;text, const <a class="el" href="structneforce_1_1tui_1_1style.html">tui::style</a> &amp;<a class="el" href="structneforce_1_1tui_1_1style.html">style</a>, <a class="el" href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4">style::wrap_mode</a> wm, int *out_end_x=nullptr, int *out_end_y=nullptr)</td></tr>
-<tr class="memdesc:a1c08bfdaef3bcb115e40aba7dba79875"><td class="mdescLeft">&#160;</td><td class="mdescRight">渲染文本块  <br /></td></tr>
-<tr class="memitem:af789e4ef8ee107131fadb900741b64a4" id="r_af789e4ef8ee107131fadb900741b64a4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af789e4ef8ee107131fadb900741b64a4">apply_border</a> (int x, int y, int w, int h, enum <a class="el" href="structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41">style::border</a> <a class="el" href="group___t_u_i.html#ga0a13d9cf3726ef8d4e7820b63891f078">border</a>, const _NEFORCE <a class="el" href="group___t_u_i.html#ga5a6710b179fd24c551c9b1c8c1719f0d">color</a> &amp;c)</td></tr>
+<tr class="memitem:a63fd86f58226068917982c8f6ef7e029" id="r_a63fd86f58226068917982c8f6ef7e029"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a63fd86f58226068917982c8f6ef7e029">render_text_block</a> (int x, int y, int w, int h, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;text, const <a class="el" href="structneforce_1_1tui_1_1style.html">tui::style</a> &amp;style, <a class="el" href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4">style::wrap_mode</a> wm, int *out_end_x=nullptr, int *out_end_y=nullptr, int scroll_row=0, const <a class="el" href="classneforce_1_1tui_1_1element.html">element</a> *owner=nullptr)</td></tr>
+<tr class="memdesc:a63fd86f58226068917982c8f6ef7e029"><td class="mdescLeft">&#160;</td><td class="mdescRight">渲染文本块  <br /></td></tr>
+<tr class="memitem:a799c39a2297363531cb2e6af2a491b81" id="r_a799c39a2297363531cb2e6af2a491b81"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a799c39a2297363531cb2e6af2a491b81">render_rich_text</a> (int x, int y, int w, int h, const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1tui_1_1text__span.html">text_span</a> &gt; &amp;spans, const <a class="el" href="structneforce_1_1tui_1_1style.html">tui::style</a> &amp;style, <a class="el" href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4">style::wrap_mode</a> wm, int *out_end_x=nullptr, int *out_end_y=nullptr, const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1tui_1_1text__span.html">text_span</a> &gt; *hang=nullptr, int hang_cols=0, const <a class="el" href="classneforce_1_1tui_1_1element.html">element</a> *owner=nullptr)</td></tr>
+<tr class="memdesc:a799c39a2297363531cb2e6af2a491b81"><td class="mdescLeft">&#160;</td><td class="mdescRight">渲染富文本块  <br /></td></tr>
+<tr class="memitem:af789e4ef8ee107131fadb900741b64a4" id="r_af789e4ef8ee107131fadb900741b64a4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af789e4ef8ee107131fadb900741b64a4">apply_border</a> (int x, int y, int w, int h, enum <a class="el" href="structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41">style::border</a> border, const _NEFORCE <a class="el" href="group___t_u_i.html#ga5a6710b179fd24c551c9b1c8c1719f0d">color</a> &amp;c)</td></tr>
 <tr class="memdesc:af789e4ef8ee107131fadb900741b64a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">绘制边框  <br /></td></tr>
-<tr class="memitem:abd3213ff84c16356be99681da54d0dae" id="r_abd3213ff84c16356be99681da54d0dae"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abd3213ff84c16356be99681da54d0dae">apply_style_to_cell</a> (<a class="el" href="structneforce_1_1tui_1_1cell.html">cell</a> &amp;<a class="el" href="structneforce_1_1tui_1_1cell.html">cell</a>, const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;<a class="el" href="structneforce_1_1tui_1_1style.html">style</a>)</td></tr>
+<tr class="memitem:abd3213ff84c16356be99681da54d0dae" id="r_abd3213ff84c16356be99681da54d0dae"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abd3213ff84c16356be99681da54d0dae">apply_style_to_cell</a> (cell &amp;cell, const style &amp;style)</td></tr>
 <tr class="memdesc:abd3213ff84c16356be99681da54d0dae"><td class="mdescLeft">&#160;</td><td class="mdescRight">将样式字段应用到 cell  <br /></td></tr>
-<tr class="memitem:a7652c43f5473169bb87685aaf2d1d3ba" id="r_a7652c43f5473169bb87685aaf2d1d3ba"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7652c43f5473169bb87685aaf2d1d3ba">render_button</a> (int x, int y, int w, int h, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;label, const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;<a class="el" href="structneforce_1_1tui_1_1style.html">style</a>, const <a class="el" href="structneforce_1_1tui_1_1theme.html">tui::theme</a> &amp;<a class="el" href="structneforce_1_1tui_1_1theme.html">theme</a>, <a class="el" href="structneforce_1_1tui_1_1style.html#a69e17ecb9916e10ebeebeed2140eed0d">style::variant</a> <a class="el" href="structneforce_1_1variant.html">variant</a>)</td></tr>
+<tr class="memitem:a7652c43f5473169bb87685aaf2d1d3ba" id="r_a7652c43f5473169bb87685aaf2d1d3ba"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7652c43f5473169bb87685aaf2d1d3ba">render_button</a> (int x, int y, int w, int h, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;label, const style &amp;style, const <a class="el" href="structneforce_1_1tui_1_1theme.html">tui::theme</a> &amp;theme, <a class="el" href="structneforce_1_1tui_1_1style.html#a69e17ecb9916e10ebeebeed2140eed0d">style::variant</a> variant)</td></tr>
 <tr class="memdesc:a7652c43f5473169bb87685aaf2d1d3ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">渲染按钮  <br /></td></tr>
-<tr class="memitem:a1cb996a83bf1f8fb0f5dec888fd75ba4" id="r_a1cb996a83bf1f8fb0f5dec888fd75ba4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1cb996a83bf1f8fb0f5dec888fd75ba4">render_checkbox</a> (int x, int y, int w, int h, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;label, bool checked, const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;<a class="el" href="structneforce_1_1tui_1_1style.html">style</a>)</td></tr>
+<tr class="memitem:a1cb996a83bf1f8fb0f5dec888fd75ba4" id="r_a1cb996a83bf1f8fb0f5dec888fd75ba4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1cb996a83bf1f8fb0f5dec888fd75ba4">render_checkbox</a> (int x, int y, int w, int h, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;label, bool checked, const style &amp;style)</td></tr>
 <tr class="memdesc:a1cb996a83bf1f8fb0f5dec888fd75ba4"><td class="mdescLeft">&#160;</td><td class="mdescRight">渲染复选框  <br /></td></tr>
 <tr class="memitem:aaeb0e01503ca320574ba651568385498" id="r_aaeb0e01503ca320574ba651568385498"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aaeb0e01503ca320574ba651568385498">render_separator</a> (int x, int y, int w)</td></tr>
 <tr class="memdesc:aaeb0e01503ca320574ba651568385498"><td class="mdescLeft">&#160;</td><td class="mdescRight">渲染分隔线  <br /></td></tr>
 <tr class="memitem:a72ef6ff4635c4bc61fa1a2ab5ed67f35" id="r_a72ef6ff4635c4bc61fa1a2ab5ed67f35"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a72ef6ff4635c4bc61fa1a2ab5ed67f35">apply_clear</a> (int x, int y, int w, int h)</td></tr>
 <tr class="memdesc:a72ef6ff4635c4bc61fa1a2ab5ed67f35"><td class="mdescLeft">&#160;</td><td class="mdescRight">清除指定区域  <br /></td></tr>
-<tr class="memitem:a342424404fa00429ee9b4fa56cd34216" id="r_a342424404fa00429ee9b4fa56cd34216"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a342424404fa00429ee9b4fa56cd34216">apply_text</a> (int x, int y, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;text, const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;<a class="el" href="structneforce_1_1tui_1_1style.html">style</a>)</td></tr>
+<tr class="memitem:a342424404fa00429ee9b4fa56cd34216" id="r_a342424404fa00429ee9b4fa56cd34216"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a342424404fa00429ee9b4fa56cd34216">apply_text</a> (int x, int y, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;text, const style &amp;style)</td></tr>
 <tr class="memdesc:a342424404fa00429ee9b4fa56cd34216"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入文本  <br /></td></tr>
-<tr class="memitem:a6d44c863a7fd754585cb375f6150670d" id="r_a6d44c863a7fd754585cb375f6150670d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6d44c863a7fd754585cb375f6150670d">apply_text</a> (int x, int y, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;text, const <a class="el" href="structneforce_1_1tui_1_1style.html">style</a> &amp;<a class="el" href="structneforce_1_1tui_1_1style.html">style</a>, int max_x)</td></tr>
+<tr class="memitem:a6d44c863a7fd754585cb375f6150670d" id="r_a6d44c863a7fd754585cb375f6150670d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6d44c863a7fd754585cb375f6150670d">apply_text</a> (int x, int y, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;text, const style &amp;style, int max_x)</td></tr>
 <tr class="memdesc:a6d44c863a7fd754585cb375f6150670d"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入文本  <br /></td></tr>
 <tr class="memitem:a4015d89377a7f2179061086dd376563d" id="r_a4015d89377a7f2179061086dd376563d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4015d89377a7f2179061086dd376563d">clear_element_area</a> (const <a class="el" href="classneforce_1_1tui_1_1element.html">element</a> &amp;el, const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1tui_1_1layout__rect.html">layout_rect</a> &gt; &amp;layout, int &amp;idx)</td></tr>
 <tr class="memdesc:a4015d89377a7f2179061086dd376563d"><td class="mdescLeft">&#160;</td><td class="mdescRight">清除元素树中所有叶子元素区域  <br /></td></tr>
@@ -133,7 +158,7 @@ Public 成员函数</h2></td></tr>
 <div class="textblock"><p>元素树渲染器 </p>
 <p>将元素树与布局结果渲染到 screen 帧缓冲区。 负责文本换行、边框绘制、样式应用、滚动条绘制等。 </p>
 
-<p class="definition">在文件 <a class="el" href="renderer_8hpp_source.html">renderer.hpp</a> 第 <a class="el" href="renderer_8hpp_source.html#l00051">51</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="renderer_8hpp_source.html">renderer.hpp</a> 第 <a class="el" href="renderer_8hpp_source.html#l00061">61</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="a50165330444cb09e2822b9366df26e66" name="a50165330444cb09e2822b9366df26e66"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a50165330444cb09e2822b9366df26e66">&#9670;&#160;</a></span>renderer()</h2>
@@ -230,7 +255,7 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="element_8hpp_source.html#l00349">neforce::tui::border()</a> , 以及 <a class="el" href="element_8hpp_source.html#l00329">neforce::tui::color()</a>.</p>
+<p class="reference">引用了 <a class="el" href="element_8hpp_source.html#l00678">neforce::tui::border()</a> , 以及 <a class="el" href="element_8hpp_source.html#l00658">neforce::tui::color()</a>.</p>
 
 </div>
 </div>
@@ -594,6 +619,93 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
+<a id="a799c39a2297363531cb2e6af2a491b81" name="a799c39a2297363531cb2e6af2a491b81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a799c39a2297363531cb2e6af2a491b81">&#9670;&#160;</a></span>render_rich_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::renderer::render_rich_text </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>h</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1tui_1_1text__span.html">text_span</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>spans</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1tui_1_1style.html">tui::style</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>style</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4">style::wrap_mode</a></td>          <td class="paramname"><span class="paramname"><em>wm</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>out_end_x</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>out_end_y</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1tui_1_1text__span.html">text_span</a> &gt; *</td>          <td class="paramname"><span class="paramname"><em>hang</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>hang_cols</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1tui_1_1element.html">element</a> *</td>          <td class="paramname"><span class="paramname"><em>owner</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>渲染富文本块 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>起始列 </td></tr>
+    <tr><td class="paramname">y</td><td>起始行 </td></tr>
+    <tr><td class="paramname">w</td><td>宽度约束 </td></tr>
+    <tr><td class="paramname">h</td><td>高度约束 </td></tr>
+    <tr><td class="paramname">spans</td><td>富文本片段列表 </td></tr>
+    <tr><td class="paramname">style</td><td>基础样式，片段样式在其之上合并 </td></tr>
+    <tr><td class="paramname">wm</td><td>换行模式 </td></tr>
+    <tr><td class="paramname">out_end_x</td><td>输出结束列 </td></tr>
+    <tr><td class="paramname">out_end_y</td><td>输出结束行 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="aaeb0e01503ca320574ba651568385498" name="aaeb0e01503ca320574ba651568385498"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaeb0e01503ca320574ba651568385498">&#9670;&#160;</a></span>render_separator()</h2>
 
@@ -630,8 +742,8 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="a1c08bfdaef3bcb115e40aba7dba79875" name="a1c08bfdaef3bcb115e40aba7dba79875"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1c08bfdaef3bcb115e40aba7dba79875">&#9670;&#160;</a></span>render_text_block()</h2>
+<a id="a63fd86f58226068917982c8f6ef7e029" name="a63fd86f58226068917982c8f6ef7e029"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63fd86f58226068917982c8f6ef7e029">&#9670;&#160;</a></span>render_text_block()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -679,7 +791,17 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>out_end_y</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>out_end_y</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>scroll_row</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1tui_1_1element.html">element</a> *</td>          <td class="paramname"><span class="paramname"><em>owner</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -728,7 +850,7 @@ Public 成员函数</h2></td></tr>
 <p>获取本次渲染收集的滚动条命中信息 </p>
 <dl class="section return"><dt>返回</dt><dd>滚动条命中列表 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="renderer_8hpp_source.html">renderer.hpp</a> 第 <a class="el" href="renderer_8hpp_source.html#l00084">84</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="renderer_8hpp_source.html">renderer.hpp</a> 第 <a class="el" href="renderer_8hpp_source.html#l00100">100</a> 行定义.</p>
 
 </div>
 </div>
@@ -768,7 +890,37 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="renderer_8hpp_source.html">renderer.hpp</a> 第 <a class="el" href="renderer_8hpp_source.html#l00075">75</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="renderer_8hpp_source.html">renderer.hpp</a> 第 <a class="el" href="renderer_8hpp_source.html#l00091">91</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a906d3f34c6ca2dca93ba0e41e84076d7" name="a906d3f34c6ca2dca93ba0e41e84076d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a906d3f34c6ca2dca93ba0e41e84076d7">&#9670;&#160;</a></span>stats()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1tui_1_1render__stats.html">render_stats</a> &amp; neforce::tui::renderer::stats </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取渲染统计 </p>
+<dl class="section return"><dt>返回</dt><dd>统计快照 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="renderer_8hpp_source.html">renderer.hpp</a> 第 <a class="el" href="renderer_8hpp_source.html#l00084">84</a> 行定义.</p>
 
 </div>
 </div>
@@ -789,7 +941,7 @@ Public 成员函数</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><a href="classneforce_1_1tui_1_1renderer.html">renderer</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

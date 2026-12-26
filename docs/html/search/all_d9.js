@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['颜色分量定义_0',['颜色分量定义',['../group___color.html#color_components',1,'']]],
-  ['颜色_1',['颜色',['../group___color.html',1,'']]]
+  ['队列_0',['Linux IO 队列',['../group___i_o_queue.html',1,'']]]
 ];

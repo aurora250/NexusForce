@@ -1,0 +1,213 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: streaming_text.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('streaming__text_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">streaming_text.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="streaming__text_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_TUI_COMPONENT_STREAMING_TEXT_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_TUI_COMPONENT_STREAMING_TEXT_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="component_8hpp.html">NeForce/tui/component/component.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="element_8hpp.html">NeForce/tui/dom/element.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_TUI__</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_COMPONENTS__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="foldopen" id="foldopen00030" data-start="{" data-end="};">
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html">   30</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html">streaming_text_option</a> {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html#ab0bbe9e1cf7a7d7f5353ba62001d0e06">   31</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html#ab0bbe9e1cf7a7d7f5353ba62001d0e06">style</a>;                                         </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html#a1f066b8989533385cfdcbcfbad1f6117">   32</a></span>    <a class="code hl_enumeration" href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4">tui::style::wrap_mode</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html#a1f066b8989533385cfdcbcfbad1f6117">wrap</a> = <a class="code hl_enumvalue" href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4ac47d187067c6cf953245f128b5fde62a">tui::style::wrap_mode::word</a>; </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html#a1766fb527af8a94ff888a7d74cb8224f">   33</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html#a1766fb527af8a94ff888a7d74cb8224f">max_bytes</a> = 1U &lt;&lt; 20U;                             </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>};</div>
+</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="};">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html">   47</a></span><span class="keyword">class </span>NEFORCE_API streaming_text_view final : <span class="keyword">public</span> <a class="code hl_function" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    streaming_text_view() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#ada7fc3b2fa085b4d2274f160d612ef74">   55</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#ada7fc3b2fa085b4d2274f160d612ef74">streaming_text_view</a>(<a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html">streaming_text_option</a> opt);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#ac3b244187f03f35f56a7cbdee9859cff">   61</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#ac3b244187f03f35f56a7cbdee9859cff">append</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> chunk);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a73102bfb8d5070c7c8029f1c333fffc4">   66</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a73102bfb8d5070c7c8029f1c333fffc4">commit</a>();</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a90b3362bddccfbcdb4a56882e8b21f08">   71</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a90b3362bddccfbcdb4a56882e8b21f08">clear</a>();</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a0a5b1086ced4bb8c9363c7c9202e918c">   77</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a0a5b1086ced4bb8c9363c7c9202e918c">text</a>() const noexcept;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a48c6b4f851cda69edbb1577fce537bcd">   83</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a48c6b4f851cda69edbb1577fce537bcd">pending</a>() const noexcept { <span class="keywordflow">return</span> !pending_.empty(); }</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#af9ae4b8a976cf5ba76e3321974b437c2">   89</a></span>    <a class="code hl_class" href="classneforce_1_1tui_1_1state.html">state&lt;string&gt;</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#af9ae4b8a976cf5ba76e3321974b437c2">text_state</a>() noexcept { <span class="keywordflow">return</span> *text_; }</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a37f96f5b921e3d2af61eb6c5a6f02741">   91</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a37f96f5b921e3d2af61eb6c5a6f02741">setup</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a6ef3c164d4b3b4d3e2f199636a4b6b1b">   93</a></span>    <a class="code hl_class" href="classneforce_1_1tui_1_1element.html">element</a> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a6ef3c164d4b3b4d3e2f199636a4b6b1b">render</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a34cd16ae228e4556208580188bb5cb9f">   95</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a34cd16ae228e4556208580188bb5cb9f">on_animation</a>(<a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> delta) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html">streaming_text_option</a> opt_;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <a class="code hl_class" href="classneforce_1_1tui_1_1state.html">state&lt;string&gt;</a>* text_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordtype">string</span> pending_;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>};</div>
+</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="group___components.html#gaea8a4dc9e61572df08960aeffa2ccead">  108</a></span><a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;component_base&gt;</a> NEFORCE_API <a class="code hl_function" href="group___components.html#gaea8a4dc9e61572df08960aeffa2ccead">streaming_text</a>(<a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html">streaming_text_option</a> opt = <a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html">streaming_text_option</a>{});</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> <span class="comment">// Components</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> <span class="comment">// TUI</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>NEFORCE_END_COMPONENTS__</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_COMPONENT_STREAMING_TEXT_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1component__base_html_a9e470e8dfb4b42d81d6d6b33d4535c63"><div class="ttname"><a href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">neforce::tui::component_base::component_base</a></div><div class="ttdeci">component_base()</div><div class="ttdoc">构造组件基类</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1streaming__text__view_html_a0a5b1086ced4bb8c9363c7c9202e918c"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a0a5b1086ced4bb8c9363c7c9202e918c">neforce::tui::components::streaming_text_view::text</a></div><div class="ttdeci">string_view text() const noexcept</div><div class="ttdoc">当前已提交文本</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1streaming__text__view_html_a34cd16ae228e4556208580188bb5cb9f"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a34cd16ae228e4556208580188bb5cb9f">neforce::tui::components::streaming_text_view::on_animation</a></div><div class="ttdeci">void on_animation(milliseconds delta) override</div><div class="ttdoc">动画帧回调</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1streaming__text__view_html_a37f96f5b921e3d2af61eb6c5a6f02741"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a37f96f5b921e3d2af61eb6c5a6f02741">neforce::tui::components::streaming_text_view::setup</a></div><div class="ttdeci">void setup() override</div><div class="ttdoc">挂载回调</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1streaming__text__view_html_a48c6b4f851cda69edbb1577fce537bcd"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a48c6b4f851cda69edbb1577fce537bcd">neforce::tui::components::streaming_text_view::pending</a></div><div class="ttdeci">bool pending() const noexcept</div><div class="ttdoc">是否还有未提交的缓冲</div><div class="ttdef"><b>定义</b> <a href="#l00083">streaming_text.hpp:83</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1streaming__text__view_html_a6ef3c164d4b3b4d3e2f199636a4b6b1b"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a6ef3c164d4b3b4d3e2f199636a4b6b1b">neforce::tui::components::streaming_text_view::render</a></div><div class="ttdeci">element render() override</div><div class="ttdoc">声明式渲染</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1streaming__text__view_html_a73102bfb8d5070c7c8029f1c333fffc4"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a73102bfb8d5070c7c8029f1c333fffc4">neforce::tui::components::streaming_text_view::commit</a></div><div class="ttdeci">void commit()</div><div class="ttdoc">把缓冲提交到状态并请求重渲染</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1streaming__text__view_html_a90b3362bddccfbcdb4a56882e8b21f08"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a90b3362bddccfbcdb4a56882e8b21f08">neforce::tui::components::streaming_text_view::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">清空文本与缓冲</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1streaming__text__view_html_ac3b244187f03f35f56a7cbdee9859cff"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#ac3b244187f03f35f56a7cbdee9859cff">neforce::tui::components::streaming_text_view::append</a></div><div class="ttdeci">void append(string_view chunk)</div><div class="ttdoc">追加文本</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1streaming__text__view_html_ada7fc3b2fa085b4d2274f160d612ef74"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#ada7fc3b2fa085b4d2274f160d612ef74">neforce::tui::components::streaming_text_view::streaming_text_view</a></div><div class="ttdeci">streaming_text_view(streaming_text_option opt)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1streaming__text__view_html_af9ae4b8a976cf5ba76e3321974b437c2"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#af9ae4b8a976cf5ba76e3321974b437c2">neforce::tui::components::streaming_text_view::text_state</a></div><div class="ttdeci">state&lt; string &gt; &amp; text_state() noexcept</div><div class="ttdoc">获取文本状态</div><div class="ttdef"><b>定义</b> <a href="#l00089">streaming_text.hpp:89</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1element_html"><div class="ttname"><a href="classneforce_1_1tui_1_1element.html">neforce::tui::element</a></div><div class="ttdoc">虚拟UI元素</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00049">element.hpp:49</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1state_html"><div class="ttname"><a href="classneforce_1_1tui_1_1state.html">neforce::tui::state</a></div><div class="ttdoc">响应式状态变量</div><div class="ttdef"><b>定义</b> <a href="state_8hpp_source.html#l00035">state.hpp:35</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="acomponent_8hpp_html"><div class="ttname"><a href="component_8hpp.html">component.hpp</a></div><div class="ttdoc">TUI组件基类</div></div>
+<div class="ttc" id="aelement_8hpp_html"><div class="ttname"><a href="element_8hpp.html">element.hpp</a></div><div class="ttdoc">虚拟UI元素</div></div>
+<div class="ttc" id="agroup___components_html_gaea8a4dc9e61572df08960aeffa2ccead"><div class="ttname"><a href="group___components.html#gaea8a4dc9e61572df08960aeffa2ccead">neforce::tui::components::streaming_text</a></div><div class="ttdeci">unique_ptr&lt; component_base &gt; streaming_text(streaming_text_option opt=streaming_text_option{})</div><div class="ttdoc">创建流式文本组件</div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1streaming__text__option_html"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html">neforce::tui::components::streaming_text_option</a></div><div class="ttdoc">流式文本配置</div><div class="ttdef"><b>定义</b> <a href="#l00030">streaming_text.hpp:30</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1streaming__text__option_html_a1766fb527af8a94ff888a7d74cb8224f"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html#a1766fb527af8a94ff888a7d74cb8224f">neforce::tui::components::streaming_text_option::max_bytes</a></div><div class="ttdeci">size_t max_bytes</div><div class="ttdoc">缓冲上限，超出后丢弃最早内容</div><div class="ttdef"><b>定义</b> <a href="#l00033">streaming_text.hpp:33</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1streaming__text__option_html_a1f066b8989533385cfdcbcfbad1f6117"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html#a1f066b8989533385cfdcbcfbad1f6117">neforce::tui::components::streaming_text_option::wrap</a></div><div class="ttdeci">tui::style::wrap_mode wrap</div><div class="ttdoc">换行模式</div><div class="ttdef"><b>定义</b> <a href="#l00032">streaming_text.hpp:32</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1streaming__text__option_html_ab0bbe9e1cf7a7d7f5353ba62001d0e06"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1streaming__text__option.html#ab0bbe9e1cf7a7d7f5353ba62001d0e06">neforce::tui::components::streaming_text_option::style</a></div><div class="ttdeci">tui::style style</div><div class="ttdoc">文本样式</div><div class="ttdef"><b>定义</b> <a href="#l00031">streaming_text.hpp:31</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html">neforce::tui::style</a></div><div class="ttdoc">样式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00026">style.hpp:26</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html_aa500f23e2f8cfb586733561897fe2ad4"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4">neforce::tui::style::wrap_mode</a></div><div class="ttdeci">wrap_mode</div><div class="ttdoc">文本换行模式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00101">style.hpp:101</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html_aa500f23e2f8cfb586733561897fe2ad4ac47d187067c6cf953245f128b5fde62a"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html#aa500f23e2f8cfb586733561897fe2ad4ac47d187067c6cf953245f128b5fde62a">neforce::tui::style::wrap_mode::word</a></div><div class="ttdeci">@ word</div><div class="ttdoc">按单词边界换行</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00103">style.hpp:103</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>component</b></li><li class="navelem"><a href="streaming__text_8hpp.html">streaming_text.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

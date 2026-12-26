@@ -1,0 +1,409 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1ssl__session__cache" kind="class" language="C++" prot="public">
+    <compoundname>neforce::ssl_session_cache</compoundname>
+    <includes refid="ssl__session__cache_8hpp" local="no">ssl_session_cache.hpp</includes>
+    <innerclass refid="structneforce_1_1ssl__session__cache_1_1stats" prot="public">neforce::ssl_session_cache::stats</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1ssl__session__cache_1af1501f7a82014e54b488e3c7597564ab" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::ssl_session_cache::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>neforce::ssl_session_cache::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="33" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ssl__session__cache_1a6c69ba24b55f0202b784ae910c3714fa" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1tls__session" kindref="compound">tls_session</ref> &gt; &gt; &gt;</type>
+        <definition>flat_unordered_map&lt;string, vector&lt;shared_ptr&lt;tls_session&gt; &gt; &gt; neforce::ssl_session_cache::sessions_</definition>
+        <argsstring></argsstring>
+        <name>sessions_</name>
+        <qualifiedname>neforce::ssl_session_cache::sessions_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="34" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ssl__session__cache_1a7b8de4f55efcc3410bcf8d7a5cd22e62" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::ssl_session_cache::hits_</definition>
+        <argsstring></argsstring>
+        <name>hits_</name>
+        <qualifiedname>neforce::ssl_session_cache::hits_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="35" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" bodystart="35" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ssl__session__cache_1a861d64f566d52426362e0cc10307bfb6" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::ssl_session_cache::misses_</definition>
+        <argsstring></argsstring>
+        <name>misses_</name>
+        <qualifiedname>neforce::ssl_session_cache::misses_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="36" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" bodystart="36" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ssl__session__cache_1a9dafdd7f6e5d4c89482787b905f1a641" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::ssl_session_cache::stored_</definition>
+        <argsstring></argsstring>
+        <name>stored_</name>
+        <qualifiedname>neforce::ssl_session_cache::stored_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="37" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" bodystart="37" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ssl__session__cache_1ab626bd8b34a514854c485f881083b2ef" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::ssl_session_cache::evicted_</definition>
+        <argsstring></argsstring>
+        <name>evicted_</name>
+        <qualifiedname>neforce::ssl_session_cache::evicted_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="38" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" bodystart="38" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ssl__session__cache_1a106e624a03cb2944c60b6b561eafa407" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::ssl_session_cache::expired_</definition>
+        <argsstring></argsstring>
+        <name>expired_</name>
+        <qualifiedname>neforce::ssl_session_cache::expired_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="39" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" bodystart="39" bodyend="39"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1ssl__session__cache_1a02e89eb605ca5a31ed764463fccad44a" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1tls__session" kindref="compound">tls_session</ref> &gt;</type>
+        <definition>shared_ptr&lt; tls_session &gt; neforce::ssl_session_cache::take</definition>
+        <argsstring>(const string &amp;host, ports port)</argsstring>
+        <name>take</name>
+        <qualifiedname>neforce::ssl_session_cache::take</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>host</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1ports" kindref="compound">ports</ref></type>
+          <declname>port</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="41" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__session__cache_1a45ce05265d681a874163aab609658b7f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_session_cache::purge_expired_locked</definition>
+        <argsstring>(vector&lt; shared_ptr&lt; tls_session &gt; &gt; &amp;slot)</argsstring>
+        <name>purge_expired_locked</name>
+        <qualifiedname>neforce::ssl_session_cache::purge_expired_locked</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1tls__session" kindref="compound">tls_session</ref> &gt; &gt; &amp;</type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="42" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1ssl__session__cache_1ae3fb59aa065c83300be80879242a45bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::ssl_session_cache::ssl_session_cache</definition>
+        <argsstring>()=default</argsstring>
+        <name>ssl_session_cache</name>
+        <qualifiedname>neforce::ssl_session_cache::ssl_session_cache</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="45" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__session__cache_1a531953c62dab54a1aa0fb284b95291bd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::ssl_session_cache::~ssl_session_cache</definition>
+        <argsstring>()</argsstring>
+        <name>~ssl_session_cache</name>
+        <qualifiedname>neforce::ssl_session_cache::~ssl_session_cache</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="46" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__session__cache_1a003245660962e6e7b4e7156a451b6489" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::ssl_session_cache::ssl_session_cache</definition>
+        <argsstring>(const ssl_session_cache &amp;)=delete</argsstring>
+        <name>ssl_session_cache</name>
+        <qualifiedname>neforce::ssl_session_cache::ssl_session_cache</qualifiedname>
+        <param>
+          <type>const ssl_session_cache &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="48" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__session__cache_1af6ba9c9ac8a82dd2e0d341b4059b52bb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ssl_session_cache &amp;</type>
+        <definition>ssl_session_cache &amp; neforce::ssl_session_cache::operator=</definition>
+        <argsstring>(const ssl_session_cache &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::ssl_session_cache::operator=</qualifiedname>
+        <param>
+          <type>const ssl_session_cache &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="49" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__session__cache_1ad556891d1de3a6bde9b957427a78048a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::ssl_session_cache::ssl_session_cache</definition>
+        <argsstring>(ssl_session_cache &amp;&amp;)=delete</argsstring>
+        <name>ssl_session_cache</name>
+        <qualifiedname>neforce::ssl_session_cache::ssl_session_cache</qualifiedname>
+        <param>
+          <type>ssl_session_cache &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="50" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__session__cache_1a21c8ccd9b82f739c61422c3275462972" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ssl_session_cache &amp;</type>
+        <definition>ssl_session_cache &amp; neforce::ssl_session_cache::operator=</definition>
+        <argsstring>(ssl_session_cache &amp;&amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::ssl_session_cache::operator=</qualifiedname>
+        <param>
+          <type>ssl_session_cache &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="51" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__session__cache_1a2b6065f2b67994160f67dbebfd4fd4aa" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1tls__session" kindref="compound">tls_session</ref> &gt;</type>
+        <definition>shared_ptr&lt; tls_session &gt; neforce::ssl_session_cache::acquire</definition>
+        <argsstring>(const string &amp;host, ports port)</argsstring>
+        <name>acquire</name>
+        <qualifiedname>neforce::ssl_session_cache::acquire</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>host</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1ports" kindref="compound">ports</ref></type>
+          <declname>port</declname>
+        </param>
+        <briefdescription>
+<para>取出并移除一张会话 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>host</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>主机名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>端口 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>会话，未命中返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="59" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__session__cache_1ad17f6b1063f42739f1326a9a70585ba4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_session_cache::store</definition>
+        <argsstring>(const string &amp;host, ports port, shared_ptr&lt; tls_session &gt; session)</argsstring>
+        <name>store</name>
+        <qualifiedname>neforce::ssl_session_cache::store</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>host</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1ports" kindref="compound">ports</ref></type>
+          <declname>port</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1tls__session" kindref="compound">tls_session</ref> &gt;</type>
+          <declname>session</declname>
+        </param>
+        <briefdescription>
+<para>保存会话 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>host</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>主机名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>端口 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>session</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>会话，空会话被忽略 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="67" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__session__cache_1a07634a4e9a1aad97387ac7c668773557" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>stats</type>
+        <definition>stats neforce::ssl_session_cache::get_stats</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_stats</name>
+        <qualifiedname>neforce::ssl_session_cache::get_stats</qualifiedname>
+        <briefdescription>
+<para>获取缓存统计 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>当前累计命中、未命中、写入与淘汰计数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="73" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__session__cache_1acff130303c974d15a5a9ebe13fad5158" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_session_cache::clear</definition>
+        <argsstring>()</argsstring>
+        <name>clear</name>
+        <qualifiedname>neforce::ssl_session_cache::clear</qualifiedname>
+        <briefdescription>
+<para>清空所有缓存会话 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="78" column="10"/>
+        <references refid="classneforce_1_1ssl__session__cache_1acff130303c974d15a5a9ebe13fad5158">clear</references>
+        <referencedby refid="classneforce_1_1ssl__session__cache_1acff130303c974d15a5a9ebe13fad5158">clear</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>跨连接复用 TLS 会话 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="note"><para>TLS 1.3 的 session ticket 在服务端默认按单次使用处理，多个并发连接不能共享同一张票据 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" line="22" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_session_cache.hpp" bodystart="22" bodyend="79"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1ssl__session__cache_1a2b6065f2b67994160f67dbebfd4fd4aa" prot="public" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>acquire</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1acff130303c974d15a5a9ebe13fad5158" prot="public" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>clear</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1ab626bd8b34a514854c485f881083b2ef" prot="private" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>evicted_</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1a106e624a03cb2944c60b6b561eafa407" prot="private" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>expired_</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1a07634a4e9a1aad97387ac7c668773557" prot="public" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>get_stats</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1a7b8de4f55efcc3410bcf8d7a5cd22e62" prot="private" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>hits_</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1a861d64f566d52426362e0cc10307bfb6" prot="private" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>misses_</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1af1501f7a82014e54b488e3c7597564ab" prot="private" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>mutex_</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1af6ba9c9ac8a82dd2e0d341b4059b52bb" prot="public" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1a21c8ccd9b82f739c61422c3275462972" prot="public" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1a45ce05265d681a874163aab609658b7f" prot="private" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>purge_expired_locked</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1a6c69ba24b55f0202b784ae910c3714fa" prot="private" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>sessions_</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1ae3fb59aa065c83300be80879242a45bf" prot="public" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>ssl_session_cache</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1a003245660962e6e7b4e7156a451b6489" prot="public" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>ssl_session_cache</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1ad556891d1de3a6bde9b957427a78048a" prot="public" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>ssl_session_cache</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1ad17f6b1063f42739f1326a9a70585ba4" prot="public" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>store</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1a9dafdd7f6e5d4c89482787b905f1a641" prot="private" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>stored_</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1a02e89eb605ca5a31ed764463fccad44a" prot="private" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>take</name></member>
+      <member refid="classneforce_1_1ssl__session__cache_1a531953c62dab54a1aa0fb284b95291bd" prot="public" virt="non-virtual"><scope>neforce::ssl_session_cache</scope><name>~ssl_session_cache</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

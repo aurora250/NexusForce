@@ -1,9 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1views_1_1take__adaptor" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::views::take_adaptor</compoundname>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1take__adaptor_1a89ad3cce1b839321ae794772180e9d13" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1take__adaptor_1a3f548824a1cb9bbd2f71ccb3916c1050" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename N</type>
@@ -18,15 +19,39 @@
           <type>N</type>
           <declname>count</declname>
         </param>
+    <requiresclause><ref refid="group___base_type_properties_1gae89b1cceebf060e6fc2c22b76bc69869" kindref="member">is_integral_v</ref>&lt;N&gt;    </requiresclause>
         <briefdescription>
+<para>绑定计数，得到可管道闭包 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>N</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>整型计数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>保留的元素个数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="structneforce_1_1ranges_1_1views_1_1take__adaptor__closure" kindref="compound">take_adaptor_closure&lt;N&gt;</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1932" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1932" bodyend="1934"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="232" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="232" bodyend="234"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1take__adaptor_1a0942289eda1633b0aabdc8525629a3bc" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1take__adaptor_1a9c7c029b926a50f2261d6113b9283098" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>Range</type>
@@ -50,23 +75,66 @@
           <type>N</type>
           <declname>count</declname>
         </param>
+    <requiresclause><ref refid="group___base_type_properties_1gae89b1cceebf060e6fc2c22b76bc69869" kindref="member">is_integral_v</ref>&lt;N&gt;    </requiresclause>
         <briefdescription>
+<para>直接取范围的前 count 个元素 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>范围类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>N</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>整型计数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源 <ref refid="conceptneforce_1_1ranges_1_1_range" kindref="compound">Range</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>保留的元素个数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>前 count 个元素构成的 <ref refid="classneforce_1_1ranges_1_1take__view" kindref="compound">take_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1938" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1938" bodyend="1940"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="246" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="246" bodyend="250"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>take 适配器，绑定计数得到闭包或直接截取范围前段 </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1929" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1929" bodyend="1941"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="223" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="223" bodyend="251"/>
     <listofallmembers>
-      <member refid="structneforce_1_1ranges_1_1views_1_1take__adaptor_1a89ad3cce1b839321ae794772180e9d13" prot="public" virt="non-virtual"><scope>neforce::ranges::views::take_adaptor</scope><name>operator()</name></member>
-      <member refid="structneforce_1_1ranges_1_1views_1_1take__adaptor_1a0942289eda1633b0aabdc8525629a3bc" prot="public" virt="non-virtual"><scope>neforce::ranges::views::take_adaptor</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1views_1_1take__adaptor_1a3f548824a1cb9bbd2f71ccb3916c1050" prot="public" virt="non-virtual"><scope>neforce::ranges::views::take_adaptor</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1views_1_1take__adaptor_1a9c7c029b926a50f2261d6113b9283098" prot="public" virt="non-virtual"><scope>neforce::ranges::views::take_adaptor</scope><name>operator()</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

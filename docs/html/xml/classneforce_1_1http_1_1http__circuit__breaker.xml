@@ -1,0 +1,278 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http__circuit__breaker" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::http_circuit_breaker</compoundname>
+    <includes refid="http__client__pool_8hpp" local="no">http_client_pool.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__circuit__breaker_1a175189d89b1f9363c78bd8357d06dadc" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::http_circuit_breaker::failure_threshold_</definition>
+        <argsstring></argsstring>
+        <name>failure_threshold_</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::failure_threshold_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="34" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__circuit__breaker_1a9ad585706e4c242226180f534cc016a7" prot="private" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::http::http_circuit_breaker::open_duration_</definition>
+        <argsstring></argsstring>
+        <name>open_duration_</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::open_duration_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="35" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__circuit__breaker_1ad2dcaa19643579276702847a837be756" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::http_circuit_breaker::half_open_max_</definition>
+        <argsstring></argsstring>
+        <name>half_open_max_</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::half_open_max_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="36" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__circuit__breaker_1aa46000103b8770c1678a60442a2f2a50" prot="private" static="no" mutable="no">
+        <type><ref refid="group___h_t_t_p_1ga547ae36cb4b1f7a5029fe2b6fb890c88" kindref="member">http_circuit_state</ref></type>
+        <definition>http_circuit_state neforce::http::http_circuit_breaker::state_</definition>
+        <argsstring></argsstring>
+        <name>state_</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::state_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="37" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__circuit__breaker_1a5b9d118f149a9c4e0ccbc1eb8d050cc4" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::http_circuit_breaker::failures_</definition>
+        <argsstring></argsstring>
+        <name>failures_</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::failures_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="38" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__circuit__breaker_1a0c086ab3bf53e5b0e2866171ea67c607" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::http_circuit_breaker::half_open_in_flight_</definition>
+        <argsstring></argsstring>
+        <name>half_open_in_flight_</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::half_open_in_flight_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="39" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__circuit__breaker_1a4f28ea60686fefdc4fa35462b3b15605" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">steady_clock::time_point</ref></type>
+        <definition>steady_clock::time_point neforce::http::http_circuit_breaker::opened_at_</definition>
+        <argsstring></argsstring>
+        <name>opened_at_</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::opened_at_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="40" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__circuit__breaker_1a94f3fada61fdace5421a74ea450822b2" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_circuit_breaker::http_circuit_breaker</definition>
+        <argsstring>(size_t failure_threshold=5, milliseconds open_duration=milliseconds(5000), size_t half_open_max=1)</argsstring>
+        <name>http_circuit_breaker</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::http_circuit_breaker</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>failure_threshold</declname>
+          <defval>5</defval>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>open_duration</declname>
+          <defval><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref>(5000)</defval>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>half_open_max</declname>
+          <defval>1</defval>
+        </param>
+        <briefdescription>
+<para>构造熔断器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>failure_threshold</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>连续失败阈值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>open_duration</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>熔断保持时长 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>half_open_max</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>半开状态允许的最大并发探测数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="49" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__circuit__breaker_1a3a764a0068a34bc9d0ad9df7f533728b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_circuit_breaker::allow</definition>
+        <argsstring>()</argsstring>
+        <name>allow</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::allow</qualifiedname>
+        <briefdescription>
+<para>申请一次调用许可 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>允许调用返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="56" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__circuit__breaker_1a0e705b487802dc27113711906aa38618" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_circuit_breaker::on_success</definition>
+        <argsstring>()</argsstring>
+        <name>on_success</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::on_success</qualifiedname>
+        <briefdescription>
+<para>记录成功 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="61" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__circuit__breaker_1aae96cb48f0b916ddda35a85293d65aec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_circuit_breaker::on_failure</definition>
+        <argsstring>()</argsstring>
+        <name>on_failure</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::on_failure</qualifiedname>
+        <briefdescription>
+<para>记录失败 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="66" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__circuit__breaker_1a9d00e62a5c266ac8396ca2c8f81d507e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_circuit_breaker::release_permit</definition>
+        <argsstring>()</argsstring>
+        <name>release_permit</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::release_permit</qualifiedname>
+        <briefdescription>
+<para>归还一次已申请的半开探测许可 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="71" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__circuit__breaker_1aeebc241317d48c0b5866842a8a605184" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___h_t_t_p_1ga547ae36cb4b1f7a5029fe2b6fb890c88" kindref="member">http_circuit_state</ref></type>
+        <definition>http_circuit_state neforce::http::http_circuit_breaker::state</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>state</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="73" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" bodystart="73" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__circuit__breaker_1a19467f4fa8b92ab47d56b5b8bcf66e0a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::http::http_circuit_breaker::failures</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>failures</name>
+        <qualifiedname>neforce::http::http_circuit_breaker::failures</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="75" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" bodystart="75" bodyend="75"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>连续失败熔断器 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="32" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" bodystart="32" bodyend="76"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1a3a764a0068a34bc9d0ad9df7f533728b" prot="public" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>allow</name></member>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1a175189d89b1f9363c78bd8357d06dadc" prot="private" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>failure_threshold_</name></member>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1a19467f4fa8b92ab47d56b5b8bcf66e0a" prot="public" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>failures</name></member>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1a5b9d118f149a9c4e0ccbc1eb8d050cc4" prot="private" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>failures_</name></member>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1a0c086ab3bf53e5b0e2866171ea67c607" prot="private" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>half_open_in_flight_</name></member>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1ad2dcaa19643579276702847a837be756" prot="private" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>half_open_max_</name></member>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1a94f3fada61fdace5421a74ea450822b2" prot="public" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>http_circuit_breaker</name></member>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1aae96cb48f0b916ddda35a85293d65aec" prot="public" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>on_failure</name></member>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1a0e705b487802dc27113711906aa38618" prot="public" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>on_success</name></member>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1a9ad585706e4c242226180f534cc016a7" prot="private" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>open_duration_</name></member>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1a4f28ea60686fefdc4fa35462b3b15605" prot="private" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>opened_at_</name></member>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1a9d00e62a5c266ac8396ca2c8f81d507e" prot="public" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>release_permit</name></member>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1aeebc241317d48c0b5866842a8a605184" prot="public" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>state</name></member>
+      <member refid="classneforce_1_1http_1_1http__circuit__breaker_1aa46000103b8770c1678a60442a2f2a50" prot="private" virt="non-virtual"><scope>neforce::http::http_circuit_breaker</scope><name>state_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

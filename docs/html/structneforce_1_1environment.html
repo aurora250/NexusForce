@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::environment类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1environment.html','','structneforce_1_1environment-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1environment.html','','structneforce_1_1environment-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -108,11 +129,11 @@ $(function(){initNavTree('structneforce_1_1environment.html','','structneforce_1
 <tr class="memdesc:a89db33129443326459f91c3f45cb28b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除环境变量  <br /></td></tr>
 <tr class="memitem:a65f3615bc678a8c72f6db4271a3ea765" id="r_a65f3615bc678a8c72f6db4271a3ea765"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a65f3615bc678a8c72f6db4271a3ea765">exists</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;name)</td></tr>
 <tr class="memdesc:a65f3615bc678a8c72f6db4271a3ea765"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查环境变量是否存在  <br /></td></tr>
-<tr class="memitem:a8e1cf9d695213d63aeb2a0598f49b260" id="r_a8e1cf9d695213d63aeb2a0598f49b260"><td class="memItemLeft">static <a class="el" href="classneforce_1_1unordered__map.html">unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8e1cf9d695213d63aeb2a0598f49b260">all_envs</a> ()</td></tr>
-<tr class="memdesc:a8e1cf9d695213d63aeb2a0598f49b260"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取所有环境变量  <br /></td></tr>
+<tr class="memitem:af2d2f1cac3111c3ac81988a77918bbdf" id="r_af2d2f1cac3111c3ac81988a77918bbdf"><td class="memItemLeft">static <a class="el" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af2d2f1cac3111c3ac81988a77918bbdf">all_envs</a> ()</td></tr>
+<tr class="memdesc:af2d2f1cac3111c3ac81988a77918bbdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取所有环境变量  <br /></td></tr>
 <tr class="memitem:a74645029a87f6d231603961af95d8319" id="r_a74645029a87f6d231603961af95d8319"><td class="memItemLeft">static <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a74645029a87f6d231603961af95d8319">path_list</a> ()</td></tr>
 <tr class="memdesc:a74645029a87f6d231603961af95d8319"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取PATH环境变量的路径列表  <br /></td></tr>
-<tr class="memitem:aecb317566917f2282929ddf5c49b0771" id="r_aecb317566917f2282929ddf5c49b0771"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aecb317566917f2282929ddf5c49b0771">add_to_path</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;<a class="el" href="classneforce_1_1path.html">path</a>, int position=1)</td></tr>
+<tr class="memitem:aecb317566917f2282929ddf5c49b0771" id="r_aecb317566917f2282929ddf5c49b0771"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aecb317566917f2282929ddf5c49b0771">add_to_path</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;path, int position=1)</td></tr>
 <tr class="memdesc:aecb317566917f2282929ddf5c49b0771"><td class="mdescLeft">&#160;</td><td class="mdescRight">向PATH环境变量添加路径  <br /></td></tr>
 <tr class="memitem:a3171db154f3ac43e1a2d21de6a99dac1" id="r_a3171db154f3ac43e1a2d21de6a99dac1"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3171db154f3ac43e1a2d21de6a99dac1">current_directory</a> ()</td></tr>
 <tr class="memdesc:a3171db154f3ac43e1a2d21de6a99dac1"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前工作目录  <br /></td></tr>
@@ -178,8 +199,8 @@ static constexpr char&#160;</td><td class="memItemRight"><b>delimiter</b></td></
 
 </div>
 </div>
-<a id="a8e1cf9d695213d63aeb2a0598f49b260" name="a8e1cf9d695213d63aeb2a0598f49b260"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8e1cf9d695213d63aeb2a0598f49b260">&#9670;&#160;</a></span>all_envs()</h2>
+<a id="af2d2f1cac3111c3ac81988a77918bbdf" name="af2d2f1cac3111c3ac81988a77918bbdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2d2f1cac3111c3ac81988a77918bbdf">&#9670;&#160;</a></span>all_envs()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -188,7 +209,7 @@ static constexpr char&#160;</td><td class="memItemRight"><b>delimiter</b></td></
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1unordered__map.html">unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; neforce::environment::all_envs </td>
+          <td class="memname"><a class="el" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; neforce::environment::all_envs </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -572,7 +593,7 @@ static constexpr char&#160;</td><td class="memItemRight"><b>delimiter</b></td></
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="structneforce_1_1environment.html">environment</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

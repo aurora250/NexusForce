@@ -1,7 +1,5 @@
 var searchData=
 [
-  ['标准容器_0',['标准容器',['../group___container.html',1,'']]],
-  ['标准检测_1',['C++标准检测',['../group___cxx_standard_detection.html',1,'']]],
-  ['标准算法_2',['标准算法',['../group___standard_algorithms.html',1,'']]],
-  ['标准迭代器_3',['标准迭代器',['../group___normal_iterators.html',1,'']]]
+  ['日志系统_0',['日志系统',['../group___logging.html',1,'']]],
+  ['日期时间_1',['日期时间',['../group___date_time.html',1,'']]]
 ];

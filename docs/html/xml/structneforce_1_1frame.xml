@@ -1,0 +1,223 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1frame" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::frame</compoundname>
+    <derivedcompoundref refid="structneforce_1_1fiber__frame" prot="public" virt="non-virtual">neforce::fiber_frame&lt; F, T &gt;</derivedcompoundref>
+    <includes refid="frame_8hpp" local="no">frame.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1frame_1a4ad1a67e3616730dc478c7a087c3ffe1" prot="public" static="no" mutable="no">
+        <type>const <ref refid="structneforce_1_1frame__ops" kindref="compound">frame_ops</ref> *</type>
+        <definition>const frame_ops* neforce::frame::ops</definition>
+        <argsstring></argsstring>
+        <name>ops</name>
+        <qualifiedname>neforce::frame::ops</qualifiedname>
+        <briefdescription>
+<para>操作表 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="174" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="174" bodyend="174"/>
+        <referencedby refid="structneforce_1_1frame_1a175ea1880dd440d2c61e2d6dfcc55bb5" compoundref="frame_8hpp" startline="171" endline="172">frame</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1frame_1a3d211b5c84025ff974eac25da3ffb74c" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1frame__state" kindref="compound">frame_state</ref></type>
+        <definition>frame_state neforce::frame::state</definition>
+        <argsstring></argsstring>
+        <name>state</name>
+        <qualifiedname>neforce::frame::state</qualifiedname>
+        <briefdescription>
+<para>共享上下文 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="175" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="175" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1task_1a4629094308154693512b9291fce423b3" compoundref="fiber_2task_8hpp" startline="207" endline="220">neforce::task&lt; T &gt;::await_suspend</referencedby>
+        <referencedby refid="structneforce_1_1fiber__frame_1a490df384a82c8196b6ce9bfb45798b7e" compoundref="fiber__frame_8hpp" startline="120" endline="120">neforce::fiber_frame&lt; F, T &gt;::done_op</referencedby>
+        <referencedby refid="structneforce_1_1fiber__frame_1a555823983c1fd6d882a0a82df5db987a" compoundref="fiber__frame_8hpp" startline="107" endline="115">neforce::fiber_frame&lt; F, T &gt;::request_cancel_op</referencedby>
+        <referencedby refid="structneforce_1_1fiber__frame_1a90983a9e14bc40737a74bd7afd268c9c" compoundref="fiber__frame_8hpp" startline="83" endline="101">neforce::fiber_frame&lt; F, T &gt;::resume_op</referencedby>
+        <referencedby refid="group___coroutine_1gaf022a4d6d87a0f0dfdf6d32a9475b9a4" compoundref="await_8hpp" startline="26" endline="42">neforce::start_await</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1frame_1af292a95e1899e04365162a0cb476a8ca" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1frame_1a175ea1880dd440d2c61e2d6dfcc55bb5" kindref="member">frame</ref> *</type>
+        <definition>frame* neforce::frame::next_ready</definition>
+        <argsstring></argsstring>
+        <name>next_ready</name>
+        <qualifiedname>neforce::frame::next_ready</qualifiedname>
+        <briefdescription>
+<para>就绪链链接 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="176" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="176" bodyend="176"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1frame_1a24755af7199521fc8709558f6408c247" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::frame::flags</definition>
+        <argsstring></argsstring>
+        <name>flags</name>
+        <qualifiedname>neforce::frame::flags</qualifiedname>
+        <briefdescription>
+<para>帧标志 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="177" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="177" bodyend="177"/>
+        <referencedby refid="classneforce_1_1task_1a4629094308154693512b9291fce423b3" compoundref="fiber_2task_8hpp" startline="207" endline="220">neforce::task&lt; T &gt;::await_suspend</referencedby>
+        <referencedby refid="classneforce_1_1task_1a0dda2b51cf52c66d19eaf4e3cdfeae69" compoundref="fiber_2task_8hpp" startline="432" endline="439">neforce::task&lt; T &gt;::detach</referencedby>
+        <referencedby refid="structneforce_1_1fiber__frame_1a555823983c1fd6d882a0a82df5db987a" compoundref="fiber__frame_8hpp" startline="107" endline="115">neforce::fiber_frame&lt; F, T &gt;::request_cancel_op</referencedby>
+        <referencedby refid="structneforce_1_1fiber__frame_1a90983a9e14bc40737a74bd7afd268c9c" compoundref="fiber__frame_8hpp" startline="83" endline="101">neforce::fiber_frame&lt; F, T &gt;::resume_op</referencedby>
+        <referencedby refid="classneforce_1_1task_1ab295880a0a4b784c30c7d5a80418514c" compoundref="fiber_2task_8hpp" startline="414" endline="424">neforce::task&lt; T &gt;::spawn</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1frame_1a175ea1880dd440d2c61e2d6dfcc55bb5" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::frame::frame</definition>
+        <argsstring>(const frame_ops *table) noexcept</argsstring>
+        <name>frame</name>
+        <qualifiedname>neforce::frame::frame</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1frame__ops" kindref="compound">frame_ops</ref> *</type>
+          <declname>table</declname>
+        </param>
+        <briefdescription>
+<para>构造帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>table</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>操作表 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="171" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="171" bodyend="172"/>
+        <references refid="structneforce_1_1frame_1a4ad1a67e3616730dc478c7a087c3ffe1" compoundref="frame_8hpp" startline="174" endline="174">ops</references>
+        <referencedby refid="structneforce_1_1fiber__frame_1aa5fdab1cc9c06e75ef598c03004e0a2a" compoundref="fiber__frame_8hpp" startline="130" endline="130">neforce::fiber_frame&lt; F, T &gt;::destroy_op</referencedby>
+        <referencedby refid="structneforce_1_1fiber__frame_1a490df384a82c8196b6ce9bfb45798b7e" compoundref="fiber__frame_8hpp" startline="120" endline="120">neforce::fiber_frame&lt; F, T &gt;::done_op</referencedby>
+        <referencedby refid="structneforce_1_1fiber__frame_1ac59c245c24671b2619ab84cb7710e11a" compoundref="fiber__frame_8hpp" startline="57" endline="61">neforce::fiber_frame&lt; F, T &gt;::fiber_frame</referencedby>
+        <referencedby refid="structneforce_1_1fiber__frame_1a555823983c1fd6d882a0a82df5db987a" compoundref="fiber__frame_8hpp" startline="107" endline="115">neforce::fiber_frame&lt; F, T &gt;::request_cancel_op</referencedby>
+        <referencedby refid="structneforce_1_1fiber__frame_1a90983a9e14bc40737a74bd7afd268c9c" compoundref="fiber__frame_8hpp" startline="83" endline="101">neforce::fiber_frame&lt; F, T &gt;::resume_op</referencedby>
+        <referencedby refid="structneforce_1_1fiber__frame_1ae631018f831e80b8e2281f826a6dffde" compoundref="fiber__frame_8hpp" startline="125" endline="125">neforce::fiber_frame&lt; F, T &gt;::take_op</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>协程帧基类 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::fiber_frame&lt; F, T &gt;</label>
+        <link refid="structneforce_1_1fiber__frame"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::frame</label>
+        <link refid="structneforce_1_1frame"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="5">
+        <label>neforce::any_executor</label>
+        <link refid="classneforce_1_1any__executor"/>
+      </node>
+      <node id="4">
+        <label>neforce::atomic&lt; uint32_t &gt;</label>
+        <link refid="structneforce_1_1atomic"/>
+      </node>
+      <node id="6">
+        <label>neforce::cancellation_state</label>
+        <link refid="classneforce_1_1cancellation__state"/>
+      </node>
+      <node id="11">
+        <label>neforce::condition_variable</label>
+        <link refid="classneforce_1_1condition__variable"/>
+      </node>
+      <node id="8">
+        <label>neforce::exception_ptr</label>
+        <link refid="classneforce_1_1exception__ptr"/>
+      </node>
+      <node id="1">
+        <label>neforce::frame</label>
+        <link refid="structneforce_1_1frame"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>ops</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>state</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>next_ready</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::frame_ops</label>
+        <link refid="structneforce_1_1frame__ops"/>
+      </node>
+      <node id="3">
+        <label>neforce::frame_state</label>
+        <link refid="structneforce_1_1frame__state"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>status</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>executor</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>cancel</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>continuation</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>exception</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>keep_alive</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>m</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>cv</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>neforce::handle</label>
+        <link refid="classneforce_1_1handle"/>
+      </node>
+      <node id="10">
+        <label>neforce::mutex</label>
+        <link refid="classneforce_1_1mutex"/>
+      </node>
+      <node id="9">
+        <label>neforce::work_handle</label>
+        <link refid="classneforce_1_1work__handle"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="166" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="166" bodyend="178"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1frame_1a24755af7199521fc8709558f6408c247" prot="public" virt="non-virtual"><scope>neforce::frame</scope><name>flags</name></member>
+      <member refid="structneforce_1_1frame_1a175ea1880dd440d2c61e2d6dfcc55bb5" prot="public" virt="non-virtual"><scope>neforce::frame</scope><name>frame</name></member>
+      <member refid="structneforce_1_1frame_1af292a95e1899e04365162a0cb476a8ca" prot="public" virt="non-virtual"><scope>neforce::frame</scope><name>next_ready</name></member>
+      <member refid="structneforce_1_1frame_1a4ad1a67e3616730dc478c7a087c3ffe1" prot="public" virt="non-virtual"><scope>neforce::frame</scope><name>ops</name></member>
+      <member refid="structneforce_1_1frame_1a3d211b5c84025ff974eac25da3ffb74c" prot="public" virt="non-virtual"><scope>neforce::frame</scope><name>state</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,10 +1,42 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___cancellation" kind="group">
     <compoundname>Cancellation</compoundname>
     <title>异步取消</title>
     <innerclass refid="classneforce_1_1cancellation__slot" prot="public">neforce::cancellation_slot</innerclass>
+    <innerclass refid="classneforce_1_1cancellation__signal" prot="public">neforce::cancellation_signal</innerclass>
+    <innerclass refid="classneforce_1_1cancellation__source" prot="public">neforce::cancellation_source</innerclass>
+    <innerclass refid="classneforce_1_1cancellation__state" prot="public">neforce::cancellation_state</innerclass>
     <sectiondef kind="func">
+      <memberdef kind="function" id="group___cancellation_1gabfca613ed73016e36b7047d1dcbe12c7" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>error_code</type>
+        <definition>error_code neforce::make_cancellation_error</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>make_cancellation_error</name>
+        <qualifiedname>neforce::make_cancellation_error</qualifiedname>
+        <briefdescription>
+<para>构造取消错误码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>错误码为 errc::operation_canceled、类别为 generic 的错误码 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="42" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" bodystart="42" bodyend="44"/>
+        <references refid="group___error_code_1ga309a6ebbc58242dc5e090f91d55387d4">neforce::generic_category</references>
+        <references refid="group___cancellation_1gabfca613ed73016e36b7047d1dcbe12c7" compoundref="cancellation_8hpp" startline="42" endline="44">neforce::make_cancellation_error</references>
+        <references refid="group___error_code_1gga38f004367057c8366c3e941dd4070681afd3d0bdcc9eb9e68534b7d055c5fe586" compoundref="errc_8hpp" startline="109">operation_canceled</references>
+        <referencedby refid="classneforce_1_1async__scope_1abd96de0c706303b5781367db257d7081">neforce::async_scope::cancel</referencedby>
+        <referencedby refid="classneforce_1_1cancellation__source_1ad3a85e4f5fb6add630d7ad9b53784181">neforce::cancellation_source::cancel</referencedby>
+        <referencedby refid="classneforce_1_1cancellation__signal_1a5aa81af588a38e701cae656eed95732f">neforce::cancellation_signal::emit</referencedby>
+        <referencedby refid="group___cancellation_1gabfca613ed73016e36b7047d1dcbe12c7" compoundref="cancellation_8hpp" startline="42" endline="44">neforce::make_cancellation_error</referencedby>
+        <referencedby refid="group___cancellation_1ga3fab4f928868bece7c1d174d6d3d5de5" compoundref="cancellation_8hpp" startline="50" endline="50">neforce::make_operation_aborted</referencedby>
+        <referencedby refid="classneforce_1_1task_1af1721c06b3e4e611183349d5caecef6c" compoundref="fiber_2task_8hpp" startline="189" endline="194">neforce::task&lt; T &gt;::request_cancel</referencedby>
+        <referencedby refid="classneforce_1_1task_1ac0629d40b563023161b25d7a3ebfe4f0" compoundref="task_8hpp" startline="1030" endline="1070">neforce::task&lt; T &gt;::try_sync_wait</referencedby>
+        <referencedby refid="group___async_i_o_1gae3441fc95301f4154cc9a5bce8440369" compoundref="async_2io_2process_8hpp" startline="35" endline="47">neforce::watch_process</referencedby>
+      </memberdef>
       <memberdef kind="function" id="group___cancellation_1ga3fab4f928868bece7c1d174d6d3d5de5" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>error_code</type>
         <definition>error_code neforce::make_operation_aborted</definition>
@@ -12,17 +44,19 @@
         <name>make_operation_aborted</name>
         <qualifiedname>neforce::make_operation_aborted</qualifiedname>
         <briefdescription>
-<para>操作已取消的错误码 </para>
+<para>构造操作已取消错误码 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>错误码为 errc::operation_canceled、类别为 generic 的错误码 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/cancellation_slot.hpp" line="26" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/cancellation_slot.hpp" bodystart="26" bodyend="28"/>
-        <references refid="group___cancellation_1ga3fab4f928868bece7c1d174d6d3d5de5" compoundref="cancellation__slot_8hpp" startline="26" endline="28">neforce::make_operation_aborted</references>
-        <references refid="group___error_code_1gga38f004367057c8366c3e941dd4070681afd3d0bdcc9eb9e68534b7d055c5fe586" compoundref="errc_8hpp" startline="109">operation_canceled</references>
-        <references refid="group___error_code_1gadbaaf9541588fa4235c8e0972ee09e6f" compoundref="error__category_8hpp" startline="150" endline="150">neforce::error_category::system</references>
-        <referencedby refid="group___cancellation_1ga3fab4f928868bece7c1d174d6d3d5de5" compoundref="cancellation__slot_8hpp" startline="26" endline="28">neforce::make_operation_aborted</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" line="50" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/cancellation.hpp" bodystart="50" bodyend="50"/>
+        <references refid="group___cancellation_1gabfca613ed73016e36b7047d1dcbe12c7" compoundref="cancellation_8hpp" startline="42" endline="44">neforce::make_cancellation_error</references>
+        <references refid="group___cancellation_1ga3fab4f928868bece7c1d174d6d3d5de5" compoundref="cancellation_8hpp" startline="50" endline="50">neforce::make_operation_aborted</references>
+        <referencedby refid="group___cancellation_1ga3fab4f928868bece7c1d174d6d3d5de5" compoundref="cancellation_8hpp" startline="50" endline="50">neforce::make_operation_aborted</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

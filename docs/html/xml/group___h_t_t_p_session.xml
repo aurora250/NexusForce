@@ -1,0 +1,288 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___h_t_t_p_session" kind="group">
+    <compoundname>HTTPSession</compoundname>
+    <title>Session</title>
+    <innerclass refid="structneforce_1_1http_1_1http__cookie" prot="public">neforce::http::http_cookie</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http__session" prot="public">neforce::http::http_session</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http__session__slot" prot="public">neforce::http::http_session_slot</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1redis__endpoint" prot="public">neforce::http::redis_endpoint</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1redis__reply" prot="public">neforce::http::redis_reply</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1redis__transport" prot="public">neforce::http::redis_transport</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1redis__session__options" prot="public">neforce::http::redis_session_options</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1redis__redirect" prot="public">neforce::http::redis_redirect</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1redis__session__store" prot="public">neforce::http::redis_session_store</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___h_t_t_p_session_1ga2eefc63ea0f949e2fc1b8681da5a6dd3" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>http_session_cleanup_state</name>
+        <qualifiedname>neforce::http::http_session_cleanup_state</qualifiedname>
+        <enumvalue id="group___h_t_t_p_session_1gga2eefc63ea0f949e2fc1b8681da5a6dd3ac76a5e84e4bdee527e274ea30c680d79" prot="public">
+          <name>active</name>
+          <briefdescription>
+<para>会话有效 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p_session_1gga2eefc63ea0f949e2fc1b8681da5a6dd3ac4bfb2a0bab0e91bc7dcfbe3bbec246e" prot="public">
+          <name>expired</name>
+          <briefdescription>
+<para>会话已达最大空闲时间或最大生命周期 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p_session_1gga2eefc63ea0f949e2fc1b8681da5a6dd3a875a1fd49624f757c6222b7f50d66684" prot="public">
+          <name>invalidated</name>
+          <briefdescription>
+<para>会话已无效化或标识非法 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>会话清理状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="128" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="128" bodyend="132"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___h_t_t_p_session_1ga31fe9509dd15a46a416dc7e41a4b5df2" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>redis_reply_type</name>
+        <qualifiedname>neforce::http::redis_reply_type</qualifiedname>
+        <enumvalue id="group___h_t_t_p_session_1gga31fe9509dd15a46a416dc7e41a4b5df2a852438d026c018c4307b916406f98c62" prot="public">
+          <name>nil</name>
+          <briefdescription>
+<para>空响应或传输失败 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p_session_1gga31fe9509dd15a46a416dc7e41a4b5df2a9acb44549b41563697bb490144ec6258" prot="public">
+          <name>status</name>
+          <briefdescription>
+<para>状态字符串（+OK） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p_session_1gga31fe9509dd15a46a416dc7e41a4b5df2acb5e100e5a9a3e7f6d1fd97512215282" prot="public">
+          <name>error</name>
+          <briefdescription>
+<para>错误字符串（-ERR/MOVED/ASK） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p_session_1gga31fe9509dd15a46a416dc7e41a4b5df2a5cce324307dbd081396cfcbcf0377733" prot="public">
+          <name>integer_value</name>
+          <briefdescription>
+<para>整数（:1） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p_session_1gga31fe9509dd15a46a416dc7e41a4b5df2a863a85b49df560a48bb166fcbf59f8b4" prot="public">
+          <name>string_value</name>
+          <briefdescription>
+<para>批量字符串（$...） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p_session_1gga31fe9509dd15a46a416dc7e41a4b5df2af1f713c9e000f5d3f280adbd124df4f5" prot="public">
+          <name>array</name>
+          <briefdescription>
+<para>数组（*...） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p_session_1gga31fe9509dd15a46a416dc7e41a4b5df2a6a073a7bff2d0471178738aa4ab72b80" prot="public">
+          <name>transport_error</name>
+          <briefdescription>
+<para>连接/传输失败 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Redis 响应类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="53" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" bodystart="53" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___h_t_t_p_session_1gac874be5ccc1faa7455c2c0943e618f31" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>redis_topology_mode</name>
+        <qualifiedname>neforce::http::redis_topology_mode</qualifiedname>
+        <enumvalue id="group___h_t_t_p_session_1ggac874be5ccc1faa7455c2c0943e618f31a06b2d4b91b5c9eaa8c20a1c270f95b3c" prot="public">
+          <name>cluster</name>
+          <briefdescription>
+<para>Redis Cluster（MOVED/ASK + 槽位缓存） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p_session_1ggac874be5ccc1faa7455c2c0943e618f31aecadec2924e86bf88d622ceb0855382d" prot="public">
+          <name>sentinel</name>
+          <briefdescription>
+<para>Redis Sentinel（查询主节点并重连） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Redis 高可用拓扑模式 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="190" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" bodystart="190" bodyend="193"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="group___h_t_t_p_session_1ga35ce4d5e20270e381c8bc16557c20a93" prot="public" static="no">
+        <type>function&lt; shared_ptr&lt; redis_transport &gt;(const redis_endpoint &amp;endpoint)&gt;</type>
+        <definition>using neforce::http::redis_transport_factory = function&lt;shared_ptr&lt;redis_transport&gt;(const redis_endpoint&amp; endpoint)&gt;</definition>
+        <argsstring></argsstring>
+        <name>redis_transport_factory</name>
+        <qualifiedname>neforce::http::redis_transport_factory</qualifiedname>
+        <briefdescription>
+<para>根据节点地址创建传输对象 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>endpoint</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>节点地址 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>连接传输接口 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="184" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" bodystart="184" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___h_t_t_p_session_1ga0b61692a731d72b1ffa5f338c557f547" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t neforce::http::redis_cluster_slot</definition>
+        <argsstring>(string_view key) noexcept</argsstring>
+        <name>redis_cluster_slot</name>
+        <qualifiedname>neforce::http::redis_cluster_slot</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>计算 Redis Cluster 槽位 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完整键或键中的 hash tag </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>0-16383 的槽位 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="222" column="12" declfile="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" declline="222" declcolumn="12"/>
+        <references refid="group___h_t_t_p_session_1ga0b61692a731d72b1ffa5f338c557f547">neforce::http::redis_cluster_slot</references>
+        <referencedby refid="group___h_t_t_p_session_1ga0b61692a731d72b1ffa5f338c557f547">neforce::http::redis_cluster_slot</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___h_t_t_p_session_1ga22c5f6852d2e9cfeffe7ea16326a2c11" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>optional&lt; redis_redirect &gt;</type>
+        <definition>optional&lt; redis_redirect &gt; neforce::http::redis_parse_redirect</definition>
+        <argsstring>(string_view error_message)</argsstring>
+        <name>redis_parse_redirect</name>
+        <qualifiedname>neforce::http::redis_parse_redirect</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>error_message</declname>
+        </param>
+        <briefdescription>
+<para>解析 MOVED/ASK 错误 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>error_message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Redis 错误字符串 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析成功返回重定向信息 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="229" column="12" declfile="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" declline="229" declcolumn="12"/>
+        <references refid="group___h_t_t_p_session_1ga22c5f6852d2e9cfeffe7ea16326a2c11">neforce::http::redis_parse_redirect</references>
+        <referencedby refid="group___h_t_t_p_session_1ga22c5f6852d2e9cfeffe7ea16326a2c11">neforce::http::redis_parse_redirect</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___h_t_t_p_session_1ga137f3103ec21746210e1b4ffaf6adde1" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>shared_ptr&lt; redis_transport &gt;</type>
+        <definition>shared_ptr&lt; redis_transport &gt; neforce::http::redis_make_transport</definition>
+        <argsstring>(const redis_endpoint &amp;endpoint)</argsstring>
+        <name>redis_make_transport</name>
+        <qualifiedname>neforce::http::redis_make_transport</qualifiedname>
+        <param>
+          <type>const redis_endpoint &amp;</type>
+          <declname>endpoint</declname>
+        </param>
+        <briefdescription>
+<para>创建默认 Redis 传输 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>endpoint</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>节点地址 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>hiredis 传输；未启用 hiredis 时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="236" column="14" declfile="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" declline="236" declcolumn="14"/>
+        <references refid="group___h_t_t_p_session_1ga137f3103ec21746210e1b4ffaf6adde1">neforce::http::redis_make_transport</references>
+        <referencedby refid="group___h_t_t_p_session_1ga137f3103ec21746210e1b4ffaf6adde1">neforce::http::redis_make_transport</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>HTTP 会话管理 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

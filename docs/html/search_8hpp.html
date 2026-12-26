@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: search.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('search_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('search_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,7 +121,7 @@ $(function(){initNavTree('search_8hpp.html','',''); });
 </div><div class="textblock"><div class="dynheader">
 search.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="search_8hpp__incl.svg" width="456" height="763"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="search_8hpp__incl.svg" width="460" height="763"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="search_8hpp_source.html">浏览该文件的源代码.</a></p>
@@ -171,10 +192,10 @@ search.hpp 的引用(Include)关系图:</div>
 <tr class="memitem:gab5648c38836fdb200087fe9625c2c777 template"><td class="memItemLeft">constexpr Iterator1&#160;</td><td class="memItemRight"><a class="el" href="group___pattern_matching_algorithms.html#gab5648c38836fdb200087fe9625c2c777">neforce::search</a> (Iterator1 first1, Iterator1 last1, Iterator2 first2, Iterator2 last2)</td></tr>
 <tr class="memdesc:gab5648c38836fdb200087fe9625c2c777"><td class="mdescLeft">&#160;</td><td class="mdescRight">search的默认比较版本  <br /></td></tr>
 <tr class="memitem:gaab0ff0ae64f260b5b65182c49b9ee538" id="r_gaab0ff0ae64f260b5b65182c49b9ee538"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, typename T&gt; </td></tr>
-<tr class="memitem:gaab0ff0ae64f260b5b65182c49b9ee538 template"><td class="memItemLeft">constexpr Iterator&#160;</td><td class="memItemRight"><a class="el" href="group___pattern_matching_algorithms.html#gaab0ff0ae64f260b5b65182c49b9ee538">neforce::search_n</a> (Iterator first, Iterator last, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>, const T &amp;value)</td></tr>
+<tr class="memitem:gaab0ff0ae64f260b5b65182c49b9ee538 template"><td class="memItemLeft">constexpr Iterator&#160;</td><td class="memItemRight"><a class="el" href="group___pattern_matching_algorithms.html#gaab0ff0ae64f260b5b65182c49b9ee538">neforce::search_n</a> (Iterator first, Iterator last, const size_t count, const T &amp;value)</td></tr>
 <tr class="memdesc:gaab0ff0ae64f260b5b65182c49b9ee538"><td class="mdescLeft">&#160;</td><td class="mdescRight">查找范围内连续n个等于指定值的子序列  <br /></td></tr>
 <tr class="memitem:gab1b84d9ef65c0db0349e4f711bc9b518" id="r_gab1b84d9ef65c0db0349e4f711bc9b518"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, typename T, typename BinaryPredicate&gt; </td></tr>
-<tr class="memitem:gab1b84d9ef65c0db0349e4f711bc9b518 template"><td class="memItemLeft">constexpr Iterator&#160;</td><td class="memItemRight"><a class="el" href="group___pattern_matching_algorithms.html#gab1b84d9ef65c0db0349e4f711bc9b518">neforce::search_n</a> (Iterator first, Iterator last, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>, const T &amp;value, BinaryPredicate binary_pred)</td></tr>
+<tr class="memitem:gab1b84d9ef65c0db0349e4f711bc9b518 template"><td class="memItemLeft">constexpr Iterator&#160;</td><td class="memItemRight"><a class="el" href="group___pattern_matching_algorithms.html#gab1b84d9ef65c0db0349e4f711bc9b518">neforce::search_n</a> (Iterator first, Iterator last, const size_t count, const T &amp;value, BinaryPredicate binary_pred)</td></tr>
 <tr class="memdesc:gab1b84d9ef65c0db0349e4f711bc9b518"><td class="mdescLeft">&#160;</td><td class="mdescRight">search_n的谓词版本  <br /></td></tr>
 <tr class="memitem:ga9a9070e956472cac1622b61b0a688c23" id="r_ga9a9070e956472cac1622b61b0a688c23"><td class="memTemplParams" colspan="2">template&lt;typename Iterator1, typename Iterator2&gt; </td></tr>
 <tr class="memitem:ga9a9070e956472cac1622b61b0a688c23 template"><td class="memItemLeft">constexpr Iterator1&#160;</td><td class="memItemRight"><a class="el" href="group___pattern_matching_algorithms.html#ga9a9070e956472cac1622b61b0a688c23">neforce::find_end</a> (Iterator1 first1, Iterator1 last1, Iterator2 first2, Iterator2 last2)</td></tr>
@@ -205,7 +226,7 @@ search.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>algorithm</b></li><li class="navelem"><a href="search_8hpp.html">search.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

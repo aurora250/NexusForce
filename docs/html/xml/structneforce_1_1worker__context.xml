@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1worker__context" kind="struct" language="C++" prot="public">
     <compoundname>neforce::worker_context</compoundname>
     <includes refid="thread__pool_8hpp" local="no">thread_pool.hpp</includes>
@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="205" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="205" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="210" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="210" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="207" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="207" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="212" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="212" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1worker__context_1ab484cdb6fa55a364da7f6f5069c71be3" prot="public" static="no" mutable="no">
         <type><ref refid="structneforce_1_1worker__context_1a9ede3b869f184ae3360960add5efd1c3" kindref="member">id_type</ref></type>
@@ -42,7 +42,6 @@
         <argsstring></argsstring>
         <name>id</name>
         <qualifiedname>neforce::worker_context::id</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>线程ID </para>
         </briefdescription>
@@ -50,7 +49,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="208" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="208" bodyend="208"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="213" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="213" bodyend="213"/>
+        <referencedby refid="group___thread_1gac0f18cc77f10e8256399e872c945265d">neforce::get_current_task_group</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1worker__context_1a53be8e18071d8b9ac70cf75e3519eab0" prot="public" static="no" mutable="no">
         <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
@@ -58,7 +58,6 @@
         <argsstring></argsstring>
         <name>is_stealing</name>
         <qualifiedname>neforce::worker_context::is_stealing</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
 <para>是否正在执行窃取操作 </para>
         </briefdescription>
@@ -66,15 +65,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="209" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="209" bodyend="209"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="214" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="214" bodyend="214"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1worker__context_1a7f585ac5d5861c07fddc941896b315e6" prot="public" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::worker_context::consecutive_idle_count</definition>
         <argsstring></argsstring>
         <name>consecutive_idle_count</name>
         <qualifiedname>neforce::worker_context::consecutive_idle_count</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>连续空闲次数 </para>
         </briefdescription>
@@ -82,7 +80,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="210" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="210" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="215" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="215" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1worker__context_1aed43d15bf43100891ced63a4a8a21801" prot="public" static="no" mutable="no">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -90,7 +88,6 @@
         <argsstring></argsstring>
         <name>cpu_core</name>
         <qualifiedname>neforce::worker_context::cpu_core</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>绑定的 CPU 核心编号 </para>
         </briefdescription>
@@ -98,7 +95,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="211" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="211" bodyend="211"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="216" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="216" bodyend="216"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1worker__context_1ab5a4e8e3472d136cec90caf562561f0e" prot="public" static="no" mutable="no">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -106,7 +103,6 @@
         <argsstring></argsstring>
         <name>numa_node</name>
         <qualifiedname>neforce::worker_context::numa_node</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>所属 NUMA 节点编号 </para>
         </briefdescription>
@@ -114,7 +110,157 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="212" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="212" bodyend="212"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="217" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="217" bodyend="217"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1worker__context_1a12c25b9dcbcdc5cd3cf39aa06aafae49" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::worker_context::attached</definition>
+        <argsstring></argsstring>
+        <name>attached</name>
+        <qualifiedname>neforce::worker_context::attached</qualifiedname>
+        <briefdescription>
+<para>已注册标记 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>窃取者必须先读取该标记，为 false 时不得访问本上下文的其它字段 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="223" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="223" bodyend="223"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1worker__context_1aa7645f02121b89ac5fdbcb0f02a7637c" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>atomic&lt;uint32_t&gt; neforce::worker_context::published_size</definition>
+        <argsstring></argsstring>
+        <name>published_size</name>
+        <qualifiedname>neforce::worker_context::published_size</qualifiedname>
+        <briefdescription>
+<para>本地队列长度发布值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>由所有者维护，窃取者据此选择目标，避免触碰非候选者的缓存行 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="229" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="229" bodyend="229"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1worker__context_1a583842c1bc5cd808b295f90bd7f8bf7d" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::worker_context::retire</definition>
+        <argsstring></argsstring>
+        <name>retire</name>
+        <qualifiedname>neforce::worker_context::retire</qualifiedname>
+        <briefdescription>
+<para>退出请求标记 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>缓存模式收缩线程时由伸缩线程设置 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="235" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="235" bodyend="235"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1worker__context_1ae641ceeca29adc49c484285926685eed" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::worker_context::completed</definition>
+        <argsstring></argsstring>
+        <name>completed</name>
+        <qualifiedname>neforce::worker_context::completed</qualifiedname>
+        <briefdescription>
+<para>本工作线程完成的任务数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="237" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="237" bodyend="237"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1worker__context_1a9485dbc85cc3f73057c528c273cbccd8" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::worker_context::stolen</definition>
+        <argsstring></argsstring>
+        <name>stolen</name>
+        <qualifiedname>neforce::worker_context::stolen</qualifiedname>
+        <briefdescription>
+<para>本工作线程成功窃取的任务数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="238" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="238" bodyend="238"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1worker__context_1a3fde97d24cbfabd368d8c742a7205883" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::worker_context::failed</definition>
+        <argsstring></argsstring>
+        <name>failed</name>
+        <qualifiedname>neforce::worker_context::failed</qualifiedname>
+        <briefdescription>
+<para>本工作线程执行失败的任务数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="239" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="239" bodyend="239"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1worker__context_1ad163c10ecb6a2ffe2ca470e89a8f854e" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::worker_context::steal_signalled</definition>
+        <argsstring></argsstring>
+        <name>steal_signalled</name>
+        <qualifiedname>neforce::worker_context::steal_signalled</qualifiedname>
+        <briefdescription>
+<para>是否已发布窃取唤醒信号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>仅由上下文所有者读写 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="245" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="245" bodyend="245"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1worker__context_1a2a8b100c624feeb4bef2d7940b29b8bf" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::worker_context::spin_budget</definition>
+        <argsstring></argsstring>
+        <name>spin_budget</name>
+        <qualifiedname>neforce::worker_context::spin_budget</qualifiedname>
+        <briefdescription>
+<para>停驻前的自旋预算 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>取到任务时倍增、确无任务可做时减半，使繁忙期不产生唤醒系统调用、空闲时迅速停驻 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="251" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="251" bodyend="251"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1worker__context_1a4e0c8e67d6b6e9a17a6e18fe5ac25f7a" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::worker_context::idle_counted</definition>
+        <argsstring></argsstring>
+        <name>idle_counted</name>
+        <qualifiedname>neforce::worker_context::idle_counted</qualifiedname>
+        <briefdescription>
+<para>是否已计入&quot;空闲轮询中&quot;的计数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="253" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="253" bodyend="253"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -130,7 +276,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="214" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="255" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1worker__context_1a914edd3d29446d5ab0c4ba027d4aba0e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -147,7 +293,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="215" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="256" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1worker__context_1a2325e87c7ed74e832adc698fa356f665" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>worker_context &amp;</type>
@@ -164,7 +310,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="216" column="20"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="257" column="20"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1worker__context_1a96fc358a930e153c8d7543525b84b4d3" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -182,7 +328,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="217" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="258" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1worker__context_1ae424a8957d918860f82314b270820652" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>worker_context &amp;</type>
@@ -200,7 +346,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="218" column="20"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="259" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1worker__context_1a9acb3cb5be3e8534158563eedfd5121b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::worker_context::reset</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>reset</name>
+        <qualifiedname>neforce::worker_context::reset</qualifiedname>
+        <briefdescription>
+<para>重置为可复用状态 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>仅可在确认没有窃取者持有该上下文时调用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="265" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -214,6 +378,14 @@
         <label>neforce::atomic&lt; bool &gt;</label>
         <link refid="structneforce_1_1atomic_3_01bool_01_4"/>
       </node>
+      <node id="5">
+        <label>neforce::atomic&lt; size_t &gt;</label>
+        <link refid="structneforce_1_1atomic"/>
+      </node>
+      <node id="4">
+        <label>neforce::atomic&lt; uint32_t &gt;</label>
+        <link refid="structneforce_1_1atomic"/>
+      </node>
       <node id="2">
         <label>neforce::local_queue</label>
         <link refid="classneforce_1_1local__queue"/>
@@ -225,21 +397,41 @@
           <edgelabel>queue</edgelabel>
         </childnode>
         <childnode refid="3" relation="usage">
+          <edgelabel>attached</edgelabel>
           <edgelabel>is_stealing</edgelabel>
+          <edgelabel>retire</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>published_size</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>completed</edgelabel>
+          <edgelabel>failed</edgelabel>
+          <edgelabel>stolen</edgelabel>
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="204" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="204" bodyend="219"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="209" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="209" bodyend="266"/>
     <listofallmembers>
+      <member refid="structneforce_1_1worker__context_1a12c25b9dcbcdc5cd3cf39aa06aafae49" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>attached</name></member>
+      <member refid="structneforce_1_1worker__context_1ae641ceeca29adc49c484285926685eed" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>completed</name></member>
       <member refid="structneforce_1_1worker__context_1a7f585ac5d5861c07fddc941896b315e6" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>consecutive_idle_count</name></member>
       <member refid="structneforce_1_1worker__context_1aed43d15bf43100891ced63a4a8a21801" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>cpu_core</name></member>
+      <member refid="structneforce_1_1worker__context_1a3fde97d24cbfabd368d8c742a7205883" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>failed</name></member>
       <member refid="structneforce_1_1worker__context_1ab484cdb6fa55a364da7f6f5069c71be3" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>id</name></member>
       <member refid="structneforce_1_1worker__context_1a9ede3b869f184ae3360960add5efd1c3" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>id_type</name></member>
+      <member refid="structneforce_1_1worker__context_1a4e0c8e67d6b6e9a17a6e18fe5ac25f7a" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>idle_counted</name></member>
       <member refid="structneforce_1_1worker__context_1a53be8e18071d8b9ac70cf75e3519eab0" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>is_stealing</name></member>
       <member refid="structneforce_1_1worker__context_1ab5a4e8e3472d136cec90caf562561f0e" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>numa_node</name></member>
       <member refid="structneforce_1_1worker__context_1a2325e87c7ed74e832adc698fa356f665" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>operator=</name></member>
       <member refid="structneforce_1_1worker__context_1ae424a8957d918860f82314b270820652" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>operator=</name></member>
+      <member refid="structneforce_1_1worker__context_1aa7645f02121b89ac5fdbcb0f02a7637c" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>published_size</name></member>
       <member refid="structneforce_1_1worker__context_1a188406fc526908f5c154303f8579c4b8" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>queue</name></member>
+      <member refid="structneforce_1_1worker__context_1a9acb3cb5be3e8534158563eedfd5121b" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>reset</name></member>
+      <member refid="structneforce_1_1worker__context_1a583842c1bc5cd808b295f90bd7f8bf7d" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>retire</name></member>
+      <member refid="structneforce_1_1worker__context_1a2a8b100c624feeb4bef2d7940b29b8bf" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>spin_budget</name></member>
+      <member refid="structneforce_1_1worker__context_1ad163c10ecb6a2ffe2ca470e89a8f854e" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>steal_signalled</name></member>
+      <member refid="structneforce_1_1worker__context_1a9485dbc85cc3f73057c528c273cbccd8" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>stolen</name></member>
       <member refid="structneforce_1_1worker__context_1a60cc99bc7aed15116dc671321a9b8885" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>worker_context</name></member>
       <member refid="structneforce_1_1worker__context_1a914edd3d29446d5ab0c4ba027d4aba0e" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>worker_context</name></member>
       <member refid="structneforce_1_1worker__context_1a96fc358a930e153c8d7543525b84b4d3" prot="public" virt="non-virtual"><scope>neforce::worker_context</scope><name>worker_context</name></member>

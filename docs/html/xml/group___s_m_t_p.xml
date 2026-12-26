@@ -1,314 +1,1324 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___s_m_t_p" kind="group">
     <compoundname>SMTP</compoundname>
     <title>SMTP</title>
     <innerclass refid="structneforce_1_1smtp__message" prot="public">neforce::smtp_message</innerclass>
+    <innerclass refid="structneforce_1_1starttls__result" prot="public">neforce::starttls_result</innerclass>
+    <innerclass refid="classneforce_1_1smtp__client" prot="public">neforce::smtp_client</innerclass>
+    <innerclass refid="structneforce_1_1smtp__mailbox" prot="public">neforce::smtp_mailbox</innerclass>
+    <innerclass refid="structneforce_1_1smtp__mail__group" prot="public">neforce::smtp_mail_group</innerclass>
+    <innerclass refid="structneforce_1_1smtp__header__less" prot="public">neforce::smtp_header_less</innerclass>
+    <innerclass refid="structneforce_1_1smtp__attachment" prot="public">neforce::smtp_attachment</innerclass>
+    <innerclass refid="classneforce_1_1smtp__mime__message" prot="public">neforce::smtp_mime_message</innerclass>
+    <innerclass refid="structneforce_1_1smtp__bounce" prot="public">neforce::smtp_bounce</innerclass>
+    <innerclass refid="classneforce_1_1smtp__queue" prot="public">neforce::smtp_queue</innerclass>
+    <innerclass refid="classneforce_1_1smtp__relay" prot="public">neforce::smtp_relay</innerclass>
+    <innerclass refid="structneforce_1_1spf__result" prot="public">neforce::spf_result</innerclass>
+    <innerclass refid="structneforce_1_1spf__options" prot="public">neforce::spf_options</innerclass>
+    <innerclass refid="classneforce_1_1spf__checker" prot="public">neforce::spf_checker</innerclass>
+    <innerclass refid="structneforce_1_1dkim__result" prot="public">neforce::dkim_result</innerclass>
+    <innerclass refid="classneforce_1_1dkim__verifier" prot="public">neforce::dkim_verifier</innerclass>
+    <innerclass refid="structneforce_1_1dkim__signing__options" prot="public">neforce::dkim_signing_options</innerclass>
+    <innerclass refid="classneforce_1_1dkim__signer" prot="public">neforce::dkim_signer</innerclass>
+    <innerclass refid="structneforce_1_1dmarc__fo__options" prot="public">neforce::dmarc_fo_options</innerclass>
+    <innerclass refid="structneforce_1_1dmarc__options" prot="public">neforce::dmarc_options</innerclass>
+    <innerclass refid="structneforce_1_1dmarc__result" prot="public">neforce::dmarc_result</innerclass>
+    <innerclass refid="structneforce_1_1dmarc__report__dkim__auth" prot="public">neforce::dmarc_report_dkim_auth</innerclass>
+    <innerclass refid="structneforce_1_1dmarc__report__spf__auth" prot="public">neforce::dmarc_report_spf_auth</innerclass>
+    <innerclass refid="structneforce_1_1dmarc__report__record" prot="public">neforce::dmarc_report_record</innerclass>
+    <innerclass refid="structneforce_1_1dmarc__aggregate__report" prot="public">neforce::dmarc_aggregate_report</innerclass>
+    <innerclass refid="classneforce_1_1dmarc__evaluator" prot="public">neforce::dmarc_evaluator</innerclass>
+    <innerclass refid="classneforce_1_1spam__filter" prot="public">neforce::spam_filter</innerclass>
+    <innerclass refid="structneforce_1_1smtp__server__metrics" prot="public">neforce::smtp_server_metrics</innerclass>
+    <innerclass refid="classneforce_1_1smtp__server" prot="public">neforce::smtp_server</innerclass>
+    <innerclass refid="structneforce_1_1smtp__scram__credentials" prot="public">neforce::smtp_scram_credentials</innerclass>
+    <innerclass refid="structneforce_1_1smtp__transaction" prot="public">neforce::smtp_transaction</innerclass>
+    <innerclass refid="classneforce_1_1smtp__session" prot="public">neforce::smtp_session</innerclass>
     <innerclass refid="classneforce_1_1smtp__socket" prot="public">neforce::smtp_socket</innerclass>
+    <innerclass refid="structneforce_1_1mta__sts__policy" prot="public">neforce::mta_sts_policy</innerclass>
+    <innerclass refid="structneforce_1_1mta__sts__txt__record" prot="public">neforce::mta_sts_txt_record</innerclass>
+    <innerclass refid="structneforce_1_1mta__sts__http__response" prot="public">neforce::mta_sts_http_response</innerclass>
+    <innerclass refid="structneforce_1_1mta__sts__result" prot="public">neforce::mta_sts_result</innerclass>
+    <innerclass refid="classneforce_1_1mta__sts__resolver" prot="public">neforce::mta_sts_resolver</innerclass>
+    <innerclass refid="structneforce_1_1dane__tlsa__record" prot="public">neforce::dane_tlsa_record</innerclass>
+    <innerclass refid="structneforce_1_1dane__policy" prot="public">neforce::dane_policy</innerclass>
+    <innerclass refid="classneforce_1_1dane__checker" prot="public">neforce::dane_checker</innerclass>
+    <innerclass refid="structsmtp__response" prot="public">smtp_response</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___s_m_t_p_1gab25e5c9846a257da45a85ef108a896b7" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>auth_method</name>
+        <qualifiedname>neforce::auth_method</qualifiedname>
+        <enumvalue id="group___s_m_t_p_1ggab25e5c9846a257da45a85ef108a896b7a334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <briefdescription>
+<para>无认证 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1ggab25e5c9846a257da45a85ef108a896b7aac7938d40cfc2307e2bf325d28e7884e" prot="public">
+          <name>plain</name>
+          <briefdescription>
+<para>SASL PLAIN 认证 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1ggab25e5c9846a257da45a85ef108a896b7ad56b699830e77ba53855679cb1d252da" prot="public">
+          <name>login</name>
+          <briefdescription>
+<para>SASL LOGIN 认证 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1ggab25e5c9846a257da45a85ef108a896b7a0e6377abfd55d6ca1bd2b599fc6ffa60" prot="public">
+          <name>scram_sha256</name>
+          <briefdescription>
+<para>SCRAM-SHA-256 认证，password 为明文口令 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1ggab25e5c9846a257da45a85ef108a896b7a7e17dd23f910e0fdd7d650e4b3c8f1e3" prot="public">
+          <name>oauthbearer</name>
+          <briefdescription>
+<para>OAUTHBEARER 认证，password 为 bearer token </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1ggab25e5c9846a257da45a85ef108a896b7a94564733fec7007f6bb7404209117cae" prot="public">
+          <name>xoauth2</name>
+          <briefdescription>
+<para>XOAUTH2 认证，password 为 bearer token </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>SMTP 认证方式 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_client.hpp" line="79" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_client.hpp" bodystart="79" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___s_m_t_p_1ga372dfd509772e29c32860a2efa1c5ffa" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>tls_mode</name>
+        <qualifiedname>neforce::tls_mode</qualifiedname>
+        <enumvalue id="group___s_m_t_p_1gga372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <briefdescription>
+<para>明文 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga372dfd509772e29c32860a2efa1c5ffaacd1fed5e3277af3a9210b25059d86ff9" prot="public">
+          <name>implicit</name>
+          <briefdescription>
+<para>隐式 TLS </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga372dfd509772e29c32860a2efa1c5ffaac9c45ac5595e1bb329ad8e26396d93c5" prot="public">
+          <name>explicit_</name>
+          <briefdescription>
+<para>显式 TLS </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <briefdescription>
+<para>明文连接 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga372dfd509772e29c32860a2efa1c5ffaacd1fed5e3277af3a9210b25059d86ff9" prot="public">
+          <name>implicit</name>
+          <briefdescription>
+<para>隐式TLS </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga372dfd509772e29c32860a2efa1c5ffaa637dd61b00a5ae25ea8d50639f100e7a" prot="public">
+          <name>starttls</name>
+          <briefdescription>
+<para>STARTTLS </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>TLS连接模式 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_client.hpp" line="92" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_client.hpp" bodystart="92" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___s_m_t_p_1ga60f12325c277507ee3927408b860b2ef" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>spf_status</name>
+        <qualifiedname>neforce::spf_status</qualifiedname>
+        <enumvalue id="group___s_m_t_p_1gga60f12325c277507ee3927408b860b2efa334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <briefdescription>
+<para>未找到 SPF 记录或无法提取域名 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga60f12325c277507ee3927408b860b2efa5da248ea6840aca1ae2b417b17982a89" prot="public">
+          <name>neutral</name>
+          <briefdescription>
+<para>发布者未明确声明是否授权 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga60f12325c277507ee3927408b860b2efa1a1dc91c907325c69271ddf0c944bc72" prot="public">
+          <name>pass</name>
+          <briefdescription>
+<para>客户端地址被授权 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga60f12325c277507ee3927408b860b2efae11185b6e35c1b767174dc988aa0f179" prot="public">
+          <name>fail</name>
+          <briefdescription>
+<para>客户端地址未被授权 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga60f12325c277507ee3927408b860b2efaed02227be063a0620edafdc631565cef" prot="public">
+          <name>softfail</name>
+          <briefdescription>
+<para>客户端地址很可能未被授权 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga60f12325c277507ee3927408b860b2efaaa55126724fd1ef8e94cf2a81ae9d8f9" prot="public">
+          <name>temperror</name>
+          <briefdescription>
+<para>临时性 DNS 错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga60f12325c277507ee3927408b860b2efa13057a1595ca4dc549b1bdd4a98705c0" prot="public">
+          <name>permerror</name>
+          <briefdescription>
+<para>记录语法错误或处理限制被触发 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>SPF 检查结果状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="35" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="35" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___s_m_t_p_1ga8df3083f3ab3ceaa47cf3158ff227df1" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>dkim_status</name>
+        <qualifiedname>neforce::dkim_status</qualifiedname>
+        <enumvalue id="group___s_m_t_p_1gga8df3083f3ab3ceaa47cf3158ff227df1a334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <briefdescription>
+<para>邮件中没有 DKIM-Signature </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga8df3083f3ab3ceaa47cf3158ff227df1a1a1dc91c907325c69271ddf0c944bc72" prot="public">
+          <name>pass</name>
+          <briefdescription>
+<para>至少一个签名验证通过 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga8df3083f3ab3ceaa47cf3158ff227df1ae11185b6e35c1b767174dc988aa0f179" prot="public">
+          <name>fail</name>
+          <briefdescription>
+<para>签名验证失败 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga8df3083f3ab3ceaa47cf3158ff227df1aaa55126724fd1ef8e94cf2a81ae9d8f9" prot="public">
+          <name>temperror</name>
+          <briefdescription>
+<para>临时性 DNS 错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga8df3083f3ab3ceaa47cf3158ff227df1a13057a1595ca4dc549b1bdd4a98705c0" prot="public">
+          <name>permerror</name>
+          <briefdescription>
+<para>签名或密钥记录语法错误、不支持的算法 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>DKIM 验证结果状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="159" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="159" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___s_m_t_p_1ga2a51913bf222578379b4adbce39a89fd" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>dkim_canonicalization</name>
+        <qualifiedname>neforce::dkim_canonicalization</qualifiedname>
+        <enumvalue id="group___s_m_t_p_1gga2a51913bf222578379b4adbce39a89fda8dbdda48fb8748d6746f1965824e966a" prot="public">
+          <name>simple</name>
+          <briefdescription>
+<para>不做任何修改 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga2a51913bf222578379b4adbce39a89fda81f32be24a2a62fc472cc43edc97e65b" prot="public">
+          <name>relaxed</name>
+          <briefdescription>
+<para>折叠空白、折叠头与正文末尾空行 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>DKIM 规范化算法 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="240" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="240" bodyend="243"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___s_m_t_p_1gaaef8dc7570cb70e53f8abbe774685d62" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>dmarc_policy</name>
+        <qualifiedname>neforce::dmarc_policy</qualifiedname>
+        <enumvalue id="group___s_m_t_p_1ggaaef8dc7570cb70e53f8abbe774685d62a334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <briefdescription>
+<para>仅监控 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1ggaaef8dc7570cb70e53f8abbe774685d62a9a05c48bfca44f5680d1897c28c744c2" prot="public">
+          <name>quarantine</name>
+          <briefdescription>
+<para>隔离 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1ggaaef8dc7570cb70e53f8abbe774685d62a6bfaf02d9f3b165809fb7f056665a6bd" prot="public">
+          <name>reject</name>
+          <briefdescription>
+<para>拒绝 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>DMARC 处置策略 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="337" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="337" bodyend="341"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___s_m_t_p_1ga35513e1a8c38b825c0aaa2a6e305c74e" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>dmarc_alignment_mode</name>
+        <qualifiedname>neforce::dmarc_alignment_mode</qualifiedname>
+        <enumvalue id="group___s_m_t_p_1gga35513e1a8c38b825c0aaa2a6e305c74ea81f32be24a2a62fc472cc43edc97e65b" prot="public">
+          <name>relaxed</name>
+          <briefdescription>
+<para>组织域对齐 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga35513e1a8c38b825c0aaa2a6e305c74ea2133fd717402a7966ee88d06f9e0b792" prot="public">
+          <name>strict</name>
+          <briefdescription>
+<para>精确域名对齐 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>DMARC 对齐模式 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="347" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="347" bodyend="350"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___s_m_t_p_1gae1fd57923546404b9dcecc18014f29f4" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>mta_sts_mode</name>
+        <qualifiedname>neforce::mta_sts_mode</qualifiedname>
+        <enumvalue id="group___s_m_t_p_1ggae1fd57923546404b9dcecc18014f29f4a334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <briefdescription>
+<para>不要求 TLS </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1ggae1fd57923546404b9dcecc18014f29f4aae2b1fca515949e5d54fb22b8ed95575" prot="public">
+          <name>testing</name>
+          <briefdescription>
+<para>报告不合规投递但不阻断 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1ggae1fd57923546404b9dcecc18014f29f4a99c25911a5c787824b7a197b11b9fcfe" prot="public">
+          <name>enforce</name>
+          <briefdescription>
+<para>强制要求合规 TLS </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>MTA-STS 策略模式 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="41" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="41" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___s_m_t_p_1ga5f8c4abdb5eb4e4015c081f817908630" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>mta_sts_status</name>
+        <qualifiedname>neforce::mta_sts_status</qualifiedname>
+        <enumvalue id="group___s_m_t_p_1gga5f8c4abdb5eb4e4015c081f817908630a444bcb3a3fcf8389296c49467f27e1d6" prot="public">
+          <name>ok</name>
+          <briefdescription>
+<para>成功取得并解析策略 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga5f8c4abdb5eb4e4015c081f817908630ad127767c98ad4b2df5e1ced8f906ee09" prot="public">
+          <name>no_record</name>
+          <briefdescription>
+<para><computeroutput>_mta-sts</computeroutput> TXT 记录不存在 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga5f8c4abdb5eb4e4015c081f817908630a11511a7f531c8b4ab42e5d1791944770" prot="public">
+          <name>invalid_record</name>
+          <briefdescription>
+<para>TXT 记录存在但版本或 id 非法 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga5f8c4abdb5eb4e4015c081f817908630a25b125de547b09f70657f60cd6cb43c5" prot="public">
+          <name>dns_error</name>
+          <briefdescription>
+<para>DNS 查询失败 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga5f8c4abdb5eb4e4015c081f817908630aee7e5eb725cc692b8cc6ca05fe7dabaf" prot="public">
+          <name>fetch_error</name>
+          <briefdescription>
+<para>HTTPS 请求失败或返回非 2xx </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga5f8c4abdb5eb4e4015c081f817908630aa2760037c04e2b18c556ad7e7008d684" prot="public">
+          <name>insecure_redirect</name>
+          <briefdescription>
+<para>重定向目标不是 HTTPS </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga5f8c4abdb5eb4e4015c081f817908630a7a45a1d1bfe36a2c1205fbd1b450d80a" prot="public">
+          <name>too_large</name>
+          <briefdescription>
+<para>策略正文超过大小上限 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga5f8c4abdb5eb4e4015c081f817908630a90272dda245ae1fb3cf197e91a8689dc" prot="public">
+          <name>timeout</name>
+          <briefdescription>
+<para>HTTPS 请求超时 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga5f8c4abdb5eb4e4015c081f817908630a1715293699ab902da03374aa9b6d4da1" prot="public">
+          <name>invalid_policy</name>
+          <briefdescription>
+<para>策略正文缺少必需字段或字段非法 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga5f8c4abdb5eb4e4015c081f817908630a512ee28f590e614883da65ee3a5c5d73" prot="public">
+          <name>too_many_redirects</name>
+          <briefdescription>
+<para>重定向次数超过上限 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>MTA-STS 策略结果状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="90" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="90" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___s_m_t_p_1ga27ff9bcf634e64a7568b7740272bfb39" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>dane_status</name>
+        <qualifiedname>neforce::dane_status</qualifiedname>
+        <enumvalue id="group___s_m_t_p_1gga27ff9bcf634e64a7568b7740272bfb39a334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <briefdescription>
+<para>没有 TLSA 记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga27ff9bcf634e64a7568b7740272bfb39ac7a6002549b0ff54324ecce62cd9ab6d" prot="public">
+          <name>insecure</name>
+          <briefdescription>
+<para>有 TLSA 记录，但没有可用于 SMTP 的 DANE-EE(usage 3) 记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga27ff9bcf634e64a7568b7740272bfb39a9f7d0ee82b6a6ca7ddeae841f3253059" prot="public">
+          <name>valid</name>
+          <briefdescription>
+<para>至少一条 TLSA 记录与证书匹配 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga27ff9bcf634e64a7568b7740272bfb39afedb2d84cafe20862cb4399751a8a7e3" prot="public">
+          <name>invalid</name>
+          <briefdescription>
+<para>TLSA 记录存在但均不匹配，或记录格式非法 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___s_m_t_p_1gga27ff9bcf634e64a7568b7740272bfb39aaa55126724fd1ef8e94cf2a81ae9d8f9" prot="public">
+          <name>temperror</name>
+          <briefdescription>
+<para>临时性 DNS 故障 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>DANE TLSA 校验结果状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="275" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="275" bodyend="281"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="group___s_m_t_p_1ga220baec833cce54f342825807f0bcb9f" prot="public" static="no">
+        <type>function&lt; optional&lt; string &gt;(string_view name, dns::dns_record::raw type)&gt;</type>
+        <definition>using neforce::spf_record_provider = function&lt;optional&lt;string&gt;(string_view name, dns::dns_record::raw type)&gt;</definition>
+        <argsstring></argsstring>
+        <name>spf_record_provider</name>
+        <qualifiedname>neforce::spf_record_provider</qualifiedname>
+        <briefdescription>
+<para>SPF 记录查询回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>查询域名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>记录类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>返回值按记录类型解释：<itemizedlist>
+<listitem><para>TXT：所有 TXT 记录以 &apos;\n&apos; 分隔</para>
+</listitem><listitem><para>A/AAAA：所有地址以 &apos;\n&apos; 分隔</para>
+</listitem><listitem><para>MX：所有 &quot;优先级 主机名&quot; 记录以 &apos;\n&apos; 分隔</para>
+</listitem><listitem><para>PTR：所有主机名以 &apos;\n&apos; 分隔 </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="78" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="group___s_m_t_p_1ga6cb5d4c003fe6dc245339ed861954c0d" prot="public" static="no">
+        <type>function&lt; optional&lt; string &gt;(string_view)&gt;</type>
+        <definition>using neforce::dkim_key_provider = function&lt;optional&lt;string&gt;(string_view)&gt;</definition>
+        <argsstring></argsstring>
+        <name>dkim_key_provider</name>
+        <qualifiedname>neforce::dkim_key_provider</qualifiedname>
+        <briefdescription>
+<para>DKIM 公钥记录查询回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>&quot;&lt;selector&gt;._domainkey.&lt;domain&gt;&quot; 公钥 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>该名称的 TXT 记录，多条记录以 &apos;\n&apos; 分隔 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="183" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="183" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___s_m_t_p_1ga5bbb5a51d4ff9e82393d2482045f19cc" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::encode_rfc2047</definition>
+        <argsstring>(string_view text, string_view charset=&quot;UTF-8&quot;)</argsstring>
+        <name>encode_rfc2047</name>
+        <qualifiedname>neforce::encode_rfc2047</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type>string_view</type>
+          <declname>charset</declname>
+          <defval>&quot;UTF-8&quot;</defval>
+        </param>
+        <briefdescription>
+<para>将文本编码为 RFC 2047 encoded-word </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待编码文本；纯可打印 ASCII 原样返回 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>charset</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字符集名称，默认 UTF-8；编码结果使用 <ref refid="structneforce_1_1base64" kindref="compound">base64</ref> 的 B 编码 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>一个或多个以空格分隔的 encoded-word </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structsmtp__mime__exception" kindref="compound">smtp_mime_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文本或字符集名称包含 CR/LF/控制字符，或字符集名称不是合法 MIME token 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" line="166" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" declline="166" declcolumn="10"/>
+        <references refid="group___s_m_t_p_1ga5bbb5a51d4ff9e82393d2482045f19cc">neforce::encode_rfc2047</references>
+        <referencedby refid="group___s_m_t_p_1ga5bbb5a51d4ff9e82393d2482045f19cc">neforce::encode_rfc2047</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1ga09d2e38387727f51ce7749dd85b61272" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::decode_rfc2047</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>decode_rfc2047</name>
+        <qualifiedname>neforce::decode_rfc2047</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>解码 RFC 2047 encoded-word </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可能包含 encoded-word 的头部文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解码后的 UTF-8 文本 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structsmtp__mime__exception" kindref="compound">smtp_mime_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>遇到非法 <ref refid="structneforce_1_1base64" kindref="compound">base64</ref> 或非法 Q 编码转义时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" line="174" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" declline="174" declcolumn="10"/>
+        <references refid="group___s_m_t_p_1ga09d2e38387727f51ce7749dd85b61272">neforce::decode_rfc2047</references>
+        <referencedby refid="group___s_m_t_p_1ga09d2e38387727f51ce7749dd85b61272">neforce::decode_rfc2047</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1ga5eade3648ef66dff65a9d358f5376637" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::encode_rfc2231</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>encode_rfc2231</name>
+        <qualifiedname>neforce::encode_rfc2231</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>将文本编码为 RFC 2231 扩展参数值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待编码文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>形如 UTF-8&apos;&apos;E4B8AD 的扩展参数值 </para>
+</simplesect>
+<simplesect kind="note"><para>仅保留 RFC 5987 attr-char，其余字节编码为一个大写十六进制百分号序列 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" line="182" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" declline="182" declcolumn="10"/>
+        <references refid="group___s_m_t_p_1ga5eade3648ef66dff65a9d358f5376637">neforce::encode_rfc2231</references>
+        <referencedby refid="group___s_m_t_p_1ga5eade3648ef66dff65a9d358f5376637">neforce::encode_rfc2231</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1ga36adfde0fac8b1c5948034fb9a9b7aed" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::quote_printable_encode</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>quote_printable_encode</name>
+        <qualifiedname>neforce::quote_printable_encode</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>使用 quoted-printable 编码正文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待编码文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>quoted-printable 文本，行尾为 CRLF，每行不超过 76 个字符 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" line="189" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" declline="189" declcolumn="10"/>
+        <references refid="group___s_m_t_p_1ga36adfde0fac8b1c5948034fb9a9b7aed">neforce::quote_printable_encode</references>
+        <referencedby refid="group___s_m_t_p_1ga36adfde0fac8b1c5948034fb9a9b7aed">neforce::quote_printable_encode</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1gae80c7d3662ef12c556a900f0eb5ad65a" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::quote_printable_decode</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>quote_printable_decode</name>
+        <qualifiedname>neforce::quote_printable_decode</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>解码 quoted-printable 文本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待解码文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解码后的文本；硬换行统一为 CRLF，软换行被移除 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structsmtp__mime__exception" kindref="compound">smtp_mime_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>遇到非法 <computeroutput>=</computeroutput> 转义时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" line="197" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" declline="197" declcolumn="10"/>
+        <references refid="group___s_m_t_p_1gae80c7d3662ef12c556a900f0eb5ad65a">neforce::quote_printable_decode</references>
+        <referencedby refid="group___s_m_t_p_1gae80c7d3662ef12c556a900f0eb5ad65a">neforce::quote_printable_decode</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1gab765fc669ad3c4911643bdf612d90c7f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::fold_header</definition>
+        <argsstring>(string_view name, string_view value, size_t limit=78)</argsstring>
+        <name>fold_header</name>
+        <qualifiedname>neforce::fold_header</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>string_view</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>limit</declname>
+          <defval>78</defval>
+        </param>
+        <briefdescription>
+<para>按 RFC 5322 折行一个头部字段 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>头部字段名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>头部字段值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>limit</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>单行最大长度，默认 78 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>折行后的字段文本，行间使用 CRLF + 空格，末尾不带 CRLF </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structsmtp__mime__exception" kindref="compound">smtp_mime_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字段名不是合法 token，或字段值包含 CR/LF/控制字符时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" line="207" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" declline="207" declcolumn="10"/>
+        <references refid="group___s_m_t_p_1gab765fc669ad3c4911643bdf612d90c7f">neforce::fold_header</references>
+        <referencedby refid="group___s_m_t_p_1gab765fc669ad3c4911643bdf612d90c7f">neforce::fold_header</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1gaa4da87f29d3970f68e9a07b2b4db198f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>dkim_result</type>
+        <definition>dkim_result neforce::verify_dkim</definition>
+        <argsstring>(string_view raw_message, dns::dns_resolver &amp;resolver)</argsstring>
+        <name>verify_dkim</name>
+        <qualifiedname>neforce::verify_dkim</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>raw_message</declname>
+        </param>
+        <param>
+          <type>dns::dns_resolver &amp;</type>
+          <declname>resolver</declname>
+        </param>
+        <briefdescription>
+<para>验证邮件的 DKIM 签名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>raw_message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始邮件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>resolver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNS 解析器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>DKIM 验证结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="233" column="14" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" declline="233" declcolumn="14"/>
+        <references refid="group___s_m_t_p_1gaa4da87f29d3970f68e9a07b2b4db198f">neforce::verify_dkim</references>
+        <referencedby refid="group___s_m_t_p_1gaa4da87f29d3970f68e9a07b2b4db198f">neforce::verify_dkim</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1ga8f50deb116296296f7c1f8c0f2242770" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::sign_dkim</definition>
+        <argsstring>(string_view raw_message, string_view private_key_pem, const dkim_signing_options &amp;options)</argsstring>
+        <name>sign_dkim</name>
+        <qualifiedname>neforce::sign_dkim</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>raw_message</declname>
+        </param>
+        <param>
+          <type>string_view</type>
+          <declname>private_key_pem</declname>
+        </param>
+        <param>
+          <type>const dkim_signing_options &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>使用 PEM 私钥为邮件签名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>raw_message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始邮件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>private_key_pem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>PEM 编码的 RSA 或 Ed25519 私钥 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>签名选项 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>在邮件头部插入 DKIM-Signature 后的完整邮件 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>私钥不可用或签名参数非法时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="330" column="9" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" declline="330" declcolumn="9"/>
+        <references refid="group___s_m_t_p_1ga8f50deb116296296f7c1f8c0f2242770">neforce::sign_dkim</references>
+        <referencedby refid="group___s_m_t_p_1ga8f50deb116296296f7c1f8c0f2242770">neforce::sign_dkim</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1gaed6970556dc50e32c1b99c567e9c6e9c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::build_dmarc_aggregate_report_xml</definition>
+        <argsstring>(const dmarc_aggregate_report &amp;report)</argsstring>
+        <name>build_dmarc_aggregate_report_xml</name>
+        <qualifiedname>neforce::build_dmarc_aggregate_report_xml</qualifiedname>
+        <param>
+          <type>const dmarc_aggregate_report &amp;</type>
+          <declname>report</declname>
+        </param>
+        <briefdescription>
+<para>构造 DMARC 聚合报告 XML </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>report</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>报告内容 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>UTF-8 编码的 XML 文本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="470" column="9" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" declline="470" declcolumn="9"/>
+        <references refid="group___s_m_t_p_1gaed6970556dc50e32c1b99c567e9c6e9c">neforce::build_dmarc_aggregate_report_xml</references>
+        <referencedby refid="group___s_m_t_p_1gaed6970556dc50e32c1b99c567e9c6e9c">neforce::build_dmarc_aggregate_report_xml</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1ga4de578f034f7915d79742d1589516c02" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::is_valid_dsn_orcpt</definition>
+        <argsstring>(string_view value) noexcept</argsstring>
+        <name>is_valid_dsn_orcpt</name>
+        <qualifiedname>neforce::is_valid_dsn_orcpt</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" line="154" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" declline="154" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1ga49dfb4baca88e25ee2f7e2330f0165e8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>byte_vector</type>
+        <definition>byte_vector neforce::hmac_sha256</definition>
+        <argsstring>(const_byte_view key, const_byte_view data)</argsstring>
+        <name>hmac_sha256</name>
+        <qualifiedname>neforce::hmac_sha256</qualifiedname>
+        <param>
+          <type>const_byte_view</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>const_byte_view</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" line="156" column="14" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" declline="156" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1ga1be8ed139b483b2bf6294aff6d17b840" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>byte_vector</type>
+        <definition>byte_vector neforce::pbkdf2_sha256</definition>
+        <argsstring>(string_view password, const_byte_view salt, uint32_t iterations)</argsstring>
+        <name>pbkdf2_sha256</name>
+        <qualifiedname>neforce::pbkdf2_sha256</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>password</declname>
+        </param>
+        <param>
+          <type>const_byte_view</type>
+          <declname>salt</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>iterations</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" line="157" column="14" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" declline="157" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1ga5f675429e42e974abdddbc36f15972a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::random_nonce</definition>
+        <argsstring>(size_t bytes=18)</argsstring>
+        <name>random_nonce</name>
+        <qualifiedname>neforce::random_nonce</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>bytes</declname>
+          <defval>18</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" line="159" column="9" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" declline="159" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1ga48087e0d1f06e96ec104124ccffd99d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::saslname_encode</definition>
+        <argsstring>(string_view name)</argsstring>
+        <name>saslname_encode</name>
+        <qualifiedname>neforce::saslname_encode</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" line="161" column="9" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" declline="161" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1ga2dc5ad7f7b823e67b15b2322779ca525" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::saslname_decode</definition>
+        <argsstring>(string_view name)</argsstring>
+        <name>saslname_decode</name>
+        <qualifiedname>neforce::saslname_decode</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" line="162" column="9" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" declline="162" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1gaa8de627991cf2de4b10da2450a6b1fe5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::scram_attribute</definition>
+        <argsstring>(string_view message, string_view key, string &amp;value)</argsstring>
+        <name>scram_attribute</name>
+        <qualifiedname>neforce::scram_attribute</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>string_view</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>string &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" line="164" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_socket.hpp" declline="164" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1ga2fb363c55d968f9e5494de9c4d861168" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::permits</definition>
+        <argsstring>(const mta_sts_policy &amp;policy, string_view mx_host)</argsstring>
+        <name>permits</name>
+        <qualifiedname>neforce::permits</qualifiedname>
+        <param>
+          <type>const mta_sts_policy &amp;</type>
+          <declname>policy</declname>
+        </param>
+        <param>
+          <type>string_view</type>
+          <declname>mx_host</declname>
+        </param>
+        <briefdescription>
+<para>判断 MX 主机是否被 MTA-STS 策略允许 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>policy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已解析的策略 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mx_host</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待检查的 MX 主机名 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>精确匹配或通配匹配成功时返回 true </para>
+</simplesect>
+<simplesect kind="note"><para>通配模式 <computeroutput>*.example.com</computeroutput> 只匹配一个最左标签 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="268" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" declline="268" declcolumn="8"/>
+        <references refid="group___s_m_t_p_1ga2fb363c55d968f9e5494de9c4d861168">neforce::permits</references>
+        <referencedby refid="group___s_m_t_p_1ga2fb363c55d968f9e5494de9c4d861168">neforce::permits</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___s_m_t_p_1ga22ccebe136e41a68d1efc365f0f985a4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::smtp_header_less::operator()</definition>
+        <argsstring>(const string &amp;lhs, const string &amp;rhs) const noexcept</argsstring>
+        <name>operator()</name>
+        <qualifiedname>neforce::smtp_header_less::operator()</qualifiedname>
+        <param>
+          <type>const string &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const string &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>忽略大小写比较两个头字段名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>左侧字段名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>右侧字段名 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lhs 忽略大小写后小于 rhs 时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" line="68" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_mime.hpp" bodystart="71" bodyend="73"/>
+        <references refid="group___s_m_t_p_1ga22ccebe136e41a68d1efc365f0f985a4" compoundref="smtp__mime_8hpp" startline="71" endline="73">neforce::smtp_header_less::operator()</references>
+        <referencedby refid="group___s_m_t_p_1ga22ccebe136e41a68d1efc365f0f985a4" compoundref="smtp__mime_8hpp" startline="71" endline="73">neforce::smtp_header_less::operator()</referencedby>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
-<para>SMTP协议实现 </para>
+<para>简单邮件传输协议 </para>
     </briefdescription>
     <detaileddescription>
-<para>支持明文、STARTTLS和隐式TLS连接与多种认证方式。</para>
-<sect1 id="group___s_m_t_p_1standards">
-<title>遵循的国际标准</title><para>本实现严格遵循以下电子邮件传输与安全相关标准规范：</para>
-<para><bold>SMTP 核心协议规范：</bold><itemizedlist>
-<listitem><para>**IETF STD 10 / RFC 5321**：简单邮件传输协议（SMTP） <ulink url="https://www.rfc-editor.org/rfc/rfc5321.html">https://www.rfc-editor.org/rfc/rfc5321.html</ulink></para>
-</listitem><listitem><para>**IETF RFC 5322**：Internet 消息格式（邮件头部与正文格式） <ulink url="https://www.rfc-editor.org/rfc/rfc5322.html">https://www.rfc-editor.org/rfc/rfc5322.html</ulink></para>
+<sect1 id="group___s_m_t_p_1smtp_standards">
+<title>对齐的国际标准</title><para><itemizedlist>
+<listitem><para>**RFC 5321 / STD 10**：SMTP 核心协议 <ulink url="https://www.rfc-editor.org/rfc/rfc5321.html">https://www.rfc-editor.org/rfc/rfc5321.html</ulink></para>
+</listitem><listitem><para>**RFC 5322**：Internet 消息格式 <ulink url="https://www.rfc-editor.org/rfc/rfc5322.html">https://www.rfc-editor.org/rfc/rfc5322.html</ulink></para>
+</listitem><listitem><para>**RFC 1869**：ESMTP EHLO 扩展 <ulink url="https://www.rfc-editor.org/rfc/rfc1869.html">https://www.rfc-editor.org/rfc/rfc1869.html</ulink></para>
+</listitem><listitem><para>**RFC 1870**：SIZE 扩展 <ulink url="https://www.rfc-editor.org/rfc/rfc1870.html">https://www.rfc-editor.org/rfc/rfc1870.html</ulink></para>
+</listitem><listitem><para>**RFC 2920**：SMTP PIPELINING <ulink url="https://www.rfc-editor.org/rfc/rfc2920.html">https://www.rfc-editor.org/rfc/rfc2920.html</ulink></para>
+</listitem><listitem><para>**RFC 3030**：CHUNKING/BDAT <ulink url="https://www.rfc-editor.org/rfc/rfc3030.html">https://www.rfc-editor.org/rfc/rfc3030.html</ulink></para>
+</listitem><listitem><para>**RFC 3461 / RFC 3464**：DSN <ulink url="https://www.rfc-editor.org/rfc/rfc3461.html">https://www.rfc-editor.org/rfc/rfc3461.html</ulink></para>
+</listitem><listitem><para>**RFC 6531 / RFC 6532**：SMTPUTF8 与国际化邮件头 <ulink url="https://www.rfc-editor.org/rfc/rfc6531.html">https://www.rfc-editor.org/rfc/rfc6531.html</ulink></para>
+</listitem><listitem><para>**RFC 3207**：STARTTLS 扩展 <ulink url="https://www.rfc-editor.org/rfc/rfc3207.html">https://www.rfc-editor.org/rfc/rfc3207.html</ulink></para>
+</listitem><listitem><para>**RFC 4954 / RFC 4616**：AUTH 与 SASL PLAIN <ulink url="https://www.rfc-editor.org/rfc/rfc4954.html">https://www.rfc-editor.org/rfc/rfc4954.html</ulink></para>
+</listitem><listitem><para>**RFC 5802 / RFC 7677**：SCRAM-SHA-256 SASL 机制 <ulink url="https://www.rfc-editor.org/rfc/rfc5802.html">https://www.rfc-editor.org/rfc/rfc5802.html</ulink></para>
+</listitem><listitem><para>**RFC 7628**：OAUTHBEARER SASL 机制 <ulink url="https://www.rfc-editor.org/rfc/rfc7628.html">https://www.rfc-editor.org/rfc/rfc7628.html</ulink></para>
+</listitem><listitem><para>**RFC 2034 / RFC 3463**：增强状态码 <ulink url="https://www.rfc-editor.org/rfc/rfc2034.html">https://www.rfc-editor.org/rfc/rfc2034.html</ulink></para>
+</listitem><listitem><para>**RFC 8314**：邮件协议 TLS 使用建议 <ulink url="https://www.rfc-editor.org/rfc/rfc8314.html">https://www.rfc-editor.org/rfc/rfc8314.html</ulink></para>
 </listitem></itemizedlist>
-</para>
-<para><bold>SMTP 扩展标准：</bold><itemizedlist>
-<listitem><para>**IETF RFC 1869**：SMTP 服务扩展（ESMTP，EHLO 命令） <ulink url="https://www.rfc-editor.org/rfc/rfc1869.html">https://www.rfc-editor.org/rfc/rfc1869.html</ulink></para>
-</listitem><listitem><para>**IETF RFC 1870**：SMTP 消息大小声明扩展（SIZE） <ulink url="https://www.rfc-editor.org/rfc/rfc1870.html">https://www.rfc-editor.org/rfc/rfc1870.html</ulink></para>
-</listitem><listitem><para>**IETF RFC 3461**：SMTP 投递状态通知扩展（DSN） <ulink url="https://www.rfc-editor.org/rfc/rfc3461.html">https://www.rfc-editor.org/rfc/rfc3461.html</ulink></para>
-</listitem></itemizedlist>
-</para>
-<para><bold>SMTP 安全标准：</bold><itemizedlist>
-<listitem><para>**IETF RFC 3207**：SMTP 服务的 TLS 扩展（STARTTLS） <ulink url="https://www.rfc-editor.org/rfc/rfc3207.html">https://www.rfc-editor.org/rfc/rfc3207.html</ulink></para>
-</listitem><listitem><para>**IETF RFC 8314**：邮件协议的 TLS 使用建议（隐式 TLS） <ulink url="https://www.rfc-editor.org/rfc/rfc8314.html">https://www.rfc-editor.org/rfc/rfc8314.html</ulink></para>
-</listitem></itemizedlist>
-</para>
-<para><bold>SMTP 认证标准：</bold><itemizedlist>
-<listitem><para>**IETF RFC 4954**：SMTP 服务认证（AUTH 扩展，PLAIN/LOGIN） <ulink url="https://www.rfc-editor.org/rfc/rfc4954.html">https://www.rfc-editor.org/rfc/rfc4954.html</ulink></para>
-</listitem><listitem><para>**IETF RFC 4616**：PLAIN SASL 机制 <ulink url="https://www.rfc-editor.org/rfc/rfc4616.html">https://www.rfc-editor.org/rfc/rfc4616.html</ulink></para>
-</listitem></itemizedlist>
-</para>
-<para><bold>邮件格式与 MIME 标准：</bold><itemizedlist>
-<listitem><para>**IETF RFC 2045**：MIME 第一部分：Internet 消息体格式 <ulink url="https://www.rfc-editor.org/rfc/rfc2045.html">https://www.rfc-editor.org/rfc/rfc2045.html</ulink></para>
-</listitem><listitem><para>**IETF RFC 2046**：MIME 第二部分：媒体类型 <ulink url="https://www.rfc-editor.org/rfc/rfc2046.html">https://www.rfc-editor.org/rfc/rfc2046.html</ulink></para>
-</listitem><listitem><para>**IETF RFC 2047**：MIME 第三部分：非 ASCII 文本头扩展 <ulink url="https://www.rfc-editor.org/rfc/rfc2047.html">https://www.rfc-editor.org/rfc/rfc2047.html</ulink></para>
-</listitem></itemizedlist>
-</para>
-</sect1>
-<sect1 id="group___s_m_t_p_1smtp_session">
-<title>SMTP 会话流程</title><para>根据 RFC 5321 §3.1，SMTP 会话的基本流程：</para>
-<para><table rows="10" cols="4"><row>
-<entry thead="yes"><para>步骤  </para>
-</entry><entry thead="yes"><para>客户端命令  </para>
-</entry><entry thead="yes"><para>服务器响应码  </para>
-</entry><entry thead="yes"><para>说明  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>1  </para>
-</entry><entry thead="no"><para>-  </para>
-</entry><entry thead="no"><para>220  </para>
-</entry><entry thead="no"><para>服务器就绪  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>2  </para>
-</entry><entry thead="no"><para>EHLO domain  </para>
-</entry><entry thead="no"><para>250  </para>
-</entry><entry thead="no"><para>扩展问候（ESMTP）  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>3  </para>
-</entry><entry thead="no"><para>STARTTLS  </para>
-</entry><entry thead="no"><para>220  </para>
-</entry><entry thead="no"><para>升级到 TLS（可选）  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>4  </para>
-</entry><entry thead="no"><para>AUTH LOGIN  </para>
-</entry><entry thead="no"><para>334/235  </para>
-</entry><entry thead="no"><para>认证（可选）  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>5  </para>
-</entry><entry thead="no"><para>MAIL FROM:  </para>
-</entry><entry thead="no"><para>250  </para>
-</entry><entry thead="no"><para>设置发件人  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>6  </para>
-</entry><entry thead="no"><para>RCPT TO:  </para>
-</entry><entry thead="no"><para>250  </para>
-</entry><entry thead="no"><para>设置收件人（可多次）  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>7  </para>
-</entry><entry thead="no"><para>DATA  </para>
-</entry><entry thead="no"><para>354  </para>
-</entry><entry thead="no"><para>开始发送邮件正文  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>8  </para>
-</entry><entry thead="no"><para>.  </para>
-</entry><entry thead="no"><para>250  </para>
-</entry><entry thead="no"><para>邮件正文结束  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>9  </para>
-</entry><entry thead="no"><para>QUIT  </para>
-</entry><entry thead="no"><para>221  </para>
-</entry><entry thead="no"><para>断开连接  </para>
-</entry></row>
-</table>
-</para>
-</sect1>
-<sect1 id="group___s_m_t_p_1smtp_response_codes">
-<title>SMTP 响应码分类</title><para>根据 RFC 5321 §4.2，SMTP 响应码按百位数字分类：</para>
-<para><table rows="5" cols="4"><row>
-<entry thead="yes"><para>类别  </para>
-</entry><entry thead="yes"><para>响应码范围  </para>
-</entry><entry thead="yes"><para>含义  </para>
-</entry><entry thead="yes"><para>典型响应码  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>2xx  </para>
-</entry><entry thead="no"><para>200 – 299  </para>
-</entry><entry thead="no"><para>命令成功  </para>
-</entry><entry thead="no"><para>220 (就绪), 250 (OK), 235 (认证成功)  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>3xx  </para>
-</entry><entry thead="no"><para>300 – 399  </para>
-</entry><entry thead="no"><para>命令待处理  </para>
-</entry><entry thead="no"><para>334 (等待认证凭据), 354 (开始数据)  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>4xx  </para>
-</entry><entry thead="no"><para>400 – 499  </para>
-</entry><entry thead="no"><para>临时失败（可重试）  </para>
-</entry><entry thead="no"><para>450 (邮箱不可用)  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>5xx  </para>
-</entry><entry thead="no"><para>500 – 599  </para>
-</entry><entry thead="no"><para>永久失败  </para>
-</entry><entry thead="no"><para>550 (邮箱不存在), 554 (事务失败)  </para>
-</entry></row>
-</table>
-</para>
-</sect1>
-<sect1 id="group___s_m_t_p_1tls_modes">
-<title>TLS 连接模式</title><para>根据 RFC 3207 和 RFC 8314，SMTP 支持三种 TLS 模式：</para>
-<para><table rows="4" cols="4"><row>
-<entry thead="yes"><para>模式  </para>
-</entry><entry thead="yes"><para>TLS 时机  </para>
-</entry><entry thead="yes"><para>端口  </para>
-</entry><entry thead="yes"><para>安全性  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>none  </para>
-</entry><entry thead="no"><para>不加密  </para>
-</entry><entry thead="no"><para>25  </para>
-</entry><entry thead="no"><para>最低（明文传输）  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>starttls  </para>
-</entry><entry thead="no"><para>先明文，后升级  </para>
-</entry><entry thead="no"><para>587  </para>
-</entry><entry thead="no"><para>中等（存在降级攻击风险）  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>implicit  </para>
-</entry><entry thead="no"><para>连接即 TLS  </para>
-</entry><entry thead="no"><para>465  </para>
-</entry><entry thead="no"><para>最高（始终加密）  </para>
-</entry></row>
-</table>
-</para>
-</sect1>
-<sect1 id="group___s_m_t_p_1auth_methods">
-<title>SMTP 认证方式</title><para>根据 RFC 4954，本实现支持以下认证方式：</para>
-<para><table rows="4" cols="3"><row>
-<entry thead="yes"><para>方式  </para>
-</entry><entry thead="yes"><para>RFC 引用  </para>
-</entry><entry thead="yes"><para>说明  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>none  </para>
-</entry><entry thead="no"><para>-  </para>
-</entry><entry thead="no"><para>无认证  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>plain  </para>
-</entry><entry thead="no"><para>RFC 4616  </para>
-</entry><entry thead="no"><para>用户名和密码 Base64 编码传输（需 TLS）  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>login  </para>
-</entry><entry thead="no"><para>RFC 4954  </para>
-</entry><entry thead="no"><para>用户名和密码分两步 Base64 编码传输（需 TLS）  </para>
-</entry></row>
-</table>
-</para>
-</sect1>
-<sect1 id="group___s_m_t_p_1email_format">
-<title>邮件格式说明</title><para>根据 RFC 5322 和 RFC 2045，邮件格式规范：</para>
-<para>**邮件头字段**： <table rows="9" cols="4"><row>
-<entry thead="yes"><para>字段  </para>
-</entry><entry thead="yes"><para>RFC 引用  </para>
-</entry><entry thead="yes"><para>说明  </para>
-</entry><entry thead="yes"><para>是否必需  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>From  </para>
-</entry><entry thead="no"><para>§3.4  </para>
-</entry><entry thead="no"><para>发件人地址  </para>
-</entry><entry thead="no"><para>是  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>To  </para>
-</entry><entry thead="no"><para>§3.4  </para>
-</entry><entry thead="no"><para>收件人地址  </para>
-</entry><entry thead="no"><para>是  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Cc  </para>
-</entry><entry thead="no"><para>§3.4  </para>
-</entry><entry thead="no"><para>抄送地址  </para>
-</entry><entry thead="no"><para>否  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Bcc  </para>
-</entry><entry thead="no"><para>§3.4  </para>
-</entry><entry thead="no"><para>密送地址（不显示）  </para>
-</entry><entry thead="no"><para>否  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Subject  </para>
-</entry><entry thead="no"><para>§3.6.5  </para>
-</entry><entry thead="no"><para>邮件主题  </para>
-</entry><entry thead="no"><para>否  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Date  </para>
-</entry><entry thead="no"><para>§3.6.1  </para>
-</entry><entry thead="no"><para>发送日期  </para>
-</entry><entry thead="no"><para>否（自动生成）  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Content-Type  </para>
-</entry><entry thead="no"><para>RFC 2045  </para>
-</entry><entry thead="no"><para>内容类型（text/plain 或 text/html）  </para>
-</entry><entry thead="no"><para>是  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>MIME-Version  </para>
-</entry><entry thead="no"><para>RFC 2045  </para>
-</entry><entry thead="no"><para>MIME 版本（固定 1.0）  </para>
-</entry><entry thead="no"><para>是  </para>
-</entry></row>
-</table>
-</para>
-<para>**正文编码规则**：<itemizedlist>
-<listitem><para>以 <computeroutput>\r\n.\r\n</computeroutput> 作为邮件正文结束标记</para>
-</listitem><listitem><para>正文中以 <computeroutput>.</computeroutput> 开头的行需要额外转义一个 <computeroutput>.</computeroutput></para>
-</listitem><listitem><para>Bcc 收件人不在邮件头中显示，但同样通过 RCPT TO 发送</para>
-</listitem></itemizedlist>
-</para>
-</sect1>
-<sect1 id="group___s_m_t_p_1usage_examples">
-<title>使用示例</title><para>基本 SMTP 连接与邮件发送： <programlisting filename=".cpp"><codeline><highlight class="normal"><ref refid="classneforce_1_1smtp__socket" kindref="compound">smtp_socket</ref><sp/>smtp;</highlight></codeline>
-<codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>连接到<sp/>SMTP<sp/>服务器（IP<sp/>地址）</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>addr<sp/>=<sp/><ref refid="classneforce_1_1ip__address_1a97ab60c5c74caa7679adc3220a206044" kindref="member">ip_address::parse</ref>(</highlight><highlight class="stringliteral">&quot;192.168.1.100&quot;</highlight><highlight class="normal">,<sp/>ports::smtp);</highlight></codeline>
-<codeline><highlight class="normal">smtp.<ref refid="classneforce_1_1smtp__socket_1ab87bf78f45a3da770ef0b67f445e4d5d" kindref="member">connect</ref>(*addr,<sp/></highlight><highlight class="stringliteral">&quot;example.com&quot;</highlight><highlight class="normal">,<sp/><ref refid="classneforce_1_1smtp__socket_1a1c56b165196193c28697bcddb22523caa334c4a4c42fdb79d7ebc3e73b517e6f8" kindref="member">smtp_socket::tls_mode::none</ref>);</highlight></codeline>
-<codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>构建邮件</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref><sp/>msg;</highlight></codeline>
-<codeline><highlight class="normal">msg.<ref refid="structneforce_1_1smtp__message_1a662022d04abd6343139081e638997b5a" kindref="member">from</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;sender@example.com&quot;</highlight><highlight class="normal">;</highlight></codeline>
-<codeline><highlight class="normal">msg.<ref refid="structneforce_1_1smtp__message_1aca0713dbd62915c812b7edf02e807b89" kindref="member">to</ref><sp/>=<sp/>{</highlight><highlight class="stringliteral">&quot;recipient@example.com&quot;</highlight><highlight class="normal">};</highlight></codeline>
-<codeline><highlight class="normal">msg.<ref refid="structneforce_1_1smtp__message_1afcc4492ca9e071133ecd865067a3fdf4" kindref="member">subject</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Test<sp/>Email&quot;</highlight><highlight class="normal">;</highlight></codeline>
-<codeline><highlight class="normal">msg.<ref refid="structneforce_1_1smtp__message_1a6229ae7e82cc03922465e0ab6e39f951" kindref="member">body</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Hello,<sp/>this<sp/>is<sp/>a<sp/>test<sp/>email!&quot;</highlight><highlight class="normal">;</highlight></codeline>
-<codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>发送邮件</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal">smtp.<ref refid="classneforce_1_1smtp__socket_1a6762355fe3bf4f7b724e17c6682d3bd0" kindref="member">send</ref>(msg);</highlight></codeline>
-<codeline><highlight class="normal">smtp.<ref refid="classneforce_1_1smtp__socket_1a9b27ee30ab1cf41933f36ac4b47c1c0e" kindref="member">disconnect</ref>();</highlight></codeline>
-</programlisting></para>
-<para>使用 STARTTLS 和认证： <programlisting filename=".cpp"><codeline><highlight class="normal"><ref refid="classneforce_1_1ssl__context" kindref="compound">ssl_context</ref><sp/>ctx(<ref refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aae30c722b632bcb61025edd98637bb510" kindref="member">ssl_method::TLS_CLIENT</ref>);</highlight></codeline>
-<codeline><highlight class="normal">ctx.load_verify_locations(</highlight><highlight class="stringliteral">&quot;ca-bundle.crt&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><ref refid="classneforce_1_1smtp__socket" kindref="compound">smtp_socket</ref><sp/>smtp;</highlight></codeline>
-<codeline><highlight class="normal">smtp.<ref refid="classneforce_1_1smtp__socket_1ab87bf78f45a3da770ef0b67f445e4d5d" kindref="member">connect</ref>(</highlight><highlight class="stringliteral">&quot;smtp.qq.com&quot;</highlight><highlight class="normal">,<sp/>587,<sp/></highlight><highlight class="stringliteral">&quot;example.com&quot;</highlight><highlight class="normal">,</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1smtp__socket_1a1c56b165196193c28697bcddb22523caa637dd61b00a5ae25ea8d50639f100e7a" kindref="member">smtp_socket::tls_mode::starttls</ref>,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">,<sp/>&amp;ctx);</highlight></codeline>
-<codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal">smtp.<ref refid="classneforce_1_1smtp__socket_1a3204ed4001533cebcb7c957fcf6b508f" kindref="member">authenticate</ref>(</highlight><highlight class="stringliteral">&quot;username@qq.com&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;password&quot;</highlight><highlight class="normal">,</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1smtp__socket_1a12fb3c05e73748be054496cdef21f2f3ad56b699830e77ba53855679cb1d252da" kindref="member">smtp_socket::auth_method::login</ref>);</highlight></codeline>
-<codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref><sp/>msg;</highlight></codeline>
-<codeline><highlight class="normal">msg.<ref refid="structneforce_1_1smtp__message_1a662022d04abd6343139081e638997b5a" kindref="member">from</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;sender@qq.com&quot;</highlight><highlight class="normal">;</highlight></codeline>
-<codeline><highlight class="normal">msg.<ref refid="structneforce_1_1smtp__message_1aca0713dbd62915c812b7edf02e807b89" kindref="member">to</ref><sp/>=<sp/>{</highlight><highlight class="stringliteral">&quot;recipient@example.com&quot;</highlight><highlight class="normal">};</highlight></codeline>
-<codeline><highlight class="normal">msg.<ref refid="structneforce_1_1smtp__message_1afcc4492ca9e071133ecd865067a3fdf4" kindref="member">subject</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Encrypted<sp/>Email&quot;</highlight><highlight class="normal">;</highlight></codeline>
-<codeline><highlight class="normal">msg.<ref refid="structneforce_1_1smtp__message_1a6229ae7e82cc03922465e0ab6e39f951" kindref="member">body</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&lt;h1&gt;Hello&lt;/h1&gt;&lt;p&gt;This<sp/>is<sp/>HTML<sp/>email.&lt;/p&gt;&quot;</highlight><highlight class="normal">;</highlight></codeline>
-<codeline><highlight class="normal">msg.<ref refid="structneforce_1_1smtp__message_1aac244ac63409f470af7f87d6cbc3ffe1" kindref="member">is_html</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
-<codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal">smtp.<ref refid="classneforce_1_1smtp__socket_1a6762355fe3bf4f7b724e17c6682d3bd0" kindref="member">send</ref>(msg);</highlight></codeline>
-<codeline><highlight class="normal">smtp.<ref refid="classneforce_1_1smtp__socket_1a9b27ee30ab1cf41933f36ac4b47c1c0e" kindref="member">disconnect</ref>();</highlight></codeline>
-</programlisting></para>
-<para><simplesect kind="note"><para>SMTP 协议使用 TCP 端口 25（明文）、587（STARTTLS）或 465（隐式 TLS）。 现代邮件服务推荐使用 STARTTLS（端口 587）或隐式 TLS（端口 465）。</para>
-</simplesect>
-<simplesect kind="warning"><para>明文 SMTP 传输的所有数据都是可见的， 仅应在受控网络环境中使用。生产环境强烈建议使用 STARTTLS 或隐式 TLS。 PLAIN/LOGIN 认证方式在无 TLS 保护时等同于明文密码传输。</para>
-</simplesect>
-<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc5321.html">https://www.rfc-editor.org/rfc/rfc5321.html</ulink> </para>
-</simplesect>
-<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc3207.html">https://www.rfc-editor.org/rfc/rfc3207.html</ulink> </para>
-</simplesect>
-<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc4954.html">https://www.rfc-editor.org/rfc/rfc4954.html</ulink> </para>
-</simplesect>
-<simplesect kind="see"><para><ulink url="https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol">https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol</ulink> </para>
-</simplesect>
 </para>
 </sect1>
     </detaileddescription>

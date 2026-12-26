@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['解析器架构_0',['解析器架构',['../classneforce_1_1yaml__parser.html#parser_architecture',1,'']]]
+  ['能力范围_0',['能力范围',['../group__g_r_p_c.html#grpc_capabilities',1,'']]]
 ];

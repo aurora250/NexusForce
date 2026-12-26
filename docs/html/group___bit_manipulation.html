@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 位操作</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___bit_manipulation.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___bit_manipulation.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -109,71 +130,71 @@ $(function(){initNavTree('group___bit_manipulation.html','',''); });
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:ga096e232d3bc227c709f11f9011ba122e" id="r_ga096e232d3bc227c709f11f9011ba122e"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga096e232d3bc227c709f11f9011ba122e">neforce::popcount64</a> (<a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> x) noexcept</td></tr>
+<tr class="memitem:ga096e232d3bc227c709f11f9011ba122e" id="r_ga096e232d3bc227c709f11f9011ba122e"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga096e232d3bc227c709f11f9011ba122e">neforce::popcount64</a> (<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> x) noexcept</td></tr>
 <tr class="memdesc:ga096e232d3bc227c709f11f9011ba122e"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算64位整数中1的个数  <br /></td></tr>
-<tr class="memitem:gade36e7740e818510eaa94349587fae82" id="r_gade36e7740e818510eaa94349587fae82"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#gade36e7740e818510eaa94349587fae82">neforce::clz64</a> (<a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> x) noexcept</td></tr>
+<tr class="memitem:gade36e7740e818510eaa94349587fae82" id="r_gade36e7740e818510eaa94349587fae82"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#gade36e7740e818510eaa94349587fae82">neforce::clz64</a> (<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> x) noexcept</td></tr>
 <tr class="memdesc:gade36e7740e818510eaa94349587fae82"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算64位整数前导零的个数  <br /></td></tr>
 <tr class="memitem:ga2edc5f03fe40ddc34445a1c7d28f41f1" id="r_ga2edc5f03fe40ddc34445a1c7d28f41f1"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga2edc5f03fe40ddc34445a1c7d28f41f1">neforce::popcount32</a> (const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> x) noexcept</td></tr>
 <tr class="memdesc:ga2edc5f03fe40ddc34445a1c7d28f41f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算32位整数中1的个数  <br /></td></tr>
 <tr class="memitem:ga7de01196f1edb5840ea71ee35b7a1e69" id="r_ga7de01196f1edb5840ea71ee35b7a1e69"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga7de01196f1edb5840ea71ee35b7a1e69">neforce::clz32</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> x) noexcept</td></tr>
 <tr class="memdesc:ga7de01196f1edb5840ea71ee35b7a1e69"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算32位整数前导零的个数  <br /></td></tr>
-<tr class="memitem:gae38dca71a3d35075f662e402ef744625" id="r_gae38dca71a3d35075f662e402ef744625"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#gae38dca71a3d35075f662e402ef744625">neforce::popcount</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x) noexcept</td></tr>
+<tr class="memitem:gae38dca71a3d35075f662e402ef744625" id="r_gae38dca71a3d35075f662e402ef744625"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#gae38dca71a3d35075f662e402ef744625">neforce::popcount</a> (const uintptr_t x) noexcept</td></tr>
 <tr class="memdesc:gae38dca71a3d35075f662e402ef744625"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算整数中1的个数  <br /></td></tr>
-<tr class="memitem:ga1f796b3ab85651a98af03ea1cc60d1fa" id="r_ga1f796b3ab85651a98af03ea1cc60d1fa"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga1f796b3ab85651a98af03ea1cc60d1fa">neforce::countl_zero</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x) noexcept</td></tr>
+<tr class="memitem:ga1f796b3ab85651a98af03ea1cc60d1fa" id="r_ga1f796b3ab85651a98af03ea1cc60d1fa"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga1f796b3ab85651a98af03ea1cc60d1fa">neforce::countl_zero</a> (const uintptr_t x) noexcept</td></tr>
 <tr class="memdesc:ga1f796b3ab85651a98af03ea1cc60d1fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算整数前导零的个数  <br /></td></tr>
-<tr class="memitem:ga4479642ef80334e4bbc33064c0f63294" id="r_ga4479642ef80334e4bbc33064c0f63294"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga4479642ef80334e4bbc33064c0f63294">neforce::countl_one</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x) noexcept</td></tr>
+<tr class="memitem:ga4479642ef80334e4bbc33064c0f63294" id="r_ga4479642ef80334e4bbc33064c0f63294"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga4479642ef80334e4bbc33064c0f63294">neforce::countl_one</a> (const uintptr_t x) noexcept</td></tr>
 <tr class="memdesc:ga4479642ef80334e4bbc33064c0f63294"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算整数前导1的个数  <br /></td></tr>
-<tr class="memitem:gafd5516f052ecd858e67befc314ee4a56" id="r_gafd5516f052ecd858e67befc314ee4a56"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#gafd5516f052ecd858e67befc314ee4a56">neforce::countr_zero</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x) noexcept</td></tr>
+<tr class="memitem:gafd5516f052ecd858e67befc314ee4a56" id="r_gafd5516f052ecd858e67befc314ee4a56"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#gafd5516f052ecd858e67befc314ee4a56">neforce::countr_zero</a> (const uintptr_t x) noexcept</td></tr>
 <tr class="memdesc:gafd5516f052ecd858e67befc314ee4a56"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算整数尾随零的个数  <br /></td></tr>
-<tr class="memitem:ga54258923d91748c39dbae1e0456f18a2" id="r_ga54258923d91748c39dbae1e0456f18a2"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga54258923d91748c39dbae1e0456f18a2">neforce::countr_one</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x) noexcept</td></tr>
+<tr class="memitem:ga54258923d91748c39dbae1e0456f18a2" id="r_ga54258923d91748c39dbae1e0456f18a2"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga54258923d91748c39dbae1e0456f18a2">neforce::countr_one</a> (const uintptr_t x) noexcept</td></tr>
 <tr class="memdesc:ga54258923d91748c39dbae1e0456f18a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算整数尾随1的个数  <br /></td></tr>
-<tr class="memitem:gaa8e6da03112bf6eb6031e63622082270" id="r_gaa8e6da03112bf6eb6031e63622082270"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#gaa8e6da03112bf6eb6031e63622082270">neforce::lowest_set_bit_pos</a> (const <a class="el" href="group___platform_dependent_types.html#ga9a9cab2273dea86d2dd992fc1d3d2c8c">intptr_t</a> x) noexcept</td></tr>
+<tr class="memitem:gaa8e6da03112bf6eb6031e63622082270" id="r_gaa8e6da03112bf6eb6031e63622082270"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#gaa8e6da03112bf6eb6031e63622082270">neforce::lowest_set_bit_pos</a> (const intptr_t x) noexcept</td></tr>
 <tr class="memdesc:gaa8e6da03112bf6eb6031e63622082270"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最低设置位的位置，从0开始  <br /></td></tr>
-<tr class="memitem:gaddd653cabc44ae5c6b870a28fc6e8c0e" id="r_gaddd653cabc44ae5c6b870a28fc6e8c0e"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#gaddd653cabc44ae5c6b870a28fc6e8c0e">neforce::highest_set_bit_pos</a> (const <a class="el" href="group___platform_dependent_types.html#ga9a9cab2273dea86d2dd992fc1d3d2c8c">intptr_t</a> x) noexcept</td></tr>
+<tr class="memitem:gaddd653cabc44ae5c6b870a28fc6e8c0e" id="r_gaddd653cabc44ae5c6b870a28fc6e8c0e"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#gaddd653cabc44ae5c6b870a28fc6e8c0e">neforce::highest_set_bit_pos</a> (const intptr_t x) noexcept</td></tr>
 <tr class="memdesc:gaddd653cabc44ae5c6b870a28fc6e8c0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最高设置位的位置  <br /></td></tr>
 <tr class="memitem:ga7a0fbb4a65ff25749b16cb92c64e71cd" id="r_ga7a0fbb4a65ff25749b16cb92c64e71cd"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga7a0fbb4a65ff25749b16cb92c64e71cd">neforce::parity32</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> x) noexcept</td></tr>
 <tr class="memdesc:ga7a0fbb4a65ff25749b16cb92c64e71cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算32位整数的奇偶性  <br /></td></tr>
-<tr class="memitem:ga707782523aa1b97906de3e37011e60dd" id="r_ga707782523aa1b97906de3e37011e60dd"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga707782523aa1b97906de3e37011e60dd">neforce::parity64</a> (<a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> x) noexcept</td></tr>
+<tr class="memitem:ga707782523aa1b97906de3e37011e60dd" id="r_ga707782523aa1b97906de3e37011e60dd"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga707782523aa1b97906de3e37011e60dd">neforce::parity64</a> (<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> x) noexcept</td></tr>
 <tr class="memdesc:ga707782523aa1b97906de3e37011e60dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算64位整数的奇偶性  <br /></td></tr>
-<tr class="memitem:gaf7bb317ed1afc3a490049b7cdedb7f05" id="r_gaf7bb317ed1afc3a490049b7cdedb7f05"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#gaf7bb317ed1afc3a490049b7cdedb7f05">neforce::parity</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x) noexcept</td></tr>
+<tr class="memitem:gaf7bb317ed1afc3a490049b7cdedb7f05" id="r_gaf7bb317ed1afc3a490049b7cdedb7f05"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#gaf7bb317ed1afc3a490049b7cdedb7f05">neforce::parity</a> (const uintptr_t x) noexcept</td></tr>
 <tr class="memdesc:gaf7bb317ed1afc3a490049b7cdedb7f05"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算整数的奇偶性  <br /></td></tr>
-<tr class="memitem:ga032d0e52f109b81672eb83e494b6c40b" id="r_ga032d0e52f109b81672eb83e494b6c40b"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga032d0e52f109b81672eb83e494b6c40b">neforce::bit_width</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x) noexcept</td></tr>
+<tr class="memitem:ga032d0e52f109b81672eb83e494b6c40b" id="r_ga032d0e52f109b81672eb83e494b6c40b"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga032d0e52f109b81672eb83e494b6c40b">neforce::bit_width</a> (const uintptr_t x) noexcept</td></tr>
 <tr class="memdesc:ga032d0e52f109b81672eb83e494b6c40b"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算表示整数所需的最小位宽  <br /></td></tr>
-<tr class="memitem:ga5ae1bafa25bd980dc04394069aec4044" id="r_ga5ae1bafa25bd980dc04394069aec4044"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga5ae1bafa25bd980dc04394069aec4044">neforce::bit_floor</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x) noexcept</td></tr>
+<tr class="memitem:ga5ae1bafa25bd980dc04394069aec4044" id="r_ga5ae1bafa25bd980dc04394069aec4044"><td class="memItemLeft">constexpr uintptr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga5ae1bafa25bd980dc04394069aec4044">neforce::bit_floor</a> (const uintptr_t x) noexcept</td></tr>
 <tr class="memdesc:ga5ae1bafa25bd980dc04394069aec4044"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取不大于x的最大2的幂  <br /></td></tr>
-<tr class="memitem:ga0b638297f9874ef984732affe3cf84ff" id="r_ga0b638297f9874ef984732affe3cf84ff"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga0b638297f9874ef984732affe3cf84ff">neforce::bit_ceil</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x) noexcept</td></tr>
+<tr class="memitem:ga0b638297f9874ef984732affe3cf84ff" id="r_ga0b638297f9874ef984732affe3cf84ff"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga0b638297f9874ef984732affe3cf84ff">neforce::bit_ceil</a> (const uintptr_t x) noexcept</td></tr>
 <tr class="memdesc:ga0b638297f9874ef984732affe3cf84ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取不小于x的最小2的幂  <br /></td></tr>
-<tr class="memitem:ga18c367a5741d8e64cee7d6d322d0af9a" id="r_ga18c367a5741d8e64cee7d6d322d0af9a"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga18c367a5741d8e64cee7d6d322d0af9a">neforce::has_single_bit</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x) noexcept</td></tr>
+<tr class="memitem:ga18c367a5741d8e64cee7d6d322d0af9a" id="r_ga18c367a5741d8e64cee7d6d322d0af9a"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga18c367a5741d8e64cee7d6d322d0af9a">neforce::has_single_bit</a> (const uintptr_t x) noexcept</td></tr>
 <tr class="memdesc:ga18c367a5741d8e64cee7d6d322d0af9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查整数是否为2的幂  <br /></td></tr>
 <tr class="memitem:ga55811835c3923cc960cdbe67444f9746" id="r_ga55811835c3923cc960cdbe67444f9746"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga55811835c3923cc960cdbe67444f9746">neforce::rotate_l32</a> (const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> x, const int s) noexcept</td></tr>
 <tr class="memdesc:ga55811835c3923cc960cdbe67444f9746"><td class="mdescLeft">&#160;</td><td class="mdescRight">32位整数循环左移  <br /></td></tr>
 <tr class="memitem:ga708e179b9fd5cc9f3ee8bd9582683f62" id="r_ga708e179b9fd5cc9f3ee8bd9582683f62"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga708e179b9fd5cc9f3ee8bd9582683f62">neforce::rotate_r32</a> (const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> x, const int s) noexcept</td></tr>
 <tr class="memdesc:ga708e179b9fd5cc9f3ee8bd9582683f62"><td class="mdescLeft">&#160;</td><td class="mdescRight">32位整数循环右移  <br /></td></tr>
-<tr class="memitem:ga801b9709bdb7fe95fb94af00cd12e01e" id="r_ga801b9709bdb7fe95fb94af00cd12e01e"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga801b9709bdb7fe95fb94af00cd12e01e">neforce::rotate_l64</a> (const <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> x, const int s) noexcept</td></tr>
+<tr class="memitem:ga801b9709bdb7fe95fb94af00cd12e01e" id="r_ga801b9709bdb7fe95fb94af00cd12e01e"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga801b9709bdb7fe95fb94af00cd12e01e">neforce::rotate_l64</a> (const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> x, const int s) noexcept</td></tr>
 <tr class="memdesc:ga801b9709bdb7fe95fb94af00cd12e01e"><td class="mdescLeft">&#160;</td><td class="mdescRight">64位整数循环左移  <br /></td></tr>
-<tr class="memitem:gaa0839f6727673daf9565fda15d3bb390" id="r_gaa0839f6727673daf9565fda15d3bb390"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaa0839f6727673daf9565fda15d3bb390">neforce::rotate_r64</a> (const <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> x, const int s) noexcept</td></tr>
+<tr class="memitem:gaa0839f6727673daf9565fda15d3bb390" id="r_gaa0839f6727673daf9565fda15d3bb390"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaa0839f6727673daf9565fda15d3bb390">neforce::rotate_r64</a> (const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> x, const int s) noexcept</td></tr>
 <tr class="memdesc:gaa0839f6727673daf9565fda15d3bb390"><td class="mdescLeft">&#160;</td><td class="mdescRight">64位整数循环右移  <br /></td></tr>
-<tr class="memitem:ga6f59c55bd648e02cfa84d799157d9c82" id="r_ga6f59c55bd648e02cfa84d799157d9c82"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga6f59c55bd648e02cfa84d799157d9c82">neforce::rotate_l</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x, const int s) noexcept</td></tr>
+<tr class="memitem:ga6f59c55bd648e02cfa84d799157d9c82" id="r_ga6f59c55bd648e02cfa84d799157d9c82"><td class="memItemLeft">constexpr uintptr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga6f59c55bd648e02cfa84d799157d9c82">neforce::rotate_l</a> (const uintptr_t x, const int s) noexcept</td></tr>
 <tr class="memdesc:ga6f59c55bd648e02cfa84d799157d9c82"><td class="mdescLeft">&#160;</td><td class="mdescRight">整数循环左移  <br /></td></tr>
-<tr class="memitem:ga744f9a62f86f4e300db6edaf140ec516" id="r_ga744f9a62f86f4e300db6edaf140ec516"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga744f9a62f86f4e300db6edaf140ec516">neforce::rotate_r</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x, const int s) noexcept</td></tr>
+<tr class="memitem:ga744f9a62f86f4e300db6edaf140ec516" id="r_ga744f9a62f86f4e300db6edaf140ec516"><td class="memItemLeft">constexpr uintptr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga744f9a62f86f4e300db6edaf140ec516">neforce::rotate_r</a> (const uintptr_t x, const int s) noexcept</td></tr>
 <tr class="memdesc:ga744f9a62f86f4e300db6edaf140ec516"><td class="mdescLeft">&#160;</td><td class="mdescRight">整数循环右移  <br /></td></tr>
-<tr class="memitem:ga3b7d69936b7590ecfb2ccf99e5ba264a" id="r_ga3b7d69936b7590ecfb2ccf99e5ba264a"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga3b7d69936b7590ecfb2ccf99e5ba264a">neforce::bit_extract</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x, const int pos, const int len) noexcept</td></tr>
+<tr class="memitem:ga3b7d69936b7590ecfb2ccf99e5ba264a" id="r_ga3b7d69936b7590ecfb2ccf99e5ba264a"><td class="memItemLeft">constexpr uintptr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga3b7d69936b7590ecfb2ccf99e5ba264a">neforce::bit_extract</a> (const uintptr_t x, const int pos, const int len) noexcept</td></tr>
 <tr class="memdesc:ga3b7d69936b7590ecfb2ccf99e5ba264a"><td class="mdescLeft">&#160;</td><td class="mdescRight">从整数中提取指定位段  <br /></td></tr>
-<tr class="memitem:ga1e723bab14b5963d50f554bb7b1a9e38" id="r_ga1e723bab14b5963d50f554bb7b1a9e38"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga1e723bab14b5963d50f554bb7b1a9e38">neforce::bit_insert</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x, const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> bits, const int pos, const int len) noexcept</td></tr>
+<tr class="memitem:ga1e723bab14b5963d50f554bb7b1a9e38" id="r_ga1e723bab14b5963d50f554bb7b1a9e38"><td class="memItemLeft">constexpr uintptr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga1e723bab14b5963d50f554bb7b1a9e38">neforce::bit_insert</a> (const uintptr_t x, const uintptr_t bits, const int pos, const int len) noexcept</td></tr>
 <tr class="memdesc:ga1e723bab14b5963d50f554bb7b1a9e38"><td class="mdescLeft">&#160;</td><td class="mdescRight">向整数中插入指定位段  <br /></td></tr>
 <tr class="memitem:ga47a8bf6cc797e458275aa689afc5fd91" id="r_ga47a8bf6cc797e458275aa689afc5fd91"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga47a8bf6cc797e458275aa689afc5fd91">neforce::reverse_bits32</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> x) noexcept</td></tr>
 <tr class="memdesc:ga47a8bf6cc797e458275aa689afc5fd91"><td class="mdescLeft">&#160;</td><td class="mdescRight">反转32位整数的位顺序  <br /></td></tr>
-<tr class="memitem:gadb696b604dcfbb73ac6299743774a0fc" id="r_gadb696b604dcfbb73ac6299743774a0fc"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gadb696b604dcfbb73ac6299743774a0fc">neforce::reverse_bits64</a> (<a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> x) noexcept</td></tr>
+<tr class="memitem:gadb696b604dcfbb73ac6299743774a0fc" id="r_gadb696b604dcfbb73ac6299743774a0fc"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gadb696b604dcfbb73ac6299743774a0fc">neforce::reverse_bits64</a> (<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> x) noexcept</td></tr>
 <tr class="memdesc:gadb696b604dcfbb73ac6299743774a0fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">反转64位整数的位顺序  <br /></td></tr>
-<tr class="memitem:ga969927822b7470bfb91a514d86587454" id="r_ga969927822b7470bfb91a514d86587454"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga969927822b7470bfb91a514d86587454">neforce::reverse_bits</a> (const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> x) noexcept</td></tr>
+<tr class="memitem:ga969927822b7470bfb91a514d86587454" id="r_ga969927822b7470bfb91a514d86587454"><td class="memItemLeft">constexpr uintptr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga969927822b7470bfb91a514d86587454">neforce::reverse_bits</a> (const uintptr_t x) noexcept</td></tr>
 <tr class="memdesc:ga969927822b7470bfb91a514d86587454"><td class="mdescLeft">&#160;</td><td class="mdescRight">反转整数的位顺序  <br /></td></tr>
-<tr class="memitem:ga3da566b62d07b83fa50aa88d1e881512" id="r_ga3da566b62d07b83fa50aa88d1e881512"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga3da566b62d07b83fa50aa88d1e881512">neforce::mask_from_to</a> (const int from, const int to) noexcept</td></tr>
+<tr class="memitem:ga3da566b62d07b83fa50aa88d1e881512" id="r_ga3da566b62d07b83fa50aa88d1e881512"><td class="memItemLeft">constexpr uintptr_t&#160;</td><td class="memItemRight"><a class="el" href="#ga3da566b62d07b83fa50aa88d1e881512">neforce::mask_from_to</a> (const int from, const int to) noexcept</td></tr>
 <tr class="memdesc:ga3da566b62d07b83fa50aa88d1e881512"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成从from到to的位掩码  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
 <tr class="memitem:gaa003b11a7fa7ed453086b439480354fb" id="r_gaa003b11a7fa7ed453086b439480354fb"><td class="memItemLeft"><a id="gaa003b11a7fa7ed453086b439480354fb" name="gaa003b11a7fa7ed453086b439480354fb"></a>
-constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>neforce::BITMAP_WORD_SIZE</b> = 8 * sizeof(<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>)</td></tr>
+constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>neforce::BITMAP_WORD_SIZE</b></td></tr>
 <tr class="memdesc:gaa003b11a7fa7ed453086b439480354fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">每个字的位数 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -189,9 +210,9 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> neforce::bit_ceil </td>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::bit_ceil </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -211,11 +232,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>不小于x的最小2的幂，如果x为0则返回1 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00294">294</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00319">319</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00294">bit_ceil()</a>, <a class="el" href="bit_8hpp_source.html#l00287">bit_floor()</a> , 以及 <a class="el" href="math_8hpp_source.html#l00586">floor()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00319">bit_ceil()</a>, <a class="el" href="bit_8hpp_source.html#l00312">bit_floor()</a> , 以及 <a class="el" href="math_8hpp_source.html#l00767">floor()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00294">bit_ceil()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00319">bit_ceil()</a>.</p>
 
 </div>
 </div>
@@ -229,9 +250,9 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> neforce::bit_extract </td>
+          <td class="memname">uintptr_t neforce::bit_extract </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -262,11 +283,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>提取的位段 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00383">383</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00408">408</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00383">bit_extract()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00408">bit_extract()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00383">bit_extract()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00408">bit_extract()</a>.</p>
 
 </div>
 </div>
@@ -280,9 +301,9 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> neforce::bit_floor </td>
+          <td class="memname">uintptr_t neforce::bit_floor </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -302,11 +323,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>不大于x的最大2的幂，如果x为0则返回0 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00287">287</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00312">312</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00287">bit_floor()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00274">bit_width()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00312">bit_floor()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00299">bit_width()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00294">bit_ceil()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00287">bit_floor()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00319">bit_ceil()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00312">bit_floor()</a>.</p>
 
 </div>
 </div>
@@ -320,14 +341,14 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> neforce::bit_insert </td>
+          <td class="memname">uintptr_t neforce::bit_insert </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>bits</em></span>, </td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>bits</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -359,11 +380,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>插入后的整数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00395">395</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00420">420</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00395">bit_insert()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00420">bit_insert()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00395">bit_insert()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00420">bit_insert()</a>.</p>
 
 </div>
 </div>
@@ -379,7 +400,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
         <tr>
           <td class="memname">int neforce::bit_width </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -399,11 +420,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>表示x所需的最小位数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00274">274</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00299">299</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00274">bit_width()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00136">countl_zero()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00299">bit_width()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00153">countl_zero()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00287">bit_floor()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00274">bit_width()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00312">bit_floor()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00299">bit_width()</a>.</p>
 
 </div>
 </div>
@@ -439,11 +460,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>x中前导零的个数，如果x为0则返回32 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00091">91</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00104">104</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00091">clz32()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00104">clz32()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00091">clz32()</a>, <a class="el" href="bit_8hpp_source.html#l00136">countl_zero()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00214">highest_set_bit_pos()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00104">clz32()</a>, <a class="el" href="bit_8hpp_source.html#l00153">countl_zero()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00239">highest_set_bit_pos()</a>.</p>
 
 </div>
 </div>
@@ -459,7 +480,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
         <tr>
           <td class="memname">int neforce::clz64 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -479,11 +500,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>x中前导零的个数，如果x为0则返回64 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00040">40</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00045">45</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00040">clz64()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00045">clz64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="msvc__intrinsic_8hpp_source.html#l00113">_udiv128()</a>, <a class="el" href="bit_8hpp_source.html#l00040">clz64()</a>, <a class="el" href="bit_8hpp_source.html#l00136">countl_zero()</a>, <a class="el" href="int128_8hpp_source.html#l00704">neforce::uint128_t::divmod128()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00214">highest_set_bit_pos()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00045">clz64()</a>, <a class="el" href="bit_8hpp_source.html#l00153">countl_zero()</a>, <a class="el" href="int128_8hpp_source.html#l00704">neforce::uint128_t::divmod128()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00239">highest_set_bit_pos()</a>.</p>
 
 </div>
 </div>
@@ -499,7 +520,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
         <tr>
           <td class="memname">int neforce::countl_one </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -519,11 +540,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>x中前导1的个数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00149">149</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00166">166</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00149">countl_one()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00136">countl_zero()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00166">countl_one()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00153">countl_zero()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00149">countl_one()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00166">countl_one()</a>.</p>
 
 </div>
 </div>
@@ -539,7 +560,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
         <tr>
           <td class="memname">int neforce::countl_zero </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -559,11 +580,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>x中前导零的个数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00136">136</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00153">153</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00091">clz32()</a>, <a class="el" href="bit_8hpp_source.html#l00040">clz64()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00136">countl_zero()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00104">clz32()</a>, <a class="el" href="bit_8hpp_source.html#l00045">clz64()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00153">countl_zero()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00274">bit_width()</a>, <a class="el" href="bit_8hpp_source.html#l00149">countl_one()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00136">countl_zero()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00299">bit_width()</a>, <a class="el" href="bit_8hpp_source.html#l00166">countl_one()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00153">countl_zero()</a>.</p>
 
 </div>
 </div>
@@ -579,7 +600,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
         <tr>
           <td class="memname">int neforce::countr_one </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -599,11 +620,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>x中尾随1的个数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00199">199</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00224">224</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00199">countr_one()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00156">countr_zero()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00224">countr_one()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00173">countr_zero()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00199">countr_one()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00224">countr_one()</a>.</p>
 
 </div>
 </div>
@@ -619,7 +640,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
         <tr>
           <td class="memname">int neforce::countr_zero </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -639,11 +660,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>x中尾随零的个数，如果x为0则返回类型位宽 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00156">156</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00173">173</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00156">countr_zero()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00173">countr_zero()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00199">countr_one()</a>, <a class="el" href="bit_8hpp_source.html#l00156">countr_zero()</a>, <a class="el" href="bytes_8hpp_source.html#l00142">neforce::simd::find_first_byte()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00207">lowest_set_bit_pos()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00224">countr_one()</a>, <a class="el" href="bit_8hpp_source.html#l00173">countr_zero()</a>, <a class="el" href="flat__hashtable_8hpp_source.html#l01658">neforce::flat_hashtable&lt; pair&lt; Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; Key, T &gt; &gt;, EqualKey, Alloc &gt;::erase()</a>, <a class="el" href="flat__hashtable_8hpp_source.html#l00130">neforce::flat_hashtable_iterator&lt; false, flat_hashtable &gt;::increment()</a>, <a class="el" href="bit_8hpp_source.html#l00232">lowest_set_bit_pos()</a>, <a class="el" href="simd_2scalar_2memory_8hpp_source.html#l00441">neforce::simd::memory_compare()</a>, <a class="el" href="simd_2scalar_2memory_8hpp_source.html#l00696">neforce::simd::memory_find_pattern()</a>, <a class="el" href="simd_2scalar_2memory_8hpp_source.html#l00864">neforce::simd::string_find()</a> , 以及 <a class="el" href="simd_2scalar_2memory_8hpp_source.html#l00926">neforce::simd::string_find()</a>.</p>
 
 </div>
 </div>
@@ -659,7 +680,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
         <tr>
           <td class="memname">bool neforce::has_single_bit </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -679,11 +700,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>如果x是2的幂则返回true，否则返回false </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00307">307</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00332">332</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00307">has_single_bit()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00332">has_single_bit()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00307">has_single_bit()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00332">has_single_bit()</a>.</p>
 
 </div>
 </div>
@@ -699,7 +720,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
         <tr>
           <td class="memname">int neforce::highest_set_bit_pos </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#ga9a9cab2273dea86d2dd992fc1d3d2c8c">intptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype">const intptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -719,11 +740,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>最高设置位的位置，如果没有设置位则返回-1 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00214">214</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00239">239</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00091">clz32()</a>, <a class="el" href="bit_8hpp_source.html#l00040">clz64()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00214">highest_set_bit_pos()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00104">clz32()</a>, <a class="el" href="bit_8hpp_source.html#l00045">clz64()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00239">highest_set_bit_pos()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bytes_8hpp_source.html#l00174">neforce::simd::find_last_byte()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00214">highest_set_bit_pos()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00239">highest_set_bit_pos()</a>.</p>
 
 </div>
 </div>
@@ -739,7 +760,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
         <tr>
           <td class="memname">int neforce::lowest_set_bit_pos </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#ga9a9cab2273dea86d2dd992fc1d3d2c8c">intptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype">const intptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -759,11 +780,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>最低设置位的位置，如果没有设置位则返回-1 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00207">207</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00232">232</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00156">countr_zero()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00207">lowest_set_bit_pos()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00173">countr_zero()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00232">lowest_set_bit_pos()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00207">lowest_set_bit_pos()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00232">lowest_set_bit_pos()</a>.</p>
 
 </div>
 </div>
@@ -777,7 +798,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> neforce::mask_from_to </td>
+          <td class="memname">uintptr_t neforce::mask_from_to </td>
           <td>(</td>
           <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
         </tr>
@@ -804,11 +825,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>从from位到to位为1，其他位为0的掩码 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00451">451</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00476">476</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00451">mask_from_to()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00476">mask_from_to()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00451">mask_from_to()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00476">mask_from_to()</a>.</p>
 
 </div>
 </div>
@@ -824,7 +845,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
         <tr>
           <td class="memname">bool neforce::parity </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -844,11 +865,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>如果x中1的个数为奇数返回true，否则返回false </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00260">260</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00285">285</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00260">parity()</a>, <a class="el" href="bit_8hpp_source.html#l00231">parity32()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00245">parity64()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00285">parity()</a>, <a class="el" href="bit_8hpp_source.html#l00256">parity32()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00270">parity64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00260">parity()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00285">parity()</a>.</p>
 
 </div>
 </div>
@@ -884,11 +905,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>如果x中1的个数为奇数返回true，否则返回false </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00231">231</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00256">256</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00231">parity32()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00256">parity32()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00260">parity()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00231">parity32()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00285">parity()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00256">parity32()</a>.</p>
 
 </div>
 </div>
@@ -904,7 +925,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
         <tr>
           <td class="memname">bool neforce::parity64 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -924,11 +945,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>如果x中1的个数为奇数返回true，否则返回false </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00245">245</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00270">270</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00245">parity64()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00270">parity64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00260">parity()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00245">parity64()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00285">parity()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00270">parity64()</a>.</p>
 
 </div>
 </div>
@@ -944,7 +965,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
         <tr>
           <td class="memname">int neforce::popcount </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -964,11 +985,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>x中1的个数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00123">123</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00140">140</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00123">popcount()</a>, <a class="el" href="bit_8hpp_source.html#l00076">popcount32()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00025">popcount64()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00140">popcount()</a>, <a class="el" href="bit_8hpp_source.html#l00085">popcount32()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00025">popcount64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bitset_8hpp_source.html#l00429">neforce::bitset&lt; N &gt;::count()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00123">popcount()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bitset_8hpp_source.html#l00429">neforce::bitset&lt; N &gt;::count()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00140">popcount()</a>.</p>
 
 </div>
 </div>
@@ -1004,11 +1025,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>x中1的个数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00076">76</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00085">85</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00076">popcount32()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00085">popcount32()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00123">popcount()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00076">popcount32()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00140">popcount()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00085">popcount32()</a>.</p>
 
 </div>
 </div>
@@ -1024,7 +1045,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
         <tr>
           <td class="memname">int neforce::popcount64 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1048,7 +1069,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 
 <p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00025">popcount64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00123">popcount()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00025">popcount64()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00140">popcount()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00025">popcount64()</a>.</p>
 
 </div>
 </div>
@@ -1062,9 +1083,9 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> neforce::reverse_bits </td>
+          <td class="memname">uintptr_t neforce::reverse_bits </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1084,11 +1105,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>位反转后的整数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00436">436</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00461">461</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00436">reverse_bits()</a>, <a class="el" href="bit_8hpp_source.html#l00407">reverse_bits32()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00421">reverse_bits64()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00461">reverse_bits()</a>, <a class="el" href="bit_8hpp_source.html#l00432">reverse_bits32()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00446">reverse_bits64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00436">reverse_bits()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00461">reverse_bits()</a>.</p>
 
 </div>
 </div>
@@ -1124,11 +1145,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>位反转后的整数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00407">407</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00432">432</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00407">reverse_bits32()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00432">reverse_bits32()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00436">reverse_bits()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00407">reverse_bits32()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00461">reverse_bits()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00432">reverse_bits32()</a>.</p>
 
 </div>
 </div>
@@ -1142,9 +1163,9 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> neforce::reverse_bits64 </td>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::reverse_bits64 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1164,11 +1185,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>位反转后的整数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00421">421</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00446">446</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00421">reverse_bits64()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00446">reverse_bits64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00436">reverse_bits()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00421">reverse_bits64()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00461">reverse_bits()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00446">reverse_bits64()</a>.</p>
 
 </div>
 </div>
@@ -1182,9 +1203,9 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> neforce::rotate_l </td>
+          <td class="memname">uintptr_t neforce::rotate_l </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1209,11 +1230,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>循环左移后的结果 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00353">353</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00378">378</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00353">rotate_l()</a>, <a class="el" href="bit_8hpp_source.html#l00315">rotate_l32()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00334">rotate_l64()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00378">rotate_l()</a>, <a class="el" href="bit_8hpp_source.html#l00340">rotate_l32()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00359">rotate_l64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00353">rotate_l()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00378">rotate_l()</a>.</p>
 
 </div>
 </div>
@@ -1254,11 +1275,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>循环左移后的结果 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00315">315</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00340">340</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00315">rotate_l32()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00340">rotate_l32()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00353">rotate_l()</a>, <a class="el" href="bit_8hpp_source.html#l00315">rotate_l32()</a>, <a class="el" href="bit_8hpp_source.html#l00326">rotate_r32()</a> , 以及 <a class="el" href="hash_8hpp_source.html#l00428">XXH32()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00378">rotate_l()</a>, <a class="el" href="bit_8hpp_source.html#l00340">rotate_l32()</a>, <a class="el" href="bit_8hpp_source.html#l00351">rotate_r32()</a> , 以及 <a class="el" href="xxhash_8hpp_source.html#l00034">XXH32()</a>.</p>
 
 </div>
 </div>
@@ -1272,9 +1293,9 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> neforce::rotate_l64 </td>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::rotate_l64 </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1299,11 +1320,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>循环左移后的结果 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00334">334</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00359">359</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00334">rotate_l64()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00359">rotate_l64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00353">rotate_l()</a>, <a class="el" href="bit_8hpp_source.html#l00334">rotate_l64()</a>, <a class="el" href="bit_8hpp_source.html#l00345">rotate_r64()</a> , 以及 <a class="el" href="hash_8hpp_source.html#l00499">XXH64()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00378">rotate_l()</a>, <a class="el" href="bit_8hpp_source.html#l00359">rotate_l64()</a>, <a class="el" href="bit_8hpp_source.html#l00370">rotate_r64()</a> , 以及 <a class="el" href="xxhash_8hpp_source.html#l00096">XXH64()</a>.</p>
 
 </div>
 </div>
@@ -1317,9 +1338,9 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a> neforce::rotate_r </td>
+          <td class="memname">uintptr_t neforce::rotate_r </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d">uintptr_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype">const uintptr_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1344,11 +1365,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>循环右移后的结果 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00367">367</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00392">392</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00367">rotate_r()</a>, <a class="el" href="bit_8hpp_source.html#l00326">rotate_r32()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00345">rotate_r64()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00392">rotate_r()</a>, <a class="el" href="bit_8hpp_source.html#l00351">rotate_r32()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00370">rotate_r64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00367">rotate_r()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00392">rotate_r()</a>.</p>
 
 </div>
 </div>
@@ -1389,11 +1410,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>循环右移后的结果 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00326">326</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00351">351</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00315">rotate_l32()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00326">rotate_r32()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00340">rotate_l32()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00351">rotate_r32()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00367">rotate_r()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00326">rotate_r32()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00392">rotate_r()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00351">rotate_r32()</a>.</p>
 
 </div>
 </div>
@@ -1407,9 +1428,9 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> neforce::rotate_r64 </td>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::rotate_r64 </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1434,11 +1455,11 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 </dl>
 <dl class="section return"><dt>返回</dt><dd>循环右移后的结果 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00345">345</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="bit_8hpp_source.html">bit.hpp</a> 第 <a class="el" href="bit_8hpp_source.html#l00370">370</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00334">rotate_l64()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00345">rotate_r64()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00359">rotate_l64()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00370">rotate_r64()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00367">rotate_r()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00345">rotate_r64()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="bit_8hpp_source.html#l00392">rotate_r()</a> , 以及 <a class="el" href="bit_8hpp_source.html#l00370">rotate_r64()</a>.</p>
 
 </div>
 </div>
@@ -1455,7 +1476,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

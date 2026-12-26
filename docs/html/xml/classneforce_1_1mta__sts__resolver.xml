@@ -1,0 +1,542 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1mta__sts__resolver" kind="class" language="C++" prot="public">
+    <compoundname>neforce::mta_sts_resolver</compoundname>
+    <includes refid="smtp__transport__policy_8hpp" local="no">smtp_transport_policy.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1mta__sts__resolver_1a6177d118ff5f9c05bf79d4cfb2fc54ec" prot="public" static="no">
+        <type>function&lt; <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;(<ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref> name)&gt;</type>
+        <definition>using neforce::mta_sts_resolver::txt_provider = function&lt;vector&lt;string&gt;(string_view name)&gt;</definition>
+        <argsstring></argsstring>
+        <name>txt_provider</name>
+        <qualifiedname>neforce::mta_sts_resolver::txt_provider</qualifiedname>
+        <briefdescription>
+<para>MTA-STS TXT 记录查询回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完整查询域名 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>该名称下所有 TXT 记录文本，空列表表示记录不存在 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="142" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1mta__sts__resolver_1a280dc89ba04ba697cef13094a58c430e" prot="public" static="no">
+        <type>function&lt; <ref refid="structneforce_1_1mta__sts__http__response" kindref="compound">mta_sts_http_response</ref>(<ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref> <ref refid="structneforce_1_1url" kindref="compound">url</ref>)&gt;</type>
+        <definition>using neforce::mta_sts_resolver::http_provider = function&lt;mta_sts_http_response(string_view url)&gt;</definition>
+        <argsstring></argsstring>
+        <name>http_provider</name>
+        <qualifiedname>neforce::mta_sts_resolver::http_provider</qualifiedname>
+        <briefdescription>
+<para>MTA-STS 策略 HTTP 抓取回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>url</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完整 HTTPS URL </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>一次请求的结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="149" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="149" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1a75fda8f522c89480cadfa70a197442ef" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::mta_sts_resolver::mta_sts_resolver</definition>
+        <argsstring>(dns::dns_resolver &amp;resolver, reactor *ctx=nullptr)</argsstring>
+        <name>mta_sts_resolver</name>
+        <qualifiedname>neforce::mta_sts_resolver::mta_sts_resolver</qualifiedname>
+        <param>
+          <type>dns::dns_resolver &amp;</type>
+          <declname>resolver</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> *</type>
+          <declname>ctx</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>构造解析器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resolver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNS 解析器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ctx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步 I/O 上下文 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="157" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1a6bdf8510c7ee6ca8a3d54073e029e416" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::mta_sts_resolver::mta_sts_resolver</definition>
+        <argsstring>(dns::dns_resolver &amp;resolver, txt_provider txt_provider, http_provider http_provider={})</argsstring>
+        <name>mta_sts_resolver</name>
+        <qualifiedname>neforce::mta_sts_resolver::mta_sts_resolver</qualifiedname>
+        <param>
+          <type>dns::dns_resolver &amp;</type>
+          <declname>resolver</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1mta__sts__resolver_1a6177d118ff5f9c05bf79d4cfb2fc54ec" kindref="member">txt_provider</ref></type>
+          <declname>txt_provider</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1mta__sts__resolver_1a280dc89ba04ba697cef13094a58c430e" kindref="member">http_provider</ref></type>
+          <declname>http_provider</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>构造使用自定义 provider 的解析器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resolver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNS 解析器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>txt_provider</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>TXT 记录查询回调，为空时使用 DNS 解析器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>http_provider</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>策略抓取回调，为空时使用内置 HTTPS 客户端 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="165" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1a179dc62987abec4e53425aead846cb7b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::mta_sts_resolver::~mta_sts_resolver</definition>
+        <argsstring>()</argsstring>
+        <name>~mta_sts_resolver</name>
+        <qualifiedname>neforce::mta_sts_resolver::~mta_sts_resolver</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="167" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1a45a4420cb8a94c9a02d9e83379ac4dcb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::mta_sts_resolver::mta_sts_resolver</definition>
+        <argsstring>(const mta_sts_resolver &amp;)=delete</argsstring>
+        <name>mta_sts_resolver</name>
+        <qualifiedname>neforce::mta_sts_resolver::mta_sts_resolver</qualifiedname>
+        <param>
+          <type>const mta_sts_resolver &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="169" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1a2b43a13a8bec5829ea5811e2e5a55b8a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1mta__sts__resolver_1a75fda8f522c89480cadfa70a197442ef" kindref="member">mta_sts_resolver</ref> &amp;</type>
+        <definition>mta_sts_resolver &amp; neforce::mta_sts_resolver::operator=</definition>
+        <argsstring>(const mta_sts_resolver &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::mta_sts_resolver::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1mta__sts__resolver_1a75fda8f522c89480cadfa70a197442ef" kindref="member">mta_sts_resolver</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="170" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1addee246760b3255612415a9993f76b1f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::mta_sts_resolver::mta_sts_resolver</definition>
+        <argsstring>(mta_sts_resolver &amp;&amp;)=delete</argsstring>
+        <name>mta_sts_resolver</name>
+        <qualifiedname>neforce::mta_sts_resolver::mta_sts_resolver</qualifiedname>
+        <param>
+          <type>mta_sts_resolver &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="171" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1a851a7ad1152b05aaa5a08f32e1eaa48e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1mta__sts__resolver_1a75fda8f522c89480cadfa70a197442ef" kindref="member">mta_sts_resolver</ref> &amp;</type>
+        <definition>mta_sts_resolver &amp; neforce::mta_sts_resolver::operator=</definition>
+        <argsstring>(mta_sts_resolver &amp;&amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::mta_sts_resolver::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1mta__sts__resolver_1a75fda8f522c89480cadfa70a197442ef" kindref="member">mta_sts_resolver</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="172" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1a2be6f6d337033237341b9cea80c9271e" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1mta__sts__result" kindref="compound">mta_sts_result</ref></type>
+        <definition>mta_sts_result neforce::mta_sts_resolver::fetch</definition>
+        <argsstring>(string_view domain)</argsstring>
+        <name>fetch</name>
+        <qualifiedname>neforce::mta_sts_resolver::fetch</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>domain</declname>
+        </param>
+        <briefdescription>
+<para>获取指定收件域的 MTA-STS 策略 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>domain</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>收件域 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>抓取结果 </para>
+</simplesect>
+<simplesect kind="note"><para>命中同 id 且未过期的缓存时 from_cache 为 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="180" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1adfa40e3a4b7a4a6ae96a12054a18c44e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1mta__sts__policy" kindref="compound">mta_sts_policy</ref> &gt;</type>
+        <definition>optional&lt; mta_sts_policy &gt; neforce::mta_sts_resolver::cached</definition>
+        <argsstring>(string_view domain) const</argsstring>
+        <name>cached</name>
+        <qualifiedname>neforce::mta_sts_resolver::cached</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>domain</declname>
+        </param>
+        <briefdescription>
+<para>查询未过期的缓存策略 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>domain</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>收件域 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>命中且未过期时返回策略副本，否则返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="187" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1a16defd39d342ac461b6ef50916d0638f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::mta_sts_resolver::invalidate</definition>
+        <argsstring>(string_view domain)</argsstring>
+        <name>invalidate</name>
+        <qualifiedname>neforce::mta_sts_resolver::invalidate</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>domain</declname>
+        </param>
+        <briefdescription>
+<para>删除指定域的缓存 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>domain</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>收件域 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功则 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="194" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1ac9d01b53ab9632518cdff55cdf8a5750" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::mta_sts_resolver::clear_cache</definition>
+        <argsstring>()</argsstring>
+        <name>clear_cache</name>
+        <qualifiedname>neforce::mta_sts_resolver::clear_cache</qualifiedname>
+        <briefdescription>
+<para>清空全部缓存 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="199" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1a6bd79c4580d3b04afd258a535fdac6e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::mta_sts_resolver::set_timeout</definition>
+        <argsstring>(milliseconds timeout)</argsstring>
+        <name>set_timeout</name>
+        <qualifiedname>neforce::mta_sts_resolver::set_timeout</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>timeout</declname>
+        </param>
+        <briefdescription>
+<para>设置 HTTPS 请求超时 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>连接、发送、接收各自的超时时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="205" column="10"/>
+        <references refid="classneforce_1_1mta__sts__resolver_1a5abd2ac47de0a11745a09c000d165567">timeout</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1a5abd2ac47de0a11745a09c000d165567" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::mta_sts_resolver::timeout</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>timeout</name>
+        <qualifiedname>neforce::mta_sts_resolver::timeout</qualifiedname>
+        <briefdescription>
+<para>获取 HTTPS 请求超时 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>当前超时时间 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="211" column="19"/>
+        <referencedby refid="classneforce_1_1mta__sts__resolver_1a6bd79c4580d3b04afd258a535fdac6e9">set_timeout</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1a75045b162f021cbe2c2310c23955319e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::mta_sts_resolver::set_max_policy_size</definition>
+        <argsstring>(size_t bytes)</argsstring>
+        <name>set_max_policy_size</name>
+        <qualifiedname>neforce::mta_sts_resolver::set_max_policy_size</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>bytes</declname>
+        </param>
+        <briefdescription>
+<para>设置策略正文大小上限 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上限字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="217" column="10"/>
+        <references refid="classneforce_1_1mta__sts__resolver_1a75045b162f021cbe2c2310c23955319e">set_max_policy_size</references>
+        <referencedby refid="classneforce_1_1mta__sts__resolver_1a75045b162f021cbe2c2310c23955319e">set_max_policy_size</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1af4ff851ff77ed8c287c9dc93c38be7ce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::mta_sts_resolver::set_max_redirects</definition>
+        <argsstring>(uint32_t count)</argsstring>
+        <name>set_max_redirects</name>
+        <qualifiedname>neforce::mta_sts_resolver::set_max_redirects</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>设置重定向次数上限 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上限，默认 0 不跟随任何重定向 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>设为非 0 时允许跟随重定向，但每一跳都必须是 HTTPS </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="224" column="10"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="classneforce_1_1mta__sts__resolver_1af4ff851ff77ed8c287c9dc93c38be7ce">set_max_redirects</references>
+        <referencedby refid="classneforce_1_1mta__sts__resolver_1af4ff851ff77ed8c287c9dc93c38be7ce">set_max_redirects</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1mta__sts__resolver_1a9b901716a29d965aa35914faeae59933" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1mta__sts__txt__record" kindref="compound">mta_sts_txt_record</ref> &gt;</type>
+        <definition>static optional&lt; mta_sts_txt_record &gt; neforce::mta_sts_resolver::parse_txt</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>parse_txt</name>
+        <qualifiedname>neforce::mta_sts_resolver::parse_txt</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>解析 MX 策略文本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>TXT 记录文本，形如 <computeroutput>v=STSv1; id=20240101T000000</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>合法时返回策略记录，否则返回空 </para>
+</simplesect>
+<simplesect kind="note"><para>记录必须以 <computeroutput>v=STSv1</computeroutput> 开头，id 允许 1 至 32 位字母或数字 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="232" column="22"/>
+        <references refid="classneforce_1_1mta__sts__resolver_1a9b901716a29d965aa35914faeae59933">parse_txt</references>
+        <referencedby refid="classneforce_1_1mta__sts__resolver_1a9b901716a29d965aa35914faeae59933">parse_txt</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>MTA-STS 策略解析器与内存缓存 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>工作流程（RFC 8461 §3.3）：<orderedlist>
+<listitem><para>查询 <computeroutput>_mta-sts.&lt;domain&gt;</computeroutput> TXT 记录，解析 <computeroutput>v=STSv1; id=...</computeroutput>；</para>
+</listitem><listitem><para>若缓存中的同域策略 id 一致且未过期，直接返回缓存；</para>
+</listitem><listitem><para>否则通过 <computeroutput><ulink url="https://mta-sts">https://mta-sts</ulink>.&lt;domain&gt;/.well-known/mta-sts.txt</computeroutput> 获取策略；</para>
+</listitem><listitem><para>解析 <computeroutput>mode</computeroutput>、<computeroutput>mx</computeroutput>、<computeroutput>max_age</computeroutput> 并按 <computeroutput>max_age</computeroutput> 缓存。</para>
+</listitem></orderedlist>
+</para>
+<para><simplesect kind="note"><para>所有网络与解析失败都通过 <computeroutput><ref refid="structneforce_1_1mta__sts__result_1a4147bfacf0bd977593a06ee77b1af954" kindref="member">mta_sts_result::status</ref></computeroutput> 返回，不会向调用方抛出异常； 但构造参数中的空 DNS 解析器指针会在调用时被判定为 dns_error。 </para>
+</simplesect>
+<simplesect kind="warning"><para><computeroutput><ref refid="classneforce_1_1mta__sts__resolver_1a2be6f6d337033237341b9cea80c9271e" kindref="member">fetch</ref></computeroutput> 在默认 HTTP 通道上是阻塞调用；在事件循环线程内批量抓取时应放入线程池 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="135" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="135" bodyend="259"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1mta__sts__resolver_1adfa40e3a4b7a4a6ae96a12054a18c44e" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>cached</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1ac9d01b53ab9632518cdff55cdf8a5750" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>clear_cache</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a2be6f6d337033237341b9cea80c9271e" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>fetch</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a280dc89ba04ba697cef13094a58c430e" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>http_provider</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a16defd39d342ac461b6ef50916d0638f" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>invalidate</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a75fda8f522c89480cadfa70a197442ef" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>mta_sts_resolver</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a6bdf8510c7ee6ca8a3d54073e029e416" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>mta_sts_resolver</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a45a4420cb8a94c9a02d9e83379ac4dcb" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>mta_sts_resolver</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1addee246760b3255612415a9993f76b1f" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>mta_sts_resolver</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a2b43a13a8bec5829ea5811e2e5a55b8a" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a851a7ad1152b05aaa5a08f32e1eaa48e" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a9b901716a29d965aa35914faeae59933" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>parse_txt</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a75045b162f021cbe2c2310c23955319e" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>set_max_policy_size</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1af4ff851ff77ed8c287c9dc93c38be7ce" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>set_max_redirects</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a6bd79c4580d3b04afd258a535fdac6e9" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>set_timeout</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a5abd2ac47de0a11745a09c000d165567" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>timeout</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a6177d118ff5f9c05bf79d4cfb2fc54ec" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>txt_provider</name></member>
+      <member refid="classneforce_1_1mta__sts__resolver_1a179dc62987abec4e53425aead846cb7b" prot="public" virt="non-virtual"><scope>neforce::mta_sts_resolver</scope><name>~mta_sts_resolver</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

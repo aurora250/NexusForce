@@ -1,0 +1,360 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: fiber_frame.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('fiber__frame_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">fiber_frame.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="fiber__frame_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_COROUTINE_FIBER_FIBER_FRAME_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_COROUTINE_FIBER_FIBER_FRAME_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="await_8hpp.html">NeForce/core/async/coroutine/fiber/await.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="config_8hpp.html">NeForce/core/async/coroutine/fiber/config.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="context_8hpp.html">NeForce/core/async/coroutine/fiber/context.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="frame_8hpp.html">NeForce/core/async/coroutine/fiber/frame.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="result__slot_8hpp.html">NeForce/core/async/coroutine/fiber/result_slot.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="fiber_2task_8hpp.html">NeForce/core/async/coroutine/fiber/task.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="errc_8hpp.html">NeForce/core/exception/errc.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;NeForce/core/exception/system_exception.hpp&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="type__traits_8hpp.html">NeForce/core/typeinfo/type_traits.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>NEFORCE_BEGIN_FIBER__</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="group___coroutine.html#ga0428c6e9fe9f719d54b14b5fb92dc86f">   32</a></span><span class="keyword">inline</span> <a class="code hl_struct" href="structneforce_1_1frame.html">frame</a>*&amp; <a class="code hl_function" href="group___coroutine.html#ga0428c6e9fe9f719d54b14b5fb92dc86f">current_frame_slot</a>() noexcept {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keyword">thread_local</span> <a class="code hl_struct" href="structneforce_1_1frame.html">frame</a>* value = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">return</span> value;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>}</div>
+</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F, <span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00044" data-start="{" data-end="};">
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__frame.html">   44</a></span><span class="keyword">struct </span><a class="code hl_function" href="structneforce_1_1fiber__frame.html#ac59c245c24671b2619ab84cb7710e11a">fiber_frame</a> : <a class="code hl_function" href="structneforce_1_1frame.html#a175ea1880dd440d2c61e2d6dfcc55bb5">frame</a> {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__frame.html#ac294e3cafe06b4b016f363bafd3e02c3">   45</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="structneforce_1_1fiber__frame.html#ac294e3cafe06b4b016f363bafd3e02c3">value_type</a> = T; </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__frame.html#a109637efdae46b44daa23a7d22a0b277">   48</a></span>    <a class="code hl_class" href="classneforce_1_1context.html">context</a> <a class="code hl_variable" href="structneforce_1_1fiber__frame.html#a109637efdae46b44daa23a7d22a0b277">ctx</a>;                    </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__frame.html#a3e672ce3a921db411b4cfecd37588c28">   49</a></span>    F <a class="code hl_variable" href="structneforce_1_1fiber__frame.html#a3e672ce3a921db411b4cfecd37588c28">fn</a>;                           </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__frame.html#ac5c0b64850c0a47954cc472cbf3f2800">   50</a></span>    inner::result_slot&lt;T&gt; <a class="code hl_variable" href="structneforce_1_1fiber__frame.html#ac5c0b64850c0a47954cc472cbf3f2800">result</a>{}; </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__frame.html#ac59c245c24671b2619ab84cb7710e11a">   57</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="structneforce_1_1fiber__frame.html#ac59c245c24671b2619ab84cb7710e11a">fiber_frame</a>(F function) :</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <a class="code hl_function" href="structneforce_1_1frame.html#a175ea1880dd440d2c61e2d6dfcc55bb5">frame</a>(&amp;<a class="code hl_function" href="structneforce_1_1fiber__frame.html#aa89d4dd6780f1e482f91a8e85da0760c">table</a>()),</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <a class="code hl_variable" href="structneforce_1_1fiber__frame.html#a3e672ce3a921db411b4cfecd37588c28">fn</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(function)) {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <a class="code hl_variable" href="structneforce_1_1fiber__frame.html#a109637efdae46b44daa23a7d22a0b277">ctx</a> = <a class="code hl_function" href="classneforce_1_1context.html#aef30d0fb2c41f3823bc5ec9c841ed430">context::make</a>([<span class="keyword">this</span>] { <a class="code hl_function" href="structneforce_1_1fiber__frame.html#aa30b1aa74279abc9a725fd705b1bbb88">run</a>(); });</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    }</div>
+</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="foldopen" id="foldopen00067" data-start="{" data-end="}">
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__frame.html#aa89d4dd6780f1e482f91a8e85da0760c">   67</a></span>    <span class="keyword">static</span> <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1frame__ops.html">frame_ops</a>&amp; <a class="code hl_function" href="structneforce_1_1fiber__frame.html#aa89d4dd6780f1e482f91a8e85da0760c">table</a>() {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keyword">static</span> <span class="keyword">constexpr</span> <a class="code hl_struct" href="structneforce_1_1frame__ops.html">frame_ops</a> value = {&amp;<a class="code hl_function" href="structneforce_1_1fiber__frame.html#a90983a9e14bc40737a74bd7afd268c9c">fiber_frame::resume_op</a>, &amp;<a class="code hl_function" href="structneforce_1_1fiber__frame.html#aa5fdab1cc9c06e75ef598c03004e0a2a">fiber_frame::destroy_op</a>,</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                                            &amp;<a class="code hl_function" href="structneforce_1_1fiber__frame.html#a555823983c1fd6d882a0a82df5db987a">fiber_frame::request_cancel_op</a>, &amp;<a class="code hl_function" href="structneforce_1_1fiber__frame.html#a490df384a82c8196b6ce9bfb45798b7e">fiber_frame::done_op</a>,</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>                                            &amp;<a class="code hl_function" href="structneforce_1_1fiber__frame.html#ae631018f831e80b8e2281f826a6dffde">fiber_frame::take_op</a>};</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keywordflow">return</span> value;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
+</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__frame.html#aa30b1aa74279abc9a725fd705b1bbb88">   77</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1fiber__frame.html#aa30b1aa74279abc9a725fd705b1bbb88">run</a>() { run_impl&lt;T&gt;(); }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="foldopen" id="foldopen00083" data-start="{" data-end="}">
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__frame.html#a90983a9e14bc40737a74bd7afd268c9c">   83</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1fiber__frame.html#a90983a9e14bc40737a74bd7afd268c9c">resume_op</a>(<a class="code hl_function" href="structneforce_1_1frame.html#a175ea1880dd440d2c61e2d6dfcc55bb5">frame</a>* f) {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keyword">auto</span>* self = <span class="keyword">static_cast&lt;</span><a class="code hl_function" href="structneforce_1_1fiber__frame.html#ac59c245c24671b2619ab84cb7710e11a">fiber_frame</a>*<span class="keyword">&gt;</span>(f);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <a class="code hl_function" href="structneforce_1_1frame.html#a175ea1880dd440d2c61e2d6dfcc55bb5">frame</a>* previous = <a class="code hl_function" href="group___coroutine.html#ga0428c6e9fe9f719d54b14b5fb92dc86f">current_frame_slot</a>();</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <a class="code hl_function" href="group___coroutine.html#ga0428c6e9fe9f719d54b14b5fb92dc86f">current_frame_slot</a>() = f;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        self-&gt;ctx.resume();</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <a class="code hl_function" href="group___coroutine.html#ga0428c6e9fe9f719d54b14b5fb92dc86f">current_frame_slot</a>() = previous;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">if</span> (!self-&gt;ctx.finished()) {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        }</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keyword">auto</span> <a class="code hl_enumvalue" href="group___d_n_s.html#ggaf089145255700aa06c27bd9442ec6a7da9acb44549b41563697bb490144ec6258">status</a> = <a class="code hl_enumvalue" href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4aaa8fb77e57d1ca18d593e909729871fe">frame_status::completed</a>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">if</span> (self-&gt;ctx.exception()) {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            self-&gt;state.exception = self-&gt;ctx.exception();</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            <a class="code hl_enumvalue" href="group___d_n_s.html#ggaf089145255700aa06c27bd9442ec6a7da9acb44549b41563697bb490144ec6258">status</a> = <a class="code hl_enumvalue" href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4a26934eb377001f66e37289a5c93fe284">frame_status::failed</a>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((f-&gt;<a class="code hl_variable" href="structneforce_1_1frame.html#a24755af7199521fc8709558f6408c247">flags</a> &amp; <a class="code hl_enumvalue" href="group___coroutine.html#ggaf2af1f1009ae92415648f9e0fbb95a07ac4ca78a2f0b3bee60d7cd90efcec8c2a">frame_cancel_requested</a>) != 0U) {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            <a class="code hl_enumvalue" href="group___d_n_s.html#ggaf089145255700aa06c27bd9442ec6a7da9acb44549b41563697bb490144ec6258">status</a> = <a class="code hl_enumvalue" href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4a38881e0a24039dc2621e1d6f86cb71f7">frame_status::cancelled</a>;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        }</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        f-&gt;<a class="code hl_variable" href="structneforce_1_1frame.html#a3d211b5c84025ff974eac25da3ffb74c">state</a>.<a class="code hl_variable" href="structneforce_1_1frame__state.html#a566d99fcfc169c89622b174976e77173">status</a>.<a class="code hl_function" href="structneforce_1_1atomic.html#aebadcc5a77c578cc5428a713118d52ec">store</a>(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a><span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="group___d_n_s.html#ggaf089145255700aa06c27bd9442ec6a7da9acb44549b41563697bb490144ec6258">status</a>));</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        inner::notify_parent(f);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    }</div>
+</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="foldopen" id="foldopen00107" data-start="{" data-end="}">
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__frame.html#a555823983c1fd6d882a0a82df5db987a">  107</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1fiber__frame.html#a555823983c1fd6d882a0a82df5db987a">request_cancel_op</a>(<a class="code hl_function" href="structneforce_1_1frame.html#a175ea1880dd440d2c61e2d6dfcc55bb5">frame</a>* f) {</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        f-&gt;<a class="code hl_variable" href="structneforce_1_1frame.html#a24755af7199521fc8709558f6408c247">flags</a> |= <a class="code hl_enumvalue" href="group___coroutine.html#ggaf2af1f1009ae92415648f9e0fbb95a07ac4ca78a2f0b3bee60d7cd90efcec8c2a">frame_cancel_requested</a>;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keyword">auto</span>* self = <span class="keyword">static_cast&lt;</span><a class="code hl_function" href="structneforce_1_1fiber__frame.html#ac59c245c24671b2619ab84cb7710e11a">fiber_frame</a>*<span class="keyword">&gt;</span>(f);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        self-&gt;ctx.request_unwind();</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <span class="keyword">auto</span> expected = <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a><span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4a735fda5d72b5c650f3f0435195a211bd">frame_status::suspended</a>);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="keywordflow">if</span> (f-&gt;<a class="code hl_variable" href="structneforce_1_1frame.html#a3d211b5c84025ff974eac25da3ffb74c">state</a>.<a class="code hl_variable" href="structneforce_1_1frame__state.html#a566d99fcfc169c89622b174976e77173">status</a>.<a class="code hl_function" href="structneforce_1_1atomic.html#ab005c56f37fde27ee1e4b30bc0778cc4">compare_exchange_strong</a>(expected, <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a><span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4ab2fdab230a2c39f3595a947861863cb7">frame_status::ready</a>))) {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>            inner::enqueue_ready(f);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    }</div>
+</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__frame.html#a490df384a82c8196b6ce9bfb45798b7e">  120</a></span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1fiber__frame.html#a490df384a82c8196b6ce9bfb45798b7e">done_op</a>(<span class="keyword">const</span> <a class="code hl_function" href="structneforce_1_1frame.html#a175ea1880dd440d2c61e2d6dfcc55bb5">frame</a>* f) { <span class="keywordflow">return</span> <a class="code hl_function" href="group___coroutine.html#ga69c15ee70bd0b2a5d9ebf43a30e76fb2">is_terminal</a>(<span class="keyword">static_cast&lt;</span><a class="code hl_enumeration" href="group___coroutine.html#gab73164e20082f882cc5335ef5d197fa4">frame_status</a><span class="keyword">&gt;</span>(f-&gt;<a class="code hl_variable" href="structneforce_1_1frame.html#a3d211b5c84025ff974eac25da3ffb74c">state</a>.<a class="code hl_variable" href="structneforce_1_1frame__state.html#a566d99fcfc169c89622b174976e77173">status</a>.<a class="code hl_function" href="structneforce_1_1atomic.html#a42ff4a30975e48ba29fbef4889101ce0">load</a>())); }</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__frame.html#ae631018f831e80b8e2281f826a6dffde">  125</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1fiber__frame.html#ae631018f831e80b8e2281f826a6dffde">take_op</a>(<a class="code hl_function" href="structneforce_1_1frame.html#a175ea1880dd440d2c61e2d6dfcc55bb5">frame</a>* f, <span class="keywordtype">void</span>* out) { <span class="keyword">static_cast&lt;</span><a class="code hl_function" href="structneforce_1_1fiber__frame.html#ac59c245c24671b2619ab84cb7710e11a">fiber_frame</a>*<span class="keyword">&gt;</span>(f)-&gt;<a class="code hl_variable" href="structneforce_1_1fiber__frame.html#ac5c0b64850c0a47954cc472cbf3f2800">result</a>.take(<a class="code hl_enumvalue" href="group___i_o_context.html#gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275">out</a>); }</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__frame.html#aa5fdab1cc9c06e75ef598c03004e0a2a">  130</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1fiber__frame.html#aa5fdab1cc9c06e75ef598c03004e0a2a">destroy_op</a>(<a class="code hl_function" href="structneforce_1_1frame.html#a175ea1880dd440d2c61e2d6dfcc55bb5">frame</a>* f) { <span class="keyword">delete</span> <span class="keyword">static_cast&lt;</span><a class="code hl_function" href="structneforce_1_1fiber__frame.html#ac59c245c24671b2619ab84cb7710e11a">fiber_frame</a>*<span class="keyword">&gt;</span>(f); }</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <a class="code hl_typedef" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t&lt;!is_void&lt;U&gt;::value</a>&gt; run_impl() {</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>.set_value(fn());</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    }</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    enable_if_t&lt;is_void&lt;U&gt;::value&gt; run_impl() {</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        fn();</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        result.set_value();</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    }</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>};</div>
+</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Derived, <span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00155" data-start="{" data-end="};">
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__task__frame.html">  155</a></span><span class="keyword">struct </span><a class="code hl_class" href="structneforce_1_1fiber__task__frame.html">fiber_task_frame</a> {</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__task__frame.html#a8ad53fd409de98a4619d7256b478fda6">  156</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="structneforce_1_1fiber__task__frame.html#a8ad53fd409de98a4619d7256b478fda6">value_type</a> = T; </div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>};</div>
+</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Awaiter&gt;</div>
+<div class="foldopen" id="foldopen00168" data-start="{" data-end="}">
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="group___coroutine.html#ga50a10375a377dede9baf855cc0915e5c">  168</a></span><span class="keyword">auto</span> <a class="code hl_function" href="group___coroutine.html#ga50a10375a377dede9baf855cc0915e5c">fiber_await</a>(Awaiter&amp;&amp; awaiter) -&gt; <span class="keyword">decltype</span>(awaiter.await_resume()) {</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keywordflow">if</span> (awaiter.await_ready()) {</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        <span class="keywordflow">return</span> awaiter.await_resume();</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    }</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <a class="code hl_struct" href="structneforce_1_1frame.html">frame</a>* parent = <a class="code hl_function" href="group___coroutine.html#ga0428c6e9fe9f719d54b14b5fb92dc86f">current_frame_slot</a>();</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <span class="keywordflow">if</span> (parent == <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        NEFORCE_THROW_EXCEPTION(<a class="code hl_struct" href="structneforce_1_1system__exception.html">system_exception</a>(<a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(<a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681ae55d43eabeefe5a8271b4a3c898bd18f">errc::invalid_argument</a>)));</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    }</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="group___coroutine.html#gaf022a4d6d87a0f0dfdf6d32a9475b9a4">start_await</a>(parent, awaiter)) {</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        <a class="code hl_function" href="classneforce_1_1context.html#aedd6d3bdd4847d2e9a4f2aa5f2c5d2f5">context::suspend</a>();</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    }</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordflow">return</span> awaiter.await_resume();</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>}</div>
+</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
+<div class="foldopen" id="foldopen00189" data-start="{" data-end="}">
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="group___coroutine.html#ga8f26d1a261e21c1c9de6fce97bc8f372">  189</a></span><a class="code hl_class" href="classneforce_1_1task.html">task&lt;typename F::value_type&gt;</a> <a class="code hl_function" href="group___coroutine.html#ga8f26d1a261e21c1c9de6fce97bc8f372">make_fiber_task</a>(F function) {</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classneforce_1_1task.html#ae613d9da7bf282e73cf74cfa7abdc0fb">task&lt;typename F::value_type&gt;::from_handle</a>(</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>            <a class="code hl_class" href="classneforce_1_1handle.html">handle</a>(<span class="keyword">new</span> <a class="code hl_class" href="structneforce_1_1fiber__frame.html">fiber_frame&lt;F, typename F::value_type&gt;</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(function))));</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>}</div>
+</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> R, <span class="keyword">typename</span> F&gt;</div>
+<div class="foldopen" id="foldopen00202" data-start="{" data-end="};">
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__body.html">  202</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1fiber__body.html">fiber_body</a> {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__body.html#a009f35fc50733d6263908c1418d9d157">  203</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="structneforce_1_1fiber__body.html#a009f35fc50733d6263908c1418d9d157">value_type</a> = R; </div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span> </div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__body.html#a93e2ab74e59cb72371a2b34f6b9f8e0a">  205</a></span>    F <a class="code hl_variable" href="structneforce_1_1fiber__body.html#a93e2ab74e59cb72371a2b34f6b9f8e0a">fn</a>; </div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span></div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno"><a class="line" href="structneforce_1_1fiber__body.html#a31c63c37f013e2b4d8cb337ce228876d">  211</a></span>    R <a class="code hl_function" href="structneforce_1_1fiber__body.html#a31c63c37f013e2b4d8cb337ce228876d">operator()</a>() { <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1fiber__body.html#a93e2ab74e59cb72371a2b34f6b9f8e0a">fn</a>(); }</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>};</div>
+</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span></div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> R, <span class="keyword">typename</span> F&gt;</div>
+<div class="foldopen" id="foldopen00222" data-start="{" data-end="}">
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno"><a class="line" href="group___coroutine.html#gacc79c7816e94acc2309731ee491d9212">  222</a></span><a class="code hl_class" href="classneforce_1_1task.html">task&lt;R&gt;</a> <a class="code hl_function" href="group___coroutine.html#gacc79c7816e94acc2309731ee491d9212">run</a>(F&amp;&amp; function) {</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keyword">using </span>body_type = <a class="code hl_struct" href="structneforce_1_1fiber__body.html">fiber_body&lt;R, decay_t&lt;F&gt;</a>&gt;;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group___coroutine.html#ga8f26d1a261e21c1c9de6fce97bc8f372">make_fiber_task</a>(body_type{_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;F&gt;</a>(function)});</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>}</div>
+</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span> <span class="comment">// Coroutine</span></div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span> </div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>NEFORCE_END_FIBER__</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_COROUTINE_FIBER_FIBER_FRAME_HPP__</span></div>
+<div class="ttc" id="aawait_8hpp_html"><div class="ttname"><a href="await_8hpp.html">await.hpp</a></div><div class="ttdoc">等待器协议与挂起仲裁</div></div>
+<div class="ttc" id="aclassneforce_1_1context_html"><div class="ttname"><a href="classneforce_1_1context.html">neforce::context</a></div><div class="ttdoc">栈上下文</div><div class="ttdef"><b>定义</b> <a href="context_8hpp_source.html#l00055">context.hpp:55</a></div></div>
+<div class="ttc" id="aclassneforce_1_1context_html_aedd6d3bdd4847d2e9a4f2aa5f2c5d2f5"><div class="ttname"><a href="classneforce_1_1context.html#aedd6d3bdd4847d2e9a4f2aa5f2c5d2f5">neforce::context::suspend</a></div><div class="ttdeci">static void suspend()</div><div class="ttdoc">从当前上下文切回调用者</div><div class="ttdef"><b>定义</b> <a href="context_8hpp_source.html#l00142">context.hpp:142</a></div></div>
+<div class="ttc" id="aclassneforce_1_1context_html_aef30d0fb2c41f3823bc5ec9c841ed430"><div class="ttname"><a href="classneforce_1_1context.html#aef30d0fb2c41f3823bc5ec9c841ed430">neforce::context::make</a></div><div class="ttdeci">static context make(entry_type entry, size_t stack_size=default_stack_size)</div><div class="ttdoc">创建上下文</div></div>
+<div class="ttc" id="aclassneforce_1_1handle_html"><div class="ttname"><a href="classneforce_1_1handle.html">neforce::handle</a></div><div class="ttdoc">类型擦除的帧句柄</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00070">frame.hpp:70</a></div></div>
+<div class="ttc" id="aclassneforce_1_1task_html"><div class="ttname"><a href="classneforce_1_1task.html">neforce::task</a></div><div class="ttdoc">有栈协程任务</div><div class="ttdef"><b>定义</b> <a href="task_8hpp_source.html#l00298">task.hpp:298</a></div></div>
+<div class="ttc" id="aclassneforce_1_1task_html_ae613d9da7bf282e73cf74cfa7abdc0fb"><div class="ttname"><a href="classneforce_1_1task.html#ae613d9da7bf282e73cf74cfa7abdc0fb">neforce::task::from_handle</a></div><div class="ttdeci">static task from_handle(handle h) noexcept</div><div class="ttdoc">从帧句柄构造任务</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00263">fiber/task.hpp:263</a></div></div>
+<div class="ttc" id="aconfig_8hpp_html"><div class="ttname"><a href="config_8hpp.html">config.hpp</a></div><div class="ttdoc">有栈协程配置</div></div>
+<div class="ttc" id="acontext_8hpp_html"><div class="ttname"><a href="context_8hpp.html">context.hpp</a></div><div class="ttdoc">有栈协程上下文</div></div>
+<div class="ttc" id="aerrc_8hpp_html"><div class="ttname"><a href="errc_8hpp.html">errc.hpp</a></div><div class="ttdoc">系统错误码枚举</div></div>
+<div class="ttc" id="afiber_2task_8hpp_html"><div class="ttname"><a href="fiber_2task_8hpp.html">task.hpp</a></div><div class="ttdoc">有栈协程任务门面</div></div>
+<div class="ttc" id="aframe_8hpp_html"><div class="ttname"><a href="frame_8hpp.html">frame.hpp</a></div><div class="ttdoc">有栈协程的公共帧、上下文与句柄</div></div>
+<div class="ttc" id="agroup___args_forward_functions_html_gaae3d0159afe42df987e129188261b635"><div class="ttname"><a href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">neforce::forward</a></div><div class="ttdeci">constexpr T &amp;&amp; forward(remove_reference_t&lt; T &gt; &amp;x) noexcept</div><div class="ttdoc">完美转发左值</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03028">type_traits.hpp:3028</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga0428c6e9fe9f719d54b14b5fb92dc86f"><div class="ttname"><a href="group___coroutine.html#ga0428c6e9fe9f719d54b14b5fb92dc86f">neforce::current_frame_slot</a></div><div class="ttdeci">frame *&amp; current_frame_slot() noexcept</div><div class="ttdoc">当前线程正在运行的有栈帧</div><div class="ttdef"><b>定义</b> <a href="#l00032">fiber_frame.hpp:32</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga256f3211b785b1c332316414931818dd"><div class="ttname"><a href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">neforce::make_error_code</a></div><div class="ttdeci">error_code make_error_code(const async_error e) noexcept</div><div class="ttdoc">构造异步错误码</div><div class="ttdef"><b>定义</b> <a href="task_8hpp_source.html#l00080">task.hpp:80</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga40d1af08f5dcd924d9f0953cde5c6d14"><div class="ttname"><a href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">neforce::result</a></div><div class="ttdeci">expected&lt; T, error_code &gt; result</div><div class="ttdoc">协程结果类型</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00033">fiber/task.hpp:33</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga50a10375a377dede9baf855cc0915e5c"><div class="ttname"><a href="group___coroutine.html#ga50a10375a377dede9baf855cc0915e5c">neforce::fiber_await</a></div><div class="ttdeci">auto fiber_await(Awaiter &amp;&amp;awaiter) -&gt; decltype(awaiter.await_resume())</div><div class="ttdoc">等待一个等待器</div><div class="ttdef"><b>定义</b> <a href="#l00168">fiber_frame.hpp:168</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga69c15ee70bd0b2a5d9ebf43a30e76fb2"><div class="ttname"><a href="group___coroutine.html#ga69c15ee70bd0b2a5d9ebf43a30e76fb2">neforce::is_terminal</a></div><div class="ttdeci">bool is_terminal(const frame_status status) noexcept</div><div class="ttdoc">判断状态是否为终态</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00048">frame.hpp:48</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga8f26d1a261e21c1c9de6fce97bc8f372"><div class="ttname"><a href="group___coroutine.html#ga8f26d1a261e21c1c9de6fce97bc8f372">neforce::make_fiber_task</a></div><div class="ttdeci">task&lt; typename F::value_type &gt; make_fiber_task(F function)</div><div class="ttdoc">构造有栈任务</div><div class="ttdef"><b>定义</b> <a href="#l00189">fiber_frame.hpp:189</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_gab73164e20082f882cc5335ef5d197fa4"><div class="ttname"><a href="group___coroutine.html#gab73164e20082f882cc5335ef5d197fa4">neforce::frame_status</a></div><div class="ttdeci">frame_status</div><div class="ttdoc">帧状态</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00032">frame.hpp:32</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_gacc79c7816e94acc2309731ee491d9212"><div class="ttname"><a href="group___coroutine.html#gacc79c7816e94acc2309731ee491d9212">neforce::run</a></div><div class="ttdeci">task&lt; R &gt; run(F &amp;&amp;function)</div><div class="ttdoc">由可调用对象构造有栈任务</div><div class="ttdef"><b>定义</b> <a href="#l00222">fiber_frame.hpp:222</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_gaf022a4d6d87a0f0dfdf6d32a9475b9a4"><div class="ttname"><a href="group___coroutine.html#gaf022a4d6d87a0f0dfdf6d32a9475b9a4">neforce::start_await</a></div><div class="ttdeci">bool start_await(frame *parent, Awaiter &amp;awaiter)</div><div class="ttdoc">启动一次等待并完成挂起仲裁</div><div class="ttdef"><b>定义</b> <a href="await_8hpp_source.html#l00026">await.hpp:26</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ggab73164e20082f882cc5335ef5d197fa4a26934eb377001f66e37289a5c93fe284"><div class="ttname"><a href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4a26934eb377001f66e37289a5c93fe284">neforce::frame_status::failed</a></div><div class="ttdeci">@ failed</div><div class="ttdoc">因异常结束</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00040">frame.hpp:40</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ggab73164e20082f882cc5335ef5d197fa4a38881e0a24039dc2621e1d6f86cb71f7"><div class="ttname"><a href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4a38881e0a24039dc2621e1d6f86cb71f7">neforce::frame_status::cancelled</a></div><div class="ttdeci">@ cancelled</div><div class="ttdoc">已取消</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00039">frame.hpp:39</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ggab73164e20082f882cc5335ef5d197fa4a735fda5d72b5c650f3f0435195a211bd"><div class="ttname"><a href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4a735fda5d72b5c650f3f0435195a211bd">neforce::frame_status::suspended</a></div><div class="ttdeci">@ suspended</div><div class="ttdoc">已挂起</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00036">frame.hpp:36</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ggab73164e20082f882cc5335ef5d197fa4aaa8fb77e57d1ca18d593e909729871fe"><div class="ttname"><a href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4aaa8fb77e57d1ca18d593e909729871fe">neforce::frame_status::completed</a></div><div class="ttdeci">@ completed</div><div class="ttdoc">正常完成</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00038">frame.hpp:38</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ggab73164e20082f882cc5335ef5d197fa4ab2fdab230a2c39f3595a947861863cb7"><div class="ttname"><a href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4ab2fdab230a2c39f3595a947861863cb7">neforce::frame_status::ready</a></div><div class="ttdeci">@ ready</div><div class="ttdoc">子操作已同步完成</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00037">frame.hpp:37</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ggaf2af1f1009ae92415648f9e0fbb95a07ac4ca78a2f0b3bee60d7cd90efcec8c2a"><div class="ttname"><a href="group___coroutine.html#ggaf2af1f1009ae92415648f9e0fbb95a07ac4ca78a2f0b3bee60d7cd90efcec8c2a">neforce::frame_cancel_requested</a></div><div class="ttdeci">@ frame_cancel_requested</div><div class="ttdoc">已请求取消</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00188">frame.hpp:188</a></div></div>
+<div class="ttc" id="agroup___d_n_s_html_ggaf089145255700aa06c27bd9442ec6a7da9acb44549b41563697bb490144ec6258"><div class="ttname"><a href="group___d_n_s.html#ggaf089145255700aa06c27bd9442ec6a7da9acb44549b41563697bb490144ec6258">neforce::dns_opcode::status</a></div><div class="ttdeci">@ status</div><div class="ttdoc">服务器状态请求</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00282">dns_message.hpp:282</a></div></div>
+<div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681ae55d43eabeefe5a8271b4a3c898bd18f"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681ae55d43eabeefe5a8271b4a3c898bd18f">neforce::errc::invalid_argument</a></div><div class="ttdeci">@ invalid_argument</div><div class="ttdoc">无效参数</div><div class="ttdef"><b>定义</b> <a href="errc_8hpp_source.html#l00041">errc.hpp:41</a></div></div>
+<div class="ttc" id="agroup___i_o_context_html_gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275"><div class="ttname"><a href="group___i_o_context.html#gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275">neforce::epoll_event::out</a></div><div class="ttdeci">@ out</div><div class="ttdoc">监控可写事件</div><div class="ttdef"><b>定义</b> <a href="reactor_8hpp_source.html#l00046">reactor.hpp:46</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="agroup___type_traits_utilities_html_ga92c50bf8e7847d7337041d7de81c3336"><div class="ttname"><a href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">neforce::enable_if_t</a></div><div class="ttdeci">typename enable_if&lt; Test, T &gt;::type enable_if_t</div><div class="ttdoc">enable_if的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00118">type_traits.hpp:118</a></div></div>
+<div class="ttc" id="aresult__slot_8hpp_html"><div class="ttname"><a href="result__slot_8hpp.html">result_slot.hpp</a></div><div class="ttdoc">有栈协程的结果槽</div></div>
+<div class="ttc" id="astructneforce_1_1atomic_html_a42ff4a30975e48ba29fbef4889101ce0"><div class="ttname"><a href="structneforce_1_1atomic.html#a42ff4a30975e48ba29fbef4889101ce0">neforce::atomic::load</a></div><div class="ttdeci">T load(const memory_order mo=memory_order_seq_cst) const noexcept</div><div class="ttdoc">原子加载操作</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00124">atomic.hpp:124</a></div></div>
+<div class="ttc" id="astructneforce_1_1atomic_html_ab005c56f37fde27ee1e4b30bc0778cc4"><div class="ttname"><a href="structneforce_1_1atomic.html#ab005c56f37fde27ee1e4b30bc0778cc4">neforce::atomic::compare_exchange_strong</a></div><div class="ttdeci">bool compare_exchange_strong(T &amp;expected, T desired, const memory_order success, const memory_order failure) noexcept</div><div class="ttdoc">强比较交换操作</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00201">atomic.hpp:201</a></div></div>
+<div class="ttc" id="astructneforce_1_1atomic_html_aebadcc5a77c578cc5428a713118d52ec"><div class="ttname"><a href="structneforce_1_1atomic.html#aebadcc5a77c578cc5428a713118d52ec">neforce::atomic::store</a></div><div class="ttdeci">void store(T value, const memory_order mo=memory_order_seq_cst) noexcept</div><div class="ttdoc">原子存储操作</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00108">atomic.hpp:108</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__body_html"><div class="ttname"><a href="structneforce_1_1fiber__body.html">neforce::fiber_body</a></div><div class="ttdoc">把可调用对象包装为有栈任务体</div><div class="ttdef"><b>定义</b> <a href="#l00202">fiber_frame.hpp:202</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__body_html_a009f35fc50733d6263908c1418d9d157"><div class="ttname"><a href="structneforce_1_1fiber__body.html#a009f35fc50733d6263908c1418d9d157">neforce::fiber_body::value_type</a></div><div class="ttdeci">R value_type</div><div class="ttdoc">结果类型</div><div class="ttdef"><b>定义</b> <a href="#l00203">fiber_frame.hpp:203</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__body_html_a31c63c37f013e2b4d8cb337ce228876d"><div class="ttname"><a href="structneforce_1_1fiber__body.html#a31c63c37f013e2b4d8cb337ce228876d">neforce::fiber_body::operator()</a></div><div class="ttdeci">R operator()()</div><div class="ttdoc">执行任务体</div><div class="ttdef"><b>定义</b> <a href="#l00211">fiber_frame.hpp:211</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__body_html_a93e2ab74e59cb72371a2b34f6b9f8e0a"><div class="ttname"><a href="structneforce_1_1fiber__body.html#a93e2ab74e59cb72371a2b34f6b9f8e0a">neforce::fiber_body::fn</a></div><div class="ttdeci">F fn</div><div class="ttdoc">任务体</div><div class="ttdef"><b>定义</b> <a href="#l00205">fiber_frame.hpp:205</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__frame_html"><div class="ttname"><a href="structneforce_1_1fiber__frame.html">neforce::fiber_frame</a></div><div class="ttdoc">有栈协程帧</div><div class="ttdef"><b>定义</b> <a href="#l00044">fiber_frame.hpp:44</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__frame_html_a109637efdae46b44daa23a7d22a0b277"><div class="ttname"><a href="structneforce_1_1fiber__frame.html#a109637efdae46b44daa23a7d22a0b277">neforce::fiber_frame::ctx</a></div><div class="ttdeci">context ctx</div><div class="ttdoc">栈上下文</div><div class="ttdef"><b>定义</b> <a href="#l00048">fiber_frame.hpp:48</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__frame_html_a3e672ce3a921db411b4cfecd37588c28"><div class="ttname"><a href="structneforce_1_1fiber__frame.html#a3e672ce3a921db411b4cfecd37588c28">neforce::fiber_frame::fn</a></div><div class="ttdeci">F fn</div><div class="ttdoc">任务体</div><div class="ttdef"><b>定义</b> <a href="#l00049">fiber_frame.hpp:49</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__frame_html_a490df384a82c8196b6ce9bfb45798b7e"><div class="ttname"><a href="structneforce_1_1fiber__frame.html#a490df384a82c8196b6ce9bfb45798b7e">neforce::fiber_frame::done_op</a></div><div class="ttdeci">static bool done_op(const frame *f)</div><div class="ttdoc">检查是否完成</div><div class="ttdef"><b>定义</b> <a href="#l00120">fiber_frame.hpp:120</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__frame_html_a555823983c1fd6d882a0a82df5db987a"><div class="ttname"><a href="structneforce_1_1fiber__frame.html#a555823983c1fd6d882a0a82df5db987a">neforce::fiber_frame::request_cancel_op</a></div><div class="ttdeci">static void request_cancel_op(frame *f)</div><div class="ttdoc">请求取消</div><div class="ttdef"><b>定义</b> <a href="#l00107">fiber_frame.hpp:107</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__frame_html_a90983a9e14bc40737a74bd7afd268c9c"><div class="ttname"><a href="structneforce_1_1fiber__frame.html#a90983a9e14bc40737a74bd7afd268c9c">neforce::fiber_frame::resume_op</a></div><div class="ttdeci">static void resume_op(frame *f)</div><div class="ttdoc">推进有栈协程</div><div class="ttdef"><b>定义</b> <a href="#l00083">fiber_frame.hpp:83</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__frame_html_aa30b1aa74279abc9a725fd705b1bbb88"><div class="ttname"><a href="structneforce_1_1fiber__frame.html#aa30b1aa74279abc9a725fd705b1bbb88">neforce::fiber_frame::run</a></div><div class="ttdeci">void run()</div><div class="ttdoc">执行任务体</div><div class="ttdef"><b>定义</b> <a href="#l00077">fiber_frame.hpp:77</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__frame_html_aa5fdab1cc9c06e75ef598c03004e0a2a"><div class="ttname"><a href="structneforce_1_1fiber__frame.html#aa5fdab1cc9c06e75ef598c03004e0a2a">neforce::fiber_frame::destroy_op</a></div><div class="ttdeci">static void destroy_op(frame *f)</div><div class="ttdoc">按精确类型销毁</div><div class="ttdef"><b>定义</b> <a href="#l00130">fiber_frame.hpp:130</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__frame_html_aa89d4dd6780f1e482f91a8e85da0760c"><div class="ttname"><a href="structneforce_1_1fiber__frame.html#aa89d4dd6780f1e482f91a8e85da0760c">neforce::fiber_frame::table</a></div><div class="ttdeci">static const frame_ops &amp; table()</div><div class="ttdoc">获取操作表</div><div class="ttdef"><b>定义</b> <a href="#l00067">fiber_frame.hpp:67</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__frame_html_ac294e3cafe06b4b016f363bafd3e02c3"><div class="ttname"><a href="structneforce_1_1fiber__frame.html#ac294e3cafe06b4b016f363bafd3e02c3">neforce::fiber_frame::value_type</a></div><div class="ttdeci">T value_type</div><div class="ttdoc">结果类型</div><div class="ttdef"><b>定义</b> <a href="#l00045">fiber_frame.hpp:45</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__frame_html_ac59c245c24671b2619ab84cb7710e11a"><div class="ttname"><a href="structneforce_1_1fiber__frame.html#ac59c245c24671b2619ab84cb7710e11a">neforce::fiber_frame::fiber_frame</a></div><div class="ttdeci">fiber_frame(F function)</div><div class="ttdoc">构造帧并创建上下文</div><div class="ttdef"><b>定义</b> <a href="#l00057">fiber_frame.hpp:57</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__frame_html_ac5c0b64850c0a47954cc472cbf3f2800"><div class="ttname"><a href="structneforce_1_1fiber__frame.html#ac5c0b64850c0a47954cc472cbf3f2800">neforce::fiber_frame::result</a></div><div class="ttdeci">inner::result_slot&lt; T &gt; result</div><div class="ttdoc">结果与异常</div><div class="ttdef"><b>定义</b> <a href="#l00050">fiber_frame.hpp:50</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__frame_html_ae631018f831e80b8e2281f826a6dffde"><div class="ttname"><a href="structneforce_1_1fiber__frame.html#ae631018f831e80b8e2281f826a6dffde">neforce::fiber_frame::take_op</a></div><div class="ttdeci">static void take_op(frame *f, void *out)</div><div class="ttdoc">移出结果</div><div class="ttdef"><b>定义</b> <a href="#l00125">fiber_frame.hpp:125</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__task__frame_html"><div class="ttname"><a href="structneforce_1_1fiber__task__frame.html">neforce::fiber_task_frame</a></div><div class="ttdoc">有栈任务体基类</div><div class="ttdef"><b>定义</b> <a href="#l00155">fiber_frame.hpp:155</a></div></div>
+<div class="ttc" id="astructneforce_1_1fiber__task__frame_html_a8ad53fd409de98a4619d7256b478fda6"><div class="ttname"><a href="structneforce_1_1fiber__task__frame.html#a8ad53fd409de98a4619d7256b478fda6">neforce::fiber_task_frame::value_type</a></div><div class="ttdeci">T value_type</div><div class="ttdoc">结果类型</div><div class="ttdef"><b>定义</b> <a href="#l00156">fiber_frame.hpp:156</a></div></div>
+<div class="ttc" id="astructneforce_1_1frame__ops_html"><div class="ttname"><a href="structneforce_1_1frame__ops.html">neforce::frame_ops</a></div><div class="ttdoc">帧操作表</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00057">frame.hpp:57</a></div></div>
+<div class="ttc" id="astructneforce_1_1frame__state_html_a566d99fcfc169c89622b174976e77173"><div class="ttname"><a href="structneforce_1_1frame__state.html#a566d99fcfc169c89622b174976e77173">neforce::frame_state::status</a></div><div class="ttdeci">atomic&lt; uint32_t &gt; status</div><div class="ttdoc">frame_status 的原子形式</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00151">frame.hpp:151</a></div></div>
+<div class="ttc" id="astructneforce_1_1frame_html"><div class="ttname"><a href="structneforce_1_1frame.html">neforce::frame</a></div><div class="ttdoc">协程帧基类</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00166">frame.hpp:166</a></div></div>
+<div class="ttc" id="astructneforce_1_1frame_html_a175ea1880dd440d2c61e2d6dfcc55bb5"><div class="ttname"><a href="structneforce_1_1frame.html#a175ea1880dd440d2c61e2d6dfcc55bb5">neforce::frame::frame</a></div><div class="ttdeci">frame(const frame_ops *table) noexcept</div><div class="ttdoc">构造帧</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00171">frame.hpp:171</a></div></div>
+<div class="ttc" id="astructneforce_1_1frame_html_a24755af7199521fc8709558f6408c247"><div class="ttname"><a href="structneforce_1_1frame.html#a24755af7199521fc8709558f6408c247">neforce::frame::flags</a></div><div class="ttdeci">uint32_t flags</div><div class="ttdoc">帧标志</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00177">frame.hpp:177</a></div></div>
+<div class="ttc" id="astructneforce_1_1frame_html_a3d211b5c84025ff974eac25da3ffb74c"><div class="ttname"><a href="structneforce_1_1frame.html#a3d211b5c84025ff974eac25da3ffb74c">neforce::frame::state</a></div><div class="ttdeci">frame_state state</div><div class="ttdoc">共享上下文</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00175">frame.hpp:175</a></div></div>
+<div class="ttc" id="astructneforce_1_1system__exception_html"><div class="ttname"><a href="structneforce_1_1system__exception.html">neforce::system_exception</a></div><div class="ttdoc">系统访问异常</div><div class="ttdef"><b>定义</b> <a href="system__exception_8hpp_source.html#l00016">system_exception.hpp:16</a></div></div>
+<div class="ttc" id="atype__traits_8hpp_html"><div class="ttname"><a href="type__traits_8hpp.html">type_traits.hpp</a></div><div class="ttdoc">类型萃取</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><b>coroutine</b></li><li class="navelem"><b>fiber</b></li><li class="navelem"><a href="fiber__frame_8hpp.html">fiber_frame.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

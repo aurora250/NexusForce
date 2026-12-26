@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___alignment" kind="group">
     <compoundname>Alignment</compoundname>
     <title>对齐操作</title>
@@ -18,7 +18,7 @@
             <type>size_t</type>
             <declname>Align</declname>
             <defname>Align</defname>
-            <defval>alignof(_NEFORCE max_align_t)</defval>
+            <defval>alignof(max_align_t)</defval>
           </param>
         </templateparamlist>
         <type>typename aligned_storage&lt; Len, Align &gt;::type</type>
@@ -75,7 +75,6 @@
         <argsstring></argsstring>
         <name>alignment_of_v</name>
         <qualifiedname>neforce::alignment_of_v</qualifiedname>
-        <initializer>= alignment_of&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>alignment_of的便捷变量模板 </para>
         </briefdescription>
@@ -103,7 +102,6 @@
         <argsstring></argsstring>
         <name>aligned_union_v</name>
         <qualifiedname>neforce::aligned_union_v</qualifiedname>
-        <initializer>= aligned_union&lt;Len, Types...&gt;::align_value</initializer>
         <briefdescription>
 <para>获取aligned_union的对齐要求值 </para>
         </briefdescription>

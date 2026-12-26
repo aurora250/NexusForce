@@ -1,8 +1,24 @@
 var searchData=
 [
-  ['http2_5ferror_0',['http2_error',['../group___h_t_t_p.html#gada225e3a5ddc9a71fc7af99daeaebfcf',1,'neforce::http']]],
-  ['http2_5fframe_5ftype_1',['http2_frame_type',['../group___h_t_t_p.html#gac11d9ecd1a39eb6d5a1988be691ec0d6',1,'neforce::http']]],
-  ['http2_5fsettings_5fid_2',['http2_settings_id',['../group___h_t_t_p.html#ga732e3de637bb479a0c79de4242f47de8',1,'neforce::http']]],
-  ['http2_5fstream_5fstate_3',['http2_stream_state',['../group___h_t_t_p.html#gaadc69c9550350c47c775873440200c15',1,'neforce::http']]],
-  ['http_5fstatus_4',['http_status',['../http__constants_8hpp.html#a29061e70490dc2afa6bbf6304e14d56e',1,'neforce::http']]]
+  ['hex_5fcase_0',['hex_case',['../group___hexadecimal.html#ga4c23db8d6179415899ee28dc0e6605fd',1,'neforce']]],
+  ['hint_1',['hint',['../classneforce_1_1file__mapper.html#a0723335d3b8736940f4ebbc1c35db434',1,'neforce::file_mapper']]],
+  ['hmac_5falgorithm_2',['hmac_algorithm',['../group___h_m_a_c.html#gaca027fedf797536726b0d5dc5252846f',1,'neforce']]],
+  ['hpack_5ferror_3',['hpack_error',['../group___h_t_t_p2.html#ga35bbdd7857f65d89f9d32a408de7be00',1,'neforce::http']]],
+  ['http2_5ferror_4',['http2_error',['../group___h_t_t_p2.html#gada225e3a5ddc9a71fc7af99daeaebfcf',1,'neforce::http']]],
+  ['http2_5ffailure_5fkind_5',['http2_failure_kind',['../group___h_t_t_p2.html#gaa6557819c6ad5297be7948739943c163',1,'neforce::http']]],
+  ['http2_5fflag_6',['http2_flag',['../group___h_t_t_p2.html#ga72c574390d28fc61403d0e6bf0627ff5',1,'neforce::http']]],
+  ['http2_5fframe_5ftype_7',['http2_frame_type',['../group___h_t_t_p2.html#gac11d9ecd1a39eb6d5a1988be691ec0d6',1,'neforce::http']]],
+  ['http2_5fheader_5fvalidation_8',['http2_header_validation',['../group___h_t_t_p2.html#ga6051c9df9aa9261e0fa179599f47f7c6',1,'neforce::http']]],
+  ['http2_5fsettings_5fid_9',['http2_settings_id',['../group___h_t_t_p2.html#ga732e3de637bb479a0c79de4242f47de8',1,'neforce::http']]],
+  ['http2_5fstream_5fstate_10',['http2_stream_state',['../group___h_t_t_p2.html#gaadc69c9550350c47c775873440200c15',1,'neforce::http']]],
+  ['http3_5ferror_11',['http3_error',['../group___h_t_t_p3.html#ga60970e0db5a69fc0d5bb0bcb7d48054e',1,'neforce::http']]],
+  ['http3_5fframe_5ftype_12',['http3_frame_type',['../group___h_t_t_p3.html#ga8b28c5c2dea9a4f1bc8b887a8dbb3b8e',1,'neforce::http']]],
+  ['http3_5fsend_5fresult_13',['http3_send_result',['../group___h_t_t_p3.html#ga6e1c4e443d1e14de20c111ec1cc3030e',1,'neforce::http']]],
+  ['http3_5fstream_5ftype_14',['http3_stream_type',['../group___h_t_t_p3.html#gaa59cb7dd8fa19d24355f44698929926a',1,'neforce::http']]],
+  ['http_5fcircuit_5fstate_15',['http_circuit_state',['../group___h_t_t_p.html#ga547ae36cb4b1f7a5029fe2b6fb890c88',1,'neforce::http']]],
+  ['http_5fclient_5ferror_16',['http_client_error',['../group___h_t_t_p.html#gaa29308531155abd7160bb1cb22031d97',1,'neforce::http']]],
+  ['http_5fpassword_5fscheme_17',['http_password_scheme',['../group___h_t_t_p.html#gad0c8524dd783d1f7a40cf2b5de78ceb5',1,'neforce::http']]],
+  ['http_5fsession_5fcleanup_5fstate_18',['http_session_cleanup_state',['../group___h_t_t_p_session.html#ga2eefc63ea0f949e2fc1b8681da5a6dd3',1,'neforce::http']]],
+  ['http_5fstatus_19',['http_status',['../http__constants_8hpp.html#a29061e70490dc2afa6bbf6304e14d56e',1,'neforce::http']]],
+  ['http_5fstream_5fcompletion_20',['http_stream_completion',['../group___h_t_t_p.html#ga42efc0a69821d90b593633f04f6aa24a',1,'neforce::http']]]
 ];

@@ -3,7 +3,8 @@ var group___hash_table =
     [ "neforce::hashtable_node&lt; T &gt;", "structneforce_1_1hashtable__node.html", [
       [ "hashtable_node", "structneforce_1_1hashtable__node.html#acc7271afe3fda2fa48778071aebca8e5", null ],
       [ "data", "structneforce_1_1hashtable__node.html#a535eeb225b2d1bd72537b0e996d9c992", null ],
-      [ "next", "structneforce_1_1hashtable__node.html#ab41ba39a7b64cd32e0e8a7b220cdaad5", null ]
+      [ "next", "structneforce_1_1hashtable__node.html#ab41ba39a7b64cd32e0e8a7b220cdaad5", null ],
+      [ "prev", "structneforce_1_1hashtable__node.html#a3bd252ad5863fccfb1f70fd3cdfe9ae6", null ]
     ] ],
     [ "neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;", "classneforce_1_1hashtable.html", [
       [ "allocator_type", "classneforce_1_1hashtable.html#a74354ef6e9c5e0360d3aa5dabfdf978d", null ],
@@ -25,6 +26,13 @@ var group___hash_table =
       [ "hashtable", "classneforce_1_1hashtable.html#a8304b71160c459760f0b2cd989b628ab", null ],
       [ "hashtable", "classneforce_1_1hashtable.html#ab8b823f946222c46b0d0f1e911c940b6", null ],
       [ "hashtable", "classneforce_1_1hashtable.html#a8f4cca1b5ba7dc37ab49481811570e2a", null ],
+      [ "hashtable", "classneforce_1_1hashtable.html#a67408d31dd731fe4858c2a50a3713244", null ],
+      [ "hashtable", "classneforce_1_1hashtable.html#a62c07445bf56b41c3f2149db1032b515", null ],
+      [ "hashtable", "classneforce_1_1hashtable.html#a20bb6a477173de0afd44a5ee060d2c75", null ],
+      [ "hashtable", "classneforce_1_1hashtable.html#ab6a2e8a00f535d3a273aacbdc0ef8852", null ],
+      [ "hashtable", "classneforce_1_1hashtable.html#a9e53c82b4cc6b7deacd86d96fc1efbb0", null ],
+      [ "hashtable", "classneforce_1_1hashtable.html#adc03731d18bc61ec491b9b3f1c8676cd", null ],
+      [ "hashtable", "classneforce_1_1hashtable.html#af85661cbe3f9cd1d701b282a8ede86ce", null ],
       [ "~hashtable", "classneforce_1_1hashtable.html#a91b0be6eaebbdc15513e210ef7fc2a61", null ],
       [ "begin", "classneforce_1_1hashtable.html#ae6b82ca0384256ba4189c7d85dd37ad2", null ],
       [ "begin", "classneforce_1_1hashtable.html#a4f11be1a655c50445e1fff885b0d41b0", null ],
@@ -51,6 +59,7 @@ var group___hash_table =
       [ "erase", "classneforce_1_1hashtable.html#a2a1c2e3c31005b8c125fdcc74a5ff234", null ],
       [ "find", "classneforce_1_1hashtable.html#a926e62481251dd424a2f24a2ae27f3db", null ],
       [ "find", "classneforce_1_1hashtable.html#a7b1c7657a926eb20ddc7903834fcf520", null ],
+      [ "get_allocator", "classneforce_1_1hashtable.html#a98bf46da4b47ea33c7c3aae4cfbff51e", null ],
       [ "hash_function", "classneforce_1_1hashtable.html#a580c7fb17368ab8128fdc719da6eeb19", null ],
       [ "insert_equal", "classneforce_1_1hashtable.html#af65b7b70294a029fe651b0024aaaeea0", null ],
       [ "insert_equal", "classneforce_1_1hashtable.html#a1377cea328b80f121e4e7fd90d7ae19a", null ],
@@ -67,11 +76,11 @@ var group___hash_table =
       [ "max_load_factor", "classneforce_1_1hashtable.html#a2969698d0a5a42e2c1c286567d1f4850", null ],
       [ "max_size", "classneforce_1_1hashtable.html#a90e6b08bc69bc10f63f571d1bf17b241", null ],
       [ "operator=", "classneforce_1_1hashtable.html#a427d8a0597f923c2f6b045f8650775db", null ],
-      [ "operator=", "classneforce_1_1hashtable.html#adc88ebd9cf1e06499792d95c23cf5bcf", null ],
+      [ "operator=", "classneforce_1_1hashtable.html#a79afef59c8b0728800d07cdb937001c4", null ],
       [ "rehash", "classneforce_1_1hashtable.html#af7d98df17fd541fd4f59d308181f8951", null ],
       [ "reserve", "classneforce_1_1hashtable.html#ac37b4b36ec82f0ed42949dc774c19dca", null ],
       [ "size", "classneforce_1_1hashtable.html#a92b6d88f95faabf2eb9b31b556d1f2ec", null ],
-      [ "swap", "classneforce_1_1hashtable.html#a6ad7b84bc8808117c1d3ca458c88a835", null ]
+      [ "swap", "classneforce_1_1hashtable.html#a10c908fbb8151b735b1055b6eaaba09a", null ]
     ] ],
     [ "neforce::hashtable_iterator&lt; IsConst, HashTable &gt;", "structneforce_1_1hashtable__iterator.html", [
       [ "container_type", "structneforce_1_1hashtable__iterator.html#a0fb18fca625900da4030eb10b2acc903", null ],
@@ -81,7 +90,7 @@ var group___hash_table =
       [ "reference", "structneforce_1_1hashtable__iterator.html#a697b1b094cb7102490b12c6b1058984b", null ],
       [ "size_type", "structneforce_1_1hashtable__iterator.html#aef31d8aa4980b3402fd22f8df44c0219", null ],
       [ "value_type", "structneforce_1_1hashtable__iterator.html#a40a7953a16bffc27030e7f8e9e2ba6a0", null ],
-      [ "hashtable_iterator", "structneforce_1_1hashtable__iterator.html#aa152d143eff3482a362b9fc6e1d905b3", null ],
+      [ "hashtable_iterator", "structneforce_1_1hashtable__iterator.html#ae59ecec1b5696fd7d4a2396638410130", null ],
       [ "base", "structneforce_1_1hashtable__iterator.html#aef2c51918480dce383cb6cf1cabcd07d", null ],
       [ "bucket", "structneforce_1_1hashtable__iterator.html#a522d73701f8f96d7b5b8eb7f8888202f", null ],
       [ "container", "structneforce_1_1hashtable__iterator.html#a938a28c0e5df7515bdc50e49d8299ca6", null ],

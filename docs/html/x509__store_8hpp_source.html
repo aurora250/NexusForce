@@ -1,0 +1,309 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: x509_store.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('x509__store_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">x509_store.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="x509__store_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_CRYPTO_X509_STORE_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_CRYPTO_X509_STORE_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="crl_8hpp.html">NeForce/core/crypto/crl.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="ocsp_8hpp.html">NeForce/core/crypto/ocsp.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="x509_8hpp.html">NeForce/core/crypto/x509.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="path_8hpp.html">NeForce/core/file/path.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="};">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="group___crypto.html#gaf9f2371782c1ff81a7c32214a78be6af">   24</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___crypto.html#gaf9f2371782c1ff81a7c32214a78be6af">x509_verify_error</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa444bcb3a3fcf8389296c49467f27e1d6">   25</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggae5520291aee653959611f50addcc1fc0a444bcb3a3fcf8389296c49467f27e1d6">ok</a>,                        </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afac4bfb2a0bab0e91bc7dcfbe3bbec246e">   26</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afac4bfb2a0bab0e91bc7dcfbe3bbec246e">expired</a>,                   </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afad9cdd348e137bf6c5e54ddc0a5b0e905">   27</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afad9cdd348e137bf6c5e54ddc0a5b0e905">not_yet_valid</a>,             </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa5d30690aa3a3a96052013566cf93cbd8">   28</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa5d30690aa3a3a96052013566cf93cbd8">untrusted_root</a>,            </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afadbfa03ea5df0b8979551ed84f97018e9">   29</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggae5520291aee653959611f50addcc1fc0adbfa03ea5df0b8979551ed84f97018e9">bad_signature</a>,             </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa946d24a7fc79831e09e279d8af2f25de">   30</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa946d24a7fc79831e09e279d8af2f25de">invalid_chain</a>,             </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afab5cd6b545a328c9d5acbdb8188da8e63">   31</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afab5cd6b545a328c9d5acbdb8188da8e63">hostname_mismatch</a>,         </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa14336aa41d0b74c0621ef06741aba8ad">   32</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa14336aa41d0b74c0621ef06741aba8ad">missing_basic_constraints</a>, </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa80b785d265b6419ab99251d8f4340a1d">   33</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggacc010fbd1a51fc14b46d1202a70a4828a80b785d265b6419ab99251d8f4340a1d">revoked</a>,                   </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afac90744a2574574a0e042cad9369cbc07">   34</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afac90744a2574574a0e042cad9369cbc07">unsupported_algorithm</a>,     </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afad093d07d64c4b9f2e10adaf0bff4a3d0">   35</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afad093d07d64c4b9f2e10adaf0bff4a3d0">distrusted</a>                 </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>};</div>
+</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="};">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structneforce_1_1x509__verify__result.html">   42</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1x509__verify__result.html">x509_verify_result</a> {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structneforce_1_1x509__verify__result.html#a07970cb0fc1be51ca6b00cda12764e65">   43</a></span>    <a class="code hl_enumeration" href="group___crypto.html#gaf9f2371782c1ff81a7c32214a78be6af">x509_verify_error</a> <a class="code hl_variable" href="structneforce_1_1x509__verify__result.html#a07970cb0fc1be51ca6b00cda12764e65">error</a>; </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structneforce_1_1x509__verify__result.html#a0bbfcd0c0da70c75e38b663ca6b559a7">   44</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1x509__verify__result.html#a0bbfcd0c0da70c75e38b663ca6b559a7">message</a>;          </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    NEFORCE_NODISCARD <span class="keyword">explicit</span> <span class="keyword">operator</span> bool() const noexcept { <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1x509__verify__result.html#a07970cb0fc1be51ca6b00cda12764e65">error</a> == <a class="code hl_enumvalue" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa444bcb3a3fcf8389296c49467f27e1d6">x509_verify_error::ok</a>; }</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>};</div>
+</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="foldopen" id="foldopen00053" data-start="{" data-end="};">
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="group___crypto.html#gae374ae8fe4ed217e18885cad4d22daf4">   53</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___crypto.html#gae374ae8fe4ed217e18885cad4d22daf4">x509_revocation_mode</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="group___crypto.html#ggae374ae8fe4ed217e18885cad4d22daf4a3dee47055a8ae1742bdd650ddb7437f0">   54</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggae374ae8fe4ed217e18885cad4d22daf4a3dee47055a8ae1742bdd650ddb7437f0">best_effort</a>, </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="group___crypto.html#ggae374ae8fe4ed217e18885cad4d22daf4a2133fd717402a7966ee88d06f9e0b792">   55</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#ggae374ae8fe4ed217e18885cad4d22daf4a2133fd717402a7966ee88d06f9e0b792">strict</a> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>};</div>
+</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="foldopen" id="foldopen00062" data-start="{" data-end="};">
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structneforce_1_1x509__load__statistics.html">   62</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1x509__load__statistics.html">x509_load_statistics</a> {</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structneforce_1_1x509__load__statistics.html#ac9b5f5119355a2ba97eec5516f539933">   63</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1x509__load__statistics.html#ac9b5f5119355a2ba97eec5516f539933">certificates_seen</a>{0};  </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structneforce_1_1x509__load__statistics.html#a623c47f8157886be44b289bc01a21bc0">   64</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1x509__load__statistics.html#a623c47f8157886be44b289bc01a21bc0">loaded</a>{0};             </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structneforce_1_1x509__load__statistics.html#aea77cac881e2aca6fcc1e466928cf17f">   65</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1x509__load__statistics.html#aea77cac881e2aca6fcc1e466928cf17f">parse_failures</a>{0};     </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structneforce_1_1x509__load__statistics.html#a2b5acbc631f10854b857eada823539ae">   66</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1x509__load__statistics.html#a2b5acbc631f10854b857eada823539ae">enumeration_errors</a>{0}; </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structneforce_1_1x509__load__statistics.html#a2d749c500ef2e67e5a25b7ba17b0ca8e">   67</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1x509__load__statistics.html#a2d749c500ef2e67e5a25b7ba17b0ca8e">store_errors</a>{0};       </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structneforce_1_1x509__load__statistics.html#aef67a6902b11757e54cc56c58487e314">   68</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1x509__load__statistics.html#aef67a6902b11757e54cc56c58487e314">file_errors</a>{0};        </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structneforce_1_1x509__load__statistics.html#adc19d5e5311dcecc0bb096fbe82911ef">   69</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1x509__load__statistics.html#adc19d5e5311dcecc0bb096fbe82911ef">complete</a>{<span class="keyword">true</span>};          </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>};</div>
+</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="foldopen" id="foldopen00077" data-start="{" data-end="};">
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html">   77</a></span><span class="keyword">class </span>NEFORCE_API x509_store {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    x509_store();</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a45da85027629a42120bf91e0b2a1f681">   85</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#a45da85027629a42120bf91e0b2a1f681">add_certificate</a>(<a class="code hl_class" href="classneforce_1_1x509__cert.html">x509_cert</a> certificate);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#ad046dc0b3008bc4767e42f332bfc43ef">   93</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#ad046dc0b3008bc4767e42f332bfc43ef">add_distrusted_certificate</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1x509__cert.html">x509_cert</a>&amp; certificate);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a4eeac4319c8fefdc6b8b8690f67ef4b2">   98</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#a4eeac4319c8fefdc6b8b8690f67ef4b2">clear_distrusted_certificates</a>() noexcept;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a87bc72105454b7cddb422e869dee273f">  103</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#a87bc72105454b7cddb422e869dee273f">distrusted_count</a>() const noexcept;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a04ea15e51304907e0b5f89ce6d611fc0">  110</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#a04ea15e51304907e0b5f89ce6d611fc0">is_distrusted</a>(const <a class="code hl_class" href="classneforce_1_1x509__cert.html">x509_cert</a>&amp; certificate) const;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a4c0da4d3a371f4bbf937244d8cb85636">  119</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#a4c0da4d3a371f4bbf937244d8cb85636">load_file</a>(<a class="code hl_class" href="classneforce_1_1path.html">path</a> <a class="code hl_class" href="classneforce_1_1path.html">path</a>);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#acbab08ba941d18081adf07f02cfe3d5c">  126</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#acbab08ba941d18081adf07f02cfe3d5c">load_directory</a>(<a class="code hl_class" href="classneforce_1_1path.html">path</a> <a class="code hl_class" href="classneforce_1_1path.html">path</a>);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a0e6a27d503eebeb3818a0430e417426e">  133</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#a0e6a27d503eebeb3818a0430e417426e">load_default_paths</a>(<a class="code hl_struct" href="structneforce_1_1x509__load__statistics.html">x509_load_statistics</a>* statistics = <span class="keywordtype">nullptr</span>);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> size() const noexcept;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a99a16041bdb73de0a721654107fbcdbd">  141</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#a99a16041bdb73de0a721654107fbcdbd">add_crl</a>(<a class="code hl_class" href="classneforce_1_1crl.html">crl</a> value);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a84b99722e40b0351908eccbf349f0ca9">  150</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#a84b99722e40b0351908eccbf349f0ca9">load_crl_file</a>(<a class="code hl_class" href="classneforce_1_1path.html">path</a> <a class="code hl_class" href="classneforce_1_1path.html">path</a>);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#afd9cadee51bd6d5faf3b991bf2486237">  156</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#afd9cadee51bd6d5faf3b991bf2486237">add_ocsp_response</a>(<a class="code hl_class" href="classneforce_1_1ocsp__response.html">ocsp_response</a> value);</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#ac80e72e515adfac2a023701dfc4bdb7f">  165</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#ac80e72e515adfac2a023701dfc4bdb7f">load_ocsp_response_file</a>(<a class="code hl_class" href="classneforce_1_1path.html">path</a> <a class="code hl_class" href="classneforce_1_1path.html">path</a>);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a8e37cd45d5632a415523ee27cd5c4b6b">  171</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#a8e37cd45d5632a415523ee27cd5c4b6b">set_revocation_mode</a>(<a class="code hl_enumeration" href="group___crypto.html#gae374ae8fe4ed217e18885cad4d22daf4">x509_revocation_mode</a> mode) noexcept;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span></div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#adaa11b7e5dfbcf7af156162051a43774">  176</a></span>    NEFORCE_NODISCARD <a class="code hl_enumeration" href="group___crypto.html#gae374ae8fe4ed217e18885cad4d22daf4">x509_revocation_mode</a> <a class="code hl_function" href="classneforce_1_1x509__store.html#adaa11b7e5dfbcf7af156162051a43774">revocation_mode</a>() const noexcept;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a8d1700aa4d3ec2cfde0f99d57508f092">  181</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#a8d1700aa4d3ec2cfde0f99d57508f092">crl_count</a>() const noexcept;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a5cff00e1c6285b658274fde06eefbe4b">  186</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#a5cff00e1c6285b658274fde06eefbe4b">ocsp_response_count</a>() const noexcept;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#ae8b0c5bc00f8b7e7822e24a633f77ba9">  193</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#ae8b0c5bc00f8b7e7822e24a633f77ba9">add_ocsp_responder_certificate</a>(<a class="code hl_class" href="classneforce_1_1x509__cert.html">x509_cert</a> certificate);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span></div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a8c789af5ff59ec89bf61918eab81c139">  198</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1x509__store.html#a8c789af5ff59ec89bf61918eab81c139">ocsp_responder_count</a>() const noexcept;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a403f1fb455adc7fdaec7801364754b5b">  206</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1x509__verify__result.html">x509_verify_result</a> <a class="code hl_function" href="classneforce_1_1x509__store.html#a403f1fb455adc7fdaec7801364754b5b">verify_ocsp_response_signature</a>(const <a class="code hl_class" href="classneforce_1_1ocsp__response.html">ocsp_response</a>&amp; response,</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>                                                                        const <a class="code hl_class" href="classneforce_1_1x509__cert.html">x509_cert</a>&amp; issuer) const;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span></div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#a78e068903b396bd4035c16dace05b90b">  214</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional</a>&lt;<a class="code hl_class" href="classneforce_1_1x509__cert.html">x509_cert</a>&gt; <a class="code hl_function" href="classneforce_1_1x509__store.html#a78e068903b396bd4035c16dace05b90b">find_issuer</a>(const <a class="code hl_class" href="classneforce_1_1x509__cert.html">x509_cert</a>&amp; certificate) const;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span></div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno"><a class="line" href="classneforce_1_1x509__store.html#aedb84c5af08706d381562be6ae5b914f">  229</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1x509__verify__result.html">x509_verify_result</a> <a class="code hl_function" href="classneforce_1_1x509__store.html#aedb84c5af08706d381562be6ae5b914f">verify</a>(const <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_class" href="classneforce_1_1x509__cert.html">x509_cert</a>&gt;&amp; chain, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> hostname,</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>                                                <span class="keywordtype">size_t</span> max_depth = 8, <a class="code hl_enumeration" href="group___crypto.html#ga5f3f75a5419b94c7c2250db5d3a8c3a1">x509_purpose</a> purpose = <a class="code hl_enumeration" href="group___crypto.html#ga5f3f75a5419b94c7c2250db5d3a8c3a1">x509_purpose</a>::<a class="code hl_class" href="classany.html">any</a>) const;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span> </div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>private:</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_class" href="classneforce_1_1x509__cert.html">x509_cert</a>&gt; certificates_;</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_class" href="classneforce_1_1x509__cert.html">x509_cert</a>&gt; distrusted_;</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_class" href="classneforce_1_1x509__cert.html">x509_cert</a>&gt; ocsp_responders_;</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_class" href="classneforce_1_1crl.html">crl</a>&gt; crls_;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_class" href="classneforce_1_1ocsp__response.html">ocsp_response</a>&gt; ocsp_responses_;</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <a class="code hl_enumeration" href="group___crypto.html#gae374ae8fe4ed217e18885cad4d22daf4">x509_revocation_mode</a> revocation_mode_{<a class="code hl_enumvalue" href="group___crypto.html#ggae374ae8fe4ed217e18885cad4d22daf4a3dee47055a8ae1742bdd650ddb7437f0">x509_revocation_mode::best_effort</a>};</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>};</div>
+</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span> <span class="comment">// Crypto</span></div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_CRYPTO_X509_STORE_HPP__</span></div>
+<div class="ttc" id="aclassany_html"><div class="ttname"><a href="classany.html">any</a></div><div class="ttdoc">任意类型容器</div></div>
+<div class="ttc" id="aclassneforce_1_1crl_html"><div class="ttname"><a href="classneforce_1_1crl.html">neforce::crl</a></div><div class="ttdoc">不可变 X.509 证书吊销列表</div><div class="ttdef"><b>定义</b> <a href="crl_8hpp_source.html#l00068">crl.hpp:68</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ocsp__response_html"><div class="ttname"><a href="classneforce_1_1ocsp__response.html">neforce::ocsp_response</a></div><div class="ttdoc">不可变 OCSP 响应</div><div class="ttdef"><b>定义</b> <a href="ocsp_8hpp_source.html#l00203">ocsp.hpp:203</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1path_html"><div class="ttname"><a href="classneforce_1_1path.html">neforce::path</a></div><div class="ttdoc">文件路径类</div><div class="ttdef"><b>定义</b> <a href="path_8hpp_source.html#l00036">path.hpp:36</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aclassneforce_1_1x509__cert_html"><div class="ttname"><a href="classneforce_1_1x509__cert.html">neforce::x509_cert</a></div><div class="ttdoc">不可变 X.509 证书</div><div class="ttdef"><b>定义</b> <a href="x509_8hpp_source.html#l00081">x509.hpp:81</a></div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a04ea15e51304907e0b5f89ce6d611fc0"><div class="ttname"><a href="classneforce_1_1x509__store.html#a04ea15e51304907e0b5f89ce6d611fc0">neforce::x509_store::is_distrusted</a></div><div class="ttdeci">bool is_distrusted(const x509_cert &amp;certificate) const</div><div class="ttdoc">判断证书是否位于不受信任列表</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a0e6a27d503eebeb3818a0430e417426e"><div class="ttname"><a href="classneforce_1_1x509__store.html#a0e6a27d503eebeb3818a0430e417426e">neforce::x509_store::load_default_paths</a></div><div class="ttdeci">bool load_default_paths(x509_load_statistics *statistics=nullptr)</div><div class="ttdoc">加载系统根证书</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a403f1fb455adc7fdaec7801364754b5b"><div class="ttname"><a href="classneforce_1_1x509__store.html#a403f1fb455adc7fdaec7801364754b5b">neforce::x509_store::verify_ocsp_response_signature</a></div><div class="ttdeci">x509_verify_result verify_ocsp_response_signature(const ocsp_response &amp;response, const x509_cert &amp;issuer) const</div><div class="ttdoc">使用信任库与 responder 允许列表验证 OCSP 响应签名</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a45da85027629a42120bf91e0b2a1f681"><div class="ttname"><a href="classneforce_1_1x509__store.html#a45da85027629a42120bf91e0b2a1f681">neforce::x509_store::add_certificate</a></div><div class="ttdeci">void add_certificate(x509_cert certificate)</div><div class="ttdoc">添加受信任证书</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a4c0da4d3a371f4bbf937244d8cb85636"><div class="ttname"><a href="classneforce_1_1x509__store.html#a4c0da4d3a371f4bbf937244d8cb85636">neforce::x509_store::load_file</a></div><div class="ttdeci">bool load_file(path path)</div><div class="ttdoc">从文件加载证书</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a4eeac4319c8fefdc6b8b8690f67ef4b2"><div class="ttname"><a href="classneforce_1_1x509__store.html#a4eeac4319c8fefdc6b8b8690f67ef4b2">neforce::x509_store::clear_distrusted_certificates</a></div><div class="ttdeci">void clear_distrusted_certificates() noexcept</div><div class="ttdoc">清空不受信任证书列表</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a5cff00e1c6285b658274fde06eefbe4b"><div class="ttname"><a href="classneforce_1_1x509__store.html#a5cff00e1c6285b658274fde06eefbe4b">neforce::x509_store::ocsp_response_count</a></div><div class="ttdeci">size_t ocsp_response_count() const noexcept</div><div class="ttdoc">获取已加载的 OCSP 响应数量</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a78e068903b396bd4035c16dace05b90b"><div class="ttname"><a href="classneforce_1_1x509__store.html#a78e068903b396bd4035c16dace05b90b">neforce::x509_store::find_issuer</a></div><div class="ttdeci">optional&lt; x509_cert &gt; find_issuer(const x509_cert &amp;certificate) const</div><div class="ttdoc">从信任库查找并验证证书的签发者</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a84b99722e40b0351908eccbf349f0ca9"><div class="ttname"><a href="classneforce_1_1x509__store.html#a84b99722e40b0351908eccbf349f0ca9">neforce::x509_store::load_crl_file</a></div><div class="ttdeci">bool load_crl_file(path path)</div><div class="ttdoc">从文件加载吊销列表</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a87bc72105454b7cddb422e869dee273f"><div class="ttname"><a href="classneforce_1_1x509__store.html#a87bc72105454b7cddb422e869dee273f">neforce::x509_store::distrusted_count</a></div><div class="ttdeci">size_t distrusted_count() const noexcept</div><div class="ttdoc">获取不受信任证书数量</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a8c789af5ff59ec89bf61918eab81c139"><div class="ttname"><a href="classneforce_1_1x509__store.html#a8c789af5ff59ec89bf61918eab81c139">neforce::x509_store::ocsp_responder_count</a></div><div class="ttdeci">size_t ocsp_responder_count() const noexcept</div><div class="ttdoc">获取受信任 OCSP responder 证书数量</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a8d1700aa4d3ec2cfde0f99d57508f092"><div class="ttname"><a href="classneforce_1_1x509__store.html#a8d1700aa4d3ec2cfde0f99d57508f092">neforce::x509_store::crl_count</a></div><div class="ttdeci">size_t crl_count() const noexcept</div><div class="ttdoc">获取已加载的 CRL 数量</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a8e37cd45d5632a415523ee27cd5c4b6b"><div class="ttname"><a href="classneforce_1_1x509__store.html#a8e37cd45d5632a415523ee27cd5c4b6b">neforce::x509_store::set_revocation_mode</a></div><div class="ttdeci">void set_revocation_mode(x509_revocation_mode mode) noexcept</div><div class="ttdoc">设置吊销信息不可用时的处理策略</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_a99a16041bdb73de0a721654107fbcdbd"><div class="ttname"><a href="classneforce_1_1x509__store.html#a99a16041bdb73de0a721654107fbcdbd">neforce::x509_store::add_crl</a></div><div class="ttdeci">void add_crl(crl value)</div><div class="ttdoc">添加吊销列表</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_ac80e72e515adfac2a023701dfc4bdb7f"><div class="ttname"><a href="classneforce_1_1x509__store.html#ac80e72e515adfac2a023701dfc4bdb7f">neforce::x509_store::load_ocsp_response_file</a></div><div class="ttdeci">bool load_ocsp_response_file(path path)</div><div class="ttdoc">从文件加载 OCSP 响应</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_acbab08ba941d18081adf07f02cfe3d5c"><div class="ttname"><a href="classneforce_1_1x509__store.html#acbab08ba941d18081adf07f02cfe3d5c">neforce::x509_store::load_directory</a></div><div class="ttdeci">bool load_directory(path path)</div><div class="ttdoc">从目录加载所有 .pem/.crt/.cer 文件</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_ad046dc0b3008bc4767e42f332bfc43ef"><div class="ttname"><a href="classneforce_1_1x509__store.html#ad046dc0b3008bc4767e42f332bfc43ef">neforce::x509_store::add_distrusted_certificate</a></div><div class="ttdeci">void add_distrusted_certificate(const x509_cert &amp;certificate)</div><div class="ttdoc">添加不受信任证书</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_adaa11b7e5dfbcf7af156162051a43774"><div class="ttname"><a href="classneforce_1_1x509__store.html#adaa11b7e5dfbcf7af156162051a43774">neforce::x509_store::revocation_mode</a></div><div class="ttdeci">x509_revocation_mode revocation_mode() const noexcept</div><div class="ttdoc">获取吊销信息处理策略</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_ae8b0c5bc00f8b7e7822e24a633f77ba9"><div class="ttname"><a href="classneforce_1_1x509__store.html#ae8b0c5bc00f8b7e7822e24a633f77ba9">neforce::x509_store::add_ocsp_responder_certificate</a></div><div class="ttdeci">void add_ocsp_responder_certificate(x509_cert certificate)</div><div class="ttdoc">添加受信任的 OCSP responder 证书</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_aedb84c5af08706d381562be6ae5b914f"><div class="ttname"><a href="classneforce_1_1x509__store.html#aedb84c5af08706d381562be6ae5b914f">neforce::x509_store::verify</a></div><div class="ttdeci">x509_verify_result verify(const vector&lt; x509_cert &gt; &amp;chain, string_view hostname, size_t max_depth=8, x509_purpose purpose=x509_purpose::any) const</div><div class="ttdoc">校验证书链</div></div>
+<div class="ttc" id="aclassneforce_1_1x509__store_html_afd9cadee51bd6d5faf3b991bf2486237"><div class="ttname"><a href="classneforce_1_1x509__store.html#afd9cadee51bd6d5faf3b991bf2486237">neforce::x509_store::add_ocsp_response</a></div><div class="ttdeci">void add_ocsp_response(ocsp_response value)</div><div class="ttdoc">添加 OCSP 响应</div></div>
+<div class="ttc" id="acrl_8hpp_html"><div class="ttname"><a href="crl_8hpp.html">crl.hpp</a></div><div class="ttdoc">X.509 证书吊销列表解析、吊销查询与签名验证</div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ga5f3f75a5419b94c7c2250db5d3a8c3a1"><div class="ttname"><a href="group___crypto.html#ga5f3f75a5419b94c7c2250db5d3a8c3a1">neforce::x509_purpose</a></div><div class="ttdeci">x509_purpose</div><div class="ttdoc">证书用途</div><div class="ttdef"><b>定义</b> <a href="x509_8hpp_source.html#l00026">x509.hpp:26</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gae374ae8fe4ed217e18885cad4d22daf4"><div class="ttname"><a href="group___crypto.html#gae374ae8fe4ed217e18885cad4d22daf4">neforce::x509_revocation_mode</a></div><div class="ttdeci">x509_revocation_mode</div><div class="ttdoc">吊销信息不可用时的处理策略</div><div class="ttdef"><b>定义</b> <a href="#l00053">x509_store.hpp:53</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gaf9f2371782c1ff81a7c32214a78be6af"><div class="ttname"><a href="group___crypto.html#gaf9f2371782c1ff81a7c32214a78be6af">neforce::x509_verify_error</a></div><div class="ttdeci">x509_verify_error</div><div class="ttdoc">证书链校验结果</div><div class="ttdef"><b>定义</b> <a href="#l00024">x509_store.hpp:24</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggacc010fbd1a51fc14b46d1202a70a4828a80b785d265b6419ab99251d8f4340a1d"><div class="ttname"><a href="group___crypto.html#ggacc010fbd1a51fc14b46d1202a70a4828a80b785d265b6419ab99251d8f4340a1d">neforce::ocsp_certificate_status::revoked</a></div><div class="ttdeci">@ revoked</div><div class="ttdoc">已吊销</div><div class="ttdef"><b>定义</b> <a href="ocsp_8hpp_source.html#l00042">ocsp.hpp:42</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggae374ae8fe4ed217e18885cad4d22daf4a2133fd717402a7966ee88d06f9e0b792"><div class="ttname"><a href="group___crypto.html#ggae374ae8fe4ed217e18885cad4d22daf4a2133fd717402a7966ee88d06f9e0b792">neforce::x509_revocation_mode::strict</a></div><div class="ttdeci">@ strict</div><div class="ttdoc">存在适用于该证书的吊销信息但已过期、签名无效、携带不支持的扩展、delta CRL缺少匹配的 base、或 CRL 仅覆盖部分吊销原因时校验失败</div><div class="ttdef"><b>定义</b> <a href="#l00055">x509_store.hpp:55</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggae374ae8fe4ed217e18885cad4d22daf4a3dee47055a8ae1742bdd650ddb7437f0"><div class="ttname"><a href="group___crypto.html#ggae374ae8fe4ed217e18885cad4d22daf4a3dee47055a8ae1742bdd650ddb7437f0">neforce::x509_revocation_mode::best_effort</a></div><div class="ttdeci">@ best_effort</div><div class="ttdoc">忽略无法验证或已过期的 CRL/OCSP 响应</div><div class="ttdef"><b>定义</b> <a href="#l00054">x509_store.hpp:54</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggae5520291aee653959611f50addcc1fc0a444bcb3a3fcf8389296c49467f27e1d6"><div class="ttname"><a href="group___crypto.html#ggae5520291aee653959611f50addcc1fc0a444bcb3a3fcf8389296c49467f27e1d6">neforce::ocsp_verify_error::ok</a></div><div class="ttdeci">@ ok</div><div class="ttdoc">验证通过</div><div class="ttdef"><b>定义</b> <a href="ocsp_8hpp_source.html#l00071">ocsp.hpp:71</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggae5520291aee653959611f50addcc1fc0adbfa03ea5df0b8979551ed84f97018e9"><div class="ttname"><a href="group___crypto.html#ggae5520291aee653959611f50addcc1fc0adbfa03ea5df0b8979551ed84f97018e9">neforce::ocsp_verify_error::bad_signature</a></div><div class="ttdeci">@ bad_signature</div><div class="ttdoc">响应签名无效</div><div class="ttdef"><b>定义</b> <a href="ocsp_8hpp_source.html#l00076">ocsp.hpp:76</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggaf9f2371782c1ff81a7c32214a78be6afa14336aa41d0b74c0621ef06741aba8ad"><div class="ttname"><a href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa14336aa41d0b74c0621ef06741aba8ad">neforce::x509_verify_error::missing_basic_constraints</a></div><div class="ttdeci">@ missing_basic_constraints</div><div class="ttdoc">CA 缺少 basicConstraints</div><div class="ttdef"><b>定义</b> <a href="#l00032">x509_store.hpp:32</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggaf9f2371782c1ff81a7c32214a78be6afa444bcb3a3fcf8389296c49467f27e1d6"><div class="ttname"><a href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa444bcb3a3fcf8389296c49467f27e1d6">neforce::x509_verify_error::ok</a></div><div class="ttdeci">@ ok</div><div class="ttdoc">通过</div><div class="ttdef"><b>定义</b> <a href="#l00025">x509_store.hpp:25</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggaf9f2371782c1ff81a7c32214a78be6afa5d30690aa3a3a96052013566cf93cbd8"><div class="ttname"><a href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa5d30690aa3a3a96052013566cf93cbd8">neforce::x509_verify_error::untrusted_root</a></div><div class="ttdeci">@ untrusted_root</div><div class="ttdoc">无可信根</div><div class="ttdef"><b>定义</b> <a href="#l00028">x509_store.hpp:28</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggaf9f2371782c1ff81a7c32214a78be6afa946d24a7fc79831e09e279d8af2f25de"><div class="ttname"><a href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa946d24a7fc79831e09e279d8af2f25de">neforce::x509_verify_error::invalid_chain</a></div><div class="ttdeci">@ invalid_chain</div><div class="ttdoc">链结构非法</div><div class="ttdef"><b>定义</b> <a href="#l00030">x509_store.hpp:30</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggaf9f2371782c1ff81a7c32214a78be6afab5cd6b545a328c9d5acbdb8188da8e63"><div class="ttname"><a href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afab5cd6b545a328c9d5acbdb8188da8e63">neforce::x509_verify_error::hostname_mismatch</a></div><div class="ttdeci">@ hostname_mismatch</div><div class="ttdoc">主机名不匹配</div><div class="ttdef"><b>定义</b> <a href="#l00031">x509_store.hpp:31</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggaf9f2371782c1ff81a7c32214a78be6afac4bfb2a0bab0e91bc7dcfbe3bbec246e"><div class="ttname"><a href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afac4bfb2a0bab0e91bc7dcfbe3bbec246e">neforce::x509_verify_error::expired</a></div><div class="ttdeci">@ expired</div><div class="ttdoc">已过期</div><div class="ttdef"><b>定义</b> <a href="#l00026">x509_store.hpp:26</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggaf9f2371782c1ff81a7c32214a78be6afac90744a2574574a0e042cad9369cbc07"><div class="ttname"><a href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afac90744a2574574a0e042cad9369cbc07">neforce::x509_verify_error::unsupported_algorithm</a></div><div class="ttdeci">@ unsupported_algorithm</div><div class="ttdoc">不支持的算法</div><div class="ttdef"><b>定义</b> <a href="#l00034">x509_store.hpp:34</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggaf9f2371782c1ff81a7c32214a78be6afad093d07d64c4b9f2e10adaf0bff4a3d0"><div class="ttname"><a href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afad093d07d64c4b9f2e10adaf0bff4a3d0">neforce::x509_verify_error::distrusted</a></div><div class="ttdeci">@ distrusted</div><div class="ttdoc">证书位于 distrust 列表</div><div class="ttdef"><b>定义</b> <a href="#l00035">x509_store.hpp:35</a></div></div>
+<div class="ttc" id="agroup___crypto_html_ggaf9f2371782c1ff81a7c32214a78be6afad9cdd348e137bf6c5e54ddc0a5b0e905"><div class="ttname"><a href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afad9cdd348e137bf6c5e54ddc0a5b0e905">neforce::x509_verify_error::not_yet_valid</a></div><div class="ttdeci">@ not_yet_valid</div><div class="ttdoc">尚未生效</div><div class="ttdef"><b>定义</b> <a href="#l00027">x509_store.hpp:27</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="aocsp_8hpp_html"><div class="ttname"><a href="ocsp_8hpp.html">ocsp.hpp</a></div><div class="ttdoc">OCSP 响应解析、CertID 匹配与签名验证</div></div>
+<div class="ttc" id="apath_8hpp_html"><div class="ttname"><a href="path_8hpp.html">path.hpp</a></div><div class="ttdoc">文件路径类</div></div>
+<div class="ttc" id="astructneforce_1_1x509__load__statistics_html"><div class="ttname"><a href="structneforce_1_1x509__load__statistics.html">neforce::x509_load_statistics</a></div><div class="ttdoc">信任库加载统计与容错信息</div><div class="ttdef"><b>定义</b> <a href="#l00062">x509_store.hpp:62</a></div></div>
+<div class="ttc" id="astructneforce_1_1x509__load__statistics_html_a2b5acbc631f10854b857eada823539ae"><div class="ttname"><a href="structneforce_1_1x509__load__statistics.html#a2b5acbc631f10854b857eada823539ae">neforce::x509_load_statistics::enumeration_errors</a></div><div class="ttdeci">size_t enumeration_errors</div><div class="ttdoc">枚举证书存储失败次数</div><div class="ttdef"><b>定义</b> <a href="#l00066">x509_store.hpp:66</a></div></div>
+<div class="ttc" id="astructneforce_1_1x509__load__statistics_html_a2d749c500ef2e67e5a25b7ba17b0ca8e"><div class="ttname"><a href="structneforce_1_1x509__load__statistics.html#a2d749c500ef2e67e5a25b7ba17b0ca8e">neforce::x509_load_statistics::store_errors</a></div><div class="ttdeci">size_t store_errors</div><div class="ttdoc">打开/关闭证书存储失败次数</div><div class="ttdef"><b>定义</b> <a href="#l00067">x509_store.hpp:67</a></div></div>
+<div class="ttc" id="astructneforce_1_1x509__load__statistics_html_a623c47f8157886be44b289bc01a21bc0"><div class="ttname"><a href="structneforce_1_1x509__load__statistics.html#a623c47f8157886be44b289bc01a21bc0">neforce::x509_load_statistics::loaded</a></div><div class="ttdeci">size_t loaded</div><div class="ttdoc">成功加入信任库的证书数量</div><div class="ttdef"><b>定义</b> <a href="#l00064">x509_store.hpp:64</a></div></div>
+<div class="ttc" id="astructneforce_1_1x509__load__statistics_html_ac9b5f5119355a2ba97eec5516f539933"><div class="ttname"><a href="structneforce_1_1x509__load__statistics.html#ac9b5f5119355a2ba97eec5516f539933">neforce::x509_load_statistics::certificates_seen</a></div><div class="ttdeci">size_t certificates_seen</div><div class="ttdoc">尝试解析的证书数量</div><div class="ttdef"><b>定义</b> <a href="#l00063">x509_store.hpp:63</a></div></div>
+<div class="ttc" id="astructneforce_1_1x509__load__statistics_html_adc19d5e5311dcecc0bb096fbe82911ef"><div class="ttname"><a href="structneforce_1_1x509__load__statistics.html#adc19d5e5311dcecc0bb096fbe82911ef">neforce::x509_load_statistics::complete</a></div><div class="ttdeci">bool complete</div><div class="ttdoc">是否无错误地完成枚举/读取</div><div class="ttdef"><b>定义</b> <a href="#l00069">x509_store.hpp:69</a></div></div>
+<div class="ttc" id="astructneforce_1_1x509__load__statistics_html_aea77cac881e2aca6fcc1e466928cf17f"><div class="ttname"><a href="structneforce_1_1x509__load__statistics.html#aea77cac881e2aca6fcc1e466928cf17f">neforce::x509_load_statistics::parse_failures</a></div><div class="ttdeci">size_t parse_failures</div><div class="ttdoc">解析失败的证书数量</div><div class="ttdef"><b>定义</b> <a href="#l00065">x509_store.hpp:65</a></div></div>
+<div class="ttc" id="astructneforce_1_1x509__load__statistics_html_aef67a6902b11757e54cc56c58487e314"><div class="ttname"><a href="structneforce_1_1x509__load__statistics.html#aef67a6902b11757e54cc56c58487e314">neforce::x509_load_statistics::file_errors</a></div><div class="ttdeci">size_t file_errors</div><div class="ttdoc">证书文件打开/读取失败次数</div><div class="ttdef"><b>定义</b> <a href="#l00068">x509_store.hpp:68</a></div></div>
+<div class="ttc" id="astructneforce_1_1x509__verify__result_html"><div class="ttname"><a href="structneforce_1_1x509__verify__result.html">neforce::x509_verify_result</a></div><div class="ttdoc">校验结果</div><div class="ttdef"><b>定义</b> <a href="#l00042">x509_store.hpp:42</a></div></div>
+<div class="ttc" id="astructneforce_1_1x509__verify__result_html_a07970cb0fc1be51ca6b00cda12764e65"><div class="ttname"><a href="structneforce_1_1x509__verify__result.html#a07970cb0fc1be51ca6b00cda12764e65">neforce::x509_verify_result::error</a></div><div class="ttdeci">x509_verify_error error</div><div class="ttdoc">错误类别</div><div class="ttdef"><b>定义</b> <a href="#l00043">x509_store.hpp:43</a></div></div>
+<div class="ttc" id="astructneforce_1_1x509__verify__result_html_a0bbfcd0c0da70c75e38b663ca6b559a7"><div class="ttname"><a href="structneforce_1_1x509__verify__result.html#a0bbfcd0c0da70c75e38b663ca6b559a7">neforce::x509_verify_result::message</a></div><div class="ttdeci">string message</div><div class="ttdoc">可读描述</div><div class="ttdef"><b>定义</b> <a href="#l00044">x509_store.hpp:44</a></div></div>
+<div class="ttc" id="ax509_8hpp_html"><div class="ttname"><a href="x509_8hpp.html">x509.hpp</a></div><div class="ttdoc">X.509 证书解析与签名验证</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>crypto</b></li><li class="navelem"><a href="x509__store_8hpp.html">x509_store.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

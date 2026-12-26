@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['💾_20内存管理_20memory_0',['💾 内存管理 (Memory)',['../index.html#autotoc_md32',1,'']]]
+  ['静态字符数字操作_0',['静态字符数字操作',['../group___static_char_digit.html',1,'']]],
+  ['静态算术运算_1',['静态算术运算',['../group___static_arithmetic.html',1,'']]]
 ];

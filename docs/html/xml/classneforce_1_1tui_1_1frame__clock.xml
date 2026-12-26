@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1tui_1_1frame__clock" kind="class" language="C++" prot="public">
+    <compoundname>neforce::tui::frame_clock</compoundname>
+    <includes refid="motion_8hpp" local="no">motion.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1frame__clock_1a96a9d845dcf1f8402a110cec938d14a5" prot="private" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::tui::frame_clock::now_</definition>
+        <argsstring></argsstring>
+        <name>now_</name>
+        <qualifiedname>neforce::tui::frame_clock::now_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" line="80" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" bodystart="80" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1frame__clock_1a0cb4b4540f181cf4329af45be4975808" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
+        <definition>int64_t neforce::tui::frame_clock::frame_index_</definition>
+        <argsstring></argsstring>
+        <name>frame_index_</name>
+        <qualifiedname>neforce::tui::frame_clock::frame_index_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" line="81" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1frame__clock_1a118eb7826076e8bf3f77b348dc3f9a40" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::tui::frame_clock::paused_</definition>
+        <argsstring></argsstring>
+        <name>paused_</name>
+        <qualifiedname>neforce::tui::frame_clock::paused_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" line="82" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" bodystart="82" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1frame__clock_1a50b65d4a3ea10575a229bb3393358ab5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>frame_clock &amp;</type>
+        <definition>static frame_clock &amp; neforce::tui::frame_clock::instance</definition>
+        <argsstring>()</argsstring>
+        <name>instance</name>
+        <qualifiedname>neforce::tui::frame_clock::instance</qualifiedname>
+        <briefdescription>
+<para>获取全局时钟 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>时钟实例 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" line="39" column="24"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1frame__clock_1a5ff9fa5d9a64659fc3d11979721ab390" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::tui::frame_clock::now</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>now</name>
+        <qualifiedname>neforce::tui::frame_clock::now</qualifiedname>
+        <briefdescription>
+<para>当前时间 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>毫秒数（从时钟创建或上次 reset 起算） </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" line="45" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" bodystart="45" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1frame__clock_1afcf90f15b34bd382e3086660d74ea930" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
+        <definition>int64_t neforce::tui::frame_clock::frame_index</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>frame_index</name>
+        <qualifiedname>neforce::tui::frame_clock::frame_index</qualifiedname>
+        <briefdescription>
+<para>当前帧号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>帧号（每 tick 递增） </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" line="51" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" bodystart="51" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1frame__clock_1a226cf46b78d18a700fb0afbc8fe2259f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::frame_clock::tick</definition>
+        <argsstring>(milliseconds delta) noexcept</argsstring>
+        <name>tick</name>
+        <qualifiedname>neforce::tui::frame_clock::tick</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>delta</declname>
+        </param>
+        <briefdescription>
+<para>推进一帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>距上一帧的毫秒数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" line="57" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1frame__clock_1ac85da282e940a371cbf1ab239a5e2cb1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::frame_clock::paused</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>paused</name>
+        <qualifiedname>neforce::tui::frame_clock::paused</qualifiedname>
+        <briefdescription>
+<para>是否暂停 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>暂停返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" line="63" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" bodystart="63" bodyend="63"/>
+        <referencedby refid="classneforce_1_1tui_1_1frame__clock_1a0091f51efe65a356c1beb0ced1eabf68" compoundref="motion_8hpp" startline="70" endline="70">set_paused</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1frame__clock_1a0091f51efe65a356c1beb0ced1eabf68" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::frame_clock::set_paused</definition>
+        <argsstring>(bool paused) noexcept</argsstring>
+        <name>set_paused</name>
+        <qualifiedname>neforce::tui::frame_clock::set_paused</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>paused</declname>
+        </param>
+        <briefdescription>
+<para>设置暂停状态 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>paused</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否暂停 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>暂停后 <computeroutput><ref refid="classneforce_1_1tui_1_1frame__clock_1a226cf46b78d18a700fb0afbc8fe2259f" kindref="member">tick</ref></computeroutput> 不再推进时间，窗口失焦时应当暂停 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" line="70" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" bodystart="70" bodyend="70"/>
+        <references refid="classneforce_1_1tui_1_1frame__clock_1ac85da282e940a371cbf1ab239a5e2cb1" compoundref="motion_8hpp" startline="63" endline="63">paused</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1frame__clock_1ac5ad3a75fd13dbf44da5a69c02d174cb" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::frame_clock::reset</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>reset</name>
+        <qualifiedname>neforce::tui::frame_clock::reset</qualifiedname>
+        <briefdescription>
+<para>重置时间与帧号 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" line="75" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1frame__clock_1acf8a0bef9447d26bf48ca2be3cf84f4e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::tui::frame_clock::frame_clock</definition>
+        <argsstring>()=default</argsstring>
+        <name>frame_clock</name>
+        <qualifiedname>neforce::tui::frame_clock::frame_clock</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" line="78" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>共享帧时钟 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>由 <computeroutput><ref refid="classneforce_1_1tui_1_1application" kindref="compound">application</ref></computeroutput> 每帧推进一次； 组件通过 <computeroutput>now_ms()</computeroutput> 取时间、通过 <computeroutput><ref refid="classneforce_1_1tui_1_1frame__clock_1afcf90f15b34bd382e3086660d74ea930" kindref="member">frame_index()</ref></computeroutput> 取帧号。 暂停后时间冻结，动画随之停摆。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" line="33" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/motion.hpp" bodystart="33" bodyend="83"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1tui_1_1frame__clock_1acf8a0bef9447d26bf48ca2be3cf84f4e" prot="private" virt="non-virtual"><scope>neforce::tui::frame_clock</scope><name>frame_clock</name></member>
+      <member refid="classneforce_1_1tui_1_1frame__clock_1afcf90f15b34bd382e3086660d74ea930" prot="public" virt="non-virtual"><scope>neforce::tui::frame_clock</scope><name>frame_index</name></member>
+      <member refid="classneforce_1_1tui_1_1frame__clock_1a0cb4b4540f181cf4329af45be4975808" prot="private" virt="non-virtual"><scope>neforce::tui::frame_clock</scope><name>frame_index_</name></member>
+      <member refid="classneforce_1_1tui_1_1frame__clock_1a50b65d4a3ea10575a229bb3393358ab5" prot="public" virt="non-virtual"><scope>neforce::tui::frame_clock</scope><name>instance</name></member>
+      <member refid="classneforce_1_1tui_1_1frame__clock_1a5ff9fa5d9a64659fc3d11979721ab390" prot="public" virt="non-virtual"><scope>neforce::tui::frame_clock</scope><name>now</name></member>
+      <member refid="classneforce_1_1tui_1_1frame__clock_1a96a9d845dcf1f8402a110cec938d14a5" prot="private" virt="non-virtual"><scope>neforce::tui::frame_clock</scope><name>now_</name></member>
+      <member refid="classneforce_1_1tui_1_1frame__clock_1ac85da282e940a371cbf1ab239a5e2cb1" prot="public" virt="non-virtual"><scope>neforce::tui::frame_clock</scope><name>paused</name></member>
+      <member refid="classneforce_1_1tui_1_1frame__clock_1a118eb7826076e8bf3f77b348dc3f9a40" prot="private" virt="non-virtual"><scope>neforce::tui::frame_clock</scope><name>paused_</name></member>
+      <member refid="classneforce_1_1tui_1_1frame__clock_1ac5ad3a75fd13dbf44da5a69c02d174cb" prot="public" virt="non-virtual"><scope>neforce::tui::frame_clock</scope><name>reset</name></member>
+      <member refid="classneforce_1_1tui_1_1frame__clock_1a0091f51efe65a356c1beb0ced1eabf68" prot="public" virt="non-virtual"><scope>neforce::tui::frame_clock</scope><name>set_paused</name></member>
+      <member refid="classneforce_1_1tui_1_1frame__clock_1a226cf46b78d18a700fb0afbc8fe2259f" prot="public" virt="non-virtual"><scope>neforce::tui::frame_clock</scope><name>tick</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

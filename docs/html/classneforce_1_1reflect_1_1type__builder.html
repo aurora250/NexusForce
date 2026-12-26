@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::reflect::type_builder&lt; T &gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1reflect_1_1type__builder.html','','classneforce_1_1reflect_1_1type__builder-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1reflect_1_1type__builder.html','','classneforce_1_1reflect_1_1type__builder-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -131,7 +152,9 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a865f21753380ad5bd551b72bc6ab3d78 template"><td class="memItemLeft"><a class="el" href="#a9470317557c5cc21e97295e486b0bd73">type_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a865f21753380ad5bd551b72bc6ab3d78">constructor</a> ()</td></tr>
 <tr class="memdesc:a865f21753380ad5bd551b72bc6ab3d78"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加带参数构造函数  <br /></td></tr>
 <tr class="memitem:aaa5ec023eb5c3de2e30a0ebecf6b00ed" id="r_aaa5ec023eb5c3de2e30a0ebecf6b00ed"><td class="memItemLeft"><a class="el" href="#a9470317557c5cc21e97295e486b0bd73">type_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aaa5ec023eb5c3de2e30a0ebecf6b00ed">table_name</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> table)</td></tr>
-<tr class="memdesc:aaa5ec023eb5c3de2e30a0ebecf6b00ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册信号成员  <br /></td></tr>
+<tr class="memdesc:aaa5ec023eb5c3de2e30a0ebecf6b00ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置数据库表名  <br /></td></tr>
+<tr class="memitem:a06e100ec7f58e3a72873fd3f494d9d0d" id="r_a06e100ec7f58e3a72873fd3f494d9d0d"><td class="memItemLeft"><a class="el" href="#a9470317557c5cc21e97295e486b0bd73">type_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a06e100ec7f58e3a72873fd3f494d9d0d">signal</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> name)</td></tr>
+<tr class="memdesc:a06e100ec7f58e3a72873fd3f494d9d0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册信号成员  <br /></td></tr>
 <tr class="memitem:a02e5d4a7ccf801cb3c152eb718425909" id="r_a02e5d4a7ccf801cb3c152eb718425909"><td class="memItemLeft"><a class="el" href="#a9470317557c5cc21e97295e486b0bd73">type_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a02e5d4a7ccf801cb3c152eb718425909">enable_clone</a> ()</td></tr>
 <tr class="memdesc:a02e5d4a7ccf801cb3c152eb718425909"><td class="mdescLeft">&#160;</td><td class="mdescRight">启用多态克隆支持  <br /></td></tr>
 <tr class="memitem:ac271b19a75490df0e315d2a8ffab4f3e" id="r_ac271b19a75490df0e315d2a8ffab4f3e"><td class="memTemplParams" colspan="2">template&lt;typename ElementType&gt; </td></tr>
@@ -193,7 +216,7 @@ template&lt;typename T&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="reflect_8hpp_source.html">reflect.hpp</a> 第 <a class="el" href="reflect_8hpp_source.html#l00046">46</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="reflect_8hpp_source.html#l00287">as_associative_container()</a>, <a class="el" href="reflect_8hpp_source.html#l00253">as_sequential_container()</a>, <a class="el" href="reflect_8hpp_source.html#l00055">base()</a>, <a class="el" href="reflect_8hpp_source.html#l00065">base()</a>, <a class="el" href="reflect_8hpp_source.html#l00184">constructor()</a>, <a class="el" href="reflect_8hpp_source.html#l00239">enable_clone()</a>, <a class="el" href="reflect_8hpp_source.html#l00155">function()</a>, <a class="el" href="reflect_8hpp_source.html#l00137">function()</a>, <a class="el" href="reflect_8hpp_source.html#l00107">property()</a>, <a class="el" href="reflect_8hpp_source.html#l00079">property()</a>, <a class="el" href="reflect_8hpp_source.html#l00124">readonly_property()</a>, <a class="el" href="reflect_8hpp_source.html#l00173">static_function()</a> , 以及 <a class="el" href="reflect_8hpp_source.html#l00225">table_name()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="reflect_8hpp_source.html#l00287">as_associative_container()</a>, <a class="el" href="reflect_8hpp_source.html#l00253">as_sequential_container()</a>, <a class="el" href="reflect_8hpp_source.html#l00055">base()</a>, <a class="el" href="reflect_8hpp_source.html#l00065">base()</a>, <a class="el" href="reflect_8hpp_source.html#l00184">constructor()</a>, <a class="el" href="reflect_8hpp_source.html#l00239">enable_clone()</a>, <a class="el" href="reflect_8hpp_source.html#l00155">function()</a>, <a class="el" href="reflect_8hpp_source.html#l00137">function()</a>, <a class="el" href="reflect_8hpp_source.html#l00107">property()</a>, <a class="el" href="reflect_8hpp_source.html#l00079">property()</a>, <a class="el" href="reflect_8hpp_source.html#l00124">readonly_property()</a>, <a class="el" href="reflect_8hpp_source.html#l00230">signal()</a>, <a class="el" href="reflect_8hpp_source.html#l00173">static_function()</a> , 以及 <a class="el" href="reflect_8hpp_source.html#l00218">table_name()</a>.</p>
 
 </div>
 </div>
@@ -238,7 +261,7 @@ template&lt;typename KeyType, typename MappedType&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="reflect_8hpp_source.html">reflect.hpp</a> 第 <a class="el" href="reflect_8hpp_source.html#l00287">287</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type_8hpp_source.html#l00036">associative</a>, <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a>, <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00060">neforce::reflect::type_id_for()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type_8hpp_source.html#l00036">associative</a>, <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a>, <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00061">neforce::reflect::type_id_for()</a>.</p>
 
 </div>
 </div>
@@ -281,7 +304,7 @@ template&lt;typename ElementType&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="reflect_8hpp_source.html">reflect.hpp</a> 第 <a class="el" href="reflect_8hpp_source.html#l00253">253</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type_8hpp_source.html#l00035">sequential</a>, <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a>, <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00060">neforce::reflect::type_id_for()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type_8hpp_source.html#l00035">sequential</a>, <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a>, <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00061">neforce::reflect::type_id_for()</a>.</p>
 
 </div>
 </div>
@@ -323,7 +346,7 @@ template&lt;typename Base&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="reflect_8hpp_source.html">reflect.hpp</a> 第 <a class="el" href="reflect_8hpp_source.html#l00055">55</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="classneforce_1_1reflect_1_1registry.html#a31671654870ac8859f0f969a935d63cc">neforce::reflect::registry::instance()</a>, <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00042">neforce::reflect::type_name_v</a>.</p>
+<p class="reference">引用了 <a class="el" href="classneforce_1_1reflect_1_1registry.html#a31671654870ac8859f0f969a935d63cc">neforce::reflect::registry::instance()</a>, <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00043">neforce::reflect::type_name_v</a>.</p>
 
 </div>
 </div>
@@ -405,7 +428,7 @@ template&lt;typename... Args&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="reflect_8hpp_source.html">reflect.hpp</a> 第 <a class="el" href="reflect_8hpp_source.html#l00200">200</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="reflect_8hpp_source.html#l00184">constructor()</a>, <a class="el" href="type__traits_8hpp_source.html#l02374">neforce::is_constructible_v</a>, <a class="el" href="vector_8hpp_source.html#l00666">neforce::vector&lt; T, Alloc &gt;::size()</a> , 以及 <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a>.</p>
+<p class="reference">引用了 <a class="el" href="reflect_8hpp_source.html#l00184">constructor()</a>, <a class="el" href="type__traits_8hpp_source.html#l02374">neforce::is_constructible_v</a>, <a class="el" href="vector_8hpp_source.html#l00942">neforce::vector&lt; T, Alloc &gt;::size()</a> , 以及 <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a>.</p>
 
 </div>
 </div>
@@ -529,7 +552,7 @@ template&lt;typename Ret, typename... Args&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="reflect_8hpp_source.html">reflect.hpp</a> 第 <a class="el" href="reflect_8hpp_source.html#l00155">155</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a>.</p>
+<p class="reference">引用了 <a class="el" href="log__formatter_8hpp_source.html#l00033">func</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a>.</p>
 
 </div>
 </div>
@@ -583,7 +606,7 @@ template&lt;typename Ret, typename... Args&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="reflect_8hpp_source.html">reflect.hpp</a> 第 <a class="el" href="reflect_8hpp_source.html#l00137">137</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a>.</p>
+<p class="reference">引用了 <a class="el" href="log__formatter_8hpp_source.html#l00033">func</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a>.</p>
 
 </div>
 </div>
@@ -771,7 +794,7 @@ template&lt;typename U&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="reflect_8hpp_source.html">reflect.hpp</a> 第 <a class="el" href="reflect_8hpp_source.html#l00079">79</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>, <a class="el" href="property_8hpp_source.html#l00032">neforce::reflect::PROP_NONE</a>, <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00060">neforce::reflect::type_id_for()</a>.</p>
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>, <a class="el" href="property_8hpp_source.html#l00032">neforce::reflect::PROP_NONE</a>, <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00061">neforce::reflect::type_id_for()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="reflect_8hpp_source.html#l00107">property()</a> , 以及 <a class="el" href="reflect_8hpp_source.html#l00124">readonly_property()</a>.</p>
 
@@ -830,6 +853,47 @@ template&lt;typename U&gt; </div>
 
 </div>
 </div>
+<a id="a06e100ec7f58e3a72873fd3f494d9d0d" name="a06e100ec7f58e3a72873fd3f494d9d0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06e100ec7f58e3a72873fd3f494d9d0d">&#9670;&#160;</a></span>signal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a9470317557c5cc21e97295e486b0bd73">type_builder</a> &amp; <a class="el" href="classneforce_1_1reflect_1_1type__builder.html">neforce::reflect::type_builder</a>&lt; T &gt;::signal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>注册信号成员 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>信号名称 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用</dd></dl>
+<p>将信号名称记录在类型的元数据中，供动态连接查询使用。 </p>
+
+<p class="definition">在文件 <a class="el" href="reflect_8hpp_source.html">reflect.hpp</a> 第 <a class="el" href="reflect_8hpp_source.html#l00230">230</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a>.</p>
+
+</div>
+</div>
 <a id="aa3e2ba6db484d67c24c9ac9745912854" name="aa3e2ba6db484d67c24c9ac9745912854"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa3e2ba6db484d67c24c9ac9745912854">&#9670;&#160;</a></span>static_function()</h2>
 
@@ -880,7 +944,7 @@ template&lt;typename Ret, typename... Args&gt; </div>
 
 <p class="definition">在文件 <a class="el" href="reflect_8hpp_source.html">reflect.hpp</a> 第 <a class="el" href="reflect_8hpp_source.html#l00173">173</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a>.</p>
+<p class="reference">引用了 <a class="el" href="log__formatter_8hpp_source.html#l00033">func</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a>.</p>
 
 </div>
 </div>
@@ -909,16 +973,8 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>注册信号成员 </p>
+<p>设置数据库表名 </p>
 <dl class="params"><dt>参数</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">name</td><td>信号名称 </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用</dd></dl>
-<p>将信号名称记录在类型的元数据中，供动态连接查询使用。</p>
-<p>设置数据库表名 </p><dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">table</td><td>表名 </td></tr>
   </table>
@@ -927,9 +983,9 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>自身引用</dd></dl>
 <p>当表名与类名不一致时使用此方法设置映射关系。 </p>
 
-<p class="definition">在文件 <a class="el" href="reflect_8hpp_source.html">reflect.hpp</a> 第 <a class="el" href="reflect_8hpp_source.html#l00225">225</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="reflect_8hpp_source.html">reflect.hpp</a> 第 <a class="el" href="reflect_8hpp_source.html#l00218">218</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a>.</p>
+<p class="reference">引用了 <a class="el" href="markdown__value_8hpp_source.html#l00303">table</a> , 以及 <a class="el" href="reflect_8hpp_source.html#l00046">type_builder()</a>.</p>
 
 </div>
 </div>
@@ -950,7 +1006,7 @@ template&lt;typename T&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>reflect</b></li><li class="navelem"><a href="classneforce_1_1reflect_1_1type__builder.html">type_builder</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

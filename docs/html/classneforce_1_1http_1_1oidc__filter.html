@@ -1,0 +1,800 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::http::oidc_filter类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1oidc__filter.html','','classneforce_1_1http_1_1oidc__filter-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::http::oidc_filter类 参考<span class="mlabels"><span class="mlabel final">final</span></span><div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p_filter.html">HTTP 过滤器</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>OIDC 登录过滤器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="oidc__filter_8hpp_source.html">oidc_filter.hpp</a>&gt;</code></p>
+<div class="dynheader">
+类 neforce::http::oidc_filter 继承关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1http_1_1oidc__filter__inherit__graph.svg" width="138" height="144"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a21fcb05e218d4339bd1f204071fceeab" id="r_a21fcb05e218d4339bd1f204071fceeab"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a21fcb05e218d4339bd1f204071fceeab">oidc_filter</a> (<a class="el" href="structneforce_1_1http_1_1oidc__config.html">oidc_config</a> config={})</td></tr>
+<tr class="memdesc:a21fcb05e218d4339bd1f204071fceeab"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造过滤器  <br /></td></tr>
+<tr class="memitem:a202d6b48fb566a35aabe3eb5b3039631" id="r_a202d6b48fb566a35aabe3eb5b3039631"><td class="memItemLeft"><a id="a202d6b48fb566a35aabe3eb5b3039631" name="a202d6b48fb566a35aabe3eb5b3039631"></a>
+const <a class="el" href="structneforce_1_1http_1_1oidc__config.html">oidc_config</a> &amp;&#160;</td><td class="memItemRight"><b>config</b> () const noexcept</td></tr>
+<tr class="memdesc:a202d6b48fb566a35aabe3eb5b3039631"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取配置 <br /></td></tr>
+<tr class="memitem:a48f659af67bc61c86bc0d744a69c3322" id="r_a48f659af67bc61c86bc0d744a69c3322"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a48f659af67bc61c86bc0d744a69c3322">set_token_exchanger</a> (<a class="el" href="group___h_t_t_p_filter.html#gaad870a4a8d7c2534ffece48f10eb5236">oidc_token_exchanger</a> exchanger)</td></tr>
+<tr class="memdesc:a48f659af67bc61c86bc0d744a69c3322"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 token 交换器  <br /></td></tr>
+<tr class="memitem:aa6189eb279a81a9b2d528a747aeeed95" id="r_aa6189eb279a81a9b2d528a747aeeed95"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa6189eb279a81a9b2d528a747aeeed95">set_jwks</a> (<a class="el" href="structneforce_1_1http_1_1http__jwks.html">http_jwks</a> keys)</td></tr>
+<tr class="memdesc:aa6189eb279a81a9b2d528a747aeeed95"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 ID Token 的 JWKS  <br /></td></tr>
+<tr class="memitem:a6d62f3b6242024cdac01afab2a3a8aa5" id="r_a6d62f3b6242024cdac01afab2a3a8aa5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6d62f3b6242024cdac01afab2a3a8aa5">set_id_token_secret</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> secret)</td></tr>
+<tr class="memdesc:a6d62f3b6242024cdac01afab2a3a8aa5"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 ID Token 的 HS256 共享密钥  <br /></td></tr>
+<tr class="memitem:ac484db344900be7403b5828a89487246" id="r_ac484db344900be7403b5828a89487246"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac484db344900be7403b5828a89487246">set_session_rotator</a> (function&lt; bool(<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;)&gt; rotator)</td></tr>
+<tr class="memdesc:ac484db344900be7403b5828a89487246"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置登录成功后的会话轮换回调  <br /></td></tr>
+<tr class="memitem:a56fbff56af4a2fb0a1155fb2a6132a4b" id="r_a56fbff56af4a2fb0a1155fb2a6132a4b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a56fbff56af4a2fb0a1155fb2a6132a4b">bind_session_rotator</a> (<a class="el" href="classneforce_1_1http_1_1http__server.html">http_server</a> &amp;server)</td></tr>
+<tr class="memdesc:a56fbff56af4a2fb0a1155fb2a6132a4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定 <a class="el" href="classneforce_1_1http_1_1http__server.html" title="HTTP/HTTPS服务器类">http_server</a> 的 store-aware 会话轮换  <br /></td></tr>
+<tr class="memitem:ad941847086316405f2358c0f493a0574" id="r_ad941847086316405f2358c0f493a0574"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad941847086316405f2358c0f493a0574">has_stable_cookie_key</a> () const noexcept</td></tr>
+<tr class="memdesc:ad941847086316405f2358c0f493a0574"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前 Cookie <a class="el" href="classneforce_1_1_h_m_a_c.html" title="HMAC 消息认证码计算器">HMAC</a> 密钥是否跨实例稳定  <br /></td></tr>
+<tr class="memitem:af89c66ca4a7bfd5d8f838f9aa52761e2" id="r_af89c66ca4a7bfd5d8f838f9aa52761e2"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#af89c66ca4a7bfd5d8f838f9aa52761e2">authorization_url</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> state, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> nonce, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> code_verifier) const</td></tr>
+<tr class="memdesc:af89c66ca4a7bfd5d8f838f9aa52761e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造授权 URL  <br /></td></tr>
+<tr class="memitem:a257a34ce92b8244a11ed1be16314768d" id="r_a257a34ce92b8244a11ed1be16314768d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a257a34ce92b8244a11ed1be16314768d">begin_login</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response)</td></tr>
+<tr class="memdesc:a257a34ce92b8244a11ed1be16314768d"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始登录  <br /></td></tr>
+<tr class="memitem:a5cf5a16157bb6b905028f758992f90ad" id="r_a5cf5a16157bb6b905028f758992f90ad"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5cf5a16157bb6b905028f758992f90ad">handle_callback</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response)</td></tr>
+<tr class="memdesc:a5cf5a16157bb6b905028f758992f90ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理回调请求  <br /></td></tr>
+<tr class="memitem:a2c1427eaf90614ba53c2a5cf96844731" id="r_a2c1427eaf90614ba53c2a5cf96844731"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2c1427eaf90614ba53c2a5cf96844731">is_authenticated</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request) const</td></tr>
+<tr class="memdesc:a2c1427eaf90614ba53c2a5cf96844731"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断会话是否已认证  <br /></td></tr>
+<tr class="memitem:a90bd4d5217b90d40c5e04d5e19887ee1" id="r_a90bd4d5217b90d40c5e04d5e19887ee1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a90bd4d5217b90d40c5e04d5e19887ee1">refresh</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request)</td></tr>
+<tr class="memdesc:a90bd4d5217b90d40c5e04d5e19887ee1"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用 refresh_token 刷新会话  <br /></td></tr>
+<tr class="memitem:a5bf1258a2550dbea1a007eb85ecf8cb3" id="r_a5bf1258a2550dbea1a007eb85ecf8cb3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5bf1258a2550dbea1a007eb85ecf8cb3">logout</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request)</td></tr>
+<tr class="memdesc:a5bf1258a2550dbea1a007eb85ecf8cb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">清理会话认证状态  <br /></td></tr>
+<tr class="memitem:ad22ea5849c31e5e05a51eb0fd1e109ef" id="r_ad22ea5849c31e5e05a51eb0fd1e109ef"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad22ea5849c31e5e05a51eb0fd1e109ef">logout</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response)</td></tr>
+<tr class="memdesc:ad22ea5849c31e5e05a51eb0fd1e109ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">清理会话并 302 到登出地址  <br /></td></tr>
+<tr class="memitem:ad2ecf5fc84441e29bb533398169aaf75" id="r_ad2ecf5fc84441e29bb533398169aaf75"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad2ecf5fc84441e29bb533398169aaf75">pre_filter</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response) override</td></tr>
+<tr class="memdesc:ad2ecf5fc84441e29bb533398169aaf75"><td class="mdescLeft">&#160;</td><td class="mdescRight">预处理方法  <br /></td></tr>
+<tr class="memitem:ac8a9c7ab28532c181c15d186178015a5" id="r_ac8a9c7ab28532c181c15d186178015a5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac8a9c7ab28532c181c15d186178015a5">do_filter</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;) override</td></tr>
+<tr class="memdesc:ac8a9c7ab28532c181c15d186178015a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">核心过滤方法  <br /></td></tr>
+<tr class="memitem:adc7f18b50169f983be34c28568aded86" id="r_adc7f18b50169f983be34c28568aded86"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#adc7f18b50169f983be34c28568aded86">name</a> () const override</td></tr>
+<tr class="memdesc:adc7f18b50169f983be34c28568aded86"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取过滤器名称  <br /></td></tr>
+<tr class="inherit_header pub_methods_classneforce_1_1http_1_1http__filter"><td colspan="2">Public 成员函数 继承自 <a class="el" href="classneforce_1_1http_1_1http__filter.html">neforce::http::http_filter</a></td></tr>
+<tr class="memitem:a14ac82a85eee7e20c9d912f97b50535f pub_methods_classneforce_1_1http_1_1http__filter" id="r_a14ac82a85eee7e20c9d912f97b50535f"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__filter.html#a14ac82a85eee7e20c9d912f97b50535f">post_filter</a> (<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;request, <a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;response)</td></tr>
+<tr class="memdesc:a14ac82a85eee7e20c9d912f97b50535f pub_methods_classneforce_1_1http_1_1http__filter"><td class="mdescLeft">&#160;</td><td class="mdescRight">后处理方法  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:ace0dd8b4411b3a54654dfbc58f5f97bd" id="r_ace0dd8b4411b3a54654dfbc58f5f97bd"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ace0dd8b4411b3a54654dfbc58f5f97bd">pkce_code_challenge</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> verifier)</td></tr>
+<tr class="memdesc:ace0dd8b4411b3a54654dfbc58f5f97bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算 PKCE S256 challenge  <br /></td></tr>
+<tr class="memitem:afdcafb985859c893ba3369abfcd389a1" id="r_afdcafb985859c893ba3369abfcd389a1"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#afdcafb985859c893ba3369abfcd389a1">generate_pkce_verifier</a> ()</td></tr>
+<tr class="memdesc:afdcafb985859c893ba3369abfcd389a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成 PKCE code_verifier  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>OIDC 登录过滤器 </p>
+<p>未认证请求被 302 重定向到授权端点， 回调路径校验签名 Cookie 中的 state/nonce、交换 code、校验 id_token， 并把 token 与 claims 写入 <span class="tt">request.session</span>。</p>
+<dl class="section note"><dt>注解</dt><dd>生产环境应调用 bind_session_rotator(server) 绑定 <span class="tt"><a class="el" href="classneforce_1_1http_1_1http__server.html#aa9d31d71625729f7955b8311924a1ed4" title="再生当前请求的会话 ID">http_server::regenerate_session</a></span> </dd></dl>
+<dl class="section warning"><dt>警告</dt><dd>多实例部署必须配置 cookie_secret，或设置 require_stable_cookie_secret=true 强制拒绝 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="oidc__filter_8hpp_source.html">oidc_filter.hpp</a> 第 <a class="el" href="oidc__filter_8hpp_source.html#l00100">100</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a21fcb05e218d4339bd1f204071fceeab" name="a21fcb05e218d4339bd1f204071fceeab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21fcb05e218d4339bd1f204071fceeab">&#9670;&#160;</a></span>oidc_filter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::http::oidc_filter::oidc_filter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1http_1_1oidc__config.html">oidc_config</a></td>          <td class="paramname"><span class="paramname"><em>config</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造过滤器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">config</td><td>OIDC 配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="oidc__filter_8hpp_source.html#l00111">config()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="af89c66ca4a7bfd5d8f838f9aa52761e2" name="af89c66ca4a7bfd5d8f838f9aa52761e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af89c66ca4a7bfd5d8f838f9aa52761e2">&#9670;&#160;</a></span>authorization_url()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::http::oidc_filter::authorization_url </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>state</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>nonce</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>code_verifier</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造授权 URL </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">state</td><td>CSRF state </td></tr>
+    <tr><td class="paramname">nonce</td><td>OIDC nonce </td></tr>
+    <tr><td class="paramname">code_verifier</td><td>PKCE code_verifier，enable_pkce=false 时忽略 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>授权端点 URL </dd></dl>
+
+</div>
+</div>
+<a id="a257a34ce92b8244a11ed1be16314768d" name="a257a34ce92b8244a11ed1be16314768d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a257a34ce92b8244a11ed1be16314768d">&#9670;&#160;</a></span>begin_login()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::oidc_filter::begin_login </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>开始登录 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>请求 </td></tr>
+    <tr><td class="paramname">response</td><td>响应 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a56fbff56af4a2fb0a1155fb2a6132a4b" name="a56fbff56af4a2fb0a1155fb2a6132a4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56fbff56af4a2fb0a1155fb2a6132a4b">&#9670;&#160;</a></span>bind_session_rotator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::oidc_filter::bind_session_rotator </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1http_1_1http__server.html">http_server</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>server</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>绑定 <a class="el" href="classneforce_1_1http_1_1http__server.html" title="HTTP/HTTPS服务器类">http_server</a> 的 store-aware 会话轮换 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">server</td><td>所属 HTTP 服务器，生命周期必须长于本过滤器 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>绑定后登录/刷新成功会原子轮换会话 ID </dd></dl>
+<dl class="section warning"><dt>警告</dt><dd>生产环境必须调用此方法，未绑定时不会轮换会话 ID </dd></dl>
+
+</div>
+</div>
+<a id="ac8a9c7ab28532c181c15d186178015a5" name="ac8a9c7ab28532c181c15d186178015a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8a9c7ab28532c181c15d186178015a5">&#9670;&#160;</a></span>do_filter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::oidc_filter::do_filter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>核心过滤方法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>HTTP请求 </td></tr>
+    <tr><td class="paramname">response</td><td>HTTP响应 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>实现了 <a class="el" href="classneforce_1_1http_1_1http__filter.html#a354b28748f728effc3a651e7c9fa96a6">neforce::http::http_filter</a>.</p>
+
+<p class="definition">在文件 <a class="el" href="oidc__filter_8hpp_source.html">oidc_filter.hpp</a> 第 <a class="el" href="oidc__filter_8hpp_source.html#l00220">220</a> 行定义.</p>
+
+</div>
+</div>
+<a id="afdcafb985859c893ba3369abfcd389a1" name="afdcafb985859c893ba3369abfcd389a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdcafb985859c893ba3369abfcd389a1">&#9670;&#160;</a></span>generate_pkce_verifier()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::http::oidc_filter::generate_pkce_verifier </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成 PKCE code_verifier </p>
+<dl class="section return"><dt>返回</dt><dd>43-128 字符的 base64url 字符串 </dd></dl>
+
+</div>
+</div>
+<a id="a5cf5a16157bb6b905028f758992f90ad" name="a5cf5a16157bb6b905028f758992f90ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cf5a16157bb6b905028f758992f90ad">&#9670;&#160;</a></span>handle_callback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::oidc_filter::handle_callback </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>处理回调请求 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>回调请求 </td></tr>
+    <tr><td class="paramname">response</td><td>响应 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>认证成功返回 true；失败返回 false 并设置 400 </dd></dl>
+
+</div>
+</div>
+<a id="ad941847086316405f2358c0f493a0574" name="ad941847086316405f2358c0f493a0574"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad941847086316405f2358c0f493a0574">&#9670;&#160;</a></span>has_stable_cookie_key()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::oidc_filter::has_stable_cookie_key </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>当前 Cookie <a class="el" href="classneforce_1_1_h_m_a_c.html" title="HMAC 消息认证码计算器">HMAC</a> 密钥是否跨实例稳定 </p>
+<dl class="section return"><dt>返回</dt><dd>cookie_secret 或 client_secret 非空返回 true，使用每进程随机密钥返回 false </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="oidc__filter_8hpp_source.html">oidc_filter.hpp</a> 第 <a class="el" href="oidc__filter_8hpp_source.html#l00151">151</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2c1427eaf90614ba53c2a5cf96844731" name="a2c1427eaf90614ba53c2a5cf96844731"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c1427eaf90614ba53c2a5cf96844731">&#9670;&#160;</a></span>is_authenticated()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::oidc_filter::is_authenticated </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断会话是否已认证 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>请求 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>存在未过期的 access token/id token 返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a5bf1258a2550dbea1a007eb85ecf8cb3" name="a5bf1258a2550dbea1a007eb85ecf8cb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bf1258a2550dbea1a007eb85ecf8cb3">&#9670;&#160;</a></span>logout() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::oidc_filter::logout </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>清理会话认证状态 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>请求 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>清理前存在认证状态返回 true </dd></dl>
+
+</div>
+</div>
+<a id="ad22ea5849c31e5e05a51eb0fd1e109ef" name="ad22ea5849c31e5e05a51eb0fd1e109ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad22ea5849c31e5e05a51eb0fd1e109ef">&#9670;&#160;</a></span>logout() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::oidc_filter::logout </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>清理会话并 302 到登出地址 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>请求 </td></tr>
+    <tr><td class="paramname">response</td><td>响应 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adc7f18b50169f983be34c28568aded86" name="adc7f18b50169f983be34c28568aded86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc7f18b50169f983be34c28568aded86">&#9670;&#160;</a></span>name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::http::oidc_filter::name </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取过滤器名称 </p>
+<dl class="section return"><dt>返回</dt><dd>过滤器名称 </dd></dl>
+
+<p>重载 <a class="el" href="classneforce_1_1http_1_1http__filter.html#a16dc9ccb76e7dccf41f4ae732ea01afe">neforce::http::http_filter</a> .</p>
+
+<p class="definition">在文件 <a class="el" href="oidc__filter_8hpp_source.html">oidc_filter.hpp</a> 第 <a class="el" href="oidc__filter_8hpp_source.html#l00221">221</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ace0dd8b4411b3a54654dfbc58f5f97bd" name="ace0dd8b4411b3a54654dfbc58f5f97bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace0dd8b4411b3a54654dfbc58f5f97bd">&#9670;&#160;</a></span>pkce_code_challenge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::http::oidc_filter::pkce_code_challenge </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>verifier</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>计算 PKCE S256 challenge </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">verifier</td><td>code_verifier </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>无填充 base64url 的 SHA-256 </dd></dl>
+
+</div>
+</div>
+<a id="ad2ecf5fc84441e29bb533398169aaf75" name="ad2ecf5fc84441e29bb533398169aaf75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2ecf5fc84441e29bb533398169aaf75">&#9670;&#160;</a></span>pre_filter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::oidc_filter::pre_filter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>预处理方法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>HTTP请求 </td></tr>
+    <tr><td class="paramname">response</td><td>HTTP响应 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>返回false表示中断后续处理 </dd></dl>
+
+<p>重载 <a class="el" href="classneforce_1_1http_1_1http__filter.html#a66c5af31a812075314a85ef38b9d55eb">neforce::http::http_filter</a> .</p>
+
+</div>
+</div>
+<a id="a90bd4d5217b90d40c5e04d5e19887ee1" name="a90bd4d5217b90d40c5e04d5e19887ee1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90bd4d5217b90d40c5e04d5e19887ee1">&#9670;&#160;</a></span>refresh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::oidc_filter::refresh </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>使用 refresh_token 刷新会话 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>请求 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>刷新成功返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a6d62f3b6242024cdac01afab2a3a8aa5" name="a6d62f3b6242024cdac01afab2a3a8aa5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d62f3b6242024cdac01afab2a3a8aa5">&#9670;&#160;</a></span>set_id_token_secret()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::oidc_filter::set_id_token_secret </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>secret</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置 ID Token 的 HS256 共享密钥 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">secret</td><td>共享密钥，空表示使用 JWKS </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa6189eb279a81a9b2d528a747aeeed95" name="aa6189eb279a81a9b2d528a747aeeed95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6189eb279a81a9b2d528a747aeeed95">&#9670;&#160;</a></span>set_jwks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::oidc_filter::set_jwks </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1http_1_1http__jwks.html">http_jwks</a></td>          <td class="paramname"><span class="paramname"><em>keys</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置 ID Token 的 JWKS </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">keys</td><td>公钥集合 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac484db344900be7403b5828a89487246" name="ac484db344900be7403b5828a89487246"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac484db344900be7403b5828a89487246">&#9670;&#160;</a></span>set_session_rotator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::oidc_filter::set_session_rotator </td>
+          <td>(</td>
+          <td class="paramtype">function&lt; bool(<a class="el" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a> &amp;)&gt;</td>          <td class="paramname"><span class="paramname"><em>rotator</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置登录成功后的会话轮换回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rotator</td><td>回调，通常绑定 <span class="tt"><a class="el" href="classneforce_1_1http_1_1http__server.html#aa9d31d71625729f7955b8311924a1ed4" title="再生当前请求的会话 ID">http_server::regenerate_session</a></span>，返回 false 时登录失败</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>回调查找不到可用会话时必须返回 false，未设置时只轮换 CSRF token 而不轮换会话 ID。 </p>
+
+</div>
+</div>
+<a id="a48f659af67bc61c86bc0d744a69c3322" name="a48f659af67bc61c86bc0d744a69c3322"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48f659af67bc61c86bc0d744a69c3322">&#9670;&#160;</a></span>set_token_exchanger()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::oidc_filter::set_token_exchanger </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p_filter.html#gaad870a4a8d7c2534ffece48f10eb5236">oidc_token_exchanger</a></td>          <td class="paramname"><span class="paramname"><em>exchanger</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置 token 交换器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">exchanger</td><td>交换器，空表示使用内置 HTTP 客户端 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="oidc__filter_8hpp_source.html">oidc_filter.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1oidc__filter.html">oidc_filter</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 标准算法</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___standard_algorithms.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___standard_algorithms.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -103,43 +124,43 @@ $(function(){initNavTree('group___standard_algorithms.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
 专题</h2></td></tr>
-<tr class="memitem:CompareAlgorithms" id="r_CompareAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">比较算法 </td></tr>
+<tr class="memitem:CompareAlgorithms" id="r_CompareAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___compare_algorithms.html">比较算法</a></td></tr>
 <tr class="memdesc:group___compare_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">比较算法的实现 <br /></td></tr>
-<tr class="memitem:HeapAlgorithms" id="r_HeapAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">堆算法 </td></tr>
+<tr class="memitem:HeapAlgorithms" id="r_HeapAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___heap_algorithms.html">堆算法</a></td></tr>
 <tr class="memdesc:group___heap_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">堆算法的实现 <br /></td></tr>
-<tr class="memitem:LeonardoHeap" id="r_LeonardoHeap"><td class="memItemLeft">&#160;</td><td class="memItemRight">莱昂纳多堆算法 </td></tr>
+<tr class="memitem:LeonardoHeap" id="r_LeonardoHeap"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___leonardo_heap.html">莱昂纳多堆算法</a></td></tr>
 <tr class="memdesc:group___leonardo_heap"><td class="mdescLeft">&#160;</td><td class="mdescRight">莱昂纳多堆算法实现 <br /></td></tr>
-<tr class="memitem:MergeAlgorithms" id="r_MergeAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">合并算法 </td></tr>
+<tr class="memitem:MergeAlgorithms" id="r_MergeAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___merge_algorithms.html">合并算法</a></td></tr>
 <tr class="memdesc:group___merge_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">合并算法的实现 <br /></td></tr>
-<tr class="memitem:NumericAlgorithms" id="r_NumericAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">数值算法 </td></tr>
+<tr class="memitem:NumericAlgorithms" id="r_NumericAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___numeric_algorithms.html">数值算法</a></td></tr>
 <tr class="memdesc:group___numeric_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">数值算法的实现 <br /></td></tr>
-<tr class="memitem:ParallelAlgorithms" id="r_ParallelAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">并行算法 </td></tr>
+<tr class="memitem:ParallelAlgorithms" id="r_ParallelAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___parallel_algorithms.html">并行算法</a></td></tr>
 <tr class="memdesc:group___parallel_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">并行计算算法 <br /></td></tr>
-<tr class="memitem:PartitionAlgorithms" id="r_PartitionAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">分区算法 </td></tr>
+<tr class="memitem:PartitionAlgorithms" id="r_PartitionAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___partition_algorithms.html">分区算法</a></td></tr>
 <tr class="memdesc:group___partition_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">分区算法的实现 <br /></td></tr>
-<tr class="memitem:PermutationAlgorithms" id="r_PermutationAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">排列算法 </td></tr>
+<tr class="memitem:PermutationAlgorithms" id="r_PermutationAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___permutation_algorithms.html">排列算法</a></td></tr>
 <tr class="memdesc:group___permutation_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">排列算法的实现 <br /></td></tr>
-<tr class="memitem:RemoveAlgorithms" id="r_RemoveAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">删除算法 </td></tr>
+<tr class="memitem:RemoveAlgorithms" id="r_RemoveAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___remove_algorithms.html">删除算法</a></td></tr>
 <tr class="memdesc:group___remove_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除算法的实现 <br /></td></tr>
-<tr class="memitem:BoundAlgorithms" id="r_BoundAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">边界查找算法 </td></tr>
+<tr class="memitem:BoundAlgorithms" id="r_BoundAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___bound_algorithms.html">边界查找算法</a></td></tr>
 <tr class="memdesc:group___bound_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">在有序范围内查找边界的二分查找算法 <br /></td></tr>
-<tr class="memitem:QuantifierAlgorithms" id="r_QuantifierAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">量词算法 </td></tr>
+<tr class="memitem:QuantifierAlgorithms" id="r_QuantifierAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___quantifier_algorithms.html">量词算法</a></td></tr>
 <tr class="memdesc:group___quantifier_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查范围内元素是否满足特定条件的算法 <br /></td></tr>
-<tr class="memitem:AdjacentAlgorithms" id="r_AdjacentAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">相邻元素算法 </td></tr>
+<tr class="memitem:AdjacentAlgorithms" id="r_AdjacentAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___adjacent_algorithms.html">相邻元素算法</a></td></tr>
 <tr class="memdesc:group___adjacent_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理相邻元素的算法 <br /></td></tr>
-<tr class="memitem:CountingAlgorithms" id="r_CountingAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">计数算法 </td></tr>
+<tr class="memitem:CountingAlgorithms" id="r_CountingAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___counting_algorithms.html">计数算法</a></td></tr>
 <tr class="memdesc:group___counting_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">统计元素数量的算法 <br /></td></tr>
-<tr class="memitem:FindingAlgorithms" id="r_FindingAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">查找元素算法 </td></tr>
+<tr class="memitem:FindingAlgorithms" id="r_FindingAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___finding_algorithms.html">查找元素算法</a></td></tr>
 <tr class="memdesc:group___finding_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">查找特定元素的算法 <br /></td></tr>
-<tr class="memitem:PatternMatchingAlgorithms" id="r_PatternMatchingAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">模式匹配算法 </td></tr>
+<tr class="memitem:PatternMatchingAlgorithms" id="r_PatternMatchingAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___pattern_matching_algorithms.html">模式匹配算法</a></td></tr>
 <tr class="memdesc:group___pattern_matching_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">在范围内查找子序列的算法 <br /></td></tr>
-<tr class="memitem:SetAlgorithms" id="r_SetAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">集合算法 </td></tr>
+<tr class="memitem:SetAlgorithms" id="r_SetAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___set_algorithms.html">集合算法</a></td></tr>
 <tr class="memdesc:group___set_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">集合算法的实现 <br /></td></tr>
-<tr class="memitem:ShiftAlgorithms" id="r_ShiftAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">修改算法 </td></tr>
+<tr class="memitem:ShiftAlgorithms" id="r_ShiftAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___shift_algorithms.html">修改算法</a></td></tr>
 <tr class="memdesc:group___shift_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">移位和修改算法的实现 <br /></td></tr>
-<tr class="memitem:ShuffleAlgorithms" id="r_ShuffleAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">随机重排算法 </td></tr>
+<tr class="memitem:ShuffleAlgorithms" id="r_ShuffleAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___shuffle_algorithms.html">随机重排算法</a></td></tr>
 <tr class="memdesc:group___shuffle_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">随机重排算法的实现 <br /></td></tr>
-<tr class="memitem:SortAlgorithms" id="r_SortAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight">排序算法 </td></tr>
+<tr class="memitem:SortAlgorithms" id="r_SortAlgorithms"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___sort_algorithms.html">排序算法</a></td></tr>
 <tr class="memdesc:group___sort_algorithms"><td class="mdescLeft">&#160;</td><td class="mdescRight">排序算法的实现 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -157,7 +178,7 @@ $(function(){initNavTree('group___standard_algorithms.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

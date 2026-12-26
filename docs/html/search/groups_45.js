@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['持续时间_0',['持续时间',['../group___duration.html',1,'']]]
+  ['并行算法_0',['并行算法',['../group___parallel_algorithms.html',1,'']]]
 ];

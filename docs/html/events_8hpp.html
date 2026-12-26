@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: events.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('events_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('events_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -99,7 +120,7 @@ $(function(){initNavTree('events_8hpp.html','',''); });
 </div><div class="textblock"><div class="dynheader">
 events.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="events_8hpp__incl.svg" width="1978" height="1488"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="events_8hpp__incl.svg" width="2676" height="1488"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="events_8hpp_source.html">浏览该文件的源代码.</a></p>
@@ -112,15 +133,24 @@ events.hpp 的引用(Include)关系图:</div>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">鼠标事件  <a href="structneforce_1_1tui_1_1mouse__event.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Atui_3A_3Aresize_5Fevent" id="r_neforce_3A_3Atui_3A_3Aresize_5Fevent"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1tui_1_1resize__event.html">neforce::tui::resize_event</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">终端尺寸变化事件  <a href="structneforce_1_1tui_1_1resize__event.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atui_3A_3Afocus_5Fevent" id="r_neforce_3A_3Atui_3A_3Afocus_5Fevent"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1tui_1_1focus__event.html">neforce::tui::focus_event</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">终端焦点事件  <a href="structneforce_1_1tui_1_1focus__event.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atui_3A_3Apaste_5Fevent" id="r_neforce_3A_3Atui_3A_3Apaste_5Fevent"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1tui_1_1paste__event.html">neforce::tui::paste_event</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">粘贴事件  <a href="structneforce_1_1tui_1_1paste__event.html#details">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
-<tr class="memitem:gafec1c40799515c1ff06a2364b9ac9d41" id="r_gafec1c40799515c1ff06a2364b9ac9d41"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___t_u_i.html#gafec1c40799515c1ff06a2364b9ac9d41">neforce::tui::key_modifier</a> : uint8_t { <a class="el" href="group___t_u_i.html#ggafec1c40799515c1ff06a2364b9ac9d41a334c4a4c42fdb79d7ebc3e73b517e6f8">key_modifier::none</a> = 0
-, <a class="el" href="group___t_u_i.html#ggafec1c40799515c1ff06a2364b9ac9d41abbf7ea1d373e03d16d1418909b05eaf6">key_modifier::ctrl</a> = 1
-, <a class="el" href="group___t_u_i.html#ggafec1c40799515c1ff06a2364b9ac9d41a34823136d0dd91d0f5d22db740f7679c">key_modifier::alt</a> = 2
-, <a class="el" href="group___t_u_i.html#ggafec1c40799515c1ff06a2364b9ac9d41a2ab64f4ee279e5baf7ab7059b15e6d12">key_modifier::shift</a> = 4
+<tr class="memitem:gafec1c40799515c1ff06a2364b9ac9d41" id="r_gafec1c40799515c1ff06a2364b9ac9d41"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___t_u_i.html#gafec1c40799515c1ff06a2364b9ac9d41">neforce::tui::key_modifier</a> : uint8_t { <a class="el" href="group___t_u_i.html#ggafec1c40799515c1ff06a2364b9ac9d41a334c4a4c42fdb79d7ebc3e73b517e6f8">key_modifier::none</a>
+, <a class="el" href="group___t_u_i.html#ggafec1c40799515c1ff06a2364b9ac9d41abbf7ea1d373e03d16d1418909b05eaf6">key_modifier::ctrl</a>
+, <a class="el" href="group___t_u_i.html#ggafec1c40799515c1ff06a2364b9ac9d41a34823136d0dd91d0f5d22db740f7679c">key_modifier::alt</a>
+, <a class="el" href="group___t_u_i.html#ggafec1c40799515c1ff06a2364b9ac9d41a2ab64f4ee279e5baf7ab7059b15e6d12">key_modifier::shift</a>
  }</td></tr>
 <tr class="memdesc:gafec1c40799515c1ff06a2364b9ac9d41"><td class="mdescLeft">&#160;</td><td class="mdescRight">修饰键位掩码  <a href="group___t_u_i.html#gafec1c40799515c1ff06a2364b9ac9d41">更多...</a><br /></td></tr>
+<tr class="memitem:ga06393e2bf26c059eba2b75444c3bd675" id="r_ga06393e2bf26c059eba2b75444c3bd675"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___t_u_i.html#ga06393e2bf26c059eba2b75444c3bd675">neforce::tui::key_action</a> : uint8_t { <a class="el" href="group___t_u_i.html#gga06393e2bf26c059eba2b75444c3bd675a5f0038e170564c7ad98d949c741a4da2">key_action::press</a>
+, <a class="el" href="group___t_u_i.html#gga06393e2bf26c059eba2b75444c3bd675a32cf6da134a8b268cf4ab6b79a9a5ad9">key_action::repeat</a>
+, <a class="el" href="group___t_u_i.html#gga06393e2bf26c059eba2b75444c3bd675a123fead50246387983ee340507115ef4">key_action::release</a>
+ }</td></tr>
+<tr class="memdesc:ga06393e2bf26c059eba2b75444c3bd675"><td class="mdescLeft">&#160;</td><td class="mdescRight">按键动作  <a href="group___t_u_i.html#ga06393e2bf26c059eba2b75444c3bd675">更多...</a><br /></td></tr>
 <tr class="memitem:ga61f3e518f1c26efd1c15c597e5a43762" id="r_ga61f3e518f1c26efd1c15c597e5a43762"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___t_u_i.html#ga61f3e518f1c26efd1c15c597e5a43762">neforce::tui::mouse_button</a> : uint8_t { <br />
 &#160;&#160;<a class="el" href="group___t_u_i.html#gga61f3e518f1c26efd1c15c597e5a43762a811882fecd5c7618d7099ebbd39ea254">mouse_button::left</a>
 , <a class="el" href="group___t_u_i.html#gga61f3e518f1c26efd1c15c597e5a43762a4a548addbfb239bbd12f5afe11a4b6dc">mouse_button::middle</a>
@@ -158,7 +188,7 @@ events.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><a href="events_8hpp.html">events.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

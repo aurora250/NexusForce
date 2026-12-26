@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ranges_1_1concat__view" kind="class" language="C++" prot="public">
     <compoundname>neforce::ranges::concat_view</compoundname>
     <basecompoundref refid="structneforce_1_1ranges_1_1view__base" prot="public" virt="non-virtual">neforce::ranges::view_base&lt; concat_view&lt; V1, V2 &gt; &gt;</basecompoundref>
+    <includes refid="concat__view_8hpp" local="no">concat_view.hpp</includes>
     <templateparamlist>
       <param>
         <type>View</type>
@@ -17,7 +18,7 @@
     </templateparamlist>
     <sectiondef kind="private-type">
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1concat__view_1a519eba85b8ba0fc94fba8798d411ae78" prot="private" static="no">
-        <type>concat_iterator&lt; false, V1, V2 &gt;</type>
+        <type><ref refid="structneforce_1_1ranges_1_1concat__iterator" kindref="compound">concat_iterator</ref>&lt; false, V1, V2 &gt;</type>
         <definition>using neforce::ranges::concat_view&lt; V1, V2 &gt;::iterator = concat_iterator&lt;false, V1, V2&gt;</definition>
         <argsstring></argsstring>
         <name>iterator</name>
@@ -28,10 +29,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1632" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1632" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" line="132" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" bodystart="132" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1concat__view_1a64c92e35e08761d9499a555bb830a443" prot="private" static="no">
-        <type>concat_iterator&lt; true, V1, V2 &gt;</type>
+        <type><ref refid="structneforce_1_1ranges_1_1concat__iterator" kindref="compound">concat_iterator</ref>&lt; true, V1, V2 &gt;</type>
         <definition>using neforce::ranges::concat_view&lt; V1, V2 &gt;::const_iterator = concat_iterator&lt;true, V1, V2&gt;</definition>
         <argsstring></argsstring>
         <name>const_iterator</name>
@@ -42,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1633" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1633" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" line="133" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" bodystart="133" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -58,7 +59,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1629" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1629" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" line="129" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" bodystart="129" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1ranges_1_1concat__view_1a196582e7fd60810c8cda311f77b80f50" prot="private" static="no" mutable="no">
         <type><ref refid="group___remove_qualifiers_1gadd1089c72d20cd28c493bf637f0bfc68" kindref="member">remove_const_t</ref>&lt; V2 &gt;</type>
@@ -72,7 +73,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1630" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1630" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" line="130" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" bodystart="130" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -83,12 +84,13 @@
         <name>concat_view</name>
         <qualifiedname>neforce::ranges::concat_view::concat_view</qualifiedname>
         <briefdescription>
+<para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1636" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" line="139" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1concat__view_1af9a61602dc7c97e9356caefebd9fa720" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -105,12 +107,32 @@
           <declname>v2</declname>
         </param>
         <briefdescription>
+<para>由两侧视图构造 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>v1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第一段视图，按值移动持有 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>v2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第二段视图，按值移动持有 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1637" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1637" bodyend="1639"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" line="146" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" bodystart="146" bodyend="148"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1concat__view_1ac4fc26d2cd45883aef6f1633415c2fc6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -119,12 +141,16 @@
         <name>begin</name>
         <qualifiedname>neforce::ranges::concat_view::begin</qualifiedname>
         <briefdescription>
+<para>获取指向首个元素的迭代器 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>由第一段与第二段起始迭代器构造的迭代器 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1641" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1641" bodyend="1641"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" line="154" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" bodystart="154" bodyend="154"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1concat__view_1a9fb71abd2cf6bea607c487e1b3368377" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -133,12 +159,16 @@
         <name>end</name>
         <qualifiedname>neforce::ranges::concat_view::end</qualifiedname>
         <briefdescription>
+<para>获取末尾迭代器 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>两段均指向各自末尾、且 in_first_ 为 false 的迭代器 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1642" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1642" bodyend="1642"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" line="160" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" bodystart="160" bodyend="160"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1concat__view_1aed0af69c0ca558ce4e4610a0e9b07348" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -147,12 +177,16 @@
         <name>begin</name>
         <qualifiedname>neforce::ranges::concat_view::begin</qualifiedname>
         <briefdescription>
+<para>获取指向首个元素的常量迭代器 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>使用两侧常量迭代器构造的迭代器 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1643" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1643" bodyend="1643"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" line="166" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" bodystart="166" bodyend="166"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1concat__view_1a9b269c98b9c59fd74a48d56717708a10" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -161,21 +195,64 @@
         <name>end</name>
         <qualifiedname>neforce::ranges::concat_view::end</qualifiedname>
         <briefdescription>
+<para>获取末尾常量迭代器 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>使用两侧常量迭代器构造的末尾迭代器 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1644" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1644" bodyend="1644"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" line="172" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" bodystart="172" bodyend="172"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1concat__view_1a5af34474f89a80fd6461f76242721c76" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto neforce::ranges::concat_view&lt; V1, V2 &gt;::size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>neforce::ranges::concat_view::size</qualifiedname>
+    <requiresclause>requires(const <ref refid="group___remove_qualifiers_1gadd1089c72d20cd28c493bf637f0bfc68" kindref="member">remove_const_t</ref>&lt;V1&gt;&amp; a, const <ref refid="group___remove_qualifiers_1gadd1089c72d20cd28c493bf637f0bfc68" kindref="member">remove_const_t</ref>&lt;V2&gt;&amp; b) { { a.size() } -&gt; convertible_to&lt;size_t&gt;; { b.size() } -&gt; convertible_to&lt;size_t&gt;; }    </requiresclause>
+        <briefdescription>
+<para>获取拼接后的元素总数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>两段大小之和，类型为 size_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" line="178" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" bodystart="178" bodyend="185"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>顺序拼接两个范围的 view </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>V1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第一段视图类型，需满足 <ref refid="conceptneforce_1_1ranges_1_1_view" kindref="compound">View</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>V2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第二段视图类型，需满足 <ref refid="conceptneforce_1_1ranges_1_1_view" kindref="compound">View</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
         <label>neforce::ranges::concat_view&lt; V1, V2 &gt;</label>
+        <link refid="classneforce_1_1ranges_1_1concat__view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
@@ -187,6 +264,7 @@
     <collaborationgraph>
       <node id="1">
         <label>neforce::ranges::concat_view&lt; V1, V2 &gt;</label>
+        <link refid="classneforce_1_1ranges_1_1concat__view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
@@ -195,7 +273,7 @@
         <link refid="structneforce_1_1ranges_1_1view__base"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1628" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1628" bodyend="1645"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" line="128" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/concat_view.hpp" bodystart="128" bodyend="186"/>
     <listofallmembers>
       <member refid="classneforce_1_1ranges_1_1concat__view_1ac4fc26d2cd45883aef6f1633415c2fc6" prot="public" virt="non-virtual"><scope>neforce::ranges::concat_view</scope><name>begin</name></member>
       <member refid="classneforce_1_1ranges_1_1concat__view_1aed0af69c0ca558ce4e4610a0e9b07348" prot="public" virt="non-virtual"><scope>neforce::ranges::concat_view</scope><name>begin</name></member>
@@ -205,6 +283,7 @@
       <member refid="classneforce_1_1ranges_1_1concat__view_1a9fb71abd2cf6bea607c487e1b3368377" prot="public" virt="non-virtual"><scope>neforce::ranges::concat_view</scope><name>end</name></member>
       <member refid="classneforce_1_1ranges_1_1concat__view_1a9b269c98b9c59fd74a48d56717708a10" prot="public" virt="non-virtual"><scope>neforce::ranges::concat_view</scope><name>end</name></member>
       <member refid="classneforce_1_1ranges_1_1concat__view_1a519eba85b8ba0fc94fba8798d411ae78" prot="private" virt="non-virtual"><scope>neforce::ranges::concat_view</scope><name>iterator</name></member>
+      <member refid="classneforce_1_1ranges_1_1concat__view_1a5af34474f89a80fd6461f76242721c76" prot="public" virt="non-virtual"><scope>neforce::ranges::concat_view</scope><name>size</name></member>
       <member refid="classneforce_1_1ranges_1_1concat__view_1a25ed0abe25db9ffbe145d27f18dac207" prot="private" virt="non-virtual"><scope>neforce::ranges::concat_view</scope><name>v1_</name></member>
       <member refid="classneforce_1_1ranges_1_1concat__view_1a196582e7fd60810c8cda311f77b80f50" prot="private" virt="non-virtual"><scope>neforce::ranges::concat_view</scope><name>v2_</name></member>
     </listofallmembers>

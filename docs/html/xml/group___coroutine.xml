@@ -1,17 +1,203 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___coroutine" kind="group">
     <compoundname>Coroutine</compoundname>
     <title>协程</title>
+    <innerclass refid="classneforce_1_1async__scope" prot="public">neforce::async_scope</innerclass>
     <innerclass refid="structneforce_1_1coroutine__traits" prot="public">neforce::coroutine_traits</innerclass>
     <innerclass refid="structneforce_1_1coroutine__traits__impl" prot="public">neforce::coroutine_traits_impl</innerclass>
     <innerclass refid="structneforce_1_1coroutine__traits__impl_3_01_res_00_01void__t_3_01typename_01_res_1_1promise__type_01_4_01_4" prot="public">neforce::coroutine_traits_impl&lt; Res, void_t&lt; typename Res::promise_type &gt; &gt;</innerclass>
     <innerclass refid="structneforce_1_1suspend__always" prot="public">neforce::suspend_always</innerclass>
     <innerclass refid="structneforce_1_1suspend__never" prot="public">neforce::suspend_never</innerclass>
-    <innerclass refid="classneforce_1_1cancellation__token" prot="public">neforce::cancellation_token</innerclass>
-    <innerclass refid="classneforce_1_1generator" prot="public">neforce::generator</innerclass>
+    <innerclass refid="structneforce_1_1context__record" prot="public">neforce::context_record</innerclass>
+    <innerclass refid="structneforce_1_1forced__unwind" prot="public">neforce::forced_unwind</innerclass>
+    <innerclass refid="classneforce_1_1context" prot="public">neforce::context</innerclass>
+    <innerclass refid="structneforce_1_1fiber__frame" prot="public">neforce::fiber_frame</innerclass>
+    <innerclass refid="structneforce_1_1fiber__task__frame" prot="public">neforce::fiber_task_frame</innerclass>
+    <innerclass refid="structneforce_1_1fiber__body" prot="public">neforce::fiber_body</innerclass>
+    <innerclass refid="structneforce_1_1frame__ops" prot="public">neforce::frame_ops</innerclass>
+    <innerclass refid="classneforce_1_1handle" prot="public">neforce::handle</innerclass>
+    <innerclass refid="structneforce_1_1frame__state" prot="public">neforce::frame_state</innerclass>
+    <innerclass refid="structneforce_1_1frame" prot="public">neforce::frame</innerclass>
+    <innerclass refid="structneforce_1_1stack__block" prot="public">neforce::stack_block</innerclass>
+    <innerclass refid="classneforce_1_1stack__allocator" prot="public">neforce::stack_allocator</innerclass>
+    <innerclass refid="classneforce_1_1virtual__stack__allocator" prot="public">neforce::virtual_stack_allocator</innerclass>
     <innerclass refid="classneforce_1_1task" prot="public">neforce::task</innerclass>
     <innerclass refid="classneforce_1_1task_3_01void_01_4" prot="public">neforce::task&lt; void &gt;</innerclass>
+    <innerclass refid="classneforce_1_1generator" prot="public">neforce::generator</innerclass>
+    <innerclass refid="classneforce_1_1select__result" prot="public">neforce::select_result</innerclass>
+    <innerclass refid="structneforce_1_1unit" prot="public">neforce::unit</innerclass>
+    <innerclass refid="classneforce_1_1async__error__category" prot="public">neforce::async_error_category</innerclass>
+    <innerclass refid="classneforce_1_1sleep__awaiter" prot="public">neforce::sleep_awaiter</innerclass>
+    <innerclass refid="classneforce_1_1yield__awaiter" prot="public">neforce::yield_awaiter</innerclass>
+    <innerclass refid="structneforce_1_1cancellation__probe" prot="public">neforce::cancellation_probe</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___coroutine_1gab73164e20082f882cc5335ef5d197fa4" prot="public" static="no" strong="yes">
+        <type>uint32_t</type>
+        <name>frame_status</name>
+        <qualifiedname>neforce::frame_status</qualifiedname>
+        <enumvalue id="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4ae2fa538867c3830a859a5b17ab24644b" prot="public">
+          <name>created</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>已创建 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4a75101dcdfc88455bcafc9e53e0b06689" prot="public">
+          <name>running</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>正在执行 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4adeb9e3d50603cbbee16e92162fcde675" prot="public">
+          <name>suspending</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>正在挂起 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4a735fda5d72b5c650f3f0435195a211bd" prot="public">
+          <name>suspended</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+<para>已挂起 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4ab2fdab230a2c39f3595a947861863cb7" prot="public">
+          <name>ready</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+<para>子操作已同步完成 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4aaa8fb77e57d1ca18d593e909729871fe" prot="public">
+          <name>completed</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+<para>正常完成 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4a38881e0a24039dc2621e1d6f86cb71f7" prot="public">
+          <name>cancelled</name>
+          <initializer>= 6</initializer>
+          <briefdescription>
+<para>已取消 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4a26934eb377001f66e37289a5c93fe284" prot="public">
+          <name>failed</name>
+          <initializer>= 7</initializer>
+          <briefdescription>
+<para>因异常结束 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>帧状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="32" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="32" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___coroutine_1gaf2af1f1009ae92415648f9e0fbb95a07" prot="public" static="no" strong="no">
+        <type>uint32_t</type>
+        <name>frame_flags</name>
+        <qualifiedname>neforce::frame_flags</qualifiedname>
+        <enumvalue id="group___coroutine_1ggaf2af1f1009ae92415648f9e0fbb95a07a48394fc7a1f9cfe1aa2f435796f2329f" prot="public">
+          <name>frame_detached</name>
+          <initializer>= 1U &lt;&lt; 0</initializer>
+          <briefdescription>
+<para>所有权已交给完成回收器 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___coroutine_1ggaf2af1f1009ae92415648f9e0fbb95a07a2c320e595a321d03c2c7758a5442f2cc" prot="public">
+          <name>frame_destroy_on_complete</name>
+          <initializer>= 1U &lt;&lt; 1</initializer>
+          <briefdescription>
+<para>完成时销毁 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___coroutine_1ggaf2af1f1009ae92415648f9e0fbb95a07ac4ca78a2f0b3bee60d7cd90efcec8c2a" prot="public">
+          <name>frame_cancel_requested</name>
+          <initializer>= 1U &lt;&lt; 2</initializer>
+          <briefdescription>
+<para>已请求取消 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___coroutine_1ggaf2af1f1009ae92415648f9e0fbb95a07aa2cf155b2036d05f4175b335bea714ad" prot="public">
+          <name>frame_started</name>
+          <initializer>= 1U &lt;&lt; 3</initializer>
+          <briefdescription>
+<para>已启动 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>帧标志位 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="185" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="185" bodyend="190"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___coroutine_1gaa70b1eb58d3c405df6889060d2a8b941" prot="public" static="no" strong="yes">
+        <type>int32_t</type>
+        <name>async_error</name>
+        <qualifiedname>neforce::async_error</qualifiedname>
+        <enumvalue id="group___coroutine_1ggaa70b1eb58d3c405df6889060d2a8b941a86ba251ac97abb3bd0d33097019cf77e" prot="public">
+          <name>no_running_executor</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>没有可用的执行器 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___coroutine_1ggaa70b1eb58d3c405df6889060d2a8b941a30a3e4e6fcd81b8284c6a0d133bc9c08" prot="public">
+          <name>invalid_task</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>任务无效 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>异步框架错误码 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="52" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="52" bodyend="55"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="typedef">
       <memberdef kind="typedef" id="group___coroutine_1gaeab1ef2c1054244fa37d634f805cf95d" prot="public" static="no">
         <templateparamlist>
@@ -42,11 +228,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine.hpp" line="65" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine.hpp" bodystart="65" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/coroutine.hpp" line="70" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/coroutine.hpp" bodystart="70" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="group___coroutine_1gac292f20982d43773fc9cb6c9d3050478" prot="public" static="no">
-        <type>std::noop_coroutine_handle</type>
-        <definition>using neforce::noop_coroutine_promise = std::noop_coroutine_handle</definition>
+      <memberdef kind="typedef" id="group___coroutine_1gaa4b1e438ca304e2abc2e5ae452fd8ec8" prot="public" static="no">
+        <type>std::noop_coroutine_promise</type>
+        <definition>using neforce::noop_coroutine_promise = std::noop_coroutine_promise</definition>
         <argsstring></argsstring>
         <name>noop_coroutine_promise</name>
         <qualifiedname>neforce::noop_coroutine_promise</qualifiedname>
@@ -57,7 +243,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine.hpp" line="96" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine.hpp" bodystart="96" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/coroutine.hpp" line="101" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/coroutine.hpp" bodystart="101" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="group___coroutine_1gad965f68ae41ad4d85bebc654c68ba00f" prot="public" static="no">
         <type>coroutine_handle&lt; noop_coroutine_promise &gt;</type>
@@ -72,31 +258,74 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine.hpp" line="101" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine.hpp" bodystart="101" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/coroutine.hpp" line="106" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/coroutine.hpp" bodystart="106" bodyend="-1"/>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="func">
-      <memberdef kind="function" id="group___coroutine_1ga24db9cf2e6018ed5df886af0e687a506" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>noop_coroutine_handle</type>
-        <definition>noop_coroutine_handle neforce::noop_coroutine</definition>
-        <argsstring>() noexcept</argsstring>
-        <name>noop_coroutine</name>
-        <qualifiedname>neforce::noop_coroutine</qualifiedname>
+      <memberdef kind="typedef" id="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>expected&lt; T, error_code &gt;</type>
+        <definition>using neforce::result = expected&lt;T, error_code&gt;</definition>
+        <argsstring></argsstring>
+        <name>result</name>
+        <qualifiedname>neforce::result</qualifiedname>
         <briefdescription>
-<para>获取空操作协程句柄 </para>
+<para>协程结果类型 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>空操作协程句柄</para>
-</simplesect>
-空操作协程是一个特殊协程，永远不会完成，调用resume无效果。 可用于需要协程句柄但不需要实际协程的场景。 </para>
+<para>通用结果类型</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine.hpp" line="110" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine.hpp" bodystart="110" bodyend="110"/>
-        <references refid="group___coroutine_1ga24db9cf2e6018ed5df886af0e687a506" compoundref="coroutine_8hpp" startline="110" endline="110">neforce::noop_coroutine</references>
-        <referencedby refid="group___coroutine_1ga24db9cf2e6018ed5df886af0e687a506" compoundref="coroutine_8hpp" startline="110" endline="110">neforce::noop_coroutine</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/task.hpp" line="33" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/task.hpp" bodystart="33" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="function" id="group___coroutine_1ga23afab5fba3438cba469a2e3582e9691" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="group___coroutine_1ga90d52df6267688788d74a1b103a8880c" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::default_stack_size</definition>
+        <argsstring></argsstring>
+        <name>default_stack_size</name>
+        <qualifiedname>neforce::default_stack_size</qualifiedname>
+        <briefdescription>
+<para>有栈协程默认栈大小 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/config.hpp" line="32" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/config.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___coroutine_1gad9dff9ef2f857493e8b32aadf2a17dc7" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::minimum_stack_size</definition>
+        <argsstring></argsstring>
+        <name>minimum_stack_size</name>
+        <qualifiedname>neforce::minimum_stack_size</qualifiedname>
+        <briefdescription>
+<para>有栈协程最小栈大小 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/config.hpp" line="37" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/config.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___coroutine_1ga282c42c1a3a532adad7e40a4f50ff60e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename...</type>
@@ -104,8 +333,8 @@
             <defname>Tasks</defname>
           </param>
         </templateparamlist>
-        <type>task&lt; tuple&lt; typename Tasks::promise_type::value_type... &gt; &gt;</type>
-        <definition>task&lt; tuple&lt; typename Tasks::promise_type::value_type... &gt; &gt; neforce::when_all</definition>
+        <type>task&lt; tuple&lt; typename inner::when_all_value&lt; typename Tasks::promise_type::value_type &gt;::type... &gt; &gt;</type>
+        <definition>task&lt; tuple&lt; typename inner::when_all_value&lt; typename Tasks::promise_type::value_type &gt;::type... &gt; &gt; neforce::when_all</definition>
         <argsstring>(Tasks... tasks)</argsstring>
         <name>when_all</name>
         <qualifiedname>neforce::when_all</qualifiedname>
@@ -114,7 +343,7 @@
           <declname>tasks</declname>
         </param>
         <briefdescription>
-<para>等待所有任务完成 </para>
+<para>并发等待全部任务 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -135,20 +364,1611 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>包含所有任务结果的任务</para>
+<simplesect kind="return"><para>结果元组任务</para>
 </simplesect>
-执行多个任务，等待所有任务完成后返回结果元组。 </para>
+全部子任务在当前执行器上并发启动。 子任务结果为 result 时错误保留在元组内，同时取消其余子任务。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="875" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="875" bodyend="882"/>
-        <references refid="group___async_1ga62fae7780686a01cf8f94a914db3e161" compoundref="future_8hpp" startline="1189" endline="1192">neforce::get</references>
-        <references refid="group___tuple_1gac9c85283cadcb5ea85eb63f853f53f48" compoundref="tuple_8hpp" startline="750" endline="753">neforce::make_tuple</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
-        <references refid="group___coroutine_1ga23afab5fba3438cba469a2e3582e9691" compoundref="generator_8hpp" startline="875" endline="882">neforce::when_all</references>
-        <referencedby refid="group___coroutine_1ga23afab5fba3438cba469a2e3582e9691" compoundref="generator_8hpp" startline="875" endline="882">neforce::when_all</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/compose.hpp" line="284" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/compose.hpp" bodystart="284" bodyend="308"/>
+        <references refid="group___async_1ga62fae7780686a01cf8f94a914db3e161" compoundref="future_8hpp" startline="1370" endline="1373">neforce::get</references>
+        <references refid="group___executor_1ga593de793d8249b335a696ee93d9f2ae7">neforce::make_inline_executor</references>
+        <references refid="group___tuple_1gac9c85283cadcb5ea85eb63f853f53f48" compoundref="tuple_8hpp" startline="751" endline="754">neforce::make_tuple</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___exception_handling_1ga09d5c2dc1625675845c99869cc8a916c">neforce::rethrow_exception</references>
+        <references refid="classneforce_1_1cancellation__source_1a4fc1d7fc6512e8a85ad61f8770fbb306">neforce::cancellation_source::signal</references>
+        <references refid="classneforce_1_1cancellation__signal_1ac54e711c05a04e1f31867672ac5b3bf4">neforce::cancellation_signal::slot</references>
+        <references refid="group___coroutine_1gabb184980d6d8c22ec269d4176698d908" compoundref="fiber_2task_8hpp" startline="414" endline="424">neforce::spawn</references>
+        <references refid="group___coroutine_1ga282c42c1a3a532adad7e40a4f50ff60e" compoundref="compose_8hpp" startline="284" endline="308">neforce::when_all</references>
+        <referencedby refid="group___coroutine_1ga282c42c1a3a532adad7e40a4f50ff60e" compoundref="compose_8hpp" startline="284" endline="308">neforce::when_all</referencedby>
       </memberdef>
-      <memberdef kind="function" id="group___coroutine_1gacd16f093dc3ec261bf6e2fe846e40d5d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group___coroutine_1gad9733952c75ab4fe7c3580812c743c46" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Tasks</declname>
+            <defname>Tasks</defname>
+          </param>
+        </templateparamlist>
+        <type>task&lt; size_t &gt;</type>
+        <definition>task&lt; size_t &gt; neforce::when_any</definition>
+        <argsstring>(Tasks... tasks)</argsstring>
+        <name>when_any</name>
+        <qualifiedname>neforce::when_any</qualifiedname>
+        <param>
+          <type>Tasks...</type>
+          <declname>tasks</declname>
+        </param>
+        <briefdescription>
+<para>并发等待首个完成的任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Tasks</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tasks</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要等待的任务 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>赢家下标</para>
+</simplesect>
+首个完成者胜出并取消其余子任务。 输家的结果被丢弃，输家任务继续运行到自行结束。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/compose.hpp" line="320" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/compose.hpp" bodystart="320" bodyend="342"/>
+        <references refid="group___coroutine_1ga5e16bb856839d91c7837a104c88b561c" compoundref="fiber_2task_8hpp" startline="432" endline="439">neforce::detach</references>
+        <references refid="group___async_1ga62fae7780686a01cf8f94a914db3e161" compoundref="future_8hpp" startline="1370" endline="1373">neforce::get</references>
+        <references refid="group___executor_1ga593de793d8249b335a696ee93d9f2ae7">neforce::make_inline_executor</references>
+        <references refid="group___shared_pointer_1gacdaa04ead5936b6c9e0f024297dcf54f" compoundref="shared__ptr_8hpp" startline="849" endline="877">neforce::make_shared</references>
+        <references refid="group___tuple_1gac9c85283cadcb5ea85eb63f853f53f48" compoundref="tuple_8hpp" startline="751" endline="754">neforce::make_tuple</references>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="classneforce_1_1cancellation__source_1a4fc1d7fc6512e8a85ad61f8770fbb306">neforce::cancellation_source::signal</references>
+        <references refid="classneforce_1_1cancellation__signal_1ac54e711c05a04e1f31867672ac5b3bf4">neforce::cancellation_signal::slot</references>
+        <references refid="group___coroutine_1gabb184980d6d8c22ec269d4176698d908" compoundref="fiber_2task_8hpp" startline="414" endline="424">neforce::spawn</references>
+        <references refid="group___coroutine_1gad9733952c75ab4fe7c3580812c743c46" compoundref="compose_8hpp" startline="320" endline="342">neforce::when_any</references>
+        <referencedby refid="group___coroutine_1gad9733952c75ab4fe7c3580812c743c46" compoundref="compose_8hpp" startline="320" endline="342">neforce::when_any</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>task&lt; result&lt; T &gt; &gt;</type>
+        <definition>task&lt; result&lt; T &gt; &gt; neforce::timeout</definition>
+        <argsstring>(task&lt; T &gt; t, const milliseconds duration)</argsstring>
+        <name>timeout</name>
+        <qualifiedname>neforce::timeout</qualifiedname>
+        <param>
+          <type>task&lt; T &gt;</type>
+          <declname>t</declname>
+        </param>
+        <param>
+          <type>const milliseconds</type>
+          <declname>duration</declname>
+        </param>
+        <briefdescription>
+<para>给任务加超时 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>t</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被等待的任务 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>duration</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>超时时长 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>任务结果或 timed_out</para>
+</simplesect>
+超时后立即返回 timed_out 并请求取消任务。 任务可能继续运行，资源随任务存活到完成。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/compose.hpp" line="355" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/compose.hpp" bodystart="355" bodyend="380"/>
+        <references refid="classneforce_1_1cancellation__source_1ad3a85e4f5fb6add630d7ad9b53784181">neforce::cancellation_source::cancel</references>
+        <references refid="group___coroutine_1ga5e16bb856839d91c7837a104c88b561c" compoundref="fiber_2task_8hpp" startline="432" endline="439">neforce::detach</references>
+        <references refid="group___coroutine_1ga256f3211b785b1c332316414931818dd" compoundref="task_8hpp" startline="80" endline="82">neforce::make_error_code</references>
+        <references refid="group___executor_1ga593de793d8249b335a696ee93d9f2ae7">neforce::make_inline_executor</references>
+        <references refid="group___shared_pointer_1gacdaa04ead5936b6c9e0f024297dcf54f" compoundref="shared__ptr_8hpp" startline="849" endline="877">neforce::make_shared</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___exception_handling_1ga09d5c2dc1625675845c99869cc8a916c">neforce::rethrow_exception</references>
+        <references refid="classneforce_1_1cancellation__source_1a4fc1d7fc6512e8a85ad61f8770fbb306">neforce::cancellation_source::signal</references>
+        <references refid="classneforce_1_1cancellation__signal_1ac54e711c05a04e1f31867672ac5b3bf4">neforce::cancellation_signal::slot</references>
+        <references refid="group___coroutine_1gabb184980d6d8c22ec269d4176698d908" compoundref="fiber_2task_8hpp" startline="414" endline="424">neforce::spawn</references>
+        <references refid="group___error_code_1gga38f004367057c8366c3e941dd4070681a56c27b1ab1a5a5a0eae853cabb4dc0c1" compoundref="errc_8hpp" startline="64">timed_out</references>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
+        <referencedby refid="classneforce_1_1ftp__data__listener_1a2b46aaba1ac23cdc86e35b0de507fe95">neforce::ftp_data_listener::accept</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1quic__udp__server_1a6dcee2ef25aafeb4633bae24c33a9b33">neforce::http::quic_udp_server::accept</referencedby>
+        <referencedby refid="classneforce_1_1ftp__session_1a7064dda0541a73151d1f47fe5bcf3d63">neforce::ftp_session::accept_data</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1health__check__filter_1a945dc5bd9951b7ac35add331b7fc726c">neforce::http::health_check_filter::add_check</referencedby>
+        <referencedby refid="classneforce_1_1icmp__socket_1a9c7fbfa2e6e29429781bf9088769ec61">neforce::icmp_socket::async_ping</referencedby>
+        <referencedby refid="group___atomic_operations_1ga1639e70079fe19d6c45f1c60c7622967" compoundref="atomic__timed__wait_8hpp" startline="417" endline="420">neforce::atomic_wait_address_until</referencedby>
+        <referencedby refid="group___atomic_operations_1ga21d583622ad036d2c733519f26c4b45d" compoundref="atomic__timed__wait_8hpp" startline="399" endline="402">neforce::atomic_wait_address_until</referencedby>
+        <referencedby refid="group___atomic_operations_1gab3bf77ee5c59d6197641d6f7837cfc64" compoundref="atomic__timed__wait_8hpp" startline="380" endline="383">neforce::atomic_wait_address_until_v</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1quic__udp__client_1acc28a6df2dbff2f2633be4193ca07a8f">neforce::http::quic_udp_client::connect</referencedby>
+        <referencedby refid="classneforce_1_1named__pipe_1aa4564bf67abff5f8eeb5377cedeb1700">neforce::named_pipe::connect</referencedby>
+        <referencedby refid="classneforce_1_1tcp__socket_1aab06024893fd6ec0a3542344f7d1af64">neforce::tcp_socket::connect</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http3__server_1ad505efe9966e08966b55a1f5dd232683">neforce::http::http3_server::drain</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1quic__udp__transport_1a16e765886f8dd0dafdd71a64421de32c">neforce::http::quic_udp_transport::drain</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http2__client__stream_1ad79ef16a6a11327dbd94f07d97b0a37f">neforce::http::http2_client_stream::end_stream</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1grpc__client__stream_1a2a76a0f2205e15bed6c094f16a67c645">neforce::http::grpc_client_stream::finish_and_receive</referencedby>
+        <referencedby refid="group___futex_1ga808568f40e3fc3cb6d3a13512fc51393" compoundref="atomic__timed__wait_8hpp" startline="129" endline="131">neforce::futex_wait_until</referencedby>
+        <referencedby refid="classneforce_1_1database__pool_1af05de998b7179f40a59c8531238d3331" compoundref="database__pool_8hpp" startline="188" endline="190">neforce::database_pool::get_connect_for</referencedby>
+        <referencedby refid="classneforce_1_1database__pool_1a5c65e469201fe19ec926522a61b6974d" compoundref="database__pool_8hpp" startline="212" endline="214">neforce::database_pool::get_kv_connect_for</referencedby>
+        <referencedby refid="classneforce_1_1database__pool_1a2828e57d429269c553c25f8f248852fc" compoundref="database__pool_8hpp" startline="200" endline="202">neforce::database_pool::get_tb_connect_for</referencedby>
+        <referencedby refid="classneforce_1_1ssl__socket_1a7eee56ec2f7c9044fa117353c67e0c72">neforce::ssl_socket::init_client_ssl</referencedby>
+        <referencedby refid="classneforce_1_1ssl__socket_1a00e915ee16abe3d819d32ce7e62882a6">neforce::ssl_socket::init_server_ssl</referencedby>
+        <referencedby refid="classneforce_1_1icmp__socket_1ab55084298084be71ee8028d8136a32d8">neforce::icmp_socket::ping</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http3__client_1a27c10ee2b75170aceb350c340420f270">neforce::http::http3_client::post</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http2__client__stream_1a75f8a9efe1f4155ef884f0303a1af506">neforce::http::http2_client_stream::read_response</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1grpc__client__stream_1af6893026c603fd1c6ea0c387c3cbbfd0">neforce::http::grpc_client_stream::receive</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1websocket__client_1a3285d7a430978a9896297c82315863d3">neforce::http::websocket_client::receive</referencedby>
+        <referencedby refid="classneforce_1_1icmp__socket_1ae2d110f51d3aeed9550718d60ac31871">neforce::icmp_socket::receive</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http2__client_1a940482546dc4ddcc87ba75669db794c5">neforce::http::http2_client::request</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http3__client_1a760be4a1b73e795e045e5d94a0cf4bf1">neforce::http::http3_client::request</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http3__client_1afcc81ec4d154f63b3433a94b386d147a">neforce::http::http3_client::request</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http2__client_1a7a2cb9adfd843bdaf18f3e86f8e6b536">neforce::http::http2_client::request_many</referencedby>
+        <referencedby refid="classneforce_1_1arp_1a02e7db0f2c5271dc3827250efb844a76">neforce::arp::resolve</referencedby>
+        <referencedby refid="classneforce_1_1reactor_1a960ff771f11b7d4eeba625a9ebf9c3af">neforce::reactor::run_one</referencedby>
+        <referencedby refid="classneforce_1_1tcp__socket_1ac359ad778b92a4cfb424bc85dcb18ba3">neforce::tcp_socket::send</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http2__client__stream_1a575df48ee2b9d08f7eff13d373c329b2">neforce::http::http2_client_stream::send_data</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1health__check__filter_1adcc17e9754f0e944f6328e07ab240b63" compoundref="health__check_8hpp" startline="64" endline="64">neforce::http::health_check_filter::set_check_timeout</referencedby>
+        <referencedby refid="classneforce_1_1tcp__client__base_1a8ede921b11641f6ccc6b6e7b27eb1632">neforce::tcp_client_base::set_connect_timeout</referencedby>
+        <referencedby refid="classneforce_1_1system__signal_1a10da89c084e0d15abb677b69b435471e">neforce::system_signal::set_force_exit_timeout</referencedby>
+        <referencedby refid="classneforce_1_1socket__base_1a3e028a27cad5bca645c4d8f645751dfa">neforce::socket_base::set_receive_timeout</referencedby>
+        <referencedby refid="classneforce_1_1tcp__client__base_1a99dc9e75900c06cdcb99016fee70c7cc">neforce::tcp_client_base::set_recv_timeout</referencedby>
+        <referencedby refid="classneforce_1_1socket__base_1a21e4ba35840c0cc904beaaf005a846b1">neforce::socket_base::set_send_timeout</referencedby>
+        <referencedby refid="classneforce_1_1tcp__client__base_1ab831d2c9f2241b4834661a639d6b0c58">neforce::tcp_client_base::set_send_timeout</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http__client_1ada457d53fcf23860c9054ca4fd7cbad3">neforce::http::http_client::set_timeout</referencedby>
+        <referencedby refid="classneforce_1_1ssl__context_1abf45ebcfbfd258811c8cafa9be40fe5e">neforce::ssl_context::set_timeout</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1grpc__client__stream_1a672e3a6ad5732106b1ad32fc45659a1f">neforce::http::grpc_client_stream::start</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http2__client__stream_1a18f405278e99daddf6fa8522cb32e515">neforce::http::http2_client_stream::start</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http2__connection_1afafd230badc087223a5593e98d8f11cf">neforce::http::http2_connection::start_graceful_shutdown</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1grpc__client__stream_1a927c9c5af0e41712d202409d17465eb7">neforce::http::grpc_client_stream::stream_id</referencedby>
+        <referencedby refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</referencedby>
+        <referencedby refid="classneforce_1_1atomic__semaphore_1a2e1320a1c469a2563000e81eabff406c" compoundref="semaphore_8hpp" startline="155" endline="158">neforce::atomic_semaphore&lt; 1 &gt;::try_acquire_until</referencedby>
+        <referencedby refid="classneforce_1_1semaphore_1a2b66d8e19d819b73a06f55e221bb087b" compoundref="semaphore_8hpp" startline="258" endline="264">neforce::semaphore::try_acquire_until</referencedby>
+        <referencedby refid="classneforce_1_1task_1ac0629d40b563023161b25d7a3ebfe4f0" compoundref="task_8hpp" startline="1030" endline="1070">neforce::task&lt; T &gt;::try_sync_wait</referencedby>
+        <referencedby refid="classneforce_1_1notification_1a5e3b768ab88d94013dad5d3d43f73ae9" compoundref="notification_8hpp" startline="101" endline="103">neforce::notification::wait</referencedby>
+        <referencedby refid="classneforce_1_1waitable__event_1a03d916fbdd6d31415aada98d1dba0f78">neforce::waitable_event::wait</referencedby>
+        <referencedby refid="classneforce_1_1system__signal_1a105e46ee343515195fda7a75d8b1ffec">neforce::system_signal::wait_for_notification</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga24db9cf2e6018ed5df886af0e687a506" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>noop_coroutine_handle</type>
+        <definition>noop_coroutine_handle neforce::noop_coroutine</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>noop_coroutine</name>
+        <qualifiedname>neforce::noop_coroutine</qualifiedname>
+        <briefdescription>
+<para>获取空操作协程句柄 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>空操作协程句柄</para>
+</simplesect>
+空操作协程是一个特殊协程，永远不会完成，调用resume无效果。 可用于需要协程句柄但不需要实际协程的场景。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/coroutine.hpp" line="115" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/coroutine.hpp" bodystart="115" bodyend="115"/>
+        <references refid="group___coroutine_1ga24db9cf2e6018ed5df886af0e687a506" compoundref="coroutine_8hpp" startline="115" endline="115">neforce::noop_coroutine</references>
+        <referencedby refid="group___coroutine_1ga24db9cf2e6018ed5df886af0e687a506" compoundref="coroutine_8hpp" startline="115" endline="115">neforce::noop_coroutine</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gaf022a4d6d87a0f0dfdf6d32a9475b9a4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Awaiter</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::start_await</definition>
+        <argsstring>(frame *parent, Awaiter &amp;awaiter)</argsstring>
+        <name>start_await</name>
+        <qualifiedname>neforce::start_await</qualifiedname>
+        <param>
+          <type>frame *</type>
+          <declname>parent</declname>
+        </param>
+        <param>
+          <type>Awaiter &amp;</type>
+          <declname>awaiter</declname>
+        </param>
+        <briefdescription>
+<para>启动一次等待并完成挂起仲裁 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Awaiter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>等待器类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>parent</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>父帧 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>awaiter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>等待器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>需要挂起返回 true，已同步完成返回 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/await.hpp" line="26" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/await.hpp" bodystart="26" bodyend="42"/>
+        <references refid="structneforce_1_1atomic_1ab005c56f37fde27ee1e4b30bc0778cc4" compoundref="atomic_8hpp" startline="201" endline="206">neforce::atomic&lt; T &gt;::compare_exchange_strong</references>
+        <references refid="group___memory_order_1ga5a6b1c9c84d82e43a71b7c218f656883" compoundref="memory__order_8hpp" startline="180">neforce::memory_order_acq_rel</references>
+        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="178">neforce::memory_order_release</references>
+        <references refid="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4a75101dcdfc88455bcafc9e53e0b06689" compoundref="frame_8hpp" startline="34">running</references>
+        <references refid="group___coroutine_1gaf022a4d6d87a0f0dfdf6d32a9475b9a4" compoundref="await_8hpp" startline="26" endline="42">neforce::start_await</references>
+        <references refid="structneforce_1_1frame_1a3d211b5c84025ff974eac25da3ffb74c" compoundref="frame_8hpp" startline="175">neforce::frame::state</references>
+        <references refid="structneforce_1_1frame__state_1a566d99fcfc169c89622b174976e77173" compoundref="frame_8hpp" startline="151">neforce::frame_state::status</references>
+        <references refid="structneforce_1_1atomic_1aebadcc5a77c578cc5428a713118d52ec" compoundref="atomic_8hpp" startline="108" endline="110">neforce::atomic&lt; T &gt;::store</references>
+        <references refid="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4a735fda5d72b5c650f3f0435195a211bd" compoundref="frame_8hpp" startline="36">suspended</references>
+        <references refid="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4adeb9e3d50603cbbee16e92162fcde675" compoundref="frame_8hpp" startline="35">suspending</references>
+        <referencedby refid="group___coroutine_1ga50a10375a377dede9baf855cc0915e5c" compoundref="fiber__frame_8hpp" startline="168" endline="180">neforce::fiber_await</referencedby>
+        <referencedby refid="group___coroutine_1gaf022a4d6d87a0f0dfdf6d32a9475b9a4" compoundref="await_8hpp" startline="26" endline="42">neforce::start_await</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gad0a9ef033fedb1db4706d66a1f9dbb27" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Awaiter</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::await_ready</definition>
+        <argsstring>(Awaiter &amp;awaiter)</argsstring>
+        <name>await_ready</name>
+        <qualifiedname>neforce::await_ready</qualifiedname>
+        <param>
+          <type>Awaiter &amp;</type>
+          <declname>awaiter</declname>
+        </param>
+        <briefdescription>
+<para>判断等待器是否已完成 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Awaiter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>等待器类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>awaiter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>等待器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>已完成返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/await.hpp" line="51" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/await.hpp" bodystart="51" bodyend="53"/>
+        <references refid="group___coroutine_1gad0a9ef033fedb1db4706d66a1f9dbb27" compoundref="await_8hpp" startline="51" endline="53">neforce::await_ready</references>
+        <referencedby refid="group___coroutine_1gad0a9ef033fedb1db4706d66a1f9dbb27" compoundref="await_8hpp" startline="51" endline="53">neforce::await_ready</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga03706307dfd5935a70231db1d42be8f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Awaiter</type>
+          </param>
+        </templateparamlist>
+        <type>decltype(awaiter.await_resume())</type>
+        <definition>decltype(awaiter.await_resume()) neforce::await_resume</definition>
+        <argsstring>(Awaiter &amp;awaiter)</argsstring>
+        <name>await_resume</name>
+        <qualifiedname>neforce::await_resume</qualifiedname>
+        <param>
+          <type>Awaiter &amp;</type>
+          <declname>awaiter</declname>
+        </param>
+        <briefdescription>
+<para>取等待器结果 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Awaiter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>等待器类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>awaiter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>等待器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/await.hpp" line="62" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/await.hpp" bodystart="62" bodyend="64"/>
+        <references refid="group___coroutine_1ga03706307dfd5935a70231db1d42be8f6" compoundref="await_8hpp" startline="62" endline="64">neforce::await_resume</references>
+        <referencedby refid="group___coroutine_1ga03706307dfd5935a70231db1d42be8f6" compoundref="await_8hpp" startline="62" endline="64">neforce::await_resume</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gad3e5d9d0536160376f3a1c05b9a29329" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>NEFORCE_C_API void</type>
+        <definition>NEFORCE_C_API void neforce::coro_context_entry</definition>
+        <argsstring>(void *p, void *caller_sp)</argsstring>
+        <name>coro_context_entry</name>
+        <qualifiedname>neforce::coro_context_entry</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>caller_sp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="47" column="20" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" declline="47" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gae60caa8913cd9bbeab5b2e39a3c55c6a" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>NEFORCE_C_API void *</type>
+        <definition>NEFORCE_C_API void * neforce::coro_context_jump</definition>
+        <argsstring>(void *to_sp) noexcept</argsstring>
+        <name>coro_context_jump</name>
+        <qualifiedname>neforce::coro_context_jump</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>to_sp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" line="48" column="20" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/context.hpp" declline="48" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga0428c6e9fe9f719d54b14b5fb92dc86f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>frame *&amp;</type>
+        <definition>frame *&amp; neforce::current_frame_slot</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>current_frame_slot</name>
+        <qualifiedname>neforce::current_frame_slot</qualifiedname>
+        <briefdescription>
+<para>当前线程正在运行的有栈帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>帧引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/fiber_frame.hpp" line="32" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/fiber_frame.hpp" bodystart="32" bodyend="35"/>
+        <references refid="group___coroutine_1ga0428c6e9fe9f719d54b14b5fb92dc86f" compoundref="fiber__frame_8hpp" startline="32" endline="35">neforce::current_frame_slot</references>
+        <referencedby refid="group___coroutine_1ga0428c6e9fe9f719d54b14b5fb92dc86f" compoundref="fiber__frame_8hpp" startline="32" endline="35">neforce::current_frame_slot</referencedby>
+        <referencedby refid="group___coroutine_1ga50a10375a377dede9baf855cc0915e5c" compoundref="fiber__frame_8hpp" startline="168" endline="180">neforce::fiber_await</referencedby>
+        <referencedby refid="structneforce_1_1fiber__frame_1a90983a9e14bc40737a74bd7afd268c9c" compoundref="fiber__frame_8hpp" startline="83" endline="101">neforce::fiber_frame&lt; F, T &gt;::resume_op</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga50a10375a377dede9baf855cc0915e5c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Awaiter</type>
+          </param>
+        </templateparamlist>
+        <type>decltype(awaiter.await_resume())</type>
+        <definition>decltype(awaiter.await_resume()) neforce::fiber_await</definition>
+        <argsstring>(Awaiter &amp;&amp;awaiter)</argsstring>
+        <name>fiber_await</name>
+        <qualifiedname>neforce::fiber_await</qualifiedname>
+        <param>
+          <type>Awaiter &amp;&amp;</type>
+          <declname>awaiter</declname>
+        </param>
+        <briefdescription>
+<para>等待一个等待器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Awaiter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>等待器类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>awaiter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>等待器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>结果 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1system__exception" kindref="compound">system_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>不在有栈协程上下文中 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/fiber_frame.hpp" line="168" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/fiber_frame.hpp" bodystart="168" bodyend="180"/>
+        <references refid="group___coroutine_1ga0428c6e9fe9f719d54b14b5fb92dc86f" compoundref="fiber__frame_8hpp" startline="32" endline="35">neforce::current_frame_slot</references>
+        <references refid="group___coroutine_1ga50a10375a377dede9baf855cc0915e5c" compoundref="fiber__frame_8hpp" startline="168" endline="180">neforce::fiber_await</references>
+        <references refid="group___error_code_1gga38f004367057c8366c3e941dd4070681ae55d43eabeefe5a8271b4a3c898bd18f" compoundref="errc_8hpp" startline="41">invalid_argument</references>
+        <references refid="group___coroutine_1ga256f3211b785b1c332316414931818dd" compoundref="task_8hpp" startline="80" endline="82">neforce::make_error_code</references>
+        <references refid="group___coroutine_1gaf022a4d6d87a0f0dfdf6d32a9475b9a4" compoundref="await_8hpp" startline="26" endline="42">neforce::start_await</references>
+        <references refid="classneforce_1_1context_1aedd6d3bdd4847d2e9a4f2aa5f2c5d2f5" compoundref="context_8hpp" startline="142" endline="156">neforce::context::suspend</references>
+        <referencedby refid="group___coroutine_1ga50a10375a377dede9baf855cc0915e5c" compoundref="fiber__frame_8hpp" startline="168" endline="180">neforce::fiber_await</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga8f26d1a261e21c1c9de6fce97bc8f372" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename F</type>
+          </param>
+        </templateparamlist>
+        <type>task&lt; typename F::value_type &gt;</type>
+        <definition>task&lt; typename F::value_type &gt; neforce::make_fiber_task</definition>
+        <argsstring>(F function)</argsstring>
+        <name>make_fiber_task</name>
+        <qualifiedname>neforce::make_fiber_task</qualifiedname>
+        <param>
+          <type>F</type>
+          <declname>function</declname>
+        </param>
+        <briefdescription>
+<para>构造有栈任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>F</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务体类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>function</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务体 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>任务 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/fiber_frame.hpp" line="189" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/fiber_frame.hpp" bodystart="189" bodyend="192"/>
+        <references refid="classneforce_1_1task_1ae613d9da7bf282e73cf74cfa7abdc0fb" compoundref="fiber_2task_8hpp" startline="263" endline="263">neforce::task&lt; T &gt;::from_handle</references>
+        <references refid="group___coroutine_1ga8f26d1a261e21c1c9de6fce97bc8f372" compoundref="fiber__frame_8hpp" startline="189" endline="192">neforce::make_fiber_task</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <referencedby refid="group___coroutine_1ga8f26d1a261e21c1c9de6fce97bc8f372" compoundref="fiber__frame_8hpp" startline="189" endline="192">neforce::make_fiber_task</referencedby>
+        <referencedby refid="group___coroutine_1gacc79c7816e94acc2309731ee491d9212" compoundref="fiber__frame_8hpp" startline="222" endline="225">neforce::run</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gacc79c7816e94acc2309731ee491d9212" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename R</type>
+          </param>
+          <param>
+            <type>typename F</type>
+          </param>
+        </templateparamlist>
+        <type>task&lt; R &gt;</type>
+        <definition>task&lt; R &gt; neforce::run</definition>
+        <argsstring>(F &amp;&amp;function)</argsstring>
+        <name>run</name>
+        <qualifiedname>neforce::run</qualifiedname>
+        <param>
+          <type>F &amp;&amp;</type>
+          <declname>function</declname>
+        </param>
+        <briefdescription>
+<para>由可调用对象构造有栈任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>F</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可调用类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>function</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务体 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>任务 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/fiber_frame.hpp" line="222" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/fiber_frame.hpp" bodystart="222" bodyend="225"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="group___coroutine_1ga8f26d1a261e21c1c9de6fce97bc8f372" compoundref="fiber__frame_8hpp" startline="189" endline="192">neforce::make_fiber_task</references>
+        <references refid="group___coroutine_1gacc79c7816e94acc2309731ee491d9212" compoundref="fiber__frame_8hpp" startline="222" endline="225">neforce::run</references>
+        <referencedby refid="group___coroutine_1gacc79c7816e94acc2309731ee491d9212" compoundref="fiber__frame_8hpp" startline="222" endline="225">neforce::run</referencedby>
+        <referencedby refid="group___sort_algorithms_1ga41c9e2e012bc01ae98ff36334e3a02b5" compoundref="sort_8hpp" startline="834" endline="1042">neforce::tim_sort</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga69c15ee70bd0b2a5d9ebf43a30e76fb2" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::is_terminal</definition>
+        <argsstring>(const frame_status status) noexcept</argsstring>
+        <name>is_terminal</name>
+        <qualifiedname>neforce::is_terminal</qualifiedname>
+        <param>
+          <type>const frame_status</type>
+          <declname>status</declname>
+        </param>
+        <briefdescription>
+<para>判断状态是否为终态 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>status</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>帧状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>终态返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="48" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="48" bodyend="50"/>
+        <references refid="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4a38881e0a24039dc2621e1d6f86cb71f7" compoundref="frame_8hpp" startline="39">cancelled</references>
+        <references refid="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4aaa8fb77e57d1ca18d593e909729871fe" compoundref="frame_8hpp" startline="38">completed</references>
+        <references refid="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4a26934eb377001f66e37289a5c93fe284" compoundref="frame_8hpp" startline="40">failed</references>
+        <references refid="group___coroutine_1ga69c15ee70bd0b2a5d9ebf43a30e76fb2" compoundref="frame_8hpp" startline="48" endline="50">neforce::is_terminal</references>
+        <references refid="group___d_n_s_1ggaf089145255700aa06c27bd9442ec6a7da9acb44549b41563697bb490144ec6258" compoundref="dns__message_8hpp" startline="282">status</references>
+        <referencedby refid="structneforce_1_1fiber__frame_1a490df384a82c8196b6ce9bfb45798b7e" compoundref="fiber__frame_8hpp" startline="120" endline="120">neforce::fiber_frame&lt; F, T &gt;::done_op</referencedby>
+        <referencedby refid="group___coroutine_1ga69c15ee70bd0b2a5d9ebf43a30e76fb2" compoundref="frame_8hpp" startline="48" endline="50">neforce::is_terminal</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga78a044fbb63a0e7be9f5b30d865a7403" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>NEFORCE_BEGIN_INNER__ void</type>
+        <definition>NEFORCE_BEGIN_INNER__ void neforce::enqueue_ready</definition>
+        <argsstring>(frame *f) noexcept</argsstring>
+        <name>enqueue_ready</name>
+        <qualifiedname>neforce::enqueue_ready</qualifiedname>
+        <param>
+          <type>frame *</type>
+          <declname>f</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="219" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" declline="219" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga81336867e2fcfc3d01365a088bb5a5df" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>frame *</type>
+        <definition>frame * neforce::dequeue_ready</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>dequeue_ready</name>
+        <qualifiedname>neforce::dequeue_ready</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="220" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" declline="220" declcolumn="8"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga008633d199d9efa1660a59189741c536" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::is_draining</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>is_draining</name>
+        <qualifiedname>neforce::is_draining</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="221" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" declline="221" declcolumn="8"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gafa108c608ebf43228d11531bf1e14503" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::set_draining</definition>
+        <argsstring>(bool value) noexcept</argsstring>
+        <name>set_draining</name>
+        <qualifiedname>neforce::set_draining</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="222" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" declline="222" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gac5de7f935bda7529a9ec6862c9c8df21" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::has_ready</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>has_ready</name>
+        <qualifiedname>neforce::has_ready</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="223" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" declline="223" declcolumn="8"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gada107d9a3f0868744eaac1b2200ea26b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::resume_waiter</definition>
+        <argsstring>(handle parent) noexcept</argsstring>
+        <name>resume_waiter</name>
+        <qualifiedname>neforce::resume_waiter</qualifiedname>
+        <param>
+          <type>handle</type>
+          <declname>parent</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="224" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" declline="224" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga8bac25fc8f06b877fd41f000d3cc7598" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::notify_parent</definition>
+        <argsstring>(frame *child) noexcept</argsstring>
+        <name>notify_parent</name>
+        <qualifiedname>neforce::notify_parent</qualifiedname>
+        <param>
+          <type>frame *</type>
+          <declname>child</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="225" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" declline="225" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gafb5227e2d537915e8c2364eecfae4c21" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>NEFORCE_END_INNER__ void</type>
+        <definition>NEFORCE_END_INNER__ void neforce::resume_chain</definition>
+        <argsstring>(handle root) noexcept</argsstring>
+        <name>resume_chain</name>
+        <qualifiedname>neforce::resume_chain</qualifiedname>
+        <param>
+          <type>handle</type>
+          <declname>root</declname>
+        </param>
+        <briefdescription>
+<para>驱动就绪链 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>root</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>首个要恢复的帧 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="232" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" declline="232" declcolumn="7"/>
+        <references refid="group___coroutine_1gafb5227e2d537915e8c2364eecfae4c21">neforce::resume_chain</references>
+        <referencedby refid="classneforce_1_1task_1a0dda2b51cf52c66d19eaf4e3cdfeae69" compoundref="fiber_2task_8hpp" startline="432" endline="439">neforce::task&lt; T &gt;::detach</referencedby>
+        <referencedby refid="group___coroutine_1gafb5227e2d537915e8c2364eecfae4c21">neforce::resume_chain</referencedby>
+        <referencedby refid="classneforce_1_1task_1ab295880a0a4b784c30c7d5a80418514c" compoundref="fiber_2task_8hpp" startline="414" endline="424">neforce::task&lt; T &gt;::spawn</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga93cf806fa024f02209feb9586bf4ea8d" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::resume_ready</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>resume_ready</name>
+        <qualifiedname>neforce::resume_ready</qualifiedname>
+        <briefdescription>
+<para>驱动当前线程的就绪链 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="237" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" declline="237" declcolumn="7"/>
+        <references refid="group___coroutine_1ga93cf806fa024f02209feb9586bf4ea8d">neforce::resume_ready</references>
+        <referencedby refid="group___coroutine_1ga93cf806fa024f02209feb9586bf4ea8d">neforce::resume_ready</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gabc4a617964bfe2d2f0f877b6b05dd29c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>NEFORCE_BEGIN_INNER__ T</type>
+        <definition>NEFORCE_BEGIN_INNER__ T neforce::take_handle</definition>
+        <argsstring>(handle h)</argsstring>
+        <name>take_handle</name>
+        <qualifiedname>neforce::take_handle</qualifiedname>
+        <param>
+          <type>handle</type>
+          <declname>h</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/task.hpp" line="42" column="3" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/task.hpp" bodystart="42" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga017a4bd9770a5f9480ac4dd96c037290" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::take_handle_void</definition>
+        <argsstring>(handle h)</argsstring>
+        <name>take_handle_void</name>
+        <qualifiedname>neforce::take_handle_void</qualifiedname>
+        <param>
+          <type>handle</type>
+          <declname>h</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/task.hpp" line="63" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/task.hpp" bodystart="63" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gabb184980d6d8c22ec269d4176698d908" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>task&lt; T &gt;</type>
+        <definition>task&lt; T &gt; neforce::spawn</definition>
+        <argsstring>(any_executor ex, task&lt; T &gt; t)</argsstring>
+        <name>spawn</name>
+        <qualifiedname>neforce::spawn</qualifiedname>
+        <param>
+          <type>any_executor</type>
+          <declname>ex</declname>
+        </param>
+        <param>
+          <type>task&lt; T &gt;</type>
+          <declname>t</declname>
+        </param>
+        <briefdescription>
+<para>启动任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>启动任务并返回热任务</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>执行器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>t</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>任务</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>执行器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>t</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>已启动的任务 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/task.hpp" line="414" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/task.hpp" bodystart="414" bodyend="424" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" declline="116" declcolumn="6"/>
+        <referencedby refid="group___future_adapters_1ga92ca12faed3c7ddb52eeedc9315c65b3" compoundref="adapters_8hpp" startline="245" endline="249">neforce::as_callback</referencedby>
+        <referencedby refid="group___future_adapters_1gaa36d76b18f9a600e71ef2fed0c5a8a9d" compoundref="adapters_8hpp" startline="256" endline="259">neforce::as_callback</referencedby>
+        <referencedby refid="group___future_adapters_1ga78c4ad4b9ca3216224d480d0460effbc" compoundref="adapters_8hpp" startline="232" endline="236">neforce::as_callback</referencedby>
+        <referencedby refid="group___future_adapters_1ga6171e3301ce4ef0657083a5060f93fbf" compoundref="adapters_8hpp" startline="219" endline="223">neforce::as_callback</referencedby>
+        <referencedby refid="group___future_adapters_1gae5b05d71a28117a0d93ff159c1e1f09f" compoundref="adapters_8hpp" startline="189" endline="195">neforce::as_future</referencedby>
+        <referencedby refid="group___future_adapters_1ga831ece803e3f62bacd40aeb86d619b61" compoundref="adapters_8hpp" startline="162" endline="167">neforce::as_future</referencedby>
+        <referencedby refid="group___future_adapters_1gabceee72d48d82495c4972e86f608f1bd" compoundref="adapters_8hpp" startline="174" endline="180">neforce::as_future</referencedby>
+        <referencedby refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</referencedby>
+        <referencedby refid="group___coroutine_1ga282c42c1a3a532adad7e40a4f50ff60e" compoundref="compose_8hpp" startline="284" endline="308">neforce::when_all</referencedby>
+        <referencedby refid="group___coroutine_1gad9733952c75ab4fe7c3580812c743c46" compoundref="compose_8hpp" startline="320" endline="342">neforce::when_any</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga5e16bb856839d91c7837a104c88b561c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void neforce::detach</definition>
+        <argsstring>(task&lt; T &gt; t)</argsstring>
+        <name>detach</name>
+        <qualifiedname>neforce::detach</qualifiedname>
+        <param>
+          <type>task&lt; T &gt;</type>
+          <declname>t</declname>
+        </param>
+        <briefdescription>
+<para>分离任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>放弃任务所有权</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>t</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>t</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+不取消；任务完成后帧自行销毁。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/task.hpp" line="432" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/task.hpp" bodystart="432" bodyend="439" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" declline="126" declcolumn="6"/>
+        <referencedby refid="group___future_adapters_1ga92ca12faed3c7ddb52eeedc9315c65b3" compoundref="adapters_8hpp" startline="245" endline="249">neforce::as_callback</referencedby>
+        <referencedby refid="group___future_adapters_1gaa36d76b18f9a600e71ef2fed0c5a8a9d" compoundref="adapters_8hpp" startline="256" endline="259">neforce::as_callback</referencedby>
+        <referencedby refid="group___future_adapters_1ga78c4ad4b9ca3216224d480d0460effbc" compoundref="adapters_8hpp" startline="232" endline="236">neforce::as_callback</referencedby>
+        <referencedby refid="group___future_adapters_1ga6171e3301ce4ef0657083a5060f93fbf" compoundref="adapters_8hpp" startline="219" endline="223">neforce::as_callback</referencedby>
+        <referencedby refid="group___future_adapters_1gae5b05d71a28117a0d93ff159c1e1f09f" compoundref="adapters_8hpp" startline="189" endline="195">neforce::as_future</referencedby>
+        <referencedby refid="group___future_adapters_1ga831ece803e3f62bacd40aeb86d619b61" compoundref="adapters_8hpp" startline="162" endline="167">neforce::as_future</referencedby>
+        <referencedby refid="group___future_adapters_1gabceee72d48d82495c4972e86f608f1bd" compoundref="adapters_8hpp" startline="174" endline="180">neforce::as_future</referencedby>
+        <referencedby refid="classneforce_1_1async__scope_1aa10254bf6b74ef8010fa172e8a314f1e" compoundref="async__scope_8hpp" startline="85" endline="92">neforce::async_scope::spawn</referencedby>
+        <referencedby refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</referencedby>
+        <referencedby refid="group___coroutine_1gad9733952c75ab4fe7c3580812c743c46" compoundref="compose_8hpp" startline="320" endline="342">neforce::when_any</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga86168e5725a33145c71eae6e0cdfb27e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::sync_wait</definition>
+        <argsstring>(task&lt; T &gt; t)</argsstring>
+        <name>sync_wait</name>
+        <qualifiedname>neforce::sync_wait</qualifiedname>
+        <param>
+          <type>task&lt; T &gt;</type>
+          <declname>t</declname>
+        </param>
+        <briefdescription>
+<para>同步等待任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>t</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>结果</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>t</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>任务结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/task.hpp" line="448" column="3" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/task.hpp" bodystart="448" bodyend="470" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" declline="135" declcolumn="3"/>
+        <referencedby refid="group___coroutine_1gaa46b783425959999d249165c7d6b8721" compoundref="sync__await_8hpp" startline="52" endline="54">neforce::sync_await</referencedby>
+        <referencedby refid="group___runtime_1gaf019a4278b1f7d7c1c788d90cac89521" compoundref="runtime_8hpp" startline="192" endline="219">neforce::sync_wait</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga57ec1db5dd1e2e4da61ac90a23e45de1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename F</type>
+          </param>
+        </templateparamlist>
+        <type>task&lt; result&lt; invoke_result_t&lt; F &gt; &gt; &gt;</type>
+        <definition>task&lt; result&lt; invoke_result_t&lt; F &gt; &gt; &gt; neforce::on_pool</definition>
+        <argsstring>(thread_pool &amp;pool, F function)</argsstring>
+        <name>on_pool</name>
+        <qualifiedname>neforce::on_pool</qualifiedname>
+        <param>
+          <type>thread_pool &amp;</type>
+          <declname>pool</declname>
+        </param>
+        <param>
+          <type>F</type>
+          <declname>function</declname>
+        </param>
+        <briefdescription>
+<para>在线程池上执行可调用对象 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>F</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可调用类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pool</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>线程池 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>function</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要执行的可调用对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>可调用对象的返回结果，或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/pool.hpp" line="203" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/pool.hpp" bodystart="203" bodyend="205"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___coroutine_1ga57ec1db5dd1e2e4da61ac90a23e45de1" compoundref="pool_8hpp" startline="203" endline="205">neforce::on_pool</references>
+        <referencedby refid="group___coroutine_1ga57ec1db5dd1e2e4da61ac90a23e45de1" compoundref="pool_8hpp" startline="203" endline="205">neforce::on_pool</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gae205b5bed89203d92be588e7dfcbb143" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Awaiters</declname>
+            <defname>Awaiters</defname>
+          </param>
+        </templateparamlist>
+        <type>task&lt; select_result&lt; Awaiters... &gt; &gt;</type>
+        <definition>task&lt; select_result&lt; Awaiters... &gt; &gt; neforce::select</definition>
+        <argsstring>(Awaiters... awaiters)</argsstring>
+        <name>select</name>
+        <qualifiedname>neforce::select</qualifiedname>
+        <param>
+          <type>Awaiters...</type>
+          <declname>awaiters</declname>
+        </param>
+        <briefdescription>
+<para>多路等待 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Awaiters</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参与等待的 channel 操作或定时器类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>awaiters</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参与等待的操作 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>赢家下标与对应结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" line="427" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/select.hpp" bodystart="427" bodyend="437"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___coroutine_1gae205b5bed89203d92be588e7dfcbb143" compoundref="select_8hpp" startline="427" endline="437">neforce::select</references>
+        <referencedby refid="group___coroutine_1gae205b5bed89203d92be588e7dfcbb143" compoundref="select_8hpp" startline="427" endline="437">neforce::select</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gaa46b783425959999d249165c7d6b8721" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Awaitable</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::sync_await</definition>
+        <argsstring>(Awaitable &amp;&amp;awaitable)</argsstring>
+        <name>sync_await</name>
+        <qualifiedname>neforce::sync_await</qualifiedname>
+        <param>
+          <type>Awaitable &amp;&amp;</type>
+          <declname>awaitable</declname>
+        </param>
+        <briefdescription>
+<para>同步驱动一个等待器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Awaitable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>等待器类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>awaitable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>等待器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>等待器结果 </para>
+</simplesect>
+<simplesect kind="note"><para>只能在没有执行器上下文的线程上调用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/sync_await.hpp" line="52" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/sync_await.hpp" bodystart="52" bodyend="54"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="group___coroutine_1gaa46b783425959999d249165c7d6b8721" compoundref="sync__await_8hpp" startline="52" endline="54">neforce::sync_await</references>
+        <references refid="group___coroutine_1ga86168e5725a33145c71eae6e0cdfb27e" compoundref="fiber_2task_8hpp" startline="448" endline="470">neforce::sync_wait</references>
+        <referencedby refid="group___coroutine_1gaa46b783425959999d249165c7d6b8721" compoundref="sync__await_8hpp" startline="52" endline="54">neforce::sync_await</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gaf3aefd9e0a32c40a2a27d981b369f024" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const error_category &amp;</type>
+        <definition>const error_category &amp; neforce::async_category</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>async_category</name>
+        <qualifiedname>neforce::async_category</qualifiedname>
+        <briefdescription>
+<para>获取异步错误类别 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>错误类别引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="73" column="23" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" declline="73" declcolumn="23"/>
+        <references refid="group___coroutine_1gaf3aefd9e0a32c40a2a27d981b369f024">neforce::async_category</references>
+        <referencedby refid="group___coroutine_1gaf3aefd9e0a32c40a2a27d981b369f024">neforce::async_category</referencedby>
+        <referencedby refid="group___coroutine_1ga256f3211b785b1c332316414931818dd" compoundref="task_8hpp" startline="80" endline="82">neforce::make_error_code</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga256f3211b785b1c332316414931818dd" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>error_code</type>
+        <definition>error_code neforce::make_error_code</definition>
+        <argsstring>(const async_error e) noexcept</argsstring>
+        <name>make_error_code</name>
+        <qualifiedname>neforce::make_error_code</qualifiedname>
+        <param>
+          <type>const async_error</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>构造异步错误码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>错误枚举 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>错误码 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="80" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="80" bodyend="82"/>
+        <references refid="group___coroutine_1gaf3aefd9e0a32c40a2a27d981b369f024">neforce::async_category</references>
+        <references refid="group___coroutine_1ga256f3211b785b1c332316414931818dd" compoundref="task_8hpp" startline="80" endline="82">neforce::make_error_code</references>
+        <referencedby refid="classneforce_1_1sleep__awaiter_1a618ffe3749ecffde2177fdde5faecbcb" compoundref="timer_8hpp" startline="141" endline="145">neforce::sleep_awaiter::await_resume</referencedby>
+        <referencedby refid="classneforce_1_1error__code_1ae8c39fa0c469e5df7ca8483a312a06a8" compoundref="error__code_8hpp" startline="54" endline="54">neforce::error_code::error_code</referencedby>
+        <referencedby refid="group___coroutine_1ga50a10375a377dede9baf855cc0915e5c" compoundref="fiber__frame_8hpp" startline="168" endline="180">neforce::fiber_await</referencedby>
+        <referencedby refid="group___error_code_1ga309a6ebbc58242dc5e090f91d55387d4">neforce::generic_category</referencedby>
+        <referencedby refid="classneforce_1_1task_1aa7f6a3b9550bcc79330cb14fbcb7d372" compoundref="task_8hpp" startline="488" endline="502">neforce::task&lt; T &gt;::get</referencedby>
+        <referencedby refid="group___coroutine_1ga256f3211b785b1c332316414931818dd" compoundref="task_8hpp" startline="80" endline="82">neforce::make_error_code</referencedby>
+        <referencedby refid="group___i_o_error_1ga34134837b6f2e37152f2725f125cf808" compoundref="io__error_8hpp" startline="52" endline="54">neforce::make_error_code</referencedby>
+        <referencedby refid="group___error_code_1gaeb55d836475c295566662760af609ea3" compoundref="error__code_8hpp" startline="160" endline="160">neforce::make_error_code</referencedby>
+        <referencedby refid="classneforce_1_1channel_1a3a480a58755e52e7b8bf36d943508378" compoundref="channel_8hpp" startline="724" endline="767">neforce::channel&lt; T &gt;::register_writer</referencedby>
+        <referencedby refid="classneforce_1_1task_1a6a6e88cad8255a85853df5a93e7e0878" compoundref="fiber_2task_8hpp" startline="448" endline="470">neforce::task&lt; T &gt;::sync_wait</referencedby>
+        <referencedby refid="classneforce_1_1task_1ace2718f767b39bb32c0eb7ed6bb1dd44" compoundref="task_8hpp" startline="993" endline="1013">neforce::task&lt; T &gt;::sync_wait</referencedby>
+        <referencedby refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</referencedby>
+        <referencedby refid="classneforce_1_1task_1ac0629d40b563023161b25d7a3ebfe4f0" compoundref="task_8hpp" startline="1030" endline="1070">neforce::task&lt; T &gt;::try_sync_wait</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga676352cb8c600dc05503eabd67af1894" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::sync_wait</definition>
+        <argsstring>(task&lt; T &gt; t, any_executor ex)</argsstring>
+        <name>sync_wait</name>
+        <qualifiedname>neforce::sync_wait</qualifiedname>
+        <param>
+          <type>task&lt; T &gt;</type>
+          <declname>t</declname>
+        </param>
+        <param>
+          <type>any_executor</type>
+          <declname>ex</declname>
+        </param>
+        <briefdescription>
+<para>在指定执行器上同步等待任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>t</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>执行器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>任务结果</para>
+</simplesect>
+<simplesect kind="note"><para>未启动的任务会在 ex 上启动；已启动的任务直接等待 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="993" column="3" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="993" bodyend="1013" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" declline="147" declcolumn="3"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gac1348f74614db635e24a96fa0cfa17c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>result&lt; T &gt;</type>
+        <definition>result&lt; T &gt; neforce::try_sync_wait</definition>
+        <argsstring>(task&lt; T &gt; t)</argsstring>
+        <name>try_sync_wait</name>
+        <qualifiedname>neforce::try_sync_wait</qualifiedname>
+        <param>
+          <type>task&lt; T &gt;</type>
+          <declname>t</declname>
+        </param>
+        <briefdescription>
+<para>同步等待任务（可失败） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>t</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>任务结果或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="1016" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="1016" bodyend="1027" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" declline="156" declcolumn="8"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga550839378900bd0af840f94e9daeb320" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>result&lt; T &gt;</type>
+        <definition>result&lt; T &gt; neforce::try_sync_wait</definition>
+        <argsstring>(task&lt; T &gt; t, milliseconds timeout)</argsstring>
+        <name>try_sync_wait</name>
+        <qualifiedname>neforce::try_sync_wait</qualifiedname>
+        <param>
+          <type>task&lt; T &gt;</type>
+          <declname>t</declname>
+        </param>
+        <param>
+          <type>milliseconds</type>
+          <declname>timeout</declname>
+        </param>
+        <briefdescription>
+<para>同步等待任务（带超时） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>t</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>超时 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>任务结果或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="1030" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="1030" bodyend="1070" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" declline="166" declcolumn="8"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gad79b78c8d19f13d9c5198428d9b9705b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename F</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto neforce::make_task</definition>
+        <argsstring>(F f)</argsstring>
+        <name>make_task</name>
+        <qualifiedname>neforce::make_task</qualifiedname>
+        <param>
+          <type>F</type>
+          <declname>f</declname>
+        </param>
+        <briefdescription>
+<para>包装可调用对象为任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>F</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可调用类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>f</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可调用对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>任务 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="1107" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="1107" bodyend="1116" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" declline="1080" declcolumn="6"/>
+        <references refid="group___base_type_properties_1gab2bec1334cb4a7c0ffcbf73e88b170e1" compoundref="type__traits_8hpp" startline="728">neforce::is_void_v</references>
+        <references refid="group___coroutine_1gad79b78c8d19f13d9c5198428d9b9705b" compoundref="task_8hpp" startline="1107" endline="1116">neforce::make_task</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <referencedby refid="group___future_adapters_1ga6171e3301ce4ef0657083a5060f93fbf" compoundref="adapters_8hpp" startline="219" endline="223">neforce::as_callback</referencedby>
+        <referencedby refid="group___coroutine_1gad79b78c8d19f13d9c5198428d9b9705b" compoundref="task_8hpp" startline="1107" endline="1116">neforce::make_task</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga5855f9846667ffc6f9ca85599c9d3cca" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename F</type>
+          </param>
+        </templateparamlist>
+        <type>task&lt; void &gt;</type>
+        <definition>task&lt; void &gt; neforce::make_void_task</definition>
+        <argsstring>(F f)</argsstring>
+        <name>make_void_task</name>
+        <qualifiedname>neforce::make_void_task</qualifiedname>
+        <param>
+          <type>F</type>
+          <declname>f</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="1084" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="1084" bodyend="1087"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga747da709bff553924ca481342f0b40d3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename F</type>
+          </param>
+        </templateparamlist>
+        <type>task&lt; decay_t&lt; decltype(declval&lt; F &gt;())&gt; &gt;</type>
+        <definition>task&lt; decay_t&lt; decltype(declval&lt; F &gt;())&gt; &gt; neforce::make_value_task</definition>
+        <argsstring>(F f)</argsstring>
+        <name>make_value_task</name>
+        <qualifiedname>neforce::make_value_task</qualifiedname>
+        <param>
+          <type>F</type>
+          <declname>f</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="1090" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="1090" bodyend="1092"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gab1fb639b4e3c6be4084800df5e8345b2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename F</type>
+          </param>
+        </templateparamlist>
+        <type>task&lt; typename decay_t&lt; invoke_result_t&lt; F &gt; &gt;::promise_type::value_type &gt;</type>
+        <definition>task&lt; typename decay_t&lt; invoke_result_t&lt; F &gt; &gt;::promise_type::value_type &gt; neforce::make_owned_task</definition>
+        <argsstring>(F f)</argsstring>
+        <name>make_owned_task</name>
+        <qualifiedname>neforce::make_owned_task</qualifiedname>
+        <param>
+          <type>F</type>
+          <declname>f</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="1095" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="1095" bodyend="1104"/>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga60e18d26f34c0abc8df15752bee2e139" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename T</type>
@@ -159,7 +1979,7 @@
         </templateparamlist>
         <type>task&lt; T &gt;</type>
         <definition>task&lt; T &gt; neforce::retry</definition>
-        <argsstring>(Factory factory, const size_t max_attempts, const function&lt; bool(const exception_ptr &amp;)&gt; &amp;should_retry={})</argsstring>
+        <argsstring>(Factory factory, const size_t max_attempts, function&lt; bool(const exception_ptr &amp;)&gt; should_retry={})</argsstring>
         <name>retry</name>
         <qualifiedname>neforce::retry</qualifiedname>
         <param>
@@ -171,7 +1991,7 @@
           <declname>max_attempts</declname>
         </param>
         <param>
-          <type>const function&lt; bool(const exception_ptr &amp;)&gt; &amp;</type>
+          <type>function&lt; bool(const exception_ptr &amp;)&gt;</type>
           <declname>should_retry</declname>
           <defval>{}</defval>
         </param>
@@ -201,7 +2021,7 @@
 <parametername>factory</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>返回task&lt;T&gt;的工厂函数 </para>
+<para>返回 Task 的工厂 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -217,25 +2037,300 @@
 <parametername>should_retry</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>判断是否应该重试的函数 </para>
+<para>重试判定 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>任务结果</para>
+<simplesect kind="return"><para>任务 </para>
 </simplesect>
-执行异步操作，失败时根据策略重试。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" line="897" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/generator.hpp" bodystart="897" bodyend="919"/>
-        <references refid="group___coroutine_1gacd16f093dc3ec261bf6e2fe846e40d5d" compoundref="generator_8hpp" startline="897" endline="919">neforce::retry</references>
-        <referencedby refid="group___coroutine_1gacd16f093dc3ec261bf6e2fe846e40d5d" compoundref="generator_8hpp" startline="897" endline="919">neforce::retry</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="1129" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="1129" bodyend="1150"/>
+        <references refid="group___coroutine_1ga60e18d26f34c0abc8df15752bee2e139" compoundref="task_8hpp" startline="1129" endline="1150">neforce::retry</references>
+        <referencedby refid="group___coroutine_1ga60e18d26f34c0abc8df15752bee2e139" compoundref="task_8hpp" startline="1129" endline="1150">neforce::retry</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga5b502fbd006456122224f24861c3b4e3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>sleep_awaiter</type>
+        <definition>sleep_awaiter neforce::sleep_for</definition>
+        <argsstring>(const milliseconds duration)</argsstring>
+        <name>sleep_for</name>
+        <qualifiedname>neforce::sleep_for</qualifiedname>
+        <param>
+          <type>const milliseconds</type>
+          <declname>duration</declname>
+        </param>
+        <briefdescription>
+<para>休眠指定时长 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>duration</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>时长 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>可等待的定时器 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="153" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="153" bodyend="153"/>
+        <references refid="structneforce_1_1steady__clock_1a21d376e7630c7c35cde610180e214a1d">neforce::steady_clock::now</references>
+        <references refid="group___coroutine_1ga5b502fbd006456122224f24861c3b4e3" compoundref="timer_8hpp" startline="153" endline="153">neforce::sleep_for</references>
+        <referencedby refid="group___coroutine_1ga5b502fbd006456122224f24861c3b4e3" compoundref="timer_8hpp" startline="153" endline="153">neforce::sleep_for</referencedby>
+        <referencedby refid="group___async_i_o_1gae3441fc95301f4154cc9a5bce8440369" compoundref="async_2io_2process_8hpp" startline="35" endline="47">neforce::watch_process</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga2cb44a8fe717177fb57c2360ea03e0e2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>sleep_awaiter</type>
+        <definition>sleep_awaiter neforce::sleep_until</definition>
+        <argsstring>(const time_point&lt; steady_clock &gt; when)</argsstring>
+        <name>sleep_until</name>
+        <qualifiedname>neforce::sleep_until</qualifiedname>
+        <param>
+          <type>const time_point&lt; steady_clock &gt;</type>
+          <declname>when</declname>
+        </param>
+        <briefdescription>
+<para>休眠到指定时间点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>when</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>到期时间点 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>可等待的定时器 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="160" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="160" bodyend="160"/>
+        <references refid="group___coroutine_1ga2cb44a8fe717177fb57c2360ea03e0e2" compoundref="timer_8hpp" startline="160" endline="160">neforce::sleep_until</references>
+        <referencedby refid="group___coroutine_1ga2cb44a8fe717177fb57c2360ea03e0e2" compoundref="timer_8hpp" startline="160" endline="160">neforce::sleep_until</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga3220903962e33b93cf772c4734367174" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>yield_awaiter</type>
+        <definition>yield_awaiter neforce::yield</definition>
+        <argsstring>()</argsstring>
+        <name>yield</name>
+        <qualifiedname>neforce::yield</qualifiedname>
+        <briefdescription>
+<para>让出执行权 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>可等待的让出器 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="216" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="216" bodyend="216"/>
+        <references refid="group___coroutine_1ga3220903962e33b93cf772c4734367174" compoundref="timer_8hpp" startline="216" endline="216">neforce::yield</references>
+        <referencedby refid="group___coroutine_1ga3220903962e33b93cf772c4734367174" compoundref="timer_8hpp" startline="216" endline="216">neforce::yield</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga3a4776e1b8dc4e9d0ee9e12ee84d7901" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::handle::resume</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>resume</name>
+        <qualifiedname>neforce::handle::resume</qualifiedname>
+        <briefdescription>
+<para>恢复帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>只能在拥有该帧的线程调用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="97" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="192" bodyend="196"/>
+        <references refid="group___coroutine_1ga3a4776e1b8dc4e9d0ee9e12ee84d7901" compoundref="frame_8hpp" startline="192" endline="196">neforce::handle::resume</references>
+        <referencedby refid="classneforce_1_1yield__awaiter_1a7a920ce6a0c7a56df5529c1e708b6dfd" compoundref="timer_8hpp" startline="200" endline="206">neforce::yield_awaiter::await_suspend</referencedby>
+        <referencedby refid="group___coroutine_1ga3a4776e1b8dc4e9d0ee9e12ee84d7901" compoundref="frame_8hpp" startline="192" endline="196">neforce::handle::resume</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gafb7d20e11d240b00e51318a0072b99a3" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::handle::destroy</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>destroy</name>
+        <qualifiedname>neforce::handle::destroy</qualifiedname>
+        <briefdescription>
+<para>销毁帧 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>只能用于未启动或已完成的帧 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="103" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="198" bodyend="202"/>
+        <references refid="group___coroutine_1gafb7d20e11d240b00e51318a0072b99a3" compoundref="frame_8hpp" startline="198" endline="202">neforce::handle::destroy</references>
+        <referencedby refid="group___coroutine_1gafb7d20e11d240b00e51318a0072b99a3" compoundref="frame_8hpp" startline="198" endline="202">neforce::handle::destroy</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gac3d848e6ca1b0018f6552594e89d71a7" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::handle::request_cancel</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>request_cancel</name>
+        <qualifiedname>neforce::handle::request_cancel</qualifiedname>
+        <briefdescription>
+<para>请求取消 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="108" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="204" bodyend="208"/>
+        <references refid="group___coroutine_1gac3d848e6ca1b0018f6552594e89d71a7" compoundref="frame_8hpp" startline="204" endline="208">neforce::handle::request_cancel</references>
+        <referencedby refid="group___coroutine_1gac3d848e6ca1b0018f6552594e89d71a7" compoundref="frame_8hpp" startline="204" endline="208">neforce::handle::request_cancel</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1gaad831b985cae5ccf86ef0d9032d35eb5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::handle::done</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>done</name>
+        <qualifiedname>neforce::handle::done</qualifiedname>
+        <briefdescription>
+<para>检查帧是否完成 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>完成返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="114" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="210" bodyend="212"/>
+        <references refid="group___coroutine_1gaad831b985cae5ccf86ef0d9032d35eb5" compoundref="frame_8hpp" startline="210" endline="212">neforce::handle::done</references>
+        <referencedby refid="group___coroutine_1gaad831b985cae5ccf86ef0d9032d35eb5" compoundref="frame_8hpp" startline="210" endline="212">neforce::handle::done</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga82b37d055c981bf0753b269972d39c5d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * neforce::handle::address</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>address</name>
+        <qualifiedname>neforce::handle::address</qualifiedname>
+        <briefdescription>
+<para>获取帧地址 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>稳定的帧地址 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="120" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="214" bodyend="214"/>
+        <references refid="group___coroutine_1ga82b37d055c981bf0753b269972d39c5d" compoundref="frame_8hpp" startline="214" endline="214">neforce::handle::address</references>
+        <referencedby refid="group___coroutine_1ga82b37d055c981bf0753b269972d39c5d" compoundref="frame_8hpp" startline="214" endline="214">neforce::handle::address</referencedby>
+        <referencedby refid="classneforce_1_1handle_1a75611654501505ca63f00628cc43a815" compoundref="frame_8hpp" startline="133" endline="135">neforce::handle::from_address</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___coroutine_1ga5327cf3b93476776f93ff25fb89c468d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>frame_state &amp;</type>
+        <definition>frame_state &amp; neforce::handle::context</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>context</name>
+        <qualifiedname>neforce::handle::context</qualifiedname>
+        <briefdescription>
+<para>获取帧上下文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>帧上下文引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" line="126" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/frame.hpp" bodystart="216" bodyend="216"/>
+        <references refid="group___coroutine_1ga5327cf3b93476776f93ff25fb89c468d" compoundref="frame_8hpp" startline="216" endline="216">neforce::handle::context</references>
+        <referencedby refid="classneforce_1_1task_1a4629094308154693512b9291fce423b3" compoundref="fiber_2task_8hpp" startline="207" endline="220">neforce::task&lt; T &gt;::await_suspend</referencedby>
+        <referencedby refid="group___coroutine_1ga5327cf3b93476776f93ff25fb89c468d" compoundref="frame_8hpp" startline="216" endline="216">neforce::handle::context</referencedby>
+        <referencedby refid="classneforce_1_1task_1ab295880a0a4b784c30c7d5a80418514c" compoundref="fiber_2task_8hpp" startline="414" endline="424">neforce::task&lt; T &gt;::spawn</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="define">
+      <memberdef kind="define" id="group___coroutine_1ga4ff33a81232e509cc8db4ca178a3289a" prot="public" static="no">
+        <name>NEFORCE_ASYNC_STACK_SIZE</name>
+        <briefdescription>
+<para>有栈协程默认栈大小 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/config.hpp" line="26" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/fiber/config.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group___coroutine_1gaca92694747d5b022fe6fd4d555d9cc0a" prot="public" static="no">
+        <name>NEFORCE_CO_TRY</name>
+        <param><defname>var</defname></param>
+        <param><defname>expr</defname></param>
+        <briefdescription>
+<para>失败即从协程返回错误 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="1157" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="1157" bodyend="1162"/>
+      </memberdef>
+      <memberdef kind="define" id="group___coroutine_1ga18a31c5c7e4c3b307d722c4119184965" prot="public" static="no">
+        <name>NEFORCE_CO_TRYV</name>
+        <param><defname>expr</defname></param>
+        <briefdescription>
+<para>result&lt;void&gt; 失败即返回 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="1168" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="1168" bodyend="1173"/>
+      </memberdef>
+      <memberdef kind="define" id="group___coroutine_1gaaafacafc46984297052786b72ac576d7" prot="public" static="no">
+        <name>NEFORCE_CO_TRY_RECORD</name>
+        <param><defname>err</defname></param>
+        <param><defname>var</defname></param>
+        <param><defname>expr</defname></param>
+        <briefdescription>
+<para>失败记录错误并继续 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="1179" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="1179" bodyend="1185"/>
+      </memberdef>
+      <memberdef kind="define" id="group___coroutine_1gaba6e8ebffd4745d503cb9df87a87f54f" prot="public" static="no">
+        <name>NEFORCE_CO_TRYV_RECORD</name>
+        <param><defname>err</defname></param>
+        <param><defname>expr</defname></param>
+        <briefdescription>
+<para>result&lt;void&gt; 失败记录错误并继续 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" line="1191" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/task.hpp" bodystart="1191" bodyend="1196"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>协程支持 </para>
     </briefdescription>
     <detaileddescription>
+<para>有栈协程组件</para>
     </detaileddescription>
   </compounddef>
 </doxygen>

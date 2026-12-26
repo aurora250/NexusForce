@@ -1,12 +1,14 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1thread__pool" kind="class" language="C++" prot="public">
     <compoundname>neforce::thread_pool</compoundname>
     <includes refid="thread__pool_8hpp" local="no">thread_pool.hpp</includes>
+    <innerclass refid="classneforce_1_1thread__pool_1_1timer__scheduler" prot="public">neforce::thread_pool::timer_scheduler</innerclass>
     <innerclass refid="structneforce_1_1thread__pool_1_1periodic__task__state" prot="public">neforce::thread_pool::periodic_task_state</innerclass>
     <innerclass refid="structneforce_1_1thread__pool_1_1pool__statistics" prot="public">neforce::thread_pool::pool_statistics</innerclass>
     <innerclass refid="structneforce_1_1thread__pool_1_1priority__task" prot="private">neforce::thread_pool::priority_task</innerclass>
     <innerclass refid="structneforce_1_1thread__pool_1_1thread__pool__id__generator" prot="private">neforce::thread_pool::thread_pool_id_generator</innerclass>
+    <innerclass refid="structneforce_1_1thread__pool_1_1worker__slot" prot="private">neforce::thread_pool::worker_slot</innerclass>
     <sectiondef kind="public-type">
       <memberdef kind="enum" id="classneforce_1_1thread__pool_1a3a8a5b36a24eaba5da3ed964b2730aef" prot="public" static="no" strong="yes">
         <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
@@ -35,7 +37,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="319" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="319" bodyend="322"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="475" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="475" bodyend="478"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1thread__pool_1a312122d2fbfddf3fe60bd095d5214ded" prot="public" static="no">
         <type><ref refid="classneforce_1_1local__queue_1afe459baddb3762b3c5614a42f609aa5c" kindref="member">local_queue::steal_strategy</ref></type>
@@ -50,7 +52,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="352" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="352" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="509" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="509" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1thread__pool_1a392ca392802bd73f59cea1f4744bfffd" prot="public" static="no">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -65,11 +67,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="353" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="353" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="510" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="510" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classneforce_1_1thread__pool_1a75d40a5a7990975876ce03d2d443a5bb" prot="public" static="no">
-        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="structneforce_1_1thread__pool_1_1periodic__task__state" kindref="compound">periodic_task_state</ref> &gt;</type>
-        <definition>using neforce::thread_pool::periodic_token = shared_ptr&lt;periodic_task_state&gt;</definition>
+      <memberdef kind="typedef" id="classneforce_1_1thread__pool_1ae74c79c0b566fa7f089c33e179b986e8" prot="public" static="no">
+        <type><ref refid="classneforce_1_1cancellation__signal" kindref="compound">cancellation_signal</ref></type>
+        <definition>using neforce::thread_pool::periodic_token = cancellation_signal</definition>
         <argsstring></argsstring>
         <name>periodic_token</name>
         <qualifiedname>neforce::thread_pool::periodic_token</qualifiedname>
@@ -80,7 +82,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="354" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="354" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="511" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="511" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1thread__pool_1a00d494b5d7ab26495ccd38dc3120ef47" prot="public" static="no">
         <type>task_info::priority_type</type>
@@ -95,12 +97,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="355" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="355" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="512" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="512" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-type">
       <memberdef kind="typedef" id="classneforce_1_1thread__pool_1a585c356e4cb96377773a2f35d2326245" prot="private" static="no">
-        <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void()&gt;</type>
+        <type>function&lt; void()&gt;</type>
         <definition>using neforce::thread_pool::task_type = function&lt;void()&gt;</definition>
         <argsstring></argsstring>
         <name>task_type</name>
@@ -112,17 +114,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="363" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="363" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="520" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="520" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1ada6f032c4d92f4464dba47810aca7283" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::thread_pool::task_max_threshhold</definition>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a00d9bbafc8191f4a4140f2d4e4faf369" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::thread_pool::task_max_threshold</definition>
         <argsstring></argsstring>
-        <name>task_max_threshhold</name>
-        <qualifiedname>neforce::thread_pool::task_max_threshhold</qualifiedname>
-        <initializer>= <ref refid="classneforce_1_1numeric__traits" kindref="compound">numeric_traits</ref>&lt;<ref refid="group___core_types_1gaa0af497ed9ed410d4c911b409653515a" kindref="member">int32_t</ref>&gt;<ref refid="group___compare_algorithms_1gacc7ec6cd2134fb437b992f481b7e5057" kindref="member">::max</ref>()</initializer>
+        <name>task_max_threshold</name>
+        <qualifiedname>neforce::thread_pool::task_max_threshold</qualifiedname>
         <briefdescription>
 <para>最大任务队列阈值 </para>
         </briefdescription>
@@ -130,15 +131,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="357" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="357" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="514" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="514" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1thread__pool_1a2fc2309785c39e9f5d201b2f30619b51" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::thread_pool::max_idle_seconds</definition>
         <argsstring></argsstring>
         <name>max_idle_seconds</name>
         <qualifiedname>neforce::thread_pool::max_idle_seconds</qualifiedname>
-        <initializer>= 60</initializer>
         <briefdescription>
 <para>最大空闲秒数 </para>
         </briefdescription>
@@ -146,151 +146,28 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="358" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="358" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="515" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="515" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a3cd89634f65e60e589157308c112308a" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="classneforce_1_1thread__pool_1a392ca392802bd73f59cea1f4744bfffd" kindref="member">id_type</ref>, <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1lazy__thread" kindref="compound">lazy_thread</ref> &gt; &gt;</type>
-        <definition>unordered_map&lt;id_type, unique_ptr&lt;lazy_thread&gt; &gt; neforce::thread_pool::threads_map_</definition>
-        <argsstring></argsstring>
-        <name>threads_map_</name>
-        <qualifiedname>neforce::thread_pool::threads_map_</qualifiedname>
-        <briefdescription>
-<para>线程映射 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="387" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="387" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1ab960748165dbe880d30f6fa71d8f15f9" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="classneforce_1_1thread__pool_1a392ca392802bd73f59cea1f4744bfffd" kindref="member">id_type</ref>, <ref refid="structneforce_1_1worker__context" kindref="compound">worker_context</ref> &gt;</type>
-        <definition>unordered_map&lt;id_type, worker_context&gt; neforce::thread_pool::worker_contexts_</definition>
-        <argsstring></argsstring>
-        <name>worker_contexts_</name>
-        <qualifiedname>neforce::thread_pool::worker_contexts_</qualifiedname>
-        <briefdescription>
-<para>工作线程上下文映射 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="388" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="388" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a5984c9846e008f17d8094d8de3dd6b27" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="structneforce_1_1worker__context" kindref="compound">worker_context</ref> * &gt; &gt;</type>
-        <definition>vector&lt;atomic&lt;worker_context*&gt; &gt; neforce::thread_pool::worker_contexts_ptr_</definition>
-        <argsstring></argsstring>
-        <name>worker_contexts_ptr_</name>
-        <qualifiedname>neforce::thread_pool::worker_contexts_ptr_</qualifiedname>
-        <briefdescription>
-<para>工作线程上下文指针数组 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="389" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="389" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a4478f0bbc972160c3ee11d756fb21007" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
-        <definition>mutex neforce::thread_pool::worker_contexts_mtx_</definition>
-        <argsstring></argsstring>
-        <name>worker_contexts_mtx_</name>
-        <qualifiedname>neforce::thread_pool::worker_contexts_mtx_</qualifiedname>
-        <briefdescription>
-<para>工作线程上下文互斥锁 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="390" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="390" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a9c6e59ba3c4b979a8f2f3cc6e55a6875" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1timer__scheduler" kindref="compound">timer_scheduler</ref>&lt; <ref refid="structneforce_1_1steady__clock" kindref="compound">steady_clock</ref> &gt;</type>
-        <definition>timer_scheduler&lt;steady_clock&gt; neforce::thread_pool::timer_</definition>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a6444a77bdea0d82c85b34825962dc43f" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1thread__pool_1_1timer__scheduler" kindref="compound">timer_scheduler</ref> &gt;</type>
+        <definition>unique_ptr&lt;timer_scheduler&gt; neforce::thread_pool::timer_</definition>
         <argsstring></argsstring>
         <name>timer_</name>
         <qualifiedname>neforce::thread_pool::timer_</qualifiedname>
         <briefdescription>
-<para>定时器调度器 </para>
+<para>定时调度服务 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="392" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="392" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="556" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="556" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1ad012851537ddf33466ae05924e805089" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1thread__pool_1a392ca392802bd73f59cea1f4744bfffd" kindref="member">id_type</ref></type>
-        <definition>id_type neforce::thread_pool::init_thread_size_</definition>
-        <argsstring></argsstring>
-        <name>init_thread_size_</name>
-        <qualifiedname>neforce::thread_pool::init_thread_size_</qualifiedname>
-        <initializer>{0}</initializer>
-        <briefdescription>
-<para>初始线程数 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="394" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="394" bodyend="394"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a39bf528d0e96e73c43470c0eea5643df" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::thread_pool::thread_threshhold_</definition>
-        <argsstring></argsstring>
-        <name>thread_threshhold_</name>
-        <qualifiedname>neforce::thread_pool::thread_threshhold_</qualifiedname>
-        <briefdescription>
-<para>线程数阈值 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="395" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="395" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a4112f1d368067476e27fd4e0d13d0946" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1local__queue_1afe459baddb3762b3c5614a42f609aa5c" kindref="member">steal_strategy</ref></type>
-        <definition>steal_strategy neforce::thread_pool::configured_steal_strategy_</definition>
-        <argsstring></argsstring>
-        <name>configured_steal_strategy_</name>
-        <qualifiedname>neforce::thread_pool::configured_steal_strategy_</qualifiedname>
-        <initializer>{steal_strategy::adaptive}</initializer>
-        <briefdescription>
-<para>配置的窃取策略 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="397" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="397" bodyend="397"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a0295529204f6345ab24e817876080a8b" prot="private" static="no" mutable="no">
-        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
-        <definition>uint32_t neforce::thread_pool::configured_steal_batch_</definition>
-        <argsstring></argsstring>
-        <name>configured_steal_batch_</name>
-        <qualifiedname>neforce::thread_pool::configured_steal_batch_</qualifiedname>
-        <initializer>{4}</initializer>
-        <briefdescription>
-<para>配置的窃取批次大小 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="398" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="398" bodyend="398"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a268200e993813afb60a030860a51267d" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1lock__free__queue" kindref="compound">lock_free_queue</ref>&lt; <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; task_type &gt; &gt; &gt;</type>
-        <definition>unique_ptr&lt;lock_free_queue&lt;shared_ptr&lt;task_type&gt; &gt; &gt; neforce::thread_pool::global_queue_</definition>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a6a06a78804401c7b176a3a0566c5cddd" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1lock__free__queue" kindref="compound">lock_free_queue</ref>&lt; task_type &gt; &gt;</type>
+        <definition>unique_ptr&lt;lock_free_queue&lt;task_type&gt; &gt; neforce::thread_pool::global_queue_</definition>
         <argsstring></argsstring>
         <name>global_queue_</name>
         <qualifiedname>neforce::thread_pool::global_queue_</qualifiedname>
@@ -301,7 +178,217 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="400" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="400" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="557" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="557" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1af9a57ba7300318871409fe88e4c07d77" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1lazy__thread" kindref="compound">lazy_thread</ref> &gt;</type>
+        <definition>unique_ptr&lt;lazy_thread&gt; neforce::thread_pool::scaler_thread_</definition>
+        <argsstring></argsstring>
+        <name>scaler_thread_</name>
+        <qualifiedname>neforce::thread_pool::scaler_thread_</qualifiedname>
+        <briefdescription>
+<para>缓存模式伸缩线程 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="558" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="558" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a0e8705c0fc750a9c748d88bccbb21f8a" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::thread_pool::thread_threshold_</definition>
+        <argsstring></argsstring>
+        <name>thread_threshold_</name>
+        <qualifiedname>neforce::thread_pool::thread_threshold_</qualifiedname>
+        <briefdescription>
+<para>线程数阈值 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="560" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="560" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a850594ca69163befcd11be4d0cff696a" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::thread_pool::task_threshold_</definition>
+        <argsstring></argsstring>
+        <name>task_threshold_</name>
+        <qualifiedname>neforce::thread_pool::task_threshold_</qualifiedname>
+        <briefdescription>
+<para>任务队列阈值 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="561" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="561" bodyend="561"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a192b598e1383c1bccaeb71cc767047ef" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::thread_pool::liveness_completed_</definition>
+        <argsstring></argsstring>
+        <name>liveness_completed_</name>
+        <qualifiedname>neforce::thread_pool::liveness_completed_</qualifiedname>
+        <briefdescription>
+<para>上一次存活巡检观察到的完成计数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="563" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="563" bodyend="563"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a2bc56ca4450f3b45a39b877bd863ca14" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::thread_pool::liveness_armed_</definition>
+        <argsstring></argsstring>
+        <name>liveness_armed_</name>
+        <qualifiedname>neforce::thread_pool::liveness_armed_</qualifiedname>
+        <briefdescription>
+<para>存活巡检是否已布防 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="564" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="564" bodyend="564"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a182515fb3dc754e35487a782fff0bd79" prot="private" static="no" mutable="no">
+        <type><ref refid="group___duration_1ga991a5fa6fe1226d6faaf0decaac398d8" kindref="member">microseconds</ref></type>
+        <definition>microseconds neforce::thread_pool::warmup_window_</definition>
+        <argsstring></argsstring>
+        <name>warmup_window_</name>
+        <qualifiedname>neforce::thread_pool::warmup_window_</qualifiedname>
+        <briefdescription>
+<para>定时任务预热窗口 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="566" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="566" bodyend="566"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1ac7a712fa5f20f215efb76b45baeb1f5e" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___duration_1ga2f6a67b4ec57cd92a9212f6489d42b81" kindref="member">nanoseconds</ref> &gt;</type>
+        <definition>atomic&lt;nanoseconds&gt; neforce::thread_pool::warm_deadline_</definition>
+        <argsstring></argsstring>
+        <name>warm_deadline_</name>
+        <qualifiedname>neforce::thread_pool::warm_deadline_</qualifiedname>
+        <briefdescription>
+<para>定时任务预热截止时刻 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="567" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="567" bodyend="567"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1aef5ee9c36bbfc2fbf00c9c0848995f13" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::thread_pool::total_submitted_tasks_</definition>
+        <argsstring></argsstring>
+        <name>total_submitted_tasks_</name>
+        <qualifiedname>neforce::thread_pool::total_submitted_tasks_</qualifiedname>
+        <briefdescription>
+<para>总提交任务计数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="569" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="569" bodyend="569"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a74f54e0c60fc609688210fc4671911cf" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___duration_1ga2f6a67b4ec57cd92a9212f6489d42b81" kindref="member">nanoseconds</ref> &gt;</type>
+        <definition>atomic&lt;nanoseconds&gt; neforce::thread_pool::last_wake_</definition>
+        <argsstring></argsstring>
+        <name>last_wake_</name>
+        <qualifiedname>neforce::thread_pool::last_wake_</qualifiedname>
+        <briefdescription>
+<para>上一次唤醒停驻线程的时刻 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="570" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="570" bodyend="570"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a0bbaa6de5e76e346b9cc32502ea3befa" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::thread_pool::next_task_id_</definition>
+        <argsstring></argsstring>
+        <name>next_task_id_</name>
+        <qualifiedname>neforce::thread_pool::next_task_id_</qualifiedname>
+        <briefdescription>
+<para>下一个任务ID </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="571" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="571" bodyend="571"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1aaf9c3b3ba972a6f80bd813d25765af9a" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::thread_pool::allowed_cpus_</definition>
+        <argsstring></argsstring>
+        <name>allowed_cpus_</name>
+        <qualifiedname>neforce::thread_pool::allowed_cpus_</qualifiedname>
+        <briefdescription>
+<para>进程允许的 CPU 掩码 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="572" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="572" bodyend="572"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1af06a1d9a28087b4fb09fce20fb5ddc09" prot="private" static="no" mutable="no">
+        <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1sysinfo_1_1numa__node__info" kindref="compound">sysinfo::numa_node_info</ref> &gt; *</type>
+        <definition>const vector&lt;sysinfo::numa_node_info&gt;* neforce::thread_pool::numa_nodes_</definition>
+        <argsstring></argsstring>
+        <name>numa_nodes_</name>
+        <qualifiedname>neforce::thread_pool::numa_nodes_</qualifiedname>
+        <briefdescription>
+<para>NUMA 节点信息指针 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="574" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="574" bodyend="574"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a0a9cb053baac5b4ded51a7f7f7c2473a" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; worker_slot &gt; &gt;</type>
+        <definition>vector&lt;unique_ptr&lt;worker_slot&gt; &gt; neforce::thread_pool::worker_slots_</definition>
+        <argsstring></argsstring>
+        <name>worker_slots_</name>
+        <qualifiedname>neforce::thread_pool::worker_slots_</qualifiedname>
+        <briefdescription>
+<para>槽位表 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="576" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="576" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a728e35fe91dc89dc6c5373ba9ebb9261" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="structneforce_1_1worker__context" kindref="compound">worker_context</ref> * &gt; &gt;</type>
+        <definition>vector&lt;atomic&lt;worker_context*&gt; &gt; neforce::thread_pool::worker_index_</definition>
+        <argsstring></argsstring>
+        <name>worker_index_</name>
+        <qualifiedname>neforce::thread_pool::worker_index_</qualifiedname>
+        <briefdescription>
+<para>上下文索引 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="577" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="577" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1thread__pool_1a18df007fc54ff3431866d153e8bf877e" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1priority__queue" kindref="compound">priority_queue</ref>&lt; priority_task &gt;</type>
@@ -310,13 +397,28 @@
         <name>priority_queue_</name>
         <qualifiedname>neforce::thread_pool::priority_queue_</qualifiedname>
         <briefdescription>
-<para>高优先级任务队列（仅 priority&gt;0） </para>
+<para>高优先级任务队列 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="401" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="401" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="578" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="578" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a261317795bedee25be9a48bb4da21043" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::thread_pool::workers_mtx_</definition>
+        <argsstring></argsstring>
+        <name>workers_mtx_</name>
+        <qualifiedname>neforce::thread_pool::workers_mtx_</qualifiedname>
+        <briefdescription>
+<para>保护槽位表结构变更 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="580" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="580" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1thread__pool_1a3e7c24f10fc002fb9f68f75560cd3edb" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
@@ -331,204 +433,188 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="402" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="402" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="581" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="581" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1aa16c8417986ed580f3e66d6d5cdf7d88" prot="private" static="no" mutable="no">
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1ad012851537ddf33466ae05924e805089" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1thread__pool_1a392ca392802bd73f59cea1f4744bfffd" kindref="member">id_type</ref></type>
+        <definition>id_type neforce::thread_pool::init_thread_size_</definition>
+        <argsstring></argsstring>
+        <name>init_thread_size_</name>
+        <qualifiedname>neforce::thread_pool::init_thread_size_</qualifiedname>
+        <briefdescription>
+<para>初始线程数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="583" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="583" bodyend="583"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a0295529204f6345ab24e817876080a8b" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::thread_pool::configured_steal_batch_</definition>
+        <argsstring></argsstring>
+        <name>configured_steal_batch_</name>
+        <qualifiedname>neforce::thread_pool::configured_steal_batch_</qualifiedname>
+        <briefdescription>
+<para>配置的窃取批次大小 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="584" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="584" bodyend="584"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a6bb327fb3fa1d9b0c0fa2af56f15faf8" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
-        <definition>atomic&lt;uint32_t&gt; neforce::thread_pool::global_task_count_</definition>
+        <definition>atomic&lt;uint32_t&gt; neforce::thread_pool::priority_pending_</definition>
         <argsstring></argsstring>
-        <name>global_task_count_</name>
-        <qualifiedname>neforce::thread_pool::global_task_count_</qualifiedname>
-        <initializer>{0}</initializer>
+        <name>priority_pending_</name>
+        <qualifiedname>neforce::thread_pool::priority_pending_</qualifiedname>
         <briefdescription>
-<para>全局任务队列任务计数 </para>
+<para>优先级队列待处理任务数 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="note"><para>工作线程据此以一次原子读取代每次加锁探测优先级队列 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="404" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="404" bodyend="404"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="590" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="590" bodyend="590"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a158b537d01ba37f9b5735d4fdbe254b2" prot="private" static="no" mutable="no">
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a4f979f810cb3338df33540062a3d7bc6" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
-        <definition>atomic&lt;uint32_t&gt; neforce::thread_pool::idle_thread_size_</definition>
+        <definition>atomic&lt;uint32_t&gt; neforce::thread_pool::priority_active_</definition>
         <argsstring></argsstring>
-        <name>idle_thread_size_</name>
-        <qualifiedname>neforce::thread_pool::idle_thread_size_</qualifiedname>
-        <initializer>{0}</initializer>
+        <name>priority_active_</name>
+        <qualifiedname>neforce::thread_pool::priority_active_</qualifiedname>
         <briefdescription>
-<para>空闲线程数 </para>
+<para>正在执行的高优先级任务数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>大于零时工作线程不取普通任务，保证高优先级任务先完成 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="596" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="596" bodyend="596"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1ae54babf32b7a9d8d8d31a6e59c7c9639" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1gaa0af497ed9ed410d4c911b409653515a" kindref="member">int32_t</ref> &gt;</type>
+        <definition>atomic&lt;int32_t&gt; neforce::thread_pool::warm_owner_</definition>
+        <argsstring></argsstring>
+        <name>warm_owner_</name>
+        <qualifiedname>neforce::thread_pool::warm_owner_</qualifiedname>
+        <briefdescription>
+<para>预热线程编号 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="405" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="405" bodyend="405"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="598" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="598" bodyend="598"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a16633187cb0cfbf57a09ee903406a00e" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::thread_pool::task_threshhold_</definition>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1aae6f42fe36699551fc95d15bc17803f8" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>atomic&lt;uint32_t&gt; neforce::thread_pool::pending_tasks_</definition>
         <argsstring></argsstring>
-        <name>task_threshhold_</name>
-        <qualifiedname>neforce::thread_pool::task_threshhold_</qualifiedname>
-        <initializer>{<ref refid="classneforce_1_1thread__pool_1ada6f032c4d92f4464dba47810aca7283" kindref="member">task_max_threshhold</ref>}</initializer>
+        <name>pending_tasks_</name>
+        <qualifiedname>neforce::thread_pool::pending_tasks_</qualifiedname>
         <briefdescription>
-<para>任务队列阈值 </para>
+<para>待处理任务总数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>工作线程停驻时以该计数所在缓存行为参照做脏检查 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="604" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="604" bodyend="604"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1af93ed4382055a1937ecf144271e995f9" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>atomic&lt;uint32_t&gt; neforce::thread_pool::wake_word_</definition>
+        <argsstring></argsstring>
+        <name>wake_word_</name>
+        <qualifiedname>neforce::thread_pool::wake_word_</qualifiedname>
+        <briefdescription>
+<para>单调递增的唤醒字 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="406" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="406" bodyend="406"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="606" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="606" bodyend="606"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1ad30800b42209d25e2a3772da783946cc" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
-        <definition>mutex neforce::thread_pool::work_available_mtx_</definition>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a6da84cf298aed7bf093c2315a8a8b12e" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>atomic&lt;uint32_t&gt; neforce::thread_pool::attached_workers_</definition>
         <argsstring></argsstring>
-        <name>work_available_mtx_</name>
-        <qualifiedname>neforce::thread_pool::work_available_mtx_</qualifiedname>
+        <name>attached_workers_</name>
+        <qualifiedname>neforce::thread_pool::attached_workers_</qualifiedname>
         <briefdescription>
-<para>工作可用互斥锁 </para>
+<para>已注册工作线程数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="408" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="408" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="607" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="607" bodyend="607"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1adc809409d91bb21d52ff06daaedfe1ff" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1condition__variable" kindref="compound">condition_variable</ref></type>
-        <definition>condition_variable neforce::thread_pool::work_available_</definition>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1ae97eb1df838c143dd984496174e1bd8d" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>atomic&lt;uint32_t&gt; neforce::thread_pool::parked_workers_</definition>
         <argsstring></argsstring>
-        <name>work_available_</name>
-        <qualifiedname>neforce::thread_pool::work_available_</qualifiedname>
+        <name>parked_workers_</name>
+        <qualifiedname>neforce::thread_pool::parked_workers_</qualifiedname>
         <briefdescription>
-<para>工作可用条件变量 </para>
+<para>停驻工作线程数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="409" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="409" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="608" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="608" bodyend="608"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a44f30af5f6812f3cd69242764c62c98a" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1condition__variable" kindref="compound">condition_variable</ref></type>
-        <definition>condition_variable neforce::thread_pool::exit_cond_</definition>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a950f671e2f85c46f1672f2bca4ff77e0" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>atomic&lt;uint32_t&gt; neforce::thread_pool::idle_workers_</definition>
         <argsstring></argsstring>
-        <name>exit_cond_</name>
-        <qualifiedname>neforce::thread_pool::exit_cond_</qualifiedname>
+        <name>idle_workers_</name>
+        <qualifiedname>neforce::thread_pool::idle_workers_</qualifiedname>
         <briefdescription>
-<para>退出条件变量 </para>
+<para>空闲但仍在校验任务的线程数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="410" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="410" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="609" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="609" bodyend="609"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1af06a1d9a28087b4fb09fce20fb5ddc09" prot="private" static="no" mutable="no">
-        <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1sysinfo_1_1numa__node__info" kindref="compound">sysinfo::numa_node_info</ref> &gt; *</type>
-        <definition>const vector&lt;sysinfo::numa_node_info&gt;* neforce::thread_pool::numa_nodes_</definition>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a4148fc161205891d50fe03ab09b8bb65" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>atomic&lt;uint32_t&gt; neforce::thread_pool::helpers_waiting_</definition>
         <argsstring></argsstring>
-        <name>numa_nodes_</name>
-        <qualifiedname>neforce::thread_pool::numa_nodes_</qualifiedname>
-        <initializer>{nullptr}</initializer>
+        <name>helpers_waiting_</name>
+        <qualifiedname>neforce::thread_pool::helpers_waiting_</qualifiedname>
         <briefdescription>
-<para>NUMA 节点信息指针 </para>
+<para>正在等待结果并代为执行任务的线程数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="412" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="412" bodyend="412"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="610" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="610" bodyend="610"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a88e7af7d4ad4ecf6b96e08dfac8dac47" prot="private" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="classneforce_1_1thread__pool_1a3a8a5b36a24eaba5da3ed964b2730aef" kindref="member">pool_mode</ref> &gt;</type>
-        <definition>atomic&lt;pool_mode&gt; neforce::thread_pool::pool_mode_</definition>
-        <argsstring></argsstring>
-        <name>pool_mode_</name>
-        <qualifiedname>neforce::thread_pool::pool_mode_</qualifiedname>
-        <initializer>{<ref refid="classneforce_1_1thread__pool_1a3a8a5b36a24eaba5da3ed964b2730aefacec315e3d0975e5cc2811d5d8725f149" kindref="member">pool_mode::fixed</ref>}</initializer>
-        <briefdescription>
-<para>线程池模式 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="414" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="414" bodyend="414"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a881d3f9b0ed3ef339e87291b8041b812" prot="private" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
-        <definition>atomic&lt;bool&gt; neforce::thread_pool::is_running_</definition>
-        <argsstring></argsstring>
-        <name>is_running_</name>
-        <qualifiedname>neforce::thread_pool::is_running_</qualifiedname>
-        <initializer>{false}</initializer>
-        <briefdescription>
-<para>是否正在运行 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="415" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="415" bodyend="415"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1aef5ee9c36bbfc2fbf00c9c0848995f13" prot="private" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &gt;</type>
-        <definition>atomic&lt;size_t&gt; neforce::thread_pool::total_submitted_tasks_</definition>
-        <argsstring></argsstring>
-        <name>total_submitted_tasks_</name>
-        <qualifiedname>neforce::thread_pool::total_submitted_tasks_</qualifiedname>
-        <initializer>{0}</initializer>
-        <briefdescription>
-<para>总提交任务计数 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="417" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="417" bodyend="417"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a153ec65b6b3f3e377b6507fe7a9e8936" prot="private" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &gt;</type>
-        <definition>atomic&lt;size_t&gt; neforce::thread_pool::total_completed_tasks_</definition>
-        <argsstring></argsstring>
-        <name>total_completed_tasks_</name>
-        <qualifiedname>neforce::thread_pool::total_completed_tasks_</qualifiedname>
-        <initializer>{0}</initializer>
-        <briefdescription>
-<para>总完成任务计数 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="418" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="418" bodyend="418"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a7b844f7c5b9fbf3a9d7f7eb731578553" prot="private" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &gt;</type>
-        <definition>atomic&lt;size_t&gt; neforce::thread_pool::total_stolen_tasks_</definition>
-        <argsstring></argsstring>
-        <name>total_stolen_tasks_</name>
-        <qualifiedname>neforce::thread_pool::total_stolen_tasks_</qualifiedname>
-        <initializer>{0}</initializer>
-        <briefdescription>
-<para>总窃取任务计数 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="419" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="419" bodyend="419"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1ac7f59edb42faa89c91c1526d44778975" prot="private" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &gt;</type>
-        <definition>atomic&lt;size_t&gt; neforce::thread_pool::steal_worker_count_</definition>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a3b620476eff34fb5e6b4b542190e9856" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>atomic&lt;uint32_t&gt; neforce::thread_pool::steal_worker_count_</definition>
         <argsstring></argsstring>
         <name>steal_worker_count_</name>
         <qualifiedname>neforce::thread_pool::steal_worker_count_</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>正在窃取的工作线程数 </para>
         </briefdescription>
@@ -536,68 +622,142 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="420" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="420" bodyend="420"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="611" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="611" bodyend="611"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a0bbaa6de5e76e346b9cc32502ea3befa" prot="private" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref> &gt;</type>
-        <definition>atomic&lt;uint64_t&gt; neforce::thread_pool::next_task_id_</definition>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a4112f1d368067476e27fd4e0d13d0946" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1local__queue_1afe459baddb3762b3c5614a42f609aa5c" kindref="member">steal_strategy</ref></type>
+        <definition>steal_strategy neforce::thread_pool::configured_steal_strategy_</definition>
         <argsstring></argsstring>
-        <name>next_task_id_</name>
-        <qualifiedname>neforce::thread_pool::next_task_id_</qualifiedname>
-        <initializer>{0}</initializer>
+        <name>configured_steal_strategy_</name>
+        <qualifiedname>neforce::thread_pool::configured_steal_strategy_</qualifiedname>
         <briefdescription>
-<para>下一个任务ID </para>
+<para>配置的窃取策略 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="421" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="421" bodyend="421"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="613" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="613" bodyend="613"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a88e7af7d4ad4ecf6b96e08dfac8dac47" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="classneforce_1_1thread__pool_1a3a8a5b36a24eaba5da3ed964b2730aef" kindref="member">pool_mode</ref> &gt;</type>
+        <definition>atomic&lt;pool_mode&gt; neforce::thread_pool::pool_mode_</definition>
+        <argsstring></argsstring>
+        <name>pool_mode_</name>
+        <qualifiedname>neforce::thread_pool::pool_mode_</qualifiedname>
+        <briefdescription>
+<para>线程池模式 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="614" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="614" bodyend="614"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a881d3f9b0ed3ef339e87291b8041b812" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::thread_pool::is_running_</definition>
+        <argsstring></argsstring>
+        <name>is_running_</name>
+        <qualifiedname>neforce::thread_pool::is_running_</qualifiedname>
+        <briefdescription>
+<para>是否正在运行 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="615" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="615" bodyend="615"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1a7deb27d04115a4637b2cfbca2304f8ef" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::thread_pool::scaler_stop_</definition>
+        <argsstring></argsstring>
+        <name>scaler_stop_</name>
+        <qualifiedname>neforce::thread_pool::scaler_stop_</qualifiedname>
+        <briefdescription>
+<para>伸缩线程退出标记 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="616" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="616" bodyend="616"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1aca9db214a88bbbc82ae35094e54e40da" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::thread_pool::affinity_enabled_</definition>
+        <argsstring></argsstring>
+        <name>affinity_enabled_</name>
+        <qualifiedname>neforce::thread_pool::affinity_enabled_</qualifiedname>
+        <briefdescription>
+<para>是否绑定工作线程到 CPU </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="617" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="617" bodyend="617"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1ae57b8638d1eb91f90a88a5e48bc35881" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::thread_pool::task_tracking_enabled_</definition>
+        <argsstring></argsstring>
+        <name>task_tracking_enabled_</name>
+        <qualifiedname>neforce::thread_pool::task_tracking_enabled_</qualifiedname>
+        <briefdescription>
+<para>是否为每个任务分配并记录任务信息 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="618" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="618" bodyend="618"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="classneforce_1_1thread__pool_1a0eac490c5cf40aa9c899e5ae1adeaa72" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>static size_t neforce::thread_pool::max_thread_threshhold</definition>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1ac2f773d2eebfa16b63054463b582bff0" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>static size_t neforce::thread_pool::max_thread_threshold</definition>
         <argsstring>() noexcept</argsstring>
-        <name>max_thread_threshhold</name>
-        <qualifiedname>neforce::thread_pool::max_thread_threshhold</qualifiedname>
+        <name>max_thread_threshold</name>
+        <qualifiedname>neforce::thread_pool::max_thread_threshold</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="360" column="19"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="517" column="19"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1thread__pool_1acdf3390238c2ca4f4f2a7c3e5966edb5" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a53b2d4e909270dc900673f19701da667" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
-        <definition>static void neforce::thread_pool::cancel_periodic_task</definition>
-        <argsstring>(const periodic_token &amp;token)</argsstring>
-        <name>cancel_periodic_task</name>
-        <qualifiedname>neforce::thread_pool::cancel_periodic_task</qualifiedname>
+        <definition>static void neforce::thread_pool::cancel_task</definition>
+        <argsstring>(const shared_ptr&lt; task_info &gt; &amp;info) noexcept</argsstring>
+        <name>cancel_task</name>
+        <qualifiedname>neforce::thread_pool::cancel_task</qualifiedname>
         <param>
-          <type>const <ref refid="classneforce_1_1thread__pool_1a75d40a5a7990975876ce03d2d443a5bb" kindref="member">periodic_token</ref> &amp;</type>
-          <declname>token</declname>
+          <type>const <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="structneforce_1_1task__info" kindref="compound">task_info</ref> &gt; &amp;</type>
+          <declname>info</declname>
         </param>
         <briefdescription>
-<para>取消周期性任务 </para>
+<para>请求取消一个已提交任务 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>token</parametername>
+<parametername>info</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>周期性任务令牌 </para>
+<para>任务信息</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-</para>
+排队中的任务会被跳过；执行中的任务必须协作轮询。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="595" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="595" bodyend="599"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="884" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="884" bodyend="888"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1a6a776b1226de5813c9d2c0239c94a761" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -644,14 +804,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="608" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="608" bodyend="610"/>
-        <references refid="group___async_1ga62fae7780686a01cf8f94a914db3e161" compoundref="future_8hpp" startline="1189" endline="1192">neforce::get</references>
-        <references refid="group___tuple_1gac9c85283cadcb5ea85eb63f853f53f48" compoundref="tuple_8hpp" startline="750" endline="753">neforce::make_tuple</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="897" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="897" bodyend="899"/>
+        <references refid="group___async_1ga62fae7780686a01cf8f94a914db3e161" compoundref="future_8hpp" startline="1370" endline="1373">neforce::get</references>
+        <references refid="group___tuple_1gac9c85283cadcb5ea85eb63f853f53f48" compoundref="tuple_8hpp" startline="751" endline="754">neforce::make_tuple</references>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
       <memberdef kind="function" id="classneforce_1_1thread__pool_1a586e9da323411a5ae9149d1c46a35f63" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
         <definition>uint64_t neforce::thread_pool::generate_task_id</definition>
         <argsstring>()</argsstring>
         <name>generate_task_id</name>
@@ -662,17 +822,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="424" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="424" bodyend="424"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="621" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="621" bodyend="621"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1thread__pool_1aafc4b196572e11f6dba384e43f455a97" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a9c0dc05dc3cbd9fc1b75f70ed38a1f95" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::thread_pool::thread_function</definition>
-        <argsstring>(id_type thread_id)</argsstring>
+        <argsstring>(size_t slot_index)</argsstring>
         <name>thread_function</name>
         <qualifiedname>neforce::thread_pool::thread_function</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1thread__pool_1a392ca392802bd73f59cea1f4744bfffd" kindref="member">id_type</ref></type>
-          <declname>thread_id</declname>
+          <type>size_t</type>
+          <declname>slot_index</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -680,7 +840,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="426" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="623" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1ab95163229a1ae819dc62496ed907dba2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; task_type &gt;</type>
@@ -698,7 +858,341 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="427" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="624" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a17c83e7b8b63732cc90c2ae906e68f03" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; task_type &gt;</type>
+        <definition>optional&lt; task_type &gt; neforce::thread_pool::try_take_priority</definition>
+        <argsstring>()</argsstring>
+        <name>try_take_priority</name>
+        <qualifiedname>neforce::thread_pool::try_take_priority</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="625" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a66682ac5c93c6ee3f726c265613b2eae" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::thread_pool::take_batch</definition>
+        <argsstring>(worker_context &amp;ctx)</argsstring>
+        <name>take_batch</name>
+        <qualifiedname>neforce::thread_pool::take_batch</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1worker__context" kindref="compound">worker_context</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="626" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a9ef105c3c473d225234aedeede5be97a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; task_type &gt;</type>
+        <definition>optional&lt; task_type &gt; neforce::thread_pool::take_task</definition>
+        <argsstring>(worker_context &amp;self)</argsstring>
+        <name>take_task</name>
+        <qualifiedname>neforce::thread_pool::take_task</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1worker__context" kindref="compound">worker_context</ref> &amp;</type>
+          <declname>self</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="627" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a862a5262d4e51cd5acbc565e0efeee22" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::execute_task</definition>
+        <argsstring>(worker_context &amp;self, task_type &amp;task)</argsstring>
+        <name>execute_task</name>
+        <qualifiedname>neforce::thread_pool::execute_task</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1worker__context" kindref="compound">worker_context</ref> &amp;</type>
+          <declname>self</declname>
+        </param>
+        <param>
+          <type>task_type &amp;</type>
+          <declname>task</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="628" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1add02270b745450a18cc8d68c7ccf166b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::help_until_ready</definition>
+        <argsstring>(const function&lt; bool()&gt; &amp;ready)</argsstring>
+        <name>help_until_ready</name>
+        <qualifiedname>neforce::thread_pool::help_until_ready</qualifiedname>
+        <param>
+          <type>const function&lt; bool()&gt; &amp;</type>
+          <declname>ready</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="629" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1ad772774941f42dff91ecce03fdf9bec1" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::publish_local_size</definition>
+        <argsstring>(worker_context &amp;ctx)</argsstring>
+        <name>publish_local_size</name>
+        <qualifiedname>neforce::thread_pool::publish_local_size</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1worker__context" kindref="compound">worker_context</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="630" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1ae1de944afe0e2d9d1d46959e903cce49" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::wake_workers</definition>
+        <argsstring>(uint32_t backlog) noexcept</argsstring>
+        <name>wake_workers</name>
+        <qualifiedname>neforce::thread_pool::wake_workers</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>backlog</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="631" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a7d62d30e5f7186d0826d037f9cf414cd" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="structneforce_1_1task__info" kindref="compound">task_info</ref> &gt;</type>
+        <definition>shared_ptr&lt; task_info &gt; neforce::thread_pool::make_task_info</definition>
+        <argsstring>(priority_type priority)</argsstring>
+        <name>make_task_info</name>
+        <qualifiedname>neforce::thread_pool::make_task_info</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1thread__pool_1a00d494b5d7ab26495ccd38dc3120ef47" kindref="member">priority_type</ref></type>
+          <declname>priority</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="632" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1ae58a977cc4a9a9eac49ec7bef7d50008" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::prewarm_dispatch</definition>
+        <argsstring>(nanoseconds deadline)</argsstring>
+        <name>prewarm_dispatch</name>
+        <qualifiedname>neforce::thread_pool::prewarm_dispatch</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1ga2f6a67b4ec57cd92a9212f6489d42b81" kindref="member">nanoseconds</ref></type>
+          <declname>deadline</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="633" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a2f01aa3f4cd387e57036ba797dd08714" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::liveness_tick</definition>
+        <argsstring>()</argsstring>
+        <name>liveness_tick</name>
+        <qualifiedname>neforce::thread_pool::liveness_tick</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="634" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a1fa4566354cc23f29184d3aed34a0c73" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::arm_liveness_tick</definition>
+        <argsstring>()</argsstring>
+        <name>arm_liveness_tick</name>
+        <qualifiedname>neforce::thread_pool::arm_liveness_tick</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="635" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a758d12e0ed6cb461813424c0ab75bb0e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::thread_pool::dispatch_task</definition>
+        <argsstring>(task_type &amp;&amp;job, priority_type priority, const shared_ptr&lt; task_info &gt; &amp;info)</argsstring>
+        <name>dispatch_task</name>
+        <qualifiedname>neforce::thread_pool::dispatch_task</qualifiedname>
+        <param>
+          <type>task_type &amp;&amp;</type>
+          <declname>job</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1thread__pool_1a00d494b5d7ab26495ccd38dc3120ef47" kindref="member">priority_type</ref></type>
+          <declname>priority</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="structneforce_1_1task__info" kindref="compound">task_info</ref> &gt; &amp;</type>
+          <declname>info</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="636" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a504fc18f812ef118a218878141b4a8c9" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::thread_pool::hold_warm_spin</definition>
+        <argsstring>(worker_context &amp;self)</argsstring>
+        <name>hold_warm_spin</name>
+        <qualifiedname>neforce::thread_pool::hold_warm_spin</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1worker__context" kindref="compound">worker_context</ref> &amp;</type>
+          <declname>self</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="637" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a031daac66faa80c676fc34ed11deeb4b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::worker_cleanup</definition>
+        <argsstring>(size_t slot_index)</argsstring>
+        <name>worker_cleanup</name>
+        <qualifiedname>neforce::thread_pool::worker_cleanup</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>slot_index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="638" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1ac9760e2f5b8284bbc78813e003fc3502" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::scaler_function</definition>
+        <argsstring>()</argsstring>
+        <name>scaler_function</name>
+        <qualifiedname>neforce::thread_pool::scaler_function</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="639" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a49ecdaff0533d90412968787984594a3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::thread_pool::acquire_slot</definition>
+        <argsstring>()</argsstring>
+        <name>acquire_slot</name>
+        <qualifiedname>neforce::thread_pool::acquire_slot</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="640" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a60e168b7074831dcb51ca88538e35246" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::thread_pool::spawn_worker</definition>
+        <argsstring>()</argsstring>
+        <name>spawn_worker</name>
+        <qualifiedname>neforce::thread_pool::spawn_worker</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="641" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1abe65f108de2cda950219cdf23fe7e33d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::apply_affinity</definition>
+        <argsstring>(worker_context &amp;ctx, size_t slot_index)</argsstring>
+        <name>apply_affinity</name>
+        <qualifiedname>neforce::thread_pool::apply_affinity</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1worker__context" kindref="compound">worker_context</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>slot_index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="642" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a312e81049b926ff3cd41fb4a9ab32669" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::reset_worker_index</definition>
+        <argsstring>(size_t capacity)</argsstring>
+        <name>reset_worker_index</name>
+        <qualifiedname>neforce::thread_pool::reset_worker_index</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>capacity</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="643" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1a0f92950ed9d812cfd4c8119b5486e632" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structneforce_1_1thread__pool_1_1pool__statistics" kindref="compound">pool_statistics</ref></type>
@@ -712,7 +1206,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="429" column="21"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="644" column="21"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -729,7 +1223,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="435" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="650" column="5"/>
         <referencedby refid="classneforce_1_1thread__pool_1a73c2591891cd0554656ed73b17878dcb">~thread_pool</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1a73c2591891cd0554656ed73b17878dcb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -745,7 +1239,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="440" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="655" column="5"/>
         <references refid="classneforce_1_1thread__pool_1a312e1a7fd2fe58bbab272e524cb12022">thread_pool</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1a4b33c2178355a7795451e266d72a79b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -763,7 +1257,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="442" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="657" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1a5d30fa09bfe16c6090498f6dee6e397a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1thread__pool_1a312e1a7fd2fe58bbab272e524cb12022" kindref="member">thread_pool</ref> &amp;</type>
@@ -780,7 +1274,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="443" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="658" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1a7e0036161f24ccf58796d52d2ced5f4e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -797,7 +1291,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="445" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="660" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1a1b1aaf6b48bc6251ab7e5267130c998a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1thread__pool_1a312e1a7fd2fe58bbab272e524cb12022" kindref="member">thread_pool</ref> &amp;</type>
@@ -814,7 +1308,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="446" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="661" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1a4cf077d1cb342abee27f84c8122ee4e8" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -845,8 +1339,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="453" column="10"/>
-        <references refid="classneforce_1_1thread__pool_1a2f121eac4e93944cbd5ea1e5c53a7646" compoundref="thread__pool_8hpp" startline="487" endline="487">mode</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="668" column="10"/>
+        <references refid="classneforce_1_1thread__pool_1a2f121eac4e93944cbd5ea1e5c53a7646" compoundref="thread__pool_8hpp" startline="741" endline="741">mode</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1a7c7a6349d111d835a7f70420fa8364a3" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -890,17 +1384,168 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="461" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="676" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1thread__pool_1a89bde7b7fce55fd83721dd12dffd117f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a6bd543044de7ab59986fc56fa0be9f41" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
-        <definition>bool neforce::thread_pool::set_task_threshhold</definition>
-        <argsstring>(size_t threshhold) noexcept</argsstring>
-        <name>set_task_threshhold</name>
-        <qualifiedname>neforce::thread_pool::set_task_threshhold</qualifiedname>
+        <definition>bool neforce::thread_pool::set_warmup_window</definition>
+        <argsstring>(microseconds window) noexcept</argsstring>
+        <name>set_warmup_window</name>
+        <qualifiedname>neforce::thread_pool::set_warmup_window</qualifiedname>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-          <declname>threshhold</declname>
+          <type><ref refid="group___duration_1ga991a5fa6fe1226d6faaf0decaac398d8" kindref="member">microseconds</ref></type>
+          <declname>window</declname>
+        </param>
+        <briefdescription>
+<para>设置定时任务预热窗口 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>window</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>预热窗口，0 表示关闭 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>设置成功返回true（线程池未运行时） </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="683" column="10"/>
+        <references refid="classneforce_1_1thread__pool_1a6bd543044de7ab59986fc56fa0be9f41">set_warmup_window</references>
+        <referencedby refid="classneforce_1_1thread__pool_1a6bd543044de7ab59986fc56fa0be9f41">set_warmup_window</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1aeaea8ddfa21ab242d7b7e57f06556a8c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___duration_1ga991a5fa6fe1226d6faaf0decaac398d8" kindref="member">microseconds</ref></type>
+        <definition>microseconds neforce::thread_pool::warmup_window</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>warmup_window</name>
+        <qualifiedname>neforce::thread_pool::warmup_window</qualifiedname>
+        <briefdescription>
+<para>查询定时任务预热窗口 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>预热窗口 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="689" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="689" bodyend="689"/>
+        <references refid="classneforce_1_1thread__pool_1aeaea8ddfa21ab242d7b7e57f06556a8c" compoundref="thread__pool_8hpp" startline="689" endline="689">warmup_window</references>
+        <referencedby refid="classneforce_1_1thread__pool_1aeaea8ddfa21ab242d7b7e57f06556a8c" compoundref="thread__pool_8hpp" startline="689" endline="689">warmup_window</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a98dc6b346859bab9227c0dfcf94b82cb" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::set_task_tracking</definition>
+        <argsstring>(bool enable) noexcept</argsstring>
+        <name>set_task_tracking</name>
+        <qualifiedname>neforce::thread_pool::set_task_tracking</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>enable</declname>
+        </param>
+        <briefdescription>
+<para>设置任务信息跟踪开关 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>enable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否启用 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="695" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1aa99271049a20774af1b239412f9ecd0f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::thread_pool::task_tracking</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>task_tracking</name>
+        <qualifiedname>neforce::thread_pool::task_tracking</qualifiedname>
+        <briefdescription>
+<para>查询任务信息跟踪开关 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已启用返回true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="701" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="701" bodyend="701"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a55526c95eda35de16bf447e99788c901" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::thread_pool::set_cpu_affinity</definition>
+        <argsstring>(bool enable) noexcept</argsstring>
+        <name>set_cpu_affinity</name>
+        <qualifiedname>neforce::thread_pool::set_cpu_affinity</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>enable</declname>
+        </param>
+        <briefdescription>
+<para>设置工作线程 CPU 绑定开关 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>enable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否启用 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>设置成功返回true（线程池未运行时） </para>
+</simplesect>
+<simplesect kind="note"><para>启用后工作线程会绑定到进程允许 CPU 集合内的不同核心，避免被调度器迁移 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="709" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a5126d26a45b134711b7463021d7c5d74" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::thread_pool::cpu_affinity</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cpu_affinity</name>
+        <qualifiedname>neforce::thread_pool::cpu_affinity</qualifiedname>
+        <briefdescription>
+<para>查询工作线程 CPU 绑定开关 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已启用返回true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="715" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="715" bodyend="715"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a528eb9af8f5053c90f8a09c04dc88bbe" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::thread_pool::set_task_threshold</definition>
+        <argsstring>(size_t threshold) noexcept</argsstring>
+        <name>set_task_threshold</name>
+        <qualifiedname>neforce::thread_pool::set_task_threshold</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>threshold</declname>
         </param>
         <briefdescription>
 <para>设置任务队列阈值 </para>
@@ -908,7 +1553,7 @@
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>threshhold</parametername>
+<parametername>threshold</parametername>
 </parameternamelist>
 <parameterdescription>
 <para>新阈值 </para>
@@ -921,19 +1566,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="468" column="10"/>
-        <references refid="classneforce_1_1thread__pool_1a89bde7b7fce55fd83721dd12dffd117f">set_task_threshhold</references>
-        <referencedby refid="classneforce_1_1thread__pool_1a89bde7b7fce55fd83721dd12dffd117f">set_task_threshhold</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="722" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1thread__pool_1aa71babafbfd6fa8bd458f233d5deb0f5" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a99f81c883c036c4d4904ffdc43612266" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
-        <definition>bool neforce::thread_pool::set_thread_threshhold</definition>
-        <argsstring>(size_t threshhold) noexcept</argsstring>
-        <name>set_thread_threshhold</name>
-        <qualifiedname>neforce::thread_pool::set_thread_threshhold</qualifiedname>
+        <definition>bool neforce::thread_pool::set_thread_threshold</definition>
+        <argsstring>(size_t threshold)</argsstring>
+        <name>set_thread_threshold</name>
+        <qualifiedname>neforce::thread_pool::set_thread_threshold</qualifiedname>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-          <declname>threshhold</declname>
+          <type>size_t</type>
+          <declname>threshold</declname>
         </param>
         <briefdescription>
 <para>设置线程数阈值 </para>
@@ -941,7 +1584,7 @@
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>threshhold</parametername>
+<parametername>threshold</parametername>
 </parameternamelist>
 <parameterdescription>
 <para>新阈值 </para>
@@ -954,9 +1597,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="475" column="10"/>
-        <references refid="classneforce_1_1thread__pool_1aa71babafbfd6fa8bd458f233d5deb0f5">set_thread_threshhold</references>
-        <referencedby refid="classneforce_1_1thread__pool_1aa71babafbfd6fa8bd458f233d5deb0f5">set_thread_threshhold</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="729" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1ae481bc1b668cc251a8eb0b62815577ca" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -974,9 +1615,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="481" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="481" bodyend="481"/>
-        <references refid="classneforce_1_1thread__pool_1ae481bc1b668cc251a8eb0b62815577ca" compoundref="thread__pool_8hpp" startline="481" endline="481">running</references>
-        <referencedby refid="classneforce_1_1thread__pool_1ae481bc1b668cc251a8eb0b62815577ca" compoundref="thread__pool_8hpp" startline="481" endline="481">running</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="735" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="735" bodyend="735"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1a2f121eac4e93944cbd5ea1e5c53a7646" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1thread__pool_1a3a8a5b36a24eaba5da3ed964b2730aef" kindref="member">pool_mode</ref></type>
@@ -994,7 +1633,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="487" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="487" bodyend="487"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="741" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="741" bodyend="741"/>
         <referencedby refid="classneforce_1_1thread__pool_1a4cf077d1cb342abee27f84c8122ee4e8">set_mode</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1af161059b96d92ef28f4ff7a906c6252a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
@@ -1009,11 +1648,13 @@
         <detaileddescription>
 <para><simplesect kind="return"><para>统计信息 </para>
 </simplesect>
+<simplesect kind="note"><para>统计值仅用于观测，不能当作同步屏障使用 </para>
+</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="493" column="22"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="748" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1aedb99ec1bd6102eb4d6a3588e053b431" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1022,7 +1663,7 @@
         <name>start</name>
         <qualifiedname>neforce::thread_pool::start</qualifiedname>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>init_thread_size</declname>
           <defval>3</defval>
         </param>
@@ -1045,8 +1686,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="500" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="755" column="10"/>
+        <references refid="group___executor_1gaa9726d3678c12da27df1a2453fc09c2f" compoundref="thread__pool_8hpp" startline="1244" endline="1246">get_executor</references>
       </memberdef>
+      <member refid="group___executor_1gaa9726d3678c12da27df1a2453fc09c2f" kind="function"><name>get_executor</name></member>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1a50cfc595775ccccf3e766e98990ae9d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structneforce_1_1thread__pool_1_1pool__statistics" kindref="compound">pool_statistics</ref></type>
         <definition>pool_statistics neforce::thread_pool::stop</definition>
@@ -1063,7 +1706,163 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="506" column="21"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="768" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1aced664dfe020b8870e41ab14e7908830" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void neforce::thread_pool::post_task</definition>
+        <argsstring>(priority_type priority, Func &amp;&amp;func, Args &amp;&amp;... args)</argsstring>
+        <name>post_task</name>
+        <qualifiedname>neforce::thread_pool::post_task</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1thread__pool_1a00d494b5d7ab26495ccd38dc3120ef47" kindref="member">priority_type</ref></type>
+          <declname>priority</declname>
+        </param>
+        <param>
+          <type>Func &amp;&amp;</type>
+          <declname>func</declname>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>投递任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可调用对象类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>priority</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务优先级 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可调用对象 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>适用于 fire-and-forget 场景 </para>
+</simplesect>
+<simplesect kind="warning"><para>任务抛出的异常会计入工作线程的失败计数而不传递 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="781" column="10"/>
+        <referencedby refid="classneforce_1_1thread__pool_1a09fbb9af9b468bcacf8668b2daccc12f" compoundref="thread__pool_8hpp" startline="791" endline="793">post_task</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a09fbb9af9b468bcacf8668b2daccc12f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void neforce::thread_pool::post_task</definition>
+        <argsstring>(Func &amp;&amp;func, Args &amp;&amp;... args)</argsstring>
+        <name>post_task</name>
+        <qualifiedname>neforce::thread_pool::post_task</qualifiedname>
+        <param>
+          <type>Func &amp;&amp;</type>
+          <declname>func</declname>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>投递任务（使用默认优先级0） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可调用对象类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可调用对象 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="791" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="791" bodyend="793"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
+        <references refid="classneforce_1_1thread__pool_1aced664dfe020b8870e41ab14e7908830">post_task</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1aa15a9833652fb506cb01f8e07113838b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1145,8 +1944,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="518" column="19"/>
-        <referencedby refid="classneforce_1_1thread__pool_1a1b2b9eae752b819105cc42a3bda89c21" compoundref="thread__pool_8hpp" startline="529" endline="532">submit_task</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="805" column="19"/>
+        <referencedby refid="structneforce_1_1thread__pool__executor_1a213b284178e7f78a9ef6082b52f7e2c8" compoundref="thread__pool_8hpp" startline="1187" endline="1190">neforce::thread_pool_executor::execute</referencedby>
+        <referencedby refid="classneforce_1_1thread__pool_1a1b2b9eae752b819105cc42a3bda89c21" compoundref="thread__pool_8hpp" startline="816" endline="819">submit_task</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread__pool_1a1b2b9eae752b819105cc42a3bda89c21" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1216,11 +2016,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="529" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="529" bodyend="532"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="816" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="816" bodyend="819"/>
         <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
         <references refid="classneforce_1_1thread__pool_1aa15a9833652fb506cb01f8e07113838b">submit_task</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1thread__pool_1a2ee142b23fd7fe7407647fc9cb85517c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a4e975173baa10a1c410da8c86e5c01b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename Func</type>
@@ -1233,12 +2034,12 @@
         </templateparamlist>
         <type><ref refid="structneforce_1_1submit__result" kindref="compound">submit_result</ref>&lt; <ref refid="group___invoke_function_1ga2d367d0c6ab0c690c67d0091d8e83c3b" kindref="member">invoke_result_t</ref>&lt; Func, Args... &gt; &gt;</type>
         <definition>submit_result&lt; invoke_result_t&lt; Func, Args... &gt; &gt; neforce::thread_pool::submit_after</definition>
-        <argsstring>(int64_t delay_ms, priority_type priority, Func &amp;&amp;func, Args &amp;&amp;... args)</argsstring>
+        <argsstring>(milliseconds delay, priority_type priority, Func &amp;&amp;func, Args &amp;&amp;... args)</argsstring>
         <name>submit_after</name>
         <qualifiedname>neforce::thread_pool::submit_after</qualifiedname>
         <param>
-          <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
-          <declname>delay_ms</declname>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>delay</declname>
         </param>
         <param>
           <type><ref refid="classneforce_1_1thread__pool_1a00d494b5d7ab26495ccd38dc3120ef47" kindref="member">priority_type</ref></type>
@@ -1275,10 +2076,10 @@
 </parameterlist>
 <parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>delay_ms</parametername>
+<parametername>delay</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>延迟时间（毫秒） </para>
+<para>延迟时间 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -1312,10 +2113,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="545" column="19"/>
-        <referencedby refid="classneforce_1_1thread__pool_1afbe2493d5c65f7dadd5ade8dedd179c9" compoundref="thread__pool_8hpp" startline="558" endline="561">submit_after</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="832" column="19"/>
+        <referencedby refid="structneforce_1_1thread__pool__executor_1a7521471f929c4a7885ab2b99227ffc28" compoundref="thread__pool_8hpp" startline="1199" endline="1207">neforce::thread_pool_executor::schedule_at</referencedby>
+        <referencedby refid="classneforce_1_1thread__pool_1a4056985a83dffd6974a6c1b8a12df76a" compoundref="thread__pool_8hpp" startline="845" endline="848">submit_after</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1thread__pool_1afbe2493d5c65f7dadd5ade8dedd179c9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a4056985a83dffd6974a6c1b8a12df76a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename Func</type>
@@ -1328,12 +2130,12 @@
         </templateparamlist>
         <type><ref refid="structneforce_1_1submit__result" kindref="compound">submit_result</ref>&lt; <ref refid="group___invoke_function_1ga2d367d0c6ab0c690c67d0091d8e83c3b" kindref="member">invoke_result_t</ref>&lt; Func, Args... &gt; &gt;</type>
         <definition>submit_result&lt; invoke_result_t&lt; Func, Args... &gt; &gt; neforce::thread_pool::submit_after</definition>
-        <argsstring>(int64_t delay_ms, Func &amp;&amp;func, Args &amp;&amp;... args)</argsstring>
+        <argsstring>(int64_t delay, Func &amp;&amp;func, Args &amp;&amp;... args)</argsstring>
         <name>submit_after</name>
         <qualifiedname>neforce::thread_pool::submit_after</qualifiedname>
         <param>
-          <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
-          <declname>delay_ms</declname>
+          <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
+          <declname>delay</declname>
         </param>
         <param>
           <type>Func &amp;&amp;</type>
@@ -1366,10 +2168,10 @@
 </parameterlist>
 <parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>delay_ms</parametername>
+<parametername>delay</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>延迟时间（毫秒） </para>
+<para>延迟时间 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -1395,11 +2197,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="558" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="558" bodyend="561"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="845" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="845" bodyend="848"/>
         <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
-        <references refid="classneforce_1_1thread__pool_1a2ee142b23fd7fe7407647fc9cb85517c">submit_after</references>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
+        <references refid="classneforce_1_1thread__pool_1a4e975173baa10a1c410da8c86e5c01b7">submit_after</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1thread__pool_1a81e010fc43be11e8d51eb665fbbdb2d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1aa710f1ebb7054719a90f096de2f7e028" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename Func</type>
@@ -1410,14 +2213,14 @@
             <defname>Args</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classneforce_1_1thread__pool_1a75d40a5a7990975876ce03d2d443a5bb" kindref="member">periodic_token</ref></type>
+        <type><ref refid="classneforce_1_1thread__pool_1ae74c79c0b566fa7f089c33e179b986e8" kindref="member">periodic_token</ref></type>
         <definition>periodic_token neforce::thread_pool::submit_every</definition>
-        <argsstring>(int64_t interval_ms, priority_type priority, Func &amp;&amp;func, Args &amp;&amp;... args)</argsstring>
+        <argsstring>(milliseconds interval, priority_type priority, Func &amp;&amp;func, Args &amp;&amp;... args)</argsstring>
         <name>submit_every</name>
         <qualifiedname>neforce::thread_pool::submit_every</qualifiedname>
         <param>
-          <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
-          <declname>interval_ms</declname>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>interval</declname>
         </param>
         <param>
           <type><ref refid="classneforce_1_1thread__pool_1a00d494b5d7ab26495ccd38dc3120ef47" kindref="member">priority_type</ref></type>
@@ -1454,10 +2257,10 @@
 </parameterlist>
 <parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>interval_ms</parametername>
+<parametername>interval</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>执行间隔（毫秒） </para>
+<para>执行间隔 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -1485,16 +2288,16 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>周期性任务令牌，用于取消任务 </para>
+<simplesect kind="return"><para>周期性任务信号，emit() 即取消任务 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="574" column="20"/>
-        <referencedby refid="classneforce_1_1thread__pool_1a316fe5971cf12b56091a85fa45b7bf0f" compoundref="thread__pool_8hpp" startline="586" endline="589">submit_every</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="861" column="20"/>
+        <referencedby refid="classneforce_1_1thread__pool_1a09b1d3b7f68908517d652b4ee581017a" compoundref="thread__pool_8hpp" startline="873" endline="876">submit_every</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1thread__pool_1a316fe5971cf12b56091a85fa45b7bf0f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a09b1d3b7f68908517d652b4ee581017a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename Func</type>
@@ -1505,14 +2308,14 @@
             <defname>Args</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="classneforce_1_1thread__pool_1a75d40a5a7990975876ce03d2d443a5bb" kindref="member">periodic_token</ref></type>
+        <type><ref refid="classneforce_1_1thread__pool_1ae74c79c0b566fa7f089c33e179b986e8" kindref="member">periodic_token</ref></type>
         <definition>periodic_token neforce::thread_pool::submit_every</definition>
-        <argsstring>(int64_t interval_ms, Func &amp;&amp;func, Args &amp;&amp;... args)</argsstring>
+        <argsstring>(milliseconds interval, Func &amp;&amp;func, Args &amp;&amp;... args)</argsstring>
         <name>submit_every</name>
         <qualifiedname>neforce::thread_pool::submit_every</qualifiedname>
         <param>
-          <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
-          <declname>interval_ms</declname>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>interval</declname>
         </param>
         <param>
           <type>Func &amp;&amp;</type>
@@ -1545,10 +2348,10 @@
 </parameterlist>
 <parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>interval_ms</parametername>
+<parametername>interval</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>执行间隔（毫秒） </para>
+<para>执行间隔 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -1568,15 +2371,118 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>周期性任务令牌，用于取消任务 </para>
+<simplesect kind="return"><para>周期性任务信号，emit() 即取消任务 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="586" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="586" bodyend="589"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="873" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="873" bodyend="876"/>
         <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
-        <references refid="classneforce_1_1thread__pool_1a81e010fc43be11e8d51eb665fbbdb2d4">submit_every</references>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
+        <references refid="classneforce_1_1thread__pool_1aa710f1ebb7054719a90f096de2f7e028">submit_every</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a76d870889c08700de3b22c7642d75e22" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::thread_pool::wait_for</definition>
+        <argsstring>(future&lt; T &gt; &amp;result)</argsstring>
+        <name>wait_for</name>
+        <qualifiedname>neforce::thread_pool::wait_for</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1future" kindref="compound">future</ref>&lt; T &gt; &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>等待任务结果，等待期间代为执行池内任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务返回值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要等待的任务 future </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>任务的返回值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="908" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="908" bodyend="911"/>
+        <references refid="group___async_1ggaf9cba7882097ae4b1058450190d9dd8dab2fdab230a2c39f3595a947861863cb7" compoundref="future_8hpp" startline="83">ready</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1a22190ac78f859bfc079060289e916054" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Iterator</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void neforce::thread_pool::wait_for_all</definition>
+        <argsstring>(Iterator first, Iterator last)</argsstring>
+        <name>wait_for_all</name>
+        <qualifiedname>neforce::thread_pool::wait_for_all</qualifiedname>
+        <param>
+          <type>Iterator</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>Iterator</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>等待一组任务结果，等待期间代为执行池内任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Iterator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>future 迭代器类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>起始迭代器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结束迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="920" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="920" bodyend="932"/>
+        <references refid="group___async_1ggaf9cba7882097ae4b1058450190d9dd8dab2fdab230a2c39f3595a947861863cb7" compoundref="future_8hpp" startline="83">ready</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1592,69 +2498,110 @@
 </listitem></itemizedlist>
 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="313" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="313" bodyend="611"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="378" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="378" bodyend="933"/>
     <listofallmembers>
-      <member refid="classneforce_1_1thread__pool_1acdf3390238c2ca4f4f2a7c3e5966edb5" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>cancel_periodic_task</name></member>
+      <member refid="classneforce_1_1thread__pool_1a49ecdaff0533d90412968787984594a3" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>acquire_slot</name></member>
+      <member refid="classneforce_1_1thread__pool_1aca9db214a88bbbc82ae35094e54e40da" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>affinity_enabled_</name></member>
+      <member refid="classneforce_1_1thread__pool_1aaf9c3b3ba972a6f80bd813d25765af9a" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>allowed_cpus_</name></member>
+      <member refid="classneforce_1_1thread__pool_1abe65f108de2cda950219cdf23fe7e33d" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>apply_affinity</name></member>
+      <member refid="classneforce_1_1thread__pool_1a1fa4566354cc23f29184d3aed34a0c73" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>arm_liveness_tick</name></member>
+      <member refid="classneforce_1_1thread__pool_1a6da84cf298aed7bf093c2315a8a8b12e" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>attached_workers_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a53b2d4e909270dc900673f19701da667" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>cancel_task</name></member>
       <member refid="classneforce_1_1thread__pool_1a0295529204f6345ab24e817876080a8b" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>configured_steal_batch_</name></member>
       <member refid="classneforce_1_1thread__pool_1a4112f1d368067476e27fd4e0d13d0946" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>configured_steal_strategy_</name></member>
-      <member refid="classneforce_1_1thread__pool_1a44f30af5f6812f3cd69242764c62c98a" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>exit_cond_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a5126d26a45b134711b7463021d7c5d74" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>cpu_affinity</name></member>
+      <member refid="classneforce_1_1thread__pool_1a758d12e0ed6cb461813424c0ab75bb0e" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>dispatch_task</name></member>
+      <member refid="classneforce_1_1thread__pool_1a862a5262d4e51cd5acbc565e0efeee22" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>execute_task</name></member>
       <member refid="classneforce_1_1thread__pool_1a586e9da323411a5ae9149d1c46a35f63" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>generate_task_id</name></member>
-      <member refid="classneforce_1_1thread__pool_1a268200e993813afb60a030860a51267d" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>global_queue_</name></member>
-      <member refid="classneforce_1_1thread__pool_1aa16c8417986ed580f3e66d6d5cdf7d88" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>global_task_count_</name></member>
+      <member refid="group___executor_1gaa9726d3678c12da27df1a2453fc09c2f" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>get_executor</name></member>
+      <member refid="classneforce_1_1thread__pool_1a6a06a78804401c7b176a3a0566c5cddd" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>global_queue_</name></member>
+      <member refid="classneforce_1_1thread__pool_1add02270b745450a18cc8d68c7ccf166b" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>help_until_ready</name></member>
+      <member refid="classneforce_1_1thread__pool_1a4148fc161205891d50fe03ab09b8bb65" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>helpers_waiting_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a504fc18f812ef118a218878141b4a8c9" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>hold_warm_spin</name></member>
       <member refid="classneforce_1_1thread__pool_1a392ca392802bd73f59cea1f4744bfffd" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>id_type</name></member>
-      <member refid="classneforce_1_1thread__pool_1a158b537d01ba37f9b5735d4fdbe254b2" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>idle_thread_size_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a950f671e2f85c46f1672f2bca4ff77e0" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>idle_workers_</name></member>
       <member refid="classneforce_1_1thread__pool_1ad012851537ddf33466ae05924e805089" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>init_thread_size_</name></member>
       <member refid="classneforce_1_1thread__pool_1a881d3f9b0ed3ef339e87291b8041b812" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>is_running_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a74f54e0c60fc609688210fc4671911cf" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>last_wake_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a2bc56ca4450f3b45a39b877bd863ca14" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>liveness_armed_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a192b598e1383c1bccaeb71cc767047ef" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>liveness_completed_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a2f01aa3f4cd387e57036ba797dd08714" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>liveness_tick</name></member>
+      <member refid="classneforce_1_1thread__pool_1a7d62d30e5f7186d0826d037f9cf414cd" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>make_task_info</name></member>
       <member refid="classneforce_1_1thread__pool_1a2fc2309785c39e9f5d201b2f30619b51" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>max_idle_seconds</name></member>
-      <member refid="classneforce_1_1thread__pool_1a0eac490c5cf40aa9c899e5ae1adeaa72" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>max_thread_threshhold</name></member>
+      <member refid="classneforce_1_1thread__pool_1ac2f773d2eebfa16b63054463b582bff0" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>max_thread_threshold</name></member>
       <member refid="classneforce_1_1thread__pool_1a2f121eac4e93944cbd5ea1e5c53a7646" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>mode</name></member>
       <member refid="classneforce_1_1thread__pool_1a0bbaa6de5e76e346b9cc32502ea3befa" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>next_task_id_</name></member>
       <member refid="classneforce_1_1thread__pool_1af06a1d9a28087b4fb09fce20fb5ddc09" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>numa_nodes_</name></member>
       <member refid="classneforce_1_1thread__pool_1a5d30fa09bfe16c6090498f6dee6e397a" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>operator=</name></member>
       <member refid="classneforce_1_1thread__pool_1a1b1aaf6b48bc6251ab7e5267130c998a" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>operator=</name></member>
-      <member refid="classneforce_1_1thread__pool_1a75d40a5a7990975876ce03d2d443a5bb" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>periodic_token</name></member>
+      <member refid="classneforce_1_1thread__pool_1ae97eb1df838c143dd984496174e1bd8d" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>parked_workers_</name></member>
+      <member refid="classneforce_1_1thread__pool_1aae6f42fe36699551fc95d15bc17803f8" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>pending_tasks_</name></member>
+      <member refid="classneforce_1_1thread__pool_1ae74c79c0b566fa7f089c33e179b986e8" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>periodic_token</name></member>
       <member refid="classneforce_1_1thread__pool_1a3a8a5b36a24eaba5da3ed964b2730aef" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>pool_mode</name></member>
       <member refid="classneforce_1_1thread__pool_1a88e7af7d4ad4ecf6b96e08dfac8dac47" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>pool_mode_</name></member>
+      <member refid="classneforce_1_1thread__pool_1aced664dfe020b8870e41ab14e7908830" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>post_task</name></member>
+      <member refid="classneforce_1_1thread__pool_1a09fbb9af9b468bcacf8668b2daccc12f" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>post_task</name></member>
+      <member refid="classneforce_1_1thread__pool_1ae58a977cc4a9a9eac49ec7bef7d50008" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>prewarm_dispatch</name></member>
+      <member refid="classneforce_1_1thread__pool_1a4f979f810cb3338df33540062a3d7bc6" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>priority_active_</name></member>
       <member refid="classneforce_1_1thread__pool_1a3e7c24f10fc002fb9f68f75560cd3edb" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>priority_mtx_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a6bb327fb3fa1d9b0c0fa2af56f15faf8" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>priority_pending_</name></member>
       <member refid="classneforce_1_1thread__pool_1a18df007fc54ff3431866d153e8bf877e" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>priority_queue_</name></member>
       <member refid="classneforce_1_1thread__pool_1a00d494b5d7ab26495ccd38dc3120ef47" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>priority_type</name></member>
+      <member refid="classneforce_1_1thread__pool_1ad772774941f42dff91ecce03fdf9bec1" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>publish_local_size</name></member>
+      <member refid="classneforce_1_1thread__pool_1a312e81049b926ff3cd41fb4a9ab32669" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>reset_worker_index</name></member>
       <member refid="classneforce_1_1thread__pool_1ae481bc1b668cc251a8eb0b62815577ca" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>running</name></member>
+      <member refid="classneforce_1_1thread__pool_1ac9760e2f5b8284bbc78813e003fc3502" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>scaler_function</name></member>
+      <member refid="classneforce_1_1thread__pool_1a7deb27d04115a4637b2cfbca2304f8ef" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>scaler_stop_</name></member>
+      <member refid="classneforce_1_1thread__pool_1af9a57ba7300318871409fe88e4c07d77" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>scaler_thread_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a55526c95eda35de16bf447e99788c901" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>set_cpu_affinity</name></member>
       <member refid="classneforce_1_1thread__pool_1a4cf077d1cb342abee27f84c8122ee4e8" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>set_mode</name></member>
       <member refid="classneforce_1_1thread__pool_1a7c7a6349d111d835a7f70420fa8364a3" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>set_steal_mode</name></member>
-      <member refid="classneforce_1_1thread__pool_1a89bde7b7fce55fd83721dd12dffd117f" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>set_task_threshhold</name></member>
-      <member refid="classneforce_1_1thread__pool_1aa71babafbfd6fa8bd458f233d5deb0f5" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>set_thread_threshhold</name></member>
+      <member refid="classneforce_1_1thread__pool_1a528eb9af8f5053c90f8a09c04dc88bbe" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>set_task_threshold</name></member>
+      <member refid="classneforce_1_1thread__pool_1a98dc6b346859bab9227c0dfcf94b82cb" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>set_task_tracking</name></member>
+      <member refid="classneforce_1_1thread__pool_1a99f81c883c036c4d4904ffdc43612266" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>set_thread_threshold</name></member>
+      <member refid="classneforce_1_1thread__pool_1a6bd543044de7ab59986fc56fa0be9f41" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>set_warmup_window</name></member>
+      <member refid="classneforce_1_1thread__pool_1a60e168b7074831dcb51ca88538e35246" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>spawn_worker</name></member>
       <member refid="classneforce_1_1thread__pool_1aedb99ec1bd6102eb4d6a3588e053b431" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>start</name></member>
       <member refid="classneforce_1_1thread__pool_1af161059b96d92ef28f4ff7a906c6252a" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>statistics</name></member>
       <member refid="classneforce_1_1thread__pool_1a0f92950ed9d812cfd4c8119b5486e632" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>statistics_unsafe</name></member>
       <member refid="classneforce_1_1thread__pool_1a312122d2fbfddf3fe60bd095d5214ded" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>steal_strategy</name></member>
-      <member refid="classneforce_1_1thread__pool_1ac7f59edb42faa89c91c1526d44778975" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>steal_worker_count_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a3b620476eff34fb5e6b4b542190e9856" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>steal_worker_count_</name></member>
       <member refid="classneforce_1_1thread__pool_1a50cfc595775ccccf3e766e98990ae9d4" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>stop</name></member>
-      <member refid="classneforce_1_1thread__pool_1a2ee142b23fd7fe7407647fc9cb85517c" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>submit_after</name></member>
-      <member refid="classneforce_1_1thread__pool_1afbe2493d5c65f7dadd5ade8dedd179c9" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>submit_after</name></member>
-      <member refid="classneforce_1_1thread__pool_1a81e010fc43be11e8d51eb665fbbdb2d4" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>submit_every</name></member>
-      <member refid="classneforce_1_1thread__pool_1a316fe5971cf12b56091a85fa45b7bf0f" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>submit_every</name></member>
+      <member refid="classneforce_1_1thread__pool_1a4e975173baa10a1c410da8c86e5c01b7" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>submit_after</name></member>
+      <member refid="classneforce_1_1thread__pool_1a4056985a83dffd6974a6c1b8a12df76a" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>submit_after</name></member>
+      <member refid="classneforce_1_1thread__pool_1aa710f1ebb7054719a90f096de2f7e028" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>submit_every</name></member>
+      <member refid="classneforce_1_1thread__pool_1a09b1d3b7f68908517d652b4ee581017a" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>submit_every</name></member>
       <member refid="classneforce_1_1thread__pool_1aa15a9833652fb506cb01f8e07113838b" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>submit_task</name></member>
       <member refid="classneforce_1_1thread__pool_1a1b2b9eae752b819105cc42a3bda89c21" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>submit_task</name></member>
-      <member refid="classneforce_1_1thread__pool_1ada6f032c4d92f4464dba47810aca7283" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>task_max_threshhold</name></member>
-      <member refid="classneforce_1_1thread__pool_1a16633187cb0cfbf57a09ee903406a00e" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>task_threshhold_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a66682ac5c93c6ee3f726c265613b2eae" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>take_batch</name></member>
+      <member refid="classneforce_1_1thread__pool_1a9ef105c3c473d225234aedeede5be97a" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>take_task</name></member>
+      <member refid="classneforce_1_1thread__pool_1a00d9bbafc8191f4a4140f2d4e4faf369" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>task_max_threshold</name></member>
+      <member refid="classneforce_1_1thread__pool_1a850594ca69163befcd11be4d0cff696a" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>task_threshold_</name></member>
+      <member refid="classneforce_1_1thread__pool_1aa99271049a20774af1b239412f9ecd0f" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>task_tracking</name></member>
+      <member refid="classneforce_1_1thread__pool_1ae57b8638d1eb91f90a88a5e48bc35881" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>task_tracking_enabled_</name></member>
       <member refid="classneforce_1_1thread__pool_1a585c356e4cb96377773a2f35d2326245" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>task_type</name></member>
-      <member refid="classneforce_1_1thread__pool_1aafc4b196572e11f6dba384e43f455a97" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>thread_function</name></member>
+      <member refid="classneforce_1_1thread__pool_1a9c0dc05dc3cbd9fc1b75f70ed38a1f95" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>thread_function</name></member>
       <member refid="classneforce_1_1thread__pool_1a312e1a7fd2fe58bbab272e524cb12022" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>thread_pool</name></member>
       <member refid="classneforce_1_1thread__pool_1a4b33c2178355a7795451e266d72a79b8" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>thread_pool</name></member>
       <member refid="classneforce_1_1thread__pool_1a7e0036161f24ccf58796d52d2ced5f4e" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>thread_pool</name></member>
-      <member refid="classneforce_1_1thread__pool_1a39bf528d0e96e73c43470c0eea5643df" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>thread_threshhold_</name></member>
-      <member refid="classneforce_1_1thread__pool_1a3cd89634f65e60e589157308c112308a" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>threads_map_</name></member>
-      <member refid="classneforce_1_1thread__pool_1a9c6e59ba3c4b979a8f2f3cc6e55a6875" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>timer_</name></member>
-      <member refid="classneforce_1_1thread__pool_1a153ec65b6b3f3e377b6507fe7a9e8936" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>total_completed_tasks_</name></member>
-      <member refid="classneforce_1_1thread__pool_1a7b844f7c5b9fbf3a9d7f7eb731578553" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>total_stolen_tasks_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a0e8705c0fc750a9c748d88bccbb21f8a" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>thread_threshold_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a6444a77bdea0d82c85b34825962dc43f" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>timer_</name></member>
       <member refid="classneforce_1_1thread__pool_1aef5ee9c36bbfc2fbf00c9c0848995f13" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>total_submitted_tasks_</name></member>
       <member refid="classneforce_1_1thread__pool_1ab95163229a1ae819dc62496ed907dba2" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>try_steal_task</name></member>
+      <member refid="classneforce_1_1thread__pool_1a17c83e7b8b63732cc90c2ae906e68f03" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>try_take_priority</name></member>
       <member refid="classneforce_1_1thread__pool_1a6a776b1226de5813c9d2c0239c94a761" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>wait</name></member>
-      <member refid="classneforce_1_1thread__pool_1adc809409d91bb21d52ff06daaedfe1ff" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>work_available_</name></member>
-      <member refid="classneforce_1_1thread__pool_1ad30800b42209d25e2a3772da783946cc" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>work_available_mtx_</name></member>
-      <member refid="classneforce_1_1thread__pool_1ab960748165dbe880d30f6fa71d8f15f9" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>worker_contexts_</name></member>
-      <member refid="classneforce_1_1thread__pool_1a4478f0bbc972160c3ee11d756fb21007" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>worker_contexts_mtx_</name></member>
-      <member refid="classneforce_1_1thread__pool_1a5984c9846e008f17d8094d8de3dd6b27" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>worker_contexts_ptr_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a76d870889c08700de3b22c7642d75e22" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>wait_for</name></member>
+      <member refid="classneforce_1_1thread__pool_1a22190ac78f859bfc079060289e916054" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>wait_for_all</name></member>
+      <member refid="classneforce_1_1thread__pool_1af93ed4382055a1937ecf144271e995f9" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>wake_word_</name></member>
+      <member refid="classneforce_1_1thread__pool_1ae1de944afe0e2d9d1d46959e903cce49" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>wake_workers</name></member>
+      <member refid="classneforce_1_1thread__pool_1ac7a712fa5f20f215efb76b45baeb1f5e" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>warm_deadline_</name></member>
+      <member refid="classneforce_1_1thread__pool_1ae54babf32b7a9d8d8d31a6e59c7c9639" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>warm_owner_</name></member>
+      <member refid="classneforce_1_1thread__pool_1aeaea8ddfa21ab242d7b7e57f06556a8c" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>warmup_window</name></member>
+      <member refid="classneforce_1_1thread__pool_1a182515fb3dc754e35487a782fff0bd79" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>warmup_window_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a031daac66faa80c676fc34ed11deeb4b" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>worker_cleanup</name></member>
+      <member refid="classneforce_1_1thread__pool_1a728e35fe91dc89dc6c5373ba9ebb9261" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>worker_index_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a0a9cb053baac5b4ded51a7f7f7c2473a" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>worker_slots_</name></member>
+      <member refid="classneforce_1_1thread__pool_1a261317795bedee25be9a48bb4da21043" prot="private" virt="non-virtual"><scope>neforce::thread_pool</scope><name>workers_mtx_</name></member>
       <member refid="classneforce_1_1thread__pool_1a73c2591891cd0554656ed73b17878dcb" prot="public" virt="non-virtual"><scope>neforce::thread_pool</scope><name>~thread_pool</name></member>
     </listofallmembers>
   </compounddef>

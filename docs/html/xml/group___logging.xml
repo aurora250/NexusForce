@@ -1,15 +1,17 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___logging" kind="group">
     <compoundname>Logging</compoundname>
     <title>日志系统</title>
     <innerclass refid="classneforce_1_1file__sink" prot="public">neforce::file_sink</innerclass>
     <innerclass refid="classneforce_1_1mdc" prot="public">neforce::mdc</innerclass>
+    <innerclass refid="structneforce_1_1source__location__storage" prot="public">neforce::source_location_storage</innerclass>
     <innerclass refid="structneforce_1_1log__event" prot="public">neforce::log_event</innerclass>
     <innerclass refid="classneforce_1_1log__formatter" prot="public">neforce::log_formatter</innerclass>
     <innerclass refid="classneforce_1_1log__sink" prot="public">neforce::log_sink</innerclass>
     <innerclass refid="classneforce_1_1console__sink" prot="public">neforce::console_sink</innerclass>
     <innerclass refid="classneforce_1_1syslog__sink" prot="public">neforce::syslog_sink</innerclass>
+    <innerclass refid="structneforce_1_1logger__statistics" prot="public">neforce::logger_statistics</innerclass>
     <innerclass refid="classneforce_1_1logger" prot="public">neforce::logger</innerclass>
     <innerclass refid="classneforce_1_1logger__registry" prot="public">neforce::logger_registry</innerclass>
     <sectiondef kind="user-defined">
@@ -19,7 +21,6 @@
       <memberdef kind="define" id="group___logging_1gabec902df54b5c5dc12363add6b0033f1" prot="public" static="no">
         <name>NEFORCE_LOG_TRACE</name>
         <param><defname>msg</defname></param>
-        <initializer>NEFORCE_LOG_BODY(_NEFORCE log_level::TRACE, msg)</initializer>
         <briefdescription>
 <para>使用根 Logger 输出 TRACE 级别日志 </para>
         </briefdescription>
@@ -37,13 +38,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="331" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="331" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="464" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="464" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga205e2dc039acdf4eb046d0fa5628681b" prot="public" static="no">
         <name>NEFORCE_LOGF_TRACE</name>
         <param><defname>msg</defname></param>
         <param><defname>...</defname></param>
-        <initializer>NEFORCE_LOGF_BODY(_NEFORCE log_level::TRACE, msg, __VA_ARGS__)</initializer>
         <briefdescription>
 <para>使用根 Logger 输出格式化 TRACE 级别日志 </para>
         </briefdescription>
@@ -69,16 +69,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="337" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="337" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="470" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="470" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gaec43ecd59b7b181238a4b7d636fdacc5" prot="public" static="no">
         <name>NEFORCE_LOG_TRACE_IF</name>
         <param><defname>cond</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                      \
-    if (cond)                                             \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::TRACE, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>条件输出 TRACE 日志：仅当 cond 为 true 时输出 </para>
         </briefdescription>
@@ -104,17 +100,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="343" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="343" bodyend="347"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="476" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="476" bodyend="480"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga0ad95471e6bb516242c1168b0082dd2e" prot="public" static="no">
         <name>NEFORCE_LOG_TRACE_EVERY_N</name>
         <param><defname>n</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                      \
-    static size_t _c = 0;                                 \
-    if (++_c % n == 1)                                    \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::TRACE, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>频率控制 TRACE 日志：每 n 次调用输出 1 次 </para>
         </briefdescription>
@@ -140,17 +131,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="353" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="353" bodyend="358"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="486" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="486" bodyend="491"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga1a86428dfb96b8a1f617c308c6890474" prot="public" static="no">
         <name>NEFORCE_LOG_TRACE_FIRST_N</name>
         <param><defname>n</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                      \
-    static size_t _c = 0;                                 \
-    if (_c++ &lt; n)                                         \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::TRACE, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>次数限制 TRACE 日志：仅前 n 次调用输出 </para>
         </briefdescription>
@@ -176,12 +162,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="364" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="364" bodyend="369"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="497" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="497" bodyend="502"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga468b51d53845d91c650bd64ec383f2db" prot="public" static="no">
         <name>NEFORCE_LOG_DEBUG</name>
         <param><defname>msg</defname></param>
-        <initializer>NEFORCE_LOG_BODY(_NEFORCE log_level::DEBUG, msg)</initializer>
         <briefdescription>
 <para>使用根 Logger 输出 DEBUG 级别日志 </para>
         </briefdescription>
@@ -199,13 +184,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="384" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="384" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="517" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="517" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gab0e8fba229c12c4e4d8b4d62032564ad" prot="public" static="no">
         <name>NEFORCE_LOGF_DEBUG</name>
         <param><defname>msg</defname></param>
         <param><defname>...</defname></param>
-        <initializer>NEFORCE_LOGF_BODY(_NEFORCE log_level::DEBUG, msg, __VA_ARGS__)</initializer>
         <briefdescription>
 <para>使用根 Logger 输出格式化 DEBUG 级别日志 </para>
         </briefdescription>
@@ -231,16 +215,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="390" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="390" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="523" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="523" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gad78914ba618f813d427c006a696196fc" prot="public" static="no">
         <name>NEFORCE_LOG_DEBUG_IF</name>
         <param><defname>cond</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                      \
-    if (cond)                                             \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::DEBUG, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>条件输出 DEBUG 日志：仅当 cond 为 true 时输出 </para>
         </briefdescription>
@@ -266,17 +246,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="396" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="396" bodyend="400"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="529" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="529" bodyend="533"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga2537df01328e4f925ba3ac1c87119bbc" prot="public" static="no">
         <name>NEFORCE_LOG_DEBUG_EVERY_N</name>
         <param><defname>n</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                      \
-    static size_t _c = 0;                                 \
-    if (++_c % n == 1)                                    \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::DEBUG, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>频率控制 DEBUG 日志：每 n 次调用输出 1 次 </para>
         </briefdescription>
@@ -302,17 +277,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="406" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="406" bodyend="411"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="539" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="539" bodyend="544"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga0e501f023a22db26f0144b8d89a037a9" prot="public" static="no">
         <name>NEFORCE_LOG_DEBUG_FIRST_N</name>
         <param><defname>n</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                      \
-    static size_t _c = 0;                                 \
-    if (_c++ &lt; n)                                         \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::DEBUG, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>次数限制 DEBUG 日志：仅前 n 次调用输出 </para>
         </briefdescription>
@@ -338,12 +308,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="417" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="417" bodyend="422"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="550" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="550" bodyend="555"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga27b4cb862a667f280c3651389e1bc377" prot="public" static="no">
         <name>NEFORCE_LOG_INFO</name>
         <param><defname>msg</defname></param>
-        <initializer>NEFORCE_LOG_BODY(_NEFORCE log_level::INFO, msg)</initializer>
         <briefdescription>
 <para>使用根 Logger 输出 INFO 级别日志 </para>
         </briefdescription>
@@ -361,13 +330,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="437" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="437" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="570" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="570" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gaea0b2b242d3f8aff3958d20f9c998fc3" prot="public" static="no">
         <name>NEFORCE_LOGF_INFO</name>
         <param><defname>msg</defname></param>
         <param><defname>...</defname></param>
-        <initializer>NEFORCE_LOGF_BODY(_NEFORCE log_level::INFO, msg, __VA_ARGS__)</initializer>
         <briefdescription>
 <para>使用根 Logger 输出格式化 INFO 级别日志 </para>
         </briefdescription>
@@ -393,16 +361,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="443" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="443" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="576" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="576" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga6fcde01aea971cc852ae3a5c378dd85d" prot="public" static="no">
         <name>NEFORCE_LOG_INFO_IF</name>
         <param><defname>cond</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                     \
-    if (cond)                                            \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::INFO, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>条件输出 INFO 日志：仅当 cond 为 true 时输出 </para>
         </briefdescription>
@@ -428,17 +392,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="449" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="449" bodyend="453"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="582" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="582" bodyend="586"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gaac465b849dff08cb370b5ea7d633f48c" prot="public" static="no">
         <name>NEFORCE_LOG_INFO_EVERY_N</name>
         <param><defname>n</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                     \
-    static size_t _c = 0;                                \
-    if (++_c % n == 1)                                   \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::INFO, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>频率控制 INFO 日志：每 n 次调用输出 1 次 </para>
         </briefdescription>
@@ -464,17 +423,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="459" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="459" bodyend="464"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="592" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="592" bodyend="597"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga268c74aad343d89f18a44d7c4892acba" prot="public" static="no">
         <name>NEFORCE_LOG_INFO_FIRST_N</name>
         <param><defname>n</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                     \
-    static size_t _c = 0;                                \
-    if (_c++ &lt; n)                                        \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::INFO, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>次数限制 INFO 日志：仅前 n 次调用输出 </para>
         </briefdescription>
@@ -500,12 +454,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="470" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="470" bodyend="475"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="603" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="603" bodyend="608"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga1d0f76ad379d9e5855530e0467d217b2" prot="public" static="no">
         <name>NEFORCE_LOG_WARN</name>
         <param><defname>msg</defname></param>
-        <initializer>NEFORCE_LOG_BODY(_NEFORCE log_level::WARN, msg)</initializer>
         <briefdescription>
 <para>使用根 Logger 输出 WARN 级别日志 </para>
         </briefdescription>
@@ -523,13 +476,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="490" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="490" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="623" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="623" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga2aff8d140fabdbfc10e6a300fc493a2c" prot="public" static="no">
         <name>NEFORCE_LOGF_WARN</name>
         <param><defname>msg</defname></param>
         <param><defname>...</defname></param>
-        <initializer>NEFORCE_LOGF_BODY(_NEFORCE log_level::WARN, msg, __VA_ARGS__)</initializer>
         <briefdescription>
 <para>使用根 Logger 输出格式化 WARN 级别日志 </para>
         </briefdescription>
@@ -555,16 +507,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="496" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="496" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="629" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="629" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga19834283421899bc5b46417632999360" prot="public" static="no">
         <name>NEFORCE_LOG_WARN_IF</name>
         <param><defname>cond</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                     \
-    if ((cond))                                          \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::WARN, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>条件输出 WARN 日志：仅当 cond 为 true 时输出 </para>
         </briefdescription>
@@ -590,17 +538,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="502" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="502" bodyend="506"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="635" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="635" bodyend="639"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gadcde1f08b23ad4fe04495c346b40c3d9" prot="public" static="no">
         <name>NEFORCE_LOG_WARN_EVERY_N</name>
         <param><defname>n</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                     \
-    static size_t _c = 0;                                \
-    if (++_c % n == 1)                                   \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::WARN, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>频率控制 WARN 日志：每 n 次调用输出 1 次 </para>
         </briefdescription>
@@ -626,17 +569,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="512" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="512" bodyend="517"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="645" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="645" bodyend="650"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gae0265aade0c0cc66e8cd7134cf9e6ee4" prot="public" static="no">
         <name>NEFORCE_LOG_WARN_FIRST_N</name>
         <param><defname>n</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                     \
-    static size_t _c = 0;                                \
-    if (_c++ &lt; n)                                        \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::WARN, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>次数限制 WARN 日志：仅前 n 次调用输出 </para>
         </briefdescription>
@@ -662,12 +600,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="523" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="523" bodyend="528"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="656" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="656" bodyend="661"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga860927111c67a1231d2dd479fb141262" prot="public" static="no">
         <name>NEFORCE_LOG_ERROR</name>
         <param><defname>msg</defname></param>
-        <initializer>NEFORCE_LOG_BODY(_NEFORCE log_level::ERROR, msg)</initializer>
         <briefdescription>
 <para>使用根 Logger 输出 ERROR 级别日志 </para>
         </briefdescription>
@@ -685,13 +622,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="543" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="543" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="676" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="676" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gaa22a88c22e6166ca5d9ac6c5664766c0" prot="public" static="no">
         <name>NEFORCE_LOGF_ERROR</name>
         <param><defname>msg</defname></param>
         <param><defname>...</defname></param>
-        <initializer>NEFORCE_LOGF_BODY(_NEFORCE log_level::ERROR, msg, __VA_ARGS__)</initializer>
         <briefdescription>
 <para>使用根 Logger 输出格式化 ERROR 级别日志 </para>
         </briefdescription>
@@ -717,16 +653,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="549" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="549" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="682" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="682" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga48f067483dce69c2c5d6d0428f9b91be" prot="public" static="no">
         <name>NEFORCE_LOG_ERROR_IF</name>
         <param><defname>cond</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                      \
-    if (cond)                                             \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::ERROR, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>条件输出 ERROR 日志：仅当 cond 为 true 时输出 </para>
         </briefdescription>
@@ -752,17 +684,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="555" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="555" bodyend="559"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="688" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="688" bodyend="692"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga9f07d37a3036646ee3bec83edcf692bd" prot="public" static="no">
         <name>NEFORCE_LOG_ERROR_EVERY_N</name>
         <param><defname>n</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                      \
-    static size_t _c = 0;                                 \
-    if (++_c % n == 1)                                    \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::ERROR, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>频率控制 ERROR 日志：每 n 次调用输出 1 次 </para>
         </briefdescription>
@@ -788,17 +715,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="565" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="565" bodyend="570"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="698" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="698" bodyend="703"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga4c00437d255155c75b601911a27bb807" prot="public" static="no">
         <name>NEFORCE_LOG_ERROR_FIRST_N</name>
         <param><defname>n</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                      \
-    static size_t _c = 0;                                 \
-    if (_c++ &lt; n)                                         \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::ERROR, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>次数限制 ERROR 日志：仅前 n 次调用输出 </para>
         </briefdescription>
@@ -824,12 +746,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="576" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="576" bodyend="581"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="709" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="709" bodyend="714"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga1c2c0a35fecf5c58de109043e82b279a" prot="public" static="no">
         <name>NEFORCE_LOG_FATAL</name>
         <param><defname>msg</defname></param>
-        <initializer>NEFORCE_LOG_BODY(_NEFORCE log_level::FATAL, msg)</initializer>
         <briefdescription>
 <para>使用根 Logger 输出 FATAL 级别日志 </para>
         </briefdescription>
@@ -847,13 +768,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="596" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="596" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="729" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="729" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga718477d579666c5e10cb5ac70c4211b7" prot="public" static="no">
         <name>NEFORCE_LOGF_FATAL</name>
         <param><defname>msg</defname></param>
         <param><defname>...</defname></param>
-        <initializer>NEFORCE_LOGF_BODY(_NEFORCE log_level::FATAL, msg, __VA_ARGS__)</initializer>
         <briefdescription>
 <para>使用根 Logger 输出格式化 FATAL 级别日志 </para>
         </briefdescription>
@@ -879,16 +799,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="602" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="602" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="735" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="735" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga1a50a299e61492535e1bfff3248e1f87" prot="public" static="no">
         <name>NEFORCE_LOG_FATAL_IF</name>
         <param><defname>cond</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                      \
-    if (cond)                                             \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::FATAL, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>条件输出 FATAL 日志：仅当 cond 为 true 时输出 </para>
         </briefdescription>
@@ -914,17 +830,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="608" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="608" bodyend="612"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="741" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="741" bodyend="745"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga3fd5d679fcca64104b1185ea80fbf354" prot="public" static="no">
         <name>NEFORCE_LOG_FATAL_EVERY_N</name>
         <param><defname>n</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                      \
-    static size_t _c = 0;                                 \
-    if (++_c % n == 1)                                    \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::FATAL, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>频率控制 FATAL 日志：每 n 次调用输出 1 次 </para>
         </briefdescription>
@@ -950,17 +861,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="618" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="618" bodyend="623"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="751" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="751" bodyend="756"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gae357b114cdf296b244c603d865fd100e" prot="public" static="no">
         <name>NEFORCE_LOG_FATAL_FIRST_N</name>
         <param><defname>n</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>do {                                                      \
-    static size_t _c = 0;                                 \
-    if (_c++ &lt; n)                                         \
-        NEFORCE_LOG_BODY(_NEFORCE log_level::FATAL, msg); \
-} while (false)</initializer>
         <briefdescription>
 <para>次数限制 FATAL 日志：仅前 n 次调用输出 </para>
         </briefdescription>
@@ -986,7 +892,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="629" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="629" bodyend="634"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="762" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="762" bodyend="767"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="user-defined">
@@ -997,7 +903,6 @@
         <name>NEFORCE_LOGGER_LOG_TRACE</name>
         <param><defname>name</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>NEFORCE_LOGGER_LOG_BODY(_NEFORCE log_level::TRACE, name, msg)</initializer>
         <briefdescription>
 <para>使用命名 Logger 输出 TRACE 级别日志 </para>
         </briefdescription>
@@ -1023,14 +928,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="661" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="661" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="794" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="794" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gaf312f5a54971c1fd0cce1f64bf19582b" prot="public" static="no">
         <name>NEFORCE_LOGGER_LOGF_TRACE</name>
         <param><defname>name</defname></param>
         <param><defname>msg</defname></param>
         <param><defname>...</defname></param>
-        <initializer>NEFORCE_LOGGER_LOGF_BODY(_NEFORCE log_level::TRACE, name, msg, __VA_ARGS__)</initializer>
         <briefdescription>
 <para>使用命名 Logger 输出格式化 TRACE 级别日志 </para>
         </briefdescription>
@@ -1064,13 +968,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="668" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="668" bodyend="669"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="801" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="801" bodyend="802"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga81a0650146f3642c904b60049d901789" prot="public" static="no">
         <name>NEFORCE_LOGGER_LOG_DEBUG</name>
         <param><defname>name</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>NEFORCE_LOGGER_LOG_BODY(_NEFORCE log_level::DEBUG, name, msg)</initializer>
         <briefdescription>
 <para>使用命名 Logger 输出 DEBUG 级别日志 </para>
         </briefdescription>
@@ -1096,14 +999,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="682" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="682" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="815" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="815" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga015c2a6807174c04aa5d7acc35b9479c" prot="public" static="no">
         <name>NEFORCE_LOGGER_LOGF_DEBUG</name>
         <param><defname>name</defname></param>
         <param><defname>msg</defname></param>
         <param><defname>...</defname></param>
-        <initializer>NEFORCE_LOGGER_LOGF_BODY(_NEFORCE log_level::DEBUG, name, msg, __VA_ARGS__)</initializer>
         <briefdescription>
 <para>使用命名 Logger 输出格式化 DEBUG 级别日志 </para>
         </briefdescription>
@@ -1137,13 +1039,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="689" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="689" bodyend="690"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="822" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="822" bodyend="823"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gab5e9877673557806fd9ba7d523d511f1" prot="public" static="no">
         <name>NEFORCE_LOGGER_LOG_INFO</name>
         <param><defname>name</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>NEFORCE_LOGGER_LOG_BODY(_NEFORCE log_level::INFO, name, msg)</initializer>
         <briefdescription>
 <para>使用命名 Logger 输出 INFO 级别日志 </para>
         </briefdescription>
@@ -1169,14 +1070,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="703" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="703" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="836" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="836" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gae48d86dee88321afaf6b5cd098e1653b" prot="public" static="no">
         <name>NEFORCE_LOGGER_LOGF_INFO</name>
         <param><defname>name</defname></param>
         <param><defname>msg</defname></param>
         <param><defname>...</defname></param>
-        <initializer>NEFORCE_LOGGER_LOGF_BODY(_NEFORCE log_level::INFO, name, msg, __VA_ARGS__)</initializer>
         <briefdescription>
 <para>使用命名 Logger 输出格式化 INFO 级别日志 </para>
         </briefdescription>
@@ -1210,13 +1110,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="710" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="710" bodyend="711"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="843" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="843" bodyend="844"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gaa8b508c88bc134f07c708e0dd67b62b6" prot="public" static="no">
         <name>NEFORCE_LOGGER_LOG_WARN</name>
         <param><defname>name</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>NEFORCE_LOGGER_LOG_BODY(_NEFORCE log_level::WARN, name, msg)</initializer>
         <briefdescription>
 <para>使用命名 Logger 输出 WARN 级别日志 </para>
         </briefdescription>
@@ -1242,14 +1141,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="724" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="724" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="857" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="857" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga65dcf26b7992d37fdb4ca35848085599" prot="public" static="no">
         <name>NEFORCE_LOGGER_LOGF_WARN</name>
         <param><defname>name</defname></param>
         <param><defname>msg</defname></param>
         <param><defname>...</defname></param>
-        <initializer>NEFORCE_LOGGER_LOGF_BODY(_NEFORCE log_level::WARN, name, msg, __VA_ARGS__)</initializer>
         <briefdescription>
 <para>使用命名 Logger 输出格式化 WARN 级别日志 </para>
         </briefdescription>
@@ -1283,13 +1181,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="731" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="731" bodyend="732"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="864" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="864" bodyend="865"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gad6fa4e338b0774d8ba04dd1fb07ca313" prot="public" static="no">
         <name>NEFORCE_LOGGER_LOG_ERROR</name>
         <param><defname>name</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>NEFORCE_LOGGER_LOG_BODY(_NEFORCE log_level::ERROR, name, msg)</initializer>
         <briefdescription>
 <para>使用命名 Logger 输出 ERROR 级别日志 </para>
         </briefdescription>
@@ -1315,14 +1212,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="745" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="745" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="878" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="878" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1gac4dbc05197f36556a163bd5a1506db53" prot="public" static="no">
         <name>NEFORCE_LOGGER_LOGF_ERROR</name>
         <param><defname>name</defname></param>
         <param><defname>msg</defname></param>
         <param><defname>...</defname></param>
-        <initializer>NEFORCE_LOGGER_LOGF_BODY(_NEFORCE log_level::ERROR, name, msg, __VA_ARGS__)</initializer>
         <briefdescription>
 <para>使用命名 Logger 输出格式化 ERROR 级别日志 </para>
         </briefdescription>
@@ -1356,13 +1252,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="752" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="752" bodyend="753"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="885" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="885" bodyend="886"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga63dcf0eb012d1222864aaa4af0cb4fa8" prot="public" static="no">
         <name>NEFORCE_LOGGER_LOG_FATAL</name>
         <param><defname>name</defname></param>
         <param><defname>msg</defname></param>
-        <initializer>NEFORCE_LOGGER_LOG_BODY(_NEFORCE log_level::FATAL, name, msg)</initializer>
         <briefdescription>
 <para>使用命名 Logger 输出 FATAL 级别日志 </para>
         </briefdescription>
@@ -1388,14 +1283,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="766" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="766" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="899" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="899" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga97594604c68f1a7faae73caaf5cfde22" prot="public" static="no">
         <name>NEFORCE_LOGGER_LOGF_FATAL</name>
         <param><defname>name</defname></param>
         <param><defname>msg</defname></param>
         <param><defname>...</defname></param>
-        <initializer>NEFORCE_LOGGER_LOGF_BODY(_NEFORCE log_level::FATAL, name, msg, __VA_ARGS__)</initializer>
         <briefdescription>
 <para>使用命名 Logger 输出格式化 FATAL 级别日志 </para>
         </briefdescription>
@@ -1429,7 +1323,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="773" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="773" bodyend="774"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="906" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="906" bodyend="907"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="enum">
@@ -1548,12 +1442,121 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_event.hpp" line="110" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_event.hpp" bodystart="110" bodyend="114"/>
       </memberdef>
+      <memberdef kind="enum" id="group___logging_1gaa3ca4d0ed3cceac4749571e13edcd5d1" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>log_placeholder_kind</name>
+        <qualifiedname>neforce::log_placeholder_kind</qualifiedname>
+        <enumvalue id="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1af0d674f1e0ed4292267f149c5983db02" prot="public">
+          <name>literal</name>
+          <briefdescription>
+<para>字面文本 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a5c18ef72771564b7f43c497dc507aeab" prot="public">
+          <name>context</name>
+          <briefdescription>
+<para>上下文字段 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a07cc694b9b3fc636710fa08b6922c42b" prot="public">
+          <name>time</name>
+          <briefdescription>
+<para>时间 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d" prot="public">
+          <name>level</name>
+          <briefdescription>
+<para>级别 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a8c7dd922ad47494fc02c388e12c00eac" prot="public">
+          <name>file</name>
+          <briefdescription>
+<para>源文件名 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a6a2a431fe8b621037ea949531c28551d" prot="public">
+          <name>filepath</name>
+          <briefdescription>
+<para>源文件路径 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a6438c669e0d0de98e6929c2cc0fac474" prot="public">
+          <name>line</name>
+          <briefdescription>
+<para>行号 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" prot="public">
+          <name>func</name>
+          <briefdescription>
+<para>函数名 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1adc127f5d2483352fd20eaddb38feb6d2" prot="public">
+          <name>thread</name>
+          <briefdescription>
+<para>线程 ID </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1ab068931cc450442b63f5b3d276ea4297" prot="public">
+          <name>name</name>
+          <briefdescription>
+<para>Logger 名称 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3" prot="public">
+          <name>message</name>
+          <briefdescription>
+<para>日志消息 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1aad921d60486366258809553a3db49a4a" prot="public">
+          <name>unknown</name>
+          <briefdescription>
+<para>未知占位符 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>日志格式占位符类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" line="25" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_formatter.hpp" bodystart="25" bodyend="38"/>
+      </memberdef>
       <memberdef kind="enum" id="group___logging_1gae1f9af284e3c8dd57f067be57ac0b421" prot="public" static="no" strong="yes">
         <type>int</type>
         <name>syslog_facility</name>
         <qualifiedname>neforce::syslog_facility</qualifiedname>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421ac3c25247e1f58da6ac26e5b5b869dad0" prot="public">
-          <name>LOG_AUTH</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421afa53b91ccc1b78668d5af58e1ed3a485" prot="public">
+          <name>auth</name>
           <initializer>= 1 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>安全/授权消息 </para>
@@ -1561,8 +1564,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a467eba43a2c97950c5e001f37bb93b6c" prot="public">
-          <name>LOG_CRON</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a9d3bb895f22bf0afa958d68c2a58ded7" prot="public">
+          <name>cron</name>
           <initializer>= 9 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>定时任务守护进程 </para>
@@ -1570,8 +1573,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421adddfb02a9895273131d1c11a65bd87af" prot="public">
-          <name>LOG_DAEMON</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a1f15fcf5421eecd6ca1b61337c319495" prot="public">
+          <name>daemon</name>
           <initializer>= 3 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>系统守护进程 </para>
@@ -1579,8 +1582,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a42f3669d41672b549ed5d14cb6c84950" prot="public">
-          <name>LOG_KERN</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a50484c19f1afdaf3841a0d821ed393d2" prot="public">
+          <name>kernel</name>
           <initializer>= 0 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>内核消息 </para>
@@ -1588,8 +1591,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a41b5125d8b3fec34749034ccd2d4ee90" prot="public">
-          <name>LOG_LOCAL0</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a5383337459a9ea598578681bcb0480db" prot="public">
+          <name>local0</name>
           <initializer>= 16 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>本地自定义设施 0 </para>
@@ -1597,8 +1600,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a3608d8201becc662e6f4595be5a356b6" prot="public">
-          <name>LOG_LOCAL1</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a0b38c3f207fab673809810d9e049414c" prot="public">
+          <name>local1</name>
           <initializer>= 17 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>本地自定义设施 1 </para>
@@ -1606,8 +1609,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a1805631215f33f33822540c0d69c20d0" prot="public">
-          <name>LOG_LOCAL2</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a35e9bee79b773c9023fe5f1df96624f0" prot="public">
+          <name>local2</name>
           <initializer>= 18 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>本地自定义设施 2 </para>
@@ -1615,8 +1618,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421affe3767d931eb40746e269cf26e3f9a2" prot="public">
-          <name>LOG_LOCAL3</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421ae1bc28e8f1beac9d97588c9447c48353" prot="public">
+          <name>local3</name>
           <initializer>= 19 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>本地自定义设施 3 </para>
@@ -1624,8 +1627,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a128040d81ea265c3e817f995ebd02909" prot="public">
-          <name>LOG_LOCAL4</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a9bd88603540bcee76ec0374a17bd6730" prot="public">
+          <name>local4</name>
           <initializer>= 20 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>本地自定义设施 4 </para>
@@ -1633,8 +1636,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a2a2e6a7178198d71e1463d4f1ed8fd04" prot="public">
-          <name>LOG_LOCAL5</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a1274d108a43d042dccf76d44de99e186" prot="public">
+          <name>local5</name>
           <initializer>= 21 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>本地自定义设施 5 </para>
@@ -1642,8 +1645,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421ae6a3079952865c1f34e3ee684b01cbd4" prot="public">
-          <name>LOG_LOCAL6</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a51ba87b7504c20a3ebbce00aacf4b5e1" prot="public">
+          <name>local6</name>
           <initializer>= 22 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>本地自定义设施 6 </para>
@@ -1651,8 +1654,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a855809328e0cdc07b575ab3cb4b3023a" prot="public">
-          <name>LOG_LOCAL7</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a1830d14f102923840362ae13e7f7f937" prot="public">
+          <name>local7</name>
           <initializer>= 23 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>本地自定义设施 7 </para>
@@ -1660,8 +1663,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a99680fbee9fe8fc0c6e3d0f9ea0732b6" prot="public">
-          <name>LOG_LPR</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a6db6c23450f8f6dafe05759f08aa6a98" prot="public">
+          <name>lpr</name>
           <initializer>= 6 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>行式打印机子系统 </para>
@@ -1669,8 +1672,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a9e67adb26f136e1cad33efc7712891d6" prot="public">
-          <name>LOG_MAIL</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421ab83a886a5c437ccd9ac15473fd6f1788" prot="public">
+          <name>mail</name>
           <initializer>= 2 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>邮件系统 </para>
@@ -1678,8 +1681,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421aefc0221ca8b580d93db90f2a850d0e07" prot="public">
-          <name>LOG_NEWS</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a508c75c8507a2ae5223dfd2faeb98122" prot="public">
+          <name>news</name>
           <initializer>= 7 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>USENET 新闻 </para>
@@ -1687,8 +1690,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a5c7bd379a25f9fb8591ce63a5be5ee8c" prot="public">
-          <name>LOG_SYSLOG</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a098181024c2e968b16b5cf85107c1b7e" prot="public">
+          <name>syslog</name>
           <initializer>= 5 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>syslogd 内部消息 </para>
@@ -1696,8 +1699,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a36489c5bd64137a0a97d8e0bbd19d351" prot="public">
-          <name>LOG_USER</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421aee11cbb19052e40b07aac0ca060c23ee" prot="public">
+          <name>user</name>
           <initializer>= 1 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>通用用户级消息（默认） </para>
@@ -1705,8 +1708,8 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a3f29e6ef6790b2e19a70a44e7afc1b64" prot="public">
-          <name>LOG_UUCP</name>
+        <enumvalue id="group___logging_1ggae1f9af284e3c8dd57f067be57ac0b421a45b9cfabd8945aa221eb15c629bbf760" prot="public">
+          <name>uucp</name>
           <initializer>= 8 &lt;&lt; 3</initializer>
           <briefdescription>
 <para>UUCP 子系统 </para>
@@ -1718,11 +1721,10 @@
 <para>Syslog 设施类型 </para>
         </briefdescription>
         <detaileddescription>
-<para>对应 Linux syslog(3) 的 facility 参数，用于标识消息来源。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="114" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="114" bodyend="133"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="156" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="156" bodyend="175"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
@@ -1760,10 +1762,11 @@
         <references refid="group___logging_1gga557cc9a846608949719d490774ea6dacabb1ca97ec761fc37101737ba0aa2e7c5" compoundref="log__event_8hpp" startline="56">ERROR</references>
         <references refid="group___logging_1gga557cc9a846608949719d490774ea6daca19da7170bea36556dde582519795f3fc" compoundref="log__event_8hpp" startline="57">FATAL</references>
         <references refid="group___logging_1gga557cc9a846608949719d490774ea6daca551b723eafd6a31d444fcb2f5920fbd3" compoundref="log__event_8hpp" startline="54">INFO</references>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d" compoundref="log__formatter_8hpp" startline="29">level</references>
         <references refid="group___logging_1gga557cc9a846608949719d490774ea6daca88559a0cfd8250c9d65970cc145c92d4" compoundref="log__event_8hpp" startline="58">OFF</references>
-        <references refid="group___u_t_f_converts_1gab37042647bf269d5f84844a00bc70fc4" compoundref="icharacter_8hpp" startline="115" endline="117">neforce::to_string</references>
+        <references refid="group___crash_dump_1gaaf06f3cc9af1aa90754b497d9bc2bfd2">neforce::to_string</references>
         <references refid="group___logging_1gga557cc9a846608949719d490774ea6daca2d3e4144aa384b18849ab9a8abad74d6" compoundref="log__event_8hpp" startline="52">TRACE</references>
-        <references refid="group___debug_and_assertions_1gada10310a069c1ff44c3b724e69421c32" compoundref="debug_8hpp" startline="68" endline="74">neforce::unreachable</references>
+        <references refid="group___debug_a_assertions_a_optimize_1gada10310a069c1ff44c3b724e69421c32" compoundref="debug_8hpp" startline="70" endline="76">neforce::unreachable</references>
         <references refid="group___logging_1gga557cc9a846608949719d490774ea6daca32bd8a1db2275458673903bdb84cb277" compoundref="log__event_8hpp" startline="55">WARN</references>
       </memberdef>
       <memberdef kind="function" id="group___logging_1ga91c817601024d3b815eb4bc44e4c17c4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -1795,12 +1798,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="30" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="30" bodyend="30"/>
-        <references refid="group___logging_1ga91c817601024d3b815eb4bc44e4c17c4" compoundref="log__sink_8hpp" startline="30" endline="30">neforce::default_sink_format</references>
-        <references refid="structneforce_1_1log__event_1a6fc71a9ab6d73ea7edc9dfbd3552420d" compoundref="log__event_8hpp" startline="180">neforce::log_event::level</references>
-        <references refid="structneforce_1_1log__event_1abaeea5338ba76d82d5c1ce7eeb7549be" compoundref="log__event_8hpp" startline="175">neforce::log_event::message</references>
-        <references refid="group___u_t_f_converts_1gab37042647bf269d5f84844a00bc70fc4" compoundref="icharacter_8hpp" startline="115" endline="117">neforce::to_string</references>
-        <referencedby refid="group___logging_1ga91c817601024d3b815eb4bc44e4c17c4" compoundref="log__sink_8hpp" startline="30" endline="30">neforce::default_sink_format</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="35" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="35" bodyend="35"/>
+        <references refid="group___logging_1ga91c817601024d3b815eb4bc44e4c17c4" compoundref="log__sink_8hpp" startline="35" endline="35">neforce::default_sink_format</references>
+        <references refid="structneforce_1_1log__event_1a6fc71a9ab6d73ea7edc9dfbd3552420d" compoundref="log__event_8hpp" startline="190" endline="190">neforce::log_event::level</references>
+        <references refid="structneforce_1_1log__event_1abaeea5338ba76d82d5c1ce7eeb7549be" compoundref="log__event_8hpp" startline="185">neforce::log_event::message</references>
+        <references refid="group___crash_dump_1gaaf06f3cc9af1aa90754b497d9bc2bfd2">neforce::to_string</references>
+        <referencedby refid="group___logging_1ga91c817601024d3b815eb4bc44e4c17c4" compoundref="log__sink_8hpp" startline="35" endline="35">neforce::default_sink_format</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___logging_1ga020ce808f46d11f7641aa01ff81e6c95" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const color &amp;</type>
@@ -1831,15 +1834,68 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="37" column="14" declfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" declline="37" declcolumn="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="42" column="14" declfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" declline="42" declcolumn="14"/>
         <references refid="group___logging_1ga020ce808f46d11f7641aa01ff81e6c95">neforce::level_color</references>
         <referencedby refid="group___logging_1ga020ce808f46d11f7641aa01ff81e6c95">neforce::level_color</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___logging_1ga4a1a2f4966dfb5127de96a1eea0fb126" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>string</type>
+        <definition>string neforce::log_format_args</definition>
+        <argsstring>(const string_view fmt, Args... args)</argsstring>
+        <name>log_format_args</name>
+        <qualifiedname>neforce::log_format_args</qualifiedname>
+        <param>
+          <type>const string_view</type>
+          <declname>fmt</declname>
+        </param>
+        <param>
+          <type>Args...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>日志格式化辅助函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fmt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>格式字符串 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>格式化参数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>格式化后的字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="401" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="401" bodyend="403"/>
+        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="1256" endline="1261">neforce::format</references>
+        <references refid="group___logging_1ga4a1a2f4966dfb5127de96a1eea0fb126" compoundref="logger_8hpp" startline="401" endline="403">neforce::log_format_args</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <referencedby refid="group___logging_1ga4a1a2f4966dfb5127de96a1eea0fb126" compoundref="logger_8hpp" startline="401" endline="403">neforce::log_format_args</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="define">
       <memberdef kind="define" id="group___logging_1ga533f55e5063b4f1d8de73cc5a6d33e3d" prot="public" static="no">
         <name>NEFORCE_LOG_LEVEL_TRACE</name>
-        <initializer>0</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1850,7 +1906,6 @@
       </memberdef>
       <memberdef kind="define" id="group___logging_1gac1297e468c11462f18b42513f483fce6" prot="public" static="no">
         <name>NEFORCE_LOG_LEVEL_DEBUG</name>
-        <initializer>1</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1861,7 +1916,6 @@
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga95ab98551ed3d379d000d05e0ecf448e" prot="public" static="no">
         <name>NEFORCE_LOG_LEVEL_INFO</name>
-        <initializer>2</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1872,7 +1926,6 @@
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga656643be5ccb85fad8b5c8795dec798a" prot="public" static="no">
         <name>NEFORCE_LOG_LEVEL_WARN</name>
-        <initializer>3</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1883,7 +1936,6 @@
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga5024372aff6834ee2c6913c4bde05671" prot="public" static="no">
         <name>NEFORCE_LOG_LEVEL_ERROR</name>
-        <initializer>4</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1894,7 +1946,6 @@
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga6f2591cc9edd2bceded055eebf9d5ff8" prot="public" static="no">
         <name>NEFORCE_LOG_LEVEL_FATAL</name>
-        <initializer>5</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1905,7 +1956,6 @@
       </memberdef>
       <memberdef kind="define" id="group___logging_1gace0841c7d40756c6991d3d741e64f5f9" prot="public" static="no">
         <name>NEFORCE_LOG_LEVEL_OFF</name>
-        <initializer>6</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1916,7 +1966,6 @@
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga64fa989f20a658de5373cb3a1161ae86" prot="public" static="no">
         <name>NEFORCE_ACTIVE_LOG_LEVEL</name>
-        <initializer>NEFORCE_LOG_LEVEL_TRACE</initializer>
         <briefdescription>
 <para>编译期日志过滤阈值 </para>
         </briefdescription>
@@ -1930,7 +1979,6 @@
       <memberdef kind="define" id="group___logging_1ga4903ba74c9a8264d6a58f866f9af6505" prot="public" static="no">
         <name>NEFORCE_GET_LOGGER</name>
         <param><defname>name</defname></param>
-        <initializer>_NEFORCE logger_registry::instance().get_logger(name)</initializer>
         <briefdescription>
 <para>创建或获取命名 Logger </para>
         </briefdescription>
@@ -1948,12 +1996,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="788" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="788" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="921" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="921" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group___logging_1ga2b7f74f87f026b1f9cc26e19fec1eb2c" prot="public" static="no">
         <name>NEFORCE_ROOT_LOGGER</name>
         <param></param>
-        <initializer>_NEFORCE logger_registry::instance().root_logger()</initializer>
         <briefdescription>
 <para>获取根 Logger </para>
         </briefdescription>
@@ -1961,7 +2008,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="794" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="794" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="927" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="927" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -1,0 +1,710 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: BLAKE2</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___b_l_a_k_e2.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">BLAKE2 <div class="ingroups"><a class="el" href="group___hash.html">哈希</a> &raquo; <a class="el" href="group___hash_crypto.html">密码学哈希</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a> / <a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a> 哈希算法实现  
+<a href="#details">更多...</a></p>
+<div class="dynheader">
+BLAKE2 的协作图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="group___b_l_a_k_e2.svg" width="256" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3ABLAKE2b" id="r_neforce_3A_3ABLAKE2b"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html">neforce::BLAKE2b</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">64 位 <a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a> 哈希算法  <a href="structneforce_1_1_b_l_a_k_e2b.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3ABLAKE2s" id="r_neforce_3A_3ABLAKE2s"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1_b_l_a_k_e2s.html">neforce::BLAKE2s</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">32 位 <a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a> 哈希算法  <a href="structneforce_1_1_b_l_a_k_e2s.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga50c27253e7eee1d91fea2909030e8460" id="r_ga50c27253e7eee1d91fea2909030e8460"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga50c27253e7eee1d91fea2909030e8460">neforce::blake2b</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> data, const size_t digest_size=64)</td></tr>
+<tr class="memdesc:ga50c27253e7eee1d91fea2909030e8460"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a> 哈希便捷函数（字符串视图版本）  <br /></td></tr>
+<tr class="memitem:gafd6369728467b6e532bbe334d34f577e" id="r_gafd6369728467b6e532bbe334d34f577e"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gafd6369728467b6e532bbe334d34f577e">neforce::blake2b</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;data, const size_t digest_size=64)</td></tr>
+<tr class="memdesc:gafd6369728467b6e532bbe334d34f577e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a> 哈希便捷函数（字符串版本）  <br /></td></tr>
+<tr class="memitem:ga9b35602ff1c10890e8bee5bb76a9221d" id="r_ga9b35602ff1c10890e8bee5bb76a9221d"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga9b35602ff1c10890e8bee5bb76a9221d">neforce::blake2b</a> (const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, const size_t digest_size=64)</td></tr>
+<tr class="memdesc:ga9b35602ff1c10890e8bee5bb76a9221d"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a> 哈希便捷函数（字节视图版本）  <br /></td></tr>
+<tr class="memitem:ga7642e0056ae896bf78a4fa8c18fd7f12" id="r_ga7642e0056ae896bf78a4fa8c18fd7f12"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga7642e0056ae896bf78a4fa8c18fd7f12">neforce::blake2b</a> (const <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> &amp;data, const size_t digest_size=64)</td></tr>
+<tr class="memdesc:ga7642e0056ae896bf78a4fa8c18fd7f12"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a> 哈希便捷函数（字节向量版本）  <br /></td></tr>
+<tr class="memitem:ga04174383c4e7df57514a4d189924eddd" id="r_ga04174383c4e7df57514a4d189924eddd"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga04174383c4e7df57514a4d189924eddd">neforce::blake2b_keyed</a> (const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key, const size_t digest_size=64)</td></tr>
+<tr class="memdesc:ga04174383c4e7df57514a4d189924eddd"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a> 密钥化哈希便捷函数  <br /></td></tr>
+<tr class="memitem:ga2bfe11faa2982b7f12a267675aad8f8b" id="r_ga2bfe11faa2982b7f12a267675aad8f8b"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga2bfe11faa2982b7f12a267675aad8f8b">neforce::blake2s</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> data, const size_t digest_size=32)</td></tr>
+<tr class="memdesc:ga2bfe11faa2982b7f12a267675aad8f8b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a> 哈希便捷函数（字符串视图版本）  <br /></td></tr>
+<tr class="memitem:ga0a5f747b418c4409885a3583eefe2d10" id="r_ga0a5f747b418c4409885a3583eefe2d10"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga0a5f747b418c4409885a3583eefe2d10">neforce::blake2s</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;data, const size_t digest_size=32)</td></tr>
+<tr class="memdesc:ga0a5f747b418c4409885a3583eefe2d10"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a> 哈希便捷函数（字符串版本）  <br /></td></tr>
+<tr class="memitem:ga66ece1e8997546d8a1c4a495777edb9b" id="r_ga66ece1e8997546d8a1c4a495777edb9b"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga66ece1e8997546d8a1c4a495777edb9b">neforce::blake2s</a> (const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, const size_t digest_size=32)</td></tr>
+<tr class="memdesc:ga66ece1e8997546d8a1c4a495777edb9b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a> 哈希便捷函数（字节视图版本）  <br /></td></tr>
+<tr class="memitem:ga37d70f9274d80772bc22c1d0db81c8aa" id="r_ga37d70f9274d80772bc22c1d0db81c8aa"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga37d70f9274d80772bc22c1d0db81c8aa">neforce::blake2s</a> (const <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> &amp;data, const size_t digest_size=32)</td></tr>
+<tr class="memdesc:ga37d70f9274d80772bc22c1d0db81c8aa"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a> 哈希便捷函数（字节向量版本）  <br /></td></tr>
+<tr class="memitem:ga55ac2f6208165bd6af15dbc08695073d" id="r_ga55ac2f6208165bd6af15dbc08695073d"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga55ac2f6208165bd6af15dbc08695073d">neforce::blake2s_keyed</a> (const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key, const size_t digest_size=32)</td></tr>
+<tr class="memdesc:ga55ac2f6208165bd6af15dbc08695073d"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a> 密钥化哈希便捷函数  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a> / <a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a> 哈希算法实现 </p>
+<h1 class="doxsection"><a class="anchor" id="standards"></a>
+遵循的国际标准</h1>
+<ul>
+<li>**IETF RFC 7693**：BLAKE2 密码学哈希函数 <a href="https://www.rfc-editor.org/rfc/rfc7693.html">https://www.rfc-editor.org/rfc/rfc7693.html</a></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="variants"></a>
+变体对比</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">变体  </th><th class="markdownTableHeadNone">字长  </th><th class="markdownTableHeadNone">分组  </th><th class="markdownTableHeadNone">轮数  </th><th class="markdownTableHeadNone">最大输出  </th><th class="markdownTableHeadNone">最大密钥  </th><th class="markdownTableHeadNone">适用平台  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a>  </td><td class="markdownTableBodyNone">64 位  </td><td class="markdownTableBodyNone">128 B  </td><td class="markdownTableBodyNone">12  </td><td class="markdownTableBodyNone">64 B  </td><td class="markdownTableBodyNone">64 B  </td><td class="markdownTableBodyNone">64 位平台  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a>  </td><td class="markdownTableBodyNone">32 位  </td><td class="markdownTableBodyNone">64 B  </td><td class="markdownTableBodyNone">10  </td><td class="markdownTableBodyNone">32 B  </td><td class="markdownTableBodyNone">32 B  </td><td class="markdownTableBodyNone">32 位 / 嵌入式  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="usage"></a>
+适用场景</h1>
+<ul>
+<li>高速完整性校验与内容寻址</li>
+<li>密钥化哈希（MAC 的轻量替代）</li>
+<li>Argon2 等口令哈希的内部原语</li>
+<li>资源受限环境中的 <a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a></li>
+</ul>
+<dl class="section note"><dt>注解</dt><dd>BLAKE2 单流压缩在轮内是串行的，无法通过 SIMD 获得有效并行； 本实现采用标量优化路径。 </dd></dl>
+<dl class="section warning"><dt>警告</dt><dd>BLAKE2 不能抵御针对短输入的离线暴力破解，口令存储请使用 bcrypt 等慢哈希。 </dd></dl>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="ga7642e0056ae896bf78a4fa8c18fd7f12" name="ga7642e0056ae896bf78a4fa8c18fd7f12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7642e0056ae896bf78a4fa8c18fd7f12">&#9670;&#160;</a></span>blake2b() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::blake2b </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>digest_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">64</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a> 哈希便捷函数（字节向量版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入数据 </td></tr>
+    <tr><td class="paramname">digest_size</td><td>输出字节数，默认 64 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>哈希值 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当 digest_size 非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="blake2_8hpp_source.html">blake2.hpp</a> 第 <a class="el" href="blake2_8hpp_source.html#l00175">175</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="blake2_8hpp_source.html#l00142">blake2b()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>, <a class="el" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2b.html#a1895dfc18752be7060540330f5dbc087">neforce::BLAKE2b::hash()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
+
+</div>
+</div>
+<a id="ga9b35602ff1c10890e8bee5bb76a9221d" name="ga9b35602ff1c10890e8bee5bb76a9221d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9b35602ff1c10890e8bee5bb76a9221d">&#9670;&#160;</a></span>blake2b() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::blake2b </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>digest_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">64</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a> 哈希便捷函数（字节视图版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入数据 </td></tr>
+    <tr><td class="paramname">digest_size</td><td>输出字节数，默认 64 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>哈希值 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当 digest_size 非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="blake2_8hpp_source.html">blake2.hpp</a> 第 <a class="el" href="blake2_8hpp_source.html#l00164">164</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="blake2_8hpp_source.html#l00142">blake2b()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>, <a class="el" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2b.html#a1895dfc18752be7060540330f5dbc087">neforce::BLAKE2b::hash()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
+
+</div>
+</div>
+<a id="gafd6369728467b6e532bbe334d34f577e" name="gafd6369728467b6e532bbe334d34f577e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafd6369728467b6e532bbe334d34f577e">&#9670;&#160;</a></span>blake2b() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::blake2b </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>digest_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">64</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a> 哈希便捷函数（字符串版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入字符串 </td></tr>
+    <tr><td class="paramname">digest_size</td><td>输出字节数，默认 64 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>小写十六进制哈希值 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当 digest_size 非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="blake2_8hpp_source.html">blake2.hpp</a> 第 <a class="el" href="blake2_8hpp_source.html#l00153">153</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="blake2_8hpp_source.html#l00142">blake2b()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>, <a class="el" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
+
+</div>
+</div>
+<a id="ga50c27253e7eee1d91fea2909030e8460" name="ga50c27253e7eee1d91fea2909030e8460"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga50c27253e7eee1d91fea2909030e8460">&#9670;&#160;</a></span>blake2b() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::blake2b </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>digest_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">64</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a> 哈希便捷函数（字符串视图版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入字符串 </td></tr>
+    <tr><td class="paramname">digest_size</td><td>输出字节数，默认 64 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>小写十六进制哈希值 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当 digest_size 非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="blake2_8hpp_source.html">blake2.hpp</a> 第 <a class="el" href="blake2_8hpp_source.html#l00142">142</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="blake2_8hpp_source.html#l00142">blake2b()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>, <a class="el" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2b.html#adaa39dce100e1581ea2deefaecad93da">neforce::BLAKE2b::hash_hex()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="blake2_8hpp_source.html#l00175">blake2b()</a>, <a class="el" href="blake2_8hpp_source.html#l00164">blake2b()</a>, <a class="el" href="blake2_8hpp_source.html#l00153">blake2b()</a> , 以及 <a class="el" href="blake2_8hpp_source.html#l00142">blake2b()</a>.</p>
+
+</div>
+</div>
+<a id="ga04174383c4e7df57514a4d189924eddd" name="ga04174383c4e7df57514a4d189924eddd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga04174383c4e7df57514a4d189924eddd">&#9670;&#160;</a></span>blake2b_keyed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::blake2b_keyed </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>digest_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">64</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structneforce_1_1_b_l_a_k_e2b.html" title="64 位 BLAKE2b 哈希算法">BLAKE2b</a> 密钥化哈希便捷函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入数据 </td></tr>
+    <tr><td class="paramname">key</td><td>密钥，长度 0-64 </td></tr>
+    <tr><td class="paramname">digest_size</td><td>输出字节数，默认 64 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>哈希值 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当密钥或 digest_size 非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="blake2_8hpp_source.html">blake2.hpp</a> 第 <a class="el" href="blake2_8hpp_source.html#l00187">187</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="blake2_8hpp_source.html#l00187">blake2b_keyed()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>, <a class="el" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2b.html#a1255b2bbd9490fbf12313cf951922975">neforce::BLAKE2b::keyed_hash()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="blake2_8hpp_source.html#l00187">blake2b_keyed()</a>.</p>
+
+</div>
+</div>
+<a id="ga37d70f9274d80772bc22c1d0db81c8aa" name="ga37d70f9274d80772bc22c1d0db81c8aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga37d70f9274d80772bc22c1d0db81c8aa">&#9670;&#160;</a></span>blake2s() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::blake2s </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>digest_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">32</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a> 哈希便捷函数（字节向量版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入数据 </td></tr>
+    <tr><td class="paramname">digest_size</td><td>输出字节数，默认 32 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>哈希值 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当 digest_size 非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="blake2_8hpp_source.html">blake2.hpp</a> 第 <a class="el" href="blake2_8hpp_source.html#l00232">232</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="blake2_8hpp_source.html#l00199">blake2s()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>, <a class="el" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2s.html#a4301f7b4194de950ebb760c7597e159b">neforce::BLAKE2s::hash()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
+
+</div>
+</div>
+<a id="ga66ece1e8997546d8a1c4a495777edb9b" name="ga66ece1e8997546d8a1c4a495777edb9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga66ece1e8997546d8a1c4a495777edb9b">&#9670;&#160;</a></span>blake2s() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::blake2s </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>digest_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">32</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a> 哈希便捷函数（字节视图版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入数据 </td></tr>
+    <tr><td class="paramname">digest_size</td><td>输出字节数，默认 32 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>哈希值 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当 digest_size 非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="blake2_8hpp_source.html">blake2.hpp</a> 第 <a class="el" href="blake2_8hpp_source.html#l00221">221</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="blake2_8hpp_source.html#l00199">blake2s()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>, <a class="el" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2s.html#a4301f7b4194de950ebb760c7597e159b">neforce::BLAKE2s::hash()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
+
+</div>
+</div>
+<a id="ga0a5f747b418c4409885a3583eefe2d10" name="ga0a5f747b418c4409885a3583eefe2d10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0a5f747b418c4409885a3583eefe2d10">&#9670;&#160;</a></span>blake2s() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::blake2s </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>digest_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">32</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a> 哈希便捷函数（字符串版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入字符串 </td></tr>
+    <tr><td class="paramname">digest_size</td><td>输出字节数，默认 32 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>小写十六进制哈希值 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当 digest_size 非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="blake2_8hpp_source.html">blake2.hpp</a> 第 <a class="el" href="blake2_8hpp_source.html#l00210">210</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="blake2_8hpp_source.html#l00199">blake2s()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>, <a class="el" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
+
+</div>
+</div>
+<a id="ga2bfe11faa2982b7f12a267675aad8f8b" name="ga2bfe11faa2982b7f12a267675aad8f8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2bfe11faa2982b7f12a267675aad8f8b">&#9670;&#160;</a></span>blake2s() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::blake2s </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>digest_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">32</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a> 哈希便捷函数（字符串视图版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入字符串 </td></tr>
+    <tr><td class="paramname">digest_size</td><td>输出字节数，默认 32 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>小写十六进制哈希值 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当 digest_size 非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="blake2_8hpp_source.html">blake2.hpp</a> 第 <a class="el" href="blake2_8hpp_source.html#l00199">199</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="blake2_8hpp_source.html#l00199">blake2s()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>, <a class="el" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2s.html#a486376ca22bbb01df612dc44425854d8">neforce::BLAKE2s::hash_hex()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="blake2_8hpp_source.html#l00232">blake2s()</a>, <a class="el" href="blake2_8hpp_source.html#l00221">blake2s()</a>, <a class="el" href="blake2_8hpp_source.html#l00210">blake2s()</a> , 以及 <a class="el" href="blake2_8hpp_source.html#l00199">blake2s()</a>.</p>
+
+</div>
+</div>
+<a id="ga55ac2f6208165bd6af15dbc08695073d" name="ga55ac2f6208165bd6af15dbc08695073d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga55ac2f6208165bd6af15dbc08695073d">&#9670;&#160;</a></span>blake2s_keyed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::blake2s_keyed </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>digest_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">32</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structneforce_1_1_b_l_a_k_e2s.html" title="32 位 BLAKE2s 哈希算法">BLAKE2s</a> 密钥化哈希便捷函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入数据 </td></tr>
+    <tr><td class="paramname">key</td><td>密钥，长度 0-32 </td></tr>
+    <tr><td class="paramname">digest_size</td><td>输出字节数，默认 32 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>哈希值 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当密钥或 digest_size 非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="blake2_8hpp_source.html">blake2.hpp</a> 第 <a class="el" href="blake2_8hpp_source.html#l00244">244</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="blake2_8hpp_source.html#l00244">blake2s_keyed()</a>, <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>, <a class="el" href="group___crypto.html#gaf841e449c9e0d8809b977d66067540d8">digest_size()</a>, <a class="el" href="structneforce_1_1_b_l_a_k_e2s.html#a7ff677ce8692d98956ec551168f8ad52">neforce::BLAKE2s::keyed_hash()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00809">NEFORCE_ALWAYS_INLINE_INLINE</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="blake2_8hpp_source.html#l00244">blake2s_keyed()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

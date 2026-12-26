@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1http_1_1http__jwks" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::http::http_jwks</compoundname>
+    <includes refid="http__auth_8hpp" local="no">http_auth.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__jwks_1ae9cc0cc22501cd7d5faddd3a3e4ef8a7" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1http_1_1http__jwk" kindref="compound">http_jwk</ref> &gt;</type>
+        <definition>vector&lt;http_jwk&gt; neforce::http::http_jwks::keys</definition>
+        <argsstring></argsstring>
+        <name>keys</name>
+        <qualifiedname>neforce::http::http_jwks::keys</qualifiedname>
+        <briefdescription>
+<para>密钥集合 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="50" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__jwks_1a8adbc3994e0a9e247bddb5400a0da941" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1http_1_1http__jwks" kindref="compound">http_jwks</ref> &gt;</type>
+        <definition>static optional&lt; http_jwks &gt; neforce::http::http_jwks::parse</definition>
+        <argsstring>(string_view json)</argsstring>
+        <name>parse</name>
+        <qualifiedname>neforce::http::http_jwks::parse</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>json</declname>
+        </param>
+        <briefdescription>
+<para>解析 JWKS JSON </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>json</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>JWKS 文档 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析成功返回密钥集，JSON 非法或缺少 <computeroutput><ref refid="structneforce_1_1http_1_1http__jwks_1ae9cc0cc22501cd7d5faddd3a3e4ef8a7" kindref="member">keys</ref></computeroutput> 时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="57" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__jwks_1a3f7b3cb6500d3bb45e5ff3e069f30571" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1http_1_1http__jwk" kindref="compound">http_jwk</ref> *</type>
+        <definition>const http_jwk * neforce::http::http_jwks::find</definition>
+        <argsstring>(string_view kid) const noexcept</argsstring>
+        <name>find</name>
+        <qualifiedname>neforce::http::http_jwks::find</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>kid</declname>
+        </param>
+        <briefdescription>
+<para>按 kid 查找密钥 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>kid</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>密钥标识 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>找到返回密钥指针，否则返回 nullptr </para>
+</simplesect>
+<simplesect kind="note"><para>返回的指针在所属 <computeroutput><ref refid="structneforce_1_1http_1_1http__jwks" kindref="compound">http_jwks</ref></computeroutput> 被修改或销毁后失效 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="65" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>JSON Web Key Set </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>neforce::http::http_jwks</label>
+        <link refid="structneforce_1_1http_1_1http__jwks"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>keys</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="2">
+        <label>neforce::vector&lt; neforce::http::http_jwk &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" line="49" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_auth.hpp" bodystart="49" bodyend="66"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1http_1_1http__jwks_1a3f7b3cb6500d3bb45e5ff3e069f30571" prot="public" virt="non-virtual"><scope>neforce::http::http_jwks</scope><name>find</name></member>
+      <member refid="structneforce_1_1http_1_1http__jwks_1ae9cc0cc22501cd7d5faddd3a3e4ef8a7" prot="public" virt="non-virtual"><scope>neforce::http::http_jwks</scope><name>keys</name></member>
+      <member refid="structneforce_1_1http_1_1http__jwks_1a8adbc3994e0a9e247bddb5400a0da941" prot="public" virt="non-virtual"><scope>neforce::http::http_jwks</scope><name>parse</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

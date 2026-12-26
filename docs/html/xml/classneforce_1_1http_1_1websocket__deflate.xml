@@ -1,119 +1,72 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1http_1_1websocket__deflate" kind="class" language="C++" prot="public">
     <compoundname>neforce::http::websocket_deflate</compoundname>
     <includes refid="websocket__deflate_8hpp" local="no">websocket_deflate.hpp</includes>
+    <innerclass refid="structneforce_1_1http_1_1websocket__deflate_1_1config" prot="public">neforce::http::websocket_deflate::config</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classneforce_1_1http_1_1websocket__deflate_1a680da98a5c724c845ed5d883b2e55400" prot="public" static="no" strong="yes">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <name>result</name>
+        <qualifiedname>neforce::http::websocket_deflate::result</qualifiedname>
+        <enumvalue id="classneforce_1_1http_1_1websocket__deflate_1a680da98a5c724c845ed5d883b2e55400a444bcb3a3fcf8389296c49467f27e1d6" prot="public">
+          <name>ok</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>处理成功 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1http_1_1websocket__deflate_1a680da98a5c724c845ed5d883b2e55400a1080ed39e08a161dc545804658700e33" prot="public">
+          <name>invalid_input</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>压缩数据非法或 zlib 流错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1http_1_1websocket__deflate_1a680da98a5c724c845ed5d883b2e55400aa381909ce161b5e05eae99e682c733d2" prot="public">
+          <name>output_too_large</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>解压输出超过调用方给定的上限 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>permessage-deflate 处理结果 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="38" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" bodystart="38" bodyend="42"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__deflate_1a6b7f221b73351fb81f6f7e9cf113e69f" prot="private" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool neforce::http::websocket_deflate::compress_mode_</definition>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__deflate_1a7f73106cf7c1870b18ad73871bfd1b05" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; impl &gt;</type>
+        <definition>unique_ptr&lt;impl&gt; neforce::http::websocket_deflate::impl_</definition>
         <argsstring></argsstring>
-        <name>compress_mode_</name>
-        <qualifiedname>neforce::http::websocket_deflate::compress_mode_</qualifiedname>
+        <name>impl_</name>
+        <qualifiedname>neforce::http::websocket_deflate::impl_</qualifiedname>
         <briefdescription>
-<para>true=压缩模式，false=解压模式 </para>
+<para>zlib 流实现 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="75" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" bodystart="75" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__deflate_1ab4dcd79f7aa088fad5b8be377c250cc5" prot="private" static="no" mutable="no">
-        <type>int</type>
-        <definition>int neforce::http::websocket_deflate::window_bits_</definition>
-        <argsstring></argsstring>
-        <name>window_bits_</name>
-        <qualifiedname>neforce::http::websocket_deflate::window_bits_</qualifiedname>
-        <briefdescription>
-<para>LZ77 窗口比特位（8-15） </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="77" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" bodystart="77" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__deflate_1afa3f171322119e68999a12a0ab2adf9a" prot="private" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool neforce::http::websocket_deflate::no_context_takeover_</definition>
-        <argsstring></argsstring>
-        <name>no_context_takeover_</name>
-        <qualifiedname>neforce::http::websocket_deflate::no_context_takeover_</qualifiedname>
-        <briefdescription>
-<para>每条消息后是否重置上下文 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="79" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" bodystart="79" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__deflate_1a83cb1d2cd2d74cc1713d825920410d33" prot="private" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool neforce::http::websocket_deflate::initialized_</definition>
-        <argsstring></argsstring>
-        <name>initialized_</name>
-        <qualifiedname>neforce::http::websocket_deflate::initialized_</qualifiedname>
-        <initializer>= false</initializer>
-        <briefdescription>
-<para>是否已初始化 zlib 流 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="81" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" bodystart="81" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__deflate_1ab66cebeead78a294dc8eb5e7347a238e" prot="private" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool neforce::http::websocket_deflate::stream_finished_</definition>
-        <argsstring></argsstring>
-        <name>stream_finished_</name>
-        <qualifiedname>neforce::http::websocket_deflate::stream_finished_</qualifiedname>
-        <initializer>= false</initializer>
-        <briefdescription>
-<para>流是否已完成（final 帧之后） </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="83" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" bodystart="83" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__deflate_1a2fd4ae574782a9f3e5459a35053b8bef" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1zlib__compressor_1_1stream__compressor" kindref="compound">zlib_compressor::stream_compressor</ref> &gt;</type>
-        <definition>unique_ptr&lt;zlib_compressor::stream_compressor&gt; neforce::http::websocket_deflate::compressor_</definition>
-        <argsstring></argsstring>
-        <name>compressor_</name>
-        <qualifiedname>neforce::http::websocket_deflate::compressor_</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="85" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" bodystart="85" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1websocket__deflate_1a21a85d65e45e250d1a4f5ebe95af5e55" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1zlib__compressor_1_1stream__decompressor" kindref="compound">zlib_compressor::stream_decompressor</ref> &gt;</type>
-        <definition>unique_ptr&lt;zlib_compressor::stream_decompressor&gt; neforce::http::websocket_deflate::decompressor_</definition>
-        <argsstring></argsstring>
-        <name>decompressor_</name>
-        <qualifiedname>neforce::http::websocket_deflate::decompressor_</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="86" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" bodystart="86" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="73" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" bodystart="73" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1a7a25dd4809a3d4f6903e67a126894d11" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void neforce::http::websocket_deflate::ensure_initialized</definition>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1aa670153457803e102201f30dafedd5a6" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_deflate::ensure_initialized</definition>
         <argsstring>()</argsstring>
         <name>ensure_initialized</name>
         <qualifiedname>neforce::http::websocket_deflate::ensure_initialized</qualifiedname>
@@ -123,7 +76,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="88" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="75" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -154,7 +107,7 @@
 <parametername>compress</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>true=压缩模式, false=解压模式 </para>
+<para>压缩/解压模式 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -162,7 +115,7 @@
 <parametername>window_bits</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>窗口比特位 (8-15) </para>
+<para>窗口比特位 (8-15)，越界值会被夹取到该区间 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -178,15 +131,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="97" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="84" column="5"/>
+        <references refid="classneforce_1_1http_1_1websocket__deflate_1a47d24034189fea26164c7c92525b52b3">no_context_takeover</references>
         <references refid="classneforce_1_1http_1_1websocket__deflate_1a7da2fbbd36cd8ccdddcf9dafb82433d6">websocket_deflate</references>
-        <referencedby refid="classneforce_1_1http_1_1websocket__deflate_1a82cfdbd83c9ce2fb89d61afe11a1dd32">reset_context</referencedby>
+        <references refid="classneforce_1_1http_1_1websocket__deflate_1a0f9921a326ed9baff7ca4b17ded6a9b6">window_bits</references>
         <referencedby refid="classneforce_1_1http_1_1websocket__deflate_1a7da2fbbd36cd8ccdddcf9dafb82433d6">websocket_deflate</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1ade89c79888aaf9226d80ed74f8aed4a9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1a7232fbb47bfe6ce36293a74fe7a03425" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::http::websocket_deflate::~websocket_deflate</definition>
-        <argsstring>()=default</argsstring>
+        <argsstring>()</argsstring>
         <name>~websocket_deflate</name>
         <qualifiedname>neforce::http::websocket_deflate::~websocket_deflate</qualifiedname>
         <briefdescription>
@@ -195,7 +149,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="99" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="86" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1a7e3d768b28366516c871be45d7eb10d7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -212,7 +166,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="101" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="88" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1ab37d19b583c4cc81e9f24ec734f05aa4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1http_1_1websocket__deflate_1a7da2fbbd36cd8ccdddcf9dafb82433d6" kindref="member">websocket_deflate</ref> &amp;</type>
@@ -229,16 +183,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="102" column="23"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="89" column="23"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1a034335ef808f30c4c54634ec01893935" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1acdcd1224fa773b4ffefd216aaaeb08c4" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::http::websocket_deflate::websocket_deflate</definition>
-        <argsstring>(websocket_deflate &amp;&amp;) noexcept</argsstring>
+        <argsstring>(websocket_deflate &amp;&amp;other) noexcept</argsstring>
         <name>websocket_deflate</name>
         <qualifiedname>neforce::http::websocket_deflate::websocket_deflate</qualifiedname>
         <param>
           <type>websocket_deflate &amp;&amp;</type>
+          <declname>other</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -246,16 +201,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="103" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="90" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1a6ec6701f39fa8a7469feb1d7cd1a978a" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1a8143d6a823dea99b9451286a15e2431d" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1http_1_1websocket__deflate_1a7da2fbbd36cd8ccdddcf9dafb82433d6" kindref="member">websocket_deflate</ref> &amp;</type>
         <definition>websocket_deflate &amp; neforce::http::websocket_deflate::operator=</definition>
-        <argsstring>(websocket_deflate &amp;&amp;) noexcept</argsstring>
+        <argsstring>(websocket_deflate &amp;&amp;other) noexcept</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::http::websocket_deflate::operator=</qualifiedname>
         <param>
           <type><ref refid="classneforce_1_1http_1_1websocket__deflate_1a7da2fbbd36cd8ccdddcf9dafb82433d6" kindref="member">websocket_deflate</ref> &amp;&amp;</type>
+          <declname>other</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -263,7 +219,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="104" column="23"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="91" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1a3ea5ebd952aa4e8f957c5b4425077b06" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -280,7 +236,7 @@
           <declname>is_final</declname>
         </param>
         <briefdescription>
-<para>处理消息（压缩或解压） </para>
+<para>处理消息 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -293,7 +249,7 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1is__final" kindref="compound">is_final</ref></parametername>
+<parametername>is_final</parametername>
 </parameternamelist>
 <parameterdescription>
 <para>是否最终片段 </para>
@@ -302,15 +258,89 @@
 </parameterlist>
 <simplesect kind="return"><para>处理后的数据 </para>
 </simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1zlib__exception" kindref="compound">zlib_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当压缩/解压失败或输出超过上限时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="112" column="12"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="100" column="12"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
-        <references refid="classneforce_1_1http_1_1websocket__deflate_1a3ea5ebd952aa4e8f957c5b4425077b06">process</references>
-        <referencedby refid="classneforce_1_1http_1_1websocket__deflate_1a3ea5ebd952aa4e8f957c5b4425077b06">process</referencedby>
-        <referencedby refid="classneforce_1_1http_1_1websocket__deflate_1a82cfdbd83c9ce2fb89d61afe11a1dd32">reset_context</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1a4eff4ba8026ff60e44553bb7c4018758" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1websocket__deflate_1a680da98a5c724c845ed5d883b2e55400" kindref="member">result</ref></type>
+        <definition>result neforce::http::websocket_deflate::process</definition>
+        <argsstring>(string_view data, bool is_final, byte_size max_output_size, string &amp;out)</argsstring>
+        <name>process</name>
+        <qualifiedname>neforce::http::websocket_deflate::process</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>is_final</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
+          <declname>max_output_size</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>带输出上限的处理入口 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>is_final</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否最终片段 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max_output_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>解压输出上限，用于防御压缩炸弹 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>out</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>处理结果 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>处理结果状态 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="110" column="12"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1a82cfdbd83c9ce2fb89d61afe11a1dd32" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -319,49 +349,97 @@
         <name>reset_context</name>
         <qualifiedname>neforce::http::websocket_deflate::reset_context</qualifiedname>
         <briefdescription>
-<para>重置上下文（新消息开始时调用） </para>
+<para>重置上下文 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="117" column="10"/>
-        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
-        <references refid="classneforce_1_1http_1_1websocket__deflate_1a3ea5ebd952aa4e8f957c5b4425077b06">process</references>
-        <references refid="classneforce_1_1http_1_1websocket__deflate_1a82cfdbd83c9ce2fb89d61afe11a1dd32">reset_context</references>
-        <references refid="classneforce_1_1http_1_1websocket__deflate_1a7da2fbbd36cd8ccdddcf9dafb82433d6">websocket_deflate</references>
-        <referencedby refid="classneforce_1_1http_1_1websocket__deflate_1a82cfdbd83c9ce2fb89d61afe11a1dd32">reset_context</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="115" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1a0f9921a326ed9baff7ca4b17ded6a9b6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int neforce::http::websocket_deflate::window_bits</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>window_bits</name>
+        <qualifiedname>neforce::http::websocket_deflate::window_bits</qualifiedname>
+        <briefdescription>
+<para>获取协商的窗口比特位 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>窗口比特位（8-15） </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="121" column="10"/>
+        <referencedby refid="classneforce_1_1http_1_1websocket__deflate_1a7da2fbbd36cd8ccdddcf9dafb82433d6">websocket_deflate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1a8f236b108e3727bfd43ef58073a7a962" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_deflate::is_compress</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_compress</name>
+        <qualifiedname>neforce::http::websocket_deflate::is_compress</qualifiedname>
+        <briefdescription>
+<para>是否为压缩方向 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>压缩方向返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="127" column="11"/>
+        <references refid="classneforce_1_1http_1_1websocket__deflate_1a8f236b108e3727bfd43ef58073a7a962">is_compress</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__deflate_1a8f236b108e3727bfd43ef58073a7a962">is_compress</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1websocket__deflate_1a47d24034189fea26164c7c92525b52b3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::websocket_deflate::no_context_takeover</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>no_context_takeover</name>
+        <qualifiedname>neforce::http::websocket_deflate::no_context_takeover</qualifiedname>
+        <briefdescription>
+<para>是否禁用上下文接管 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>每条消息后重置上下文返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="133" column="11"/>
+        <references refid="classneforce_1_1http_1_1websocket__deflate_1a47d24034189fea26164c7c92525b52b3">no_context_takeover</references>
+        <referencedby refid="classneforce_1_1http_1_1websocket__deflate_1a47d24034189fea26164c7c92525b52b3">no_context_takeover</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1websocket__deflate_1a7da2fbbd36cd8ccdddcf9dafb82433d6">websocket_deflate</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>per-message deflate 压缩/解压器 </para>
     </briefdescription>
     <detaileddescription>
-<para>每个 WebSocket 会话持有两个实例：<itemizedlist>
-<listitem><para>一个用于发送方向（压缩）</para>
-</listitem><listitem><para>一个用于接收方向（解压）</para>
-</listitem></itemizedlist>
-</para>
-<para>支持上下文接管优化（跨消息复用 zlib 流状态）。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" line="72" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket_deflate.hpp" bodystart="72" bodyend="118"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" line="32" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_deflate.hpp" bodystart="32" bodyend="134"/>
     <listofallmembers>
-      <member refid="classneforce_1_1http_1_1websocket__deflate_1a6b7f221b73351fb81f6f7e9cf113e69f" prot="private" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>compress_mode_</name></member>
-      <member refid="classneforce_1_1http_1_1websocket__deflate_1a2fd4ae574782a9f3e5459a35053b8bef" prot="private" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>compressor_</name></member>
-      <member refid="classneforce_1_1http_1_1websocket__deflate_1a21a85d65e45e250d1a4f5ebe95af5e55" prot="private" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>decompressor_</name></member>
-      <member refid="classneforce_1_1http_1_1websocket__deflate_1a7a25dd4809a3d4f6903e67a126894d11" prot="private" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>ensure_initialized</name></member>
-      <member refid="classneforce_1_1http_1_1websocket__deflate_1a83cb1d2cd2d74cc1713d825920410d33" prot="private" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>initialized_</name></member>
-      <member refid="classneforce_1_1http_1_1websocket__deflate_1afa3f171322119e68999a12a0ab2adf9a" prot="private" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>no_context_takeover_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__deflate_1aa670153457803e102201f30dafedd5a6" prot="private" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>ensure_initialized</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__deflate_1a7f73106cf7c1870b18ad73871bfd1b05" prot="private" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>impl_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__deflate_1a8f236b108e3727bfd43ef58073a7a962" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>is_compress</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__deflate_1a47d24034189fea26164c7c92525b52b3" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>no_context_takeover</name></member>
       <member refid="classneforce_1_1http_1_1websocket__deflate_1ab37d19b583c4cc81e9f24ec734f05aa4" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>operator=</name></member>
-      <member refid="classneforce_1_1http_1_1websocket__deflate_1a6ec6701f39fa8a7469feb1d7cd1a978a" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__deflate_1a8143d6a823dea99b9451286a15e2431d" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>operator=</name></member>
       <member refid="classneforce_1_1http_1_1websocket__deflate_1a3ea5ebd952aa4e8f957c5b4425077b06" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>process</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__deflate_1a4eff4ba8026ff60e44553bb7c4018758" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>process</name></member>
       <member refid="classneforce_1_1http_1_1websocket__deflate_1a82cfdbd83c9ce2fb89d61afe11a1dd32" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>reset_context</name></member>
-      <member refid="classneforce_1_1http_1_1websocket__deflate_1ab66cebeead78a294dc8eb5e7347a238e" prot="private" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>stream_finished_</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__deflate_1a680da98a5c724c845ed5d883b2e55400" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>result</name></member>
       <member refid="classneforce_1_1http_1_1websocket__deflate_1a7da2fbbd36cd8ccdddcf9dafb82433d6" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>websocket_deflate</name></member>
       <member refid="classneforce_1_1http_1_1websocket__deflate_1a7e3d768b28366516c871be45d7eb10d7" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>websocket_deflate</name></member>
-      <member refid="classneforce_1_1http_1_1websocket__deflate_1a034335ef808f30c4c54634ec01893935" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>websocket_deflate</name></member>
-      <member refid="classneforce_1_1http_1_1websocket__deflate_1ab4dcd79f7aa088fad5b8be377c250cc5" prot="private" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>window_bits_</name></member>
-      <member refid="classneforce_1_1http_1_1websocket__deflate_1ade89c79888aaf9226d80ed74f8aed4a9" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>~websocket_deflate</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__deflate_1acdcd1224fa773b4ffefd216aaaeb08c4" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>websocket_deflate</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__deflate_1a0f9921a326ed9baff7ca4b17ded6a9b6" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>window_bits</name></member>
+      <member refid="classneforce_1_1http_1_1websocket__deflate_1a7232fbb47bfe6ce36293a74fe7a03425" prot="public" virt="non-virtual"><scope>neforce::http::websocket_deflate</scope><name>~websocket_deflate</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1codepoint.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1codepoint.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -106,8 +127,28 @@ $(function(){initNavTree('classneforce_1_1codepoint.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#ac026d45430ee11ca733909a2464333a6">codepoint</a>(const char32_t value) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#aebf25c00a363b9d3fb954382929e0ac0">combine_surrogates</a>(const char16_t high, const char16_t low) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a2cd38f62e74b7d8c162d8d64a8ce3003">decode_utf16</a>(const T *data, size_t &amp;index, const size_t len, const bool need_swap) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#ab43cd2fd4c85db812bcb15fda1ead72d">decode_utf8</a>(const byte_t *data, size_t &amp;i, size_t len) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a8dafa73182b19d1ff87edc262a5fafb7">display_width</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#ad8d083bd644d9c9e30cae0e7c015a682">decode_utf16</a>(const char16_t *data, size_t len, bool need_swap, string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a29c9996fce5f72d2f6a61248175e2f45">decode_utf16</a>(const char16_t *data, size_t len, bool need_swap, wstring &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a47f2b04f64992c3d2fc585405b1ff07d">decode_utf16</a>(const char16_t *data, size_t len, bool need_swap, u16string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#aea9bfa0a175219879aa150ee29af1204">decode_utf16</a>(const char16_t *data, size_t len, bool need_swap, u32string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a09fd3fd46ab6898f6db04f67011d24b3">decode_utf16</a>(const char16_t *data, size_t len, bool need_swap, u8string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#ab43cd2fd4c85db812bcb15fda1ead72d">decode_utf8</a>(const byte_t *data, size_t &amp;i, size_t len) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#aa1e8de39787f9d0c77b690390fe151ce">decode_utf8</a>(const byte_t *data, size_t len, string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#ae366c46d292ee86c1f0287c81b20da27">decode_utf8</a>(const byte_t *data, size_t len, wstring &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a631f2b1f7ac4d1505d4d508b5c0cf454">decode_utf8</a>(const byte_t *data, size_t len, u16string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#ac740985d94b2f555e2fa44c15bd30be4">decode_utf8</a>(const byte_t *data, size_t len, u32string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a574ae08d22672cd006a68d0b75cc8181">decode_utf8</a>(const byte_t *data, size_t len, u8string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#aaeea080b49c8efd9f6f57038474e1cd6">decode_wchar</a>(const wchar_t *data, size_t len, bool need_swap, string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#ad50ab705d0def461000ab9cc61a1eac1">decode_wchar</a>(const wchar_t *data, size_t len, bool need_swap, wstring &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#ad29bca2fce41c6b20b3c1dc74cf91a5a">decode_wchar</a>(const wchar_t *data, size_t len, bool need_swap, u16string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a06e108fc3e4c18a10e87abc4eef952a1">decode_wchar</a>(const wchar_t *data, size_t len, bool need_swap, u32string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a3174a58802f5a13c4d0cbd775461c735">decode_wchar</a>(const wchar_t *data, size_t len, bool need_swap, u8string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a8dafa73182b19d1ff87edc262a5fafb7">display_width</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#ae127c4136e6cea82ca2e9065d9047ec0">encode_utf32</a>(const char32_t *data, size_t len, string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#aad19bd0cec2b640a68fb2d44d1a8997f">encode_utf32</a>(const char32_t *data, size_t len, wstring &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#aa694d1d1f2903f310b304868c8f6e12c">encode_utf32</a>(const char32_t *data, size_t len, u16string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#aaf2516de215a14c0106903f0e161aa63">encode_utf32</a>(const char32_t *data, size_t len, u32string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#af22285437b2ceadfdd47293beb81a154">encode_utf32</a>(const char32_t *data, size_t len, u8string &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a88095ae5e00702430a1933a8bd214203">from_utf32</a>(const char32_t value) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#af6b4db2637ad45848bad2cee582d9636">is_ascii</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a4bdc1950a9eede757aa82039f274dd6f">is_bmp</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
@@ -125,13 +166,14 @@ $(function(){initNavTree('classneforce_1_1codepoint.html','',''); });
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a3084a68b878b2bfe0eef83fb512cd707">utf16_length</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#aa02370baaf68b6543230e62836e42c25">utf8_length</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a7cee39f969dc9deb67e693d455e50c1f">value</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1codepoint.html#a6ef8de2a8aea2d2735875683a98db8df">write_utf8</a>(char *buffer) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1codepoint.html">neforce::codepoint</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

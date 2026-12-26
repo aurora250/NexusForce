@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['独占智能指针_0',['独占智能指针',['../group___unique_pointer.html',1,'']]]
+  ['灰度转换_0',['灰度转换',['../group___color.html#grayscale_conversion',1,'']]]
 ];

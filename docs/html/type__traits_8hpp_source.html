@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: type_traits.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('type__traits_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('type__traits_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -324,7 +345,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span> </div>
 <div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span><span class="keyword">struct </span>remove_cv&lt;const volatile T&gt; {</div>
-<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    <span class="keyword">using </span>type = T;</div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = T;</div>
 <div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span> </div>
 <div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> wrapper&gt;</div>
 <div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>    <span class="keyword">using </span>bind_cv_t = <span class="keyword">const</span> <span class="keyword">volatile</span> wrapper;</div>
@@ -454,7 +475,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span> </div>
 <div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span><span class="keyword">struct </span>remove_pointer&lt;T* <span class="keyword">volatile</span>&gt; {</div>
-<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>    <span class="keyword">using </span>type = T;</div>
+<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = T;</div>
 <div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span> </div>
 <div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> wrapper&gt;</div>
 <div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>    <span class="keyword">using </span>bind_pointer_t = <span class="keyword">volatile</span> wrapper*;</div>
@@ -462,7 +483,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span> </div>
 <div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span><span class="keyword">struct </span>remove_pointer&lt;T* <span class="keyword">const</span> <span class="keyword">volatile</span>&gt; {</div>
-<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>    <span class="keyword">using </span>type = T;</div>
+<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = T;</div>
 <div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span> </div>
 <div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> wrapper&gt;</div>
 <div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>    <span class="keyword">using </span>bind_pointer_t = <span class="keyword">volatile</span> <span class="keyword">const</span> wrapper*;</div>
@@ -829,7 +850,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="line"><a id="l01306" name="l01306"></a><span class="lineno"> 1306</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> Dummy = <span class="keywordtype">void</span>&gt;</div>
 <div class="foldopen" id="foldopen01307" data-start="{" data-end="};">
 <div class="line"><a id="l01307" name="l01307"></a><span class="lineno"><a class="line" href="structneforce_1_1get__ptr__difference.html"> 1307</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1get__ptr__difference.html">get_ptr_difference</a> {</div>
-<div class="line"><a id="l01308" name="l01308"></a><span class="lineno"> 1308</span>    <span class="keyword">using </span>type = <a class="code hl_typedef" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a>;</div>
+<div class="line"><a id="l01308" name="l01308"></a><span class="lineno"> 1308</span>    <span class="keyword">using </span>type = ptrdiff_t;</div>
 <div class="line"><a id="l01309" name="l01309"></a><span class="lineno"> 1309</span>};</div>
 </div>
 <div class="line"><a id="l01310" name="l01310"></a><span class="lineno"> 1310</span></div>
@@ -1825,7 +1846,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="line"><a id="l03126" name="l03126"></a><span class="lineno"> 3126</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">false_type</a> __test(...);</div>
 <div class="line"><a id="l03127" name="l03127"></a><span class="lineno"> 3127</span> </div>
 <div class="line"><a id="l03128" name="l03128"></a><span class="lineno"> 3128</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l03129" name="l03129"></a><span class="lineno"> 3129</span>    <span class="keyword">using </span>type = <span class="keyword">decltype</span>(__test&lt;From, To&gt;(0));</div>
+<div class="line"><a id="l03129" name="l03129"></a><span class="lineno"> 3129</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = <span class="keyword">decltype</span>(__test&lt;From, To&gt;(0));</div>
 <div class="line"><a id="l03130" name="l03130"></a><span class="lineno"> 3130</span>};</div>
 <div class="line"><a id="l03131" name="l03131"></a><span class="lineno"> 3131</span>NEFORCE_END_INNER__</div>
 <div class="line"><a id="l03133" name="l03133"></a><span class="lineno"> 3133</span><span class="preprocessor">#endif</span></div>
@@ -2029,7 +2050,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="line"><a id="l03442" name="l03442"></a><span class="lineno"> 3442</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l03443" name="l03443"></a><span class="lineno"> 3443</span> </div>
 <div class="line"><a id="l03444" name="l03444"></a><span class="lineno"> 3444</span></div>
-<div class="line"><a id="l03451" name="l03451"></a><span class="lineno"> 3451</span><span class="keyword">template</span> &lt;<span class="keywordtype">size_t</span> Len, <span class="keywordtype">size_t</span> Align = alignof(_NEFORCE max_align_t)&gt;</div>
+<div class="line"><a id="l03451" name="l03451"></a><span class="lineno"> 3451</span><span class="keyword">template</span> &lt;<span class="keywordtype">size_t</span> Len, <span class="keywordtype">size_t</span> Align = alignof(max_align_t)&gt;</div>
 <div class="foldopen" id="foldopen03452" data-start="{" data-end="};">
 <div class="line"><a id="l03452" name="l03452"></a><span class="lineno"><a class="line" href="structneforce_1_1aligned__storage.html"> 3452</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1aligned__storage.html">aligned_storage</a> {</div>
 <div class="line"><a id="l03453" name="l03453"></a><span class="lineno"> 3453</span>    <span class="keyword">static_assert</span>((Align &amp; (Align - 1)) == 0, <span class="stringliteral">&quot;Alignment must be power of two&quot;</span>);</div>
@@ -2042,7 +2063,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="line"><a id="l03462" name="l03462"></a><span class="lineno"> 3462</span>};</div>
 </div>
 <div class="line"><a id="l03463" name="l03463"></a><span class="lineno"> 3463</span></div>
-<div class="line"><a id="l03468" name="l03468"></a><span class="lineno"> 3468</span><span class="keyword">template</span> &lt;<span class="keywordtype">size_t</span> Len, <span class="keywordtype">size_t</span> Align = alignof(_NEFORCE max_align_t)&gt;</div>
+<div class="line"><a id="l03468" name="l03468"></a><span class="lineno"> 3468</span><span class="keyword">template</span> &lt;<span class="keywordtype">size_t</span> Len, <span class="keywordtype">size_t</span> Align = alignof(max_align_t)&gt;</div>
 <div class="line"><a id="l03469" name="l03469"></a><span class="lineno"><a class="line" href="group___alignment.html#gaab9e3d84babf7e40da3ee0d071a80135"> 3469</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group___alignment.html#gaab9e3d84babf7e40da3ee0d071a80135">aligned_storage_t</a> = <span class="keyword">typename</span> <a class="code hl_struct" href="structneforce_1_1aligned__storage_1_1type.html">aligned_storage&lt;Len, Align&gt;::type</a>;</div>
 <div class="line"><a id="l03470" name="l03470"></a><span class="lineno"> 3470</span> </div>
 <div class="line"><a id="l03471" name="l03471"></a><span class="lineno"> 3471</span></div>
@@ -2181,7 +2202,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="line"><a id="l03699" name="l03699"></a><span class="lineno"> 3699</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T1, <span class="keyword">typename</span> T2&gt;</div>
 <div class="line"><a id="l03700" name="l03700"></a><span class="lineno"> 3700</span>    <span class="keyword">requires</span> <span class="keyword">requires</span> { <span class="keyword">typename</span> _NEFORCE common_ternary_operator_t&lt;T1, T2&gt;; }</div>
 <div class="line"><a id="l03701" name="l03701"></a><span class="lineno"> 3701</span><span class="keyword">struct </span>__common_reference_base_aux&lt;T1, T2&gt; {</div>
-<div class="line"><a id="l03702" name="l03702"></a><span class="lineno"> 3702</span>    <span class="keyword">using </span>type = _NEFORCE common_ternary_operator_t&lt;T1, T2&gt;;</div>
+<div class="line"><a id="l03702" name="l03702"></a><span class="lineno"> 3702</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = _NEFORCE common_ternary_operator_t&lt;T1, T2&gt;;</div>
 <div class="line"><a id="l03703" name="l03703"></a><span class="lineno"> 3703</span>};</div>
 <div class="line"><a id="l03704" name="l03704"></a><span class="lineno"> 3704</span> </div>
 <div class="line"><a id="l03705" name="l03705"></a><span class="lineno"> 3705</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span>, <span class="keyword">typename</span>, <span class="keyword">template</span> &lt;<span class="keyword">typename</span>&gt; <span class="keyword">typename</span>, <span class="keyword">template</span> &lt;<span class="keyword">typename</span>&gt; <span class="keyword">typename</span>&gt;</div>
@@ -2204,7 +2225,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="line"><a id="l03722" name="l03722"></a><span class="lineno"> 3722</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T1, <span class="keyword">typename</span> T2&gt;</div>
 <div class="line"><a id="l03723" name="l03723"></a><span class="lineno"> 3723</span>    <span class="keyword">requires</span> <span class="keyword">requires</span> { <span class="keyword">typename</span> qualifier_extract&lt;T1, T2&gt;; }</div>
 <div class="line"><a id="l03724" name="l03724"></a><span class="lineno"> 3724</span><span class="keyword">struct </span>__common_ref_qualify_aux&lt;T1, T2&gt; {</div>
-<div class="line"><a id="l03725" name="l03725"></a><span class="lineno"> 3725</span>    <span class="keyword">using </span>type = qualifier_extract&lt;T1, T2&gt;;</div>
+<div class="line"><a id="l03725" name="l03725"></a><span class="lineno"> 3725</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = qualifier_extract&lt;T1, T2&gt;;</div>
 <div class="line"><a id="l03726" name="l03726"></a><span class="lineno"> 3726</span>};</div>
 <div class="line"><a id="l03727" name="l03727"></a><span class="lineno"> 3727</span> </div>
 <div class="line"><a id="l03728" name="l03728"></a><span class="lineno"> 3728</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T1, <span class="keyword">typename</span> T2&gt;</div>
@@ -2220,19 +2241,19 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="line"><a id="l03738" name="l03738"></a><span class="lineno"> 3738</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T1, <span class="keyword">typename</span> T2&gt;</div>
 <div class="line"><a id="l03739" name="l03739"></a><span class="lineno"> 3739</span>    <span class="keyword">requires</span> <span class="keyword">requires</span> { <span class="keyword">typename</span> __common_lvalue_aux&lt;T1, T2&gt;; }</div>
 <div class="line"><a id="l03740" name="l03740"></a><span class="lineno"> 3740</span><span class="keyword">struct </span>__common_reference_aux&lt;T1&amp;, T2&amp;&gt; {</div>
-<div class="line"><a id="l03741" name="l03741"></a><span class="lineno"> 3741</span>    <span class="keyword">using </span>type = __common_lvalue_aux&lt;T1, T2&gt;;</div>
+<div class="line"><a id="l03741" name="l03741"></a><span class="lineno"> 3741</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = __common_lvalue_aux&lt;T1, T2&gt;;</div>
 <div class="line"><a id="l03742" name="l03742"></a><span class="lineno"> 3742</span>};</div>
 <div class="line"><a id="l03743" name="l03743"></a><span class="lineno"> 3743</span> </div>
 <div class="line"><a id="l03744" name="l03744"></a><span class="lineno"> 3744</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T1, <span class="keyword">typename</span> T2&gt;</div>
 <div class="line"><a id="l03745" name="l03745"></a><span class="lineno"> 3745</span>    <span class="keyword">requires</span> is_convertible_v&lt;T1&amp;&amp;, __common_lvalue_aux&lt;const T1, T2&gt;&gt;</div>
 <div class="line"><a id="l03746" name="l03746"></a><span class="lineno"> 3746</span><span class="keyword">struct </span>__common_reference_aux&lt;T1&amp;&amp;, T2&amp;&gt; {</div>
-<div class="line"><a id="l03747" name="l03747"></a><span class="lineno"> 3747</span>    <span class="keyword">using </span>type = __common_lvalue_aux&lt;const T1, T2&gt;;</div>
+<div class="line"><a id="l03747" name="l03747"></a><span class="lineno"> 3747</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = __common_lvalue_aux&lt;const T1, T2&gt;;</div>
 <div class="line"><a id="l03748" name="l03748"></a><span class="lineno"> 3748</span>};</div>
 <div class="line"><a id="l03749" name="l03749"></a><span class="lineno"> 3749</span> </div>
 <div class="line"><a id="l03750" name="l03750"></a><span class="lineno"> 3750</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T1, <span class="keyword">typename</span> T2&gt;</div>
 <div class="line"><a id="l03751" name="l03751"></a><span class="lineno"> 3751</span>    <span class="keyword">requires</span> is_convertible_v&lt;T2&amp;&amp;, __common_lvalue_aux&lt;const T2, T1&gt;&gt;</div>
 <div class="line"><a id="l03752" name="l03752"></a><span class="lineno"> 3752</span><span class="keyword">struct </span>__common_reference_aux&lt;T1&amp;, T2&amp;&amp;&gt; {</div>
-<div class="line"><a id="l03753" name="l03753"></a><span class="lineno"> 3753</span>    <span class="keyword">using </span>type = __common_lvalue_aux&lt;const T2, T1&gt;;</div>
+<div class="line"><a id="l03753" name="l03753"></a><span class="lineno"> 3753</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = __common_lvalue_aux&lt;const T2, T1&gt;;</div>
 <div class="line"><a id="l03754" name="l03754"></a><span class="lineno"> 3754</span>};</div>
 <div class="line"><a id="l03755" name="l03755"></a><span class="lineno"> 3755</span> </div>
 <div class="line"><a id="l03756" name="l03756"></a><span class="lineno"> 3756</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T1, <span class="keyword">typename</span> T2&gt;</div>
@@ -2241,7 +2262,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="line"><a id="l03759" name="l03759"></a><span class="lineno"> 3759</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T1, <span class="keyword">typename</span> T2&gt;</div>
 <div class="line"><a id="l03760" name="l03760"></a><span class="lineno"> 3760</span>    <span class="keyword">requires</span> is_convertible_v&lt;T1&amp;&amp;, __common_rvalue_aux&lt;T1, T2&gt;&gt; &amp;&amp; is_convertible_v&lt;T2&amp;&amp;, __common_rvalue_aux&lt;T1, T2&gt;&gt;</div>
 <div class="line"><a id="l03761" name="l03761"></a><span class="lineno"> 3761</span><span class="keyword">struct </span>__common_reference_aux&lt;T1&amp;&amp;, T2&amp;&amp;&gt; {</div>
-<div class="line"><a id="l03762" name="l03762"></a><span class="lineno"> 3762</span>    <span class="keyword">using </span>type = __common_rvalue_aux&lt;T1, T2&gt;;</div>
+<div class="line"><a id="l03762" name="l03762"></a><span class="lineno"> 3762</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = __common_rvalue_aux&lt;T1, T2&gt;;</div>
 <div class="line"><a id="l03763" name="l03763"></a><span class="lineno"> 3763</span>};</div>
 <div class="line"><a id="l03764" name="l03764"></a><span class="lineno"> 3764</span> </div>
 <div class="line"><a id="l03765" name="l03765"></a><span class="lineno"> 3765</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T1, <span class="keyword">typename</span> T2&gt;</div>
@@ -2251,7 +2272,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="line"><a id="l03769" name="l03769"></a><span class="lineno"> 3769</span>    <span class="keyword">requires</span> is_convertible_v&lt;add_pointer_t&lt;T1&gt;, add_pointer_t&lt;__common_reference_aux_t&lt;T1, T2&gt;&gt;&gt; &amp;&amp;</div>
 <div class="line"><a id="l03770" name="l03770"></a><span class="lineno"> 3770</span>             is_convertible_v&lt;add_pointer_t&lt;T2&gt;, add_pointer_t&lt;__common_reference_aux_t&lt;T1, T2&gt;&gt;&gt;</div>
 <div class="line"><a id="l03771" name="l03771"></a><span class="lineno"> 3771</span><span class="keyword">struct </span>__common_reference_ptr_aux&lt;T1, T2&gt; {</div>
-<div class="line"><a id="l03772" name="l03772"></a><span class="lineno"> 3772</span>    <span class="keyword">using </span>type = __common_reference_aux_t&lt;T1, T2&gt;;</div>
+<div class="line"><a id="l03772" name="l03772"></a><span class="lineno"> 3772</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = __common_reference_aux_t&lt;T1, T2&gt;;</div>
 <div class="line"><a id="l03773" name="l03773"></a><span class="lineno"> 3773</span>};</div>
 <div class="line"><a id="l03774" name="l03774"></a><span class="lineno"> 3774</span> </div>
 <div class="line"><a id="l03775" name="l03775"></a><span class="lineno"> 3775</span>NEFORCE_END_INNER__</div>
@@ -2499,117 +2520,129 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="line"><a id="l04181" name="l04181"></a><span class="lineno"> 4181</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l04182" name="l04182"></a><span class="lineno"> 4182</span> </div>
 <div class="line"><a id="l04183" name="l04183"></a><span class="lineno"> 4183</span></div>
-<div class="line"><a id="l04193" name="l04193"></a><span class="lineno"> 4193</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Container&gt;</div>
-<div class="foldopen" id="foldopen04194" data-start="{" data-end="};">
-<div class="line"><a id="l04194" name="l04194"></a><span class="lineno"><a class="line" href="structneforce_1_1is__iterable.html"> 4194</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1is__iterable.html">is_iterable</a> : <a class="code hl_typedef" href="group___type_traits_utilities.html#ga5a934140c1c872bb6d8ddd869e4bb3d3">bool_constant</a>&lt;inner::__has_valid_begin_end&lt;Container&gt;::value &amp;&amp;</div>
-<div class="line"><a id="l04195" name="l04195"></a><span class="lineno"> 4195</span>                                   is_incrementible&lt;decltype(declval&lt;Container&gt;().begin())&gt;::value&gt; {};</div>
+<div class="line"><a id="l04185" name="l04185"></a><span class="lineno"> 4185</span>NEFORCE_BEGIN_INNER__</div>
+<div class="line"><a id="l04186" name="l04186"></a><span class="lineno"> 4186</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Container, <span class="keyword">typename</span> = <span class="keywordtype">void</span>&gt;</div>
+<div class="line"><a id="l04187" name="l04187"></a><span class="lineno"> 4187</span><span class="keyword">struct </span>__begin_incrementible : <a class="code hl_typedef" href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">false_type</a> {};</div>
+<div class="line"><a id="l04188" name="l04188"></a><span class="lineno"> 4188</span> </div>
+<div class="line"><a id="l04189" name="l04189"></a><span class="lineno"> 4189</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Container&gt;</div>
+<div class="line"><a id="l04190" name="l04190"></a><span class="lineno"> 4190</span><span class="keyword">struct </span>__begin_incrementible&lt;Container, void_t&lt;decltype(declval&lt;Container&gt;().begin())&gt;&gt;</div>
+<div class="line"><a id="l04191" name="l04191"></a><span class="lineno"> 4191</span>: is_incrementible&lt;decltype(declval&lt;Container&gt;().begin())&gt; {};</div>
+<div class="line"><a id="l04192" name="l04192"></a><span class="lineno"> 4192</span>NEFORCE_END_INNER__</div>
+<div class="line"><a id="l04194" name="l04194"></a><span class="lineno"> 4194</span></div>
+<div class="line"><a id="l04204" name="l04204"></a><span class="lineno"> 4204</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Container&gt;</div>
+<div class="foldopen" id="foldopen04205" data-start="{" data-end="};">
+<div class="line"><a id="l04205" name="l04205"></a><span class="lineno"><a class="line" href="structneforce_1_1is__iterable.html"> 4205</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1is__iterable.html">is_iterable</a></div>
+<div class="line"><a id="l04206" name="l04206"></a><span class="lineno"> 4206</span>: <a class="code hl_typedef" href="group___type_traits_utilities.html#ga5a934140c1c872bb6d8ddd869e4bb3d3">bool_constant</a>&lt;inner::__has_valid_begin_end&lt;Container&gt;::value &amp;&amp; inner::__begin_incrementible&lt;Container&gt;::value&gt; {};</div>
 </div>
-<div class="line"><a id="l04196" name="l04196"></a><span class="lineno"> 4196</span> </div>
-<div class="line"><a id="l04197" name="l04197"></a><span class="lineno"> 4197</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_14</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l04202" name="l04202"></a><span class="lineno"> 4202</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l04203" name="l04203"></a><span class="lineno"><a class="line" href="group___type_action_check.html#ga868b703506f6bb0ed800378058e2df7c"> 4203</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="group___type_action_check.html#ga868b703506f6bb0ed800378058e2df7c">is_iterable_v</a> = <a class="code hl_variable" href="structneforce_1_1integral__constant.html#a5fb6f7e2680d2dcc85a47a2cf067dbad">is_iterable&lt;T&gt;::value</a>;</div>
-<div class="line"><a id="l04204" name="l04204"></a><span class="lineno"> 4204</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l04205" name="l04205"></a><span class="lineno"> 4205</span> </div>
-<div class="line"><a id="l04206" name="l04206"></a><span class="lineno"> 4206</span></div>
-<div class="line"><a id="l04208" name="l04208"></a><span class="lineno"> 4208</span>NEFORCE_BEGIN_INNER__</div>
-<div class="line"><a id="l04209" name="l04209"></a><span class="lineno"> 4209</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l04210" name="l04210"></a><span class="lineno"> 4210</span><span class="keyword">struct </span>__has_first_and_second {</div>
-<div class="line"><a id="l04211" name="l04211"></a><span class="lineno"> 4211</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l04212" name="l04212"></a><span class="lineno"> 4212</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U&gt;</div>
-<div class="line"><a id="l04213" name="l04213"></a><span class="lineno"> 4213</span>    <span class="keyword">static</span> <span class="keyword">auto</span> __test(<span class="keywordtype">int</span>) -&gt; <span class="keyword">decltype</span>(<a class="code hl_function" href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">declval&lt;U&gt;</a>().first, <a class="code hl_function" href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">declval&lt;U&gt;</a>().second, <a class="code hl_typedef" href="group___type_traits_utilities.html#gae47fc6ae1d8cb18a3fcaadec249cb299">true_type</a>{});</div>
-<div class="line"><a id="l04214" name="l04214"></a><span class="lineno"> 4214</span> </div>
-<div class="line"><a id="l04215" name="l04215"></a><span class="lineno"> 4215</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U&gt;</div>
-<div class="line"><a id="l04216" name="l04216"></a><span class="lineno"> 4216</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">false_type</a> __test(...);</div>
-<div class="line"><a id="l04217" name="l04217"></a><span class="lineno"> 4217</span> </div>
-<div class="line"><a id="l04218" name="l04218"></a><span class="lineno"> 4218</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l04219" name="l04219"></a><span class="lineno"> 4219</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> value = <span class="keyword">decltype</span>(__test&lt;T&gt;(0))::value;</div>
-<div class="line"><a id="l04220" name="l04220"></a><span class="lineno"> 4220</span>};</div>
-<div class="line"><a id="l04221" name="l04221"></a><span class="lineno"> 4221</span>NEFORCE_END_INNER__</div>
-<div class="line"><a id="l04223" name="l04223"></a><span class="lineno"> 4223</span></div>
-<div class="line"><a id="l04233" name="l04233"></a><span class="lineno"> 4233</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Map&gt;</div>
-<div class="foldopen" id="foldopen04234" data-start="{" data-end="};">
-<div class="line"><a id="l04234" name="l04234"></a><span class="lineno"><a class="line" href="structneforce_1_1is__maplike.html"> 4234</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1is__maplike.html">is_maplike</a></div>
-<div class="line"><a id="l04235" name="l04235"></a><span class="lineno"> 4235</span>: <a class="code hl_typedef" href="group___type_traits_utilities.html#ga5a934140c1c872bb6d8ddd869e4bb3d3">bool_constant</a>&lt;is_iterable&lt;Map&gt;::value &amp;&amp;</div>
-<div class="line"><a id="l04236" name="l04236"></a><span class="lineno"> 4236</span>                inner::__has_first_and_second&lt;decltype(*declval&lt;decltype(declval&lt;Map&gt;().begin())&gt;())&gt;::value&gt; {};</div>
-</div>
-<div class="line"><a id="l04237" name="l04237"></a><span class="lineno"> 4237</span> </div>
-<div class="line"><a id="l04238" name="l04238"></a><span class="lineno"> 4238</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_14</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l04243" name="l04243"></a><span class="lineno"> 4243</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Map&gt;</div>
-<div class="line"><a id="l04244" name="l04244"></a><span class="lineno"><a class="line" href="group___type_action_check.html#ga80b2d444543224db10bcb49f6d87761d"> 4244</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="group___type_action_check.html#ga80b2d444543224db10bcb49f6d87761d">is_maplike_v</a> = <a class="code hl_variable" href="structneforce_1_1integral__constant.html#a5fb6f7e2680d2dcc85a47a2cf067dbad">is_maplike&lt;Map&gt;::value</a>;</div>
-<div class="line"><a id="l04245" name="l04245"></a><span class="lineno"> 4245</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l04246" name="l04246"></a><span class="lineno"> 4246</span> </div>
-<div class="line"><a id="l04247" name="l04247"></a><span class="lineno"> 4247</span></div>
-<div class="line"><a id="l04249" name="l04249"></a><span class="lineno"> 4249</span>NEFORCE_BEGIN_INNER__</div>
-<div class="line"><a id="l04250" name="l04250"></a><span class="lineno"> 4250</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Alloc, <span class="keyword">typename</span> T, <span class="keyword">typename</span>... Args&gt;</div>
-<div class="line"><a id="l04251" name="l04251"></a><span class="lineno"> 4251</span><span class="keyword">struct </span>__has_construct_impl {</div>
-<div class="line"><a id="l04252" name="l04252"></a><span class="lineno"> 4252</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l04253" name="l04253"></a><span class="lineno"> 4253</span>    template &lt;typename Alloc1, typename = decltype(_NEFORCE declval&lt;Alloc1*&gt;()-&gt;construct(_NEFORCE <a class="code hl_function" href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">declval&lt;T*&gt;</a>(),</div>
-<div class="line"><a id="l04254" name="l04254"></a><span class="lineno"> 4254</span>                                                                                          _NEFORCE <a class="code hl_function" href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">declval&lt;Args&gt;</a>()...))&gt;</div>
-<div class="line"><a id="l04255" name="l04255"></a><span class="lineno"> 4255</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___type_traits_utilities.html#gae47fc6ae1d8cb18a3fcaadec249cb299">true_type</a> __test(<span class="keywordtype">int</span>);</div>
-<div class="line"><a id="l04256" name="l04256"></a><span class="lineno"> 4256</span> </div>
-<div class="line"><a id="l04257" name="l04257"></a><span class="lineno"> 4257</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span>&gt;</div>
-<div class="line"><a id="l04258" name="l04258"></a><span class="lineno"> 4258</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">false_type</a> __test(...);</div>
-<div class="line"><a id="l04259" name="l04259"></a><span class="lineno"> 4259</span> </div>
-<div class="line"><a id="l04260" name="l04260"></a><span class="lineno"> 4260</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l04261" name="l04261"></a><span class="lineno"> 4261</span>    <span class="keyword">using </span>type = <span class="keyword">decltype</span>(__test&lt;Alloc&gt;(0));</div>
-<div class="line"><a id="l04262" name="l04262"></a><span class="lineno"> 4262</span>};</div>
-<div class="line"><a id="l04263" name="l04263"></a><span class="lineno"> 4263</span>NEFORCE_END_INNER__</div>
-<div class="line"><a id="l04265" name="l04265"></a><span class="lineno"> 4265</span></div>
-<div class="line"><a id="l04273" name="l04273"></a><span class="lineno"> 4273</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Alloc, <span class="keyword">typename</span> T, <span class="keyword">typename</span>... Args&gt;</div>
-<div class="line"><a id="l04274" name="l04274"></a><span class="lineno"><a class="line" href="structneforce_1_1has__construct.html"> 4274</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1has__construct.html">has_construct</a> : inner::__has_construct_impl&lt;Alloc, T, Args...&gt;::type {};</div>
+<div class="line"><a id="l04207" name="l04207"></a><span class="lineno"> 4207</span> </div>
+<div class="line"><a id="l04208" name="l04208"></a><span class="lineno"> 4208</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_14</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l04213" name="l04213"></a><span class="lineno"> 4213</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l04214" name="l04214"></a><span class="lineno"><a class="line" href="group___type_action_check.html#ga868b703506f6bb0ed800378058e2df7c"> 4214</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="group___type_action_check.html#ga868b703506f6bb0ed800378058e2df7c">is_iterable_v</a> = <a class="code hl_variable" href="structneforce_1_1integral__constant.html#a5fb6f7e2680d2dcc85a47a2cf067dbad">is_iterable&lt;T&gt;::value</a>;</div>
+<div class="line"><a id="l04215" name="l04215"></a><span class="lineno"> 4215</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l04216" name="l04216"></a><span class="lineno"> 4216</span> </div>
+<div class="line"><a id="l04217" name="l04217"></a><span class="lineno"> 4217</span></div>
+<div class="line"><a id="l04219" name="l04219"></a><span class="lineno"> 4219</span>NEFORCE_BEGIN_INNER__</div>
+<div class="line"><a id="l04220" name="l04220"></a><span class="lineno"> 4220</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l04221" name="l04221"></a><span class="lineno"> 4221</span><span class="keyword">struct </span>__has_first_and_second {</div>
+<div class="line"><a id="l04222" name="l04222"></a><span class="lineno"> 4222</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l04223" name="l04223"></a><span class="lineno"> 4223</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l04224" name="l04224"></a><span class="lineno"> 4224</span>    <span class="keyword">static</span> <span class="keyword">auto</span> __test(<span class="keywordtype">int</span>) -&gt; <span class="keyword">decltype</span>(<a class="code hl_function" href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">declval&lt;U&gt;</a>().first, <a class="code hl_function" href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">declval&lt;U&gt;</a>().second, <a class="code hl_typedef" href="group___type_traits_utilities.html#gae47fc6ae1d8cb18a3fcaadec249cb299">true_type</a>{});</div>
+<div class="line"><a id="l04225" name="l04225"></a><span class="lineno"> 4225</span> </div>
+<div class="line"><a id="l04226" name="l04226"></a><span class="lineno"> 4226</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l04227" name="l04227"></a><span class="lineno"> 4227</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">false_type</a> __test(...);</div>
+<div class="line"><a id="l04228" name="l04228"></a><span class="lineno"> 4228</span> </div>
+<div class="line"><a id="l04229" name="l04229"></a><span class="lineno"> 4229</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l04230" name="l04230"></a><span class="lineno"> 4230</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> value = <span class="keyword">decltype</span>(__test&lt;T&gt;(0))::value;</div>
+<div class="line"><a id="l04231" name="l04231"></a><span class="lineno"> 4231</span>};</div>
+<div class="line"><a id="l04232" name="l04232"></a><span class="lineno"> 4232</span> </div>
+<div class="line"><a id="l04233" name="l04233"></a><span class="lineno"> 4233</span>template &lt;typename Map, bool = is_iterable&lt;Map&gt;::value&gt;</div>
+<div class="line"><a id="l04234" name="l04234"></a><span class="lineno"> 4234</span><span class="keyword">struct </span>__is_maplike_impl : false_type {};</div>
+<div class="line"><a id="l04235" name="l04235"></a><span class="lineno"> 4235</span> </div>
+<div class="line"><a id="l04236" name="l04236"></a><span class="lineno"> 4236</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Map&gt;</div>
+<div class="line"><a id="l04237" name="l04237"></a><span class="lineno"> 4237</span><span class="keyword">struct </span>__is_maplike_impl&lt;Map, true&gt;</div>
+<div class="line"><a id="l04238" name="l04238"></a><span class="lineno"> 4238</span>: <a class="code hl_typedef" href="group___type_traits_utilities.html#ga5a934140c1c872bb6d8ddd869e4bb3d3">bool_constant</a>&lt;__has_first_and_second&lt;decltype(*declval&lt;decltype(declval&lt;Map&gt;().begin())&gt;())&gt;::value&gt; {};</div>
+<div class="line"><a id="l04239" name="l04239"></a><span class="lineno"> 4239</span>NEFORCE_END_INNER__</div>
+<div class="line"><a id="l04241" name="l04241"></a><span class="lineno"> 4241</span></div>
+<div class="line"><a id="l04251" name="l04251"></a><span class="lineno"> 4251</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Map&gt;</div>
+<div class="line"><a id="l04252" name="l04252"></a><span class="lineno"><a class="line" href="structneforce_1_1is__maplike.html"> 4252</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1is__maplike.html">is_maplike</a> : <a class="code hl_typedef" href="group___type_traits_utilities.html#ga5a934140c1c872bb6d8ddd869e4bb3d3">bool_constant</a>&lt;inner::__is_maplike_impl&lt;Map&gt;::value&gt; {};</div>
+<div class="line"><a id="l04253" name="l04253"></a><span class="lineno"> 4253</span> </div>
+<div class="line"><a id="l04254" name="l04254"></a><span class="lineno"> 4254</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_14</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l04259" name="l04259"></a><span class="lineno"> 4259</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Map&gt;</div>
+<div class="line"><a id="l04260" name="l04260"></a><span class="lineno"><a class="line" href="group___type_action_check.html#ga80b2d444543224db10bcb49f6d87761d"> 4260</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="group___type_action_check.html#ga80b2d444543224db10bcb49f6d87761d">is_maplike_v</a> = <a class="code hl_variable" href="structneforce_1_1integral__constant.html#a5fb6f7e2680d2dcc85a47a2cf067dbad">is_maplike&lt;Map&gt;::value</a>;</div>
+<div class="line"><a id="l04261" name="l04261"></a><span class="lineno"> 4261</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l04262" name="l04262"></a><span class="lineno"> 4262</span> </div>
+<div class="line"><a id="l04263" name="l04263"></a><span class="lineno"> 4263</span></div>
+<div class="line"><a id="l04265" name="l04265"></a><span class="lineno"> 4265</span>NEFORCE_BEGIN_INNER__</div>
+<div class="line"><a id="l04266" name="l04266"></a><span class="lineno"> 4266</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Alloc, <span class="keyword">typename</span> T, <span class="keyword">typename</span>... Args&gt;</div>
+<div class="line"><a id="l04267" name="l04267"></a><span class="lineno"> 4267</span><span class="keyword">struct </span>__has_construct_impl {</div>
+<div class="line"><a id="l04268" name="l04268"></a><span class="lineno"> 4268</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l04269" name="l04269"></a><span class="lineno"> 4269</span>    template &lt;typename Alloc1, typename = decltype(_NEFORCE declval&lt;Alloc1*&gt;()-&gt;construct(_NEFORCE <a class="code hl_function" href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">declval&lt;T*&gt;</a>(),</div>
+<div class="line"><a id="l04270" name="l04270"></a><span class="lineno"> 4270</span>                                                                                          _NEFORCE <a class="code hl_function" href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">declval&lt;Args&gt;</a>()...))&gt;</div>
+<div class="line"><a id="l04271" name="l04271"></a><span class="lineno"> 4271</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___type_traits_utilities.html#gae47fc6ae1d8cb18a3fcaadec249cb299">true_type</a> __test(<span class="keywordtype">int</span>);</div>
+<div class="line"><a id="l04272" name="l04272"></a><span class="lineno"> 4272</span> </div>
+<div class="line"><a id="l04273" name="l04273"></a><span class="lineno"> 4273</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span>&gt;</div>
+<div class="line"><a id="l04274" name="l04274"></a><span class="lineno"> 4274</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">false_type</a> __test(...);</div>
 <div class="line"><a id="l04275" name="l04275"></a><span class="lineno"> 4275</span> </div>
-<div class="line"><a id="l04276" name="l04276"></a><span class="lineno"> 4276</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_14</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l04281" name="l04281"></a><span class="lineno"> 4281</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Alloc, <span class="keyword">typename</span> T, <span class="keyword">typename</span>... Args&gt;</div>
-<div class="line"><a id="l04282" name="l04282"></a><span class="lineno"><a class="line" href="group___type_action_check.html#ga1d8dc40946d835e853570e1f5ac31641"> 4282</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="group___type_action_check.html#ga1d8dc40946d835e853570e1f5ac31641">has_construct_v</a> = <a class="code hl_struct" href="structneforce_1_1has__construct.html">has_construct</a>&lt;Alloc, T, Args...&gt;::value;</div>
-<div class="line"><a id="l04283" name="l04283"></a><span class="lineno"> 4283</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l04284" name="l04284"></a><span class="lineno"> 4284</span> </div>
-<div class="line"><a id="l04285" name="l04285"></a><span class="lineno"> 4285</span></div>
-<div class="line"><a id="l04287" name="l04287"></a><span class="lineno"> 4287</span>NEFORCE_BEGIN_INNER__</div>
-<div class="line"><a id="l04288" name="l04288"></a><span class="lineno"> 4288</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l04289" name="l04289"></a><span class="lineno"> 4289</span><span class="keyword">struct </span>__has_base_impl {</div>
-<div class="line"><a id="l04290" name="l04290"></a><span class="lineno"> 4290</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l04291" name="l04291"></a><span class="lineno"> 4291</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U&gt;</div>
-<div class="line"><a id="l04292" name="l04292"></a><span class="lineno"> 4292</span>    <span class="keyword">static</span> <span class="keyword">auto</span> __test(<span class="keywordtype">int</span>) -&gt; <span class="keyword">decltype</span>(_NEFORCE <a class="code hl_function" href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">declval&lt;const U&gt;</a>().base(), <a class="code hl_typedef" href="group___type_traits_utilities.html#gae47fc6ae1d8cb18a3fcaadec249cb299">true_type</a>{});</div>
-<div class="line"><a id="l04293" name="l04293"></a><span class="lineno"> 4293</span> </div>
-<div class="line"><a id="l04294" name="l04294"></a><span class="lineno"> 4294</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U&gt;</div>
-<div class="line"><a id="l04295" name="l04295"></a><span class="lineno"> 4295</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">false_type</a> __test(...);</div>
-<div class="line"><a id="l04296" name="l04296"></a><span class="lineno"> 4296</span> </div>
-<div class="line"><a id="l04297" name="l04297"></a><span class="lineno"> 4297</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l04298" name="l04298"></a><span class="lineno"> 4298</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> value = <span class="keyword">decltype</span>(__test&lt;T&gt;(0))::value;</div>
-<div class="line"><a id="l04299" name="l04299"></a><span class="lineno"> 4299</span>};</div>
-<div class="line"><a id="l04300" name="l04300"></a><span class="lineno"> 4300</span>NEFORCE_END_INNER__</div>
-<div class="line"><a id="l04302" name="l04302"></a><span class="lineno"> 4302</span></div>
-<div class="line"><a id="l04308" name="l04308"></a><span class="lineno"> 4308</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l04309" name="l04309"></a><span class="lineno"><a class="line" href="structneforce_1_1has__base.html"> 4309</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1has__base.html">has_base</a> : <a class="code hl_typedef" href="group___type_traits_utilities.html#ga5a934140c1c872bb6d8ddd869e4bb3d3">bool_constant</a>&lt;inner::__has_base_impl&lt;T&gt;::value&gt; {};</div>
-<div class="line"><a id="l04310" name="l04310"></a><span class="lineno"> 4310</span> </div>
-<div class="line"><a id="l04311" name="l04311"></a><span class="lineno"> 4311</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_14</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l04316" name="l04316"></a><span class="lineno"> 4316</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l04317" name="l04317"></a><span class="lineno"><a class="line" href="group___type_action_check.html#gad5697ea3fadbaa0e6de8dad02ec38ef7"> 4317</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="group___type_action_check.html#gad5697ea3fadbaa0e6de8dad02ec38ef7">has_base_v</a> = <a class="code hl_variable" href="structneforce_1_1integral__constant.html#a5fb6f7e2680d2dcc85a47a2cf067dbad">has_base&lt;T&gt;::value</a>;</div>
-<div class="line"><a id="l04318" name="l04318"></a><span class="lineno"> 4318</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l04319" name="l04319"></a><span class="lineno"> 4319</span> <span class="comment">// TypeActionCheck</span></div>
-<div class="line"><a id="l04321" name="l04321"></a><span class="lineno"> 4321</span></div>
-<div class="line"><a id="l04327" name="l04327"></a><span class="lineno"> 4327</span></div>
-<div class="line"><a id="l04338" name="l04338"></a><span class="lineno"> 4338</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="foldopen" id="foldopen04339" data-start="{" data-end="}">
-<div class="line"><a id="l04339" name="l04339"></a><span class="lineno"><a class="line" href="group___type_initialize_function.html#gaf8945649f323b427327df549f3c42f9e"> 4339</a></span>NEFORCE_ALWAYS_INLINE <span class="keyword">constexpr</span> T <a class="code hl_function" href="group___type_initialize_function.html#gaf8945649f323b427327df549f3c42f9e">initialize</a>() noexcept(<a class="code hl_struct" href="structneforce_1_1is__nothrow__default__constructible.html">is_nothrow_default_constructible</a>&lt;T&gt;::value) {</div>
-<div class="line"><a id="l04340" name="l04340"></a><span class="lineno"> 4340</span>    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="structneforce_1_1integral__constant.html#a5fb6f7e2680d2dcc85a47a2cf067dbad">is_default_constructible&lt;T&gt;::value</a>, <span class="stringliteral">&quot;T must be default constructible&quot;</span>);</div>
-<div class="line"><a id="l04341" name="l04341"></a><span class="lineno"> 4341</span>    <span class="keywordflow">return</span> T();</div>
-<div class="line"><a id="l04342" name="l04342"></a><span class="lineno"> 4342</span>}</div>
+<div class="line"><a id="l04276" name="l04276"></a><span class="lineno"> 4276</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l04277" name="l04277"></a><span class="lineno"> 4277</span>    <span class="keyword">using </span>type = <span class="keyword">decltype</span>(__test&lt;Alloc&gt;(0));</div>
+<div class="line"><a id="l04278" name="l04278"></a><span class="lineno"> 4278</span>};</div>
+<div class="line"><a id="l04279" name="l04279"></a><span class="lineno"> 4279</span>NEFORCE_END_INNER__</div>
+<div class="line"><a id="l04281" name="l04281"></a><span class="lineno"> 4281</span></div>
+<div class="line"><a id="l04289" name="l04289"></a><span class="lineno"> 4289</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Alloc, <span class="keyword">typename</span> T, <span class="keyword">typename</span>... Args&gt;</div>
+<div class="line"><a id="l04290" name="l04290"></a><span class="lineno"><a class="line" href="structneforce_1_1has__construct.html"> 4290</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1has__construct.html">has_construct</a> : inner::__has_construct_impl&lt;Alloc, T, Args...&gt;::type {};</div>
+<div class="line"><a id="l04291" name="l04291"></a><span class="lineno"> 4291</span> </div>
+<div class="line"><a id="l04292" name="l04292"></a><span class="lineno"> 4292</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_14</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l04297" name="l04297"></a><span class="lineno"> 4297</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Alloc, <span class="keyword">typename</span> T, <span class="keyword">typename</span>... Args&gt;</div>
+<div class="line"><a id="l04298" name="l04298"></a><span class="lineno"><a class="line" href="group___type_action_check.html#ga1d8dc40946d835e853570e1f5ac31641"> 4298</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="group___type_action_check.html#ga1d8dc40946d835e853570e1f5ac31641">has_construct_v</a> = <a class="code hl_struct" href="structneforce_1_1has__construct.html">has_construct</a>&lt;Alloc, T, Args...&gt;::value;</div>
+<div class="line"><a id="l04299" name="l04299"></a><span class="lineno"> 4299</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l04300" name="l04300"></a><span class="lineno"> 4300</span> </div>
+<div class="line"><a id="l04301" name="l04301"></a><span class="lineno"> 4301</span></div>
+<div class="line"><a id="l04303" name="l04303"></a><span class="lineno"> 4303</span>NEFORCE_BEGIN_INNER__</div>
+<div class="line"><a id="l04304" name="l04304"></a><span class="lineno"> 4304</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l04305" name="l04305"></a><span class="lineno"> 4305</span><span class="keyword">struct </span>__has_base_impl {</div>
+<div class="line"><a id="l04306" name="l04306"></a><span class="lineno"> 4306</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l04307" name="l04307"></a><span class="lineno"> 4307</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l04308" name="l04308"></a><span class="lineno"> 4308</span>    <span class="keyword">static</span> <span class="keyword">auto</span> __test(<span class="keywordtype">int</span>) -&gt; <span class="keyword">decltype</span>(_NEFORCE <a class="code hl_function" href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">declval&lt;const U&gt;</a>().base(), <a class="code hl_typedef" href="group___type_traits_utilities.html#gae47fc6ae1d8cb18a3fcaadec249cb299">true_type</a>{});</div>
+<div class="line"><a id="l04309" name="l04309"></a><span class="lineno"> 4309</span> </div>
+<div class="line"><a id="l04310" name="l04310"></a><span class="lineno"> 4310</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l04311" name="l04311"></a><span class="lineno"> 4311</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">false_type</a> __test(...);</div>
+<div class="line"><a id="l04312" name="l04312"></a><span class="lineno"> 4312</span> </div>
+<div class="line"><a id="l04313" name="l04313"></a><span class="lineno"> 4313</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l04314" name="l04314"></a><span class="lineno"> 4314</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> value = <span class="keyword">decltype</span>(__test&lt;T&gt;(0))::value;</div>
+<div class="line"><a id="l04315" name="l04315"></a><span class="lineno"> 4315</span>};</div>
+<div class="line"><a id="l04316" name="l04316"></a><span class="lineno"> 4316</span>NEFORCE_END_INNER__</div>
+<div class="line"><a id="l04318" name="l04318"></a><span class="lineno"> 4318</span></div>
+<div class="line"><a id="l04324" name="l04324"></a><span class="lineno"> 4324</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l04325" name="l04325"></a><span class="lineno"><a class="line" href="structneforce_1_1has__base.html"> 4325</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1has__base.html">has_base</a> : <a class="code hl_typedef" href="group___type_traits_utilities.html#ga5a934140c1c872bb6d8ddd869e4bb3d3">bool_constant</a>&lt;inner::__has_base_impl&lt;T&gt;::value&gt; {};</div>
+<div class="line"><a id="l04326" name="l04326"></a><span class="lineno"> 4326</span> </div>
+<div class="line"><a id="l04327" name="l04327"></a><span class="lineno"> 4327</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_14</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l04332" name="l04332"></a><span class="lineno"> 4332</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l04333" name="l04333"></a><span class="lineno"><a class="line" href="group___type_action_check.html#gad5697ea3fadbaa0e6de8dad02ec38ef7"> 4333</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="group___type_action_check.html#gad5697ea3fadbaa0e6de8dad02ec38ef7">has_base_v</a> = <a class="code hl_variable" href="structneforce_1_1integral__constant.html#a5fb6f7e2680d2dcc85a47a2cf067dbad">has_base&lt;T&gt;::value</a>;</div>
+<div class="line"><a id="l04334" name="l04334"></a><span class="lineno"> 4334</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l04335" name="l04335"></a><span class="lineno"> 4335</span> <span class="comment">// TypeActionCheck</span></div>
+<div class="line"><a id="l04337" name="l04337"></a><span class="lineno"> 4337</span></div>
+<div class="line"><a id="l04343" name="l04343"></a><span class="lineno"> 4343</span></div>
+<div class="line"><a id="l04354" name="l04354"></a><span class="lineno"> 4354</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen04355" data-start="{" data-end="}">
+<div class="line"><a id="l04355" name="l04355"></a><span class="lineno"><a class="line" href="group___type_initialize_function.html#gaf8945649f323b427327df549f3c42f9e"> 4355</a></span><a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> T <a class="code hl_function" href="group___type_initialize_function.html#gaf8945649f323b427327df549f3c42f9e">initialize</a>() noexcept(<a class="code hl_struct" href="structneforce_1_1is__nothrow__default__constructible.html">is_nothrow_default_constructible</a>&lt;T&gt;::value) {</div>
+<div class="line"><a id="l04356" name="l04356"></a><span class="lineno"> 4356</span>    <span class="keyword">static_assert</span>(<a class="code hl_variable" href="structneforce_1_1integral__constant.html#a5fb6f7e2680d2dcc85a47a2cf067dbad">is_default_constructible&lt;T&gt;::value</a>, <span class="stringliteral">&quot;T must be default constructible&quot;</span>);</div>
+<div class="line"><a id="l04357" name="l04357"></a><span class="lineno"> 4357</span>    <span class="keywordflow">return</span> T();</div>
+<div class="line"><a id="l04358" name="l04358"></a><span class="lineno"> 4358</span>}</div>
 </div>
-<div class="line"><a id="l04343" name="l04343"></a><span class="lineno"> 4343</span> </div>
-<div class="line"><a id="l04344" name="l04344"></a><span class="lineno"> 4344</span><span class="preprocessor">#define __NEFORCE_INITIALIZE_BASIC_FUNCTION(OPT)                \</span></div>
-<div class="line"><a id="l04345" name="l04345"></a><span class="lineno"> 4345</span><span class="preprocessor">    template &lt;&gt;                                                 \</span></div>
-<div class="line"><a id="l04346" name="l04346"></a><span class="lineno"> 4346</span><span class="preprocessor">    NEFORCE_ALWAYS_INLINE constexpr OPT initialize() noexcept { \</span></div>
-<div class="line"><a id="l04347" name="l04347"></a><span class="lineno"> 4347</span><span class="preprocessor">        return static_cast&lt;OPT&gt;(0);                             \</span></div>
-<div class="line"><a id="l04348" name="l04348"></a><span class="lineno"> 4348</span><span class="preprocessor">    }</span></div>
-<div class="line"><a id="l04349" name="l04349"></a><span class="lineno"> 4349</span> </div>
-<div class="line"><a id="l04350" name="l04350"></a><span class="lineno"> 4350</span><a class="code hl_define" href="group___type_range_macros.html#gae88cf53d9352ddd605216e8be978a230">NEFORCE_MACRO_RANGE_ARITHMETIC</a>(__NEFORCE_INITIALIZE_BASIC_FUNCTION)</div>
-<div class="line"><a id="l04351" name="l04351"></a><span class="lineno"> 4351</span><span class="preprocessor">#undef __NEFORCE_INITIALIZE_BASIC_FUNCTION</span></div>
-<div class="line"><a id="l04352" name="l04352"></a><span class="lineno"> 4352</span> <span class="comment">// TypeInitializeFunction</span></div>
-<div class="line"><a id="l04354" name="l04354"></a><span class="lineno"> 4354</span> <span class="comment">// TypeTraits</span></div>
-<div class="line"><a id="l04356" name="l04356"></a><span class="lineno"> 4356</span> </div>
-<div class="line"><a id="l04357" name="l04357"></a><span class="lineno"> 4357</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l04358" name="l04358"></a><span class="lineno"> 4358</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_TYPEINFO_TYPE_TRAITS_HPP__</span></div>
+<div class="line"><a id="l04359" name="l04359"></a><span class="lineno"> 4359</span> </div>
+<div class="line"><a id="l04360" name="l04360"></a><span class="lineno"> 4360</span><span class="preprocessor">#define __NEFORCE_INITIALIZE_BASIC_FUNCTION(OPT)                \</span></div>
+<div class="line"><a id="l04361" name="l04361"></a><span class="lineno"> 4361</span><span class="preprocessor">    template &lt;&gt;                                                 \</span></div>
+<div class="line"><a id="l04362" name="l04362"></a><span class="lineno"> 4362</span><span class="preprocessor">    NEFORCE_ALWAYS_INLINE constexpr OPT initialize() noexcept { \</span></div>
+<div class="line"><a id="l04363" name="l04363"></a><span class="lineno"> 4363</span><span class="preprocessor">        return static_cast&lt;OPT&gt;(0);                             \</span></div>
+<div class="line"><a id="l04364" name="l04364"></a><span class="lineno"> 4364</span><span class="preprocessor">    }</span></div>
+<div class="line"><a id="l04365" name="l04365"></a><span class="lineno"> 4365</span> </div>
+<div class="line"><a id="l04366" name="l04366"></a><span class="lineno"> 4366</span><a class="code hl_define" href="group___type_range_macros.html#gae88cf53d9352ddd605216e8be978a230">NEFORCE_MACRO_RANGE_ARITHMETIC</a>(__NEFORCE_INITIALIZE_BASIC_FUNCTION)</div>
+<div class="line"><a id="l04367" name="l04367"></a><span class="lineno"> 4367</span><span class="preprocessor">#undef __NEFORCE_INITIALIZE_BASIC_FUNCTION</span></div>
+<div class="line"><a id="l04368" name="l04368"></a><span class="lineno"> 4368</span> <span class="comment">// TypeInitializeFunction</span></div>
+<div class="line"><a id="l04370" name="l04370"></a><span class="lineno"> 4370</span> <span class="comment">// TypeTraits</span></div>
+<div class="line"><a id="l04372" name="l04372"></a><span class="lineno"> 4372</span> </div>
+<div class="line"><a id="l04373" name="l04373"></a><span class="lineno"> 4373</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l04374" name="l04374"></a><span class="lineno"> 4374</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_TYPEINFO_TYPE_TRAITS_HPP__</span></div>
 <div class="ttc" id="aconceptneforce_1_1convertible__to_html"><div class="ttname"><a href="conceptneforce_1_1convertible__to.html">neforce::convertible_to</a></div><div class="ttdoc">检查类型From是否可以转换为类型To</div><div class="ttdef"><b>定义</b> <a href="#l03171">type_traits.hpp:3171</a></div></div>
 <div class="ttc" id="aconceptneforce_1_1is__pair__v_html"><div class="ttname"><a href="conceptneforce_1_1is__pair__v.html">neforce::is_pair_v</a></div><div class="ttdoc">检查类型是否具有类似pair的结构</div><div class="ttdef"><b>定义</b> <a href="#l04070">type_traits.hpp:4070</a></div></div>
 <div class="ttc" id="agroup___add_qualifiers_html_ga11bdadea507e3c5c845019eb50594b76"><div class="ttname"><a href="group___add_qualifiers.html#ga11bdadea507e3c5c845019eb50594b76">neforce::add_cv_t</a></div><div class="ttdeci">typename add_cv&lt; T &gt;::type add_cv_t</div><div class="ttdoc">add_cv的类型别名</div><div class="ttdef"><b>定义</b> <a href="#l01055">type_traits.hpp:1055</a></div></div>
@@ -2685,11 +2718,11 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___convertible_checks_html_ga22d8017969be798ceab46c14cec788e3"><div class="ttname"><a href="group___convertible_checks.html#ga22d8017969be798ceab46c14cec788e3">neforce::is_nothrow_convertible_v</a></div><div class="ttdeci">constexpr bool is_nothrow_convertible_v</div><div class="ttdoc">is_nothrow_convertible的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l03222">type_traits.hpp:3222</a></div></div>
 <div class="ttc" id="agroup___convertible_checks_html_ga4b07ee011940a63c49ccbf4dd78ece3e"><div class="ttname"><a href="group___convertible_checks.html#ga4b07ee011940a63c49ccbf4dd78ece3e">neforce::is_array_convertible</a></div><div class="ttdeci">is_convertible&lt; FromElement(*)[], ToElement(*)[]&gt; is_array_convertible</div><div class="ttdoc">判断数组元素类型FromElement是否可以转换为ToElement</div><div class="ttdef"><b>定义</b> <a href="#l03184">type_traits.hpp:3184</a></div></div>
 <div class="ttc" id="agroup___convertible_checks_html_ga7c37828bbf1b26c0dfe0346cab304c39"><div class="ttname"><a href="group___convertible_checks.html#ga7c37828bbf1b26c0dfe0346cab304c39">neforce::is_array_convertible_v</a></div><div class="ttdeci">constexpr bool is_array_convertible_v</div><div class="ttdoc">is_array_convertible的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l03192">type_traits.hpp:3192</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga146242c39a2b187142d7b3ca35872740"><div class="ttname"><a href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">neforce::byte_t</a></div><div class="ttdeci">unsigned char byte_t</div><div class="ttdoc">字节类型，定义为无符号字符</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00036">typeinfo/types.hpp:36</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga146242c39a2b187142d7b3ca35872740"><div class="ttname"><a href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">neforce::byte_t</a></div><div class="ttdeci">unsigned char byte_t</div><div class="ttdoc">字节类型，定义为无符号字符</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00039">typeinfo/types.hpp:39</a></div></div>
 <div class="ttc" id="agroup___declval_tools_html_ga57edbb204e302c857b269d572961e1da"><div class="ttname"><a href="group___declval_tools.html#ga57edbb204e302c857b269d572961e1da">neforce::declvoid</a></div><div class="ttdeci">void declvoid(type_identity_t&lt; T &gt;) noexcept</div><div class="ttdoc">将类型映射为void，仅用于非求值上下文</div></div>
 <div class="ttc" id="agroup___declval_tools_html_ga7071848a30be73f786711db2ae038447"><div class="ttname"><a href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">neforce::declval</a></div><div class="ttdeci">add_rvalue_reference_t&lt; T &gt; declval() noexcept</div><div class="ttdoc">获取类型的右值引用，仅用于非求值上下文</div></div>
 <div class="ttc" id="agroup___declval_tools_html_gac222169c3dac847d0c2d78f5b5d13d54"><div class="ttname"><a href="group___declval_tools.html#gac222169c3dac847d0c2d78f5b5d13d54">neforce::declcopy</a></div><div class="ttdeci">type_identity_t&lt; T &gt; declcopy(type_identity_t&lt; T &gt;) noexcept</div><div class="ttdoc">获取类型的副本，仅用于非求值上下文</div></div>
-<div class="ttc" id="agroup___platform_dependent_types_html_gab2c4bc5144496796ce8a7feed7b8ad58"><div class="ttname"><a href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">neforce::ptrdiff_t</a></div><div class="ttdeci">int64_t ptrdiff_t</div><div class="ttdoc">指针差类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00177">typeinfo/types.hpp:177</a></div></div>
+<div class="ttc" id="agroup___performance_hints_html_gaadb356601f82fbef50459825de7f5ebf"><div class="ttname"><a href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a></div><div class="ttdeci">#define NEFORCE_ALWAYS_INLINE</div><div class="ttdoc">强制编译器内联函数</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00797">c++config.hpp:797</a></div></div>
 <div class="ttc" id="agroup___remove_qualifiers_html_ga39df486abebb7c09a253eb540d03f436"><div class="ttname"><a href="group___remove_qualifiers.html#ga39df486abebb7c09a253eb540d03f436">neforce::remove_extent_t</a></div><div class="ttdeci">typename remove_extent&lt; T &gt;::type remove_extent_t</div><div class="ttdoc">remove_extent的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l00552">type_traits.hpp:552</a></div></div>
 <div class="ttc" id="agroup___remove_qualifiers_html_ga62584d804c1434c396d0b2af4fbbde5b"><div class="ttname"><a href="group___remove_qualifiers.html#ga62584d804c1434c396d0b2af4fbbde5b">neforce::copy_cv_t</a></div><div class="ttdeci">typename remove_cv&lt; From &gt;::template bind_cv_t&lt; To &gt; copy_cv_t</div><div class="ttdoc">复制cv限定符</div><div class="ttdef"><b>定义</b> <a href="#l00441">type_traits.hpp:441</a></div></div>
 <div class="ttc" id="agroup___remove_qualifiers_html_ga646d6a05734e20fe7cb8c8cefcc60b5e"><div class="ttname"><a href="group___remove_qualifiers.html#ga646d6a05734e20fe7cb8c8cefcc60b5e">neforce::copy_cvref_t</a></div><div class="ttdeci">copy_ref_t&lt; From, copy_cv_t&lt; From, To &gt; &gt; copy_cvref_t</div><div class="ttdoc">同时复制cv和引用限定符</div><div class="ttdef"><b>定义</b> <a href="#l00504">type_traits.hpp:504</a></div></div>
@@ -2703,7 +2736,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___remove_qualifiers_html_gae1cc8683a631b48e3c17e0740c4463b1"><div class="ttname"><a href="group___remove_qualifiers.html#gae1cc8683a631b48e3c17e0740c4463b1">neforce::remove_cv_t</a></div><div class="ttdeci">typename remove_cv&lt; T &gt;::type remove_cv_t</div><div class="ttdoc">remove_cv的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l00432">type_traits.hpp:432</a></div></div>
 <div class="ttc" id="agroup___remove_qualifiers_html_gae993aa70ae1c646857a5eca53c289858"><div class="ttname"><a href="group___remove_qualifiers.html#gae993aa70ae1c646857a5eca53c289858">neforce::remove_function_qualifiers_t</a></div><div class="ttdeci">typename remove_function_qualifiers&lt; T &gt;::type remove_function_qualifiers_t</div><div class="ttdoc">remove_function_qualifiers的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l00692">type_traits.hpp:692</a></div></div>
 <div class="ttc" id="agroup___remove_qualifiers_html_gaf9f0052267f49df8928e207158f4c75c"><div class="ttname"><a href="group___remove_qualifiers.html#gaf9f0052267f49df8928e207158f4c75c">neforce::remove_reference_t</a></div><div class="ttdeci">typename remove_reference&lt; T &gt;::type remove_reference_t</div><div class="ttdoc">remove_reference的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l00486">type_traits.hpp:486</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
 <div class="ttc" id="agroup___sign_manipulation_html_ga0a9fcea8be051bf85d4625e7c1e81136"><div class="ttname"><a href="group___sign_manipulation.html#ga0a9fcea8be051bf85d4625e7c1e81136">neforce::make_integer_t</a></div><div class="ttdeci">typename make_integer&lt; Size, IsSigned &gt;::type make_integer_t</div><div class="ttdoc">make_integer的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l03395">type_traits.hpp:3395</a></div></div>
 <div class="ttc" id="agroup___sign_manipulation_html_ga71d6c2b127e50d1e18644b5e0bda7a08"><div class="ttname"><a href="group___sign_manipulation.html#ga71d6c2b127e50d1e18644b5e0bda7a08">neforce::make_signed_t</a></div><div class="ttdeci">typename make_signed&lt; T &gt;::type make_signed_t</div><div class="ttdoc">make_signed的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l03340">type_traits.hpp:3340</a></div></div>
 <div class="ttc" id="agroup___sign_manipulation_html_gadd371defe4a049b1c18e77be0a6b9fe7"><div class="ttname"><a href="group___sign_manipulation.html#gadd371defe4a049b1c18e77be0a6b9fe7">neforce::make_unsigned_t</a></div><div class="ttdeci">typename make_unsigned&lt; T &gt;::type make_unsigned_t</div><div class="ttdoc">make_unsigned的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l03359">type_traits.hpp:3359</a></div></div>
@@ -2711,17 +2744,18 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___swap_utility_html_ga7eca0ea572a4920d34729ba48b45ca82"><div class="ttname"><a href="group___swap_utility.html#ga7eca0ea572a4920d34729ba48b45ca82">neforce::is_swappable_v</a></div><div class="ttdeci">constexpr bool is_swappable_v</div><div class="ttdoc">is_swappable的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l03925">type_traits.hpp:3925</a></div></div>
 <div class="ttc" id="agroup___swap_utility_html_gab32e484a2d5fe6f972af5e524832bd83"><div class="ttname"><a href="group___swap_utility.html#gab32e484a2d5fe6f972af5e524832bd83">neforce::is_trivially_swappable_v</a></div><div class="ttdeci">constexpr bool is_trivially_swappable_v</div><div class="ttdoc">is_trivially_swappable的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l04012">type_traits.hpp:4012</a></div></div>
 <div class="ttc" id="agroup___swap_utility_html_gafcc46bf052d9d5c47c99d6a20dadd5bc"><div class="ttname"><a href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">neforce::is_nothrow_swappable_v</a></div><div class="ttdeci">constexpr bool is_nothrow_swappable_v</div><div class="ttdoc">is_nothrow_swappable的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l03967">type_traits.hpp:3967</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a"><div class="ttname"><a href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">neforce::tui::syntax_class::type</a></div><div class="ttdeci">@ type</div><div class="ttdoc">类型/类名</div><div class="ttdef"><b>定义</b> <a href="highlight_8hpp_source.html#l00032">highlight.hpp:32</a></div></div>
 <div class="ttc" id="agroup___template_traits_utilities_html_ga1368145a46b5ee3fde1d391c82a34aa1"><div class="ttname"><a href="group___template_traits_utilities.html#ga1368145a46b5ee3fde1d391c82a34aa1">neforce::get_first_temp_para_t</a></div><div class="ttdeci">typename get_first_temp_para&lt; Tmp &gt;::type get_first_temp_para_t</div><div class="ttdoc">get_first_temp_para的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l01272">type_traits.hpp:1272</a></div></div>
 <div class="ttc" id="agroup___template_traits_utilities_html_ga850634fafeea59609bc5d68ce6a67385"><div class="ttname"><a href="group___template_traits_utilities.html#ga850634fafeea59609bc5d68ce6a67385">neforce::get_rebind_type_t</a></div><div class="ttdeci">typename get_rebind_type&lt; T, U &gt;::type get_rebind_type_t</div><div class="ttdoc">get_rebind_type的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l01377">type_traits.hpp:1377</a></div></div>
 <div class="ttc" id="agroup___template_traits_utilities_html_ga89e0c832d986d22e12569a308657bc6e"><div class="ttname"><a href="group___template_traits_utilities.html#ga89e0c832d986d22e12569a308657bc6e">neforce::get_first_para_t</a></div><div class="ttdeci">typename get_first_para&lt; Types... &gt;::type get_first_para_t</div><div class="ttdoc">get_first_para的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l01295">type_traits.hpp:1295</a></div></div>
 <div class="ttc" id="agroup___template_traits_utilities_html_ga9a83e631b402b1357d13ea7ebb18f4b9"><div class="ttname"><a href="group___template_traits_utilities.html#ga9a83e631b402b1357d13ea7ebb18f4b9">neforce::replace_first_para_t</a></div><div class="ttdeci">typename replace_first_para&lt; T, U &gt;::type replace_first_para_t</div><div class="ttdoc">replace_first_para的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l01347">type_traits.hpp:1347</a></div></div>
 <div class="ttc" id="agroup___template_traits_utilities_html_gabb7b62a31f4308ec3a95d49703c4cdf2"><div class="ttname"><a href="group___template_traits_utilities.html#gabb7b62a31f4308ec3a95d49703c4cdf2">neforce::get_ptr_difference_t</a></div><div class="ttdeci">typename get_ptr_difference&lt; T &gt;::type get_ptr_difference_t</div><div class="ttdoc">get_ptr_difference的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l01323">type_traits.hpp:1323</a></div></div>
-<div class="ttc" id="agroup___type_action_check_html_ga1d8dc40946d835e853570e1f5ac31641"><div class="ttname"><a href="group___type_action_check.html#ga1d8dc40946d835e853570e1f5ac31641">neforce::has_construct_v</a></div><div class="ttdeci">constexpr bool has_construct_v</div><div class="ttdoc">has_construct的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l04282">type_traits.hpp:4282</a></div></div>
+<div class="ttc" id="agroup___type_action_check_html_ga1d8dc40946d835e853570e1f5ac31641"><div class="ttname"><a href="group___type_action_check.html#ga1d8dc40946d835e853570e1f5ac31641">neforce::has_construct_v</a></div><div class="ttdeci">constexpr bool has_construct_v</div><div class="ttdoc">has_construct的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l04298">type_traits.hpp:4298</a></div></div>
 <div class="ttc" id="agroup___type_action_check_html_ga33523f53e5b470e385b3c7631473c3f6"><div class="ttname"><a href="group___type_action_check.html#ga33523f53e5b470e385b3c7631473c3f6">neforce::is_allocator_v</a></div><div class="ttdeci">constexpr bool is_allocator_v</div><div class="ttdoc">is_allocator的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l04104">type_traits.hpp:4104</a></div></div>
 <div class="ttc" id="agroup___type_action_check_html_ga48e064bae6ca8655294d8c98a44d4bf1"><div class="ttname"><a href="group___type_action_check.html#ga48e064bae6ca8655294d8c98a44d4bf1">neforce::is_decrementible_v</a></div><div class="ttdeci">constexpr bool is_decrementible_v</div><div class="ttdoc">is_decrementible的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l04180">type_traits.hpp:4180</a></div></div>
-<div class="ttc" id="agroup___type_action_check_html_ga80b2d444543224db10bcb49f6d87761d"><div class="ttname"><a href="group___type_action_check.html#ga80b2d444543224db10bcb49f6d87761d">neforce::is_maplike_v</a></div><div class="ttdeci">constexpr bool is_maplike_v</div><div class="ttdoc">is_maplike的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l04244">type_traits.hpp:4244</a></div></div>
-<div class="ttc" id="agroup___type_action_check_html_ga868b703506f6bb0ed800378058e2df7c"><div class="ttname"><a href="group___type_action_check.html#ga868b703506f6bb0ed800378058e2df7c">neforce::is_iterable_v</a></div><div class="ttdeci">constexpr bool is_iterable_v</div><div class="ttdoc">is_iterable的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l04203">type_traits.hpp:4203</a></div></div>
-<div class="ttc" id="agroup___type_action_check_html_gad5697ea3fadbaa0e6de8dad02ec38ef7"><div class="ttname"><a href="group___type_action_check.html#gad5697ea3fadbaa0e6de8dad02ec38ef7">neforce::has_base_v</a></div><div class="ttdeci">constexpr bool has_base_v</div><div class="ttdoc">has_base的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l04317">type_traits.hpp:4317</a></div></div>
+<div class="ttc" id="agroup___type_action_check_html_ga80b2d444543224db10bcb49f6d87761d"><div class="ttname"><a href="group___type_action_check.html#ga80b2d444543224db10bcb49f6d87761d">neforce::is_maplike_v</a></div><div class="ttdeci">constexpr bool is_maplike_v</div><div class="ttdoc">is_maplike的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l04260">type_traits.hpp:4260</a></div></div>
+<div class="ttc" id="agroup___type_action_check_html_ga868b703506f6bb0ed800378058e2df7c"><div class="ttname"><a href="group___type_action_check.html#ga868b703506f6bb0ed800378058e2df7c">neforce::is_iterable_v</a></div><div class="ttdeci">constexpr bool is_iterable_v</div><div class="ttdoc">is_iterable的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l04214">type_traits.hpp:4214</a></div></div>
+<div class="ttc" id="agroup___type_action_check_html_gad5697ea3fadbaa0e6de8dad02ec38ef7"><div class="ttname"><a href="group___type_action_check.html#gad5697ea3fadbaa0e6de8dad02ec38ef7">neforce::has_base_v</a></div><div class="ttdeci">constexpr bool has_base_v</div><div class="ttdoc">has_base的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l04333">type_traits.hpp:4333</a></div></div>
 <div class="ttc" id="agroup___type_action_check_html_gae81ddcf335c986b4b811bac2f3284e01"><div class="ttname"><a href="group___type_action_check.html#gae81ddcf335c986b4b811bac2f3284e01">neforce::is_incrementible_v</a></div><div class="ttdeci">constexpr bool is_incrementible_v</div><div class="ttdoc">iis_incrementible的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l04152">type_traits.hpp:4152</a></div></div>
 <div class="ttc" id="agroup___type_attribute_operations_html_ga0851fed9930563e04c9f3134bc17c188"><div class="ttname"><a href="group___type_attribute_operations.html#ga0851fed9930563e04c9f3134bc17c188">neforce::is_specialization_v</a></div><div class="ttdeci">constexpr bool is_specialization_v</div><div class="ttdoc">is_specialization的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l03814">type_traits.hpp:3814</a></div></div>
 <div class="ttc" id="agroup___type_attribute_operations_html_ga0c33d60739005f536e10c266ceb794cf"><div class="ttname"><a href="group___type_attribute_operations.html#ga0c33d60739005f536e10c266ceb794cf">neforce::detected_or_t</a></div><div class="ttdeci">typename detected_or&lt; Default, Op, Args... &gt;::type detected_or_t</div><div class="ttdoc">detected_or的便捷别名，返回检测到的类型或默认类型</div><div class="ttdef"><b>定义</b> <a href="#l03607">type_traits.hpp:3607</a></div></div>
@@ -2731,11 +2765,11 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___type_attribute_operations_html_gadd302feb38cdc0a2f632b46b2b10e981"><div class="ttname"><a href="group___type_attribute_operations.html#gadd302feb38cdc0a2f632b46b2b10e981">neforce::common_type_t</a></div><div class="ttdeci">typename common_type&lt; Types... &gt;::type common_type_t</div><div class="ttdoc">common_type的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l03649">type_traits.hpp:3649</a></div></div>
 <div class="ttc" id="agroup___type_attribute_operations_html_gaf50841fed5d67529a8385b66b8965882"><div class="ttname"><a href="group___type_attribute_operations.html#gaf50841fed5d67529a8385b66b8965882">neforce::detected_or</a></div><div class="ttdeci">inner::__detector&lt; Default, void, Op, Args... &gt; detected_or</div><div class="ttdoc">检测Op&lt;Args...&gt;是否有效，如果无效则使用Default类型</div><div class="ttdef"><b>定义</b> <a href="#l03600">type_traits.hpp:3600</a></div></div>
 <div class="ttc" id="agroup___type_erasure_functions_html_ga79793088dcb7b92aa900ebaef2c77aad"><div class="ttname"><a href="group___type_erasure_functions.html#ga79793088dcb7b92aa900ebaef2c77aad">neforce::end</a></div><div class="ttdeci">constexpr decltype(auto) end(Container &amp;cont) noexcept(noexcept(cont.end()))</div><div class="ttdoc">获取容器的结束迭代器</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00041">type_erase.hpp:41</a></div></div>
-<div class="ttc" id="agroup___type_initialize_function_html_gaf8945649f323b427327df549f3c42f9e"><div class="ttname"><a href="group___type_initialize_function.html#gaf8945649f323b427327df549f3c42f9e">neforce::initialize</a></div><div class="ttdeci">constexpr T initialize() noexcept(is_nothrow_default_constructible&lt; T &gt;::value)</div><div class="ttdoc">返回类型T的默认初始化值</div><div class="ttdef"><b>定义</b> <a href="#l04339">type_traits.hpp:4339</a></div></div>
-<div class="ttc" id="agroup___type_range_macros_html_ga07d570014301bc56b79023162a0bdcca"><div class="ttname"><a href="group___type_range_macros.html#ga07d570014301bc56b79023162a0bdcca">NEFORCE_MACRO_RANGES_CV_REF_NOEXCEPT</a></div><div class="ttdeci">#define NEFORCE_MACRO_RANGES_CV_REF_NOEXCEPT(MAC)</div><div class="ttdoc">cv、引用和noexcept限定符列表宏</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00733">c++config.hpp:733</a></div></div>
-<div class="ttc" id="agroup___type_range_macros_html_ga2032ee051ba8db7cbb55294148af56a4"><div class="ttname"><a href="group___type_range_macros.html#ga2032ee051ba8db7cbb55294148af56a4">NEFORCE_MACRO_RANGES_CV</a></div><div class="ttdeci">#define NEFORCE_MACRO_RANGES_CV(MAC)</div><div class="ttdoc">cv限定符列表宏</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00710">c++config.hpp:710</a></div></div>
-<div class="ttc" id="agroup___type_range_macros_html_ga2ee80ef019d084e4f7ebc572c649d9ee"><div class="ttname"><a href="group___type_range_macros.html#ga2ee80ef019d084e4f7ebc572c649d9ee">NEFORCE_MACRO_RANGES_CV_REF</a></div><div class="ttdeci">#define NEFORCE_MACRO_RANGES_CV_REF(MAC)</div><div class="ttdoc">cv和引用限定符列表宏</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00719">c++config.hpp:719</a></div></div>
-<div class="ttc" id="agroup___type_range_macros_html_gae88cf53d9352ddd605216e8be978a230"><div class="ttname"><a href="group___type_range_macros.html#gae88cf53d9352ddd605216e8be978a230">NEFORCE_MACRO_RANGE_ARITHMETIC</a></div><div class="ttdeci">#define NEFORCE_MACRO_RANGE_ARITHMETIC(MAC)</div><div class="ttdoc">所有算术类型列表宏</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00701">c++config.hpp:701</a></div></div>
+<div class="ttc" id="agroup___type_initialize_function_html_gaf8945649f323b427327df549f3c42f9e"><div class="ttname"><a href="group___type_initialize_function.html#gaf8945649f323b427327df549f3c42f9e">neforce::initialize</a></div><div class="ttdeci">constexpr T initialize() noexcept(is_nothrow_default_constructible&lt; T &gt;::value)</div><div class="ttdoc">返回类型T的默认初始化值</div><div class="ttdef"><b>定义</b> <a href="#l04355">type_traits.hpp:4355</a></div></div>
+<div class="ttc" id="agroup___type_range_macros_html_ga07d570014301bc56b79023162a0bdcca"><div class="ttname"><a href="group___type_range_macros.html#ga07d570014301bc56b79023162a0bdcca">NEFORCE_MACRO_RANGES_CV_REF_NOEXCEPT</a></div><div class="ttdeci">#define NEFORCE_MACRO_RANGES_CV_REF_NOEXCEPT(MAC)</div><div class="ttdoc">cv、引用和noexcept限定符列表宏</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l01115">c++config.hpp:1115</a></div></div>
+<div class="ttc" id="agroup___type_range_macros_html_ga2032ee051ba8db7cbb55294148af56a4"><div class="ttname"><a href="group___type_range_macros.html#ga2032ee051ba8db7cbb55294148af56a4">NEFORCE_MACRO_RANGES_CV</a></div><div class="ttdeci">#define NEFORCE_MACRO_RANGES_CV(MAC)</div><div class="ttdoc">cv限定符列表宏</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l01092">c++config.hpp:1092</a></div></div>
+<div class="ttc" id="agroup___type_range_macros_html_ga2ee80ef019d084e4f7ebc572c649d9ee"><div class="ttname"><a href="group___type_range_macros.html#ga2ee80ef019d084e4f7ebc572c649d9ee">NEFORCE_MACRO_RANGES_CV_REF</a></div><div class="ttdeci">#define NEFORCE_MACRO_RANGES_CV_REF(MAC)</div><div class="ttdoc">cv和引用限定符列表宏</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l01101">c++config.hpp:1101</a></div></div>
+<div class="ttc" id="agroup___type_range_macros_html_gae88cf53d9352ddd605216e8be978a230"><div class="ttname"><a href="group___type_range_macros.html#gae88cf53d9352ddd605216e8be978a230">NEFORCE_MACRO_RANGE_ARITHMETIC</a></div><div class="ttdeci">#define NEFORCE_MACRO_RANGE_ARITHMETIC(MAC)</div><div class="ttdoc">所有算术类型列表宏</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l01083">c++config.hpp:1083</a></div></div>
 <div class="ttc" id="agroup___type_special_member_function_checks_html_ga020ccefa04f1f7ad5525fd6a18fea8c0"><div class="ttname"><a href="group___type_special_member_function_checks.html#ga020ccefa04f1f7ad5525fd6a18fea8c0">neforce::is_assignable_v</a></div><div class="ttdeci">constexpr bool is_assignable_v</div><div class="ttdoc">is_assignable的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l02481">type_traits.hpp:2481</a></div></div>
 <div class="ttc" id="agroup___type_special_member_function_checks_html_ga02d6d310ac13559eabf3322d24760adc"><div class="ttname"><a href="group___type_special_member_function_checks.html#ga02d6d310ac13559eabf3322d24760adc">neforce::is_trivial_v</a></div><div class="ttdeci">constexpr bool is_trivial_v</div><div class="ttdoc">is_trivial的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l02317">type_traits.hpp:2317</a></div></div>
 <div class="ttc" id="agroup___type_special_member_function_checks_html_ga0ee4ae6e2e0ff6479559b97ff899cf4c"><div class="ttname"><a href="group___type_special_member_function_checks.html#ga0ee4ae6e2e0ff6479559b97ff899cf4c">neforce::is_move_constructible_v</a></div><div class="ttdeci">constexpr bool is_move_constructible_v</div><div class="ttdoc">is_move_constructible的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l02462">type_traits.hpp:2462</a></div></div>
@@ -2779,7 +2813,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___type_traits_utilities_html_gabe23a8513afb2a33b34d814dea498c1f"><div class="ttname"><a href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">neforce::false_type</a></div><div class="ttdeci">bool_constant&lt; false &gt; false_type</div><div class="ttdoc">表示false的类型</div><div class="ttdef"><b>定义</b> <a href="#l00065">type_traits.hpp:65</a></div></div>
 <div class="ttc" id="agroup___type_traits_utilities_html_gae016f5f8d9f3c0cda56c990b5499aa99"><div class="ttname"><a href="group___type_traits_utilities.html#gae016f5f8d9f3c0cda56c990b5499aa99">neforce::type_identity_t</a></div><div class="ttdeci">typename type_identity&lt; T &gt;::type type_identity_t</div><div class="ttdoc">type_identity的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l00209">type_traits.hpp:209</a></div></div>
 <div class="ttc" id="agroup___type_traits_utilities_html_gae47fc6ae1d8cb18a3fcaadec249cb299"><div class="ttname"><a href="group___type_traits_utilities.html#gae47fc6ae1d8cb18a3fcaadec249cb299">neforce::true_type</a></div><div class="ttdeci">bool_constant&lt; true &gt; true_type</div><div class="ttdoc">表示true的类型</div><div class="ttdef"><b>定义</b> <a href="#l00064">type_traits.hpp:64</a></div></div>
-<div class="ttc" id="agroup___unique_pointer_html_ga12d4a1c5b3027501a31634bd874b515c"><div class="ttname"><a href="group___unique_pointer.html#ga12d4a1c5b3027501a31634bd874b515c">neforce::swap</a></div><div class="ttdeci">void swap(unique_ptr&lt; T, Deleter &gt; &amp;lhs, unique_ptr&lt; T, Deleter &gt; &amp;rhs) noexcept</div><div class="ttdoc">交换两个unique_ptr</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00582">unique_ptr.hpp:582</a></div></div>
+<div class="ttc" id="agroup___unique_pointer_html_ga12d4a1c5b3027501a31634bd874b515c"><div class="ttname"><a href="group___unique_pointer.html#ga12d4a1c5b3027501a31634bd874b515c">neforce::swap</a></div><div class="ttdeci">void swap(unique_ptr&lt; T, Deleter &gt; &amp;lhs, unique_ptr&lt; T, Deleter &gt; &amp;rhs) noexcept</div><div class="ttdoc">交换两个unique_ptr</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00585">unique_ptr.hpp:585</a></div></div>
 <div class="ttc" id="astructneforce_1_1add__const_html"><div class="ttname"><a href="structneforce_1_1add__const.html">neforce::add_const</a></div><div class="ttdoc">添加const限定符</div><div class="ttdef"><b>定义</b> <a href="#l00995">type_traits.hpp:995</a></div></div>
 <div class="ttc" id="astructneforce_1_1add__cv_html"><div class="ttname"><a href="structneforce_1_1add__cv.html">neforce::add_cv</a></div><div class="ttdoc">同时添加const和volatile限定符</div><div class="ttdef"><b>定义</b> <a href="#l01046">type_traits.hpp:1046</a></div></div>
 <div class="ttc" id="astructneforce_1_1add__lvalue__reference_html"><div class="ttname"><a href="structneforce_1_1add__lvalue__reference.html">neforce::add_lvalue_reference</a></div><div class="ttdoc">添加左值引用</div><div class="ttdef"><b>定义</b> <a href="#l01086">type_traits.hpp:1086</a></div></div>
@@ -2809,8 +2843,8 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="ttc" id="astructneforce_1_1get__first__temp__para_html"><div class="ttname"><a href="structneforce_1_1get__first__temp__para.html">neforce::get_first_temp_para</a></div><div class="ttdoc">提取模板的第一个类型参数</div><div class="ttdef"><b>定义</b> <a href="#l01258">type_traits.hpp:1258</a></div></div>
 <div class="ttc" id="astructneforce_1_1get__ptr__difference_html"><div class="ttname"><a href="structneforce_1_1get__ptr__difference.html">neforce::get_ptr_difference</a></div><div class="ttdoc">获取指针的差值类型</div><div class="ttdef"><b>定义</b> <a href="#l01307">type_traits.hpp:1307</a></div></div>
 <div class="ttc" id="astructneforce_1_1get__rebind__type_html"><div class="ttname"><a href="structneforce_1_1get__rebind__type.html">neforce::get_rebind_type</a></div><div class="ttdoc">获取指针的重新绑定类型</div><div class="ttdef"><b>定义</b> <a href="#l01360">type_traits.hpp:1360</a></div></div>
-<div class="ttc" id="astructneforce_1_1has__base_html"><div class="ttname"><a href="structneforce_1_1has__base.html">neforce::has_base</a></div><div class="ttdoc">判断类型是否具有base成员函数</div><div class="ttdef"><b>定义</b> <a href="#l04309">type_traits.hpp:4309</a></div></div>
-<div class="ttc" id="astructneforce_1_1has__construct_html"><div class="ttname"><a href="structneforce_1_1has__construct.html">neforce::has_construct</a></div><div class="ttdoc">判断分配器是否具有construct成员函数</div><div class="ttdef"><b>定义</b> <a href="#l04274">type_traits.hpp:4274</a></div></div>
+<div class="ttc" id="astructneforce_1_1has__base_html"><div class="ttname"><a href="structneforce_1_1has__base.html">neforce::has_base</a></div><div class="ttdoc">判断类型是否具有base成员函数</div><div class="ttdef"><b>定义</b> <a href="#l04325">type_traits.hpp:4325</a></div></div>
+<div class="ttc" id="astructneforce_1_1has__construct_html"><div class="ttname"><a href="structneforce_1_1has__construct.html">neforce::has_construct</a></div><div class="ttdoc">判断分配器是否具有construct成员函数</div><div class="ttdef"><b>定义</b> <a href="#l04290">type_traits.hpp:4290</a></div></div>
 <div class="ttc" id="astructneforce_1_1has__unique__object__representations_html"><div class="ttname"><a href="structneforce_1_1has__unique__object__representations.html">neforce::has_unique_object_representations</a></div><div class="ttdoc">判断类型是否具有唯一的对象表示</div><div class="ttdef"><b>定义</b> <a href="#l02144">type_traits.hpp:2144</a></div></div>
 <div class="ttc" id="astructneforce_1_1has__virtual__destructor_html"><div class="ttname"><a href="structneforce_1_1has__virtual__destructor.html">neforce::has_virtual_destructor</a></div><div class="ttdoc">判断类型是否具有虚析构函数</div><div class="ttdef"><b>定义</b> <a href="#l02347">type_traits.hpp:2347</a></div></div>
 <div class="ttc" id="astructneforce_1_1integral__constant_html"><div class="ttname"><a href="structneforce_1_1integral__constant.html">neforce::integral_constant</a></div><div class="ttdoc">整数常量包装器</div><div class="ttdef"><b>定义</b> <a href="#l00036">type_traits.hpp:36</a></div></div>
@@ -2852,11 +2886,11 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div class="ttc" id="astructneforce_1_1is__incrementible_html"><div class="ttname"><a href="structneforce_1_1is__incrementible.html">neforce::is_incrementible</a></div><div class="ttdoc">判断类型是否可以递增</div><div class="ttdef"><b>定义</b> <a href="#l04134">type_traits.hpp:4134</a></div></div>
 <div class="ttc" id="astructneforce_1_1is__integral__like_html"><div class="ttname"><a href="structneforce_1_1is__integral__like.html">neforce::is_integral_like</a></div><div class="ttdoc">判断类型是否为类整数类型</div><div class="ttdef"><b>定义</b> <a href="#l01595">type_traits.hpp:1595</a></div></div>
 <div class="ttc" id="astructneforce_1_1is__integral_html"><div class="ttname"><a href="structneforce_1_1is__integral.html">neforce::is_integral</a></div><div class="ttdoc">判断类型是否为整数类型</div><div class="ttdef"><b>定义</b> <a href="#l00881">type_traits.hpp:881</a></div></div>
-<div class="ttc" id="astructneforce_1_1is__iterable_html"><div class="ttname"><a href="structneforce_1_1is__iterable.html">neforce::is_iterable</a></div><div class="ttdoc">判断类型是否可迭代</div><div class="ttdef"><b>定义</b> <a href="#l04194">type_traits.hpp:4195</a></div></div>
+<div class="ttc" id="astructneforce_1_1is__iterable_html"><div class="ttname"><a href="structneforce_1_1is__iterable.html">neforce::is_iterable</a></div><div class="ttdoc">判断类型是否可迭代</div><div class="ttdef"><b>定义</b> <a href="#l04205">type_traits.hpp:4206</a></div></div>
 <div class="ttc" id="astructneforce_1_1is__layout__compatible_html"><div class="ttname"><a href="structneforce_1_1is__layout__compatible.html">neforce::is_layout_compatible</a></div><div class="ttdoc">判断两个类型是否布局兼容</div><div class="ttdef"><b>定义</b> <a href="#l02203">type_traits.hpp:2203</a></div></div>
 <div class="ttc" id="astructneforce_1_1is__location__invariant_html"><div class="ttname"><a href="structneforce_1_1is__location__invariant.html">neforce::is_location_invariant</a></div><div class="ttdoc">判断类型是否是位置不变的</div><div class="ttdef"><b>定义</b> <a href="#l03000">type_traits.hpp:3000</a></div></div>
 <div class="ttc" id="astructneforce_1_1is__lvalue__reference_html"><div class="ttname"><a href="structneforce_1_1is__lvalue__reference.html">neforce::is_lvalue_reference</a></div><div class="ttdoc">判断类型是否为左值引用</div><div class="ttdef"><b>定义</b> <a href="#l01458">type_traits.hpp:1458</a></div></div>
-<div class="ttc" id="astructneforce_1_1is__maplike_html"><div class="ttname"><a href="structneforce_1_1is__maplike.html">neforce::is_maplike</a></div><div class="ttdoc">判断类型是否类似映射</div><div class="ttdef"><b>定义</b> <a href="#l04234">type_traits.hpp:4236</a></div></div>
+<div class="ttc" id="astructneforce_1_1is__maplike_html"><div class="ttname"><a href="structneforce_1_1is__maplike.html">neforce::is_maplike</a></div><div class="ttdoc">判断类型是否类似映射</div><div class="ttdef"><b>定义</b> <a href="#l04252">type_traits.hpp:4252</a></div></div>
 <div class="ttc" id="astructneforce_1_1is__member__function__pointer_html"><div class="ttname"><a href="structneforce_1_1is__member__function__pointer.html">neforce::is_member_function_pointer</a></div><div class="ttdoc">判断类型是否为成员函数指针</div><div class="ttdef"><b>定义</b> <a href="#l01861">type_traits.hpp:1861</a></div></div>
 <div class="ttc" id="astructneforce_1_1is__member__object__pointer_html"><div class="ttname"><a href="structneforce_1_1is__member__object__pointer.html">neforce::is_member_object_pointer</a></div><div class="ttdoc">判断类型是否为成员对象指针</div><div class="ttdef"><b>定义</b> <a href="#l01896">type_traits.hpp:1896</a></div></div>
 <div class="ttc" id="astructneforce_1_1is__member__pointer_html"><div class="ttname"><a href="structneforce_1_1is__member__pointer.html">neforce::is_member_pointer</a></div><div class="ttdoc">判断类型是否为成员指针</div><div class="ttdef"><b>定义</b> <a href="#l01926">type_traits.hpp:1926</a></div></div>
@@ -2941,7 +2975,7 @@ $(function(){initNavTree('type__traits_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>typeinfo</b></li><li class="navelem"><a href="type__traits_8hpp.html">type_traits.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,17 +1,92 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1env__parser" kind="class" language="C++" prot="public">
     <compoundname>neforce::env_parser</compoundname>
     <includes refid="env__parser_8hpp" local="no">env_parser.hpp</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1env__parser_1a8d664d9d19a01a424168f8e94a6d82b2" prot="private" static="no" mutable="no">
+      <memberdef kind="variable" id="classneforce_1_1env__parser_1a75691114b87ffa8cefd4e4add10426d3" prot="private" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
-        <definition>string neforce::env_parser::text_</definition>
+        <definition>string neforce::env_parser::owned_</definition>
+        <argsstring></argsstring>
+        <name>owned_</name>
+        <qualifiedname>neforce::env_parser::owned_</qualifiedname>
+        <briefdescription>
+<para>拥有模式下的输入文本 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="38" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1env__parser_1aff7252c4cefe4104f6636bba22b4fe0d" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>string_view neforce::env_parser::text_</definition>
         <argsstring></argsstring>
         <name>text_</name>
         <qualifiedname>neforce::env_parser::text_</qualifiedname>
         <briefdescription>
-<para>待解析的文本内容 </para>
+<para>输入视图 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="39" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1env__parser_1af28a75005147e2b805f6c9a9a93979da" prot="private" static="no" mutable="no">
+        <type>const char *</type>
+        <definition>const char* neforce::env_parser::cursor_</definition>
+        <argsstring></argsstring>
+        <name>cursor_</name>
+        <qualifiedname>neforce::env_parser::cursor_</qualifiedname>
+        <briefdescription>
+<para>当前扫描位置 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="40" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1env__parser_1abb5ff168dc90e4f4cae829bdc84267b2" prot="private" static="no" mutable="no">
+        <type>const char *</type>
+        <definition>const char* neforce::env_parser::end_</definition>
+        <argsstring></argsstring>
+        <name>end_</name>
+        <qualifiedname>neforce::env_parser::end_</qualifiedname>
+        <briefdescription>
+<para>扫描结束位置 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="41" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1env__parser_1a9487fed4f2da2416c43c28e5e3627372" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::env_parser::owning_</definition>
+        <argsstring></argsstring>
+        <name>owning_</name>
+        <qualifiedname>neforce::env_parser::owning_</qualifiedname>
+        <briefdescription>
+<para>是否复制键值与注释到文档内存 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="42" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1env__parser_1a7d0ce44a9b21163ba00fbd47f09f5233" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::env_parser::scratch_</definition>
+        <argsstring></argsstring>
+        <name>scratch_</name>
+        <qualifiedname>neforce::env_parser::scratch_</qualifiedname>
+        <briefdescription>
+<para>转义解码临时缓冲 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -19,489 +94,107 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="43" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="43" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1env__parser_1a6b4acffcccbe46e81e1658dbe651e759" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::env_parser::len_</definition>
+      <memberdef kind="variable" id="classneforce_1_1env__parser_1a3dca39f4982b976cd7c8abea762c6415" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1env__document" kindref="compound">env_document</ref></type>
+        <definition>env_document neforce::env_parser::document_</definition>
         <argsstring></argsstring>
-        <name>len_</name>
-        <qualifiedname>neforce::env_parser::len_</qualifiedname>
+        <name>document_</name>
+        <qualifiedname>neforce::env_parser::document_</qualifiedname>
         <briefdescription>
-<para>文本长度 </para>
+<para>解析结果 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="44" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="44" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1env__parser_1a275e336f4b760fcd272032b029d86747" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::env_parser::pos_</definition>
-        <argsstring></argsstring>
-        <name>pos_</name>
-        <qualifiedname>neforce::env_parser::pos_</qualifiedname>
-        <initializer>= 0</initializer>
-        <briefdescription>
-<para>当前解析位置 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="45" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="45" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1env__parser_1a628bab098336bd1e274b79fc25c32b33" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::env_parser::line_</definition>
-        <argsstring></argsstring>
-        <name>line_</name>
-        <qualifiedname>neforce::env_parser::line_</qualifiedname>
-        <initializer>= 1</initializer>
-        <briefdescription>
-<para>当前行号 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="46" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="46" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1env__parser_1a7df63e2049b51e189ba1fb30f5ba64bb" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::env_parser::column_</definition>
-        <argsstring></argsstring>
-        <name>column_</name>
-        <qualifiedname>neforce::env_parser::column_</qualifiedname>
-        <initializer>= 1</initializer>
-        <briefdescription>
-<para>当前列号 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="47" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="47" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1env__parser_1abf97bf7b33e0e0971fdefdb1fc53d139" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1env__document" kindref="compound">env_document</ref> &gt;</type>
-        <definition>unique_ptr&lt;env_document&gt; neforce::env_parser::root_</definition>
-        <argsstring></argsstring>
-        <name>root_</name>
-        <qualifiedname>neforce::env_parser::root_</qualifiedname>
-        <briefdescription>
-<para>解析结果文档 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="49" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="49" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="45" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="45" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="classneforce_1_1env__parser_1a0e3925db3bc8d802cd5851646a8947be" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type>void</type>
-        <definition>void neforce::env_parser::skip_whitespace</definition>
-        <argsstring>() noexcept</argsstring>
-        <name>skip_whitespace</name>
-        <qualifiedname>neforce::env_parser::skip_whitespace</qualifiedname>
-        <briefdescription>
-<para>跳过空白字符 </para>
-        </briefdescription>
-        <detaileddescription>
-<para>跳过空格和制表符，更新位置信息。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="56" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1ab2729e96de35156847e6c404dd54c603" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type>void</type>
-        <definition>void neforce::env_parser::skip_line</definition>
-        <argsstring>() noexcept</argsstring>
-        <name>skip_line</name>
-        <qualifiedname>neforce::env_parser::skip_line</qualifiedname>
-        <briefdescription>
-<para>跳过当前行 </para>
-        </briefdescription>
-        <detaileddescription>
-<para>从当前位置跳过直到行尾，包括换行符。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="63" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1adbca34f31029bd09670b67a04e6ebe45" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type>char</type>
-        <definition>char neforce::env_parser::current</definition>
-        <argsstring>() const noexcept</argsstring>
-        <name>current</name>
-        <qualifiedname>neforce::env_parser::current</qualifiedname>
-        <briefdescription>
-<para>获取当前字符 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>当前位置的字符，若已到末尾返回&apos;\0&apos; </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="69" column="11"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1ab62bb55cdf68317c0ac65b1d7603acc0" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type>char</type>
-        <definition>char neforce::env_parser::peek</definition>
-        <argsstring>(size_t offset=1) const noexcept</argsstring>
-        <name>peek</name>
-        <qualifiedname>neforce::env_parser::peek</qualifiedname>
-        <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-          <declname>offset</declname>
-          <defval>1</defval>
-        </param>
-        <briefdescription>
-<para>预取字符 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>offset</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>向前偏移量，默认为1 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>指定偏移位置的字符 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="76" column="11"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1a6fb5d303ef3d9fa14ce1eee6485c93fa" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool neforce::env_parser::eof</definition>
-        <argsstring>() const noexcept</argsstring>
-        <name>eof</name>
-        <qualifiedname>neforce::env_parser::eof</qualifiedname>
-        <briefdescription>
-<para>检查是否已到末尾 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>是否已到文件末尾 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="82" column="11"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1ad65051848f69a5bb53fddea23cb93897" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type>void</type>
-        <definition>void neforce::env_parser::advance</definition>
-        <argsstring>() noexcept</argsstring>
-        <name>advance</name>
-        <qualifiedname>neforce::env_parser::advance</qualifiedname>
-        <briefdescription>
-<para>前进一个字符 </para>
-        </briefdescription>
-        <detaileddescription>
-<para>更新位置信息，处理换行符的行列计数。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="89" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1a254bbf0b9d715abc3f34b471a786c491" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool neforce::env_parser::is_comment_line</definition>
-        <argsstring>(const string &amp;line) const</argsstring>
-        <name>is_comment_line</name>
-        <qualifiedname>neforce::env_parser::is_comment_line</qualifiedname>
-        <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
-          <declname>line</declname>
-        </param>
-        <briefdescription>
-<para>判断是否为注释行 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>line</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>要检查的行内容 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>是否为注释行 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="96" column="11"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1a33b7bc3f8fd6802bc501f36c74b64228" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool neforce::env_parser::is_blank_line</definition>
-        <argsstring>(const string &amp;line) const</argsstring>
-        <name>is_blank_line</name>
-        <qualifiedname>neforce::env_parser::is_blank_line</qualifiedname>
-        <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
-          <declname>line</declname>
-        </param>
-        <briefdescription>
-<para>判断是否为空白行 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>line</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>要检查的行内容 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>是否为空白行 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="103" column="11"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1a7e63745aa77b0b4f9dbb899c3683639d" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool neforce::env_parser::parse_variable_line</definition>
-        <argsstring>(const string &amp;line, string &amp;name, unique_ptr&lt; env_variable &gt; &amp;variable) const</argsstring>
-        <name>parse_variable_line</name>
-        <qualifiedname>neforce::env_parser::parse_variable_line</qualifiedname>
-        <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
-          <declname>line</declname>
-        </param>
-        <param>
-          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
-          <declname>name</declname>
-        </param>
-        <param>
-          <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1env__variable" kindref="compound">env_variable</ref> &gt; &amp;</type>
-          <declname>variable</declname>
-        </param>
-        <briefdescription>
-<para>解析变量行 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>line</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当前行内容 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>name</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>[输出] 解析出的变量名 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>variable</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>[输出] 解析出的变量对象 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>解析是否成功</para>
-</simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername><ref refid="structneforce_1_1env__exception" kindref="compound">env_exception</ref></parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当变量格式错误时抛出 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="114" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1a15ee5895b0e7bb3685a52e64e8dcd816" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
-        <definition>string neforce::env_parser::parse_unquoted_value</definition>
-        <argsstring>(const string &amp;line, size_t &amp;pos) const</argsstring>
-        <name>parse_unquoted_value</name>
-        <qualifiedname>neforce::env_parser::parse_unquoted_value</qualifiedname>
-        <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
-          <declname>line</declname>
-        </param>
-        <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &amp;</type>
-          <declname>pos</declname>
-        </param>
-        <briefdescription>
-<para>解析无引号的值 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>line</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当前行内容 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>pos</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>解析位置 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>解析出的值字符串</para>
-</simplesect>
-无引号值在遇到空格、制表符或注释符号时结束。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="124" column="12"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1a994911c5cc887ce306440503ff75ebd6" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
-        <definition>string neforce::env_parser::parse_single_quoted_value</definition>
-        <argsstring>(const string &amp;line, size_t &amp;pos) const</argsstring>
-        <name>parse_single_quoted_value</name>
-        <qualifiedname>neforce::env_parser::parse_single_quoted_value</qualifiedname>
-        <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
-          <declname>line</declname>
-        </param>
-        <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &amp;</type>
-          <declname>pos</declname>
-        </param>
-        <briefdescription>
-<para>解析单引号包裹的值 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>line</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当前行内容 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>pos</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>解析位置 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>解析出的值字符串</para>
-</simplesect>
-支持单引号内的转义：&apos;&apos;&apos; 表示一个单引号字符。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="134" column="12"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1af9c97fbb3acbe09f7c55c7a82ee3a0aa" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
-        <definition>string neforce::env_parser::parse_double_quoted_value</definition>
-        <argsstring>(const string &amp;line, size_t &amp;pos) const</argsstring>
-        <name>parse_double_quoted_value</name>
-        <qualifiedname>neforce::env_parser::parse_double_quoted_value</qualifiedname>
-        <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
-          <declname>line</declname>
-        </param>
-        <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &amp;</type>
-          <declname>pos</declname>
-        </param>
-        <briefdescription>
-<para>解析双引号包裹的值 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>line</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当前行内容 </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>pos</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>解析位置 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>解析出的值字符串</para>
-</simplesect>
-支持转义序列 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="144" column="12"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1a91d934b9ea0eaa4622cdf533f12b3c0c" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1env__parser_1a7e37c664b1d4b2f2103eb8047fe1708c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::env_parser::parse_line</definition>
-        <argsstring>(const string &amp;line) const</argsstring>
+        <argsstring>(const char *begin, const char *end)</argsstring>
         <name>parse_line</name>
         <qualifiedname>neforce::env_parser::parse_line</qualifiedname>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
-          <declname>line</declname>
+          <type>const char *</type>
+          <declname>begin</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>end</declname>
         </param>
         <briefdescription>
-<para>解析单行内容 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="47" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1env__parser_1a457913aabb43aa80f46315548046c8ed" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>string_view neforce::env_parser::parse_quoted</definition>
+        <argsstring>(const char *begin, const char *end, env_quote &amp;quote, bool &amp;decoded)</argsstring>
+        <name>parse_quoted</name>
+        <qualifiedname>neforce::env_parser::parse_quoted</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>begin</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>end</declname>
+        </param>
+        <param>
+          <type><ref refid="group___env_config_1ga716747d7f6468d830302662439718e34" kindref="member">env_quote</ref> &amp;</type>
+          <declname>quote</declname>
+        </param>
+        <param>
+          <type>bool &amp;</type>
+          <declname>decoded</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="48" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1env__parser_1a3109019d4710bdf5abdcad7626549e2b" prot="public" static="no" const="no" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::env_parser::env_parser</definition>
+        <argsstring>(string_view text) noexcept</argsstring>
+        <name>env_parser</name>
+        <qualifiedname>neforce::env_parser::env_parser</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>构造借用输入的解析器 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>line</parametername>
+<parametername>text</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>要解析的行</para>
+<para>输入文本，调用方需保证其生命周期不短于解析结果 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-根据行类型进行相应处理。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="152" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="55" column="14"/>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1env__parser_1ae7b27e098dad4b78414a497f39acfebd" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1env__parser_1ae7b27e098dad4b78414a497f39acfebd" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::env_parser::env_parser</definition>
         <argsstring>(string text)</argsstring>
@@ -512,7 +205,7 @@
           <declname>text</declname>
         </param>
         <briefdescription>
-<para>构造函数 </para>
+<para>构造拥有输入的解析器 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -520,22 +213,48 @@
 <parametername>text</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>待解析的文本内容</para>
+<para>输入文本，解析器持有其副本 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-初始化解析器并创建空的文档对象。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="161" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="161" bodyend="165"/>
-        <references refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" compoundref="unique__ptr_8hpp" startline="973" endline="975">neforce::make_unique</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
-        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="61" column="14"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1aef40589376b79c207197d4f5edd3492e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1env__document" kindref="compound">env_document</ref> &gt;</type>
-        <definition>unique_ptr&lt; env_document &gt; neforce::env_parser::parse</definition>
+      <memberdef kind="function" id="classneforce_1_1env__parser_1a86b0769563c663671d78f1248115804c" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::env_parser::env_parser</definition>
+        <argsstring>(const char *text)</argsstring>
+        <name>env_parser</name>
+        <qualifiedname>neforce::env_parser::env_parser</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>构造拥有输入的解析器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入文本，解析器持有其副本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="67" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1env__parser_1a7e6a7e401524b47be9d37646bed8b1e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1env__document" kindref="compound">env_document</ref></type>
+        <definition>env_document neforce::env_parser::parse</definition>
         <argsstring>()</argsstring>
         <name>parse</name>
         <qualifiedname>neforce::env_parser::parse</qualifiedname>
@@ -543,15 +262,14 @@
 <para>执行解析 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>解析完成的文档对象</para>
+<para><simplesect kind="return"><para>解析完成的文档 </para>
 </simplesect>
-逐行解析整个文本内容。</para>
-<para><parameterlist kind="exception"><parameteritem>
+<parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1env__exception" kindref="compound">env_exception</ref></parametername>
+<parametername><ref refid="structneforce_1_1allocate__exception" kindref="compound">allocate_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>当解析过程中遇到语法错误时抛出 </para>
+<para>内存分配失败时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -559,66 +277,59 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="175" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="74" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__parser_1a45a3ae4e154c83c1d8f53ce38c472272" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1env__document" kindref="compound">env_document</ref> &gt; &gt;</type>
-        <definition>optional&lt; unique_ptr&lt; env_document &gt; &gt; neforce::env_parser::try_parse</definition>
-        <argsstring>()</argsstring>
+      <memberdef kind="function" id="classneforce_1_1env__parser_1a3b4ce60988b794edb696f78a767d0a83" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1env__document" kindref="compound">env_document</ref> &gt;</type>
+        <definition>optional&lt; env_document &gt; neforce::env_parser::try_parse</definition>
+        <argsstring>() noexcept</argsstring>
         <name>try_parse</name>
         <qualifiedname>neforce::env_parser::try_parse</qualifiedname>
         <briefdescription>
 <para>尝试执行解析 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>解析结果的可选对象</para>
+<para><simplesect kind="return"><para>成功时返回文档，失败时返回空 optional </para>
 </simplesect>
-如果解析成功返回包含文档对象的optional， 如果解析失败返回空的optional。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="184" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="80" column="14"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>环境变量文件解析器 </para>
+<para>ENV 配置解析器 </para>
     </briefdescription>
     <detaileddescription>
-<para>解析ENV格式，支持以下特性：<itemizedlist>
-<listitem><para>变量定义（KEY=VALUE格式）</para>
-</listitem><listitem><para>注释（以#开头的行）</para>
-</listitem><listitem><para>引号处理（单引号、双引号）</para>
-</listitem><listitem><para>转义字符处理</para>
-</listitem><listitem><para>export关键字支持</para>
-</listitem><listitem><para>空白行处理</para>
+<para>支持以下特性：<itemizedlist>
+<listitem><para>变量定义（KEY=VALUE）</para>
+</listitem><listitem><para>export 前缀</para>
+</listitem><listitem><para># 注释与空行</para>
+</listitem><listitem><para>单引号、双引号包裹的值</para>
+</listitem><listitem><para>双引号值中的 <linebreak/>
+、\r、\t、\、"、$、` 转义</para>
+</listitem><listitem><para>单引号值中的 &apos;\&apos;&apos; 转义</para>
+</listitem><listitem><para>无引号值在空白或 # 处结束 </para>
 </listitem></itemizedlist>
 </para>
-<para>解析过程会维护行号和列号信息，便于错误定位。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="41" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="41" bodyend="185"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" line="36" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_parser.hpp" bodystart="36" bodyend="81"/>
     <listofallmembers>
-      <member refid="classneforce_1_1env__parser_1ad65051848f69a5bb53fddea23cb93897" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>advance</name></member>
-      <member refid="classneforce_1_1env__parser_1a7df63e2049b51e189ba1fb30f5ba64bb" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>column_</name></member>
-      <member refid="classneforce_1_1env__parser_1adbca34f31029bd09670b67a04e6ebe45" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>current</name></member>
+      <member refid="classneforce_1_1env__parser_1af28a75005147e2b805f6c9a9a93979da" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>cursor_</name></member>
+      <member refid="classneforce_1_1env__parser_1a3dca39f4982b976cd7c8abea762c6415" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>document_</name></member>
+      <member refid="classneforce_1_1env__parser_1abb5ff168dc90e4f4cae829bdc84267b2" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>end_</name></member>
+      <member refid="classneforce_1_1env__parser_1a3109019d4710bdf5abdcad7626549e2b" prot="public" virt="non-virtual"><scope>neforce::env_parser</scope><name>env_parser</name></member>
       <member refid="classneforce_1_1env__parser_1ae7b27e098dad4b78414a497f39acfebd" prot="public" virt="non-virtual"><scope>neforce::env_parser</scope><name>env_parser</name></member>
-      <member refid="classneforce_1_1env__parser_1a6fb5d303ef3d9fa14ce1eee6485c93fa" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>eof</name></member>
-      <member refid="classneforce_1_1env__parser_1a33b7bc3f8fd6802bc501f36c74b64228" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>is_blank_line</name></member>
-      <member refid="classneforce_1_1env__parser_1a254bbf0b9d715abc3f34b471a786c491" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>is_comment_line</name></member>
-      <member refid="classneforce_1_1env__parser_1a6b4acffcccbe46e81e1658dbe651e759" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>len_</name></member>
-      <member refid="classneforce_1_1env__parser_1a628bab098336bd1e274b79fc25c32b33" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>line_</name></member>
-      <member refid="classneforce_1_1env__parser_1aef40589376b79c207197d4f5edd3492e" prot="public" virt="non-virtual"><scope>neforce::env_parser</scope><name>parse</name></member>
-      <member refid="classneforce_1_1env__parser_1af9c97fbb3acbe09f7c55c7a82ee3a0aa" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>parse_double_quoted_value</name></member>
-      <member refid="classneforce_1_1env__parser_1a91d934b9ea0eaa4622cdf533f12b3c0c" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>parse_line</name></member>
-      <member refid="classneforce_1_1env__parser_1a994911c5cc887ce306440503ff75ebd6" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>parse_single_quoted_value</name></member>
-      <member refid="classneforce_1_1env__parser_1a15ee5895b0e7bb3685a52e64e8dcd816" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>parse_unquoted_value</name></member>
-      <member refid="classneforce_1_1env__parser_1a7e63745aa77b0b4f9dbb899c3683639d" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>parse_variable_line</name></member>
-      <member refid="classneforce_1_1env__parser_1ab62bb55cdf68317c0ac65b1d7603acc0" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>peek</name></member>
-      <member refid="classneforce_1_1env__parser_1a275e336f4b760fcd272032b029d86747" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>pos_</name></member>
-      <member refid="classneforce_1_1env__parser_1abf97bf7b33e0e0971fdefdb1fc53d139" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>root_</name></member>
-      <member refid="classneforce_1_1env__parser_1ab2729e96de35156847e6c404dd54c603" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>skip_line</name></member>
-      <member refid="classneforce_1_1env__parser_1a0e3925db3bc8d802cd5851646a8947be" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>skip_whitespace</name></member>
-      <member refid="classneforce_1_1env__parser_1a8d664d9d19a01a424168f8e94a6d82b2" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>text_</name></member>
-      <member refid="classneforce_1_1env__parser_1a45a3ae4e154c83c1d8f53ce38c472272" prot="public" virt="non-virtual"><scope>neforce::env_parser</scope><name>try_parse</name></member>
+      <member refid="classneforce_1_1env__parser_1a86b0769563c663671d78f1248115804c" prot="public" virt="non-virtual"><scope>neforce::env_parser</scope><name>env_parser</name></member>
+      <member refid="classneforce_1_1env__parser_1a75691114b87ffa8cefd4e4add10426d3" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>owned_</name></member>
+      <member refid="classneforce_1_1env__parser_1a9487fed4f2da2416c43c28e5e3627372" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>owning_</name></member>
+      <member refid="classneforce_1_1env__parser_1a7e6a7e401524b47be9d37646bed8b1e9" prot="public" virt="non-virtual"><scope>neforce::env_parser</scope><name>parse</name></member>
+      <member refid="classneforce_1_1env__parser_1a7e37c664b1d4b2f2103eb8047fe1708c" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>parse_line</name></member>
+      <member refid="classneforce_1_1env__parser_1a457913aabb43aa80f46315548046c8ed" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>parse_quoted</name></member>
+      <member refid="classneforce_1_1env__parser_1a7d0ce44a9b21163ba00fbd47f09f5233" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>scratch_</name></member>
+      <member refid="classneforce_1_1env__parser_1aff7252c4cefe4104f6636bba22b4fe0d" prot="private" virt="non-virtual"><scope>neforce::env_parser</scope><name>text_</name></member>
+      <member refid="classneforce_1_1env__parser_1a3b4ce60988b794edb696f78a767d0a83" prot="public" virt="non-virtual"><scope>neforce::env_parser</scope><name>try_parse</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

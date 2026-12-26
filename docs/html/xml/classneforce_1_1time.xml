@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1time" kind="class" language="C++" prot="public">
     <compoundname>neforce::time</compoundname>
     <basecompoundref refid="structneforce_1_1iobject" prot="public" virt="non-virtual">neforce::iobject&lt; time &gt;</basecompoundref>
@@ -29,7 +29,6 @@
         <argsstring></argsstring>
         <name>hours_</name>
         <qualifiedname>neforce::time::hours_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>小时（0-23） </para>
         </briefdescription>
@@ -45,7 +44,6 @@
         <argsstring></argsstring>
         <name>minutes_</name>
         <qualifiedname>neforce::time::minutes_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>分钟（0-59） </para>
         </briefdescription>
@@ -61,7 +59,6 @@
         <argsstring></argsstring>
         <name>seconds_</name>
         <qualifiedname>neforce::time::seconds_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>秒（0-59） </para>
         </briefdescription>
@@ -88,15 +85,18 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" line="467" column="15"/>
         <referencedby refid="classneforce_1_1time_1a463b03c18910a790bb41086f6d798b66" compoundref="datetime_8hpp" startline="548" endline="550">equal_to</referencedby>
+        <referencedby refid="structneforce_1_1sqlite__result_1a423520d48f146a738855fa4276628c93" compoundref="sqlite__result_8hpp" startline="212" endline="212">neforce::sqlite_result::get_time</referencedby>
         <referencedby refid="classneforce_1_1time_1a5d730a623cd8c73ce12d2e76120da31f" compoundref="datetime_8hpp" startline="555" endline="568">less_than</referencedby>
         <referencedby refid="classneforce_1_1time_1a8ab83dcc4c7cedebc87ba57e3c7fa0ec" compoundref="datetime_8hpp" startline="621" endline="625">operator+</referencedby>
         <referencedby refid="classneforce_1_1time_1a7f3c5038a701a5e9d6e5da6d34e1e986" compoundref="datetime_8hpp" startline="641" endline="641">operator++</referencedby>
         <referencedby refid="classneforce_1_1time_1adb77fc0e0963b7419f26a6c176d83356" compoundref="datetime_8hpp" startline="646" endline="650">operator++</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1a0bd506cf564abd126a50635eb3d04f07" compoundref="datetime_8hpp" startline="1044" endline="1067">neforce::datetime::operator+=</referencedby>
         <referencedby refid="classneforce_1_1time_1a1f35374dd8856127e09e7d8b67b78312" compoundref="datetime_8hpp" startline="575" endline="592">operator+=</referencedby>
         <referencedby refid="classneforce_1_1time_1a5bd4815a07f0774d1331f03b2fb30915" compoundref="datetime_8hpp" startline="671" endline="676">operator-</referencedby>
         <referencedby refid="classneforce_1_1time_1aed42ac9e3f621a78916cdf887750e4cc" compoundref="datetime_8hpp" startline="632" endline="636">operator-</referencedby>
         <referencedby refid="classneforce_1_1time_1afef406421d914b86078f7ea62555213c" compoundref="datetime_8hpp" startline="655" endline="655">operator--</referencedby>
         <referencedby refid="classneforce_1_1time_1a86f2314b879e823ba8ee3d0a1e1aa6b0" compoundref="datetime_8hpp" startline="660" endline="664">operator--</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1ad2aa75679a40213120e8a525d1e799db" compoundref="datetime_8hpp" startline="1074" endline="1096">neforce::datetime::operator-=</referencedby>
         <referencedby refid="classneforce_1_1time_1ae873c1cc346c12b00fd8189c0804c48e" compoundref="datetime_8hpp" startline="599" endline="614">operator-=</referencedby>
         <referencedby refid="classneforce_1_1time_1a474882f75d5e12c051124207667b9674" compoundref="datetime_8hpp" startline="701" endline="709">parse</referencedby>
         <referencedby refid="classneforce_1_1time_1a6d10427de8d1d62c2a839eb39dadea73" compoundref="datetime_8hpp" startline="715" endline="719">swap</referencedby>
@@ -261,6 +261,8 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" line="497" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" bodystart="497" bodyend="497"/>
         <references refid="classneforce_1_1time_1aea886740cc86e1e01d84dafd0ed53563" compoundref="datetime_8hpp" startline="497" endline="497">hours</references>
         <referencedby refid="classneforce_1_1time_1aea886740cc86e1e01d84dafd0ed53563" compoundref="datetime_8hpp" startline="497" endline="497">hours</referencedby>
+        <referencedby refid="classneforce_1_1time_1a60e2745b8646cad393c6e79cc1a4c2cf" compoundref="datetime_8hpp" startline="682" endline="685">to_hash</referencedby>
+        <referencedby refid="classneforce_1_1time_1ae5b124291cc392faf4e8053b2c5afc73" compoundref="datetime_8hpp" startline="691" endline="693">to_string</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1time_1aa54f7bf4a20fed07b0afcb5fc3e0c7ff" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1time_1ac0331b7736a2796686e36bb0f26833cc" kindref="member">time_type</ref></type>
@@ -279,6 +281,8 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" line="503" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" bodystart="503" bodyend="503"/>
+        <referencedby refid="classneforce_1_1time_1a60e2745b8646cad393c6e79cc1a4c2cf" compoundref="datetime_8hpp" startline="682" endline="685">to_hash</referencedby>
+        <referencedby refid="classneforce_1_1time_1ae5b124291cc392faf4e8053b2c5afc73" compoundref="datetime_8hpp" startline="691" endline="693">to_string</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1time_1a429dea68b2319e4c857758de6f1630eb" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1time_1ac0331b7736a2796686e36bb0f26833cc" kindref="member">time_type</ref></type>
@@ -301,6 +305,8 @@
         <referencedby refid="classneforce_1_1time_1a1f35374dd8856127e09e7d8b67b78312" compoundref="datetime_8hpp" startline="575" endline="592">operator+=</referencedby>
         <referencedby refid="classneforce_1_1time_1aed42ac9e3f621a78916cdf887750e4cc" compoundref="datetime_8hpp" startline="632" endline="636">operator-</referencedby>
         <referencedby refid="classneforce_1_1time_1ae873c1cc346c12b00fd8189c0804c48e" compoundref="datetime_8hpp" startline="599" endline="614">operator-=</referencedby>
+        <referencedby refid="classneforce_1_1time_1a60e2745b8646cad393c6e79cc1a4c2cf" compoundref="datetime_8hpp" startline="682" endline="685">to_hash</referencedby>
+        <referencedby refid="classneforce_1_1time_1ae5b124291cc392faf4e8053b2c5afc73" compoundref="datetime_8hpp" startline="691" endline="693">to_string</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1time_1a300152329b83b7edb016e0e80eb6d0b7" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -632,7 +638,7 @@
         <references refid="classneforce_1_1time_1ad3ec69f8dd910ea8a64c93785fc4c03a">time</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1time_1a60e2745b8646cad393c6e79cc1a4c2cf" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::time::to_hash</definition>
         <argsstring>() const noexcept</argsstring>
         <name>to_hash</name>
@@ -648,6 +654,9 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" line="682" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" bodystart="682" bodyend="685"/>
+        <references refid="classneforce_1_1time_1aea886740cc86e1e01d84dafd0ed53563" compoundref="datetime_8hpp" startline="497" endline="497">hours</references>
+        <references refid="classneforce_1_1time_1aa54f7bf4a20fed07b0afcb5fc3e0c7ff" compoundref="datetime_8hpp" startline="503" endline="503">minutes</references>
+        <references refid="classneforce_1_1time_1a429dea68b2319e4c857758de6f1630eb" compoundref="datetime_8hpp" startline="509" endline="509">seconds</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1time_1ae5b124291cc392faf4e8053b2c5afc73" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -666,7 +675,10 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" line="691" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" bodystart="691" bodyend="693"/>
-        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="805" endline="813">neforce::format</references>
+        <references refid="group___format_1ga0f7c7c59376bf75f938eb88185d5fa5e" compoundref="format_8hpp" startline="1256" endline="1261">neforce::format</references>
+        <references refid="classneforce_1_1time_1aea886740cc86e1e01d84dafd0ed53563" compoundref="datetime_8hpp" startline="497" endline="497">hours</references>
+        <references refid="classneforce_1_1time_1aa54f7bf4a20fed07b0afcb5fc3e0c7ff" compoundref="datetime_8hpp" startline="503" endline="503">minutes</references>
+        <references refid="classneforce_1_1time_1a429dea68b2319e4c857758de6f1630eb" compoundref="datetime_8hpp" startline="509" endline="509">seconds</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1time_1a6d10427de8d1d62c2a839eb39dadea73" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -696,8 +708,9 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" line="715" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" bodystart="715" bodyend="719"/>
-        <references refid="group___swap_utility_1ga71b9da583fb3cb5d5f79ff8cfc663540">neforce::swap</references>
+        <references refid="classneforce_1_1time_1a6d10427de8d1d62c2a839eb39dadea73" compoundref="datetime_8hpp" startline="715" endline="719">swap</references>
         <references refid="classneforce_1_1time_1ad3ec69f8dd910ea8a64c93785fc4c03a">time</references>
+        <referencedby refid="classneforce_1_1time_1a6d10427de8d1d62c2a839eb39dadea73" compoundref="datetime_8hpp" startline="715" endline="719">swap</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -797,11 +810,11 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" line="701" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/datetime.hpp" bodystart="701" bodyend="709"/>
         <references refid="classneforce_1_1basic__string__view_1a5c3cc7bb70d1ce39a7e41c31d66cf1b3" compoundref="basic__string__view_8hpp" startline="306" endline="306">neforce::basic_string_view&lt; CharT, Traits &gt;::size</references>
-        <references refid="classneforce_1_1basic__string__view_1ab638e982a36599b447fcb8943c8d3512" compoundref="basic__string__view_8hpp" startline="418" endline="422">neforce::basic_string_view&lt; CharT, Traits &gt;::substr</references>
+        <references refid="classneforce_1_1basic__string__view_1aea2d56d7641f3e47ee9b24da90c9009a" compoundref="basic__string__view_8hpp" startline="418" endline="423">neforce::basic_string_view&lt; CharT, Traits &gt;::substr</references>
         <references refid="classneforce_1_1time_1ad3ec69f8dd910ea8a64c93785fc4c03a">time</references>
-        <referencedby refid="classneforce_1_1datetime_1a2cfee7769cbd30a851a1170e80ac1f8b" compoundref="datetime_8hpp" startline="1426" endline="1433">neforce::datetime::parse</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1a434fbd8432315ce87b797d644460fa9a" compoundref="datetime_8hpp" startline="1384" endline="1395">neforce::datetime::parse_ISO8601</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1a26c6c2faf41d8e2cadb2bfb2d7007a7b" compoundref="datetime_8hpp" startline="1233" endline="1274">neforce::datetime::parse_RFC3339</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1a2cfee7769cbd30a851a1170e80ac1f8b" compoundref="datetime_8hpp" startline="1442" endline="1449">neforce::datetime::parse</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1a434fbd8432315ce87b797d644460fa9a" compoundref="datetime_8hpp" startline="1399" endline="1410">neforce::datetime::parse_ISO8601</referencedby>
+        <referencedby refid="classneforce_1_1datetime_1a26c6c2faf41d8e2cadb2bfb2d7007a7b" compoundref="datetime_8hpp" startline="1233" endline="1286">neforce::datetime::parse_RFC3339</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

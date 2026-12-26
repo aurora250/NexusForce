@@ -1,29 +1,63 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1lock__free__queue_1_1free__list" kind="struct" language="C++" prot="private">
     <compoundname>neforce::lock_free_queue::free_list</compoundname>
-    <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1free__list_1a248497dcb4c4e2b0f28fd4748be220f1" prot="public" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; block * &gt;</type>
-        <definition>atomic&lt;block*&gt; neforce::lock_free_queue&lt; T &gt;::free_list::free_list_head_</definition>
+    <templateparamlist>
+      <param>
+        <type>typename N</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1free__list_1ab40c8f23cbea139ddd5c7adff9f94371" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; N * &gt;</type>
+        <definition>atomic&lt;N*&gt; neforce::lock_free_queue&lt; T, Traits &gt;::free_list&lt; N &gt;::free_list_head_</definition>
         <argsstring></argsstring>
         <name>free_list_head_</name>
         <qualifiedname>neforce::lock_free_queue::free_list::free_list_head_</qualifiedname>
-        <initializer>{nullptr}</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="92" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="92" bodyend="92"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1153" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1153" bodyend="1153"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1free__list_1aa522c9e6e7c21007821f0e43d0c560cf" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::lock_free_queue&lt; T, Traits &gt;::free_list&lt; N &gt;::REFS_MASK</definition>
+        <argsstring></argsstring>
+        <name>REFS_MASK</name>
+        <qualifiedname>neforce::lock_free_queue::free_list::REFS_MASK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1155" column="35" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue_1_1free__list_1a315c3a07312b05d3cbac88ad3f1a0fbd" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::lock_free_queue&lt; T, Traits &gt;::free_list&lt; N &gt;::SHOULD_BE_ON_FREELIST</definition>
+        <argsstring></argsstring>
+        <name>SHOULD_BE_ON_FREELIST</name>
+        <qualifiedname>neforce::lock_free_queue::free_list::SHOULD_BE_ON_FREELIST</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1156" column="35" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1156" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1ae5ff6ae48668ec154dac673fa511f293" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1ace0033397fd55776a53de9217b40a292" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
-        <definition>neforce::lock_free_queue&lt; T &gt;::free_list::free_list</definition>
-        <argsstring>() noexcept=default</argsstring>
+        <definition>neforce::lock_free_queue&lt; T, Traits &gt;::free_list&lt; N &gt;::free_list</definition>
+        <argsstring>()=default</argsstring>
         <name>free_list</name>
         <qualifiedname>neforce::lock_free_queue::free_list::free_list</qualifiedname>
         <briefdescription>
@@ -32,11 +66,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="94" column="9"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1091" column="9"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1a55dc1d2ee1335910594006651b86aa74" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1a5b96ef01acbb7b233a762baecf2f23c2" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
-        <definition>neforce::lock_free_queue&lt; T &gt;::free_list::free_list</definition>
+        <definition>neforce::lock_free_queue&lt; T, Traits &gt;::free_list&lt; N &gt;::free_list</definition>
         <argsstring>(free_list &amp;&amp;other) noexcept</argsstring>
         <name>free_list</name>
         <qualifiedname>neforce::lock_free_queue::free_list::free_list</qualifiedname>
@@ -50,45 +84,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="96" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="96" bodyend="99"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1093" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1093" bodyend="1096"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1a62704a012c958b1b949586e55810ceb9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type></type>
-        <definition>neforce::lock_free_queue&lt; T &gt;::free_list::free_list</definition>
-        <argsstring>(const free_list &amp;)=delete</argsstring>
-        <name>free_list</name>
-        <qualifiedname>neforce::lock_free_queue::free_list::free_list</qualifiedname>
-        <param>
-          <type>const free_list &amp;</type>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="101" column="9"/>
-      </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1ae46235a73d60c358c8756e84b0de3d53" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>free_list &amp;</type>
-        <definition>free_list &amp; neforce::lock_free_queue&lt; T &gt;::free_list::operator=</definition>
-        <argsstring>(const free_list &amp;)=delete</argsstring>
-        <name>operator=</name>
-        <qualifiedname>neforce::lock_free_queue::free_list::operator=</qualifiedname>
-        <param>
-          <type>const free_list &amp;</type>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="102" column="19"/>
-      </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1a4294afb6e837923fe0e5158dabf2f811" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1a1a8079239db20361a40591edd6a8e07e" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
-        <definition>void neforce::lock_free_queue&lt; T &gt;::free_list::swap</definition>
+        <definition>void neforce::lock_free_queue&lt; T, Traits &gt;::free_list&lt; N &gt;::swap</definition>
         <argsstring>(free_list &amp;other) noexcept</argsstring>
         <name>swap</name>
         <qualifiedname>neforce::lock_free_queue::free_list::swap</qualifiedname>
@@ -102,16 +102,50 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="104" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="104" bodyend="108"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1098" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1098" bodyend="1098"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1a74efe0fea34fb4e95bac8b4f529650d7" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1a1f1de512252813c022d3ad6792e9673e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::lock_free_queue&lt; T, Traits &gt;::free_list&lt; N &gt;::free_list</definition>
+        <argsstring>(const free_list &amp;)=delete</argsstring>
+        <name>free_list</name>
+        <qualifiedname>neforce::lock_free_queue::free_list::free_list</qualifiedname>
+        <param>
+          <type>const free_list &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1100" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1aa7caab96a389cba5dc93b6feaf43c7e1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>free_list &amp;</type>
+        <definition>free_list &amp; neforce::lock_free_queue&lt; T, Traits &gt;::free_list&lt; N &gt;::operator=</definition>
+        <argsstring>(const free_list &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::lock_free_queue::free_list::operator=</qualifiedname>
+        <param>
+          <type>const free_list &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1101" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1a1142b97d8b798a2619a4bbd667567e0e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
-        <definition>void neforce::lock_free_queue&lt; T &gt;::free_list::add</definition>
-        <argsstring>(block *node) noexcept</argsstring>
+        <definition>void neforce::lock_free_queue&lt; T, Traits &gt;::free_list&lt; N &gt;::add</definition>
+        <argsstring>(N *node)</argsstring>
         <name>add</name>
         <qualifiedname>neforce::lock_free_queue::free_list::add</qualifiedname>
         <param>
-          <type>block *</type>
+          <type>N *</type>
           <declname>node</declname>
         </param>
         <briefdescription>
@@ -120,12 +154,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="110" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="110" bodyend="115"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1103" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1103" bodyend="1107"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1a910c9665c0f4e931675becfa771b4133" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>block *</type>
-        <definition>block * neforce::lock_free_queue&lt; T &gt;::free_list::try_get</definition>
-        <argsstring>() noexcept</argsstring>
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1ae54472ab14883661813248218c7c51f1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>N *</type>
+        <definition>N * neforce::lock_free_queue&lt; T, Traits &gt;::free_list&lt; N &gt;::try_get</definition>
+        <argsstring>()</argsstring>
         <name>try_get</name>
         <qualifiedname>neforce::lock_free_queue::free_list::try_get</qualifiedname>
         <briefdescription>
@@ -134,11 +168,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="117" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="117" bodyend="138"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1109" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1109" bodyend="1133"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1ac87e6741f8378edb4491a68b9c6eccfb" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>block *</type>
-        <definition>block * neforce::lock_free_queue&lt; T &gt;::free_list::head_unsafe</definition>
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1a495feccfea0e1bb82cde4762fd9552a8" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>N *</type>
+        <definition>N * neforce::lock_free_queue&lt; T, Traits &gt;::free_list&lt; N &gt;::head_unsafe</definition>
         <argsstring>() const noexcept</argsstring>
         <name>head_unsafe</name>
         <qualifiedname>neforce::lock_free_queue::free_list::head_unsafe</qualifiedname>
@@ -148,18 +182,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="140" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="140" bodyend="140"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1135" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1135" bodyend="1135"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1a7315648b822f1dd9000b098ffe68f07f" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue_1_1free__list_1aa49007119488224fc03dd5648272ef7d" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
-        <definition>void neforce::lock_free_queue&lt; T &gt;::free_list::add_knowing_refcount_is_zero</definition>
-        <argsstring>(block *node) noexcept</argsstring>
+        <definition>void neforce::lock_free_queue&lt; T, Traits &gt;::free_list&lt; N &gt;::add_knowing_refcount_is_zero</definition>
+        <argsstring>(N *node) noexcept</argsstring>
         <name>add_knowing_refcount_is_zero</name>
         <qualifiedname>neforce::lock_free_queue::free_list::add_knowing_refcount_is_zero</qualifiedname>
         <param>
-          <type>block *</type>
+          <type>N *</type>
           <declname>node</declname>
         </param>
         <briefdescription>
@@ -168,37 +202,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="143" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="143" bodyend="155"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1138" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1138" bodyend="1150"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <collaborationgraph>
-      <node id="2">
-        <label>neforce::atomic&lt; block * &gt;</label>
-        <link refid="structneforce_1_1atomic"/>
-      </node>
-      <node id="1">
-        <label>neforce::lock_free_queue&lt; T &gt;::free_list</label>
-        <childnode refid="2" relation="usage">
-          <edgelabel>free_list_head_</edgelabel>
-        </childnode>
-      </node>
-    </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" line="91" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/lock_free_queue.hpp" bodystart="91" bodyend="156"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="1090" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="1090" bodyend="1157"/>
     <listofallmembers>
-      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1a74efe0fea34fb4e95bac8b4f529650d7" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>add</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1a7315648b822f1dd9000b098ffe68f07f" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>add_knowing_refcount_is_zero</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1ae5ff6ae48668ec154dac673fa511f293" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>free_list</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1a55dc1d2ee1335910594006651b86aa74" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>free_list</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1a62704a012c958b1b949586e55810ceb9" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>free_list</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1a248497dcb4c4e2b0f28fd4748be220f1" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>free_list_head_</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1ac87e6741f8378edb4491a68b9c6eccfb" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>head_unsafe</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1ae46235a73d60c358c8756e84b0de3d53" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>operator=</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1a4294afb6e837923fe0e5158dabf2f811" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>swap</name></member>
-      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1a910c9665c0f4e931675becfa771b4133" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>try_get</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1a1142b97d8b798a2619a4bbd667567e0e" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>add</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1aa49007119488224fc03dd5648272ef7d" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>add_knowing_refcount_is_zero</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1ace0033397fd55776a53de9217b40a292" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>free_list</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1a5b96ef01acbb7b233a762baecf2f23c2" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>free_list</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1a1f1de512252813c022d3ad6792e9673e" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>free_list</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1ab40c8f23cbea139ddd5c7adff9f94371" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>free_list_head_</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1a495feccfea0e1bb82cde4762fd9552a8" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>head_unsafe</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1aa7caab96a389cba5dc93b6feaf43c7e1" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>operator=</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1aa522c9e6e7c21007821f0e43d0c560cf" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>REFS_MASK</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1a315c3a07312b05d3cbac88ad3f1a0fbd" prot="private" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>SHOULD_BE_ON_FREELIST</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1a1a8079239db20361a40591edd6a8e07e" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>swap</name></member>
+      <member refid="structneforce_1_1lock__free__queue_1_1free__list_1ae54472ab14883661813248218c7c51f1" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue::free_list</scope><name>try_get</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

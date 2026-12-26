@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['非求值辅助工具_0',['非求值辅助工具',['../group___declval_tools.html',1,'']]]
+  ['量词算法_0',['量词算法',['../group___quantifier_algorithms.html',1,'']]]
 ];

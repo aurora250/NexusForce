@@ -12,8 +12,6 @@ var structneforce_1_1atomic_3_01bool_01_4 =
     [ "compare_exchange_weak", "structneforce_1_1atomic_3_01bool_01_4.html#a9c00cc0d3b2c91ea215322c65ccb8a11", null ],
     [ "exchange", "structneforce_1_1atomic_3_01bool_01_4.html#a8c29ac7e412d4499dde7bc461df71afd", null ],
     [ "exchange", "structneforce_1_1atomic_3_01bool_01_4.html#a3a09b69e2a069b2069e8f33d34a159ae", null ],
-    [ "is_lock_free", "structneforce_1_1atomic_3_01bool_01_4.html#a6884b35caf4840c9ecac797a86dce8b5", null ],
-    [ "is_lock_free", "structneforce_1_1atomic_3_01bool_01_4.html#afadacc283528b67ba1c2ed96de17c461", null ],
     [ "load", "structneforce_1_1atomic_3_01bool_01_4.html#a2de95000bf32f847cd4fd0be4c180ab6", null ],
     [ "load", "structneforce_1_1atomic_3_01bool_01_4.html#a56646056bbc9ce60b5c480131873f7d8", null ],
     [ "notify_all", "structneforce_1_1atomic_3_01bool_01_4.html#adc29fa3ad5d8c5d55862236e8afce0b3", null ],

@@ -1,0 +1,1323 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: 全局分配器</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___global_allocator.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">全局分配器 </div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>全局 operator new / delete 替换  
+<a href="#details">更多...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga7406939834d434d01aba470bbb3081ae" id="r_ga7406939834d434d01aba470bbb3081ae"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#ga7406939834d434d01aba470bbb3081ae">operator new</a> (_NEFORCE size_t size)</td></tr>
+<tr class="memdesc:ga7406939834d434d01aba470bbb3081ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局分配函数  <br /></td></tr>
+<tr class="memitem:ga2d627d633fcb011751ea3cf447c688a4" id="r_ga2d627d633fcb011751ea3cf447c688a4"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#ga2d627d633fcb011751ea3cf447c688a4">operator new[]</a> (_NEFORCE size_t size)</td></tr>
+<tr class="memdesc:ga2d627d633fcb011751ea3cf447c688a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组分配函数  <br /></td></tr>
+<tr class="memitem:ga7a9e72f01f8ab81b3de9bf8683424e13" id="r_ga7a9e72f01f8ab81b3de9bf8683424e13"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#ga7a9e72f01f8ab81b3de9bf8683424e13">operator new</a> (_NEFORCE size_t size, const std::nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:ga7a9e72f01f8ab81b3de9bf8683424e13"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局分配函数（不抛出异常）  <br /></td></tr>
+<tr class="memitem:ga4666d3b054835af3d8cbcd43bc6a79eb" id="r_ga4666d3b054835af3d8cbcd43bc6a79eb"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#ga4666d3b054835af3d8cbcd43bc6a79eb">operator new[]</a> (_NEFORCE size_t size, const std::nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:ga4666d3b054835af3d8cbcd43bc6a79eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组分配函数（不抛出异常）  <br /></td></tr>
+<tr class="memitem:gafa145befcf5e7b83424408ca503c8637" id="r_gafa145befcf5e7b83424408ca503c8637"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gafa145befcf5e7b83424408ca503c8637">operator delete</a> (void *ptr) noexcept</td></tr>
+<tr class="memdesc:gafa145befcf5e7b83424408ca503c8637"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局释放函数  <br /></td></tr>
+<tr class="memitem:ga22aea74a1155aa798d6032da46da2391" id="r_ga22aea74a1155aa798d6032da46da2391"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga22aea74a1155aa798d6032da46da2391">operator delete[]</a> (void *ptr) noexcept</td></tr>
+<tr class="memdesc:ga22aea74a1155aa798d6032da46da2391"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组释放函数  <br /></td></tr>
+<tr class="memitem:ga44e685bfaff5fc2849d04d5eb2e67b84" id="r_ga44e685bfaff5fc2849d04d5eb2e67b84"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga44e685bfaff5fc2849d04d5eb2e67b84">operator delete</a> (void *ptr, _NEFORCE size_t size) noexcept</td></tr>
+<tr class="memdesc:ga44e685bfaff5fc2849d04d5eb2e67b84"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局释放函数（带尺寸）  <br /></td></tr>
+<tr class="memitem:gacf33541defd2dc6aa7b29b84df0098f8" id="r_gacf33541defd2dc6aa7b29b84df0098f8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gacf33541defd2dc6aa7b29b84df0098f8">operator delete[]</a> (void *ptr, _NEFORCE size_t size) noexcept</td></tr>
+<tr class="memdesc:gacf33541defd2dc6aa7b29b84df0098f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组释放函数（带尺寸）  <br /></td></tr>
+<tr class="memitem:ga2de24f7112c58b99e9601f0d8d30c239" id="r_ga2de24f7112c58b99e9601f0d8d30c239"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga2de24f7112c58b99e9601f0d8d30c239">operator delete</a> (void *ptr, const std::nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:ga2de24f7112c58b99e9601f0d8d30c239"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局释放函数（不抛出异常版本）  <br /></td></tr>
+<tr class="memitem:gadd50227a255308a893efef302c51ab44" id="r_gadd50227a255308a893efef302c51ab44"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gadd50227a255308a893efef302c51ab44">operator delete[]</a> (void *ptr, const std::nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:gadd50227a255308a893efef302c51ab44"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组释放函数（不抛出异常版本）  <br /></td></tr>
+<tr class="memitem:ga9cb0ac0572b02402388252c5b4afff20" id="r_ga9cb0ac0572b02402388252c5b4afff20"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#ga9cb0ac0572b02402388252c5b4afff20">operator new</a> (_NEFORCE size_t size, std::align_val_t align)</td></tr>
+<tr class="memdesc:ga9cb0ac0572b02402388252c5b4afff20"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局对齐分配函数  <br /></td></tr>
+<tr class="memitem:gab3a464cedcc214699f0ca121856c205e" id="r_gab3a464cedcc214699f0ca121856c205e"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#gab3a464cedcc214699f0ca121856c205e">operator new[]</a> (_NEFORCE size_t size, std::align_val_t align)</td></tr>
+<tr class="memdesc:gab3a464cedcc214699f0ca121856c205e"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组对齐分配函数  <br /></td></tr>
+<tr class="memitem:gacfea2463b7d4f97f219016e126e7ffa4" id="r_gacfea2463b7d4f97f219016e126e7ffa4"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#gacfea2463b7d4f97f219016e126e7ffa4">operator new</a> (_NEFORCE size_t size, std::align_val_t align, const std::nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:gacfea2463b7d4f97f219016e126e7ffa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局对齐分配函数（不抛出异常）  <br /></td></tr>
+<tr class="memitem:gaf8225e7084950578603f2be3ecc16718" id="r_gaf8225e7084950578603f2be3ecc16718"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#gaf8225e7084950578603f2be3ecc16718">operator new[]</a> (_NEFORCE size_t size, std::align_val_t align, const std::nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:gaf8225e7084950578603f2be3ecc16718"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组对齐分配函数（不抛出异常）  <br /></td></tr>
+<tr class="memitem:ga21533ed6533d7078ca087f76aedf6c8b" id="r_ga21533ed6533d7078ca087f76aedf6c8b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga21533ed6533d7078ca087f76aedf6c8b">operator delete</a> (void *ptr, std::align_val_t align) noexcept</td></tr>
+<tr class="memdesc:ga21533ed6533d7078ca087f76aedf6c8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局对齐释放函数  <br /></td></tr>
+<tr class="memitem:ga86cc902c35a53e40405fcaa3e0e5880c" id="r_ga86cc902c35a53e40405fcaa3e0e5880c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga86cc902c35a53e40405fcaa3e0e5880c">operator delete[]</a> (void *ptr, std::align_val_t align) noexcept</td></tr>
+<tr class="memdesc:ga86cc902c35a53e40405fcaa3e0e5880c"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组对齐释放函数  <br /></td></tr>
+<tr class="memitem:ga5bc5954fb139abf1ec444298925ca374" id="r_ga5bc5954fb139abf1ec444298925ca374"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga5bc5954fb139abf1ec444298925ca374">operator delete</a> (void *ptr, _NEFORCE size_t size, std::align_val_t align) noexcept</td></tr>
+<tr class="memdesc:ga5bc5954fb139abf1ec444298925ca374"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局对齐释放函数（带尺寸）  <br /></td></tr>
+<tr class="memitem:gaa79a992eb50a46dd968d29c1d842b174" id="r_gaa79a992eb50a46dd968d29c1d842b174"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gaa79a992eb50a46dd968d29c1d842b174">operator delete[]</a> (void *ptr, _NEFORCE size_t size, std::align_val_t align) noexcept</td></tr>
+<tr class="memdesc:gaa79a992eb50a46dd968d29c1d842b174"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组对齐释放函数（带尺寸）  <br /></td></tr>
+<tr class="memitem:ga706cbe79b7e72a8c71e3077129ef3cdc" id="r_ga706cbe79b7e72a8c71e3077129ef3cdc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga706cbe79b7e72a8c71e3077129ef3cdc">operator delete</a> (void *ptr, std::align_val_t align, const std::nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:ga706cbe79b7e72a8c71e3077129ef3cdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局对齐释放函数（不抛出异常版本）  <br /></td></tr>
+<tr class="memitem:gad73e4ea623b2a56f4c744e66dacd2cc3" id="r_gad73e4ea623b2a56f4c744e66dacd2cc3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gad73e4ea623b2a56f4c744e66dacd2cc3">operator delete[]</a> (void *ptr, std::align_val_t align, const std::nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:gad73e4ea623b2a56f4c744e66dacd2cc3"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组对齐释放函数（不抛出异常版本）  <br /></td></tr>
+<tr class="memitem:ga2dcfff117fae257a425ea4834caa6953" id="r_ga2dcfff117fae257a425ea4834caa6953"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga2dcfff117fae257a425ea4834caa6953">operator delete</a> (void *ptr, _NEFORCE size_t size, std::align_val_t align, const std::nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:ga2dcfff117fae257a425ea4834caa6953"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局对齐释放函数（带尺寸的不抛出异常版本）  <br /></td></tr>
+<tr class="memitem:ga6cf0355e33bedea20d06c77789139869" id="r_ga6cf0355e33bedea20d06c77789139869"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga6cf0355e33bedea20d06c77789139869">operator delete[]</a> (void *ptr, _NEFORCE size_t size, std::align_val_t align, const std::nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:ga6cf0355e33bedea20d06c77789139869"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组对齐释放函数（带尺寸的不抛出异常版本）  <br /></td></tr>
+<tr class="memitem:ga3ecd9526e558d54d32c6a5456ab05c2a" id="r_ga3ecd9526e558d54d32c6a5456ab05c2a"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#ga3ecd9526e558d54d32c6a5456ab05c2a">operator new</a> (_NEFORCE size_t size, const _NEFORCE nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:ga3ecd9526e558d54d32c6a5456ab05c2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局分配函数（不抛出异常）  <br /></td></tr>
+<tr class="memitem:ga08e94966f31c254a478a35438d5b4550" id="r_ga08e94966f31c254a478a35438d5b4550"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#ga08e94966f31c254a478a35438d5b4550">operator new[]</a> (_NEFORCE size_t size, const _NEFORCE nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:ga08e94966f31c254a478a35438d5b4550"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组分配函数（不抛出异常）  <br /></td></tr>
+<tr class="memitem:gaabb4937baaad1002b492af0bd055a219" id="r_gaabb4937baaad1002b492af0bd055a219"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#gaabb4937baaad1002b492af0bd055a219">operator new</a> (_NEFORCE size_t size, _NEFORCE align_t align)</td></tr>
+<tr class="memdesc:gaabb4937baaad1002b492af0bd055a219"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局对齐分配函数  <br /></td></tr>
+<tr class="memitem:gadf1a56bbdac18f7df0bb0f5ae2baf4c9" id="r_gadf1a56bbdac18f7df0bb0f5ae2baf4c9"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#gadf1a56bbdac18f7df0bb0f5ae2baf4c9">operator new[]</a> (_NEFORCE size_t size, _NEFORCE align_t align)</td></tr>
+<tr class="memdesc:gadf1a56bbdac18f7df0bb0f5ae2baf4c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组对齐分配函数  <br /></td></tr>
+<tr class="memitem:ga96b56fb7b103a61d9757a3762516fd9d" id="r_ga96b56fb7b103a61d9757a3762516fd9d"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#ga96b56fb7b103a61d9757a3762516fd9d">operator new</a> (_NEFORCE size_t size, _NEFORCE align_t align, const _NEFORCE nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:ga96b56fb7b103a61d9757a3762516fd9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局对齐分配函数（不抛出异常）  <br /></td></tr>
+<tr class="memitem:ga3bc6eb5e9361f8390e5202e4e09c8034" id="r_ga3bc6eb5e9361f8390e5202e4e09c8034"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#ga3bc6eb5e9361f8390e5202e4e09c8034">operator new[]</a> (_NEFORCE size_t size, _NEFORCE align_t align, const _NEFORCE nothrow_t &amp;tag) noexcept</td></tr>
+<tr class="memdesc:ga3bc6eb5e9361f8390e5202e4e09c8034"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局数组对齐分配函数（不抛出异常）  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>全局 operator new / delete 替换 </p>
+<p>本组声明仅在构建选项 NEXUSFORCE_MEMORY_POOL_GLOBAL_OVERRIDE 打开时生效， 用于把标准全局分配也交给内存池。启用它需要满足全部条件：</p>
+<ul>
+<li>编译期：进程内所有会跨模块传递所有权的 C++ 模块都必须同样启用本覆盖，否则一个模块在池上分配、另一个模块用 CRT 释放，会出现未定义行为；</li>
+<li>运行库：全部模块必须使用动态 C 运行库（/MD 或 /MDd）；</li>
+<li>第三方模块：预编译的 C++ DLL 无法参与本覆盖，必须改为静态链接或移出进程；</li>
+</ul>
+<dl class="section note"><dt>注解</dt><dd>只使用本库容器的进程无需打开本覆盖：库容器默认使用 C 运行时分配，需要池分配的容器请显式使用 pool_allocator。 </dd></dl>
+<dl class="section warning"><dt>警告</dt><dd>不满足上述条件时不要启用，跨模块释放会破坏堆。 </dd></dl>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="gafa145befcf5e7b83424408ca503c8637" name="gafa145befcf5e7b83424408ca503c8637"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafa145befcf5e7b83424408ca503c8637">&#9670;&#160;</a></span>operator delete() <span class="overload">[1/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局释放函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga44e685bfaff5fc2849d04d5eb2e67b84" name="ga44e685bfaff5fc2849d04d5eb2e67b84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga44e685bfaff5fc2849d04d5eb2e67b84">&#9670;&#160;</a></span>operator delete() <span class="overload">[2/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局释放函数（带尺寸） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+    <tr><td class="paramname">size</td><td>分配时的字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga5bc5954fb139abf1ec444298925ca374" name="ga5bc5954fb139abf1ec444298925ca374"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5bc5954fb139abf1ec444298925ca374">&#9670;&#160;</a></span>operator delete() <span class="overload">[3/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::align_val_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局对齐释放函数（带尺寸） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+    <tr><td class="paramname">size</td><td>分配时的字节数 </td></tr>
+    <tr><td class="paramname">align</td><td>分配时的对齐要求 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga2dcfff117fae257a425ea4834caa6953" name="ga2dcfff117fae257a425ea4834caa6953"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2dcfff117fae257a425ea4834caa6953">&#9670;&#160;</a></span>operator delete() <span class="overload">[4/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::align_val_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局对齐释放函数（带尺寸的不抛出异常版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+    <tr><td class="paramname">size</td><td>分配时的字节数 </td></tr>
+    <tr><td class="paramname">align</td><td>分配时的对齐要求 </td></tr>
+    <tr><td class="paramname">tag</td><td>不抛出标记 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga2de24f7112c58b99e9601f0d8d30c239" name="ga2de24f7112c58b99e9601f0d8d30c239"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2de24f7112c58b99e9601f0d8d30c239">&#9670;&#160;</a></span>operator delete() <span class="overload">[5/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局释放函数（不抛出异常版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+    <tr><td class="paramname">tag</td><td>不抛出标记 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga21533ed6533d7078ca087f76aedf6c8b" name="ga21533ed6533d7078ca087f76aedf6c8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga21533ed6533d7078ca087f76aedf6c8b">&#9670;&#160;</a></span>operator delete() <span class="overload">[6/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::align_val_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局对齐释放函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+    <tr><td class="paramname">align</td><td>分配时的对齐要求 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga706cbe79b7e72a8c71e3077129ef3cdc" name="ga706cbe79b7e72a8c71e3077129ef3cdc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga706cbe79b7e72a8c71e3077129ef3cdc">&#9670;&#160;</a></span>operator delete() <span class="overload">[7/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::align_val_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局对齐释放函数（不抛出异常版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+    <tr><td class="paramname">align</td><td>分配时的对齐要求 </td></tr>
+    <tr><td class="paramname">tag</td><td>不抛出标记 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga22aea74a1155aa798d6032da46da2391" name="ga22aea74a1155aa798d6032da46da2391"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga22aea74a1155aa798d6032da46da2391">&#9670;&#160;</a></span>operator delete[]() <span class="overload">[1/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete[] </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局数组释放函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gacf33541defd2dc6aa7b29b84df0098f8" name="gacf33541defd2dc6aa7b29b84df0098f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacf33541defd2dc6aa7b29b84df0098f8">&#9670;&#160;</a></span>operator delete[]() <span class="overload">[2/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete[] </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局数组释放函数（带尺寸） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+    <tr><td class="paramname">size</td><td>分配时的字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaa79a992eb50a46dd968d29c1d842b174" name="gaa79a992eb50a46dd968d29c1d842b174"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa79a992eb50a46dd968d29c1d842b174">&#9670;&#160;</a></span>operator delete[]() <span class="overload">[3/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete[] </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::align_val_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局数组对齐释放函数（带尺寸） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+    <tr><td class="paramname">size</td><td>分配时的字节数 </td></tr>
+    <tr><td class="paramname">align</td><td>分配时的对齐要求 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga6cf0355e33bedea20d06c77789139869" name="ga6cf0355e33bedea20d06c77789139869"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6cf0355e33bedea20d06c77789139869">&#9670;&#160;</a></span>operator delete[]() <span class="overload">[4/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete[] </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::align_val_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局数组对齐释放函数（带尺寸的不抛出异常版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+    <tr><td class="paramname">size</td><td>分配时的字节数 </td></tr>
+    <tr><td class="paramname">align</td><td>分配时的对齐要求 </td></tr>
+    <tr><td class="paramname">tag</td><td>不抛出标记 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gadd50227a255308a893efef302c51ab44" name="gadd50227a255308a893efef302c51ab44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadd50227a255308a893efef302c51ab44">&#9670;&#160;</a></span>operator delete[]() <span class="overload">[5/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete[] </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局数组释放函数（不抛出异常版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+    <tr><td class="paramname">tag</td><td>不抛出标记 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga86cc902c35a53e40405fcaa3e0e5880c" name="ga86cc902c35a53e40405fcaa3e0e5880c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga86cc902c35a53e40405fcaa3e0e5880c">&#9670;&#160;</a></span>operator delete[]() <span class="overload">[6/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete[] </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::align_val_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局数组对齐释放函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+    <tr><td class="paramname">align</td><td>分配时的对齐要求 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gad73e4ea623b2a56f4c744e66dacd2cc3" name="gad73e4ea623b2a56f4c744e66dacd2cc3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad73e4ea623b2a56f4c744e66dacd2cc3">&#9670;&#160;</a></span>operator delete[]() <span class="overload">[7/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void operator delete[] </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::align_val_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局数组对齐释放函数（不抛出异常版本） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>待释放指针 </td></tr>
+    <tr><td class="paramname">align</td><td>分配时的对齐要求 </td></tr>
+    <tr><td class="paramname">tag</td><td>不抛出标记 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga7406939834d434d01aba470bbb3081ae" name="ga7406939834d434d01aba470bbb3081ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7406939834d434d01aba470bbb3081ae">&#9670;&#160;</a></span>operator new() <span class="overload">[1/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>全局分配函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">allocate_exception</td><td>当内存不足时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaabb4937baaad1002b492af0bd055a219" name="gaabb4937baaad1002b492af0bd055a219"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaabb4937baaad1002b492af0bd055a219">&#9670;&#160;</a></span>operator new() <span class="overload">[2/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_NEFORCE align_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>全局对齐分配函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+    <tr><td class="paramname">align</td><td>对齐要求 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">allocate_exception</td><td>当内存不足时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga96b56fb7b103a61d9757a3762516fd9d" name="ga96b56fb7b103a61d9757a3762516fd9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga96b56fb7b103a61d9757a3762516fd9d">&#9670;&#160;</a></span>operator new() <span class="overload">[3/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_NEFORCE align_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const _NEFORCE nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局对齐分配函数（不抛出异常） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+    <tr><td class="paramname">align</td><td>对齐要求 </td></tr>
+    <tr><td class="paramname">tag</td><td>不抛出标记 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针，失败时返回 nullptr </dd></dl>
+
+</div>
+</div>
+<a id="ga3ecd9526e558d54d32c6a5456ab05c2a" name="ga3ecd9526e558d54d32c6a5456ab05c2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3ecd9526e558d54d32c6a5456ab05c2a">&#9670;&#160;</a></span>operator new() <span class="overload">[4/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const _NEFORCE nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局分配函数（不抛出异常） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针，失败时返回 nullptr </dd></dl>
+
+</div>
+</div>
+<a id="ga7a9e72f01f8ab81b3de9bf8683424e13" name="ga7a9e72f01f8ab81b3de9bf8683424e13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7a9e72f01f8ab81b3de9bf8683424e13">&#9670;&#160;</a></span>operator new() <span class="overload">[5/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局分配函数（不抛出异常） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针，失败时返回 nullptr </dd></dl>
+
+</div>
+</div>
+<a id="ga9cb0ac0572b02402388252c5b4afff20" name="ga9cb0ac0572b02402388252c5b4afff20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9cb0ac0572b02402388252c5b4afff20">&#9670;&#160;</a></span>operator new() <span class="overload">[6/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::align_val_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>全局对齐分配函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+    <tr><td class="paramname">align</td><td>对齐要求 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">allocate_exception</td><td>当内存不足时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gacfea2463b7d4f97f219016e126e7ffa4" name="gacfea2463b7d4f97f219016e126e7ffa4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacfea2463b7d4f97f219016e126e7ffa4">&#9670;&#160;</a></span>operator new() <span class="overload">[7/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::align_val_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局对齐分配函数（不抛出异常） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+    <tr><td class="paramname">align</td><td>对齐要求 </td></tr>
+    <tr><td class="paramname">tag</td><td>不抛出标记 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针，失败时返回 nullptr </dd></dl>
+
+</div>
+</div>
+<a id="ga2d627d633fcb011751ea3cf447c688a4" name="ga2d627d633fcb011751ea3cf447c688a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2d627d633fcb011751ea3cf447c688a4">&#9670;&#160;</a></span>operator new[]() <span class="overload">[1/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new[] </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>全局数组分配函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">allocate_exception</td><td>当内存不足时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gadf1a56bbdac18f7df0bb0f5ae2baf4c9" name="gadf1a56bbdac18f7df0bb0f5ae2baf4c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadf1a56bbdac18f7df0bb0f5ae2baf4c9">&#9670;&#160;</a></span>operator new[]() <span class="overload">[2/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new[] </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_NEFORCE align_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>全局数组对齐分配函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+    <tr><td class="paramname">align</td><td>对齐要求 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">allocate_exception</td><td>当内存不足时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga3bc6eb5e9361f8390e5202e4e09c8034" name="ga3bc6eb5e9361f8390e5202e4e09c8034"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3bc6eb5e9361f8390e5202e4e09c8034">&#9670;&#160;</a></span>operator new[]() <span class="overload">[3/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new[] </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">_NEFORCE align_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const _NEFORCE nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局数组对齐分配函数（不抛出异常） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+    <tr><td class="paramname">align</td><td>对齐要求 </td></tr>
+    <tr><td class="paramname">tag</td><td>不抛出标记 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针，失败时返回 nullptr </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
+
+</div>
+</div>
+<a id="ga08e94966f31c254a478a35438d5b4550" name="ga08e94966f31c254a478a35438d5b4550"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga08e94966f31c254a478a35438d5b4550">&#9670;&#160;</a></span>operator new[]() <span class="overload">[4/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new[] </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const _NEFORCE nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局数组分配函数（不抛出异常） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针，失败时返回 nullptr </dd></dl>
+
+</div>
+</div>
+<a id="ga4666d3b054835af3d8cbcd43bc6a79eb" name="ga4666d3b054835af3d8cbcd43bc6a79eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4666d3b054835af3d8cbcd43bc6a79eb">&#9670;&#160;</a></span>operator new[]() <span class="overload">[5/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new[] </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局数组分配函数（不抛出异常） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针，失败时返回 nullptr </dd></dl>
+
+</div>
+</div>
+<a id="gab3a464cedcc214699f0ca121856c205e" name="gab3a464cedcc214699f0ca121856c205e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab3a464cedcc214699f0ca121856c205e">&#9670;&#160;</a></span>operator new[]() <span class="overload">[6/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new[] </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::align_val_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>全局数组对齐分配函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+    <tr><td class="paramname">align</td><td>对齐要求 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">allocate_exception</td><td>当内存不足时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf8225e7084950578603f2be3ecc16718" name="gaf8225e7084950578603f2be3ecc16718"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf8225e7084950578603f2be3ecc16718">&#9670;&#160;</a></span>operator new[]() <span class="overload">[7/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * operator new[] </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::align_val_t</td>          <td class="paramname"><span class="paramname"><em>align</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::nothrow_t &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局数组对齐分配函数（不抛出异常） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求字节数 </td></tr>
+    <tr><td class="paramname">align</td><td>对齐要求 </td></tr>
+    <tr><td class="paramname">tag</td><td>不抛出标记 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已分配内存指针，失败时返回 nullptr </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

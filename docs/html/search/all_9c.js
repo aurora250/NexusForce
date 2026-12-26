@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['特性_0',['🚀 特性',['../index.html#autotoc_md17',1,'']]],
-  ['特殊值处理_1',['特殊值处理',['../group___math_functions.html#special_values',1,'']]]
+  ['消息结构_0',['DNS 消息结构',['../group___d_n_s.html#dns_message_structure',1,'']]],
+  ['消息通道_1',['消息通道',['../group___channel.html',1,'']]]
 ];

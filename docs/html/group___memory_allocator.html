@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 内存分配器</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___memory_allocator.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___memory_allocator.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -104,15 +125,15 @@ $(function(){initNavTree('group___memory_allocator.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 类型定义</h2></td></tr>
 <tr class="memitem:gabd6174043c688f04c1d71b9b21148ec1" id="r_gabd6174043c688f04c1d71b9b21148ec1"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gabd6174043c688f04c1d71b9b21148ec1 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gabd6174043c688f04c1d71b9b21148ec1">neforce::allocator</a> = <a class="el" href="classneforce_1_1standard__allocator.html">standard_allocator</a>&lt;T&gt;</td></tr>
+<tr class="memitem:gabd6174043c688f04c1d71b9b21148ec1 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gabd6174043c688f04c1d71b9b21148ec1">neforce::allocator</a></td></tr>
 <tr class="memdesc:gabd6174043c688f04c1d71b9b21148ec1"><td class="mdescLeft">&#160;</td><td class="mdescRight">标准分配器别名  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:ga0ab55333431b15a376d8315da2e6977f" id="r_ga0ab55333431b15a376d8315da2e6977f"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Align&gt; </td></tr>
+<tr class="memitem:ga0ab55333431b15a376d8315da2e6977f" id="r_ga0ab55333431b15a376d8315da2e6977f"><td class="memTemplParams" colspan="2">template&lt;size_t Align&gt; </td></tr>
 <tr class="memitem:ga0ab55333431b15a376d8315da2e6977f template"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="#ga0ab55333431b15a376d8315da2e6977f">neforce::allocate</a> (const inner::alloc_size_t bytes)</td></tr>
 <tr class="memdesc:ga0ab55333431b15a376d8315da2e6977f"><td class="mdescLeft">&#160;</td><td class="mdescRight">内存分配函数  <br /></td></tr>
-<tr class="memitem:ga10afb006af757ddac0612f95343e7d23" id="r_ga10afb006af757ddac0612f95343e7d23"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Align&gt; </td></tr>
+<tr class="memitem:ga10afb006af757ddac0612f95343e7d23" id="r_ga10afb006af757ddac0612f95343e7d23"><td class="memTemplParams" colspan="2">template&lt;size_t Align&gt; </td></tr>
 <tr class="memitem:ga10afb006af757ddac0612f95343e7d23 template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#ga10afb006af757ddac0612f95343e7d23">neforce::deallocate</a> (void *ptr, inner::alloc_size_t bytes) noexcept</td></tr>
 <tr class="memdesc:ga10afb006af757ddac0612f95343e7d23"><td class="mdescLeft">&#160;</td><td class="mdescRight">内存释放函数  <br /></td></tr>
 <tr class="memitem:gabade10418f7f309f4399393630c146e5" id="r_gabade10418f7f309f4399393630c146e5"><td class="memTemplParams" colspan="2">template&lt;typename T, typename U&gt; </td></tr>
@@ -121,6 +142,13 @@ $(function(){initNavTree('group___memory_allocator.html','',''); });
 <tr class="memitem:ga2a3ed6eacbc5ae92ab5cea8669b3a57f" id="r_ga2a3ed6eacbc5ae92ab5cea8669b3a57f"><td class="memTemplParams" colspan="2">template&lt;typename T, typename U&gt; </td></tr>
 <tr class="memitem:ga2a3ed6eacbc5ae92ab5cea8669b3a57f template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ga2a3ed6eacbc5ae92ab5cea8669b3a57f">neforce::operator!=</a> (const <a class="el" href="classneforce_1_1standard__allocator.html">standard_allocator</a>&lt; T &gt; &amp;, const <a class="el" href="classneforce_1_1standard__allocator.html">standard_allocator</a>&lt; U &gt; &amp;) noexcept</td></tr>
 <tr class="memdesc:ga2a3ed6eacbc5ae92ab5cea8669b3a57f"><td class="mdescLeft">&#160;</td><td class="mdescRight">比较两个分配器是否不等  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:ga797652039aee9544e67f25d776d7823e" id="r_ga797652039aee9544e67f25d776d7823e"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga797652039aee9544e67f25d776d7823e">neforce::memory_align_threshold</a></td></tr>
+<tr class="memdesc:ga797652039aee9544e67f25d776d7823e"><td class="mdescLeft">&#160;</td><td class="mdescRight">对齐阈值（16字节）  <br /></td></tr>
+<tr class="memitem:ga5ca6d1feca695010a3bc26aeb4b20b58" id="r_ga5ca6d1feca695010a3bc26aeb4b20b58"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga5ca6d1feca695010a3bc26aeb4b20b58">neforce::memory_big_alloc_threshhold</a></td></tr>
+<tr class="memdesc:ga5ca6d1feca695010a3bc26aeb4b20b58"><td class="mdescLeft">&#160;</td><td class="mdescRight">大内存分配阈值（4KB）  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>内存分配器的实现 </p>
@@ -134,7 +162,7 @@ $(function(){initNavTree('group___memory_allocator.html','',''); });
 template&lt;typename T&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#gabd6174043c688f04c1d71b9b21148ec1">neforce::allocator</a> = <a class="el" href="classneforce_1_1standard__allocator.html">standard_allocator</a>&lt;T&gt;</td>
+          <td class="memname">using <a class="el" href="#gabd6174043c688f04c1d71b9b21148ec1">neforce::allocator</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -148,7 +176,7 @@ template&lt;typename T&gt; </div>
 </dl>
 <p>为 <a class="el" href="classneforce_1_1standard__allocator.html" title="标准分配器类">standard_allocator</a> 提供的类型别名，用于统一接口。 </p>
 
-<p class="definition">在文件 <a class="el" href="standard__allocator_8hpp_source.html">standard_allocator.hpp</a> 第 <a class="el" href="standard__allocator_8hpp_source.html#l00431">431</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="standard__allocator_8hpp_source.html">standard_allocator.hpp</a> 第 <a class="el" href="standard__allocator_8hpp_source.html#l00434">434</a> 行定义.</p>
 
 </div>
 </div>
@@ -159,7 +187,7 @@ template&lt;typename T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Align&gt; </div>
+template&lt;size_t Align&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -194,11 +222,11 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 <dl class="section return"><dt>返回</dt><dd>分配的内存指针，如果bytes为0则返回nullptr</dd></dl>
 <p>内存分配的统一入口。 </p>
 
-<p class="definition">在文件 <a class="el" href="standard__allocator_8hpp_source.html">standard_allocator.hpp</a> 第 <a class="el" href="standard__allocator_8hpp_source.html#l00177">177</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="standard__allocator_8hpp_source.html">standard_allocator.hpp</a> 第 <a class="el" href="standard__allocator_8hpp_source.html#l00174">174</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="standard__allocator_8hpp_source.html#l00177">allocate()</a> , 以及 <a class="el" href="debug_8hpp_source.html#l00083">is_constant_evaluated()</a>.</p>
+<p class="reference">引用了 <a class="el" href="standard__allocator_8hpp_source.html#l00174">allocate()</a> , 以及 <a class="el" href="debug_8hpp_source.html#l00114">is_constant_evaluated()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="standard__allocator_8hpp_source.html#l00177">allocate()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="standard__allocator_8hpp_source.html#l00174">allocate()</a>, <a class="el" href="vector_8hpp_source.html#l00740">neforce::vector&lt; link_type, bucket_allocator &gt;::vector()</a> , 以及 <a class="el" href="vector_8hpp_source.html#l00753">neforce::vector&lt; link_type, bucket_allocator &gt;::vector()</a>.</p>
 
 </div>
 </div>
@@ -208,7 +236,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Align&gt; </div>
+template&lt;size_t Align&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -247,11 +275,11 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 </dl>
 <p>内存释放的统一入口。 </p>
 
-<p class="definition">在文件 <a class="el" href="standard__allocator_8hpp_source.html">standard_allocator.hpp</a> 第 <a class="el" href="standard__allocator_8hpp_source.html#l00281">281</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="standard__allocator_8hpp_source.html">standard_allocator.hpp</a> 第 <a class="el" href="standard__allocator_8hpp_source.html#l00278">278</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="standard__allocator_8hpp_source.html#l00281">deallocate()</a> , 以及 <a class="el" href="debug_8hpp_source.html#l00083">is_constant_evaluated()</a>.</p>
+<p class="reference">引用了 <a class="el" href="standard__allocator_8hpp_source.html#l00278">deallocate()</a> , 以及 <a class="el" href="debug_8hpp_source.html#l00114">is_constant_evaluated()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="standard__allocator_8hpp_source.html#l00281">deallocate()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="standard__allocator_8hpp_source.html#l00278">deallocate()</a>.</p>
 
 </div>
 </div>
@@ -294,9 +322,7 @@ template&lt;typename T, typename U&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>总是返回 false </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="standard__allocator_8hpp_source.html">standard_allocator.hpp</a> 第 <a class="el" href="standard__allocator_8hpp_source.html#l00417">417</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="functional_2function_8hpp_source.html#l00556">operator!=()</a>.</p>
+<p class="definition">在文件 <a class="el" href="standard__allocator_8hpp_source.html">standard_allocator.hpp</a> 第 <a class="el" href="standard__allocator_8hpp_source.html#l00420">420</a> 行定义.</p>
 
 </div>
 </div>
@@ -339,9 +365,66 @@ template&lt;typename T, typename U&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>总是返回 true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="standard__allocator_8hpp_source.html">standard_allocator.hpp</a> 第 <a class="el" href="standard__allocator_8hpp_source.html#l00405">405</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="standard__allocator_8hpp_source.html">standard_allocator.hpp</a> 第 <a class="el" href="standard__allocator_8hpp_source.html#l00408">408</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="functional_2function_8hpp_source.html#l00530">operator==()</a>.</p>
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">变量说明</h2>
+<a id="ga797652039aee9544e67f25d776d7823e" name="ga797652039aee9544e67f25d776d7823e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga797652039aee9544e67f25d776d7823e">&#9670;&#160;</a></span>memory_align_threshold</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::memory_align_threshold</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>对齐阈值（16字节） </p>
+<p>小于等于此阈值的对齐要求使用普通分配，大于此值的使用对齐分配。 </p>
+
+<p class="definition">在文件 <a class="el" href="standard__allocator_8hpp_source.html">standard_allocator.hpp</a> 第 <a class="el" href="standard__allocator_8hpp_source.html#l00028">28</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="standard__allocator_8hpp_source.html#l00344">neforce::standard_allocator&lt; U &gt;::allocate()</a>, <a class="el" href="standard__allocator_8hpp_source.html#l00373">neforce::standard_allocator&lt; U &gt;::deallocate()</a> , 以及 <a class="el" href="sort_8hpp_source.html#l00790">sort()</a>.</p>
+
+</div>
+</div>
+<a id="ga5ca6d1feca695010a3bc26aeb4b20b58" name="ga5ca6d1feca695010a3bc26aeb4b20b58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5ca6d1feca695010a3bc26aeb4b20b58">&#9670;&#160;</a></span>memory_big_alloc_threshhold</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::memory_big_alloc_threshhold</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>大内存分配阈值（4KB） </p>
+<p>超过此大小的内存分配被视为大内存分配，使用特殊处理策略。 </p>
+
+<p class="definition">在文件 <a class="el" href="standard__allocator_8hpp_source.html">standard_allocator.hpp</a> 第 <a class="el" href="standard__allocator_8hpp_source.html#l00035">35</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l00060">neforce::deque_iterator&lt; false, deque, BufSize &gt;::deque_buf_size()</a>.</p>
 
 </div>
 </div>
@@ -358,7 +441,7 @@ template&lt;typename T, typename U&gt; </div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

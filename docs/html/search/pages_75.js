@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['缓存机制_0',['DNS 缓存机制',['../group___d_n_s.html#dns_caching',1,'']]]
+  ['精度类型支持_0',['精度类型支持',['../group___math_functions.html#precision_support',1,'']]]
 ];

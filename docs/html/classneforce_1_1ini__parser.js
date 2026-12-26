@@ -1,6 +1,8 @@
 var classneforce_1_1ini__parser =
 [
+    [ "ini_parser", "classneforce_1_1ini__parser.html#a00c1721181d995f24a71185da9e62d09", null ],
     [ "ini_parser", "classneforce_1_1ini__parser.html#abffd5f73503c57ff268b05793e7faa0f", null ],
-    [ "parse", "classneforce_1_1ini__parser.html#ab0a0e3d00893940a4746a11c3d7773ab", null ],
-    [ "try_parse", "classneforce_1_1ini__parser.html#a628c7af5acbd7157f4edc1e7d0448705", null ]
+    [ "ini_parser", "classneforce_1_1ini__parser.html#a69f9fc7160cec863cc78411c761052f7", null ],
+    [ "parse", "classneforce_1_1ini__parser.html#a477ce24545d779e052cf3ad01fab2bb2", null ],
+    [ "try_parse", "classneforce_1_1ini__parser.html#afc3257684bae5ecdf5029e2d3557963e", null ]
 ];

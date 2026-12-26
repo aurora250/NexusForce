@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1ini__section.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1ini__section.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,39 +116,34 @@ $(function(){initNavTree('classneforce_1_1ini__section.html','',''); });
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a>,包括所有继承而来的类成员</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a7dec436f663244cb7776d0969dbafb8c">add_property</a>(const string &amp;key, unique_ptr&lt; ini_property &gt; property)</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__value.html#a09f83aa2d1e27079fef69575f246a020">as_property</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__value.html">neforce::ini_value</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#af7b15bb3dfb974362409a89b9821a321">as_section</a>() const noexcept override</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#aa462120f74bf4cf5b81b540712ce99ec">get_bool</a>(const string &amp;key, bool default_value=false) const</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#af3f69f55c2b7386bb61ae63c35917156">get_double</a>(const string &amp;key, double default_value=0.0) const</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#ade6e3d47999c2e341479c715f09b29ec">get_int</a>(const string &amp;key, int default_value=0) const</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a732580f28e1ef1337d90cb33b251a752">get_name</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a54b4c702f381a441a85e252c7ebb3407">get_properties</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a10af201f3c54e56538a16485ecb133f3">get_property</a>(const string &amp;key) const</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a80ebd30f7b00108f36697b2ac0bcbd8b">get_property</a>(const string &amp;key)</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a0ae3849e54457d5d9dc5e986855cdf66">get_string</a>(const string &amp;key, const string &amp;default_value=&quot;&quot;) const</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a26f029f9ea4fbeec7aa5f565aeab0c0a">has_property</a>(const string &amp;key) const</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a409c30dc8e0a7fbd474b0f25da009551">ini_section</a>(string name)</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#abbb3da2e6a6062195637ab9ac65cfb23">ini_section</a>(ini_section &amp;&amp;other) noexcept=default</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__value.html#a1d2cb3ed21044445ef631ad834cb7da2">is_property</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__value.html">neforce::ini_value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__value.html#a465ecd7befdfcf598447b6edb9e329f0">is_section</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__value.html">neforce::ini_value</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#ad3660121271bec851677973172641247">operator=</a>(ini_section &amp;&amp;other) noexcept=default</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__value.html#a0cd5292495240abdc9d27ddd2f087e3baf20e0ab6c46b46966df9cb0aed96c01a">Property</a> 枚举值</td><td class="entry"><a class="el" href="classneforce_1_1ini__value.html">neforce::ini_value</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__value.html#a0cd5292495240abdc9d27ddd2f087e3bade8ae0a84b5de78408a856b9aa529dff">Section</a> 枚举值</td><td class="entry"><a class="el" href="classneforce_1_1ini__value.html">neforce::ini_value</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#afc53afe53a01e2835f6fd59ef36f70c2">set_name</a>(string name) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a1cdbae382db834dfcf6eb641cc28b7a0">set_property</a>(const string &amp;key, string value)</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__value.html#a5681c9f3c8e9e365ac092ccadb79925c">to_document</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1ini__value.html">neforce::ini_value</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__value.html#ae05ad08b51bc97b1dfcba05ce8a90d54">to_string</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1ini__value.html">neforce::ini_value</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a9ca29011adfed359a09a7c0c212df253">type</a>() const noexcept override</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__value.html#a0cd5292495240abdc9d27ddd2f087e3b">types</a> 枚举名称</td><td class="entry"><a class="el" href="classneforce_1_1ini__value.html">neforce::ini_value</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__value.html#a6ca61cb5a991c14f3eed5b284fbf3e69">~ini_value</a>()=default</td><td class="entry"><a class="el" href="classneforce_1_1ini__value.html">neforce::ini_value</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#adb83d8444dc4ac581acd633f4d461f90">begin</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a6ede81779cd9c46d7896d2ee5fa9bd63">empty</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a297b28349bc6bfd1bd4999a4d6b8a2c5">end</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#aea430d6a4a11d2d12e16205a410be2e9">get_bool</a>(const string_view key, const bool default_value=false) const</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a26f46a41dd1e17d534385c124bd5204f">get_double</a>(const string_view key, const double default_value=0.0) const</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a7a8b993ece134ab9c510de1126d8ea35">get_int</a>(const string_view key, const int default_value=0) const</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#ab65085558bb9d01ad57650395bfe7238">get_int64</a>(string_view key, int64_t default_value=0) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#abcc3e27d4551627f0342525609822444">get_name</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#ae770bcb610672df7ad48ee6bb290488f">get_properties</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a038f27ed9db79dbd9cd83fc7c775a0e8">get_property</a>(const string_view key) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a59eb3f41262374559eac5aff26dbb624">get_property</a>(const string &amp;key) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a30b614ff3ed0829f42035b3246d0988e">get_property</a>(const char *key) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a44e560b6dc01f8098528699d2fa8da17">get_string</a>(const string_view key, const string_view default_value=&quot;&quot;) const</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a20bce824257a0119cb1e909c110be635">has_property</a>(const string_view key) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a478474ab82cbc06a11704f761dd8690b">has_property</a>(const string &amp;key) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a97288c378769960f26c45df702782782">has_property</a>(const char *key) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a117d3c455f0e9a65470b846a8a5f746c">operator-&gt;</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#aed0fb29693243002e2654333146be03f">size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#a5d826d792b1a0d17daf1bec6b4481574">to_document</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#aa57a31433c33ce246640f7b3a7f0e45b">to_string</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1ini__section.html#ad06fe1806a99c3a349f247e4ecbae62b">valid</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: icmp_socket.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('icmp__socket_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('icmp__socket_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -92,128 +113,146 @@ $(function(){initNavTree('icmp__socket_8hpp_source.html','',''); });
   <div class="headertitle"><div class="title">icmp_socket.hpp</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="icmp__socket_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_ICMP_SOCKET_HPP__</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_ICMP_SOCKET_HPP__</span></div>
+<a href="icmp__socket_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_ICMP_ICMP_SOCKET_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_ICMP_ICMP_SOCKET_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="vector_8hpp.html">NeForce/core/container/vector.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="socket__base_8hpp.html">NeForce/network/socket_base.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="task_8hpp.html">NeForce/core/async/coroutine/task.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="timer_8hpp.html">NeForce/core/async/coroutine/timer.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="icmp__message_8hpp.html">NeForce/network/icmp/icmp_message.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="icmp__types_8hpp.html">NeForce/network/icmp/icmp_types.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="ip__socket_8hpp.html">NeForce/network/ip_socket.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span><span class="preprocessor">#pragma pack(push, 1)</span><span class="preprocessor"></span></div>
-<div class="foldopen" id="foldopen00177" data-start="{" data-end="};">
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__header.html">  177</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1icmp__header.html">icmp_header</a> {</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__header.html#ab0c567019466bbc2da6f149c9a77fb83">  178</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_variable" href="structneforce_1_1icmp__header.html#ab0c567019466bbc2da6f149c9a77fb83">type</a>;      </div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__header.html#ae18498b71065fc9c0c68160fb26ddf6b">  179</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_variable" href="structneforce_1_1icmp__header.html#ae18498b71065fc9c0c68160fb26ddf6b">code</a>;      </div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__header.html#a0fd1fd35acd004f4bb49ba04b4fa5335">  180</a></span>    <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> <a class="code hl_variable" href="structneforce_1_1icmp__header.html#a0fd1fd35acd004f4bb49ba04b4fa5335">checksum</a>; </div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__header.html#aaecc65ccab0bf15b7be2b0441d68060c">  181</a></span>    <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> <a class="code hl_variable" href="structneforce_1_1icmp__header.html#aaecc65ccab0bf15b7be2b0441d68060c">id</a>;       </div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__header.html#a74f99bbcc68911f217724233f213f73d">  182</a></span>    <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> <a class="code hl_variable" href="structneforce_1_1icmp__header.html#a74f99bbcc68911f217724233f213f73d">sequence</a>; </div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>};</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_ICMP__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="};">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html">   27</a></span><span class="keyword">class </span>NEFORCE_API icmp_socket final : <span class="keyword">public</span> ip_socket {</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    icmp_socket();</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    ~icmp_socket() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a35b3a4c57f2c09693f5a651a8d4ad56d">   36</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a35b3a4c57f2c09693f5a651a8d4ad56d">icmp_socket</a>(<a class="code hl_typedef" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    icmp_socket(<span class="keyword">const</span> icmp_socket&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    icmp_socket&amp; operator=(<span class="keyword">const</span> icmp_socket&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    icmp_socket(icmp_socket&amp;&amp;) noexcept;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    icmp_socket&amp; operator=(icmp_socket&amp;&amp;) noexcept;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a50fc7b97c473a0fbeab35fb917f20727">   47</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a50fc7b97c473a0fbeab35fb917f20727">open</a>();</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#acc40317eb22951f7ff5958c46d62a944">   55</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a50fc7b97c473a0fbeab35fb917f20727">open</a>(<a class="code hl_typedef" href="group___network_util.html#ga7c6c5394d441ae87504603ef55128d21">ip_family</a> family);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#adfe0e160795abe5819ca81e260648709">   62</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#adfe0e160795abe5819ca81e260648709">set_default_ttl</a>(<a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> ttl);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a186619e3e03a026866fe6f496941bc61">   68</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a186619e3e03a026866fe6f496941bc61">set_default_tos</a>(<a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> tos) noexcept;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a644fbd04ccf9af280a9813d8a340e39a">   74</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a644fbd04ccf9af280a9813d8a340e39a">default_ttl</a>() const noexcept;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#aeb9d7ea458b6c08f3eac5461652658cb">   80</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#aeb9d7ea458b6c08f3eac5461652658cb">default_tos</a>() const noexcept;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a88dae6878ad2e8dd2dc5389daf05b1eb">   88</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a88dae6878ad2e8dd2dc5389daf05b1eb">bind_source</a>(const <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; source);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a27706a1a2d4cc22cab59e0c4e6c1f972">   93</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a27706a1a2d4cc22cab59e0c4e6c1f972">clear_source</a>() noexcept;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#abae293b0309b7fde446948b36934f013">  104</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#abae293b0309b7fde446948b36934f013">send</a>(const <a class="code hl_class" href="classneforce_1_1icmp__message.html">icmp_message</a>&amp; message, const <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; destination, <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> ttl, <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> tos);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a1e4cd0b135ad71aae60857907979f7e9">  113</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#abae293b0309b7fde446948b36934f013">send</a>(const <a class="code hl_class" href="classneforce_1_1icmp__message.html">icmp_message</a>&amp; message, const <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; destination);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#ae2d110f51d3aeed9550718d60ac31871">  127</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional</a>&lt;<a class="code hl_struct" href="structneforce_1_1icmp__packet.html">icmp_packet</a>&gt; <a class="code hl_function" href="classneforce_1_1icmp__socket.html#ae2d110f51d3aeed9550718d60ac31871">receive</a>(const <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; target, <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> identifier, <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> sequence,</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>                                                    <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a>, <span class="keywordtype">bool</span> allow_errors = true);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a935e7ccb826966971d685331a71bb0af">  139</a></span>    NEFORCE_NODISCARD static <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a935e7ccb826966971d685331a71bb0af">accepts_response</a>(const <a class="code hl_struct" href="structneforce_1_1icmp__packet.html">icmp_packet</a>&amp; packet, const <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; target,</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>                                                   <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> identifier, <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> sequence,</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>                                                   <span class="keywordtype">bool</span> allow_errors = true) noexcept;</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#ab55084298084be71ee8028d8136a32d8">  154</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1ping__result.html">ping_result</a> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#ab55084298084be71ee8028d8136a32d8">ping</a>(const <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; dest, <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a>, <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> sequence = 0,</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>                                       const <span class="keywordtype">void</span>* <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a> = <span class="keywordtype">nullptr</span>, <span class="keywordtype">size_t</span> data_len = 0);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a7c28d8dbd137ebee264f835e7dc977ac">  165</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1ping__result.html">ping_result</a> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#ab55084298084be71ee8028d8136a32d8">ping</a>(const <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; dest, const <a class="code hl_struct" href="structneforce_1_1ping__options.html">ping_options</a>&amp; options);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a463e462f1e68f80e93a3d30195ff1ef3">  177</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_struct" href="structneforce_1_1traceroute__hop.html">traceroute_hop</a>&gt; <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a463e462f1e68f80e93a3d30195ff1ef3">traceroute</a>(const <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; dest, <span class="keywordtype">int</span> max_hops = 30,</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>                                                        <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> probe_timeout = <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(1000),</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>                                                        <span class="keywordtype">int</span> probes_per_hop = 3);</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a4ec9c48f420cb81028a41169e03e69d9">  189</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_struct" href="structneforce_1_1traceroute__hop.html">traceroute_hop</a>&gt; <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a463e462f1e68f80e93a3d30195ff1ef3">traceroute</a>(const <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; dest, const <a class="code hl_struct" href="structneforce_1_1traceroute__options.html">traceroute_options</a>&amp; options);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span> </div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_20</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a9c7fbfa2e6e29429781bf9088769ec61">  202</a></span>    <a class="code hl_class" href="classneforce_1_1task.html">task&lt;result&lt;ping_result&gt;</a>&gt; <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a9c7fbfa2e6e29429781bf9088769ec61">async_ping</a>(<a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a> dest, <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a>, <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> sequence = 0,</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>                                         <span class="keyword">const</span> <span class="keywordtype">void</span>* <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a> = <span class="keyword">nullptr</span>, <span class="keywordtype">size_t</span> data_len = 0, <a class="code hl_class" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot = {});</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span></div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#ae6b9352aeefefb2d3936dffdac66c6df">  212</a></span>    <a class="code hl_class" href="classneforce_1_1task.html">task&lt;result&lt;ping_result&gt;</a>&gt; <a class="code hl_function" href="classneforce_1_1icmp__socket.html#ae6b9352aeefefb2d3936dffdac66c6df">async_ping</a>(<a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a> dest, <a class="code hl_struct" href="structneforce_1_1ping__options.html">ping_options</a> options, <a class="code hl_class" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot = {});</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span></div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a5610fc676c032f9a9f8c18c1cb9eca93">  221</a></span>    <a class="code hl_class" href="classneforce_1_1task.html">task&lt;result&lt;vector&lt;traceroute_hop&gt;</a>&gt;&gt; <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a5610fc676c032f9a9f8c18c1cb9eca93">async_traceroute</a>(<a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a> dest, <a class="code hl_struct" href="structneforce_1_1traceroute__options.html">traceroute_options</a> options = {},</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>                                                          <a class="code hl_class" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot = {});</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    uint8_t default_ttl_{64};     </div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> default_tos_{0};      </div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    optional&lt;ip_address&gt; source_; </div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    <span class="keywordtype">void</span> apply_socket_options(uint8_t ttl, uint8_t tos);</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    NEFORCE_NODISCARD ping_result ping_impl(<span class="keyword">const</span> ip_address&amp; dest, <span class="keyword">const</span> ping_options&amp; options);</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span> </div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_20</span></div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    task&lt;result&lt;icmp_packet&gt;&gt; async_receive_impl(ip_address target, uint16_t identifier, uint16_t sequence,</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>                                                 <span class="keywordtype">bool</span> allow_errors, milliseconds timeout, cancellation_slot slot);</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>};</div>
 </div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><span class="preprocessor">#pragma pack(pop)</span></div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span></div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span><span class="comment">// TODO: Impl full ICMP socket</span></div>
-<div class="foldopen" id="foldopen00203" data-start="{" data-end="};">
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html">  203</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a3570c151adec6c416fa41eacd799926c">icmp_socket</a> final : <span class="keyword">public</span> <a class="code hl_function" href="classneforce_1_1socket__base.html#a9b8731a4cb059cf60c43ca97aa688162">socket_base</a> {</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span><span class="keyword">public</span>:</div>
-<div class="foldopen" id="foldopen00209" data-start="{" data-end="};">
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#aa7e1c9ee2bb8fe59e3f19c3ca968526b">  209</a></span>    <span class="keyword">enum</span> <a class="code hl_enumeration" href="classneforce_1_1icmp__socket.html#aa7e1c9ee2bb8fe59e3f19c3ca968526b">icmp_type</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#aa7e1c9ee2bb8fe59e3f19c3ca968526ba9b0665cd3059876e4ada1f13c9943069">  210</a></span>        <a class="code hl_enumvalue" href="classneforce_1_1icmp__socket.html#aa7e1c9ee2bb8fe59e3f19c3ca968526ba9b0665cd3059876e4ada1f13c9943069">ICMP_ECHO_REPLY</a> = 0,    </div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#aa7e1c9ee2bb8fe59e3f19c3ca968526ba9ba13c17ded5f46816d67f68c9d355b0">  211</a></span>        <a class="code hl_enumvalue" href="classneforce_1_1icmp__socket.html#aa7e1c9ee2bb8fe59e3f19c3ca968526ba9ba13c17ded5f46816d67f68c9d355b0">ICMP_ECHO_REQUEST</a> = 8,  </div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#aa7e1c9ee2bb8fe59e3f19c3ca968526baca638ddbcb21f5b46a72b07941e6bdb0">  212</a></span>        <a class="code hl_enumvalue" href="classneforce_1_1icmp__socket.html#aa7e1c9ee2bb8fe59e3f19c3ca968526baca638ddbcb21f5b46a72b07941e6bdb0">ICMP_TIME_EXCEEDED</a> = 11 </div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    };</div>
-</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span></div>
-<div class="foldopen" id="foldopen00219" data-start="{" data-end="};">
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__socket_1_1ping__result.html">  219</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1icmp__socket_1_1ping__result.html">ping_result</a> {</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__socket_1_1ping__result.html#a17800b0eda03cadef37c599923ef70a9">  220</a></span>        <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a> <a class="code hl_variable" href="structneforce_1_1icmp__socket_1_1ping__result.html#a17800b0eda03cadef37c599923ef70a9">destination</a>; </div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__socket_1_1ping__result.html#ae8d6d6106b0e9a0a4237e87e8ac11f19">  221</a></span>        <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1icmp__socket_1_1ping__result.html#ae8d6d6106b0e9a0a4237e87e8ac11f19">rtt</a>;       </div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__socket_1_1ping__result.html#a7cc26cd05559639805c3836cde7ace7f">  222</a></span>        <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1icmp__socket_1_1ping__result.html#a7cc26cd05559639805c3836cde7ace7f">reply_size</a>;      </div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__socket_1_1ping__result.html#a2c2ffd16f19e56fd9e63ce81ce3b58a2">  223</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_variable" href="structneforce_1_1icmp__socket_1_1ping__result.html#a2c2ffd16f19e56fd9e63ce81ce3b58a2">reply_ttl</a>;      </div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__socket_1_1ping__result.html#a154f6c150ff7cebdbaeb749158520557">  224</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1icmp__socket_1_1ping__result.html#a154f6c150ff7cebdbaeb749158520557">success</a>;           </div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    };</div>
-</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span></div>
-<div class="foldopen" id="foldopen00231" data-start="{" data-end="};">
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__socket_1_1traceroute__hop.html">  231</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1icmp__socket_1_1traceroute__hop.html">traceroute_hop</a> {</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__socket_1_1traceroute__hop.html#ad3bbe0415478c594d681f58e158ab320">  232</a></span>        <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a> <a class="code hl_variable" href="structneforce_1_1icmp__socket_1_1traceroute__hop.html#ad3bbe0415478c594d681f58e158ab320">address</a>;       </div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__socket_1_1traceroute__hop.html#a41796dfc29e900ceb0d8b66b3b3f72ba">  233</a></span>        <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;milliseconds&gt;</a> <a class="code hl_variable" href="structneforce_1_1icmp__socket_1_1traceroute__hop.html#a41796dfc29e900ceb0d8b66b3b3f72ba">rtt</a>; </div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno"><a class="line" href="structneforce_1_1icmp__socket_1_1traceroute__hop.html#ab29355e76f7f92fe381701de9469751f">  234</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1icmp__socket_1_1traceroute__hop.html#ab29355e76f7f92fe381701de9469751f">reached</a>;             </div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    };</div>
-</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="keywordtype">bool</span> receive_reply(<a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout, <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> expected_id, <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> expected_seq, <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; sender,</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>                       <a class="code hl_struct" href="structneforce_1_1icmp__header.html">icmp_header</a>&amp; out_header, <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;char&gt;</a>&amp; out_data, <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a>&amp; recv_ttl);</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span> <span class="comment">// ICMP</span></div>
 <div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span> </div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    <span class="keywordtype">void</span> send_echo_request(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; dest, <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> <span class="keywordtype">id</span>, <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> seq, <span class="keywordtype">int</span> ttl, <span class="keyword">const</span> <span class="keywordtype">void</span>* <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>,</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>                           <span class="keywordtype">size_t</span> data_len);</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a3570c151adec6c416fa41eacd799926c">  248</a></span>    <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a3570c151adec6c416fa41eacd799926c">icmp_socket</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span></div>
-<div class="foldopen" id="foldopen00254" data-start="{" data-end="}">
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a49870cae561262283efde7e18c05ca66">  254</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a49870cae561262283efde7e18c05ca66">icmp_socket</a>(<a class="code hl_typedef" href="classneforce_1_1socket__base.html#a4c5f2953bd5b46ee48a334d5c247bc0d">native_handle_type</a> fd) noexcept :</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    <a class="code hl_function" href="classneforce_1_1socket__base.html#a9b8731a4cb059cf60c43ca97aa688162">socket_base</a>(fd) {}</div>
-</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span></div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a50fc7b97c473a0fbeab35fb917f20727">  263</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a50fc7b97c473a0fbeab35fb917f20727">open</a>();</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span></div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#ab55084298084be71ee8028d8136a32d8">  276</a></span>    <a class="code hl_struct" href="structneforce_1_1icmp__socket_1_1ping__result.html">ping_result</a> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#ab55084298084be71ee8028d8136a32d8">ping</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; dest, <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout, <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> sequence = 0, <span class="keyword">const</span> <span class="keywordtype">void</span>* <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a> = <span class="keyword">nullptr</span>,</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>                     <span class="keywordtype">size_t</span> data_len = 0);</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span></div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno"><a class="line" href="classneforce_1_1icmp__socket.html#a463e462f1e68f80e93a3d30195ff1ef3">  290</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;traceroute_hop&gt;</a> <a class="code hl_function" href="classneforce_1_1icmp__socket.html#a463e462f1e68f80e93a3d30195ff1ef3">traceroute</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; dest, <span class="keywordtype">int</span> max_hops = 30,</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>                                      <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> probe_timeout = <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(1000), <span class="keywordtype">int</span> probes_per_hop = 3);</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>};</div>
-</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span> <span class="comment">// ICMP</span></div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span> </div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_ICMP_SOCKET_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a3570c151adec6c416fa41eacd799926c"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a3570c151adec6c416fa41eacd799926c">neforce::icmp_socket::icmp_socket</a></div><div class="ttdeci">icmp_socket()=default</div><div class="ttdoc">默认构造函数</div></div>
-<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a463e462f1e68f80e93a3d30195ff1ef3"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a463e462f1e68f80e93a3d30195ff1ef3">neforce::icmp_socket::traceroute</a></div><div class="ttdeci">vector&lt; traceroute_hop &gt; traceroute(const ip_address &amp;dest, int max_hops=30, milliseconds probe_timeout=milliseconds(1000), int probes_per_hop=3)</div><div class="ttdoc">执行Traceroute操作</div></div>
-<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a49870cae561262283efde7e18c05ca66"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a49870cae561262283efde7e18c05ca66">neforce::icmp_socket::icmp_socket</a></div><div class="ttdeci">icmp_socket(native_handle_type fd) noexcept</div><div class="ttdoc">从原生句柄构造</div><div class="ttdef"><b>定义</b> <a href="#l00254">icmp_socket.hpp:254</a></div></div>
-<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a50fc7b97c473a0fbeab35fb917f20727"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a50fc7b97c473a0fbeab35fb917f20727">neforce::icmp_socket::open</a></div><div class="ttdeci">void open()</div><div class="ttdoc">打开ICMP socket</div></div>
-<div class="ttc" id="aclassneforce_1_1icmp__socket_html_aa7e1c9ee2bb8fe59e3f19c3ca968526b"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#aa7e1c9ee2bb8fe59e3f19c3ca968526b">neforce::icmp_socket::icmp_type</a></div><div class="ttdeci">icmp_type</div><div class="ttdoc">ICMP消息类型常量</div><div class="ttdef"><b>定义</b> <a href="#l00209">icmp_socket.hpp:209</a></div></div>
-<div class="ttc" id="aclassneforce_1_1icmp__socket_html_aa7e1c9ee2bb8fe59e3f19c3ca968526ba9b0665cd3059876e4ada1f13c9943069"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#aa7e1c9ee2bb8fe59e3f19c3ca968526ba9b0665cd3059876e4ada1f13c9943069">neforce::icmp_socket::ICMP_ECHO_REPLY</a></div><div class="ttdeci">@ ICMP_ECHO_REPLY</div><div class="ttdoc">Echo Reply（Ping响应）</div><div class="ttdef"><b>定义</b> <a href="#l00210">icmp_socket.hpp:210</a></div></div>
-<div class="ttc" id="aclassneforce_1_1icmp__socket_html_aa7e1c9ee2bb8fe59e3f19c3ca968526ba9ba13c17ded5f46816d67f68c9d355b0"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#aa7e1c9ee2bb8fe59e3f19c3ca968526ba9ba13c17ded5f46816d67f68c9d355b0">neforce::icmp_socket::ICMP_ECHO_REQUEST</a></div><div class="ttdeci">@ ICMP_ECHO_REQUEST</div><div class="ttdoc">Echo Request（Ping请求）</div><div class="ttdef"><b>定义</b> <a href="#l00211">icmp_socket.hpp:211</a></div></div>
-<div class="ttc" id="aclassneforce_1_1icmp__socket_html_aa7e1c9ee2bb8fe59e3f19c3ca968526baca638ddbcb21f5b46a72b07941e6bdb0"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#aa7e1c9ee2bb8fe59e3f19c3ca968526baca638ddbcb21f5b46a72b07941e6bdb0">neforce::icmp_socket::ICMP_TIME_EXCEEDED</a></div><div class="ttdeci">@ ICMP_TIME_EXCEEDED</div><div class="ttdoc">Time Exceeded（TTL超时）</div><div class="ttdef"><b>定义</b> <a href="#l00212">icmp_socket.hpp:212</a></div></div>
-<div class="ttc" id="aclassneforce_1_1icmp__socket_html_ab55084298084be71ee8028d8136a32d8"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#ab55084298084be71ee8028d8136a32d8">neforce::icmp_socket::ping</a></div><div class="ttdeci">ping_result ping(const ip_address &amp;dest, milliseconds timeout, uint16_t sequence=0, const void *data=nullptr, size_t data_len=0)</div><div class="ttdoc">执行Ping操作</div></div>
-<div class="ttc" id="aclassneforce_1_1ip__address_html"><div class="ttname"><a href="classneforce_1_1ip__address.html">neforce::ip_address</a></div><div class="ttdoc">IP地址封装类</div><div class="ttdef"><b>定义</b> <a href="ip__address_8hpp_source.html#l00049">ip_address.hpp:49</a></div></div>
-<div class="ttc" id="aclassneforce_1_1socket__base_html_a4c5f2953bd5b46ee48a334d5c247bc0d"><div class="ttname"><a href="classneforce_1_1socket__base.html#a4c5f2953bd5b46ee48a334d5c247bc0d">neforce::socket_base::native_handle_type</a></div><div class="ttdeci">uintptr_t native_handle_type</div><div class="ttdoc">平台原生句柄类型</div><div class="ttdef"><b>定义</b> <a href="socket__base_8hpp_source.html#l00083">socket_base.hpp:83</a></div></div>
-<div class="ttc" id="aclassneforce_1_1socket__base_html_a9b8731a4cb059cf60c43ca97aa688162"><div class="ttname"><a href="classneforce_1_1socket__base.html#a9b8731a4cb059cf60c43ca97aa688162">neforce::socket_base::socket_base</a></div><div class="ttdeci">socket_base()</div><div class="ttdoc">默认构造函数</div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00167">vector.hpp:167</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00097">typeinfo/types.hpp:97</a></div></div>
-<div class="ttc" id="agroup___core_types_html_gabca631c03e4d34e2e77587fc66d05f52"><div class="ttname"><a href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">neforce::uint16_t</a></div><div class="ttdeci">unsigned short uint16_t</div><div class="ttdoc">16位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00103">typeinfo/types.hpp:103</a></div></div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>NEFORCE_END_ICMP__</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_ICMP_ICMP_SOCKET_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1cancellation__slot_html"><div class="ttname"><a href="classneforce_1_1cancellation__slot.html">neforce::cancellation_slot</a></div><div class="ttdoc">取消槽</div><div class="ttdef"><b>定义</b> <a href="cancellation_8hpp_source.html#l00065">cancellation.hpp:65</a></div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__message_html"><div class="ttname"><a href="classneforce_1_1icmp__message.html">neforce::icmp_message</a></div><div class="ttdoc">ICMPv4 报文</div><div class="ttdef"><b>定义</b> <a href="icmp__message_8hpp_source.html#l00240">icmp_message.hpp:240</a></div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a186619e3e03a026866fe6f496941bc61"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a186619e3e03a026866fe6f496941bc61">neforce::icmp_socket::set_default_tos</a></div><div class="ttdeci">void set_default_tos(uint8_t tos) noexcept</div><div class="ttdoc">设置默认发送 TOS</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a27706a1a2d4cc22cab59e0c4e6c1f972"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a27706a1a2d4cc22cab59e0c4e6c1f972">neforce::icmp_socket::clear_source</a></div><div class="ttdeci">void clear_source() noexcept</div><div class="ttdoc">清除源地址绑定</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a35b3a4c57f2c09693f5a651a8d4ad56d"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a35b3a4c57f2c09693f5a651a8d4ad56d">neforce::icmp_socket::icmp_socket</a></div><div class="ttdeci">icmp_socket(native_socket_type fd) noexcept</div><div class="ttdoc">从原生句柄构造</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a463e462f1e68f80e93a3d30195ff1ef3"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a463e462f1e68f80e93a3d30195ff1ef3">neforce::icmp_socket::traceroute</a></div><div class="ttdeci">vector&lt; traceroute_hop &gt; traceroute(const ip_address &amp;dest, int max_hops=30, milliseconds probe_timeout=milliseconds(1000), int probes_per_hop=3)</div><div class="ttdoc">同步 Traceroute</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a50fc7b97c473a0fbeab35fb917f20727"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a50fc7b97c473a0fbeab35fb917f20727">neforce::icmp_socket::open</a></div><div class="ttdeci">void open()</div><div class="ttdoc">打开 IPv4 原始 ICMP Socket</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a5610fc676c032f9a9f8c18c1cb9eca93"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a5610fc676c032f9a9f8c18c1cb9eca93">neforce::icmp_socket::async_traceroute</a></div><div class="ttdeci">task&lt; result&lt; vector&lt; traceroute_hop &gt; &gt; &gt; async_traceroute(ip_address dest, traceroute_options options={}, cancellation_slot slot={})</div><div class="ttdoc">异步 Traceroute</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a644fbd04ccf9af280a9813d8a340e39a"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a644fbd04ccf9af280a9813d8a340e39a">neforce::icmp_socket::default_ttl</a></div><div class="ttdeci">uint8_t default_ttl() const noexcept</div><div class="ttdoc">获取默认发送 TTL</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a88dae6878ad2e8dd2dc5389daf05b1eb"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a88dae6878ad2e8dd2dc5389daf05b1eb">neforce::icmp_socket::bind_source</a></div><div class="ttdeci">void bind_source(const ip_address &amp;source)</div><div class="ttdoc">绑定源地址</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a935e7ccb826966971d685331a71bb0af"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a935e7ccb826966971d685331a71bb0af">neforce::icmp_socket::accepts_response</a></div><div class="ttdeci">static bool accepts_response(const icmp_packet &amp;packet, const ip_address &amp;target, uint16_t identifier, uint16_t sequence, bool allow_errors=true) noexcept</div><div class="ttdoc">判断收到的包是否匹配一次探测</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_a9c7fbfa2e6e29429781bf9088769ec61"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#a9c7fbfa2e6e29429781bf9088769ec61">neforce::icmp_socket::async_ping</a></div><div class="ttdeci">task&lt; result&lt; ping_result &gt; &gt; async_ping(ip_address dest, milliseconds timeout, uint16_t sequence=0, const void *data=nullptr, size_t data_len=0, cancellation_slot slot={})</div><div class="ttdoc">异步 Ping</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_ab55084298084be71ee8028d8136a32d8"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#ab55084298084be71ee8028d8136a32d8">neforce::icmp_socket::ping</a></div><div class="ttdeci">ping_result ping(const ip_address &amp;dest, milliseconds timeout, uint16_t sequence=0, const void *data=nullptr, size_t data_len=0)</div><div class="ttdoc">单次同步 Ping</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_abae293b0309b7fde446948b36934f013"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#abae293b0309b7fde446948b36934f013">neforce::icmp_socket::send</a></div><div class="ttdeci">void send(const icmp_message &amp;message, const ip_address &amp;destination, uint8_t ttl, uint8_t tos)</div><div class="ttdoc">发送一条 ICMP 报文</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_adfe0e160795abe5819ca81e260648709"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#adfe0e160795abe5819ca81e260648709">neforce::icmp_socket::set_default_ttl</a></div><div class="ttdeci">void set_default_ttl(uint8_t ttl)</div><div class="ttdoc">设置默认发送 TTL</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_ae2d110f51d3aeed9550718d60ac31871"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#ae2d110f51d3aeed9550718d60ac31871">neforce::icmp_socket::receive</a></div><div class="ttdeci">optional&lt; icmp_packet &gt; receive(const ip_address &amp;target, uint16_t identifier, uint16_t sequence, milliseconds timeout, bool allow_errors=true)</div><div class="ttdoc">接收并匹配一条 ICMP 响应</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_ae6b9352aeefefb2d3936dffdac66c6df"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#ae6b9352aeefefb2d3936dffdac66c6df">neforce::icmp_socket::async_ping</a></div><div class="ttdeci">task&lt; result&lt; ping_result &gt; &gt; async_ping(ip_address dest, ping_options options, cancellation_slot slot={})</div><div class="ttdoc">异步 Ping</div></div>
+<div class="ttc" id="aclassneforce_1_1icmp__socket_html_aeb9d7ea458b6c08f3eac5461652658cb"><div class="ttname"><a href="classneforce_1_1icmp__socket.html#aeb9d7ea458b6c08f3eac5461652658cb">neforce::icmp_socket::default_tos</a></div><div class="ttdeci">uint8_t default_tos() const noexcept</div><div class="ttdoc">获取默认发送 TOS</div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html"><div class="ttname"><a href="classneforce_1_1ip__address.html">neforce::ip_address</a></div><div class="ttdoc">IP地址封装类</div><div class="ttdef"><b>定义</b> <a href="ip__address_8hpp_source.html#l00054">ip_address.hpp:54</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1task_html"><div class="ttname"><a href="classneforce_1_1task.html">neforce::task</a></div><div class="ttdoc">有栈协程任务</div><div class="ttdef"><b>定义</b> <a href="task_8hpp_source.html#l00298">task.hpp:298</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga0bba73620340c4784419a6cad108552b"><div class="ttname"><a href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">neforce::native_socket_type</a></div><div class="ttdeci">uintptr_t native_socket_type</div><div class="ttdoc">系统套接字类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00068">typeinfo/types.hpp:68</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gabca631c03e4d34e2e77587fc66d05f52"><div class="ttname"><a href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">neforce::uint16_t</a></div><div class="ttdeci">unsigned short uint16_t</div><div class="ttdoc">16位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00135">typeinfo/types.hpp:135</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga47e7537834b2416e95fd9d3777c30022"><div class="ttname"><a href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">neforce::timeout</a></div><div class="ttdeci">task&lt; result&lt; T &gt; &gt; timeout(task&lt; T &gt; t, const milliseconds duration)</div><div class="ttdoc">给任务加超时</div><div class="ttdef"><b>定义</b> <a href="compose_8hpp_source.html#l00355">compose.hpp:355</a></div></div>
 <div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="agroup___network_util_html_ga7c6c5394d441ae87504603ef55128d21"><div class="ttname"><a href="group___network_util.html#ga7c6c5394d441ae87504603ef55128d21">neforce::ip_family</a></div><div class="ttdeci">ip_address::family ip_family</div><div class="ttdoc">网络地址族类型枚举</div><div class="ttdef"><b>定义</b> <a href="ip__address_8hpp_source.html#l00221">ip_address.hpp:221</a></div></div>
 <div class="ttc" id="agroup___type_erasure_functions_html_ga897be37123f1690ffa096c58a510dbbe"><div class="ttname"><a href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">neforce::data</a></div><div class="ttdeci">constexpr decltype(auto) data(Container &amp;cont) noexcept(noexcept(cont.data()))</div><div class="ttdoc">获取容器的底层数据指针</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00395">type_erase.hpp:395</a></div></div>
-<div class="ttc" id="asocket__base_8hpp_html"><div class="ttname"><a href="socket__base_8hpp.html">socket_base.hpp</a></div><div class="ttdoc">Socket基础类实现</div></div>
-<div class="ttc" id="astructneforce_1_1icmp__header_html"><div class="ttname"><a href="structneforce_1_1icmp__header.html">neforce::icmp_header</a></div><div class="ttdoc">ICMP头部结构定义</div><div class="ttdef"><b>定义</b> <a href="#l00177">icmp_socket.hpp:177</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__header_html_a0fd1fd35acd004f4bb49ba04b4fa5335"><div class="ttname"><a href="structneforce_1_1icmp__header.html#a0fd1fd35acd004f4bb49ba04b4fa5335">neforce::icmp_header::checksum</a></div><div class="ttdeci">uint16_t checksum</div><div class="ttdoc">校验和</div><div class="ttdef"><b>定义</b> <a href="#l00180">icmp_socket.hpp:180</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__header_html_a74f99bbcc68911f217724233f213f73d"><div class="ttname"><a href="structneforce_1_1icmp__header.html#a74f99bbcc68911f217724233f213f73d">neforce::icmp_header::sequence</a></div><div class="ttdeci">uint16_t sequence</div><div class="ttdoc">序列号</div><div class="ttdef"><b>定义</b> <a href="#l00182">icmp_socket.hpp:182</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__header_html_aaecc65ccab0bf15b7be2b0441d68060c"><div class="ttname"><a href="structneforce_1_1icmp__header.html#aaecc65ccab0bf15b7be2b0441d68060c">neforce::icmp_header::id</a></div><div class="ttdeci">uint16_t id</div><div class="ttdoc">标识符</div><div class="ttdef"><b>定义</b> <a href="#l00181">icmp_socket.hpp:181</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__header_html_ab0c567019466bbc2da6f149c9a77fb83"><div class="ttname"><a href="structneforce_1_1icmp__header.html#ab0c567019466bbc2da6f149c9a77fb83">neforce::icmp_header::type</a></div><div class="ttdeci">uint8_t type</div><div class="ttdoc">ICMP消息类型</div><div class="ttdef"><b>定义</b> <a href="#l00178">icmp_socket.hpp:178</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__header_html_ae18498b71065fc9c0c68160fb26ddf6b"><div class="ttname"><a href="structneforce_1_1icmp__header.html#ae18498b71065fc9c0c68160fb26ddf6b">neforce::icmp_header::code</a></div><div class="ttdeci">uint8_t code</div><div class="ttdoc">消息代码</div><div class="ttdef"><b>定义</b> <a href="#l00179">icmp_socket.hpp:179</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__socket_1_1ping__result_html"><div class="ttname"><a href="structneforce_1_1icmp__socket_1_1ping__result.html">neforce::icmp_socket::ping_result</a></div><div class="ttdoc">Ping操作结果</div><div class="ttdef"><b>定义</b> <a href="#l00219">icmp_socket.hpp:219</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__socket_1_1ping__result_html_a154f6c150ff7cebdbaeb749158520557"><div class="ttname"><a href="structneforce_1_1icmp__socket_1_1ping__result.html#a154f6c150ff7cebdbaeb749158520557">neforce::icmp_socket::ping_result::success</a></div><div class="ttdeci">bool success</div><div class="ttdoc">是否成功收到响应</div><div class="ttdef"><b>定义</b> <a href="#l00224">icmp_socket.hpp:224</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__socket_1_1ping__result_html_a17800b0eda03cadef37c599923ef70a9"><div class="ttname"><a href="structneforce_1_1icmp__socket_1_1ping__result.html#a17800b0eda03cadef37c599923ef70a9">neforce::icmp_socket::ping_result::destination</a></div><div class="ttdeci">ip_address destination</div><div class="ttdoc">目标地址</div><div class="ttdef"><b>定义</b> <a href="#l00220">icmp_socket.hpp:220</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__socket_1_1ping__result_html_a2c2ffd16f19e56fd9e63ce81ce3b58a2"><div class="ttname"><a href="structneforce_1_1icmp__socket_1_1ping__result.html#a2c2ffd16f19e56fd9e63ce81ce3b58a2">neforce::icmp_socket::ping_result::reply_ttl</a></div><div class="ttdeci">uint8_t reply_ttl</div><div class="ttdoc">响应TTL值</div><div class="ttdef"><b>定义</b> <a href="#l00223">icmp_socket.hpp:223</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__socket_1_1ping__result_html_a7cc26cd05559639805c3836cde7ace7f"><div class="ttname"><a href="structneforce_1_1icmp__socket_1_1ping__result.html#a7cc26cd05559639805c3836cde7ace7f">neforce::icmp_socket::ping_result::reply_size</a></div><div class="ttdeci">size_t reply_size</div><div class="ttdoc">响应数据大小（字节）</div><div class="ttdef"><b>定义</b> <a href="#l00222">icmp_socket.hpp:222</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__socket_1_1ping__result_html_ae8d6d6106b0e9a0a4237e87e8ac11f19"><div class="ttname"><a href="structneforce_1_1icmp__socket_1_1ping__result.html#ae8d6d6106b0e9a0a4237e87e8ac11f19">neforce::icmp_socket::ping_result::rtt</a></div><div class="ttdeci">milliseconds rtt</div><div class="ttdoc">往返时间</div><div class="ttdef"><b>定义</b> <a href="#l00221">icmp_socket.hpp:221</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__socket_1_1traceroute__hop_html"><div class="ttname"><a href="structneforce_1_1icmp__socket_1_1traceroute__hop.html">neforce::icmp_socket::traceroute_hop</a></div><div class="ttdoc">Traceroute跳点信息</div><div class="ttdef"><b>定义</b> <a href="#l00231">icmp_socket.hpp:231</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__socket_1_1traceroute__hop_html_a41796dfc29e900ceb0d8b66b3b3f72ba"><div class="ttname"><a href="structneforce_1_1icmp__socket_1_1traceroute__hop.html#a41796dfc29e900ceb0d8b66b3b3f72ba">neforce::icmp_socket::traceroute_hop::rtt</a></div><div class="ttdeci">vector&lt; milliseconds &gt; rtt</div><div class="ttdoc">每次探测的RTT值（-1超时）</div><div class="ttdef"><b>定义</b> <a href="#l00233">icmp_socket.hpp:233</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__socket_1_1traceroute__hop_html_ab29355e76f7f92fe381701de9469751f"><div class="ttname"><a href="structneforce_1_1icmp__socket_1_1traceroute__hop.html#ab29355e76f7f92fe381701de9469751f">neforce::icmp_socket::traceroute_hop::reached</a></div><div class="ttdeci">bool reached</div><div class="ttdoc">是否到达目标</div><div class="ttdef"><b>定义</b> <a href="#l00234">icmp_socket.hpp:234</a></div></div>
-<div class="ttc" id="astructneforce_1_1icmp__socket_1_1traceroute__hop_html_ad3bbe0415478c594d681f58e158ab320"><div class="ttname"><a href="structneforce_1_1icmp__socket_1_1traceroute__hop.html#ad3bbe0415478c594d681f58e158ab320">neforce::icmp_socket::traceroute_hop::address</a></div><div class="ttdeci">ip_address address</div><div class="ttdoc">跳点IP地址</div><div class="ttdef"><b>定义</b> <a href="#l00232">icmp_socket.hpp:232</a></div></div>
-<div class="ttc" id="avector_8hpp_html"><div class="ttname"><a href="vector_8hpp.html">vector.hpp</a></div><div class="ttdoc">动态大小数组容器</div></div>
+<div class="ttc" id="aicmp__message_8hpp_html"><div class="ttname"><a href="icmp__message_8hpp.html">icmp_message.hpp</a></div><div class="ttdoc">ICMPv4 报文、IPv4 封装与 RFC 4884 扩展解析</div></div>
+<div class="ttc" id="aicmp__types_8hpp_html"><div class="ttname"><a href="icmp__types_8hpp.html">icmp_types.hpp</a></div><div class="ttdoc">ICMP Ping/Traceroute 公共结果与配置类型</div></div>
+<div class="ttc" id="aip__socket_8hpp_html"><div class="ttname"><a href="ip__socket_8hpp.html">ip_socket.hpp</a></div><div class="ttdoc">IP 协议族 Socket 基类</div></div>
+<div class="ttc" id="astructneforce_1_1icmp__packet_html"><div class="ttname"><a href="structneforce_1_1icmp__packet.html">neforce::icmp_packet</a></div><div class="ttdoc">解析后的 IPv4 ICMP 数据包</div><div class="ttdef"><b>定义</b> <a href="icmp__message_8hpp_source.html#l00475">icmp_message.hpp:475</a></div></div>
+<div class="ttc" id="astructneforce_1_1ping__options_html"><div class="ttname"><a href="structneforce_1_1ping__options.html">neforce::ping_options</a></div><div class="ttdoc">Ping 配置</div><div class="ttdef"><b>定义</b> <a href="icmp__types_8hpp_source.html#l00066">icmp_types.hpp:66</a></div></div>
+<div class="ttc" id="astructneforce_1_1ping__result_html"><div class="ttname"><a href="structneforce_1_1ping__result.html">neforce::ping_result</a></div><div class="ttdoc">单次 Ping 结果</div><div class="ttdef"><b>定义</b> <a href="icmp__types_8hpp_source.html#l00050">icmp_types.hpp:50</a></div></div>
+<div class="ttc" id="astructneforce_1_1traceroute__hop_html"><div class="ttname"><a href="structneforce_1_1traceroute__hop.html">neforce::traceroute_hop</a></div><div class="ttdoc">Traceroute 单跳结果</div><div class="ttdef"><b>定义</b> <a href="icmp__types_8hpp_source.html#l00107">icmp_types.hpp:107</a></div></div>
+<div class="ttc" id="astructneforce_1_1traceroute__options_html"><div class="ttname"><a href="structneforce_1_1traceroute__options.html">neforce::traceroute_options</a></div><div class="ttdoc">Traceroute 配置</div><div class="ttdef"><b>定义</b> <a href="icmp__types_8hpp_source.html#l00119">icmp_types.hpp:119</a></div></div>
+<div class="ttc" id="atask_8hpp_html"><div class="ttname"><a href="task_8hpp.html">task.hpp</a></div><div class="ttdoc">唯一异步任务类型</div></div>
+<div class="ttc" id="atimer_8hpp_html"><div class="ttname"><a href="timer_8hpp.html">timer.hpp</a></div><div class="ttdoc">协程定时与让出</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><a href="icmp__socket_8hpp.html">icmp_socket.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>icmp</b></li><li class="navelem"><a href="icmp__socket_8hpp.html">icmp_socket.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

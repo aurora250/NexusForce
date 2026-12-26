@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['错误码_0',['错误码',['../group___error_code.html',1,'']]]
+  ['适用场景_0',['适用场景',['../group___s_h_a_k_e256.html#usage',1,'']]]
 ];

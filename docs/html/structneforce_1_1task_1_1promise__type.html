@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::task&lt; T &gt;::promise_type结构体 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1task_1_1promise__type.html','','structneforce_1_1task_1_1promise__type-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1task_1_1promise__type.html','','structneforce_1_1task_1_1promise__type-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,273 +114,49 @@ $(function(){initNavTree('structneforce_1_1task_1_1promise__type.html','','struc
 </div><!--header-->
 <div class="contents">
 
-<p>任务的promise类型  
+<p>协程 promise  
  <a href="#details">更多...</a></p>
 
-<p><code>#include &lt;<a class="el" href="generator_8hpp_source.html">generator.hpp</a>&gt;</code></p>
+<p><code>#include &lt;<a class="el" href="task_8hpp_source.html">task.hpp</a>&gt;</code></p>
+<div class="dynheader">
+类 neforce::task&lt; T &gt;::promise_type 继承关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structneforce_1_1task_1_1promise__type__inherit__graph.svg" width="139" height="144"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-类</h2></td></tr>
-<tr class="memitem:final_5Fawaiter" id="r_final_5Fawaiter"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1task_1_1promise__type_1_1final__awaiter.html">final_awaiter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">最终等待器  <a href="structneforce_1_1task_1_1promise__type_1_1final__awaiter.html#details">更多...</a><br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:aa5b15c6217133b41fe35c0026efd9203" id="r_aa5b15c6217133b41fe35c0026efd9203"><td class="memItemLeft"><a id="aa5b15c6217133b41fe35c0026efd9203" name="aa5b15c6217133b41fe35c0026efd9203"></a>
-using&#160;</td><td class="memItemRight"><b>value_type</b> = T</td></tr>
-<tr class="memdesc:aa5b15c6217133b41fe35c0026efd9203"><td class="mdescLeft">&#160;</td><td class="mdescRight">任务结果类型别名 <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
-Public 成员函数</h2></td></tr>
-<tr class="memitem:ad6fe1e74a43d760b9ca6cdf6a9e2653b" id="r_ad6fe1e74a43d760b9ca6cdf6a9e2653b"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html#abca764b629538220c7d49272ccb4c950">task</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad6fe1e74a43d760b9ca6cdf6a9e2653b">get_return_object</a> ()</td></tr>
-<tr class="memdesc:ad6fe1e74a43d760b9ca6cdf6a9e2653b"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取任务对象  <br /></td></tr>
-<tr class="memitem:a8937475aa2d94a6e18ea9eb330f4ffbc" id="r_a8937475aa2d94a6e18ea9eb330f4ffbc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8937475aa2d94a6e18ea9eb330f4ffbc">set_cancellation_token</a> (<a class="el" href="classneforce_1_1cancellation__token.html">cancellation_token</a> *t) noexcept</td></tr>
-<tr class="memdesc:a8937475aa2d94a6e18ea9eb330f4ffbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置取消令牌  <br /></td></tr>
-<tr class="memitem:af7f78cb76ca75e609088ae76990499d0" id="r_af7f78cb76ca75e609088ae76990499d0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af7f78cb76ca75e609088ae76990499d0">is_cancelled</a> () const noexcept</td></tr>
-<tr class="memdesc:af7f78cb76ca75e609088ae76990499d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否已取消  <br /></td></tr>
-<tr class="memitem:a10b07c002ad457ea7a243de326432c42" id="r_a10b07c002ad457ea7a243de326432c42"><td class="memItemLeft"><a class="el" href="structneforce_1_1suspend__always.html">suspend_always</a>&#160;</td><td class="memItemRight"><a class="el" href="#a10b07c002ad457ea7a243de326432c42">initial_suspend</a> () noexcept</td></tr>
-<tr class="memdesc:a10b07c002ad457ea7a243de326432c42"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始暂停点  <br /></td></tr>
-<tr class="memitem:a6740d66aa188ad6d4667643ae26fff36" id="r_a6740d66aa188ad6d4667643ae26fff36"><td class="memItemLeft"><a class="el" href="structneforce_1_1task_1_1promise__type_1_1final__awaiter.html">final_awaiter</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6740d66aa188ad6d4667643ae26fff36">final_suspend</a> () noexcept</td></tr>
-<tr class="memdesc:a6740d66aa188ad6d4667643ae26fff36"><td class="mdescLeft">&#160;</td><td class="mdescRight">最终暂停点  <br /></td></tr>
-<tr class="memitem:a53ed0d7271d6030918a02aa4c39c3d46" id="r_a53ed0d7271d6030918a02aa4c39c3d46"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a53ed0d7271d6030918a02aa4c39c3d46">return_value</a> (T value)</td></tr>
-<tr class="memdesc:a53ed0d7271d6030918a02aa4c39c3d46"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置返回值  <br /></td></tr>
-<tr class="memitem:af4bef66998c337056baa81e803cf6f44" id="r_af4bef66998c337056baa81e803cf6f44"><td class="memItemLeft"><a id="af4bef66998c337056baa81e803cf6f44" name="af4bef66998c337056baa81e803cf6f44"></a>
-void&#160;</td><td class="memItemRight"><b>unhandled_exception</b> () noexcept</td></tr>
-<tr class="memdesc:af4bef66998c337056baa81e803cf6f44"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理未捕获的异常 <br /></td></tr>
+using&#160;</td><td class="memItemRight"><b>value_type</b></td></tr>
+<tr class="memdesc:aa5b15c6217133b41fe35c0026efd9203"><td class="mdescLeft">&#160;</td><td class="mdescRight">结果类型别名 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
-<tr class="memitem:a7652f068f133f839adb238c53871a694" id="r_a7652f068f133f839adb238c53871a694"><td class="memItemLeft"><a id="a7652f068f133f839adb238c53871a694" name="a7652f068f133f839adb238c53871a694"></a>
-<a class="el" href="classneforce_1_1optional.html">optional</a>&lt; T &gt;&#160;</td><td class="memItemRight"><b>result</b></td></tr>
-<tr class="memdesc:a7652f068f133f839adb238c53871a694"><td class="mdescLeft">&#160;</td><td class="mdescRight">结果值 <br /></td></tr>
-<tr class="memitem:ad0fe89d925723f213682e0e0ad27e714" id="r_ad0fe89d925723f213682e0e0ad27e714"><td class="memItemLeft"><a id="ad0fe89d925723f213682e0e0ad27e714" name="ad0fe89d925723f213682e0e0ad27e714"></a>
-<a class="el" href="classneforce_1_1exception__ptr.html">exception_ptr</a>&#160;</td><td class="memItemRight"><b>exception</b></td></tr>
-<tr class="memdesc:ad0fe89d925723f213682e0e0ad27e714"><td class="mdescLeft">&#160;</td><td class="mdescRight">异常指针 <br /></td></tr>
-<tr class="memitem:ae7f288c8e0cd76c244f51b442277ed98" id="r_ae7f288c8e0cd76c244f51b442277ed98"><td class="memItemLeft"><a id="ae7f288c8e0cd76c244f51b442277ed98" name="ae7f288c8e0cd76c244f51b442277ed98"></a>
-<a class="el" href="group___coroutine.html#gaeab1ef2c1054244fa37d634f805cf95d">coroutine_handle</a>&#160;</td><td class="memItemRight"><b>continuation</b></td></tr>
-<tr class="memdesc:ae7f288c8e0cd76c244f51b442277ed98"><td class="mdescLeft">&#160;</td><td class="mdescRight">继续执行的协程 <br /></td></tr>
-<tr class="memitem:aa49e7586dc5c5cac3e4acd84f8eda310" id="r_aa49e7586dc5c5cac3e4acd84f8eda310"><td class="memItemLeft"><a id="aa49e7586dc5c5cac3e4acd84f8eda310" name="aa49e7586dc5c5cac3e4acd84f8eda310"></a>
-<a class="el" href="classneforce_1_1cancellation__token.html">cancellation_token</a> *&#160;</td><td class="memItemRight"><b>token</b> = nullptr</td></tr>
-<tr class="memdesc:aa49e7586dc5c5cac3e4acd84f8eda310"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消令牌 <br /></td></tr>
+<tr class="memitem:af3f453d06ec54c2fc031e499683084c6" id="r_af3f453d06ec54c2fc031e499683084c6"><td class="memItemLeft"><a id="af3f453d06ec54c2fc031e499683084c6" name="af3f453d06ec54c2fc031e499683084c6"></a>
+inner::task_state&#160;</td><td class="memItemRight"><b>state_</b></td></tr>
+<tr class="memdesc:af3f453d06ec54c2fc031e499683084c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">共享状态 <br /></td></tr>
+<tr class="memitem:af86c7db986201d1c111010880520f6b8" id="r_af86c7db986201d1c111010880520f6b8"><td class="memItemLeft"><a id="af86c7db986201d1c111010880520f6b8" name="af86c7db986201d1c111010880520f6b8"></a>
+<a class="el" href="classneforce_1_1optional.html">optional</a>&lt; T &gt;&#160;</td><td class="memItemRight"><b>result_</b></td></tr>
+<tr class="memdesc:af86c7db986201d1c111010880520f6b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">结果值 <br /></td></tr>
+<tr class="memitem:a08dc000af97aa4b4c256b2fe3d3bc518" id="r_a08dc000af97aa4b4c256b2fe3d3bc518"><td class="memItemLeft"><a id="a08dc000af97aa4b4c256b2fe3d3bc518" name="a08dc000af97aa4b4c256b2fe3d3bc518"></a>
+<a class="el" href="classneforce_1_1cancellation__state.html">cancellation_state</a>&#160;</td><td class="memItemRight"><b>cancel_</b></td></tr>
+<tr class="memdesc:a08dc000af97aa4b4c256b2fe3d3bc518"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消状态 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
+额外继承的成员函数</h2></td></tr>
+<tr class="inherit_header pub_static_methods_structneforce_1_1coroutine__frame__alloc"><td colspan="2">静态 Public 成员函数 继承自 <a class="el" href="structneforce_1_1coroutine__frame__alloc.html">neforce::coroutine_frame_alloc</a></td></tr>
+<tr class="memitem:ae661d9213bd8f56575b7a7dff953d3e7 pub_static_methods_structneforce_1_1coroutine__frame__alloc" id="r_ae661d9213bd8f56575b7a7dff953d3e7"><td class="memItemLeft">static void *&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1coroutine__frame__alloc.html#ae661d9213bd8f56575b7a7dff953d3e7">operator new</a> (size_t size)</td></tr>
+<tr class="memdesc:ae661d9213bd8f56575b7a7dff953d3e7 pub_static_methods_structneforce_1_1coroutine__frame__alloc"><td class="mdescLeft">&#160;</td><td class="mdescRight">分配协程帧  <br /></td></tr>
+<tr class="memitem:aca11f05cdc90fce55bda637d7f96c501 pub_static_methods_structneforce_1_1coroutine__frame__alloc" id="r_aca11f05cdc90fce55bda637d7f96c501"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1coroutine__frame__alloc.html#aca11f05cdc90fce55bda637d7f96c501">operator delete</a> (void *ptr, size_t size) noexcept</td></tr>
+<tr class="memdesc:aca11f05cdc90fce55bda637d7f96c501 pub_static_methods_structneforce_1_1coroutine__frame__alloc"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放协程帧  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
-struct neforce::task&lt; T &gt;::promise_type</div><p>任务的promise类型 </p>
+struct neforce::task&lt; T &gt;::promise_type</div><p>协程 promise </p>
 
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00526">526</a> 行定义.</p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="a6740d66aa188ad6d4667643ae26fff36" name="a6740d66aa188ad6d4667643ae26fff36"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6740d66aa188ad6d4667643ae26fff36">&#9670;&#160;</a></span>final_suspend()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structneforce_1_1task_1_1promise__type_1_1final__awaiter.html">final_awaiter</a> <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::promise_type::final_suspend </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>最终暂停点 </p>
-<dl class="section return"><dt>返回</dt><dd>最终等待器 </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00591">591</a> 行定义.</p>
-
-</div>
-</div>
-<a id="ad6fe1e74a43d760b9ca6cdf6a9e2653b" name="ad6fe1e74a43d760b9ca6cdf6a9e2653b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad6fe1e74a43d760b9ca6cdf6a9e2653b">&#9670;&#160;</a></span>get_return_object()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1task.html#abca764b629538220c7d49272ccb4c950">task</a> <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::promise_type::get_return_object </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>获取任务对象 </p>
-<dl class="section return"><dt>返回</dt><dd>任务对象 </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00567">567</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="generator_8hpp_source.html#l00648">neforce::task&lt; T &gt;::task()</a>.</p>
-
-</div>
-</div>
-<a id="a10b07c002ad457ea7a243de326432c42" name="a10b07c002ad457ea7a243de326432c42"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a10b07c002ad457ea7a243de326432c42">&#9670;&#160;</a></span>initial_suspend()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structneforce_1_1suspend__always.html">suspend_always</a> <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::promise_type::initial_suspend </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>初始暂停点 </p>
-<dl class="section return"><dt>返回</dt><dd>总是暂停 </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00585">585</a> 行定义.</p>
-
-</div>
-</div>
-<a id="af7f78cb76ca75e609088ae76990499d0" name="af7f78cb76ca75e609088ae76990499d0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af7f78cb76ca75e609088ae76990499d0">&#9670;&#160;</a></span>is_cancelled()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::promise_type::is_cancelled </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>检查是否已取消 </p>
-<dl class="section return"><dt>返回</dt><dd>是否已取消 </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00579">579</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="generator_8hpp_source.html#l00561">token</a>.</p>
-
-</div>
-</div>
-<a id="a53ed0d7271d6030918a02aa4c39c3d46" name="a53ed0d7271d6030918a02aa4c39c3d46"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a53ed0d7271d6030918a02aa4c39c3d46">&#9670;&#160;</a></span>return_value()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::promise_type::return_value </td>
-          <td>(</td>
-          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>设置返回值 </p>
-<dl class="params"><dt>参数</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">value</td><td>返回值 </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00597">597</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="generator_8hpp_source.html#l00558">result</a>.</p>
-
-</div>
-</div>
-<a id="a8937475aa2d94a6e18ea9eb330f4ffbc" name="a8937475aa2d94a6e18ea9eb330f4ffbc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8937475aa2d94a6e18ea9eb330f4ffbc">&#9670;&#160;</a></span>set_cancellation_token()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="classneforce_1_1task.html">neforce::task</a>&lt; T &gt;::promise_type::set_cancellation_token </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__token.html">cancellation_token</a> *</td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>设置取消令牌 </p>
-<dl class="params"><dt>参数</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">t</td><td>取消令牌指针 </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">在文件 <a class="el" href="generator_8hpp_source.html">generator.hpp</a> 第 <a class="el" href="generator_8hpp_source.html#l00573">573</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="generator_8hpp_source.html#l00561">token</a>.</p>
-
-</div>
-</div>
-<hr/>该结构体的文档由以下文件生成:<ul>
-<li><a class="el" href="generator_8hpp_source.html">generator.hpp</a></li>
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 第 <a class="el" href="task_8hpp_source.html#l00304">304</a> 行定义.</p>
+</div><hr/>该结构体的文档由以下文件生成:<ul>
+<li><a class="el" href="task_8hpp_source.html">task.hpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -375,7 +172,7 @@ template&lt;typename T&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1task.html">task</a></li><li class="navelem"><a href="structneforce_1_1task_1_1promise__type.html">promise_type</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

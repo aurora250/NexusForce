@@ -1,0 +1,497 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: 兼容层适配</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___future_adapters.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">兼容层适配 <div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>task 与 future / 回调之间的桥接  
+<a href="#details">更多...</a></p>
+<div class="dynheader">
+兼容层适配 的协作图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="group___future_adapters.svg" width="291" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga831ece803e3f62bacd40aeb86d619b61" id="r_ga831ece803e3f62bacd40aeb86d619b61"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;!<a class="el" href="group___base_type_properties.html#gab2bec1334cb4a7c0ffcbf73e88b170e1">is_void_v</a>&lt; T &gt; &amp;&amp;!inner::is_result_v&lt; T &gt;, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ga831ece803e3f62bacd40aeb86d619b61 template"><td class="memItemLeft"><a class="el" href="classneforce_1_1future.html">future</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga831ece803e3f62bacd40aeb86d619b61">neforce::as_future</a> (<a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt; child)</td></tr>
+<tr class="memdesc:ga831ece803e3f62bacd40aeb86d619b61"><td class="mdescLeft">&#160;</td><td class="mdescRight">启动任务并把结果映射为 future  <br /></td></tr>
+<tr class="memitem:gabceee72d48d82495c4972e86f608f1bd" id="r_gabceee72d48d82495c4972e86f608f1bd"><td class="memItemLeft"><a class="el" href="classneforce_1_1future.html">future</a>&lt; void &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gabceee72d48d82495c4972e86f608f1bd">neforce::as_future</a> (<a class="el" href="classneforce_1_1task.html">task</a>&lt; void &gt; child)</td></tr>
+<tr class="memdesc:gabceee72d48d82495c4972e86f608f1bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">启动 void 任务并映射为 future  <br /></td></tr>
+<tr class="memitem:gae5b05d71a28117a0d93ff159c1e1f09f" id="r_gae5b05d71a28117a0d93ff159c1e1f09f"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gae5b05d71a28117a0d93ff159c1e1f09f template"><td class="memItemLeft"><a class="el" href="classneforce_1_1future.html">future</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gae5b05d71a28117a0d93ff159c1e1f09f">neforce::as_future</a> (<a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; T &gt; &gt; child)</td></tr>
+<tr class="memdesc:gae5b05d71a28117a0d93ff159c1e1f09f"><td class="mdescLeft">&#160;</td><td class="mdescRight">启动 result 任务并把错误映射为异常  <br /></td></tr>
+<tr class="memitem:gaaf247c295f73a659933afed1dd8a63aa" id="r_gaaf247c295f73a659933afed1dd8a63aa"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gaaf247c295f73a659933afed1dd8a63aa template"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gaaf247c295f73a659933afed1dd8a63aa">neforce::from_future</a> (<a class="el" href="classneforce_1_1future.html">future</a>&lt; T &gt; source)</td></tr>
+<tr class="memdesc:gaaf247c295f73a659933afed1dd8a63aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">从 future 创建任务  <br /></td></tr>
+<tr class="memitem:ga6171e3301ce4ef0657083a5060f93fbf" id="r_ga6171e3301ce4ef0657083a5060f93fbf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga6171e3301ce4ef0657083a5060f93fbf">neforce::as_callback</a> (<a class="el" href="classneforce_1_1task.html">task</a>&lt; void &gt; child, function&lt; void(<a class="el" href="classneforce_1_1error__code.html">error_code</a>)&gt; callback)</td></tr>
+<tr class="memdesc:ga6171e3301ce4ef0657083a5060f93fbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">启动 void 任务并在完成时调用回调  <br /></td></tr>
+<tr class="memitem:ga78c4ad4b9ca3216224d480d0460effbc" id="r_ga78c4ad4b9ca3216224d480d0460effbc"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;!<a class="el" href="group___base_type_properties.html#gab2bec1334cb4a7c0ffcbf73e88b170e1">is_void_v</a>&lt; T &gt; &amp;&amp;!inner::is_result_v&lt; T &gt;, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ga78c4ad4b9ca3216224d480d0460effbc template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga78c4ad4b9ca3216224d480d0460effbc">neforce::as_callback</a> (<a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt; child, function&lt; void(<a class="el" href="classneforce_1_1error__code.html">error_code</a>, T)&gt; callback)</td></tr>
+<tr class="memdesc:ga78c4ad4b9ca3216224d480d0460effbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">启动任务并在完成时调用回调  <br /></td></tr>
+<tr class="memitem:ga92ca12faed3c7ddb52eeedc9315c65b3" id="r_ga92ca12faed3c7ddb52eeedc9315c65b3"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;!<a class="el" href="group___base_type_properties.html#gab2bec1334cb4a7c0ffcbf73e88b170e1">is_void_v</a>&lt; T &gt;, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ga92ca12faed3c7ddb52eeedc9315c65b3 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga92ca12faed3c7ddb52eeedc9315c65b3">neforce::as_callback</a> (<a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; T &gt; &gt; child, function&lt; void(<a class="el" href="classneforce_1_1error__code.html">error_code</a>, T)&gt; callback)</td></tr>
+<tr class="memdesc:ga92ca12faed3c7ddb52eeedc9315c65b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">启动 result 任务并在完成时调用回调  <br /></td></tr>
+<tr class="memitem:gaa36d76b18f9a600e71ef2fed0c5a8a9d" id="r_gaa36d76b18f9a600e71ef2fed0c5a8a9d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gaa36d76b18f9a600e71ef2fed0c5a8a9d">neforce::as_callback</a> (<a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; void &gt; &gt; child, function&lt; void(<a class="el" href="classneforce_1_1error__code.html">error_code</a>)&gt; callback)</td></tr>
+<tr class="memdesc:gaa36d76b18f9a600e71ef2fed0c5a8a9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">启动 <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14" title="协程结果类型">result&lt;void&gt;</a> 任务并在完成时调用回调  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>task 与 future / 回调之间的桥接 </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="ga92ca12faed3c7ddb52eeedc9315c65b3" name="ga92ca12faed3c7ddb52eeedc9315c65b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga92ca12faed3c7ddb52eeedc9315c65b3">&#9670;&#160;</a></span>as_callback() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;!<a class="el" href="group___base_type_properties.html#gab2bec1334cb4a7c0ffcbf73e88b170e1">is_void_v</a>&lt; T &gt;, int &gt; = 0&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::as_callback </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; T &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>child</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">function&lt; void(<a class="el" href="classneforce_1_1error__code.html">error_code</a>, T)&gt;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>启动 result 任务并在完成时调用回调 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>值类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">child</td><td>任务 </td></tr>
+    <tr><td class="paramname">callback</td><td>完成回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="adapters_8hpp_source.html">adapters.hpp</a> 第 <a class="el" href="adapters_8hpp_source.html#l00245">245</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="adapters_8hpp_source.html#l00219">as_callback()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00432">detach()</a>, <a class="el" href="shift_8hpp_source.html#l00347">move()</a> , 以及 <a class="el" href="fiber_2task_8hpp_source.html#l00414">spawn()</a>.</p>
+
+</div>
+</div>
+<a id="gaa36d76b18f9a600e71ef2fed0c5a8a9d" name="gaa36d76b18f9a600e71ef2fed0c5a8a9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa36d76b18f9a600e71ef2fed0c5a8a9d">&#9670;&#160;</a></span>as_callback() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::as_callback </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; void &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>child</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">function&lt; void(<a class="el" href="classneforce_1_1error__code.html">error_code</a>)&gt;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>启动 <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14" title="协程结果类型">result&lt;void&gt;</a> 任务并在完成时调用回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">child</td><td>任务 </td></tr>
+    <tr><td class="paramname">callback</td><td>完成回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="adapters_8hpp_source.html">adapters.hpp</a> 第 <a class="el" href="adapters_8hpp_source.html#l00256">256</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="adapters_8hpp_source.html#l00219">as_callback()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00432">detach()</a>, <a class="el" href="shift_8hpp_source.html#l00347">move()</a> , 以及 <a class="el" href="fiber_2task_8hpp_source.html#l00414">spawn()</a>.</p>
+
+</div>
+</div>
+<a id="ga78c4ad4b9ca3216224d480d0460effbc" name="ga78c4ad4b9ca3216224d480d0460effbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga78c4ad4b9ca3216224d480d0460effbc">&#9670;&#160;</a></span>as_callback() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;!<a class="el" href="group___base_type_properties.html#gab2bec1334cb4a7c0ffcbf73e88b170e1">is_void_v</a>&lt; T &gt; &amp;&amp;!inner::is_result_v&lt; T &gt;, int &gt; = 0&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::as_callback </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>child</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">function&lt; void(<a class="el" href="classneforce_1_1error__code.html">error_code</a>, T)&gt;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>启动任务并在完成时调用回调 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>值类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">child</td><td>任务 </td></tr>
+    <tr><td class="paramname">callback</td><td>完成回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="adapters_8hpp_source.html">adapters.hpp</a> 第 <a class="el" href="adapters_8hpp_source.html#l00232">232</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="adapters_8hpp_source.html#l00219">as_callback()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00432">detach()</a>, <a class="el" href="shift_8hpp_source.html#l00347">move()</a> , 以及 <a class="el" href="fiber_2task_8hpp_source.html#l00414">spawn()</a>.</p>
+
+</div>
+</div>
+<a id="ga6171e3301ce4ef0657083a5060f93fbf" name="ga6171e3301ce4ef0657083a5060f93fbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6171e3301ce4ef0657083a5060f93fbf">&#9670;&#160;</a></span>as_callback() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::as_callback </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1task.html">task</a>&lt; void &gt;</td>          <td class="paramname"><span class="paramname"><em>child</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">function&lt; void(<a class="el" href="classneforce_1_1error__code.html">error_code</a>)&gt;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>启动 void 任务并在完成时调用回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">child</td><td>任务 </td></tr>
+    <tr><td class="paramname">callback</td><td>完成回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="adapters_8hpp_source.html">adapters.hpp</a> 第 <a class="el" href="adapters_8hpp_source.html#l00219">219</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="adapters_8hpp_source.html#l00219">as_callback()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00432">detach()</a>, <a class="el" href="task_8hpp_source.html#l01107">make_task()</a>, <a class="el" href="shift_8hpp_source.html#l00347">move()</a> , 以及 <a class="el" href="fiber_2task_8hpp_source.html#l00414">spawn()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="adapters_8hpp_source.html#l00245">as_callback()</a>, <a class="el" href="adapters_8hpp_source.html#l00256">as_callback()</a>, <a class="el" href="adapters_8hpp_source.html#l00232">as_callback()</a> , 以及 <a class="el" href="adapters_8hpp_source.html#l00219">as_callback()</a>.</p>
+
+</div>
+</div>
+<a id="gae5b05d71a28117a0d93ff159c1e1f09f" name="gae5b05d71a28117a0d93ff159c1e1f09f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae5b05d71a28117a0d93ff159c1e1f09f">&#9670;&#160;</a></span>as_future() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1future.html">future</a>&lt; T &gt; neforce::as_future </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; T &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>child</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>启动 result 任务并把错误映射为异常 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>值类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">child</td><td>任务 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>future 对象 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="adapters_8hpp_source.html">adapters.hpp</a> 第 <a class="el" href="adapters_8hpp_source.html#l00189">189</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="adapters_8hpp_source.html#l00162">as_future()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00432">detach()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00849">make_shared()</a>, <a class="el" href="shift_8hpp_source.html#l00347">move()</a> , 以及 <a class="el" href="fiber_2task_8hpp_source.html#l00414">spawn()</a>.</p>
+
+</div>
+</div>
+<a id="ga831ece803e3f62bacd40aeb86d619b61" name="ga831ece803e3f62bacd40aeb86d619b61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga831ece803e3f62bacd40aeb86d619b61">&#9670;&#160;</a></span>as_future() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;!<a class="el" href="group___base_type_properties.html#gab2bec1334cb4a7c0ffcbf73e88b170e1">is_void_v</a>&lt; T &gt; &amp;&amp;!inner::is_result_v&lt; T &gt;, int &gt; = 0&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1future.html">future</a>&lt; T &gt; neforce::as_future </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>child</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>启动任务并把结果映射为 future </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>值类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">child</td><td>任务 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>future 对象 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>任务使用自身绑定的执行器，未绑定时使用 inline 执行器 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="adapters_8hpp_source.html">adapters.hpp</a> 第 <a class="el" href="adapters_8hpp_source.html#l00162">162</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="adapters_8hpp_source.html#l00162">as_future()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00432">detach()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00849">make_shared()</a>, <a class="el" href="shift_8hpp_source.html#l00347">move()</a> , 以及 <a class="el" href="fiber_2task_8hpp_source.html#l00414">spawn()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="adapters_8hpp_source.html#l00189">as_future()</a>, <a class="el" href="adapters_8hpp_source.html#l00162">as_future()</a> , 以及 <a class="el" href="adapters_8hpp_source.html#l00174">as_future()</a>.</p>
+
+</div>
+</div>
+<a id="gabceee72d48d82495c4972e86f608f1bd" name="gabceee72d48d82495c4972e86f608f1bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabceee72d48d82495c4972e86f608f1bd">&#9670;&#160;</a></span>as_future() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1future.html">future</a>&lt; void &gt; neforce::as_future </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1task.html">task</a>&lt; void &gt;</td>          <td class="paramname"><span class="paramname"><em>child</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>启动 void 任务并映射为 future </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">child</td><td>任务 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>future 对象 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="adapters_8hpp_source.html">adapters.hpp</a> 第 <a class="el" href="adapters_8hpp_source.html#l00174">174</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="adapters_8hpp_source.html#l00162">as_future()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00432">detach()</a>, <a class="el" href="shared__ptr_8hpp_source.html#l00849">make_shared()</a>, <a class="el" href="shift_8hpp_source.html#l00347">move()</a> , 以及 <a class="el" href="fiber_2task_8hpp_source.html#l00414">spawn()</a>.</p>
+
+</div>
+</div>
+<a id="gaaf247c295f73a659933afed1dd8a63aa" name="gaaf247c295f73a659933afed1dd8a63aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaf247c295f73a659933afed1dd8a63aa">&#9670;&#160;</a></span>from_future()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt; neforce::from_future </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1future.html">future</a>&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>从 future 创建任务 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>值类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source</td><td>future 对象 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>任务 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>deferred future 会在等待线程上阻塞执行 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="adapters_8hpp_source.html">adapters.hpp</a> 第 <a class="el" href="adapters_8hpp_source.html#l00205">205</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="adapters_8hpp_source.html#l00205">from_future()</a>, <a class="el" href="type__traits_8hpp_source.html#l00728">is_void_v</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">move()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="adapters_8hpp_source.html#l00205">from_future()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

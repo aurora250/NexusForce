@@ -7,5 +7,6 @@ var classneforce_1_1tui_1_1focus__manager =
     [ "is_chain_dirty", "classneforce_1_1tui_1_1focus__manager.html#a8ac7cad604775904109213d764933aed", null ],
     [ "mark_chain_dirty", "classneforce_1_1tui_1_1focus__manager.html#ab8b629c74ed57900ef0a895c715e844e", null ],
     [ "rebuild_chain", "classneforce_1_1tui_1_1focus__manager.html#a7900b2d99d93d2f65515136b98b45087", null ],
-    [ "set_focus", "classneforce_1_1tui_1_1focus__manager.html#a5caa05376a594e0b66a0d7bc84adec55", null ]
+    [ "set_focus", "classneforce_1_1tui_1_1focus__manager.html#a5caa05376a594e0b66a0d7bc84adec55", null ],
+    [ "validate_focus", "classneforce_1_1tui_1_1focus__manager.html#ac6d9a4f69e105a1d38e9131c348221db", null ]
 ];

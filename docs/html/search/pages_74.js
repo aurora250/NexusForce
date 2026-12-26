@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['终端ui框架_20tui_0',['🖥️ 终端UI框架 (TUI)',['../index.html#autotoc_md30',1,'']]]
+  ['类型与特性_20typeinfo_0',['🧬 类型与特性 (TypeInfo)',['../index.html#autotoc_md36',1,'']]]
 ];

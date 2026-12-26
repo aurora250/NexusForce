@@ -1,0 +1,1105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::byte_reader类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1byte__reader.html','','classneforce_1_1byte__reader-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::byte_reader类 参考<div class="ingroups"><a class="el" href="group___byte_reader.html">字节读取器</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>带边界检查的字节读取器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ac5167776a8965405eca577ea9ae431aa" id="r_ac5167776a8965405eca577ea9ae431aa"><td class="memItemLeft"><a id="ac5167776a8965405eca577ea9ae431aa" name="ac5167776a8965405eca577ea9ae431aa"></a>
+&#160;</td><td class="memItemRight"><b>byte_reader</b> () noexcept=default</td></tr>
+<tr class="memdesc:ac5167776a8965405eca577ea9ae431aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造空读取器 <br /></td></tr>
+<tr class="memitem:a2eacf9bbcfd91bb07b6c4c6f594028bd" id="r_a2eacf9bbcfd91bb07b6c4c6f594028bd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2eacf9bbcfd91bb07b6c4c6f594028bd">byte_reader</a> (const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *data, size_t size) noexcept</td></tr>
+<tr class="memdesc:a2eacf9bbcfd91bb07b6c4c6f594028bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">从原始指针和长度构造  <br /></td></tr>
+<tr class="memitem:aec7962688598178e83693688fe6d71e4" id="r_aec7962688598178e83693688fe6d71e4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aec7962688598178e83693688fe6d71e4">byte_reader</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> view) noexcept</td></tr>
+<tr class="memdesc:aec7962688598178e83693688fe6d71e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">从字节视图构造  <br /></td></tr>
+<tr class="memitem:a6f85cd696aa7157c1a6b6d173c9f9848" id="r_a6f85cd696aa7157c1a6b6d173c9f9848"><td class="memItemLeft"><a id="a6f85cd696aa7157c1a6b6d173c9f9848" name="a6f85cd696aa7157c1a6b6d173c9f9848"></a>
+const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *&#160;</td><td class="memItemRight"><b>data</b> () const noexcept</td></tr>
+<tr class="memdesc:a6f85cd696aa7157c1a6b6d173c9f9848"><td class="mdescLeft">&#160;</td><td class="mdescRight">底层缓冲区指针 <br /></td></tr>
+<tr class="memitem:aff98ea8a6e6e334e6b1f2c4a4aac270e" id="r_aff98ea8a6e6e334e6b1f2c4a4aac270e"><td class="memItemLeft"><a id="aff98ea8a6e6e334e6b1f2c4a4aac270e" name="aff98ea8a6e6e334e6b1f2c4a4aac270e"></a>
+size_t&#160;</td><td class="memItemRight"><b>size</b> () const noexcept</td></tr>
+<tr class="memdesc:aff98ea8a6e6e334e6b1f2c4a4aac270e"><td class="mdescLeft">&#160;</td><td class="mdescRight">底层缓冲区总大小 <br /></td></tr>
+<tr class="memitem:a9297310e28c10d475f1435b4e8963183" id="r_a9297310e28c10d475f1435b4e8963183"><td class="memItemLeft"><a id="a9297310e28c10d475f1435b4e8963183" name="a9297310e28c10d475f1435b4e8963183"></a>
+bool&#160;</td><td class="memItemRight"><b>empty</b> () const noexcept</td></tr>
+<tr class="memdesc:a9297310e28c10d475f1435b4e8963183"><td class="mdescLeft">&#160;</td><td class="mdescRight">底层缓冲区是否为空 <br /></td></tr>
+<tr class="memitem:af2c6a96f32f55e7f6ac46e0a0c121511" id="r_af2c6a96f32f55e7f6ac46e0a0c121511"><td class="memItemLeft"><a id="af2c6a96f32f55e7f6ac46e0a0c121511" name="af2c6a96f32f55e7f6ac46e0a0c121511"></a>
+size_t&#160;</td><td class="memItemRight"><b>position</b> () const noexcept</td></tr>
+<tr class="memdesc:af2c6a96f32f55e7f6ac46e0a0c121511"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前读取位置 <br /></td></tr>
+<tr class="memitem:ae47f94e35d22e52b93955c9f0cb84bf7" id="r_ae47f94e35d22e52b93955c9f0cb84bf7"><td class="memItemLeft"><a id="ae47f94e35d22e52b93955c9f0cb84bf7" name="ae47f94e35d22e52b93955c9f0cb84bf7"></a>
+size_t&#160;</td><td class="memItemRight"><b>remaining</b> () const noexcept</td></tr>
+<tr class="memdesc:ae47f94e35d22e52b93955c9f0cb84bf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">剩余可读字节数 <br /></td></tr>
+<tr class="memitem:abad8c3429153b2566a1d708072ca5566" id="r_abad8c3429153b2566a1d708072ca5566"><td class="memItemLeft"><a id="abad8c3429153b2566a1d708072ca5566" name="abad8c3429153b2566a1d708072ca5566"></a>
+bool&#160;</td><td class="memItemRight"><b>exhausted</b> () const noexcept</td></tr>
+<tr class="memdesc:abad8c3429153b2566a1d708072ca5566"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否已读完所有数据 <br /></td></tr>
+<tr class="memitem:aaa1227ac22034ccc1a6c5bd67bc64ee2" id="r_aaa1227ac22034ccc1a6c5bd67bc64ee2"><td class="memItemLeft"><a id="aaa1227ac22034ccc1a6c5bd67bc64ee2" name="aaa1227ac22034ccc1a6c5bd67bc64ee2"></a>
+<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a>&#160;</td><td class="memItemRight"><b>view</b> () const noexcept</td></tr>
+<tr class="memdesc:aaa1227ac22034ccc1a6c5bd67bc64ee2"><td class="mdescLeft">&#160;</td><td class="mdescRight">完整字节视图 <br /></td></tr>
+<tr class="memitem:a2c6a0b5f6731daef52d2acc76f2f2fb7" id="r_a2c6a0b5f6731daef52d2acc76f2f2fb7"><td class="memItemLeft"><a id="a2c6a0b5f6731daef52d2acc76f2f2fb7" name="a2c6a0b5f6731daef52d2acc76f2f2fb7"></a>
+<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a>&#160;</td><td class="memItemRight"><b>remaining_view</b> () const noexcept</td></tr>
+<tr class="memdesc:a2c6a0b5f6731daef52d2acc76f2f2fb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">尚未读取的字节视图 <br /></td></tr>
+<tr class="memitem:a961dd5eb984f40862c470684c78ff4cd" id="r_a961dd5eb984f40862c470684c78ff4cd"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a961dd5eb984f40862c470684c78ff4cd">peek_byte</a> () const noexcept</td></tr>
+<tr class="memdesc:a961dd5eb984f40862c470684c78ff4cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">查看当前字节而不消费  <br /></td></tr>
+<tr class="memitem:ad611566620fc6259720c29bd0db98427" id="r_ad611566620fc6259720c29bd0db98427"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad611566620fc6259720c29bd0db98427">read_u8</a> () noexcept</td></tr>
+<tr class="memdesc:ad611566620fc6259720c29bd0db98427"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取一个字节  <br /></td></tr>
+<tr class="memitem:afc034acd2e9bd6760c4a40fa8fe7a901" id="r_afc034acd2e9bd6760c4a40fa8fe7a901"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#afc034acd2e9bd6760c4a40fa8fe7a901">read_be16</a> () noexcept</td></tr>
+<tr class="memdesc:afc034acd2e9bd6760c4a40fa8fe7a901"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取大端序 16 位无符号整数  <br /></td></tr>
+<tr class="memitem:a7b055bcf304cc770137f6956d4b87a5b" id="r_a7b055bcf304cc770137f6956d4b87a5b"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7b055bcf304cc770137f6956d4b87a5b">read_be24</a> () noexcept</td></tr>
+<tr class="memdesc:a7b055bcf304cc770137f6956d4b87a5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取大端序 24 位无符号整数  <br /></td></tr>
+<tr class="memitem:ae12edd524733f968961530f9383c67c5" id="r_ae12edd524733f968961530f9383c67c5"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae12edd524733f968961530f9383c67c5">read_be32</a> () noexcept</td></tr>
+<tr class="memdesc:ae12edd524733f968961530f9383c67c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取大端序 32 位无符号整数  <br /></td></tr>
+<tr class="memitem:aa3916767ff4b8ba3e32644f0fa261e8d" id="r_aa3916767ff4b8ba3e32644f0fa261e8d"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa3916767ff4b8ba3e32644f0fa261e8d">read_be48</a> () noexcept</td></tr>
+<tr class="memdesc:aa3916767ff4b8ba3e32644f0fa261e8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取大端序 48 位无符号整数  <br /></td></tr>
+<tr class="memitem:a83e55fc19495f285b638dca4424277f6" id="r_a83e55fc19495f285b638dca4424277f6"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a83e55fc19495f285b638dca4424277f6">read_be64</a> () noexcept</td></tr>
+<tr class="memdesc:a83e55fc19495f285b638dca4424277f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取大端序 64 位无符号整数  <br /></td></tr>
+<tr class="memitem:aace5a3b9da07bc23a9ae64683d54045f" id="r_aace5a3b9da07bc23a9ae64683d54045f"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aace5a3b9da07bc23a9ae64683d54045f">read_le16</a> () noexcept</td></tr>
+<tr class="memdesc:aace5a3b9da07bc23a9ae64683d54045f"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取小端序 16 位无符号整数  <br /></td></tr>
+<tr class="memitem:ab126f480b3d4923efd077d567ac92b0f" id="r_ab126f480b3d4923efd077d567ac92b0f"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab126f480b3d4923efd077d567ac92b0f">read_le24</a> () noexcept</td></tr>
+<tr class="memdesc:ab126f480b3d4923efd077d567ac92b0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取小端序 24 位无符号整数  <br /></td></tr>
+<tr class="memitem:a7b01ecb27e0f5e17d3ce10eda723f00b" id="r_a7b01ecb27e0f5e17d3ce10eda723f00b"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7b01ecb27e0f5e17d3ce10eda723f00b">read_le32</a> () noexcept</td></tr>
+<tr class="memdesc:a7b01ecb27e0f5e17d3ce10eda723f00b"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取小端序 32 位无符号整数  <br /></td></tr>
+<tr class="memitem:a891e0e567435418feb52fdc45225b8c4" id="r_a891e0e567435418feb52fdc45225b8c4"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a891e0e567435418feb52fdc45225b8c4">read_le64</a> () noexcept</td></tr>
+<tr class="memdesc:a891e0e567435418feb52fdc45225b8c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取小端序 64 位无符号整数  <br /></td></tr>
+<tr class="memitem:acc392ae75e42fa17027cffaab8ca4d0b" id="r_acc392ae75e42fa17027cffaab8ca4d0b"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acc392ae75e42fa17027cffaab8ca4d0b">read_bytes</a> (size_t count) noexcept</td></tr>
+<tr class="memdesc:acc392ae75e42fa17027cffaab8ca4d0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取指定长度的字节块  <br /></td></tr>
+<tr class="memitem:a90cc349e9040b835ff87468469eb2b04" id="r_a90cc349e9040b835ff87468469eb2b04"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a90cc349e9040b835ff87468469eb2b04">read_string</a> (size_t count) noexcept</td></tr>
+<tr class="memdesc:a90cc349e9040b835ff87468469eb2b04"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取指定长度的字符串  <br /></td></tr>
+<tr class="memitem:a93b12c981267fb86495b934cf9b0ced0" id="r_a93b12c981267fb86495b934cf9b0ced0"><td class="memItemLeft"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a93b12c981267fb86495b934cf9b0ced0">read_remaining</a> () noexcept</td></tr>
+<tr class="memdesc:a93b12c981267fb86495b934cf9b0ced0"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取剩余全部字节  <br /></td></tr>
+<tr class="memitem:af0c165438a2974beb35b4db85e34c228" id="r_af0c165438a2974beb35b4db85e34c228"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af0c165438a2974beb35b4db85e34c228">skip</a> (size_t count) noexcept</td></tr>
+<tr class="memdesc:af0c165438a2974beb35b4db85e34c228"><td class="mdescLeft">&#160;</td><td class="mdescRight">跳过指定数量的字节  <br /></td></tr>
+<tr class="memitem:a85a467811f150546229327b72277a4d4" id="r_a85a467811f150546229327b72277a4d4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a85a467811f150546229327b72277a4d4">seek</a> (size_t position) noexcept</td></tr>
+<tr class="memdesc:a85a467811f150546229327b72277a4d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">定位到指定绝对位置  <br /></td></tr>
+<tr class="memitem:a02f032a573a9d3b79f28836c94eeea3a" id="r_a02f032a573a9d3b79f28836c94eeea3a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a02f032a573a9d3b79f28836c94eeea3a">reset</a> (const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *data, size_t size) noexcept</td></tr>
+<tr class="memdesc:a02f032a573a9d3b79f28836c94eeea3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">重置读取器到新的缓冲区  <br /></td></tr>
+<tr class="memitem:a4f40738a2f21bbfbd67db6376283b830" id="r_a4f40738a2f21bbfbd67db6376283b830"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4f40738a2f21bbfbd67db6376283b830">reset</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> view) noexcept</td></tr>
+<tr class="memdesc:a4f40738a2f21bbfbd67db6376283b830"><td class="mdescLeft">&#160;</td><td class="mdescRight">重置读取器到新的字节视图  <br /></td></tr>
+<tr class="memitem:a030d52f84543ac2612f1f3e6a950bf78" id="r_a030d52f84543ac2612f1f3e6a950bf78"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a030d52f84543ac2612f1f3e6a950bf78">read_bits</a> (<a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> count) noexcept</td></tr>
+<tr class="memdesc:a030d52f84543ac2612f1f3e6a950bf78"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取指定位数  <br /></td></tr>
+<tr class="memitem:a6ea40493afeb431590c94570e8e7b12e" id="r_a6ea40493afeb431590c94570e8e7b12e"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6ea40493afeb431590c94570e8e7b12e">peek_bits</a> (<a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> count) const noexcept</td></tr>
+<tr class="memdesc:a6ea40493afeb431590c94570e8e7b12e"><td class="mdescLeft">&#160;</td><td class="mdescRight">预读指定位数而不消费  <br /></td></tr>
+<tr class="memitem:a32f49c9c7e744b652d2fe35e523f189f" id="r_a32f49c9c7e744b652d2fe35e523f189f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a32f49c9c7e744b652d2fe35e523f189f">skip_bits</a> (<a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> count) noexcept</td></tr>
+<tr class="memdesc:a32f49c9c7e744b652d2fe35e523f189f"><td class="mdescLeft">&#160;</td><td class="mdescRight">跳过指定位数  <br /></td></tr>
+<tr class="memitem:a313ed9b383bd3412b40fd4fef93c31de" id="r_a313ed9b383bd3412b40fd4fef93c31de"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a313ed9b383bd3412b40fd4fef93c31de">bits_remaining</a> () const noexcept</td></tr>
+<tr class="memdesc:a313ed9b383bd3412b40fd4fef93c31de"><td class="mdescLeft">&#160;</td><td class="mdescRight">位缓冲区中剩余的可读位数  <br /></td></tr>
+<tr class="memitem:aaf4e4e1ecc56e6ab3c43199049d2f743" id="r_aaf4e4e1ecc56e6ab3c43199049d2f743"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aaf4e4e1ecc56e6ab3c43199049d2f743">refill_bits</a> () noexcept</td></tr>
+<tr class="memdesc:aaf4e4e1ecc56e6ab3c43199049d2f743"><td class="mdescLeft">&#160;</td><td class="mdescRight">从字节缓冲区中补充一个字节到位缓冲区  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>带边界检查的字节读取器 </p>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00027">27</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a2eacf9bbcfd91bb07b6c4c6f594028bd" name="a2eacf9bbcfd91bb07b6c4c6f594028bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2eacf9bbcfd91bb07b6c4c6f594028bd">&#9670;&#160;</a></span>byte_reader() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::byte_reader::byte_reader </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从原始指针和长度构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>缓冲区指针，长度为零时可为空指针 </td></tr>
+    <tr><td class="paramname">size</td><td>缓冲区大小 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00045">45</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="#ac5167776a8965405eca577ea9ae431aa">byte_reader()</a>, <a class="el" href="byte__reader_8hpp_source.html#l00058">data()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00063">size()</a>.</p>
+
+</div>
+</div>
+<a id="aec7962688598178e83693688fe6d71e4" name="aec7962688598178e83693688fe6d71e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec7962688598178e83693688fe6d71e4">&#9670;&#160;</a></span>byte_reader() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::byte_reader::byte_reader </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>view</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从字节视图构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">view</td><td>字节视图 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00052">52</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="byte__reader_8hpp_source.html#l00088">view()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a313ed9b383bd3412b40fd4fef93c31de" name="a313ed9b383bd3412b40fd4fef93c31de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a313ed9b383bd3412b40fd4fef93c31de">&#9670;&#160;</a></span>bits_remaining()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::byte_reader::bits_remaining </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>位缓冲区中剩余的可读位数 </p>
+<dl class="section return"><dt>返回</dt><dd>剩余的可读位数 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00389">389</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6ea40493afeb431590c94570e8e7b12e" name="a6ea40493afeb431590c94570e8e7b12e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ea40493afeb431590c94570e8e7b12e">&#9670;&#160;</a></span>peek_bits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &gt; neforce::byte_reader::peek_bits </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>预读指定位数而不消费 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">count</td><td>要预读的位数，最多 64 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回该值，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00361">361</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a>, <a class="el" href="numeric__traits_8hpp_source.html#l00155">neforce::numeric_traits&lt; T, Dummy &gt;::max()</a> , 以及 <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="byte__reader_8hpp_source.html#l00331">read_bits()</a>.</p>
+
+</div>
+</div>
+<a id="a961dd5eb984f40862c470684c78ff4cd" name="a961dd5eb984f40862c470684c78ff4cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a961dd5eb984f40862c470684c78ff4cd">&#9670;&#160;</a></span>peek_byte()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> &gt; neforce::byte_reader::peek_byte </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查看当前字节而不消费 </p>
+<dl class="section return"><dt>返回</dt><dd>当前字节，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00101">101</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>.</p>
+
+</div>
+</div>
+<a id="afc034acd2e9bd6760c4a40fa8fe7a901" name="afc034acd2e9bd6760c4a40fa8fe7a901"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc034acd2e9bd6760c4a40fa8fe7a901">&#9670;&#160;</a></span>read_be16()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> &gt; neforce::byte_reader::read_be16 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取大端序 16 位无符号整数 </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回该值，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00123">123</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>, <a class="el" href="endian_8hpp_source.html#l00281">neforce::endian::read_be16()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00078">remaining()</a>.</p>
+
+</div>
+</div>
+<a id="a7b055bcf304cc770137f6956d4b87a5b" name="a7b055bcf304cc770137f6956d4b87a5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b055bcf304cc770137f6956d4b87a5b">&#9670;&#160;</a></span>read_be24()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> &gt; neforce::byte_reader::read_be24 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取大端序 24 位无符号整数 </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回该值，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00136">136</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>, <a class="el" href="endian_8hpp_source.html#l00290">neforce::endian::read_be24()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00078">remaining()</a>.</p>
+
+</div>
+</div>
+<a id="ae12edd524733f968961530f9383c67c5" name="ae12edd524733f968961530f9383c67c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae12edd524733f968961530f9383c67c5">&#9670;&#160;</a></span>read_be32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> &gt; neforce::byte_reader::read_be32 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取大端序 32 位无符号整数 </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回该值，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00149">149</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>, <a class="el" href="endian_8hpp_source.html#l00300">neforce::endian::read_be32()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00078">remaining()</a>.</p>
+
+</div>
+</div>
+<a id="aa3916767ff4b8ba3e32644f0fa261e8d" name="aa3916767ff4b8ba3e32644f0fa261e8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3916767ff4b8ba3e32644f0fa261e8d">&#9670;&#160;</a></span>read_be48()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &gt; neforce::byte_reader::read_be48 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取大端序 48 位无符号整数 </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回该值，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00162">162</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>, <a class="el" href="endian_8hpp_source.html#l00281">neforce::endian::read_be16()</a>, <a class="el" href="endian_8hpp_source.html#l00300">neforce::endian::read_be32()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00078">remaining()</a>.</p>
+
+</div>
+</div>
+<a id="a83e55fc19495f285b638dca4424277f6" name="a83e55fc19495f285b638dca4424277f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83e55fc19495f285b638dca4424277f6">&#9670;&#160;</a></span>read_be64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &gt; neforce::byte_reader::read_be64 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取大端序 64 位无符号整数 </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回该值，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00176">176</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>, <a class="el" href="endian_8hpp_source.html#l00310">neforce::endian::read_be64()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00078">remaining()</a>.</p>
+
+</div>
+</div>
+<a id="a030d52f84543ac2612f1f3e6a950bf78" name="a030d52f84543ac2612f1f3e6a950bf78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a030d52f84543ac2612f1f3e6a950bf78">&#9670;&#160;</a></span>read_bits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &gt; neforce::byte_reader::read_bits </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取指定位数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">count</td><td>要读取的位数，最多 64 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回该值，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00331">331</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a>, <a class="el" href="iterator_8hpp_source.html#l00157">neforce::next()</a>, <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>, <a class="el" href="byte__reader_8hpp_source.html#l00361">peek_bits()</a>, <a class="el" href="byte__reader_8hpp_source.html#l00395">refill_bits()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00078">remaining()</a>.</p>
+
+</div>
+</div>
+<a id="acc392ae75e42fa17027cffaab8ca4d0b" name="acc392ae75e42fa17027cffaab8ca4d0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc392ae75e42fa17027cffaab8ca4d0b">&#9670;&#160;</a></span>read_bytes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> &gt; neforce::byte_reader::read_bytes </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取指定长度的字节块 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">count</td><td>要读取的字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回字节视图，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00242">242</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a>, <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>, <a class="el" href="byte__reader_8hpp_source.html#l00078">remaining()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00088">view()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="byte__reader_8hpp_source.html#l00256">read_string()</a>.</p>
+
+</div>
+</div>
+<a id="aace5a3b9da07bc23a9ae64683d54045f" name="aace5a3b9da07bc23a9ae64683d54045f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aace5a3b9da07bc23a9ae64683d54045f">&#9670;&#160;</a></span>read_le16()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> &gt; neforce::byte_reader::read_le16 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取小端序 16 位无符号整数 </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回该值，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00189">189</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>, <a class="el" href="endian_8hpp_source.html#l00240">neforce::endian::read_le16()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00078">remaining()</a>.</p>
+
+</div>
+</div>
+<a id="ab126f480b3d4923efd077d567ac92b0f" name="ab126f480b3d4923efd077d567ac92b0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab126f480b3d4923efd077d567ac92b0f">&#9670;&#160;</a></span>read_le24()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> &gt; neforce::byte_reader::read_le24 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取小端序 24 位无符号整数 </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回该值，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00202">202</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>, <a class="el" href="endian_8hpp_source.html#l00249">neforce::endian::read_le24()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00078">remaining()</a>.</p>
+
+</div>
+</div>
+<a id="a7b01ecb27e0f5e17d3ce10eda723f00b" name="a7b01ecb27e0f5e17d3ce10eda723f00b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b01ecb27e0f5e17d3ce10eda723f00b">&#9670;&#160;</a></span>read_le32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> &gt; neforce::byte_reader::read_le32 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取小端序 32 位无符号整数 </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回该值，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00215">215</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>, <a class="el" href="endian_8hpp_source.html#l00259">neforce::endian::read_le32()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00078">remaining()</a>.</p>
+
+</div>
+</div>
+<a id="a891e0e567435418feb52fdc45225b8c4" name="a891e0e567435418feb52fdc45225b8c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a891e0e567435418feb52fdc45225b8c4">&#9670;&#160;</a></span>read_le64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> &gt; neforce::byte_reader::read_le64 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取小端序 64 位无符号整数 </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回该值，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00228">228</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>, <a class="el" href="endian_8hpp_source.html#l00269">neforce::endian::read_le64()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00078">remaining()</a>.</p>
+
+</div>
+</div>
+<a id="a93b12c981267fb86495b934cf9b0ced0" name="a93b12c981267fb86495b934cf9b0ced0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93b12c981267fb86495b934cf9b0ced0">&#9670;&#160;</a></span>read_remaining()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> neforce::byte_reader::read_remaining </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取剩余全部字节 </p>
+<dl class="section return"><dt>返回</dt><dd>剩余字节视图 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00268">268</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="byte__reader_8hpp_source.html#l00078">remaining()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00088">view()</a>.</p>
+
+</div>
+</div>
+<a id="a90cc349e9040b835ff87468469eb2b04" name="a90cc349e9040b835ff87468469eb2b04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90cc349e9040b835ff87468469eb2b04">&#9670;&#160;</a></span>read_string()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> &gt; neforce::byte_reader::read_string </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取指定长度的字符串 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">count</td><td>要读取的字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回字符串视图，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00256">256</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a>, <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00242">read_bytes()</a>.</p>
+
+</div>
+</div>
+<a id="ad611566620fc6259720c29bd0db98427" name="ad611566620fc6259720c29bd0db98427"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad611566620fc6259720c29bd0db98427">&#9670;&#160;</a></span>read_u8()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> &gt; neforce::byte_reader::read_u8 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取一个字节 </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回该字节，数据不足返回 none </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00112">112</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="none_8hpp_source.html#l00074">neforce::none</a>.</p>
+
+</div>
+</div>
+<a id="aaf4e4e1ecc56e6ab3c43199049d2f743" name="aaf4e4e1ecc56e6ab3c43199049d2f743"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf4e4e1ecc56e6ab3c43199049d2f743">&#9670;&#160;</a></span>refill_bits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::byte_reader::refill_bits </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从字节缓冲区中补充一个字节到位缓冲区 </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，字节耗尽或缓冲区无法容纳一个完整字节时返回 false </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00395">395</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="byte__reader_8hpp_source.html#l00083">exhausted()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="byte__reader_8hpp_source.html#l00331">read_bits()</a>.</p>
+
+</div>
+</div>
+<a id="a02f032a573a9d3b79f28836c94eeea3a" name="a02f032a573a9d3b79f28836c94eeea3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02f032a573a9d3b79f28836c94eeea3a">&#9670;&#160;</a></span>reset() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::byte_reader::reset </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>重置读取器到新的缓冲区 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>新的缓冲区指针 </td></tr>
+    <tr><td class="paramname">size</td><td>新的缓冲区大小 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00308">308</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="byte__reader_8hpp_source.html#l00058">data()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00063">size()</a>.</p>
+
+</div>
+</div>
+<a id="a4f40738a2f21bbfbd67db6376283b830" name="a4f40738a2f21bbfbd67db6376283b830"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f40738a2f21bbfbd67db6376283b830">&#9670;&#160;</a></span>reset() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::byte_reader::reset </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>view</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>重置读取器到新的字节视图 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">view</td><td>新的字节视图 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00319">319</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="byte__reader_8hpp_source.html#l00088">view()</a>.</p>
+
+</div>
+</div>
+<a id="a85a467811f150546229327b72277a4d4" name="a85a467811f150546229327b72277a4d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85a467811f150546229327b72277a4d4">&#9670;&#160;</a></span>seek()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::byte_reader::seek </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>position</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>定位到指定绝对位置 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">position</td><td>新的读取位置 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>位置有效返回 true，越界返回 false </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>定位会丢弃位读取缓冲区中缓存的位 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00293">293</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="byte__reader_8hpp_source.html#l00073">position()</a>.</p>
+
+</div>
+</div>
+<a id="af0c165438a2974beb35b4db85e34c228" name="af0c165438a2974beb35b4db85e34c228"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0c165438a2974beb35b4db85e34c228">&#9670;&#160;</a></span>skip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::byte_reader::skip </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>跳过指定数量的字节 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">count</td><td>要跳过的字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>跳过成功返回 true，数据不足返回 false </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00279">279</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a> , 以及 <a class="el" href="byte__reader_8hpp_source.html#l00078">remaining()</a>.</p>
+
+</div>
+</div>
+<a id="a32f49c9c7e744b652d2fe35e523f189f" name="a32f49c9c7e744b652d2fe35e523f189f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32f49c9c7e744b652d2fe35e523f189f">&#9670;&#160;</a></span>skip_bits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::byte_reader::skip_bits </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>跳过指定位数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">count</td><td>要跳过的位数 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a> 第 <a class="el" href="byte__reader_8hpp_source.html#l00377">377</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="byte__reader_8hpp_source.html">byte_reader.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1byte__reader.html">byte_reader</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

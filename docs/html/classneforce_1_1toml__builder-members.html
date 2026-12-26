@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1toml__builder.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1toml__builder.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,29 +122,31 @@ $(function(){initNavTree('classneforce_1_1toml__builder.html','',''); });
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#aaee4b85fc8f04b5fdc4215a7bf7d02dd">begin_inline_table</a>()</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a9751c3febff4d76735c6fa45c1e9d345">begin_table</a>(const string &amp;name)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#adcec22cc8e49a0a712c20ce42bd40ba6">begin_table</a>(const vector&lt; string &gt; &amp;path)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a1384a4940c864a6410d865b1f5797950">build</a>()</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a67290fa9df6d4e4bd7de5ae5c4a0c5b7">build</a>()</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a314e7abcb084475c4fe966fb50d4754d">end_array</a>()</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a8bba3b09f9c624cc548c9bf83b8f52c3">end_array_table</a>()</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#aab6790b9cdadcda3e699dd869c412988">end_inline_table</a>()</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a118efcda18f162ff3adb3d0cd97849e8">end_table</a>()</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a7dda87d513af594bed5841caf2a3e222">key</a>(string key)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#ab1cf2aa1bb51e51c9423d35a142834c8">operator=</a>(toml_builder &amp;&amp;other)=default</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a47ade7115ee8d31f352ba4117315fa1e">operator=</a>(toml_builder &amp;&amp;other) noexcept=default</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#aecc2ba0410759163a10f1d9bd94d5932">toml_builder</a>()</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a68499a4d172ccc5869133078184ea675">toml_builder</a>(toml_builder &amp;&amp;other)=default</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a3680921a0eb563a8ae4521e2e15d858c">value</a>(nullptr_t np)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a115b87dc2da10625323796c9dcf31ace">value</a>(const bool value)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a37b435ee185d29c68cc356af4773b61f">toml_builder</a>(toml_builder &amp;&amp;other) noexcept=default</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a115b87dc2da10625323796c9dcf31ace">value</a>(const bool value)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a3680921a0eb563a8ae4521e2e15d858c">value</a>(nullptr_t np)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#ae0179dde7b469059fce1b9a2b4e04d08">value</a>(const int64_t value)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a93e038e78e017bc55b6d5c7fb5e39451">value</a>(const int value)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a7b23216986ae6ffc7e425510218ec6a5">value</a>(const double value)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#acc0f293ee6cebdb39f8019a545ee0690">value</a>(string value)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a026351e61098bdd52f471ac043d6ae53">value</a>(const string &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#aab6a9f25f5a761465f5adb7c3417cad6">value</a>(const char *value)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a289520152b2d5ad9f10f7695c298388f">value</a>(const string_view value)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#ae73242d4531607ec7e6776e42002437d">value</a>(unique_ptr&lt; toml_value &gt; value)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a394b0d0bcd26614d35a843b0014cda12">value</a>(const toml_value value)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#affc57bccf1874bcfb15e2b4b1678db5e">value_array</a>(const function&lt; void(toml_builder &amp;)&gt; &amp;build_func)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a9a5d7c3f9a40f4278e54c5fe6d00727a">value_datetime</a>(const string_view value, toml_datetime::datetime_type type)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a21aefe97cff0d7c11777b76a1a5a76d5">value_inline_table</a>(const function&lt; void(toml_builder &amp;)&gt; &amp;build_func)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#ab24f27fcda963f5be435424176b4b6c8">value_iterable</a>(const Iterable &amp;iterable)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#ae41d10e48a63e92b4d0372d899970429">value_string</a>(string value, toml_string::string_type type)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a22752dc3348085edfa9831d86f5a047c">value_datetime</a>(const string_view value, const toml_datetime_type type)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a35fcbaea08c62bf05654c1f92db487c4">value_datetime</a>(const string_view value, const toml_datetime::datetime_type type)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a21aefe97cff0d7c11777b76a1a5a76d5">value_inline_table</a>(const function&lt; void(toml_builder &amp;)&gt; &amp;build_func)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#ab24f27fcda963f5be435424176b4b6c8">value_iterable</a>(const Iterable &amp;iterable)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a9ab3a4f95a67ff3639512592a8cbeff0">value_string</a>(const string_view value, const toml_string_type type)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a1d7f9ef145d2203cdde00661746f9608">value_string</a>(const string_view value, const toml_string::string_type type)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html#a1d79fcac5095820da1f8926f1d17c54a">value_table</a>(const function&lt; void(toml_builder &amp;)&gt; &amp;build_func)</td><td class="entry"><a class="el" href="classneforce_1_1toml__builder.html">neforce::toml_builder</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
@@ -131,7 +154,7 @@ $(function(){initNavTree('classneforce_1_1toml__builder.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

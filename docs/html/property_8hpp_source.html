@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: property.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('property_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('property_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -129,8 +150,8 @@ $(function(){initNavTree('property_8hpp_source.html','',''); });
 <div class="foldopen" id="foldopen00062" data-start="{" data-end="};">
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classneforce_1_1reflect_1_1meta__property.html">   62</a></span><span class="keyword">class </span><a class="code hl_function" href="classneforce_1_1reflect_1_1meta__property.html#a7d057374b8394cacc9164db9a5f70d12">meta_property</a> {</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classneforce_1_1reflect_1_1meta__property.html#ae90102b9f549f789cc1bfcab984c2075">   64</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1reflect_1_1meta__property.html#ae90102b9f549f789cc1bfcab984c2075">getter</a> = <a class="code hl_class" href="classneforce_1_1function.html">function</a>&lt;<a class="code hl_class" href="classneforce_1_1reflect_1_1meta__any.html">meta_any</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>*)&gt;;        </div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classneforce_1_1reflect_1_1meta__property.html#a8c14bb464d5c6b86a49c02e209f5184e">   65</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1reflect_1_1meta__property.html#a8c14bb464d5c6b86a49c02e209f5184e">setter</a> = <a class="code hl_class" href="classneforce_1_1function.html">function</a>&lt;void(<span class="keywordtype">void</span>*, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1reflect_1_1meta__any.html">meta_any</a>&amp;)&gt;; </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classneforce_1_1reflect_1_1meta__property.html#ae90102b9f549f789cc1bfcab984c2075">   64</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1reflect_1_1meta__property.html#ae90102b9f549f789cc1bfcab984c2075">getter</a> = function&lt;<a class="code hl_class" href="classneforce_1_1reflect_1_1meta__any.html">meta_any</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>*)&gt;;        </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classneforce_1_1reflect_1_1meta__property.html#a8c14bb464d5c6b86a49c02e209f5184e">   65</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1reflect_1_1meta__property.html#a8c14bb464d5c6b86a49c02e209f5184e">setter</a> = function&lt;void(<span class="keywordtype">void</span>*, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1reflect_1_1meta__any.html">meta_any</a>&amp;)&gt;; </div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="keyword">private</span>:</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> name_;           </div>
@@ -182,7 +203,7 @@ $(function(){initNavTree('property_8hpp_source.html','',''); });
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="classneforce_1_1reflect_1_1meta__property.html#acfb01632504f19d602e3701cb4fedc6c">  171</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1reflect_1_1meta__property.html#acfb01632504f19d602e3701cb4fedc6c">set_notify_signal</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> signal_name) { notify_signal_name_ = signal_name; }</div>
 <div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span></div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno"><a class="line" href="classneforce_1_1reflect_1_1meta__property.html#a4e46ebb39447d51eab3117b7c376a7b3">  176</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="classneforce_1_1reflect_1_1meta__property.html#a4e46ebb39447d51eab3117b7c376a7b3">notify_signal</a>() const noexcept { <span class="keywordflow">return</span> notify_signal_name_.<a class="code hl_function" href="classneforce_1_1basic__string__view.html#ad205f7743694338ba96590ee420cf19a">view</a>(); }</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno"><a class="line" href="classneforce_1_1reflect_1_1meta__property.html#a4e46ebb39447d51eab3117b7c376a7b3">  176</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="classneforce_1_1reflect_1_1meta__property.html#a4e46ebb39447d51eab3117b7c376a7b3">notify_signal</a>() const noexcept { <span class="keywordflow">return</span> notify_signal_name_.<a class="code hl_function" href="classneforce_1_1basic__string__view.html#a408e3901f938826935ae66d0617e1f6a">view</a>(); }</div>
 <div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span></div>
 <div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="classneforce_1_1reflect_1_1meta__property.html#acb5549a4a73e891646c7891f6dd6ba51">  181</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1reflect_1_1meta__property.html#acb5549a4a73e891646c7891f6dd6ba51">has_notify_signal</a>() const noexcept { <span class="keywordflow">return</span> !notify_signal_name_.empty(); }</div>
 <div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span></div>
@@ -207,35 +228,35 @@ $(function(){initNavTree('property_8hpp_source.html','',''); });
 <div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <span class="keywordflow">try</span> {</div>
 <div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>            setter_(obj, value);</div>
 <div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        }</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    }</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        } <span class="keywordflow">catch</span> (<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1exception.html">exception</a>&amp; e) {</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>            NEFORCE_REPORT_EXCEPTION(e);</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        }</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    }</div>
 </div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span></div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, enable_if_t&lt;!is_same_v&lt;meta_any, decay_t&lt;T&gt;&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
-<div class="foldopen" id="foldopen00232" data-start="{" data-end="}">
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno"><a class="line" href="classneforce_1_1reflect_1_1meta__property.html#a76a121579936d0478209b43f914f55a7">  232</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1reflect_1_1meta__property.html#a76a121579936d0478209b43f914f55a7">set</a>(<span class="keywordtype">void</span>* obj, T&amp;&amp; value)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        <span class="keywordflow">return</span> this-&gt;<a class="code hl_function" href="classneforce_1_1reflect_1_1meta__property.html#a7cabab6a37e9161d9b272bab58d3d282">set</a>(obj, <a class="code hl_class" href="classneforce_1_1reflect_1_1meta__any.html">meta_any</a>{_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;T&gt;</a>(value)});</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    }</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, enable_if_t&lt;!is_same_v&lt;meta_any, decay_t&lt;T&gt;&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
+<div class="foldopen" id="foldopen00233" data-start="{" data-end="}">
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno"><a class="line" href="classneforce_1_1reflect_1_1meta__property.html#a76a121579936d0478209b43f914f55a7">  233</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1reflect_1_1meta__property.html#a76a121579936d0478209b43f914f55a7">set</a>(<span class="keywordtype">void</span>* obj, T&amp;&amp; value)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="keywordflow">return</span> this-&gt;<a class="code hl_function" href="classneforce_1_1reflect_1_1meta__property.html#a7cabab6a37e9161d9b272bab58d3d282">set</a>(obj, <a class="code hl_class" href="classneforce_1_1reflect_1_1meta__any.html">meta_any</a>{_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;T&gt;</a>(value)});</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    }</div>
 </div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>};</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>};</div>
 </div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> <span class="comment">// Reflection</span></div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span> </div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>NEFORCE_END_REFLECT__</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_REFLECT_PROPERTY_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1basic__string__view_html_ad205f7743694338ba96590ee420cf19a"><div class="ttname"><a href="classneforce_1_1basic__string__view.html#ad205f7743694338ba96590ee420cf19a">neforce::basic_string_view::view</a></div><div class="ttdeci">constexpr basic_string_view view(const size_type off, const size_type count=npos) const</div><div class="ttdoc">获取子视图</div><div class="ttdef"><b>定义</b> <a href="basic__string__view_8hpp_source.html#l00444">basic_string_view.hpp:444</a></div></div>
-<div class="ttc" id="aclassneforce_1_1function_html"><div class="ttname"><a href="classneforce_1_1function.html">neforce::function</a></div><div class="ttdoc">函数包装器主模板声明</div><div class="ttdef"><b>定义</b> <a href="functional_2function_8hpp_source.html#l00030">functional/function.hpp:30</a></div></div>
-<div class="ttc" id="aclassneforce_1_1reflect_1_1meta__any_html"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__any.html">neforce::reflect::meta_any</a></div><div class="ttdoc">类型擦除容器</div><div class="ttdef"><b>定义</b> <a href="reflect_2any_8hpp_source.html#l00079">reflect/any.hpp:79</a></div></div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span> <span class="comment">// Reflection</span></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span> </div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>NEFORCE_END_REFLECT__</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_REFLECT_PROPERTY_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1basic__string__view_html_a408e3901f938826935ae66d0617e1f6a"><div class="ttname"><a href="classneforce_1_1basic__string__view.html#a408e3901f938826935ae66d0617e1f6a">neforce::basic_string_view::view</a></div><div class="ttdeci">constexpr basic_string_view view(const size_type off, const size_type count=npos) const noexcept</div><div class="ttdoc">获取子视图</div><div class="ttdef"><b>定义</b> <a href="basic__string__view_8hpp_source.html#l00447">basic_string_view.hpp:447</a></div></div>
+<div class="ttc" id="aclassneforce_1_1reflect_1_1meta__any_html"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__any.html">neforce::reflect::meta_any</a></div><div class="ttdoc">类型擦除容器</div><div class="ttdef"><b>定义</b> <a href="reflect_2any_8hpp_source.html#l00080">reflect/any.hpp:80</a></div></div>
 <div class="ttc" id="aclassneforce_1_1reflect_1_1meta__property_html_a1c793b39cb23e0ffac0e78d4aa001ffe"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__property.html#a1c793b39cb23e0ffac0e78d4aa001ffe">neforce::reflect::meta_property::is_readonly</a></div><div class="ttdeci">bool is_readonly() const noexcept</div><div class="ttdoc">是否为只读属性</div><div class="ttdef"><b>定义</b> <a href="#l00130">property.hpp:130</a></div></div>
 <div class="ttc" id="aclassneforce_1_1reflect_1_1meta__property_html_a3fbd8d6a66c64af7fa17e1055c639ab3"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__property.html#a3fbd8d6a66c64af7fa17e1055c639ab3">neforce::reflect::meta_property::is_primary_key</a></div><div class="ttdeci">bool is_primary_key() const noexcept</div><div class="ttdoc">是否为主键列</div><div class="ttdef"><b>定义</b> <a href="#l00145">property.hpp:145</a></div></div>
 <div class="ttc" id="aclassneforce_1_1reflect_1_1meta__property_html_a4c684ed722acc03c313e39c6009eecfa"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__property.html#a4c684ed722acc03c313e39c6009eecfa">neforce::reflect::meta_property::set_version</a></div><div class="ttdeci">void set_version(const uint32_t ver) noexcept</div><div class="ttdoc">设置版本号</div><div class="ttdef"><b>定义</b> <a href="#l00192">property.hpp:192</a></div></div>
 <div class="ttc" id="aclassneforce_1_1reflect_1_1meta__property_html_a4e46ebb39447d51eab3117b7c376a7b3"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__property.html#a4e46ebb39447d51eab3117b7c376a7b3">neforce::reflect::meta_property::notify_signal</a></div><div class="ttdeci">string_view notify_signal() const noexcept</div><div class="ttdoc">获取变更通知信号名称</div><div class="ttdef"><b>定义</b> <a href="#l00176">property.hpp:176</a></div></div>
 <div class="ttc" id="aclassneforce_1_1reflect_1_1meta__property_html_a63c87a18aabcd7bd953240b19ffa8f26"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__property.html#a63c87a18aabcd7bd953240b19ffa8f26">neforce::reflect::meta_property::is_versioned</a></div><div class="ttdeci">bool is_versioned() const noexcept</div><div class="ttdoc">是否启用版本追踪</div><div class="ttdef"><b>定义</b> <a href="#l00140">property.hpp:140</a></div></div>
 <div class="ttc" id="aclassneforce_1_1reflect_1_1meta__property_html_a6e53c90491760f09b06f94ebea25a73c"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__property.html#a6e53c90491760f09b06f94ebea25a73c">neforce::reflect::meta_property::is_transient</a></div><div class="ttdeci">bool is_transient() const noexcept</div><div class="ttdoc">是否为暂态属性（不参与序列化）</div><div class="ttdef"><b>定义</b> <a href="#l00120">property.hpp:120</a></div></div>
-<div class="ttc" id="aclassneforce_1_1reflect_1_1meta__property_html_a76a121579936d0478209b43f914f55a7"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__property.html#a76a121579936d0478209b43f914f55a7">neforce::reflect::meta_property::set</a></div><div class="ttdeci">bool set(void *obj, T &amp;&amp;value) const</div><div class="ttdoc">设置属性值（直接值版本）</div><div class="ttdef"><b>定义</b> <a href="#l00232">property.hpp:232</a></div></div>
+<div class="ttc" id="aclassneforce_1_1reflect_1_1meta__property_html_a76a121579936d0478209b43f914f55a7"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__property.html#a76a121579936d0478209b43f914f55a7">neforce::reflect::meta_property::set</a></div><div class="ttdeci">bool set(void *obj, T &amp;&amp;value) const</div><div class="ttdoc">设置属性值（直接值版本）</div><div class="ttdef"><b>定义</b> <a href="#l00233">property.hpp:233</a></div></div>
 <div class="ttc" id="aclassneforce_1_1reflect_1_1meta__property_html_a7cabab6a37e9161d9b272bab58d3d282"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__property.html#a7cabab6a37e9161d9b272bab58d3d282">neforce::reflect::meta_property::set</a></div><div class="ttdeci">bool set(void *obj, const meta_any &amp;value) const</div><div class="ttdoc">设置属性值</div><div class="ttdef"><b>定义</b> <a href="#l00212">property.hpp:212</a></div></div>
 <div class="ttc" id="aclassneforce_1_1reflect_1_1meta__property_html_a7d057374b8394cacc9164db9a5f70d12"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__property.html#a7d057374b8394cacc9164db9a5f70d12">neforce::reflect::meta_property::meta_property</a></div><div class="ttdeci">meta_property(string_view name, reflect::type_id type_id, getter getter, setter setter, const uint16_t attrs=PROP_NONE)</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00085">property.hpp:85</a></div></div>
 <div class="ttc" id="aclassneforce_1_1reflect_1_1meta__property_html_a81296a3f1a039a18ff8c9428d1393ea6"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__property.html#a81296a3f1a039a18ff8c9428d1393ea6">neforce::reflect::meta_property::is_auto_increment</a></div><div class="ttdeci">bool is_auto_increment() const noexcept</div><div class="ttdoc">是否为自增列</div><div class="ttdef"><b>定义</b> <a href="#l00150">property.hpp:150</a></div></div>
@@ -256,9 +277,9 @@ $(function(){initNavTree('property_8hpp_source.html','',''); });
 <div class="ttc" id="aclassneforce_1_1reflect_1_1meta__property_html_af72c7d8c0de9dd9359ca6e1035fc6829"><div class="ttname"><a href="classneforce_1_1reflect_1_1meta__property.html#af72c7d8c0de9dd9359ca6e1035fc6829">neforce::reflect::meta_property::is_unique</a></div><div class="ttdeci">bool is_unique() const noexcept</div><div class="ttdoc">是否有唯一约束</div><div class="ttdef"><b>定义</b> <a href="#l00155">property.hpp:155</a></div></div>
 <div class="ttc" id="afunctional_2function_8hpp_html"><div class="ttname"><a href="functional_2function_8hpp.html">function.hpp</a></div><div class="ttdoc">通用函数包装器</div></div>
 <div class="ttc" id="agroup___args_forward_functions_html_gaae3d0159afe42df987e129188261b635"><div class="ttname"><a href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">neforce::forward</a></div><div class="ttdeci">constexpr T &amp;&amp; forward(remove_reference_t&lt; T &gt; &amp;x) noexcept</div><div class="ttdoc">完美转发左值</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03028">type_traits.hpp:3028</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00109">typeinfo/types.hpp:109</a></div></div>
-<div class="ttc" id="agroup___core_types_html_gabca631c03e4d34e2e77587fc66d05f52"><div class="ttname"><a href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">neforce::uint16_t</a></div><div class="ttdeci">unsigned short uint16_t</div><div class="ttdoc">16位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00103">typeinfo/types.hpp:103</a></div></div>
-<div class="ttc" id="agroup___reflection_html_ga3680b21ef08e8497fc7255d54c682211"><div class="ttname"><a href="group___reflection.html#ga3680b21ef08e8497fc7255d54c682211">neforce::reflect::type_id</a></div><div class="ttdeci">size_t type_id</div><div class="ttdoc">类型标识符</div><div class="ttdef"><b>定义</b> <a href="reflect_2any_8hpp_source.html#l00023">reflect/any.hpp:23</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gabca631c03e4d34e2e77587fc66d05f52"><div class="ttname"><a href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">neforce::uint16_t</a></div><div class="ttdeci">unsigned short uint16_t</div><div class="ttdoc">16位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00135">typeinfo/types.hpp:135</a></div></div>
+<div class="ttc" id="agroup___reflection_html_ga3680b21ef08e8497fc7255d54c682211"><div class="ttname"><a href="group___reflection.html#ga3680b21ef08e8497fc7255d54c682211">neforce::reflect::type_id</a></div><div class="ttdeci">size_t type_id</div><div class="ttdoc">类型标识符</div><div class="ttdef"><b>定义</b> <a href="reflect_2any_8hpp_source.html#l00024">reflect/any.hpp:24</a></div></div>
 <div class="ttc" id="agroup___reflection_html_gaa6f3b38b84245fad0a933b90e68fba40"><div class="ttname"><a href="group___reflection.html#gaa6f3b38b84245fad0a933b90e68fba40">neforce::reflect::prop_has_attr</a></div><div class="ttdeci">constexpr bool prop_has_attr(const uint16_t attrs, const property_attr flag) noexcept</div><div class="ttdoc">检查属性注解是否包含指定标志</div><div class="ttdef"><b>定义</b> <a href="#l00052">property.hpp:52</a></div></div>
 <div class="ttc" id="agroup___reflection_html_gacfd281350aa0483eb8a728fc611b37f1"><div class="ttname"><a href="group___reflection.html#gacfd281350aa0483eb8a728fc611b37f1">neforce::reflect::property_attr</a></div><div class="ttdeci">property_attr</div><div class="ttdoc">属性注解标志</div><div class="ttdef"><b>定义</b> <a href="#l00031">property.hpp:31</a></div></div>
 <div class="ttc" id="agroup___reflection_html_ggacfd281350aa0483eb8a728fc611b37f1a0548d2486215ecd3ac34a3f25bd4d0b4"><div class="ttname"><a href="group___reflection.html#ggacfd281350aa0483eb8a728fc611b37f1a0548d2486215ecd3ac34a3f25bd4d0b4">neforce::reflect::PROP_INDEX</a></div><div class="ttdeci">@ PROP_INDEX</div><div class="ttdoc">数据库普通索引</div><div class="ttdef"><b>定义</b> <a href="#l00042">property.hpp:42</a></div></div>
@@ -272,10 +293,11 @@ $(function(){initNavTree('property_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___reflection_html_ggacfd281350aa0483eb8a728fc611b37f1acd42a9ab35e3047a3cce2797470a3472"><div class="ttname"><a href="group___reflection.html#ggacfd281350aa0483eb8a728fc611b37f1acd42a9ab35e3047a3cce2797470a3472">neforce::reflect::PROP_UNIQUE</a></div><div class="ttdeci">@ PROP_UNIQUE</div><div class="ttdoc">数据库唯一约束</div><div class="ttdef"><b>定义</b> <a href="#l00041">property.hpp:41</a></div></div>
 <div class="ttc" id="agroup___reflection_html_ggacfd281350aa0483eb8a728fc611b37f1acea3a90d8101b9a555a87e2a572dd6fe"><div class="ttname"><a href="group___reflection.html#ggacfd281350aa0483eb8a728fc611b37f1acea3a90d8101b9a555a87e2a572dd6fe">neforce::reflect::PROP_TRANSIENT</a></div><div class="ttdeci">@ PROP_TRANSIENT</div><div class="ttdoc">序列化时跳过此属性</div><div class="ttdef"><b>定义</b> <a href="#l00033">property.hpp:33</a></div></div>
 <div class="ttc" id="agroup___reflection_html_ggacfd281350aa0483eb8a728fc611b37f1ae9705a0fd32ac4d25704064710d5af6d"><div class="ttname"><a href="group___reflection.html#ggacfd281350aa0483eb8a728fc611b37f1ae9705a0fd32ac4d25704064710d5af6d">neforce::reflect::PROP_NONE</a></div><div class="ttdeci">@ PROP_NONE</div><div class="ttdoc">无注解</div><div class="ttdef"><b>定义</b> <a href="#l00032">property.hpp:32</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
-<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00022">string_view.hpp:22</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
 <div class="ttc" id="areflect_2any_8hpp_html"><div class="ttname"><a href="reflect_2any_8hpp.html">any.hpp</a></div><div class="ttdoc">类型擦除容器</div></div>
 <div class="ttc" id="astring_8hpp_html"><div class="ttname"><a href="string_8hpp.html">string.hpp</a></div><div class="ttdoc">字符串类型别名和实用函数</div></div>
+<div class="ttc" id="astructneforce_1_1exception_html"><div class="ttname"><a href="structneforce_1_1exception.html">neforce::exception</a></div><div class="ttdoc">异常基类</div><div class="ttdef"><b>定义</b> <a href="exception_8hpp_source.html#l00078">exception.hpp:78</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -283,7 +305,7 @@ $(function(){initNavTree('property_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>reflect</b></li><li class="navelem"><a href="property_8hpp.html">property.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

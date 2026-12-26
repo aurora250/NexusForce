@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['🗄️_20数据库_20db_0',['🗄️ 数据库 (DB)',['../index.html#autotoc_md23',1,'']]]
+  ['🔐_20加密与安全_20encrypt_0',['🔐 加密与安全 (Encrypt)',['../index.html#autotoc_md22',1,'']]],
+  ['🔐_20密码学与安全算法_1',['🔐 密码学与安全算法',['../index.html#autotoc_md13',1,'']]]
 ];

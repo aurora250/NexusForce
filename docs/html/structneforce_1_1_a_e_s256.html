@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::AES256结构体 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1_a_e_s256-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1_a_e_s256-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,30 +121,30 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
-<tr class="memitem:aabe84193c4990f34303d7329bc409796" id="r_aabe84193c4990f34303d7329bc409796"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#aabe84193c4990f34303d7329bc409796">encrypt_ecb</a> (<a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> key)</td></tr>
-<tr class="memdesc:aabe84193c4990f34303d7329bc409796"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-ECB 加密  <br /></td></tr>
-<tr class="memitem:aa6b78fb3561ad71f4957e04f800970e8" id="r_aa6b78fb3561ad71f4957e04f800970e8"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa6b78fb3561ad71f4957e04f800970e8">decrypt_ecb</a> (<a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> key)</td></tr>
-<tr class="memdesc:aa6b78fb3561ad71f4957e04f800970e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-ECB 解密  <br /></td></tr>
-<tr class="memitem:a816171b05ddd27def48cd2e398c53b3b" id="r_a816171b05ddd27def48cd2e398c53b3b"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a816171b05ddd27def48cd2e398c53b3b">encrypt_ecb_pkcs7</a> (<a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> key)</td></tr>
-<tr class="memdesc:a816171b05ddd27def48cd2e398c53b3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-ECB 加密（PKCS7填充）  <br /></td></tr>
-<tr class="memitem:a58e79f7e2caada8cc97dff2a7713b17a" id="r_a58e79f7e2caada8cc97dff2a7713b17a"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a58e79f7e2caada8cc97dff2a7713b17a">decrypt_ecb_pkcs7</a> (<a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> key)</td></tr>
-<tr class="memdesc:a58e79f7e2caada8cc97dff2a7713b17a"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-ECB 解密（PKCS7填充）  <br /></td></tr>
-<tr class="memitem:ab4861a3a7f3260c565b17fa48129a1a4" id="r_ab4861a3a7f3260c565b17fa48129a1a4"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab4861a3a7f3260c565b17fa48129a1a4">encrypt_ecb_hex</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> key_hex)</td></tr>
+<tr class="memitem:a438c2e874d3482942dad75cecb881c8f" id="r_a438c2e874d3482942dad75cecb881c8f"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a438c2e874d3482942dad75cecb881c8f">encrypt_ecb</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key)</td></tr>
+<tr class="memdesc:a438c2e874d3482942dad75cecb881c8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-ECB 加密  <br /></td></tr>
+<tr class="memitem:aea79aacce027373978941a023f9872e5" id="r_aea79aacce027373978941a023f9872e5"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#aea79aacce027373978941a023f9872e5">decrypt_ecb</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key)</td></tr>
+<tr class="memdesc:aea79aacce027373978941a023f9872e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-ECB 解密  <br /></td></tr>
+<tr class="memitem:a144f696941c1ff30e05f7006d8a48c9c" id="r_a144f696941c1ff30e05f7006d8a48c9c"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a144f696941c1ff30e05f7006d8a48c9c">encrypt_ecb_pkcs7</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key)</td></tr>
+<tr class="memdesc:a144f696941c1ff30e05f7006d8a48c9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-ECB 加密（PKCS7填充）  <br /></td></tr>
+<tr class="memitem:a8ed6dc21f1d90e558d067756e6bd2d7b" id="r_a8ed6dc21f1d90e558d067756e6bd2d7b"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8ed6dc21f1d90e558d067756e6bd2d7b">decrypt_ecb_pkcs7</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key)</td></tr>
+<tr class="memdesc:a8ed6dc21f1d90e558d067756e6bd2d7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-ECB 解密（PKCS7填充）  <br /></td></tr>
+<tr class="memitem:ab4861a3a7f3260c565b17fa48129a1a4" id="r_ab4861a3a7f3260c565b17fa48129a1a4"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab4861a3a7f3260c565b17fa48129a1a4">encrypt_ecb_hex</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> data, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> key_hex)</td></tr>
 <tr class="memdesc:ab4861a3a7f3260c565b17fa48129a1a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-ECB 加密（十六进制接口）  <br /></td></tr>
 <tr class="memitem:a494ec37533a666915d3a233af875e835" id="r_a494ec37533a666915d3a233af875e835"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a494ec37533a666915d3a233af875e835">decrypt_ecb_hex</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> encrypted_hex, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> key_hex)</td></tr>
 <tr class="memdesc:a494ec37533a666915d3a233af875e835"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-ECB 解密（十六进制接口）  <br /></td></tr>
-<tr class="memitem:a4fe5d4df92a5d2f2618453e1a74c0a88" id="r_a4fe5d4df92a5d2f2618453e1a74c0a88"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4fe5d4df92a5d2f2618453e1a74c0a88">encrypt_cbc</a> (<a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> key, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> iv)</td></tr>
-<tr class="memdesc:a4fe5d4df92a5d2f2618453e1a74c0a88"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-CBC 加密  <br /></td></tr>
-<tr class="memitem:a3e4212d477263d95decc93e038297c59" id="r_a3e4212d477263d95decc93e038297c59"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3e4212d477263d95decc93e038297c59">decrypt_cbc</a> (<a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> key, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> iv)</td></tr>
-<tr class="memdesc:a3e4212d477263d95decc93e038297c59"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-CBC 解密  <br /></td></tr>
-<tr class="memitem:a40ecdebd931bd5383927d7999fdfaea4" id="r_a40ecdebd931bd5383927d7999fdfaea4"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a40ecdebd931bd5383927d7999fdfaea4">encrypt_cbc_pkcs7</a> (<a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> key, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> iv)</td></tr>
-<tr class="memdesc:a40ecdebd931bd5383927d7999fdfaea4"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-CBC 加密（PKCS7填充）  <br /></td></tr>
-<tr class="memitem:a0338e9bd2c92f34a967390521d2964d2" id="r_a0338e9bd2c92f34a967390521d2964d2"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0338e9bd2c92f34a967390521d2964d2">decrypt_cbc_pkcs7</a> (<a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> key, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> iv)</td></tr>
-<tr class="memdesc:a0338e9bd2c92f34a967390521d2964d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-CBC 解密（PKCS7填充）  <br /></td></tr>
-<tr class="memitem:a4b6cb77f9f725ce270764fd3294435d0" id="r_a4b6cb77f9f725ce270764fd3294435d0"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4b6cb77f9f725ce270764fd3294435d0">encrypt_gcm</a> (<a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> key, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> iv, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> aad, <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *tag, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> tag_len)</td></tr>
-<tr class="memdesc:a4b6cb77f9f725ce270764fd3294435d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-GCM 加密  <br /></td></tr>
-<tr class="memitem:af8abb929fc93ab9dd071f1b636e89f57" id="r_af8abb929fc93ab9dd071f1b636e89f57"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#af8abb929fc93ab9dd071f1b636e89f57">decrypt_gcm</a> (<a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> key, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> iv, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> aad, <a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a> tag, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> tag_len)</td></tr>
-<tr class="memdesc:af8abb929fc93ab9dd071f1b636e89f57"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-GCM 解密并验证标签  <br /></td></tr>
+<tr class="memitem:ab6e3b04bab203d3046b29e35a5b4ca4f" id="r_ab6e3b04bab203d3046b29e35a5b4ca4f"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab6e3b04bab203d3046b29e35a5b4ca4f">encrypt_cbc</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> iv)</td></tr>
+<tr class="memdesc:ab6e3b04bab203d3046b29e35a5b4ca4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-CBC 加密  <br /></td></tr>
+<tr class="memitem:a1e08e0481b7aef9130d5034a167d6180" id="r_a1e08e0481b7aef9130d5034a167d6180"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1e08e0481b7aef9130d5034a167d6180">decrypt_cbc</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> iv)</td></tr>
+<tr class="memdesc:a1e08e0481b7aef9130d5034a167d6180"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-CBC 解密  <br /></td></tr>
+<tr class="memitem:a7f4ed23197680f38d75c6f1452280ac1" id="r_a7f4ed23197680f38d75c6f1452280ac1"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7f4ed23197680f38d75c6f1452280ac1">encrypt_cbc_pkcs7</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> iv)</td></tr>
+<tr class="memdesc:a7f4ed23197680f38d75c6f1452280ac1"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-CBC 加密（PKCS7填充）  <br /></td></tr>
+<tr class="memitem:a5af7cf69c4bfb09963aab413b1d34ca9" id="r_a5af7cf69c4bfb09963aab413b1d34ca9"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5af7cf69c4bfb09963aab413b1d34ca9">decrypt_cbc_pkcs7</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> iv)</td></tr>
+<tr class="memdesc:a5af7cf69c4bfb09963aab413b1d34ca9"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-CBC 解密（PKCS7填充）  <br /></td></tr>
+<tr class="memitem:a03c427d59c1cc2bba006788f2f5a6b1b" id="r_a03c427d59c1cc2bba006788f2f5a6b1b"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a03c427d59c1cc2bba006788f2f5a6b1b">encrypt_gcm</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> iv, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> aad, <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *tag, size_t tag_len)</td></tr>
+<tr class="memdesc:a03c427d59c1cc2bba006788f2f5a6b1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-GCM 加密  <br /></td></tr>
+<tr class="memitem:a4274f73f6d9608d33131458518039a79" id="r_a4274f73f6d9608d33131458518039a79"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4274f73f6d9608d33131458518039a79">decrypt_gcm</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> key, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> iv, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> aad, <a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> tag, size_t tag_len)</td></tr>
+<tr class="memdesc:a4274f73f6d9608d33131458518039a79"><td class="mdescLeft">&#160;</td><td class="mdescRight">AES-256-GCM 解密并验证标签  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>AES-256加密算法结构体 </p>
@@ -131,8 +152,8 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
 
 <p class="definition">在文件 <a class="el" href="aes256_8hpp_source.html">aes256.hpp</a> 第 <a class="el" href="aes256_8hpp_source.html#l00079">79</a> 行定义.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="a3e4212d477263d95decc93e038297c59" name="a3e4212d477263d95decc93e038297c59"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3e4212d477263d95decc93e038297c59">&#9670;&#160;</a></span>decrypt_cbc()</h2>
+<a id="a1e08e0481b7aef9130d5034a167d6180" name="a1e08e0481b7aef9130d5034a167d6180"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e08e0481b7aef9130d5034a167d6180">&#9670;&#160;</a></span>decrypt_cbc()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -143,17 +164,17 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
         <tr>
           <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::AES256::decrypt_cbc </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>iv</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>iv</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -184,8 +205,8 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
 
 </div>
 </div>
-<a id="a0338e9bd2c92f34a967390521d2964d2" name="a0338e9bd2c92f34a967390521d2964d2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0338e9bd2c92f34a967390521d2964d2">&#9670;&#160;</a></span>decrypt_cbc_pkcs7()</h2>
+<a id="a5af7cf69c4bfb09963aab413b1d34ca9" name="a5af7cf69c4bfb09963aab413b1d34ca9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5af7cf69c4bfb09963aab413b1d34ca9">&#9670;&#160;</a></span>decrypt_cbc_pkcs7()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -196,17 +217,17 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
         <tr>
           <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::AES256::decrypt_cbc_pkcs7 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>iv</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>iv</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -231,8 +252,8 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
 
 </div>
 </div>
-<a id="aa6b78fb3561ad71f4957e04f800970e8" name="aa6b78fb3561ad71f4957e04f800970e8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa6b78fb3561ad71f4957e04f800970e8">&#9670;&#160;</a></span>decrypt_ecb()</h2>
+<a id="aea79aacce027373978941a023f9872e5" name="aea79aacce027373978941a023f9872e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea79aacce027373978941a023f9872e5">&#9670;&#160;</a></span>decrypt_ecb()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -243,12 +264,12 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
         <tr>
           <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::AES256::decrypt_ecb </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -315,12 +336,12 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
 </dl>
 <dl class="section return"><dt>返回</dt><dd>解密后的字符串 </dd></dl>
 
-<p class="reference">被这些函数引用 <a class="el" href="aes256_8hpp_source.html#l00216">neforce::aes256_decrypt()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="aes256_8hpp_source.html#l00298">neforce::aes256_decrypt()</a>.</p>
 
 </div>
 </div>
-<a id="a58e79f7e2caada8cc97dff2a7713b17a" name="a58e79f7e2caada8cc97dff2a7713b17a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a58e79f7e2caada8cc97dff2a7713b17a">&#9670;&#160;</a></span>decrypt_ecb_pkcs7()</h2>
+<a id="a8ed6dc21f1d90e558d067756e6bd2d7b" name="a8ed6dc21f1d90e558d067756e6bd2d7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ed6dc21f1d90e558d067756e6bd2d7b">&#9670;&#160;</a></span>decrypt_ecb_pkcs7()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -331,12 +352,12 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
         <tr>
           <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::AES256::decrypt_ecb_pkcs7 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -366,8 +387,8 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
 
 </div>
 </div>
-<a id="af8abb929fc93ab9dd071f1b636e89f57" name="af8abb929fc93ab9dd071f1b636e89f57"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af8abb929fc93ab9dd071f1b636e89f57">&#9670;&#160;</a></span>decrypt_gcm()</h2>
+<a id="a4274f73f6d9608d33131458518039a79" name="a4274f73f6d9608d33131458518039a79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4274f73f6d9608d33131458518039a79">&#9670;&#160;</a></span>decrypt_gcm()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -378,32 +399,32 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
         <tr>
           <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::AES256::decrypt_gcm </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>iv</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>iv</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>aad</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>aad</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>tag</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>tag</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>tag_len</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>tag_len</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -428,17 +449,18 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
 <dl class="section return"><dt>返回</dt><dd>解密后的明文 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>解密失败或标签验证失败时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>解密失败、密文超过 2^36-32 字节或标签验证失败时抛出 </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>注解</dt><dd>标签验证失败时已解密的明文会被清零 </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
 
 </div>
 </div>
-<a id="a4fe5d4df92a5d2f2618453e1a74c0a88" name="a4fe5d4df92a5d2f2618453e1a74c0a88"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4fe5d4df92a5d2f2618453e1a74c0a88">&#9670;&#160;</a></span>encrypt_cbc()</h2>
+<a id="ab6e3b04bab203d3046b29e35a5b4ca4f" name="ab6e3b04bab203d3046b29e35a5b4ca4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6e3b04bab203d3046b29e35a5b4ca4f">&#9670;&#160;</a></span>encrypt_cbc()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -449,17 +471,17 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
         <tr>
           <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::AES256::encrypt_cbc </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>iv</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>iv</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -490,8 +512,8 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
 
 </div>
 </div>
-<a id="a40ecdebd931bd5383927d7999fdfaea4" name="a40ecdebd931bd5383927d7999fdfaea4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a40ecdebd931bd5383927d7999fdfaea4">&#9670;&#160;</a></span>encrypt_cbc_pkcs7()</h2>
+<a id="a7f4ed23197680f38d75c6f1452280ac1" name="a7f4ed23197680f38d75c6f1452280ac1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f4ed23197680f38d75c6f1452280ac1">&#9670;&#160;</a></span>encrypt_cbc_pkcs7()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -502,17 +524,17 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
         <tr>
           <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::AES256::encrypt_cbc_pkcs7 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>iv</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>iv</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -537,8 +559,8 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
 
 </div>
 </div>
-<a id="aabe84193c4990f34303d7329bc409796" name="aabe84193c4990f34303d7329bc409796"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aabe84193c4990f34303d7329bc409796">&#9670;&#160;</a></span>encrypt_ecb()</h2>
+<a id="a438c2e874d3482942dad75cecb881c8f" name="a438c2e874d3482942dad75cecb881c8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a438c2e874d3482942dad75cecb881c8f">&#9670;&#160;</a></span>encrypt_ecb()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -549,12 +571,12 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
         <tr>
           <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::AES256::encrypt_ecb </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -623,12 +645,12 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
 
 <p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="aes256_8hpp_source.html#l00206">neforce::aes256_encrypt()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="aes256_8hpp_source.html#l00288">neforce::aes256_encrypt()</a>.</p>
 
 </div>
 </div>
-<a id="a816171b05ddd27def48cd2e398c53b3b" name="a816171b05ddd27def48cd2e398c53b3b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a816171b05ddd27def48cd2e398c53b3b">&#9670;&#160;</a></span>encrypt_ecb_pkcs7()</h2>
+<a id="a144f696941c1ff30e05f7006d8a48c9c" name="a144f696941c1ff30e05f7006d8a48c9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a144f696941c1ff30e05f7006d8a48c9c">&#9670;&#160;</a></span>encrypt_ecb_pkcs7()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -639,12 +661,12 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
         <tr>
           <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::AES256::encrypt_ecb_pkcs7 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -674,8 +696,8 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
 
 </div>
 </div>
-<a id="a4b6cb77f9f725ce270764fd3294435d0" name="a4b6cb77f9f725ce270764fd3294435d0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4b6cb77f9f725ce270764fd3294435d0">&#9670;&#160;</a></span>encrypt_gcm()</h2>
+<a id="a03c427d59c1cc2bba006788f2f5a6b1b" name="a03c427d59c1cc2bba006788f2f5a6b1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03c427d59c1cc2bba006788f2f5a6b1b">&#9670;&#160;</a></span>encrypt_gcm()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -686,22 +708,22 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
         <tr>
           <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::AES256::encrypt_gcm </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>iv</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>iv</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___memory_view.html#ga533a464153c7fc34d3fa5d92854c8613">cbyte_view</a></td>          <td class="paramname"><span class="paramname"><em>aad</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>aad</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -711,7 +733,7 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>tag_len</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>tag_len</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -736,10 +758,11 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
 <dl class="section return"><dt>返回</dt><dd>加密后的密文（长度与明文相同） </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>参数无效时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>参数无效、明文超过 2^36-32 字节时抛出</td></tr>
   </table>
   </dd>
 </dl>
+<p>本接口按 one-shot 语义设计，每次调用视为独立的一次认证加密， 同一密钥需要重复使用时必须改用 AES256_gcm_context，该类型会累计调用次数并拒绝超过上限的请求。 </p>
 
 <p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
 
@@ -762,7 +785,7 @@ $(function(){initNavTree('structneforce_1_1_a_e_s256.html','','structneforce_1_1
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="structneforce_1_1_a_e_s256.html">AES256</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

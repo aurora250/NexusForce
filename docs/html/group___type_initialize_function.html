@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 类型初始化函数</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___type_initialize_function.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___type_initialize_function.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -149,11 +170,11 @@ template&lt;typename T&gt; </div>
 <li>函数的return语句直接返回该局部对象。 </li>
 </ul>
 
-<p class="definition">在文件 <a class="el" href="type__traits_8hpp_source.html">type_traits.hpp</a> 第 <a class="el" href="type__traits_8hpp_source.html#l04339">4339</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="type__traits_8hpp_source.html">type_traits.hpp</a> 第 <a class="el" href="type__traits_8hpp_source.html#l04355">4355</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l04339">initialize()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l00037">neforce::integral_constant&lt; bool, Value &gt;::value</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l04355">initialize()</a>, <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l00037">neforce::integral_constant&lt; bool, Value &gt;::value</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l00810">neforce::deque&lt; T, Alloc, BufSize &gt;::deque()</a>, <a class="el" href="deque_8hpp_source.html#l00816">neforce::deque&lt; T, Alloc, BufSize &gt;::deque()</a>, <a class="el" href="type__traits_8hpp_source.html#l04339">initialize()</a>, <a class="el" href="list_8hpp_source.html#l00274">neforce::list&lt; pair&lt; Key, Value &gt; &gt;::list()</a>, <a class="el" href="map_8hpp_source.html#l00471">neforce::map&lt; Key, T, Compare, Alloc &gt;::operator[]()</a>, <a class="el" href="map_8hpp_source.html#l00486">neforce::map&lt; Key, T, Compare, Alloc &gt;::operator[]()</a>, <a class="el" href="sparse__map_8hpp_source.html#l00475">neforce::sparse_map&lt; Key, T, Compare, Alloc &gt;::operator[]()</a>, <a class="el" href="sparse__map_8hpp_source.html#l00490">neforce::sparse_map&lt; Key, T, Compare, Alloc &gt;::operator[]()</a>, <a class="el" href="deque_8hpp_source.html#l01071">neforce::deque&lt; T, Alloc, BufSize &gt;::resize()</a> , 以及 <a class="el" href="parallel_8hpp_source.html#l00078">transform_reduce()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01027">neforce::deque&lt; T, Alloc, BufSize &gt;::deque()</a>, <a class="el" href="deque_8hpp_source.html#l01129">neforce::deque&lt; T, Alloc, BufSize &gt;::deque()</a>, <a class="el" href="deque_8hpp_source.html#l01033">neforce::deque&lt; T, Alloc, BufSize &gt;::deque()</a>, <a class="el" href="deque_8hpp_source.html#l01140">neforce::deque&lt; T, Alloc, BufSize &gt;::deque()</a>, <a class="el" href="type__traits_8hpp_source.html#l04355">initialize()</a>, <a class="el" href="list_8hpp_source.html#l00368">neforce::list&lt; pair&lt; Key, Value &gt; &gt;::list()</a>, <a class="el" href="map_8hpp_source.html#l00552">neforce::map&lt; Key, T, Compare, Alloc &gt;::operator[]()</a>, <a class="el" href="map_8hpp_source.html#l00567">neforce::map&lt; Key, T, Compare, Alloc &gt;::operator[]()</a>, <a class="el" href="sparse__map_8hpp_source.html#l00559">neforce::sparse_map&lt; Key, T, Compare, Alloc &gt;::operator[]()</a>, <a class="el" href="sparse__map_8hpp_source.html#l00574">neforce::sparse_map&lt; Key, T, Compare, Alloc &gt;::operator[]()</a>, <a class="el" href="deque_8hpp_source.html#l01405">neforce::deque&lt; T, Alloc, BufSize &gt;::resize()</a> , 以及 <a class="el" href="parallel_8hpp_source.html#l00078">transform_reduce()</a>.</p>
 
 </div>
 </div>
@@ -170,7 +191,7 @@ template&lt;typename T&gt; </div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::tcp_server类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1tcp__server.html','','classneforce_1_1tcp__server-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1tcp__server.html','','classneforce_1_1tcp__server-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -105,88 +126,106 @@ $(function(){initNavTree('classneforce_1_1tcp__server.html','','classneforce_1_1
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:ae0f869456fc1bbba111fbe19e11c3568" id="r_ae0f869456fc1bbba111fbe19e11c3568"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae0f869456fc1bbba111fbe19e11c3568">tcp_server_base</a> (<a class="el" href="structneforce_1_1ports.html">ports</a> <a class="el" href="classneforce_1_1tcp__server__base.html#a7abdf6b40285f61f8d4e83e26dc25a66">port</a>, <a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;ctx, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> worker_count=0)</td></tr>
-<tr class="memdesc:ae0f869456fc1bbba111fbe19e11c3568"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
-<tr class="inherit_header pub_methods_classneforce_1_1tcp__server__base"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classneforce_1_1tcp__server__base')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td></tr>
-<tr class="memitem:ae0f869456fc1bbba111fbe19e11c3568 inherit pub_methods_classneforce_1_1tcp__server__base" id="r_ae0f869456fc1bbba111fbe19e11c3568"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#ae0f869456fc1bbba111fbe19e11c3568">tcp_server_base</a> (<a class="el" href="structneforce_1_1ports.html">ports</a> <a class="el" href="classneforce_1_1tcp__server__base.html#a7abdf6b40285f61f8d4e83e26dc25a66">port</a>, <a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;ctx, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> worker_count=0)</td></tr>
-<tr class="memdesc:ae0f869456fc1bbba111fbe19e11c3568 inherit pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
-<tr class="memitem:aabd99c9fa61ecdb62c23e38e7745bffd inherit pub_methods_classneforce_1_1tcp__server__base" id="r_aabd99c9fa61ecdb62c23e38e7745bffd"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#aabd99c9fa61ecdb62c23e38e7745bffd">~tcp_server_base</a> ()</td></tr>
-<tr class="memdesc:aabd99c9fa61ecdb62c23e38e7745bffd inherit pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数  <br /></td></tr>
-<tr class="memitem:a9022e7a54a73d2c325fb35fda5c0406e inherit pub_methods_classneforce_1_1tcp__server__base" id="r_a9022e7a54a73d2c325fb35fda5c0406e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#a9022e7a54a73d2c325fb35fda5c0406e">set_client_handler</a> (<a class="el" href="classneforce_1_1tcp__server__base.html#a10bc603a641b4a938eaca92c935e9738">client_handler_t</a> handler)</td></tr>
-<tr class="memdesc:a9022e7a54a73d2c325fb35fda5c0406e inherit pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置客户端处理器  <br /></td></tr>
-<tr class="memitem:a28c05522921c5e044c33cb08840d89aa inherit pub_methods_classneforce_1_1tcp__server__base" id="r_a28c05522921c5e044c33cb08840d89aa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#a28c05522921c5e044c33cb08840d89aa">set_exception_handler</a> (<a class="el" href="classneforce_1_1tcp__server__base.html#a078aa172df59799167a6ef20994e8e65">exception_handler_t</a> handler)</td></tr>
-<tr class="memdesc:a28c05522921c5e044c33cb08840d89aa inherit pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置异常处理器  <br /></td></tr>
-<tr class="memitem:a11f1f18ed71e77da01bd2f42adba94e4 inherit pub_methods_classneforce_1_1tcp__server__base" id="r_a11f1f18ed71e77da01bd2f42adba94e4"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#a11f1f18ed71e77da01bd2f42adba94e4">start</a> (int backlog=SOMAXCONN) noexcept</td></tr>
-<tr class="memdesc:a11f1f18ed71e77da01bd2f42adba94e4 inherit pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">启动服务器  <br /></td></tr>
-<tr class="memitem:aa40255225817e61f03cfc45236dab2cd inherit pub_methods_classneforce_1_1tcp__server__base" id="r_aa40255225817e61f03cfc45236dab2cd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#aa40255225817e61f03cfc45236dab2cd">stop</a> ()</td></tr>
-<tr class="memdesc:aa40255225817e61f03cfc45236dab2cd inherit pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">停止服务器  <br /></td></tr>
-<tr class="memitem:a4fb5ce5c8746e7bd2ab80f2fc53fdf50 inherit pub_methods_classneforce_1_1tcp__server__base" id="r_a4fb5ce5c8746e7bd2ab80f2fc53fdf50"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#a4fb5ce5c8746e7bd2ab80f2fc53fdf50">is_running</a> () const noexcept</td></tr>
-<tr class="memdesc:a4fb5ce5c8746e7bd2ab80f2fc53fdf50 inherit pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查服务器是否运行中  <br /></td></tr>
-<tr class="memitem:a7abdf6b40285f61f8d4e83e26dc25a66 inherit pub_methods_classneforce_1_1tcp__server__base" id="r_a7abdf6b40285f61f8d4e83e26dc25a66"><td class="memItemLeft"><a class="el" href="structneforce_1_1ports.html">ports</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#a7abdf6b40285f61f8d4e83e26dc25a66">port</a> () const noexcept</td></tr>
-<tr class="memdesc:a7abdf6b40285f61f8d4e83e26dc25a66 inherit pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取监听端口  <br /></td></tr>
+<tr class="memitem:a46d9ff88327b4f002ecbe9ea562cdabe" id="r_a46d9ff88327b4f002ecbe9ea562cdabe"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a46d9ff88327b4f002ecbe9ea562cdabe">tcp_server_base</a> (<a class="el" href="structneforce_1_1ports.html">ports</a> port, <a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ctx, size_t worker_count=0)</td></tr>
+<tr class="memdesc:a46d9ff88327b4f002ecbe9ea562cdabe"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="inherit_header pub_methods_classneforce_1_1tcp__server__base"><td colspan="2">Public 成员函数 继承自 <a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td></tr>
+<tr class="memitem:a46d9ff88327b4f002ecbe9ea562cdabe pub_methods_classneforce_1_1tcp__server__base" id="r_a46d9ff88327b4f002ecbe9ea562cdabe"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#a46d9ff88327b4f002ecbe9ea562cdabe">tcp_server_base</a> (<a class="el" href="structneforce_1_1ports.html">ports</a> port, <a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ctx, size_t worker_count=0)</td></tr>
+<tr class="memdesc:a46d9ff88327b4f002ecbe9ea562cdabe pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:aabd99c9fa61ecdb62c23e38e7745bffd pub_methods_classneforce_1_1tcp__server__base" id="r_aabd99c9fa61ecdb62c23e38e7745bffd"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#aabd99c9fa61ecdb62c23e38e7745bffd">~tcp_server_base</a> ()</td></tr>
+<tr class="memdesc:aabd99c9fa61ecdb62c23e38e7745bffd pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数  <br /></td></tr>
+<tr class="memitem:aa2158d14d29919ff5cc2e440cd23e311 pub_methods_classneforce_1_1tcp__server__base" id="r_aa2158d14d29919ff5cc2e440cd23e311"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#aa2158d14d29919ff5cc2e440cd23e311">set_client_handler</a> (<a class="el" href="classneforce_1_1tcp__server__base.html#af1c2d3e6ac272eb2c0782fcccaf94cc6">client_handler</a> handler)</td></tr>
+<tr class="memdesc:aa2158d14d29919ff5cc2e440cd23e311 pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置客户端处理器  <br /></td></tr>
+<tr class="memitem:a1e016fe932c2cbecb32f6400d13460b0 pub_methods_classneforce_1_1tcp__server__base" id="r_a1e016fe932c2cbecb32f6400d13460b0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#a1e016fe932c2cbecb32f6400d13460b0">set_exception_handler</a> (<a class="el" href="classneforce_1_1tcp__server__base.html#a6708fe803e058b3e2b4b63ac4a37ce4f">exception_handler</a> handler)</td></tr>
+<tr class="memdesc:a1e016fe932c2cbecb32f6400d13460b0 pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置异常处理器  <br /></td></tr>
+<tr class="memitem:a85418f5e52ee8c8783378835266b1307 pub_methods_classneforce_1_1tcp__server__base" id="r_a85418f5e52ee8c8783378835266b1307"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#a85418f5e52ee8c8783378835266b1307">start</a> (int backlog=<a class="el" href="classneforce_1_1socket__base.html#aac239511f1efda7c70753fa254b391ea">socket_base::max_backlog</a>) noexcept</td></tr>
+<tr class="memdesc:a85418f5e52ee8c8783378835266b1307 pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">启动服务器  <br /></td></tr>
+<tr class="memitem:aa40255225817e61f03cfc45236dab2cd pub_methods_classneforce_1_1tcp__server__base" id="r_aa40255225817e61f03cfc45236dab2cd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#aa40255225817e61f03cfc45236dab2cd">stop</a> ()</td></tr>
+<tr class="memdesc:aa40255225817e61f03cfc45236dab2cd pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">停止服务器  <br /></td></tr>
+<tr class="memitem:a995be1bd04b5ee837563bf8294318de0 pub_methods_classneforce_1_1tcp__server__base" id="r_a995be1bd04b5ee837563bf8294318de0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#a995be1bd04b5ee837563bf8294318de0">set_max_connections</a> (size_t limit) noexcept</td></tr>
+<tr class="memdesc:a995be1bd04b5ee837563bf8294318de0 pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置最大并发连接数  <br /></td></tr>
+<tr class="memitem:af06f67944751fb9abdc6c36a932c95d4 pub_methods_classneforce_1_1tcp__server__base" id="r_af06f67944751fb9abdc6c36a932c95d4"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#af06f67944751fb9abdc6c36a932c95d4">active_connection_count</a> () const noexcept</td></tr>
+<tr class="memdesc:af06f67944751fb9abdc6c36a932c95d4 pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取已接纳且尚未结束处理的连接数  <br /></td></tr>
+<tr class="memitem:a154abd3be19fff1cef454eb6b6828f37 pub_methods_classneforce_1_1tcp__server__base" id="r_a154abd3be19fff1cef454eb6b6828f37"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>begin_shutdown</b> () noexcept</td></tr>
+<tr class="memdesc:a154abd3be19fff1cef454eb6b6828f37 pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">停止接受新连接但保持已有连接处理 <br /></td></tr>
+<tr class="memitem:a4fb5ce5c8746e7bd2ab80f2fc53fdf50 pub_methods_classneforce_1_1tcp__server__base" id="r_a4fb5ce5c8746e7bd2ab80f2fc53fdf50"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#a4fb5ce5c8746e7bd2ab80f2fc53fdf50">is_running</a> () const noexcept</td></tr>
+<tr class="memdesc:a4fb5ce5c8746e7bd2ab80f2fc53fdf50 pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查服务器是否运行中  <br /></td></tr>
+<tr class="memitem:a7abdf6b40285f61f8d4e83e26dc25a66 pub_methods_classneforce_1_1tcp__server__base" id="r_a7abdf6b40285f61f8d4e83e26dc25a66"><td class="memItemLeft"><a class="el" href="structneforce_1_1ports.html">ports</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#a7abdf6b40285f61f8d4e83e26dc25a66">port</a> () const noexcept</td></tr>
+<tr class="memdesc:a7abdf6b40285f61f8d4e83e26dc25a66 pub_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取监听端口  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 额外继承的成员函数</h2></td></tr>
-<tr class="inherit_header pub_types_classneforce_1_1tcp__server__base"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_types_classneforce_1_1tcp__server__base')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 类型 继承自 <a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td></tr>
-<tr class="memitem:a10bc603a641b4a938eaca92c935e9738 inherit pub_types_classneforce_1_1tcp__server__base" id="r_a10bc603a641b4a938eaca92c935e9738"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>client_handler_t</b> = <a class="el" href="classneforce_1_1function.html">function</a>&lt;void(<a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt;<a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a>&gt;)&gt;</td></tr>
-<tr class="memdesc:a10bc603a641b4a938eaca92c935e9738 inherit pub_types_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端处理器类型 <br /></td></tr>
-<tr class="memitem:a078aa172df59799167a6ef20994e8e65 inherit pub_types_classneforce_1_1tcp__server__base" id="r_a078aa172df59799167a6ef20994e8e65"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>exception_handler_t</b> = <a class="el" href="classneforce_1_1function.html">function</a>&lt;void(const <a class="el" href="structneforce_1_1exception.html">exception</a>&amp;)&gt;</td></tr>
-<tr class="memdesc:a078aa172df59799167a6ef20994e8e65 inherit pub_types_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">异常处理器类型 <br /></td></tr>
-<tr class="inherit_header pro_methods_classneforce_1_1tcp__server__base"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classneforce_1_1tcp__server__base')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected 成员函数 继承自 <a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td></tr>
-<tr class="memitem:a211fdf9694b267014a39c510b544f237 inherit pro_methods_classneforce_1_1tcp__server__base" id="r_a211fdf9694b267014a39c510b544f237"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#a211fdf9694b267014a39c510b544f237">accept_loop</a> ()</td></tr>
-<tr class="memdesc:a211fdf9694b267014a39c510b544f237 inherit pro_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">接受连接的主循环  <br /></td></tr>
-<tr class="memitem:af2e4ed0e72115606ebea395f5808b36e inherit pro_methods_classneforce_1_1tcp__server__base" id="r_af2e4ed0e72115606ebea395f5808b36e"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#af2e4ed0e72115606ebea395f5808b36e">handle_client</a> (<a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> &gt; client)</td></tr>
-<tr class="memdesc:af2e4ed0e72115606ebea395f5808b36e inherit pro_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理单个客户端连接  <br /></td></tr>
-<tr class="inherit_header pro_attribs_classneforce_1_1tcp__server__base"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_classneforce_1_1tcp__server__base')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected 属性 继承自 <a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td></tr>
-<tr class="memitem:ac0f3ea69f0f8e798f03c58f3df5a29cd inherit pro_attribs_classneforce_1_1tcp__server__base" id="r_ac0f3ea69f0f8e798f03c58f3df5a29cd"><td class="memItemLeft">
+<tr class="inherit_header pub_types_classneforce_1_1tcp__server__base"><td colspan="2">Public 类型 继承自 <a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td></tr>
+<tr class="memitem:af1c2d3e6ac272eb2c0782fcccaf94cc6 pub_types_classneforce_1_1tcp__server__base" id="r_af1c2d3e6ac272eb2c0782fcccaf94cc6"><td class="memItemLeft">
+using&#160;</td><td class="memItemRight"><b>client_handler</b></td></tr>
+<tr class="memdesc:af1c2d3e6ac272eb2c0782fcccaf94cc6 pub_types_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端处理器类型 <br /></td></tr>
+<tr class="memitem:a6708fe803e058b3e2b4b63ac4a37ce4f pub_types_classneforce_1_1tcp__server__base" id="r_a6708fe803e058b3e2b4b63ac4a37ce4f"><td class="memItemLeft">
+using&#160;</td><td class="memItemRight"><b>exception_handler</b></td></tr>
+<tr class="memdesc:a6708fe803e058b3e2b4b63ac4a37ce4f pub_types_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">异常处理器类型 <br /></td></tr>
+<tr class="inherit_header pro_methods_classneforce_1_1tcp__server__base"><td colspan="2">Protected 成员函数 继承自 <a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td></tr>
+<tr class="memitem:a211fdf9694b267014a39c510b544f237 pro_methods_classneforce_1_1tcp__server__base" id="r_a211fdf9694b267014a39c510b544f237"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>accept_loop</b> ()</td></tr>
+<tr class="memdesc:a211fdf9694b267014a39c510b544f237 pro_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">接受连接的主循环 <br /></td></tr>
+<tr class="memitem:af2e4ed0e72115606ebea395f5808b36e pro_methods_classneforce_1_1tcp__server__base" id="r_af2e4ed0e72115606ebea395f5808b36e"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#af2e4ed0e72115606ebea395f5808b36e">handle_client</a> (<a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> &gt; client)</td></tr>
+<tr class="memdesc:af2e4ed0e72115606ebea395f5808b36e pro_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理单个客户端连接  <br /></td></tr>
+<tr class="memitem:a158d7d0015700e0f7904267cf62884bd pro_methods_classneforce_1_1tcp__server__base" id="r_a158d7d0015700e0f7904267cf62884bd"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tcp__server__base.html#a158d7d0015700e0f7904267cf62884bd">prepare_client</a> (<a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> &amp;client)</td></tr>
+<tr class="memdesc:a158d7d0015700e0f7904267cf62884bd pro_methods_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">在工作线程中完成客户端协议准备  <br /></td></tr>
+<tr class="inherit_header pro_attribs_classneforce_1_1tcp__server__base"><td colspan="2">Protected 属性 继承自 <a class="el" href="classneforce_1_1tcp__server__base.html">neforce::tcp_server_base</a></td></tr>
+<tr class="memitem:ac0f3ea69f0f8e798f03c58f3df5a29cd pro_attribs_classneforce_1_1tcp__server__base" id="r_ac0f3ea69f0f8e798f03c58f3df5a29cd"><td class="memItemLeft">
 <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tcp__acceptor.html">tcp_acceptor</a> &gt;&#160;</td><td class="memItemRight"><b>acceptor_</b></td></tr>
-<tr class="memdesc:ac0f3ea69f0f8e798f03c58f3df5a29cd inherit pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">TCP接受器 <br /></td></tr>
-<tr class="memitem:a3cf6cdce8da726945b22c97962a78d88 inherit pro_attribs_classneforce_1_1tcp__server__base" id="r_a3cf6cdce8da726945b22c97962a78d88"><td class="memItemLeft">
-<a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;&#160;</td><td class="memItemRight"><b>ctx_</b></td></tr>
-<tr class="memdesc:a3cf6cdce8da726945b22c97962a78d88 inherit pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步 I/O 执行上下文 <br /></td></tr>
-<tr class="memitem:a746efd7fb63a04e63c7a74867ae6f657 inherit pro_attribs_classneforce_1_1tcp__server__base" id="r_a746efd7fb63a04e63c7a74867ae6f657"><td class="memItemLeft">
-<a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1io__context_1_1work.html">io_context::work</a> &gt;&#160;</td><td class="memItemRight"><b>ctx_work_</b></td></tr>
-<tr class="memdesc:a746efd7fb63a04e63c7a74867ae6f657 inherit pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classneforce_1_1io__context.html" title="统一异步操作核心">io_context</a> 工作守卫 <br /></td></tr>
-<tr class="memitem:a47267e12bff4bafd32124499e1f94d71 inherit pro_attribs_classneforce_1_1tcp__server__base" id="r_a47267e12bff4bafd32124499e1f94d71"><td class="memItemLeft">
+<tr class="memdesc:ac0f3ea69f0f8e798f03c58f3df5a29cd pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">TCP 接受器 <br /></td></tr>
+<tr class="memitem:a11d7e45eca9c688e33c92ef82e2dbf18 pro_attribs_classneforce_1_1tcp__server__base" id="r_a11d7e45eca9c688e33c92ef82e2dbf18"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;&#160;</td><td class="memItemRight"><b>ctx_</b></td></tr>
+<tr class="memdesc:a11d7e45eca9c688e33c92ef82e2dbf18 pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步 I/O 执行上下文 <br /></td></tr>
+<tr class="memitem:a3acefc2f8180a646e280f0a8372be739 pro_attribs_classneforce_1_1tcp__server__base" id="r_a3acefc2f8180a646e280f0a8372be739"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1reactor_1_1work.html">reactor::work</a> &gt;&#160;</td><td class="memItemRight"><b>ctx_work_</b></td></tr>
+<tr class="memdesc:a3acefc2f8180a646e280f0a8372be739 pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">reactor 工作守卫 <br /></td></tr>
+<tr class="memitem:a47267e12bff4bafd32124499e1f94d71 pro_attribs_classneforce_1_1tcp__server__base" id="r_a47267e12bff4bafd32124499e1f94d71"><td class="memItemLeft">
 <a class="el" href="structneforce_1_1ports.html">ports</a>&#160;</td><td class="memItemRight"><b>port_</b></td></tr>
-<tr class="memdesc:a47267e12bff4bafd32124499e1f94d71 inherit pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">监听端口 <br /></td></tr>
-<tr class="memitem:a15b95a7e58d0477e6cea925173f18e5e inherit pro_attribs_classneforce_1_1tcp__server__base" id="r_a15b95a7e58d0477e6cea925173f18e5e"><td class="memItemLeft">
-<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; bool &gt;&#160;</td><td class="memItemRight"><b>running_</b> {false}</td></tr>
-<tr class="memdesc:a15b95a7e58d0477e6cea925173f18e5e inherit pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">运行标志 <br /></td></tr>
-<tr class="memitem:ab096165cb0d343f1bcddab07e94a393e inherit pro_attribs_classneforce_1_1tcp__server__base" id="r_ab096165cb0d343f1bcddab07e94a393e"><td class="memItemLeft">
+<tr class="memdesc:a47267e12bff4bafd32124499e1f94d71 pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">监听端口 <br /></td></tr>
+<tr class="memitem:a15b95a7e58d0477e6cea925173f18e5e pro_attribs_classneforce_1_1tcp__server__base" id="r_a15b95a7e58d0477e6cea925173f18e5e"><td class="memItemLeft">
+<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; bool &gt;&#160;</td><td class="memItemRight"><b>running_</b></td></tr>
+<tr class="memdesc:a15b95a7e58d0477e6cea925173f18e5e pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">运行标志 <br /></td></tr>
+<tr class="memitem:a749458c80b499bf795ea0abb687326a9 pro_attribs_classneforce_1_1tcp__server__base" id="r_a749458c80b499bf795ea0abb687326a9"><td class="memItemLeft">
+<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; bool &gt;&#160;</td><td class="memItemRight"><b>accepting_</b></td></tr>
+<tr class="memdesc:a749458c80b499bf795ea0abb687326a9 pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否仍接受新连接 <br /></td></tr>
+<tr class="memitem:a9c688c9ea7f471a9207792ba64566024 pro_attribs_classneforce_1_1tcp__server__base" id="r_a9c688c9ea7f471a9207792ba64566024"><td class="memItemLeft">
+<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; size_t &gt;&#160;</td><td class="memItemRight"><b>active_connections_</b></td></tr>
+<tr class="memdesc:a9c688c9ea7f471a9207792ba64566024 pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">已接纳且尚未结束处理的连接数 <br /></td></tr>
+<tr class="memitem:a716138a02ca20942675b1ebcfbd6b492 pro_attribs_classneforce_1_1tcp__server__base" id="r_a716138a02ca20942675b1ebcfbd6b492"><td class="memItemLeft">
+<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; size_t &gt;&#160;</td><td class="memItemRight"><b>max_connections_</b></td></tr>
+<tr class="memdesc:a716138a02ca20942675b1ebcfbd6b492 pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大并发连接数，0 表示不限制 <br /></td></tr>
+<tr class="memitem:ab096165cb0d343f1bcddab07e94a393e pro_attribs_classneforce_1_1tcp__server__base" id="r_ab096165cb0d343f1bcddab07e94a393e"><td class="memItemLeft">
 <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="classneforce_1_1thread.html">thread</a> &gt;&#160;</td><td class="memItemRight"><b>worker_threads_</b></td></tr>
-<tr class="memdesc:ab096165cb0d343f1bcddab07e94a393e inherit pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">工作线程列表（含 accept 线程） <br /></td></tr>
-<tr class="memitem:a7d71f14af552da9a95b620669861a662 inherit pro_attribs_classneforce_1_1tcp__server__base" id="r_a7d71f14af552da9a95b620669861a662"><td class="memItemLeft">
-<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>worker_count_</b></td></tr>
-<tr class="memdesc:a7d71f14af552da9a95b620669861a662 inherit pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">工作线程数 <br /></td></tr>
-<tr class="memitem:a0a1b5a8e8e6c38e15b69048561bd0bee inherit pro_attribs_classneforce_1_1tcp__server__base" id="r_a0a1b5a8e8e6c38e15b69048561bd0bee"><td class="memItemLeft">
-<a class="el" href="classneforce_1_1tcp__server__base.html#a10bc603a641b4a938eaca92c935e9738">client_handler_t</a>&#160;</td><td class="memItemRight"><b>client_handler_</b></td></tr>
-<tr class="memdesc:a0a1b5a8e8e6c38e15b69048561bd0bee inherit pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端处理器 <br /></td></tr>
-<tr class="memitem:a537f7efc2740b8160f887a8ce5453a7c inherit pro_attribs_classneforce_1_1tcp__server__base" id="r_a537f7efc2740b8160f887a8ce5453a7c"><td class="memItemLeft">
-<a class="el" href="classneforce_1_1tcp__server__base.html#a078aa172df59799167a6ef20994e8e65">exception_handler_t</a>&#160;</td><td class="memItemRight"><b>exception_handler_</b></td></tr>
-<tr class="memdesc:a537f7efc2740b8160f887a8ce5453a7c inherit pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">异常处理器 <br /></td></tr>
-<tr class="memitem:ae4fd26d9aad681afaa6f840b454783e3 inherit pro_attribs_classneforce_1_1tcp__server__base" id="r_ae4fd26d9aad681afaa6f840b454783e3"><td class="memItemLeft">
+<tr class="memdesc:ab096165cb0d343f1bcddab07e94a393e pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">工作线程列表 <br /></td></tr>
+<tr class="memitem:a7d71f14af552da9a95b620669861a662 pro_attribs_classneforce_1_1tcp__server__base" id="r_a7d71f14af552da9a95b620669861a662"><td class="memItemLeft">
+size_t&#160;</td><td class="memItemRight"><b>worker_count_</b></td></tr>
+<tr class="memdesc:a7d71f14af552da9a95b620669861a662 pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">工作线程数 <br /></td></tr>
+<tr class="memitem:a78af17af8295ef82b92405923b9c95e8 pro_attribs_classneforce_1_1tcp__server__base" id="r_a78af17af8295ef82b92405923b9c95e8"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1tcp__server__base.html#af1c2d3e6ac272eb2c0782fcccaf94cc6">client_handler</a>&#160;</td><td class="memItemRight"><b>client_handler_</b></td></tr>
+<tr class="memdesc:a78af17af8295ef82b92405923b9c95e8 pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端处理器 <br /></td></tr>
+<tr class="memitem:a5f5c73a461a0d48214207d23241ef3d5 pro_attribs_classneforce_1_1tcp__server__base" id="r_a5f5c73a461a0d48214207d23241ef3d5"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1tcp__server__base.html#a6708fe803e058b3e2b4b63ac4a37ce4f">exception_handler</a>&#160;</td><td class="memItemRight"><b>exception_handler_</b></td></tr>
+<tr class="memdesc:a5f5c73a461a0d48214207d23241ef3d5 pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">异常处理器 <br /></td></tr>
+<tr class="memitem:ae4fd26d9aad681afaa6f840b454783e3 pro_attribs_classneforce_1_1tcp__server__base" id="r_ae4fd26d9aad681afaa6f840b454783e3"><td class="memItemLeft">
 <a class="el" href="classneforce_1_1mutex.html">mutex</a>&#160;</td><td class="memItemRight"><b>acceptor_mutex_</b></td></tr>
-<tr class="memdesc:ae4fd26d9aad681afaa6f840b454783e3 inherit pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">TCP接受器互斥锁 <br /></td></tr>
+<tr class="memdesc:ae4fd26d9aad681afaa6f840b454783e3 pro_attribs_classneforce_1_1tcp__server__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">TCP 接受器互斥锁 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>TCP服务器类 </p>
-<p>实现普通TCP服务器，使用tcp_acceptor接受连接。</p>
 <p>主要功能：</p><ul>
-<li>TCP服务器启动和停止</li>
-<li>SSL/TLS服务器支持</li>
+<li>TCP 服务器启动和停止</li>
+<li>SSL/TLS 服务器支持</li>
 <li>线程池处理客户端连接</li>
 <li>非阻塞连接接受</li>
 <li>自定义客户端处理器</li>
 <li>异常处理回调 </li>
 </ul>
 
-<p class="definition">在文件 <a class="el" href="tcp__server_8hpp_source.html">tcp_server.hpp</a> 第 <a class="el" href="tcp__server_8hpp_source.html#l00173">173</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="tcp__server_8hpp_source.html">tcp_server.hpp</a> 第 <a class="el" href="tcp__server_8hpp_source.html#l00175">175</a> 行定义.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="ae0f869456fc1bbba111fbe19e11c3568" name="ae0f869456fc1bbba111fbe19e11c3568"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae0f869456fc1bbba111fbe19e11c3568">&#9670;&#160;</a></span>tcp_server_base()</h2>
+<a id="a46d9ff88327b4f002ecbe9ea562cdabe" name="a46d9ff88327b4f002ecbe9ea562cdabe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46d9ff88327b4f002ecbe9ea562cdabe">&#9670;&#160;</a></span>tcp_server_base()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -195,19 +234,19 @@ using&#160;</td><td class="memItemRight"><b>exception_handler_t</b> = <a class="
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1tcp__server__base.html#ae0f869456fc1bbba111fbe19e11c3568">neforce::tcp_server_base::tcp_server_base</a> </td>
+          <td class="memname"><a class="el" href="classneforce_1_1tcp__server__base.html#a46d9ff88327b4f002ecbe9ea562cdabe">neforce::tcp_server_base::tcp_server_base</a> </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structneforce_1_1ports.html">ports</a></td>          <td class="paramname"><span class="paramname"><em>port</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1io__context.html">io_context</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>, </td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>worker_count</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>worker_count</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -222,13 +261,7 @@ using&#160;</td><td class="memItemRight"><b>exception_handler_t</b> = <a class="
   <table class="params">
     <tr><td class="paramname">port</td><td>监听端口 </td></tr>
     <tr><td class="paramname">ctx</td><td>异步 I/O 执行上下文 </td></tr>
-    <tr><td class="paramname">worker_count</td><td>工作线程数（默认最大） </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="exception"><dt>异常</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>worker_count为0时抛出 </td></tr>
+    <tr><td class="paramname">worker_count</td><td>工作线程数 </td></tr>
   </table>
   </dd>
 </dl>
@@ -252,7 +285,7 @@ using&#160;</td><td class="memItemRight"><b>exception_handler_t</b> = <a class="
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1tcp__server.html">tcp_server</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

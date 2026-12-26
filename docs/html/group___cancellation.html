@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 异步取消</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___cancellation.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___cancellation.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,27 +110,108 @@ $(function(){initNavTree('group___cancellation.html','',''); });
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">异步取消 </div></div>
+  <div class="headertitle"><div class="title">异步取消 <div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>异步操作取消支持  
 <a href="#details">更多...</a></p>
+<div class="dynheader">
+异步取消 的协作图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="group___cancellation.svg" width="270" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
 <tr class="memitem:neforce_3A_3Acancellation_5Fslot" id="r_neforce_3A_3Acancellation_5Fslot"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1cancellation__slot.html">neforce::cancellation_slot</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步操作取消槽  <a href="classneforce_1_1cancellation__slot.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消槽  <a href="classneforce_1_1cancellation__slot.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Acancellation_5Fsignal" id="r_neforce_3A_3Acancellation_5Fsignal"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1cancellation__signal.html">neforce::cancellation_signal</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消信号  <a href="classneforce_1_1cancellation__signal.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Acancellation_5Fsource" id="r_neforce_3A_3Acancellation_5Fsource"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1cancellation__source.html">neforce::cancellation_source</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消源  <a href="classneforce_1_1cancellation__source.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Acancellation_5Fstate" id="r_neforce_3A_3Acancellation_5Fstate"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1cancellation__state.html">neforce::cancellation_state</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定到任务的取消状态  <a href="classneforce_1_1cancellation__state.html#details">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:ga3fab4f928868bece7c1d174d6d3d5de5" id="r_ga3fab4f928868bece7c1d174d6d3d5de5"><td class="memItemLeft"><a id="ga3fab4f928868bece7c1d174d6d3d5de5" name="ga3fab4f928868bece7c1d174d6d3d5de5"></a>
-<a class="el" href="classneforce_1_1error__code.html">error_code</a>&#160;</td><td class="memItemRight"><b>neforce::make_operation_aborted</b> () noexcept</td></tr>
-<tr class="memdesc:ga3fab4f928868bece7c1d174d6d3d5de5"><td class="mdescLeft">&#160;</td><td class="mdescRight">操作已取消的错误码 <br /></td></tr>
+<tr class="memitem:gabfca613ed73016e36b7047d1dcbe12c7" id="r_gabfca613ed73016e36b7047d1dcbe12c7"><td class="memItemLeft"><a class="el" href="classneforce_1_1error__code.html">error_code</a>&#160;</td><td class="memItemRight"><a class="el" href="#gabfca613ed73016e36b7047d1dcbe12c7">neforce::make_cancellation_error</a> () noexcept</td></tr>
+<tr class="memdesc:gabfca613ed73016e36b7047d1dcbe12c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造取消错误码  <br /></td></tr>
+<tr class="memitem:ga3fab4f928868bece7c1d174d6d3d5de5" id="r_ga3fab4f928868bece7c1d174d6d3d5de5"><td class="memItemLeft"><a class="el" href="classneforce_1_1error__code.html">error_code</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga3fab4f928868bece7c1d174d6d3d5de5">neforce::make_operation_aborted</a> () noexcept</td></tr>
+<tr class="memdesc:ga3fab4f928868bece7c1d174d6d3d5de5"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造操作已取消错误码  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>异步操作取消支持 </p>
-</div></div><!-- contents -->
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="gabfca613ed73016e36b7047d1dcbe12c7" name="gabfca613ed73016e36b7047d1dcbe12c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabfca613ed73016e36b7047d1dcbe12c7">&#9670;&#160;</a></span>make_cancellation_error()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1error__code.html">error_code</a> neforce::make_cancellation_error </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造取消错误码 </p>
+<dl class="section return"><dt>返回</dt><dd>错误码为 errc::operation_canceled、类别为 generic 的错误码 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="cancellation_8hpp_source.html">cancellation.hpp</a> 第 <a class="el" href="cancellation_8hpp_source.html#l00042">42</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="group___error_code.html#ga309a6ebbc58242dc5e090f91d55387d4">generic_category()</a>, <a class="el" href="cancellation_8hpp_source.html#l00042">make_cancellation_error()</a> , 以及 <a class="el" href="errc_8hpp_source.html#l00109">operation_canceled</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classneforce_1_1async__scope.html#abd96de0c706303b5781367db257d7081">neforce::async_scope::cancel()</a>, <a class="el" href="classneforce_1_1cancellation__source.html#ad3a85e4f5fb6add630d7ad9b53784181">neforce::cancellation_source::cancel()</a>, <a class="el" href="classneforce_1_1cancellation__signal.html#a5aa81af588a38e701cae656eed95732f">neforce::cancellation_signal::emit()</a>, <a class="el" href="cancellation_8hpp_source.html#l00042">make_cancellation_error()</a>, <a class="el" href="cancellation_8hpp_source.html#l00050">make_operation_aborted()</a>, <a class="el" href="fiber_2task_8hpp_source.html#l00189">neforce::task&lt; T &gt;::request_cancel()</a>, <a class="el" href="task_8hpp_source.html#l01030">neforce::task&lt; T &gt;::try_sync_wait</a> , 以及 <a class="el" href="async_2io_2process_8hpp_source.html#l00035">watch_process()</a>.</p>
+
+</div>
+</div>
+<a id="ga3fab4f928868bece7c1d174d6d3d5de5" name="ga3fab4f928868bece7c1d174d6d3d5de5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3fab4f928868bece7c1d174d6d3d5de5">&#9670;&#160;</a></span>make_operation_aborted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1error__code.html">error_code</a> neforce::make_operation_aborted </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造操作已取消错误码 </p>
+<dl class="section return"><dt>返回</dt><dd>错误码为 errc::operation_canceled、类别为 generic 的错误码 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="cancellation_8hpp_source.html">cancellation.hpp</a> 第 <a class="el" href="cancellation_8hpp_source.html#l00050">50</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="cancellation_8hpp_source.html#l00042">make_cancellation_error()</a> , 以及 <a class="el" href="cancellation_8hpp_source.html#l00050">make_operation_aborted()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="cancellation_8hpp_source.html#l00050">make_operation_aborted()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
@@ -122,7 +224,7 @@ $(function(){initNavTree('group___cancellation.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

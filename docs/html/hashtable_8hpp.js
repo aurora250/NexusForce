@@ -1,5 +1,4 @@
 var hashtable_8hpp =
 [
-    [ "neforce::constants::HASH_PRIME_LIST", "hashtable_8hpp.html#a399ac710030fa6a592cf33dc6aafdb88", null ],
-    [ "neforce::constants::HASH_PRIMER_COUNT", "hashtable_8hpp.html#a333c9fbccd58dd05921530a06866bbcc", null ]
+    [ "neforce::constants::hash_prime_list", "hashtable_8hpp.html#a0a23c25f2b58d20f3e11a1e4c9af8efc", null ]
 ];

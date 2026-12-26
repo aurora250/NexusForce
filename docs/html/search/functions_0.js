@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['_5faddcarry_5fu64_0',['_addcarry_u64',['../group___m_s_v_c_compiler_intrinsics.html#ga614c4159eb02aa57e2d4aaa46537fb21',1,'neforce']]],
-  ['_5fsubborrow_5fu64_1',['_subborrow_u64',['../group___m_s_v_c_compiler_intrinsics.html#ga00c9643a61c2c6a7f209f39a5a8e2d9a',1,'neforce']]],
-  ['_5fudiv128_2',['_udiv128',['../group___m_s_v_c_compiler_intrinsics.html#gac14362f64ac5b042cff208cfdc11654e',1,'neforce']]],
-  ['_5fumul128_3',['_umul128',['../group___m_s_v_c_compiler_intrinsics.html#ga9bbdcd35f77973b7d9f8c7411efe5a50',1,'neforce']]]
+  ['_5f_5faddcarry_5fu64_0',['__addcarry_u64',['../group___m_s_v_c_compiler_intrinsics.html#ga56bb19296b14ffd2010307bbafc328ea',1,'neforce']]],
+  ['_5f_5fsubborrow_5fu64_1',['__subborrow_u64',['../group___m_s_v_c_compiler_intrinsics.html#ga4e37bd3d7065550c2519f684f768a7d5',1,'neforce']]],
+  ['_5f_5fudiv128_2',['__udiv128',['../group___m_s_v_c_compiler_intrinsics.html#ga02eba0929e2091783c7b095d8459273c',1,'neforce']]],
+  ['_5f_5fumul128_3',['__umul128',['../group___m_s_v_c_compiler_intrinsics.html#ga21b0dbf9ccb844a937336db8f3c24e22',1,'neforce']]]
 ];

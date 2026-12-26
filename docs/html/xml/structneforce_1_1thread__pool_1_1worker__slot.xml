@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1thread__pool_1_1worker__slot" kind="struct" language="C++" prot="private">
+    <compoundname>neforce::thread_pool::worker_slot</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1thread__pool_1_1worker__slot_1a242295aaf3026da3486bc0320d60a16a" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1lazy__thread" kindref="compound">lazy_thread</ref> &gt;</type>
+        <definition>unique_ptr&lt;lazy_thread&gt; neforce::thread_pool::worker_slot::thread</definition>
+        <argsstring></argsstring>
+        <name>thread</name>
+        <qualifiedname>neforce::thread_pool::worker_slot::thread</qualifiedname>
+        <briefdescription>
+<para>线程对象 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="549" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="549" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1thread__pool_1_1worker__slot_1ada08b1bb638515c176294f2d71ba23ec" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="structneforce_1_1worker__context" kindref="compound">worker_context</ref> &gt;</type>
+        <definition>unique_ptr&lt;worker_context&gt; neforce::thread_pool::worker_slot::context</definition>
+        <argsstring></argsstring>
+        <name>context</name>
+        <qualifiedname>neforce::thread_pool::worker_slot::context</qualifiedname>
+        <briefdescription>
+<para>上下文 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="550" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="550" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1thread__pool_1_1worker__slot_1aab500f408e82ca2f62916d6b376964e9" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1thread__pool_1a392ca392802bd73f59cea1f4744bfffd" kindref="member">id_type</ref></type>
+        <definition>id_type neforce::thread_pool::worker_slot::id</definition>
+        <argsstring></argsstring>
+        <name>id</name>
+        <qualifiedname>neforce::thread_pool::worker_slot::id</qualifiedname>
+        <briefdescription>
+<para>线程ID </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="551" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="551" bodyend="551"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1thread__pool_1_1worker__slot_1a6fc2fadcaedf80d5e8c96d0304a8acac" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::thread_pool::worker_slot::used</definition>
+        <argsstring></argsstring>
+        <name>used</name>
+        <qualifiedname>neforce::thread_pool::worker_slot::used</qualifiedname>
+        <briefdescription>
+<para>槽位是否已占用 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="552" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="552" bodyend="552"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>工作线程槽位 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>neforce::thread_pool::worker_slot</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>thread</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>context</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::unique_ptr&lt; neforce::lazy_thread &gt;</label>
+        <link refid="classneforce_1_1unique__ptr"/>
+      </node>
+      <node id="3">
+        <label>neforce::unique_ptr&lt; neforce::worker_context &gt;</label>
+        <link refid="classneforce_1_1unique__ptr"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="548" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="548" bodyend="553"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1thread__pool_1_1worker__slot_1ada08b1bb638515c176294f2d71ba23ec" prot="public" virt="non-virtual"><scope>neforce::thread_pool::worker_slot</scope><name>context</name></member>
+      <member refid="structneforce_1_1thread__pool_1_1worker__slot_1aab500f408e82ca2f62916d6b376964e9" prot="public" virt="non-virtual"><scope>neforce::thread_pool::worker_slot</scope><name>id</name></member>
+      <member refid="structneforce_1_1thread__pool_1_1worker__slot_1a242295aaf3026da3486bc0320d60a16a" prot="public" virt="non-virtual"><scope>neforce::thread_pool::worker_slot</scope><name>thread</name></member>
+      <member refid="structneforce_1_1thread__pool_1_1worker__slot_1a6fc2fadcaedf80d5e8c96d0304a8acac" prot="public" virt="non-virtual"><scope>neforce::thread_pool::worker_slot</scope><name>used</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
